@@ -46,7 +46,7 @@ def format_vector_braket(exps: Dict[int, int], q_shift: int = 0, w_val: Optional
     if w_val is None:
         w_val = 0.5 * sum(exps.values())
     if c_val is None:
-        c_val = sum(r / d for d, r in exps.items())
+        c_val = -sum(r / d for d, r in exps.items())
     shift_str = f"q^({q_shift}/24) * " if q_shift != 0 else ""
     return f"{shift_str}|Ω_({inner_str})⟩ [Ŵ = {w_val:g}, Ĉ = {c_val:.4f}]"
 
@@ -274,8 +274,8 @@ class RAMAProgressMonitor:
         print("└────────────────────────────────────────────────────────────────────────────┘")
         print("  [Ctrl+C to exit monitor]  •  Web Dashboard: http://localhost:8081")
 
-    def sync_web_json(self, state: Dict[str, Any]):
-        """Export live state into dashboard_data.json with pure Dirac vector representation."""
+    def sync_web_json(self, state: Dict[str, Any], output_path: str = "dashboard_data.json"):
+        """Export live state into output_path (default: dashboard_data.json) with pure Dirac vector representation."""
         try:
             verified_rows = self.db.get_discoveries(status="VERIFIED", limit=30)
             failed_rows = self.db.get_discoveries(status="FAILED", limit=10)
@@ -294,7 +294,7 @@ class RAMAProgressMonitor:
                         exps = json.loads(r["eta_exponents"])
                         d_exps = {int(k): int(v) for k, v in exps.items()}
                         w_val = 0.5 * sum(d_exps.values())
-                        c_val = sum(v / d for d, v in d_exps.items())
+                        c_val = -sum(v / d for d, v in d_exps.items())
                     except Exception:
                         d_exps = {}
 
@@ -328,7 +328,7 @@ class RAMAProgressMonitor:
                 "verified_theorems": verified_theorems,
                 "failed_images": [{"image": os.path.basename(r.get("image_path", "unknown")), "error_msg": r.get("lean_error", "Failed")} for r in failed_rows]
             }
-            with open("dashboard_data.json", "w") as f:
+            with open(output_path, "w") as f:
                 json.dump(data, f, indent=4)
         except Exception:
             pass

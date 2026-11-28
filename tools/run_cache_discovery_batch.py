@@ -14,7 +14,7 @@ import uuid
 import logging
 from pathlib import Path
 
-sys.path.insert(0, "/home/callensxavier_gmail_com/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from autonomous_discovery_engine import AutonomousDiscoveryEngine
 from src.persistence import NamagiriDB

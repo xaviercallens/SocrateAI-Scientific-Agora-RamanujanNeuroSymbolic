@@ -41,9 +41,9 @@ structure EtaQuotient where
 def modularWeight (eq : EtaQuotient) : ℚ :=
   (eq.factors.foldl (fun acc f => acc + (f.r : ℚ)) 0) / 2
 
-/-- Effective central charge of an η-quotient: c_eff = ∑ (r_d / d). -/
+/-- Effective central charge of an η-quotient at cusp 0: c_eff = -∑ (r_d / d). -/
 def cEff (eq : EtaQuotient) : ℚ :=
-  eq.factors.foldl (fun acc f => acc + (f.r : ℚ) / (f.d : ℚ)) 0
+  eq.factors.foldl (fun acc f => acc - (f.r : ℚ) / (f.d : ℚ)) 0
 
 /-- Ground state energy shift E₀ = -(1/24) · ∑ (d · r_d). -/
 def groundStateShift (eq : EtaQuotient) : ℚ :=
@@ -51,18 +51,15 @@ def groundStateShift (eq : EtaQuotient) : ℚ :=
 
 /-- The empty product (trivial eta quotient 1) has modular weight 0. -/
 theorem weight_empty : modularWeight ⟨[]⟩ = 0 := by
-  unfold modularWeight
-  rfl
+  simp [modularWeight]
 
 /-- The empty product has central charge 0. -/
 theorem cEff_empty : cEff ⟨[]⟩ = 0 := by
-  unfold cEff
-  rfl
+  simp [cEff]
 
 /-- The empty product has ground state energy shift 0. -/
 theorem groundStateShift_empty : groundStateShift ⟨[]⟩ = 0 := by
-  unfold groundStateShift
-  rfl
+  simp [groundStateShift]
 
 /-- Single factor modular weight identity: k(η(q^d)^r) = r / 2. -/
 theorem weight_single (d : ℕ) (r : ℤ) :
@@ -89,12 +86,13 @@ theorem weight_concat (eq1 eq2 : EtaQuotient) :
   ring
 
 theorem foldl_cEff_add (l : List EtaFactor) (init : ℚ) :
-    l.foldl (fun acc f => acc + (f.r : ℚ) / (f.d : ℚ)) init = init + l.foldl (fun acc f => acc + (f.r : ℚ) / (f.d : ℚ)) 0 := by
+    l.foldl (fun acc f => acc - (f.r : ℚ) / (f.d : ℚ)) init =
+      init + l.foldl (fun acc f => acc - (f.r : ℚ) / (f.d : ℚ)) 0 := by
   induction l generalizing init with
   | nil => simp
   | cons hd tl ih =>
     simp only [List.foldl_cons]
-    rw [ih (init + (hd.r : ℚ) / (hd.d : ℚ)), ih ((hd.r : ℚ) / (hd.d : ℚ))]
+    rw [ih (init - (hd.r : ℚ) / (hd.d : ℚ)), ih (0 - (hd.r : ℚ) / (hd.d : ℚ))]
     ring
 
 /-- Central charge product identity: central charges add additively under product concatenation. -/
@@ -132,6 +130,16 @@ theorem ramanujan_delta_weight :
 theorem ramanujan_delta_E0 :
     groundStateShift ⟨[⟨1, 24⟩]⟩ = -1 := by
   unfold groundStateShift
+  norm_num
+
+/-- Partition function `1/η(τ)` has cusp-0 effective central charge `c_eff = 1`. -/
+theorem partition_cEff : cEff ⟨[⟨1, -1⟩]⟩ = 1 := by
+  unfold cEff
+  norm_num
+
+/-- Ramanujan Delta function `η(τ)^24` has cusp-0 effective central charge `c_eff = -24`. -/
+theorem ramanujan_delta_cEff : cEff ⟨[⟨1, 24⟩]⟩ = -24 := by
+  unfold cEff
   norm_num
 
 end DualScale.Math.EtaQuotient

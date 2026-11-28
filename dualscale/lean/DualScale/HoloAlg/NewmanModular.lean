@@ -13,8 +13,8 @@ following Newman (1956, 1959) and Gordon-Hughes (1993).
    - Congruence 1: ∑ d * r_d ≡ 0 [ZMOD 24]
    - Congruence 2: ∑ (N/d) * r_d ≡ 0 [ZMOD 24]
 2. `CuspOrder`:
-   - Holomorphic vanishing order at cusp c/d:
-     ord_{c}(f) = (N / (24 * gcd(c, N/c))) * ∑_{d | N} (gcd(c, d)^2 * r_d / d)
+   - Holomorphic vanishing order at cusp a/c (`c | N`, Ono 2004 Theorem 1.65):
+     ord_{a/c}(f) = (N / (24 * gcd(c^2, N))) * ∑_{d | N} (gcd(c, d)^2 * r_d / d)
 3. Zero-Axiom Lean 4 verification theorems.
 -/
 

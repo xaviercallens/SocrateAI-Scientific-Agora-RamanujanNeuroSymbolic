@@ -27,24 +27,27 @@ The roadmap and automated formalization workflows are grounded in a persistent t
 | `rama_repo_artifacts` | **104** | Cosine (`hnsw:space`) | Core repository deliverables: `dualscale/refs/bib/dualscale.bib`, v3.2 LaTeX paper sections (`docs/v3_paper/sections/*.tex`), `docs/literature/REVUE_LITTERATURE_DETAILLEE.md`, `dualscale/certificates/campaign_v2_report.json`, `llm_lean_validation_report.json`, and incrementally refreshed Elenchus roadmap/ledger artifacts. |
 | **Total KB Footprint** | **6,706** | Persistent SQLite + HNSW | Full cross-collection semantic RAG via `.venv/bin/python src/literature/chroma_kb.py query "<q>" --collection all`. |
 
-### 1.3 Verified v3.2 Lean 4.33.1 Baseline & Live v3.3 Horizon 1 Elenchus Canon
+### 1.3 Verified v3.2 Baseline, Completed Horizon 1 (M1–M3), & Live Horizon 2 Exact Kernel Core
 
-Repository-wide zero-token preflight (`preflight_audit.py --summary`) and certificate cross-checks establish the verified v3.2 baseline plus the live Horizon 1 Milestone M1 Canon:
+Repository-wide zero-token preflight (`preflight_audit.py --summary`) and certificate cross-checks establish the verified v3.2 baseline, completed Horizon 1 Milestones M1–M3, and the live Horizon 2 Exact Kernel Core:
 
-1. **Core Tree Hygiene (`52` scanned `.lean` files, excluding `3,564` generated `verify_*.lean` artifacts and `.lake/`):**
+1. **Core Tree Hygiene (`66` scanned `.lean` files in preflight / `54` in strict `mathesis-gate`, excluding `verify_*.lean` artifacts and `.lake/`):**
    - Custom `axiom` declarations (Rule R1): **0**
    - `sorry` placeholders (Rule R2): **0**
-   - Reflexive `by rfl` tautologies / `Prop := True` vacuity / numeric type shadowing (Rule R3): **0**
-   - All deterministic CI gates passing (`mathesis_gate_self_test`, `mathesis_gate_strict`, `mathesis_gate_root`, `audit_lean_dualscale`, `audit_citations_v3`, `validate_refs`, `run_certificates`, `verify_qseries`, `pytest_plain`, `pytest_pythonpath`).
-2. **Live Standalone `Init`-Only Lean 4.33.1 Kernel Theorems (`591` live audited theorems across `3` gated modules: `275 + 63 + 253`):**
+   - Reflexive `by rfl` tautologies / `Prop := True` vacuity / numeric type shadowing / sign-inverted `c_eff` (Rule R3): **0**
+   - All 10 deterministic CI gates passing (`mathesis_gate_self_test`, `mathesis_gate_strict`, `mathesis_gate_root`, `audit_lean_dualscale`, `audit_citations_v3`, `validate_refs`, `run_certificates`, `verify_qseries`, `pytest_plain`, `pytest_pythonpath`), with `55 passed` in `pytest` and all 3 `preflight_audit.py` active tracks `False`.
+2. **Live Standalone `Init`-Only Lean 4.33.1 Kernel Theorems (`660` live audited theorems across `4` gated modules: `275 + 63 + 253 + 69`):**
    - [`dualscale/lean/DualScale/Discovery/CampaignV2Verified.lean`](../dualscale/lean/DualScale/Discovery/CampaignV2Verified.lean): **275 theorems** compiled directly with `lean` v4.33.1 and verified by `mathesis_gate.py` (`275/275` footprints strictly $\subseteq \{\texttt{propext}\}$), covering all **54 unique exact Dedekind $\eta$-quotients** (5 theorems each: $c_{\text{eff}}(0)$, modular weight $k$, ground-state shift $E_0$, Ono Theorem 1.64 congruences, and 12-term exact $q$-series) plus **5 finite-order $q^{15}$ Ramanujan `LHS = RHS` identities**.
    - [`dualscale/lean/DualScale/Discovery/AllNAndPropositionsVerified.lean`](../dualscale/lean/DualScale/Discovery/AllNAndPropositionsVerified.lean): **63 exported audited theorems** (`63/63` `#print axioms` footprints $\subseteq \{\texttt{propext}\}$, out of `195` total `theorem` declarations in the module), proving universal $\forall n \in \mathbb{N}$ quadratic-residue theta identities (`eq_d6899de389_all_n`, `eq_c23aa45585_all_n`), conditional Jacobi Triple Product lifts (`eq_d6899de389_eta_all_n_of_jtp`, `eq_c23aa45585_eta_all_n_of_jtp`), universal $\forall \text{len} \in \mathbb{N}$ unmerged Dedekind factorization identities (`eq_460927b577_all_len`, `eq_2847c49f95_all_len`), Sturm-bound conditional upgrade $B(\Gamma_0(12), 1) = 2 < 15$ with level-12 Nebentypus $\chi(d) = (-3/d)$ (`eq_0722eebfe8_all_n_conditional`), 8 universal `EtaQuot` closure laws (`onoMod24_closed_append`, `onoMod24_closed_invert`, etc.), universal integer `sym2_recurrence_int`, exact $\mathbb{Q}^+$ T-duality (`tDual_involutive_exact`, `tDual_symmetric_invariant_exact`, `tDual_fixed_point_iff`), 6 Deep Burn kernel invariants (`deepBurn_*`), and certified Tier X refutations (CFM gap $\frac{4}{9}\pi \neq 0$, M2 Alon–Boppana violations at $k \in \{3,4,6\}$ and $2k \in \{6,8,12\}$, $S_{12}$ Apéry $\zeta(3)$ mock residual `765005 ≠ 0`, and **14 OCR typos** `typo01_refuted_q2`–`typo14_refuted_q0`).
    - [`dualscale/lean/DualScale/Discovery/RamanujanElenchusCanon.lean`](../dualscale/lean/DualScale/Discovery/RamanujanElenchusCanon.lean): **253 live theorems** (`253/253` `#print axioms` footprints strictly $\subseteq \{\texttt{propext}\}$, including **20 explicit `neg_ctrl_*` kernel-proved falsifications**) compiled directly with `lean` v4.33.1 and verified by `mathesis_gate.py`, spanning 8 core Ramanujan domains and paired with [`tests/test_ramanujan_elenchus_canon.py`](../tests/test_ramanujan_elenchus_canon.py).
-3. **Mathlib-Oriented Production Library (`29` submodules under `DualScale.lean` + `NormNumVerified.lean`):**
-   - Because vendored `.lake/` Mathlib binaries are absent in the offline workspace, [`dualscale/lean/DualScale.lean`](../dualscale/lean/DualScale.lean) and its 29 imported modules (`NS/*`, `Physics/*`, `QSeries/*`, `Asymptotics/*`, `Geometry/*`, `K3Lock/*`, `Phase/*`, `CFM/*`, `SpectralGap/*`, `SusyBreaking/*`, `Discovery/Notebook1.lean`, `Discovery/Notebook3.lean`) are verified statically by `audit_lean.py` and `mathesis_gate.py --skip-footprints` with **0 axioms**, **0 sorry**, and **0 vacuity**.
-4. **v3.3 Horizon 1 Execution Status (`M1` Live; `M2`–`M3` Pending):**
-   - **Completed & Live (`M1`):** `dualscale/lean/DualScale/Discovery/RamanujanElenchusCanon.lean` (**253** positive & negative-control theorems, **20** `neg_ctrl_*`) and `tests/test_ramanujan_elenchus_canon.py` are implemented, compiled live, and passing `lean`, `mathesis_gate.py`, `audit_lean.py`, and `pytest`.
-   - **Pending Horizon 1 Deliverables (`M2`–`M3`):** Legacy stub remediation in `DualScale/QSeries/MockTheta.lean` and `ContinuedFraction.lean` (`M2`), plus Stage 5 emission of the Owner's Epistemic Ledger `dualscale/certificates/ramanujan_elenchus_audit_ledger.json` and incremental ChromaDB `rama_repo_artifacts` refresh (`M3`).
+   - [`dualscale/lean/DualScale/Discovery/RamanujanHorizon2Core.lean`](../dualscale/lean/DualScale/Discovery/RamanujanHorizon2Core.lean): **69 exported audited theorems** (`69/69` `#print axioms` footprints strictly $\subseteq \{\texttt{propext}\}$, out of `168` total `theorem` declarations, including **16 explicit `neg_ctrl_*` kernel-proved falsifications** across 14 Elenchus blocks) compiled directly with `lean` v4.33.1 and verified by `mathesis_gate.py`, covering 5 Horizon 2 & Lost Notebook pillars (Dyson Rank & Andrews–Garvan Crank mod 5/7/11; Universal Glaisher's Partition Theorem $\forall d \ge 2, \forall n$; Lost Notebook 5th/6th/7th-order Mock Theta Functions & Cubic Continued Fraction $C(q)$; General Level-$N$ Ono Theorem 1.64–1.65 Cusp-Order Algebra & all planned Horizon 2 negative controls; Chudnovsky 14/28-digit & Ramanujan Level-2 `882` $1/\pi$ series with universal $\forall k$ decay bounds), paired with [`tests/test_ramanujan_horizon2_core.py`](../tests/test_ramanujan_horizon2_core.py).
+3. **Mathlib-Oriented Production Library (`29` submodules under `DualScale.lean` + `HoloAlg/*` + `Math/EtaQuotient.lean` + `NormNumVerified.lean`):**
+   - Because vendored `.lake/` Mathlib binaries are absent in the offline workspace, [`dualscale/lean/DualScale.lean`](../dualscale/lean/DualScale.lean) and all Mathlib-importing modules (`NS/*`, `Physics/*`, `QSeries/*`, `HoloAlg/*`, `Math/*`, `Asymptotics/*`, `Geometry/*`, `K3Lock/*`, `Phase/*`, `CFM/*`, `SpectralGap/*`, `SusyBreaking/*`, `Discovery/Notebook1.lean`, `Discovery/Notebook3.lean`) are verified statically by `audit_lean.py` and `mathesis_gate.py --skip-footprints` with **0 axioms**, **0 sorry**, **0 vacuity**, and unified canonical cusp-0 `c_eff(0) = -∑ r_d / d` sign conventions.
+4. **Horizon 1 (`M1`–`M3`) & Horizon 2 Exact Kernel Core Execution Status:**
+   - **Completed & Live (`M1`):** `RamanujanElenchusCanon.lean` (**253** audited theorems, **20** `neg_ctrl_*`) + `tests/test_ramanujan_elenchus_canon.py` + `dualscale/certificates/ramanujan_elenchus_audit_ledger.json`.
+   - **Completed & Live (`M2`):** Replaced all legacy stubs and swapped OEIS annotations in `DualScale/QSeries/MockTheta.lean` (all 20 computable 3rd/5th/6th/7th-order mock theta generators + 8 `decide` theorems), added exact Euler–Wallis determinant engine to `DualScale/QSeries/ContinuedFraction.lean`, and remediated `DualScale/HoloAlg/*`, `DualScale/Math/EtaQuotient.lean`, `tools/monitor_rama.py`, `query_db.py`, `test_f1_wald_kerr.py`, and `dualscale/certificates/f1_wald_falsification_certificate.json` to uniform canonical `c_eff(0) = -∑ r_d / d` and Tier X falsification consistency.
+   - **Completed & Live (`M3`):** Dual CI profile in `.github/workflows/dualscale_ci.yml` (`offline-init-kernel` + opt-in `mathlib-full` `workflow_dispatch` with `.lake` caching), 48-entry BibTeX corpus at `docs/literature/corpus_44.bib` (44 arXiv manifest papers + 4 Andrews–Berndt *Lost Notebook* monographs), certificate validator & packaging sync (`run_certificates.py`, `build_publication_packages.py`), Owner's Epistemic Ledgers (`ramanujan_elenchus_audit_ledger.json` & `ramanujan_horizon2_audit_ledger.json`), and incremental ChromaDB `rama_repo_artifacts` refresh.
+   - **Completed & Live (Horizon 2 Exact Kernel Core):** `RamanujanHorizon2Core.lean` (**69** audited theorems, **16** `neg_ctrl_*`) + `tests/test_ramanujan_horizon2_core.py` + `dualscale/certificates/ramanujan_horizon2_audit_ledger.json` (total **660 live audited theorems** across 4 gated Discovery modules, all `⊆ {propext}`; Mathlib analytic discharge for M4–M6 remains ready for online `.lake/` execution).
 
 ### 1.4 Five-Tier Epistemic Calculus & Rules R1–R5
 
@@ -192,14 +195,15 @@ dualscale/lean/
 │   │   ├── CampaignV2Verified.lean                 # [Existing v3.2, Live Init-Only] 275 kernel theorems (54 eta-quots + 5 ids)
 │   │   ├── AllNAndPropositionsVerified.lean        # [Existing v3.2, Live Init-Only] 63 exported audited thms (195 total thms)
 │   │   ├── RamanujanElenchusCanon.lean             # [Horizon 1 M1 Live, Init-Only] 253 canon thms (incl. 20 neg_ctrl_*) across 8 domains
+│   │   ├── RamanujanHorizon2Core.lean              # [Horizon 2 Core Live, Init-Only] 69 audited thms (168 total, 16 neg_ctrl_*) across 5 pillars
 │   │   ├── Notebook1.lean                          # [Existing v3.2] NB1 Ch.II signed-index verification
 │   │   ├── Notebook3.lean                          # [Existing v3.2] NB3 vacuum signed-index verification
 │   │   └── NormNumVerified.lean                    # [Existing v3.2] Tier A+ exact-rational norm_num checks
 │   ├── QSeries/
 │   │   ├── Basic.lean                              # [Existing v3.2] TruncQSeries primitives
 │   │   ├── EtaQuotient.lean                        # [Existing v3.2] k, c_eff(0), cuspCEff, E_0, Ono 1.64 predicates
-│   │   ├── ContinuedFraction.lean                  # [Existing v3.2 -> Harden H1/H2] Euler-Wallis + RogersRamanujanIdentityHypothesis
-│   │   ├── MockTheta.lean                          # [Existing v3.2 -> Replace stubs H1] Exact 3rd/5th/6th/7th-order OEIS series
+│   │   ├── ContinuedFraction.lean                  # [M2 Completed] Euler-Wallis det + RogersRamanujanIdentityHypothesis
+│   │   ├── MockTheta.lean                          # [M2 Completed] Exact 20 3rd/5th/6th/7th-order OEIS generators + 8 decide thms
 │   │   └── ModularTransform.lean                   # [Existing v3.2 -> Discharge H2] DedekindEtaSTransform, InverseEtaSTransform
 │   ├── Asymptotics/
 │   │   ├── Rademacher.lean                         # [Existing v3.2 -> Discharge H3] RademacherFirstOrderHypothesis
@@ -308,9 +312,10 @@ Before diving into individual domains, two landmark Mathlib engineering lessons 
         (∏' m : ℕ, (1 - q ^ (5 * m + 1))⁻¹ * (1 - q ^ (5 * m + 4))⁻¹)
     ```
   - **Tier C (Horizon 4):** Unproved Kanade–Russell conjectured sum-product identities ([arXiv:1411.5346](https://arxiv.org/abs/1411.5346)) and Andrews–Gordon extensions conjectured in Warnaar–Zudilin ([arXiv:1001.1571](https://arxiv.org/abs/1001.1571)).
-- **Mandatory Elenchus Negative Controls:**
+- **Mandatory Elenchus Negative Controls (Live in `RamanujanElenchusCanon.lean` & `RamanujanHorizon2Core.lean`):**
   - `neg_ctrl_rr_G_ne_H` *(Live in Canon)*: `(rrGList 16).getD 1 0 = 1 ∧ (rrHList 16).getD 1 0 = 0 ∧ rrGList 16 ≠ rrHList 16`, refuting any collapse of the two Rogers–Ramanujan series.
-  - `neg_ctrl_rr_wrong_modulus_residues` **`[Planned Horizon 2 target]`**: replacing residues $\pm 1 \pmod 5$ with $\{1, 2\} \pmod 5$ breaks the $G(q)$ product expansion at $q^2$.
+  - `neg_ctrl_rr_wrong_modulus_residues` *(Live in Horizon 2 Core)*: replacing residues $\pm 1 \pmod 5$ with $\{1, 2\} \pmod 5$ breaks the $G(q)$ product expansion at $q^2$.
+  - `neg_ctrl_glaisher_d1_degenerate` & `neg_ctrl_glaisher_d2_ne_d3` *(Live in Horizon 2 Core)*: prove degenerate $d=1$ collapse and $d=2 \neq d=3$ separation for universal Glaisher's Partition Theorem (`glaisher_partition_theorem_all_d_all_n`).
 
 ---
 
@@ -550,9 +555,9 @@ Before diving into individual domains, two landmark Mathlib engineering lessons 
             mellin (fun x => ∑' k : ℕ, φ k * (-x) ^ k / k !) s = Complex.Gamma s * φ (-s)
       ```
   - **Tier L / Tier C:** `DedekindEtaSTransform` (Tier L until Horizon 2 M4 Poisson-summation proof); `SaddlePointLogAsymptotic` (Tier C conditional predicate on arbitrary `EtaQuot` unless cusp-0 dominance and positivity hold).
-- **Mandatory Elenchus Negative Controls (Planned Horizon 2–3 Targets Grounded in Existing v3.2 Notes):**
-  - `neg_ctrl_saddlepoint_pentagonal_negative_ceff` **`[Planned Horizon 2 target]`**: formalizes the counter-example in `SaddlePoint.lean` lines 48–49 (`⟨[(1, 1)]⟩`, `pentagonal_ceff` in `EtaQuotient.lean` proving `cEff = -1 < 0` with oscillating $a_n \in \{-1, 0, 1\}$), violating `SaddlePointLogAsymptotic`.
-  - `neg_ctrl_saddlepoint_even_dilation_zero_odd_coeffs` **`[Planned Horizon 2 target]`**: formalizes the counter-example in `SaddlePoint.lean` line 50 (`⟨[(2, -1)]⟩` has `cEff = 1/2 > 0` yet `a_{2m+1} = 0` for all odd $n$), refuting the false claim that `cEff eq > 0` alone implies eventual positivity or Cardy log-asymptotics!
+- **Mandatory Elenchus Negative Controls (Live in `RamanujanHorizon2Core.lean` + Planned Horizon 3 Target):**
+  - `neg_ctrl_saddlepoint_pentagonal_negative_ceff` *(Live in Horizon 2 Core)*: formalizes the counter-example in `SaddlePoint.lean` lines 48–49 (`⟨[(1, 1)]⟩`, proving `cEff = -1 < 0` with sign-oscillating Euler pentagonal coefficients), violating `SaddlePointLogAsymptotic`.
+  - `neg_ctrl_saddlepoint_even_dilation_zero_odd_coeffs` *(Live in Horizon 2 Core)*: formalizes the counter-example in `SaddlePoint.lean` line 50 (`⟨[(2, -1)]⟩` has `cEff = 1/2 > 0` yet proves **universally** `∀ m : Nat`, `fpsInv (dilateFPS 2 baseEtaFPS) (2 * m + 1) = 0`), refuting the false claim that `cEff eq > 0` alone implies eventual positivity or Cardy log-asymptotics!
   - `neg_ctrl_master_theorem_nondecay_fails` **`[Planned Horizon 3 target]`**: $\phi(k) = k!$ satisfies formal series growth on $\mathbb{N}$ only for $|x|<1$ and breaks Mellin convergence on $(0,\infty)$, demonstrating why Hardy's strip-growth hypothesis in `ramanujan_master_theorem` cannot be omitted.
 
 ---
@@ -593,7 +598,7 @@ Before diving into individual domains, two landmark Mathlib engineering lessons 
 - **Mandatory Elenchus Negative Controls (Existing v3.2 Live + Planned Horizon 2 Wrapper):**
   - *Existing v3.2 live:* `m2_alon_boppana_fail_p2_k3`, `m2_alon_boppana_fail_p3_k4`, `m2_alon_boppana_fail_p5_k6`, and actual-regularity `2k ∈ {6,8,12}` refutations (`m2_alon_boppana_fail_actual_reg_p2`, `m2_alon_boppana_fail_actual_reg_p3`, `m2_alon_boppana_fail_actual_reg_p5` in `AllNAndPropositionsVerified.lean` lines 2543–2559; `SpectralGap/Basic.lean` `m2_triad_not_ramanujan_*`), proving tested circulants are **not** Ramanujan graphs.
   - *Existing v3.2 live:* `cfm_constant_ne_elliptic`, `cfm_elliptic_gap_exact`, `cfm_elliptic_gap_nonzero` (`AllNAndPropositionsVerified.lean` lines 2538–2540) & `cfm_elliptic_angle_refuted` (`CFM/Basic.lean`: `4/3 * π ≠ 16/9 * π`, gap `4/9 * π ≠ 0`).
-  - *Existing v3.2 live + planned wrapper:* `discovery_cusp0_ceff_negative` in `Notebook1.lean` (`-25/72 < 0`) and `Notebook3.lean` (`-119/330 < 0`), refuting legacy positive-unitary BPS claims for signed indices (alongside `deepBurn_ceff_cusp0` and `entropy_sen_kerr_comparison.json` Tier X quarantine; `neg_ctrl_nb1_nb3_cusp0_negative_ceff` **`[Planned Horizon 2 wrapper]`**).
+  - *Live in `RamanujanHorizon2Core.lean` & v3.2:* `neg_ctrl_nb1_nb3_cusp0_negative_ceff` (proving `nb1_ch2` cusp-0 $c_{\text{eff}} = -25/72 < 0$, `nb3` cusp-0 $c_{\text{eff}} = -119/330 < 0$ vs cusp-3 $+109/330 > 0$, and `deepBurn` cusp-0 $c_{\text{eff}} = -823/2310 < 0$), matching `discovery_cusp0_ceff_negative` in `Notebook1.lean`/`Notebook3.lean`, `F1Falsification.lean`, `ArnoldHydrodynamics.lean`, `VertexOperatorAlgebra.lean`, `f1_wald_falsification_certificate.json`, and `entropy_sen_kerr_comparison.json` Tier X quarantine.
 
 ---
 
@@ -603,8 +608,8 @@ Before diving into individual domains, two landmark Mathlib engineering lessons 
 
 | Horizon | Release Target | Core Mathematical & Engineering Scope | Live Kernel Milestone Goal |
 |---|---|---|---|
-| **Horizon 1** | **v3.3 (M1 LIVE; M2–M3 PENDING)** | Standalone `Init`-only Elenchus Canon (**M1 complete**), Legacy Stub Hardening (M2), Audit Ledger (M3) | **591 live audited theorems** (338 v3.2 baseline + **253** Canon theorems, incl. **20 `neg_ctrl_*`**) across 3 gated modules (`allow=propext`) |
-| **Horizon 2** | **v4.0** | Mathlib 4 Modular Forms (`ℍ`, Dedekind $\eta$, Ono 1.64–1.65, Sturm) & Analytic $q$-Series (JTP, Euler, Rogers–Ramanujan) | Discharge `SturmBoundHolomorphicModularEq12`, `DedekindEtaSTransform`, `RogersRamanujanIdentityHypothesis`, and JTP Tier L hypotheses to Tier A |
+| **Horizon 1** | **v3.3 (`M1`–`M3` COMPLETED)** | Standalone `Init`-only Elenchus Canon (**M1**), Legacy Stub & Sign Remediation (**M2**), Dual CI / 44-Paper BibTeX / Audit Ledgers (**M3**) | **591 live audited theorems** across 3 gated modules (`allow=propext`) + 0 stubs / 0 sign inversions / 48-entry `corpus_44.bib` |
+| **Horizon 2** | **v4.0 (`Exact Kernel Core LIVE`; Mathlib `M4`–`M6` Ready for Online `.lake/`)** | **Live `RamanujanHorizon2Core.lean`** (Dyson Rank/Crank mod 5/7/11, Universal Glaisher $\forall d \ge 2$, Lost Notebook 5th/6th/7th Mock Thetas & Cubic CF, General Level-$N$ Ono 1.64–1.65, Chudnovsky & Level-2 $1/\pi$) + Mathlib 4 Analytic Modular Forms (`ℍ`, $\eta$, Sturm, JTP, RR) | **660 live audited theorems** (`275 + 63 + 253 + 69`, incl. **36 `neg_ctrl_*`** across Canon + H2 Core) across **4 gated modules** (`allow=propext`); online `.lake/` discharges Tier L hypotheses |
 | **Horizon 3** | **v4.5** | Zwegers Harmonic Maass Forms, Dyson Rank / Crank, Pribitkin–Williams Circle Method, $1/\pi$ Guillera, Hecke $\Delta$ / mod 691, HCN/Robin | Discharge `RademacherFirstOrderHypothesis` and prove Zwegers weight-1/2 Maass completions in Mathlib |
 | **Horizon 4** | **v5.0** | Quantum Modular Forms & Resurgence, Kanade–Russell & Hall–Littlewood, Differential $\operatorname{Sym}^2(L_2)$, Moonshine, Neuro-Symbolic Lean Tactics | Full research-frontier coverage across all 10 domains & 44 manifest papers |
 
@@ -620,19 +625,21 @@ Before diving into individual domains, two landmark Mathlib engineering lessons 
   - *Model Routing:* T2 `pro` (Stages 1–3, 5); Layer 0 (`lean`, `mathesis_gate.py`, `pytest`).
   - *Exit Gate:* `253/253` `#print axioms` $\subseteq \{\texttt{propext}\}$ (`591/591` across all 3 gated Discovery modules), `0` sorry/axiom/vacuity, and 100% Python cross-consistency & Rule R4 manifest pass.
 
-- **Milestone M2 `[PENDING]` — Legacy Stub Remediation & `DualScale` Type Bridges:**
-  - *Deliverables:* Updated `DualScale/QSeries/MockTheta.lean`, `DualScale/QSeries/ContinuedFraction.lean`, and `EtaQuot` bridge lemmas.
-  - *Scope:* Replace swapped OEIS annotations (`A053251`/`A053250`) and `[1, 1, 1, ...]` stubs in `MockTheta.lean` with exact `qPochList`/`polyInv` generators matching `src/math_engine/exact_qseries.py`; bridge `DualScale.QSeries.EtaQuotient.EtaQuot` with `DualScale.AllNPropositions.EtaQuot` and `DualScale.RamanujanElenchusCanon.EtaQuot`; and audit `ContinuedFraction.lean` against M1's Euler–Wallis `FPS` primitives.
-  - *Model Routing:* T2 `pro` spec $\to$ T1 `flash` implementation $\to$ T2 audit.
-  - *Exit Gate:* `audit_lean.py` + `mathesis_gate.py` clean; zero stub approximations remaining in `MockTheta.lean`.
+- **Milestone M2 `[COMPLETED / LIVE]` — Legacy Stub Remediation, Sign Consistency, & `DualScale` Hardening:**
+  - *Deliverables:* Remediated `DualScale/QSeries/MockTheta.lean`, `DualScale/QSeries/ContinuedFraction.lean`, `DualScale/HoloAlg/*.lean`, `DualScale/Math/EtaQuotient.lean`, `tools/monitor_rama.py`, `query_db.py`, `test_f1_wald_kerr.py`, and `dualscale/certificates/f1_wald_falsification_certificate.json`.
+  - *Scope:* Fixed swapped OEIS annotations (`phi_q = A053250`, `psi_q = A053251`) and replaced all stub lists in `MockTheta.lean` with exact computable generators for all 20 3rd-, 5th-, 6th-, and 7th-order mock theta functions + 8 `decide` theorems; added exact `euler_wallis_det_int_all_k` to `ContinuedFraction.lean`; unified `c_eff(0) = -∑ r_d / d` across `HoloAlg/*`, `Math/EtaQuotient.lean`, `monitor_rama.py`, `query_db.py`, and `test_f1_wald_kerr.py` (refuting legacy positive Deep Burn Kerr/VOA claims as Tier X `-823/2310 < 0`); removed all bare `:= by rfl` tautologies in `Operators.lean`/`Math/EtaQuotient.lean`; fixed broken `Act1_TDuality.lean`/`Act3_Resolution.lean` references and Ono 1.65 cusp-order docstring in `NewmanModular.lean`.
+  - *Exit Gate:* `audit_lean.py` (49 files), `mathesis_gate.py --skip-footprints` (54 files), `run_certificates.py`, `pytest` (55 passed), and `preflight_audit.py` (`axioms=0`, `sorry=0`, `rfl=0`, all 10 CLI gates `True`) clean.
 
-- **Milestone M3 `[PENDING — Stage 5 Execution]` — Owner's Epistemic Ledger, ChromaDB Indexing, & Dual CI Lake Profile:**
-  - *Deliverables:* `dualscale/certificates/ramanujan_elenchus_audit_ledger.json`, ChromaDB `rama_repo_artifacts` refresh, and dual-profile CI (`offline-init-kernel` vs. `mathlib-full` when `.lake/` is provisioned).
-  - *Scope:* Automated Stage 5 ledger emission linking every domain's positive theorems, negative controls, Tier A/B/L/C/X verdicts, and Stage 4 return codes; incremental `chroma_kb.py ingest --no-primary`.
-  - *Model Routing:* Layer 0 scripts + T0 `flash_lite` CI/packaging wiring + T2 `pro` Stage 5 blind auditor.
-  - *Exit Gate:* Ledger `approved == true`, `preflight_audit.py --summary` green, `chroma_kb.py stats` reflects indexed roadmap and ledger.
+- **Milestone M3 `[COMPLETED / LIVE]` — Owner's Epistemic Ledgers, 44-Paper Corpus BibTeX, ChromaDB Indexing, & Dual CI Lake Profile:**
+  - *Deliverables:* `dualscale/certificates/ramanujan_elenchus_audit_ledger.json`, `dualscale/certificates/ramanujan_horizon2_audit_ledger.json`, `docs/literature/corpus_44.bib` (48 entries: all 44 arXiv manifest papers + 4 Andrews–Berndt *Lost Notebook* books), `.github/workflows/dualscale_ci.yml` (`elenchus/**` triggers + opt-in `mathlib-full` `workflow_dispatch` with `.lake` cache), synced `dualscale/ci/run_certificates.py` & `tools/build_publication_packages.py`, and incremental ChromaDB `rama_repo_artifacts` refresh.
+  - *Exit Gate:* Both ledgers `approved == true`, `run_certificates.py` & `audit_citations.py` clean (0 warnings), `preflight_audit.py --summary` green, `chroma_kb.py stats` reflects indexed roadmap and ledgers.
 
-#### Horizon 2 — Mathlib 4 Analytic Modular Forms & $q$-Series Core (v4.0)
+#### Horizon 2 — Exact Kernel Core (LIVE) & Mathlib 4 Analytic Modular Forms / $q$-Series (v4.0)
+
+- **Horizon 2 Exact Kernel Core `[COMPLETED / LIVE]` — `RamanujanHorizon2Core.lean` & Pytest Harness:**
+  - *Deliverables:* [`dualscale/lean/DualScale/Discovery/RamanujanHorizon2Core.lean`](../dualscale/lean/DualScale/Discovery/RamanujanHorizon2Core.lean) (`MATHESIS-GATE: env=none`, `allow=propext`), [`tests/test_ramanujan_horizon2_core.py`](../tests/test_ramanujan_horizon2_core.py), and [`dualscale/certificates/ramanujan_horizon2_audit_ledger.json`](../dualscale/certificates/ramanujan_horizon2_audit_ledger.json).
+  - *Scope:* **69 live audited theorems** (`69/69` `#print axioms` $\subseteq \{\texttt{propext}\}$, out of `168` total declarations, including **16 explicit `neg_ctrl_*` falsifications** across 14 blocks) covering: (1) Dyson Rank & Andrews–Garvan Crank mod 5/7/11 (`p(4), p(5), p(6), p(9), p(12), p(14)`) with `neg_ctrl_dyson_rank_fails_mod11`; (2) Universal Glaisher's Partition Theorem `∀ d ≥ 2, ∀ n` (`glaisher_partition_theorem_all_d_all_n`); (3) Lost Notebook 5th-, 6th-, & 7th-order Mock Theta Functions (`χ_0 = 2F_0 - φ_0(-q)`, `qχ_1 = 2qF_1 + φ_1(-q)`, `qρ_6 - qλ_6(-q) = ψ_6(q^2)`) & Cubic Continued Fraction $C(q)$ (`cubic_cf_convergent_diff_vanishes_all_k`, exact $\eta(\tau)\eta(6\tau)^3/(\eta(2\tau)\eta(3\tau)^3)$ match); (4) General Level-$N$ Ono Theorem 1.64–1.65 Cusp-Order Algebra (`∀ a b N c`) with Level $N \in \{1,2,4,6,12\}$ & all 4 planned Roadmap negative controls; (5) Chudnovsky (1988) 14/28-digit & Ramanujan Level-2 (`882`) 5/11/17-digit exact brackets + universal $\forall k$ geometric convergence bounds (`< 2×10^{-14}` for $k \ge 0$, `< 10^{-14}` for $k \ge 1$, `< 10^{-5}` for Level-2).
+  - *Exit Gate:* `660/660` live audited Discovery theorems across all 4 gated modules (`275 + 63 + 253 + 69`, all $\subseteq \{\texttt{propext}\}$), Stage 5 Blind Elenchus Audit `APPROVED` (`defects_found: []`), `55 passed` in `pytest`.
 
 - **Milestone M4 — Mathlib `UpperHalfPlane` Dedekind $\eta(\tau)$ & Modular Transformation Law:**
   - *Target Modules:* `RamanujanLean/Modular/DedekindEta.lean`, `RamanujanLean/QSeries/FPSBridge.lean`.
@@ -752,17 +759,18 @@ Stages executed automatically:
 # 1. Verify mathesis-gate's own 17 internal negative controls (must always pass first)
 python3 tools/mathesis-gate/mathesis_gate.py --self-test
 
-# 2. Live Lean 4.33.1 kernel compilation & #print axioms footprint check on Discovery modules
+# 2. Live Lean 4.33.1 kernel compilation & #print axioms footprint check on ALL 4 Discovery modules
 #    (CampaignV2Verified.lean [275], AllNAndPropositionsVerified.lean [63 audited / 195 total],
-#     and RamanujanElenchusCanon.lean [253, incl. 20 neg_ctrl_*] = 591 live audited theorems)
+#     RamanujanElenchusCanon.lean [253, incl. 20 neg_ctrl_*], and
+#     RamanujanHorizon2Core.lean [69 audited / 168 total, incl. 16 neg_ctrl_*] = 660 live audited theorems)
 python3 tools/mathesis-gate/mathesis_gate.py dualscale/lean/DualScale/Discovery \
   --exclude verify_ --exclude NormNumVerified --exclude Notebook
 
-# 3. Direct standalone Lean 4.33.1 check on a single Init-only canon module
+# 3. Direct standalone Lean 4.33.1 checks on individual Init-only kernel modules
 lean dualscale/lean/DualScale/Discovery/AllNAndPropositionsVerified.lean
-# Direct standalone Lean 4.33.1 check on live M1 Canon module (253 theorems, 20 neg_ctrl_*):
 lean dualscale/lean/DualScale/Discovery/RamanujanElenchusCanon.lean
-python3 tools/mathesis-gate/mathesis_gate.py dualscale/lean/DualScale/Discovery/RamanujanElenchusCanon.lean
+lean dualscale/lean/DualScale/Discovery/RamanujanHorizon2Core.lean
+python3 tools/mathesis-gate/mathesis_gate.py dualscale/lean/DualScale/Discovery/RamanujanHorizon2Core.lean
 
 # 4. Strict static R1-R3 scan across all Mathlib-importing modules (offline .lake/ absent)
 python3 dualscale/ci/audit_lean.py --root dualscale/lean/DualScale
@@ -813,7 +821,7 @@ PY
 
 > **arXiv Compliance Notice:** All 44 preprints in the curated `ramanujan_literature_v1` manifest (`docs/literature/corpus_manifest.json`) were retrieved via the `literature-search-arxiv` skill in compliance with the arXiv API Terms of Use ([https://info.arxiv.org/help/api/index.html](https://info.arxiv.org/help/api/index.html)), as recorded in [`.licenses/literature_search_arxiv_LICENSE.txt`](../.licenses/literature_search_arxiv_LICENSE.txt). Please inspect the individual copyright/license terms on each paper's arXiv abstract page prior to any external redistribution.
 >
-> **Rule R4 BibTeX Sync Status:** All 44 Roadmap arXiv IDs and all 10 Canon arXiv IDs (`RamanujanElenchusCanon.lean` lines 15–21) match `docs/literature/corpus_manifest.json` verbatim. Currently 20 of the 44 manifest IDs (and 1 of the 10 Canon IDs: Zwegers `0807.4834`) are entries in `dualscale/refs/bib/dualscale.bib`; the remaining 24 manifest IDs (9 Canon IDs) are verified in `docs/literature/corpus_manifest.json` and tracked as pending BibTeX sync.
+> **Rule R4 BibTeX Sync Status (COMPLETED):** All 44 Roadmap arXiv IDs plus the 4 Andrews & Berndt *Ramanujan's Lost Notebook* Parts I–IV monographs are synchronized verbatim in [`docs/literature/corpus_44.bib`](../docs/literature/corpus_44.bib) (**48 BibTeX entries**), while `dualscale/refs/bib/dualscale.bib` (35 entries) remains cleanly scoped to `docs/v3_paper` with **0** unused-citation warnings under `audit_citations.py`.
 
 ### 6.2 Complete 44-Paper Curated arXiv Manifest (`ramanujan_literature_v1`)
 

@@ -115,8 +115,11 @@ def main() -> None:
     lean_src = REPO_ROOT / "dualscale" / "lean" / "DualScale" / "Discovery" / "CampaignV2Verified.lean"
     all_n_lean_src = REPO_ROOT / "dualscale" / "lean" / "DualScale" / "Discovery" / "AllNAndPropositionsVerified.lean"
     elenchus_lean_src = REPO_ROOT / "dualscale" / "lean" / "DualScale" / "Discovery" / "RamanujanElenchusCanon.lean"
+    horizon2_lean_src = REPO_ROOT / "dualscale" / "lean" / "DualScale" / "Discovery" / "RamanujanHorizon2Core.lean"
     elenchus_roadmap_src = REPO_ROOT / "docs" / "RAMANUJAN_LEAN4_ELENCHUS_ROADMAP.md"
     elenchus_ledger_src = REPO_ROOT / "dualscale" / "certificates" / "ramanujan_elenchus_audit_ledger.json"
+    horizon2_ledger_src = REPO_ROOT / "dualscale" / "certificates" / "ramanujan_horizon2_audit_ledger.json"
+    corpus_bib_src = REPO_ROOT / "docs" / "literature" / "corpus_44.bib"
     report_src = REPO_ROOT / "dualscale" / "certificates" / "campaign_v2_report.json"
     validation_report_src = REPO_ROOT / "dualscale" / "certificates" / "llm_lean_validation_report.json"
     oeis_src = REPO_ROOT / "docs" / "oeis_submission" / "oeis_batch.txt"
@@ -128,12 +131,14 @@ def main() -> None:
     n_campaign_thms = count_print_axioms(lean_src)
     n_all_n_thms = count_print_axioms(all_n_lean_src)
     n_elenchus_thms = count_print_axioms(elenchus_lean_src) if elenchus_lean_src.is_file() else 0
+    n_horizon2_thms = count_print_axioms(horizon2_lean_src) if horizon2_lean_src.is_file() else 0
     n_total_thms = n_campaign_thms + n_all_n_thms
-    n_grand_total_thms = n_total_thms + n_elenchus_thms
+    n_grand_total_thms = n_total_thms + n_elenchus_thms + n_horizon2_thms
     print(
         f"Live Lean 4 kernel theorems (#print axioms): "
         f"CampaignV2Verified={n_campaign_thms}, AllNAndPropositionsVerified={n_all_n_thms}, "
-        f"RamanujanElenchusCanon={n_elenchus_thms}, grand_total={n_grand_total_thms}"
+        f"RamanujanElenchusCanon={n_elenchus_thms}, RamanujanHorizon2Core={n_horizon2_thms}, "
+        f"grand_total={n_grand_total_thms}"
     )
 
     # 1. Compile docs/v3_paper/main.pdf
@@ -245,7 +250,30 @@ def main() -> None:
             elenchus_ledger_src,
             "Independent Blind Elenchus Auditor Owner's Epistemic Ledger (APPROVED)",
         ))
+    if horizon2_lean_src.is_file():
+        packaged_files.append((
+            "RamanujanHorizon2Core.lean",
+            horizon2_lean_src,
+            f"Standalone zero-custom-axiom Lean 4.33.1 Horizon-2 Core module ({n_horizon2_thms} theorems)",
+        ))
+    if horizon2_ledger_src.is_file():
+        packaged_files.append((
+            "ramanujan_horizon2_audit_ledger.json",
+            horizon2_ledger_src,
+            "Horizon-2 Core Elenchus Audit Ledger (APPROVED)",
+        ))
+    if corpus_bib_src.is_file():
+        packaged_files.append((
+            "corpus_44.bib",
+            corpus_bib_src,
+            "Curated 48-entry BibTeX catalog (44 arXiv literature papers + Andrews-Berndt Lost Notebook Parts I-IV)",
+        ))
 
+    horizon2_manifest_note = (
+        f", `RamanujanHorizon2Core.lean`: `{n_horizon2_thms}`"
+        if horizon2_lean_src.is_file()
+        else ""
+    )
     manifest_lines = [
         "# Final Release Package Manifest (Campaign v2 / Wave 4 / v3.3 Elenchus Canon)",
         "",
@@ -254,7 +282,7 @@ def main() -> None:
         f"- **Total structured identities (`namagiri.db`):** `{report['discoveries_total']}` (`Tier A: {report['discoveries_by_tier'].get('A', 0)}`, `Tier B: {report['discoveries_by_tier'].get('B', 0)}`, `Tier C: {report['discoveries_by_tier'].get('C', 0)}`)",
         f"- **Unique Lean 4 zero-axiom Dedekind eta-quotients:** `{report['unique_exact_eta_quotients']}`",
         f"- **Finite-order verified Ramanujan `LHS = RHS` identities:** `{len(report['verified_ramanujan_identities'])}` (order $q^{{15}}$ in Lean 4, $q^{{29}}$ in Python; 4 upgraded to universal $\\forall n$ / $\\forall\\text{{len}}$ and 1 Sturm-conditional in `AllNAndPropositionsVerified.lean`)",
-        f"- **Total live Lean 4.33.1 kernel theorems:** `{n_grand_total_thms}` (`CampaignV2Verified.lean`: `{n_campaign_thms}`, `AllNAndPropositionsVerified.lean`: `{n_all_n_thms}`, `RamanujanElenchusCanon.lean`: `{n_elenchus_thms}`, `mathesis-gate` footprints $\\subseteq \\{{\\texttt{{propext}}\\}}$)",
+        f"- **Total live Lean 4.33.1 kernel theorems:** `{n_grand_total_thms}` (`CampaignV2Verified.lean`: `{n_campaign_thms}`, `AllNAndPropositionsVerified.lean`: `{n_all_n_thms}`, `RamanujanElenchusCanon.lean`: `{n_elenchus_thms}`{horizon2_manifest_note}, `mathesis-gate` footprints $\\subseteq \\{{\\texttt{{propext}}\\}}$)",
         f"- **OCR-corrupted equations refuted automatically:** `{report['refuted_ocr_typos_count']}`",
         "",
         "## Packaged Deliverables & SHA-256 Checksums",

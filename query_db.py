@@ -53,7 +53,7 @@ def parse_state_spectrum(exp_str: Optional[str]) -> Tuple[Dict[int, int], float,
         exps = json.loads(exp_str)
         d_exps = {int(k): int(v) for k, v in exps.items()}
         k_weight = 0.5 * sum(d_exps.values())
-        c_eff = sum(v / d for d, v in d_exps.items())
+        c_eff = -sum(v / d for d, v in d_exps.items())
         return d_exps, k_weight, c_eff
     except Exception:
         return {}, 0.0, 0.0
@@ -74,7 +74,7 @@ def format_dirac_state(exps: Dict[int, int], q_shift: int = 0, k_weight: Optiona
     if k_weight is None:
         k_weight = 0.5 * sum(exps.values())
     if c_eff is None:
-        c_eff = sum(r / d for d, r in exps.items())
+        c_eff = -sum(r / d for d, r in exps.items())
 
     shift_str = f"q^({q_shift}/24) * " if q_shift != 0 else ""
     return f"{shift_str}|Ω_({inner_str})⟩ [Ŵ = {k_weight:g}, Ĉ = {c_eff:.4f}]"
@@ -282,24 +282,24 @@ list_discoveries = list_discoveries_advanced
 
 
 def show_kerr_candidate():
-    print_header("ASTROPHYSICAL KERR CANDIDATE (Deep Burn k = -91.5)")
+    print_header("DEEP BURN CANDIDATE (k = -91.5) — TIER X KERR/VOA FALSIFICATION")
     print(" 🌌 Physical Provenance:")
     print("   • Candidate Vector : |Ω_(r₁=24, r₂=23, r₃=-14, r₄=-24, r₅=-24, r₆=-24, r₇=-24, r₈=-24, r₉=-24, r₁₀=-24, r₁₁=-24, r₁₂=-24)⟩")
-    print("   • Projection ⟨τ|Ω⟩ : q^(823/24) η(τ)²⁴ η(2τ)²³ η(3τ)⁻¹⁴ ∏_{d=4}^{12} η(dτ)⁻²⁴")
+    print("   • Projection ⟨τ|Ω⟩ : q^(-425/6) η(τ)²⁴ η(2τ)²³ η(3τ)⁻¹⁴ ∏_{d=4}^{12} η(dτ)⁻²⁴")
     print("   • Modular Weight Ŵ : k = -91.5  (Extreme Supersymmetry Breaking)")
-    print("   • Central Charge Ĉ : c_eff = 823/2310 ≈ 0.356277")
-    print("   • Arnold Casimir E : E = (π / 12) * c_eff ≈ 0.093273 > 0  (Unitary Fluid Dissipation)")
+    print("   • Cusp-0 Charge Ĉ  : c_eff(0) = -∑ r_d / d = -823/2310 ≈ -0.356277 < 0 (Non-Unitary)")
+    print("   • Dominant Cusp c=3: max_cusp c_eff = 81859/6930 ≈ 11.812266 (Alternating-Sign Index)")
+    print("   • Arnold Casimir E : E = (π / 12) * c_eff(0) = (-823/27720) * π ≈ -0.093273 < 0")
     print("-" * 80)
-    print(" 🔬 Confrontation with 4D Kerr Metric (Test F1):")
+    print(" 🔬 Confrontation with 4D Kerr Metric (Test F1 — Tier X Refutation):")
     print("   • Macroscopic Kerr Central Charge (Sen 2012) : c_eff_Kerr = 3.0")
-    print("   • Sen 1-Loop Logarithmic Quantum Correction  : γ_Sen = -1.5 ln(n)")
-    print("   • Exact Asymptotic Entropy Suppression Ratio : √(c_eff_DB / 3) = √(823 / 6930) = 34.4614%")
-    print("   • Frozen Non-BPS Target Degrees of Freedom   : 88.1241%")
+    print("   • Exact Cusp-0 Ratio c_eff(0) / c_eff_Kerr   : -823/6930 ≈ -0.118759 < 0")
     print("-" * 80)
-    print(" 📜 Epistemic & Formal Verification Verdict:")
-    print("   • Lean 4 Machine Check : VERIFIED (DualScale.HoloAlg.F1Falsification & VertexOperatorAlgebra)")
-    print("   • Isolated 4D Kerr Vac : FALSIFIED (34.46% suppression ≠ 100% macroscopic entropy)")
-    print("   • Sub-CFT Immersion    : CONFIRMED (Chiral sub-algebra W_eff ⊂ V_Kerr under non-BPS flux)")
+    print(" 📜 Epistemic & Formal Verification Verdict (Tier X):")
+    print("   • Lean 4 Machine Check : VERIFIED FALSIFICATION (DualScale.HoloAlg.{F1Falsification,ArnoldHydrodynamics,VertexOperatorAlgebra})")
+    print("   • Isolated 4D Kerr Vac : FALSIFIED (c_eff(0) = -823/2310 < 0, non-unitary signed index)")
+    print("   • Sub-CFT Immersion    : FALSIFIED (¬ deep_burn_voa.is_unitary; real Cardy entropy undefined at cusp 0)")
+    print("   • Arnold Hydrodynamics : FALSIFIED (Casimir enstrophy (-823/27720)π < 0; violates E > 0)")
     print("=" * 80)
 
 

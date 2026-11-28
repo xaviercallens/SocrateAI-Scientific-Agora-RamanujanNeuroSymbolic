@@ -1,17 +1,18 @@
 -- DualScale/HoloAlg/F1Falsification.lean
 /-!
-# F1 Wald Entropy & Kerr Asymptotics Formalization
-=================================================
+# F1 Wald Entropy & Kerr Asymptotics Formalization (Tier X Falsification Record)
+================================================================================
 
-Formalizes the exact Cardy microstate scaling and the asymptotic 
-entropy suppression factor for the k = -91.5 Deep Burn candidate 
-confronted with the 4D extremal Kerr metric.
+Formalizes the exact Cardy microstate ratio for the `k = -91.5` Deep Burn
+candidate confronted with the 4D extremal Kerr metric (`c_eff_kerr = 3`).
 
-## Mathematical Results:
-1. `c_eff_deep_burn` = 823 / 2310
-2. `c_eff_kerr` = 3
-3. `cardy_ratio_squared` = (823 / 2310) / 3 = 823 / 6930 ≈ 0.118759
-4. `asymptotic_suppression` = √(823 / 6930) ≈ 0.344614 (34.46%)
+## Mathematical Results (Corrected Cusp-0 Sign):
+1. `c_eff_deep_burn` = `-823 / 2310`
+2. `c_eff_kerr` = `3`
+3. `entropy_ratio_squared deep_burn_voa` = `(-823 / 2310) / 3 = -823 / 6930 < 0`
+4. Tier X Falsification: Under the true modular cusp-0 sign (`-∑ r_d / d`), the
+   naive cusp-0 Kerr Cardy ratio is strictly negative, falsifying the legacy
+   positive-`c_eff(0)` Kerr/VOA unitarity claim.
 -/
 
 import Mathlib.Data.Rat.Init
@@ -30,15 +31,17 @@ def c_eff_kerr : ℚ := 3
 def entropy_ratio_squared (v : RamanujanVOA) : ℚ :=
   v.central_charge / c_eff_kerr
 
-/-- Theorem: Exact squared entropy ratio for Deep Burn vs Kerr. -/
-theorem deep_burn_entropy_ratio_squared_exact : 
-    entropy_ratio_squared deep_burn_voa = 823 / 6930 := by
+/-- Theorem: Exact cusp-0 squared entropy ratio for Deep Burn vs Kerr (`-823 / 6930`). -/
+theorem deep_burn_entropy_ratio_squared_exact :
+    entropy_ratio_squared deep_burn_voa = -823 / 6930 := by
   dsimp [entropy_ratio_squared, c_eff_kerr, deep_burn_voa, RamanujanVOA.central_charge]
   norm_num
 
-/-- Theorem: Unitarity bound holds (strict positivity of microstate count). -/
-theorem deep_burn_entropy_ratio_positive : 
-    entropy_ratio_squared deep_burn_voa > 0 := by
+/-- Tier X falsification: Under the corrected cusp-0 sign `-823 / 2310`,
+    `entropy_ratio_squared deep_burn_voa < 0`, falsifying the legacy positive
+    cusp-0 Cardy microstate claim. -/
+theorem deep_burn_entropy_ratio_negative :
+    entropy_ratio_squared deep_burn_voa < 0 := by
   dsimp [entropy_ratio_squared, c_eff_kerr, deep_burn_voa, RamanujanVOA.central_charge]
   norm_num
 

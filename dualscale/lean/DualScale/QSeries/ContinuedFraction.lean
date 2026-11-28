@@ -1,10 +1,12 @@
 -- DualScale/QSeries/ContinuedFraction.lean — Task 4.7: Continued Fraction Library
 -- ============================================================================
--- Formalization of finite continued fraction convergents and the corrected
--- modulo-5 Rogers-Ramanujan product identity as a Tier L hypothesis.
+-- Formalization of finite continued fraction convergents, the universal integer
+-- Euler-Wallis determinant recurrence, and the corrected modulo-5
+-- Rogers-Ramanujan product identity as a Tier L hypothesis.
 
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Ring
 import DualScale.QSeries.EtaQuotient
 
 namespace DualScale.QSeries
@@ -36,6 +38,72 @@ theorem evalConvergent_zero (cf : ContinuedFractionData) :
 theorem evalConvergent_one (cf : ContinuedFractionData) :
     evalConvergent cf 1 = cf.den 0 + cf.num 1 / cf.den 1 := by
   simp [evalConvergent, evalConvergentAux]
+
+/-! ## Integer Euler-Wallis Convergent Recurrence & Determinant Identity -/
+
+/-- Step state `(P_{k-1}, Q_{k-1}, P_k, Q_k)` for the Euler-Wallis continued
+    fraction convergent recurrence `b_0 + a_1 / (b_1 + a_2 / (b_2 + ...))`. -/
+def cfStepInt (a b : ℕ → ℤ) : ℕ → ℤ × ℤ × ℤ × ℤ
+  | 0 => (1, 0, b 0, 1)
+  | k + 1 =>
+    let st := cfStepInt a b k
+    (st.2.2.1, st.2.2.2,
+     b (k + 1) * st.2.2.1 + a (k + 1) * st.1,
+     b (k + 1) * st.2.2.2 + a (k + 1) * st.2.1)
+
+/-- Convergent numerator `P_k` of the integer continued fraction. -/
+def cfP (a b : ℕ → ℤ) (k : ℕ) : ℤ := (cfStepInt a b k).2.2.1
+
+/-- Convergent denominator `Q_k` of the integer continued fraction. -/
+def cfQ (a b : ℕ → ℤ) (k : ℕ) : ℤ := (cfStepInt a b k).2.2.2
+
+/-- Alternating sign `(-1)^k`. -/
+def altSign (k : ℕ) : ℤ :=
+  if k % 2 == 0 then 1 else -1
+
+/-- Product `∏_{j=1}^k a_j`. -/
+def prodRange1 : ℕ → (ℕ → ℤ) → ℤ
+  | 0, _ => 1
+  | k + 1, a => prodRange1 k a * a (k + 1)
+
+private theorem altSign_succ (k : ℕ) : -altSign k = altSign (k + 1) := by
+  dsimp [altSign]
+  have hk2 : k % 2 = 0 ∨ k % 2 = 1 := by
+    have hlt := Nat.mod_lt k (by decide : 0 < 2)
+    cases h : k % 2 with
+    | zero => exact Or.inl (Eq.refl 0)
+    | succ r =>
+      rw [h] at hlt
+      have hr0 : r = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ (Nat.lt_of_succ_lt_succ hlt))
+      rw [hr0]; exact Or.inr (Eq.refl 1)
+  cases hk2 with
+  | inl h0 =>
+    have h1 : (k + 1) % 2 = 1 := by rw [Nat.add_mod, h0]
+    rw [h0, h1]; exact Eq.refl _
+  | inr h1 =>
+    have h0 : (k + 1) % 2 = 0 := by rw [Nat.add_mod, h1]
+    rw [h1, h0]; exact Eq.refl _
+
+/-- Tier A universal Euler-Wallis determinant identity over `ℤ`:
+    `P_{k+1} Q_k - P_k Q_{k+1} = (-1)^k ∏_{j=1}^{k+1} a_j` for all `k : ℕ`. -/
+theorem euler_wallis_det_int_all_k : ∀ (a b : ℕ → ℤ) (k : ℕ),
+    cfP a b (k + 1) * cfQ a b k - cfP a b k * cfQ a b (k + 1) = altSign k * prodRange1 (k + 1) a := by
+  intro a b k
+  induction k with
+  | zero =>
+    dsimp [cfP, cfQ, cfStepInt, altSign, prodRange1]
+    ring
+  | succ k ih =>
+    change (b (k + 2) * cfP a b (k + 1) + a (k + 2) * cfP a b k) * cfQ a b (k + 1) -
+        cfP a b (k + 1) * (b (k + 2) * cfQ a b (k + 1) + a (k + 2) * cfQ a b k) =
+      altSign (k + 1) * (prodRange1 (k + 1) a * a (k + 2))
+    have h_alg :
+        (b (k + 2) * cfP a b (k + 1) + a (k + 2) * cfP a b k) * cfQ a b (k + 1) -
+          cfP a b (k + 1) * (b (k + 2) * cfQ a b (k + 1) + a (k + 2) * cfQ a b k) =
+        -(a (k + 2) * (cfP a b (k + 1) * cfQ a b k - cfP a b k * cfQ a b (k + 1))) := by
+      ring
+    rw [h_alg, ih, ← altSign_succ k]
+    ring
 
 /-! ## Rogers-Ramanujan Identity (Tier L Hypothesis)
 

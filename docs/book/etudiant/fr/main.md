@@ -1,0 +1,354 @@
+# Ramanujan — L'homme qui avait compris l'éternité et l'univers
+
+**Livre de l'étudiant.** Hommage à Srinivasa Ramanujan (1887–1920) : ses intuitions, ce qu'on en a démontré, et leur portée en physique — énergie du vide, théorie des cordes, entropie des trous noirs.
+
+---
+
+## Avant-propos : comment lire ce livre
+
+Le titre est un hommage, pas une thèse d'histoire. Ramanujan n'a jamais écrit une ligne de physique. Il n'a connu ni la mécanique quantique, ni les trous noirs, ni les cordes. Ce qui est vrai, et qui suffit à l'émerveillement, c'est ceci : les objets qu'il a découverts pour leur seule beauté — sommes divergentes domptées, partitions, fonction $\eta$, fonctions thêta simulées — sont devenus, cinquante à cent ans plus tard, le langage naturel de questions sur le vide, la dimension de l'espace-temps et l'entropie des trous noirs.
+
+Pour qu'un hommage soit digne de lui, il doit être exact. Chaque affirmation de ce livre porte donc une étiquette :
+
+| Étiquette | Sens |
+|---|---|
+| **[Lean ✓]** | Démontré dans ce dépôt en Lean 4 avec Mathlib, sans axiome ajouté ni `sorry`. Le nom du théorème est donné. |
+| **[Théorème]** | Théorème classique démontré dans la littérature, cité, mais non formalisé ici. |
+| **[Physique]** | Résultat de physique établi (calcul standard ou mesure), avec ses hypothèses. |
+| **[Conjecture]** | Idée heuristique, conjecturale ou débattue. |
+| **[Faux]** | Affirmation fausse telle qu'elle est écrite — y compris quand elle est de Ramanujan. |
+
+Les références entre crochets, comme [HardyRamanujan1918], renvoient à `dualscale/refs/bib/dualscale.bib`.
+
+Une règle de lecture : **une étiquette [Lean ✓] porte sur l'énoncé mathématique exact, jamais sur l'interprétation physique qui l'entoure.** Lean certifie que $\zeta(-1) = -1/12$ ; il ne certifie pas que la nature régularise ses sommes de cette façon.
+
+---
+
+## Chapitre 1 — De Kumbakonam à Cambridge
+
+Srinivasa Ramanujan naît le 22 décembre 1887 à Erode, dans le sud de l'Inde, et grandit à Kumbakonam. Presque autodidacte, il remplit des carnets de formules sans démonstrations. Le 16 janvier 1913, employé au port de Madras, il écrit à G. H. Hardy, à Cambridge, une lettre de plusieurs pages de formules. Hardy dira de certaines d'entre elles qu'elles devaient être vraies, car personne n'aurait eu l'imagination de les inventer fausses [Hardy1940].
+
+Ramanujan arrive à Cambridge en 1914. En cinq ans, avec Hardy, il transforme la théorie des partitions et crée la « méthode du cercle ». Il est élu à la Royal Society en 1918. Malade, il rentre en Inde en 1919 et meurt le 26 avril 1920, à trente-deux ans. Sa dernière lettre à Hardy, datée du 12 janvier 1920, introduit les « fonctions thêta simulées » (*mock theta functions*), dont le sens ne sera compris qu'en 2002. Les feuillets de sa dernière année, le « carnet perdu », sont retrouvés par George Andrews en 1976 dans une bibliothèque de Trinity College [AndrewsBerndt]. Pour la biographie, voir [Kanigel1991].
+
+On lui attribue la phrase : « Une équation n'a pour moi aucun sens si elle n'exprime pas une pensée de Dieu. » Il disait recevoir ses formules de la déesse Namagiri. Quelle que soit la source, le fait mesurable est celui-ci : l'immense majorité de ses formules sont justes, quelques-unes sont fausses, et les unes comme les autres ont fait avancer les mathématiques.
+
+**Ce que contient ce dépôt.** Nous avons transcrit des pages de ses lettres à Hardy et les avons soumises à trois épreuves : calcul numérique à haute précision, énoncé formel en Lean, et, quand c'était possible, démonstration vérifiée par machine. Le chapitre 9 en fait le bilan sans complaisance.
+
+---
+
+## Chapitre 2 — « 1 + 2 + 3 + 4 + … = −1/12 » : l'éternité apprivoisée
+
+Dans sa première lettre, Ramanujan écrit à Hardy :
+
+$$1 + 2 + 3 + 4 + \cdots = -\frac{1}{12}, \qquad 1^3 + 2^3 + 3^3 + \cdots = \frac{1}{120}, \qquad 1 - 2 + 3 - 4 + \cdots = \frac14 .$$
+
+Au sens ordinaire, ces trois séries divergent ; écrites ainsi, les égalités sont fausses. Ramanujan le savait : il parle dans ses carnets de la « constante » d'une série. Il existe deux manières rigoureuses de donner un sens à ces valeurs.
+
+**Sommation d'Abel.** On remplace $\sum a_k$ par $\lim_{r \to 1^-} \sum a_k r^k$. Pour $|r| < 1$,
+
+$$\sum_{k \ge 0} (-1)^k (k+1)\, r^k = \frac{1}{(1+r)^2},$$
+
+et la limite en $r \to 1^-$ vaut $1/4$.
+**[Lean ✓]** `ramanujan67_abel_series_closed_form`, `ramanujan67_abel_one_minus_two_plus_proof`.
+
+**Prolongement analytique.** La fonction $\zeta(s) = \sum n^{-s}$ converge pour $\operatorname{Re}(s) > 1$ et se prolonge à tout le plan complexe (sauf $s = 1$). Aux entiers négatifs, $\zeta(-k) = (-1)^k B_{k+1}/(k+1)$, où les $B_n$ sont les nombres de Bernoulli. Avec $B_2 = 1/6$ et $B_4 = -1/30$ :
+
+$$\zeta(-1) = -\frac{1}{12}, \qquad \zeta(-3) = \frac{1}{120}.$$
+
+**[Lean ✓]** `ramanujan67_zeta_natural_sum_proof`, `ramanujan67_zeta_cube_sum_proof`.
+
+Ce que la machine certifie : les deux valeurs de $\zeta$ et la somme d'Abel. Ce qu'elle ne certifie pas : que « $1+2+3+\cdots$ » *signifie* $\zeta(-1)$. C'est un choix d'interprétation — le bon, selon toute la littérature, mais un choix.
+
+> **Exercice 2.1.** Montrer que la série $1 + 2 + 3 + \cdots$ n'est pas sommable au sens d'Abel. Pourquoi faut-il donc passer par $\zeta$ ?
+>
+> **Exercice 2.2.** Avec $\eta(s) = \sum (-1)^{n-1} n^{-s} = (1 - 2^{1-s})\zeta(s)$, retrouver $\zeta(-1) = -1/12$ à partir de la somme d'Abel $1 - 2 + 3 - \cdots = 1/4$.
+>
+> **Exercice 2.3.** Calculer $\zeta(-5)$ sachant que $B_6 = 1/42$.
+
+---
+
+## Chapitre 3 — Du vide quantique aux dimensions de l'univers
+
+### 3.1 L'énergie du vide et l'effet Casimir
+
+En théorie quantique, chaque mode de vibration de fréquence $\omega$ possède une énergie de point zéro $\hbar\omega/2$. Entre deux plaques conductrices parallèles distantes de $a$, les modes permis sont discrets, et la somme de leurs énergies diverge. Une fois régularisée, la partie qui dépend de $a$ est finie :
+
+$$\frac{E}{A} = -\frac{\hbar c\,\pi^2}{6 a^3}\,\zeta(-3) = -\frac{\pi^2 \hbar c}{720\, a^3}.$$
+
+**[Lean ✓]** pour le nombre : $-(\pi^2/6)\,\zeta(-3) = -\pi^2/720$ (`casimir_coefficient`).
+**[Physique]** pour le reste : la force attractive entre les plaques, prédite par [Casimir1948], a été mesurée en laboratoire. Le « $1/120$ » de la lettre de 1913 est donc dans un résultat expérimental. La validité de la régularisation se justifie physiquement par le fait que seule la *différence* d'énergie entre deux configurations est observable.
+
+### 3.2 Le 1/24 d'une corde vibrante
+
+Une corde fermée a des modes $n = 1, 2, 3, \dots$ Son énergie de point zéro par direction de vibration est
+
+$$\frac12 \sum_{n \ge 1} n \;\longrightarrow\; \frac12\,\zeta(-1) = -\frac{1}{24}.$$
+
+**[Lean ✓]** `zero_point_boson`.
+
+Ce $1/24$ est partout. C'est l'exposant de la fonction $\eta$ de Dedekind, $\eta(\tau) = q^{1/24}\prod_{n \ge 1}(1 - q^n)$ ; c'est le décalage $L_0 - c/24$ des théories conformes ; et c'est la raison du nombre 24 du chapitre 6.
+
+### 3.3 Pourquoi 26, pourquoi 10
+
+Une corde bosonique dans un espace-temps de dimension $D$ vibre dans $D - 2$ directions transverses. Sa constante d'ordre normal est
+
+$$a = -\frac{D-2}{2}\,\zeta(-1) = \frac{D-2}{24}.$$
+
+**[Physique]** La cohérence quantique de la théorie (invariance de Lorentz, absence d'états de norme négative) exige $a = 1$ [Lovelace1971; Polchinski1998].
+**[Lean ✓]** L'équation $a = 1$ a pour unique solution $D = 26$ (`bosonic_critical_dimension`).
+
+Pour la supercorde, chaque direction porte aussi un fermion. Dans le secteur de Neveu–Schwarz ses modes sont demi-entiers, et la somme régularisée est une valeur de la fonction zêta de Hurwitz :
+
+$$\tfrac12 + \tfrac32 + \tfrac52 + \cdots \;\longrightarrow\; \zeta(-1, \tfrac12) = \frac{1}{24}.$$
+
+**[Lean ✓]** `hurwitz_half_neg_one`.
+
+D'où $a = \frac{D-2}{2}\left(\zeta(-1,\tfrac12) - \zeta(-1)\right) = \frac{D-2}{16}$. **[Physique]** La cohérence exige $a = 1/2$. **[Lean ✓]** L'unique solution est $D = 10$ (`superstring_critical_dimension`).
+
+Il faut dire clairement ce qui est démontré. La machine certifie : *si* la constante est donnée par ces valeurs de $\zeta$ et *si* la cohérence exige $a = 1$ (ou $1/2$), *alors* $D = 26$ (ou $10$). Les deux « si » sont de la physique théorique, non formalisée ici. Et la théorie des cordes elle-même reste, à ce jour, sans confirmation expérimentale. **[Conjecture]** en tant que description de la nature.
+
+> **Exercice 3.1.** Refaire le calcul de $a$ pour la corde bosonique et vérifier que $D = 26$.
+>
+> **Exercice 3.2.** Le polynôme de Bernoulli $B_2(x) = x^2 - x + 1/6$ donne $\zeta(-1, x) = -B_2(x)/2$. Vérifier $\zeta(-1, 1/2) = 1/24$ et retrouver $\zeta(-1, 1) = \zeta(-1) = -1/12$.
+>
+> **Exercice 3.3.** Dans le secteur de Ramond, les fermions ont des modes entiers. Montrer que la contribution du fermion annule celle du boson, donc $a = 0$.
+
+---
+
+## Chapitre 4 — Les partitions : compter l'infini
+
+Une *partition* de $n$ est une façon d'écrire $n$ comme somme d'entiers positifs, sans tenir compte de l'ordre. On note $p(n)$ leur nombre : $p(4) = 5$ car $4 = 3+1 = 2+2 = 2+1+1 = 1+1+1+1$. Euler a donné la série génératrice
+
+$$\sum_{n \ge 0} p(n)\, q^n = \prod_{k \ge 1} \frac{1}{1 - q^k}.$$
+
+**[Théorème]** Hardy et Ramanujan [HardyRamanujan1918] :
+
+$$p(n) \sim \frac{1}{4n\sqrt3}\, \exp\!\left(\pi\sqrt{\frac{2n}{3}}\right).$$
+
+C'est la naissance de la méthode du cercle. Rademacher [Rademacher1937] en a fait une formule *exacte*, série convergente dont la somme est l'entier $p(n)$. Pour $n = 200$, huit termes de la série asymptotique de Hardy et Ramanujan suffisaient déjà à retrouver, à moins d'une unité, la valeur $p(200) = 3\,972\,999\,029\,388$ calculée à la main par MacMahon [HardyRamanujan1918].
+
+**[Théorème]** Les congruences de Ramanujan : pour tout $n$,
+
+$$p(5n+4) \equiv 0 \pmod 5, \qquad p(7n+5) \equiv 0 \pmod 7, \qquad p(11n+6) \equiv 0 \pmod{11}.$$
+
+La première découle d'une identité que Hardy tenait pour la plus belle de Ramanujan :
+
+$$\sum_{n \ge 0} p(5n+4)\, q^n = 5 \prod_{k \ge 1} \frac{(1 - q^{5k})^5}{(1 - q^k)^6}.$$
+
+Dans ce dépôt, cette identité est vérifiée sur des préfixes finis de coefficients, par calcul exact ; la démonstration pour tout $n$ n'y est pas formalisée.
+
+> **Exercice 4.1.** Calculer $p(n)$ pour $n \le 10$ et vérifier $p(4)$, $p(9)$ modulo 5.
+>
+> **Exercice 4.2.** Évaluer la formule de Hardy–Ramanujan pour $n = 100$ et comparer à $p(100) = 190\,569\,292$. Quelle est l'erreur relative ?
+
+---
+
+## Chapitre 5 — Les trous noirs : l'entropie comme problème de comptage
+
+### 5.1 L'énigme
+
+**[Physique]** Bekenstein et Hawking ont montré qu'un trou noir possède une entropie proportionnelle à l'aire $A$ de son horizon [Bekenstein1973; Hawking1975] :
+
+$$S_{BH} = \frac{k_B c^3 A}{4 G \hbar}.$$
+
+Or, depuis Boltzmann, une entropie compte des états : $S = k_B \ln \Omega$. Quels sont les $\Omega$ micro-états d'un trou noir ? Pour un trou noir de masse solaire, $S/k_B \approx 10^{77}$. Répondre, c'est compter.
+
+### 5.2 La formule de Cardy est la formule de Hardy–Ramanujan
+
+**[Théorème]** Dans une théorie conforme à deux dimensions de charge centrale effective $c$, le nombre d'états de niveau $n$ croît comme [Cardy1986]
+
+$$\ln \Omega(n) \sim 2\pi\sqrt{\frac{c\, n}{6}}.$$
+
+Pour $c = 1$ (un boson libre), les états de niveau $n$ sont exactement les partitions de $n$, et
+
+$$2\pi\sqrt{\frac{n}{6}} = \pi\sqrt{\frac{2n}{3}}.$$
+
+**[Lean ✓]** `cardy_c1_eq_hardy_ramanujan`. La formule de Cardy au cas $c = 1$ *est* l'exposant de Hardy–Ramanujan de 1918. Pour 24 bosons, $c = 24$, on obtient $4\pi\sqrt n$ (**[Lean ✓]** `cardy_c24`) : c'est la croissance du nombre d'états de la corde bosonique, la « température de Hagedorn ».
+
+### 5.3 Strominger–Vafa : le premier comptage réussi
+
+**[Physique]** En 1996, Strominger et Vafa [StromingerVafa1996] considèrent en théorie des cordes un trou noir extrémal supersymétrique à cinq dimensions, de charges $Q_1$, $Q_5$, $n$. Ses micro-états sont décrits par une théorie conforme de charge centrale $c = 6 Q_1 Q_5$. La formule de Cardy donne $\ln \Omega = 2\pi\sqrt{Q_1 Q_5 n}$, exactement l'entropie de Bekenstein–Hawking calculée à partir de l'aire. Pour la première fois, l'entropie d'un trou noir était obtenue en comptant.
+
+L'outil du comptage est celui de 1918 : l'asymptotique des coefficients d'une forme modulaire par la méthode du cercle.
+
+### 5.4 Ce que cela ne dit pas
+
+L'honnêteté demande trois réserves.
+
+1. **Ce ne sont pas les trous noirs du ciel.** Le comptage réussit pour des trous noirs extrémaux, chargés et supersymétriques, en théorie des cordes. Les trous noirs astrophysiques (Sgr A*, M87*, les sources d'ondes gravitationnelles) sont de type Kerr, neutres et non supersymétriques. **[Conjecture]** La correspondance Kerr/CFT [GHSS2009] propose d'appliquer la formule de Cardy à un trou noir de Kerr extrémal ; elle reproduit l'entropie, mais la théorie conforme sous-jacente n'est pas identifiée.
+2. **Aucune de ces physiques n'est formalisée ici.** Dans ce dépôt, la formule de Cardy est une *définition* (`macroscopicEntropy`), et les théorèmes Lean qui la concernent sont des identités algébriques.
+3. **Une leçon de rigueur tirée de ce dépôt même.** Une version antérieure contenait un « théorème » de correspondance micro-macro. L'audit a montré qu'il était circulaire : ses deux entropies étaient définies par la même formule, et la conclusion n'était que l'hypothèse réécrite. Il a été supprimé. Un vrai pont demanderait une entropie microscopique définie indépendamment (le logarithme de coefficients de séries) et un théorème asymptotique. C'est un beau projet ouvert.
+
+> **Exercice 5.1.** Vérifier que $2\pi\sqrt{cn/6}$ avec $c = 6Q_1Q_5$ donne $2\pi\sqrt{Q_1 Q_5 n}$.
+>
+> **Exercice 5.2.** Les sommes de Rogers–Ramanujan (chapitre 7) sont des caractères d'une théorie de charge effective $c = 2/5$. Quelle croissance prédit la formule de Cardy ?
+>
+> **Exercice 5.3.** Estimer $S_{BH}/k_B$ pour un trou noir de Schwarzschild d'une masse solaire ($A = 16\pi G^2 M^2/c^4$).
+
+---
+
+## Chapitre 6 — $\eta$, $\Delta$, $\tau$ et le nombre 24
+
+La fonction de Dedekind $\eta(\tau) = q^{1/24}\prod_{n\ge1}(1-q^n)$, avec $q = e^{2\pi i \tau}$, est l'inverse (à $q^{1/24}$ près) de la série des partitions. Sa puissance 24 est le discriminant modulaire :
+
+$$\Delta(\tau) = \eta(\tau)^{24} = q\prod_{n \ge 1}(1 - q^n)^{24} = \sum_{n \ge 1} \tau(n)\, q^n,$$
+
+forme modulaire de poids 12. Dans ce dépôt, le poids $12$ de $\Delta$ est calculé exactement à partir de sa liste d'exposants (**[Lean ✓]** `ramanujan_delta_weight` ; c'est un calcul arithmétique sur le quotient d'êta, pas une preuve de modularité).
+
+Ramanujan étudie les coefficients $\tau(n)$ dans [Ramanujan1916] : $\tau(1) = 1$, $\tau(2) = -24$, $\tau(3) = 252$… Il conjecture que $\tau$ est multiplicative et que $|\tau(p)| \le 2p^{11/2}$ pour $p$ premier. **[Théorème]** La multiplicativité est démontrée par Mordell en 1917 ; la borne, par Deligne en 1974, comme conséquence des conjectures de Weil [Deligne1974] — l'un des sommets des mathématiques du XXᵉ siècle.
+
+**Le lien physique.** **[Physique]** La fonction de partition d'une corde bosonique est $1/\eta^{24}$ : un facteur $1/\eta$ par direction transverse, et il y en a $26 - 2 = 24$. Le 24 de $\Delta = \eta^{24}$ et le 24 du chapitre 3 sont le même nombre. L'invariance modulaire de $\Delta$ exprime qu'une corde fermée ne distingue pas « temps » et « espace » sur sa surface d'univers.
+
+> **Exercice 6.1.** Développer $q\prod(1-q^n)^{24}$ jusqu'à $q^3$ et retrouver $\tau(2) = -24$, $\tau(3) = 252$.
+>
+> **Exercice 6.2.** Vérifier $\tau(6) = \tau(2)\tau(3)$ sachant que $\tau(6) = -6048$.
+
+---
+
+## Chapitre 7 — Rogers–Ramanujan : de la fraction continue aux hexagones durs
+
+**[Théorème]** Les identités de Rogers–Ramanujan :
+
+$$\sum_{n \ge 0} \frac{q^{n^2}}{(1-q)\cdots(1-q^n)} = \prod_{n \ge 0} \frac{1}{(1-q^{5n+1})(1-q^{5n+4})},$$
+
+et une seconde avec $q^{n^2+n}$ et les résidus $2, 3$ modulo 5. Leur quotient est la fraction continue
+
+$$R(q) = \cfrac{q^{1/5}}{1 + \cfrac{q}{1 + \cfrac{q^2}{1 + \cdots}}},$$
+
+dont Ramanujan donne, dans sa première lettre, la valeur
+
+$$\cfrac{1}{1 + \cfrac{e^{-2\pi}}{1 + \cfrac{e^{-4\pi}}{1 + \cdots}}} = \left(\sqrt{\frac{5 + \sqrt5}{2}} - \frac{\sqrt5 + 1}{2}\right) e^{2\pi/5}.$$
+
+C'est une de ces formules dont Hardy disait qu'elles « devaient être vraies ». Dans ce dépôt, cette valeur et sa compagne en $e^{-\pi}$ sont énoncées en Lean et vérifiées numériquement à 50 chiffres ; elles ne sont pas encore démontrées formellement.
+
+**Le lien physique.** **[Physique]** En 1980, Baxter résout exactement le modèle des « hexagones durs », un gaz sur réseau triangulaire où deux particules ne peuvent être voisines [Baxter1980]. Les identités de Rogers–Ramanujan apparaissent dans la solution. Les deux sommes sont aussi les caractères de la théorie conforme minimale de Lee–Yang, de charge effective $2/5$ — ce qui relie ce chapitre à la formule de Cardy.
+
+> **Exercice 7.1.** Vérifier la première identité jusqu'à l'ordre $q^6$.
+>
+> **Exercice 7.2.** Calculer numériquement les quatre premiers convergents de la fraction en $e^{-2\pi}$ et comparer au membre de droite ($\approx 0{,}998136$).
+
+---
+
+## Chapitre 8 — La dernière lettre : fonctions thêta simulées et trous noirs quantiques
+
+Le 12 janvier 1920, trois mois avant sa mort, Ramanujan écrit à Hardy qu'il a découvert des fonctions « très intéressantes » qu'il appelle *mock theta*. Il en donne dix-sept exemples, dont
+
+$$f(q) = \sum_{n \ge 0} \frac{q^{n^2}}{(1+q)^2(1+q^2)^2\cdots(1+q^n)^2},$$
+
+sans définition précise. Près des racines de l'unité, elles se comportent comme des formes modulaires, sans en être.
+
+**[Théorème]** Pendant quatre-vingts ans, personne ne sait ce qu'elles sont. En 2002, Zwegers [Zwegers2002] montre qu'on les rend modulaires en leur ajoutant un terme correctif *non holomorphe*, leur « ombre ». Bringmann et Ono en tirent une formule exacte pour les coefficients de $f(q)$ [BringmannOno2006].
+
+**Le lien physique.** **[Physique]** Dabholkar, Murthy et Zagier [DMZ2012] montrent que les dégénérescences de certains trous noirs supersymétriques (théorie des cordes à quatre dimensions, supersymétrie $N = 4$) sont des coefficients de formes modulaires simulées. La raison est physique : selon les valeurs des paramètres à l'infini, des états liés de deux trous noirs apparaissent ou disparaissent (« franchissement de mur »). Isoler le trou noir à centre unique brise la modularité exactement de la façon que Zwegers avait décrite. L'ombre de Ramanujan mesure ce que le trou noir perd.
+
+**[Conjecture]** Les « moonshines » (Mathieu, ombral) relient ces mêmes fonctions à des groupes finis sporadiques [EOT2011; CDH2014] ; leur interprétation physique complète reste ouverte.
+
+Dans ce dépôt, des fonctions thêta simulées classiques sont définies comme séries formelles et leurs premiers coefficients sont calculés exactement ; aucune propriété modulaire n'est formalisée.
+
+> **Exercice 8.1.** Calculer les coefficients de $f(q)$ jusqu'à $q^5$. (Réponse : $1 + q - 2q^2 + 3q^3 - 3q^4 + 3q^5$.)
+
+---
+
+## Chapitre 9 — Les lettres au banc d'essai : ce que l'audit a trouvé
+
+Nous avons soumis des pages des lettres de Ramanujan à Hardy à un audit en trois niveaux : calcul numérique indépendant (30 à 50 chiffres), énoncé formel, démonstration en Lean. Voici le bilan, y compris les mauvaises nouvelles.
+
+**Démontré en Lean** — sans hypothèse, avec les seuls axiomes standard de Lean :
+
+* $\zeta(-1) = -1/12$, $\zeta(-3) = 1/120$, somme d'Abel de $1 - 2 + 3 - \cdots = 1/4$ (page 67).
+* Sur les entiers sans facteur carré ayant un nombre impair de facteurs premiers :
+  $$\sum \frac{1}{n^2} = \frac{9}{2\pi^2}, \qquad \sum \frac{1}{n^4} = \frac{15}{2\pi^4} \qquad \text{(page 70).}$$
+  La preuve utilise les produits eulériens : $\sum \mu(n)/n^s = 1/\zeta(s)$ et $\sum \mu(n)^2/n^s = \zeta(s)/\zeta(2s)$.
+
+**Confirmé numériquement, non démontré ici :**
+
+* L'intégrale d'un quotient de produits infinis égale à un quotient de fonctions $\Gamma$ (page 71) : accord à 30 chiffres ; en un point test, les deux membres valent exactement $2/\pi$.
+* La série de Bauer $\sum (-1)^n (4n+1)\left(\frac{(1/2)_n}{n!}\right)^3 = \frac{2}{\pi}$ (page 73).
+* Les fractions continues de Rogers–Ramanujan en $e^{-2\pi}$ et $e^{-\pi}$ (page 76) : accord à 50 chiffres.
+
+**[Faux]** Une affirmation de la première lettre (page 75, item 7) dit que le coefficient de $x^n$ d'une certaine série est « l'entier le plus proche » d'une expression explicite. Prise à la lettre, elle est fausse : 143 écarts pour $n \le 200$, le premier à $n = 20$ (coefficient $7336$, expression $7336{,}516$, qui s'arrondit à $7337$). Hardy l'avait déjà noté. L'idée — approcher un coefficient par le premier terme d'un développement — est exactement celle qui, corrigée, donnera la formule de Hardy–Ramanujan–Rademacher. L'erreur était le germe du théorème.
+
+**Deux leçons de formalisation.**
+
+1. *Une série conditionnellement convergente n'est pas une « somme infinie » pour la machine.* La série de Bauer converge, mais pas absolument. En Lean, la somme infinie d'une telle famille réelle vaut $0$ par convention ; notre premier énoncé était donc faux, alors que la formule est vraie. Il a fallu l'énoncer comme limite des sommes partielles.
+2. *Un signe « = » de Ramanujan n'est pas toujours une égalité.* Plusieurs de ses formules sont des équivalents asymptotiques. Formaliser, c'est d'abord décider ce que la phrase veut dire.
+
+**État d'ensemble.** Le dépôt n'est pas « certifié » : la plupart des énoncés tirés des lettres restent sans preuve formelle, et certaines lectures de pages peu lisibles demandent un œil humain. Le détail est dans `docs/elenchus/AUDIT_2026-11-29.md`.
+
+---
+
+## Chapitre 10 — Carte des résultats
+
+| Résultat | Nom Lean | Fichier (`dualscale/lean/DualScale/`) | Statut |
+|---|---|---|---|
+| $\zeta(-1) = -1/12$ | `ramanujan67_zeta_natural_sum_proof` | `Elenchus/Candidates/RamanujanOno67.lean` | [Lean ✓] |
+| $\zeta(-3) = 1/120$ | `ramanujan67_zeta_cube_sum_proof` | idem | [Lean ✓] |
+| Abel : $1-2+3-\cdots = 1/4$ | `ramanujan67_abel_one_minus_two_plus_proof` | idem | [Lean ✓] |
+| $\sum \mu(n)/n^2 = 6/\pi^2$, $\sum \mu(n)^2/n^2 = 15/\pi^2$ | `ono70_hasSum_moebius_two`, `ono70_hasSum_moebius_sq_two` | `Elenchus/Candidates/RamanujanOno70.lean` | [Lean ✓] |
+| $\zeta(8) = \pi^8/9450$ | `ono70_hasSum_zeta_eight` | idem | [Lean ✓] |
+| Sommes sur les sans-carré impairs | `ono70_item2b_sum_sq_proof`, `ono70_item2c_sum_fourth_proof` | idem | [Lean ✓] |
+| $\tfrac12\zeta(-1) = -1/24$ | `zero_point_boson` | `Physics/RamanujanBridge.lean` | [Lean ✓] |
+| $\zeta(-1, 1/2) = 1/24$ | `hurwitz_half_neg_one` | idem | [Lean ✓] |
+| $a = 1 \iff D = 26$ | `bosonic_critical_dimension` | idem | [Lean ✓] (arithmétique) |
+| $a = 1/2 \iff D = 10$ | `superstring_critical_dimension` | idem | [Lean ✓] (arithmétique) |
+| Coefficient de Casimir $-\pi^2/720$ | `casimir_coefficient` | idem | [Lean ✓] (arithmétique) |
+| Cardy($c=1$) = Hardy–Ramanujan | `cardy_c1_eq_hardy_ramanujan` | idem | [Lean ✓] (algèbre) |
+| Cardy($c=24$) $= 4\pi\sqrt n$ | `cardy_c24` | idem | [Lean ✓] (algèbre) |
+| Intégrale $\Gamma$ (p. 71) | `ono71_item1_gamma_product_integral` | `Elenchus/Candidates/RamanujanOno71.lean` | énoncé, non démontré |
+| Série de Bauer (p. 73) | `ramanujan73_item3_hypergeometric` | `Elenchus/Candidates/RamanujanOno73.lean` | énoncé, non démontré |
+| Densité $3/\pi^2$ (p. 70) | `ono70_item2a_density` | `Elenchus/Candidates/RamanujanOno70.lean` | énoncé, non démontré |
+| Constante de Landau–Ramanujan (p. 70) | `ono70_item4_two_squares` | idem | énoncé, non démontré |
+
+Pour vérifier soi-même, depuis `dualscale/lean` : `lake build DualScale.Physics.RamanujanBridge`, puis `#print axioms` sur le théorème choisi. On doit lire seulement `propext`, `Classical.choice`, `Quot.sound`.
+
+---
+
+## Chapitre 11 — Projets pour étudiants
+
+Classés du plus accessible au plus ambitieux. Chacun est un vrai problème ouvert *pour ce dépôt*.
+
+1. **Démontrer la densité $3/\pi^2$** (`ono70_item2a_density`). Il faut la densité $6/\pi^2$ des entiers sans facteur carré et le fait que $\sum_{n \le N}\mu(n) = o(N)$, équivalent au théorème des nombres premiers.
+2. **Démontrer la série de Bauer** comme limite de sommes partielles.
+3. **Formaliser $p(5n+4) \equiv 0 \pmod 5$ pour tout $n$**, par l'identité du chapitre 4.
+4. **Formaliser la borne supérieure de Hardy–Ramanujan** : $\ln p(n) \le \pi\sqrt{2n/3}$. Preuve élémentaire d'Erdős par la série génératrice.
+5. **Un vrai pont micro-macro.** Définir l'entropie microscopique $\ln p(n)$ et démontrer $\ln p(n) \sim \pi\sqrt{2n/3}$ : ce serait la formule de Cardy pour $c = 1$, démontrée et non plus définie.
+6. **La valeur $R(e^{-2\pi})$** en Lean : demande la transformation modulaire de $\eta$.
+7. **Lier les sommes de Dedekind à la formule de Rademacher** : le multiplicateur de la série exacte de $p(n)$.
+8. **Relier ces résultats aux autres bibliothèques Lean publiques du même auteur** : valeurs de $\zeta$ aux entiers pairs et intégrale de Bose (physique des fluides quantiques), invariance $SL_2(\mathbb Z)$ de réseaux de charges, arithmétique des quotients d'êta. Un paquet commun « Casimir – point zéro – Stefan–Boltzmann » en serait le premier fruit.
+
+---
+
+## Épilogue — L'éternité et l'univers
+
+Ramanujan cherchait des formules vraies et belles ; il n'a jamais prétendu décrire le monde physique. Que ses sommes « impossibles » fixent le coefficient d'une force mesurée entre deux plaques de métal ; que son asymptotique des partitions soit devenue l'outil avec lequel on compte les états d'un trou noir ; que les fonctions de sa dernière lettre, écrites par un homme mourant, soient exactement celles dont les théoriciens avaient besoin quatre-vingt-dix ans plus tard — rien de cela n'était prévisible, et tout cela est établi.
+
+« L'homme qui avait compris l'éternité et l'univers » : l'éternité, parce qu'il a su donner une valeur finie à ce qui ne finit pas ; l'univers, parce que ces valeurs se sont retrouvées dans sa structure. Le plus bel hommage qu'on puisse lui rendre est de continuer son travail avec ce qui lui a manqué faute de temps : des démonstrations. C'est ce que ce dépôt tente, ligne à ligne, et c'est pourquoi il dit aussi clairement ce qui reste à faire.
+
+---
+
+## Annexe A — Indications pour les exercices
+
+* **2.1** $\sum n r^n = r/(1-r)^2 \to +\infty$ quand $r \to 1^-$.
+* **2.2** $\eta(-1) = 1/4 = (1 - 4)\zeta(-1)$, donc $\zeta(-1) = -1/12$.
+* **2.3** $\zeta(-5) = -B_6/6 = -1/252$.
+* **3.2** $B_2(1/2) = 1/4 - 1/2 + 1/6 = -1/12$ ; $B_2(1) = 1/6$.
+* **3.3** Boson : $\tfrac12\zeta(-1)$ ; fermion à modes entiers : $-\tfrac12\zeta(-1)$ ; somme nulle.
+* **4.1** $p(0..10) = 1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42$ ; $p(4) = 5$, $p(9) = 30$.
+* **4.2** La formule donne environ $1{,}993 \times 10^8$ ; erreur relative d'environ $4{,}6\,\%$.
+* **5.2** $\ln\Omega \sim 2\pi\sqrt{n/15}$.
+* **5.3** $S/k_B = 4\pi G M^2/(\hbar c) \approx 1{,}0 \times 10^{77}$.
+* **6.1** $(1-q)^{24}(1-q^2)^{24} = 1 - 24q + 252q^2 - \cdots$
+* **7.2** Convergents : $1$ ; $0{,}998136038$ ; $0{,}998136045$ ; la valeur limite est $0{,}9981360446\ldots$ La convergence est immédiate car $e^{-2\pi} \approx 0{,}00187$.
+
+## Annexe B — Glossaire
+
+* **Forme modulaire** : fonction de $\tau$ (demi-plan supérieur) qui se transforme simplement sous $\tau \mapsto \tau + 1$ et $\tau \mapsto -1/\tau$.
+* **Quotient d'êta** : produit fini de puissances $\eta(d\tau)^{r_d}$.
+* **Charge centrale $c$** : nombre qui mesure le « nombre de degrés de liberté » d'une théorie conforme à deux dimensions.
+* **Trou noir extrémal** : trou noir dont la charge (ou le moment cinétique) est maximale pour sa masse ; sa température de Hawking est nulle.
+* **Régularisation zêta** : attribution d'une valeur finie à une somme divergente par prolongement analytique.
+* **Lean / Mathlib** : assistant de preuve et sa bibliothèque mathématique ; une preuve acceptée est vérifiée ligne à ligne par un noyau logique.
+
+## Annexe C — Références
+
+[AndrewsBerndt], [Baxter1980], [Bekenstein1973], [BringmannOno2006], [Cardy1986], [Casimir1948], [CDH2014], [Deligne1974], [DMZ2012], [EOT2011], [GHSS2009], [Hardy1940], [HardyRamanujan1918], [Hawking1975], [Kanigel1991], [Lovelace1971], [Polchinski1998], [Rademacher1937], [Ramanujan1916], [StromingerVafa1996], [Zwegers2002] — entrées complètes dans `dualscale/refs/bib/dualscale.bib`.

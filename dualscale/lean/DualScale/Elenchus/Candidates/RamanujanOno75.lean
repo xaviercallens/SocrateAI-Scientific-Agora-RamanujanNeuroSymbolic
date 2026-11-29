@@ -5,8 +5,9 @@ import Mathlib
 
 Source transcription: docs/elenchus/transcriptions/ramanujan-ono-75.md
 
-Status: OPEN CANDIDATES. Nothing here is verified or marked Tier A.
-These are statements only. They assert nothing and have no placeholder proofs.
+Status: OPEN CANDIDATES, with one exception. Items (1) and (5) are statements only.
+Item (7), literal reading, is REFUTED: `ono75_item7_nearest_integer_literal_false`
+proves its negation (standard axioms only), using the failure at n = 36.
 
 Stated: items (1), (5), (7).
 Not stated:
@@ -18,8 +19,9 @@ WARNING on item (7). A Layer-0 exact-integer check of the literal "nearest integ
 reading against the coefficients of 1/(1 - 2x + 2x^4 - 2x^9 + ...) finds 143
 mismatches for n in 1..200. The first is n = 20: the coefficient is 7336 and the
 RHS is 7336.516..., which rounds to 7337. The candidate below is the literal
-reading and is expected to be FALSE. T2 must decide the intended (asymptotic)
-meaning. It must not be promoted.
+reading and is FALSE (proved below at n = 36, where sqrt n is rational; n = 20 is
+the first failure but is not the one formalised). T2 must still decide the intended
+(asymptotic) meaning.
 -/
 
 open Real Filter Topology
@@ -67,5 +69,150 @@ def ono75_item7_nearest_integer_literal : Prop :=
     ∀ n : ℕ, 1 ≤ n →
       c n = round ((Real.cosh (Real.pi * Real.sqrt n)
                     - Real.sinh (Real.pi * Real.sqrt n) / (Real.pi * Real.sqrt n)) / (4 * n))
+
+/-! ## Refutation of the literal reading of item (7)
+
+The coefficients are computed exactly by a structural recursion, checked by the kernel
+at n = 36, and compared with a rigorous upper bound on Ramanujan's expression. -/
+
+/-- Reversed coefficient list `[c n, ..., c 0]` of 1/(1 - 2x + 2x^4 - ...). -/
+def ono75CList : ℕ → List ℤ
+  | 0 => [1]
+  | n + 1 =>
+    (-(∑ j ∈ Finset.range (n + 1), ono75ThetaCoeff (j + 1) * (ono75CList n).getD j 0))
+      :: ono75CList n
+
+/-- The coefficient of x^n in 1/(1 - 2x + 2x^4 - 2x^9 + ...). -/
+def ono75C (n : ℕ) : ℤ := (ono75CList n).headI
+
+lemma ono75CList_getD (n i : ℕ) (hi : i ≤ n) : (ono75CList n).getD i 0 = ono75C (n - i) := by
+  induction n generalizing i with
+  | zero =>
+    obtain rfl : i = 0 := by omega
+    rfl
+  | succ n ih =>
+    cases i with
+    | zero => rfl
+    | succ i =>
+      have : (ono75CList (n + 1)).getD (i + 1) 0 = (ono75CList n).getD i 0 := rfl
+      rw [this, ih i (by omega)]
+      congr 1
+      omega
+
+lemma ono75C_zero : ono75C 0 = 1 := rfl
+
+lemma ono75C_recurrence (n : ℕ) (hn : 1 ≤ n) :
+    ∑ j ∈ Finset.range (n + 1), ono75ThetaCoeff j * ono75C (n - j) = 0 := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  rw [Finset.sum_range_succ']
+  have h0 : ono75ThetaCoeff 0 = 1 := rfl
+  have hc : ono75C (m + 1)
+      = -(∑ j ∈ Finset.range (m + 1), ono75ThetaCoeff (j + 1) * (ono75CList m).getD j 0) := rfl
+  rw [h0, Nat.sub_zero, one_mul, hc]
+  have : ∀ j ∈ Finset.range (m + 1),
+      ono75ThetaCoeff (j + 1) * ono75C (m + 1 - (j + 1))
+        = ono75ThetaCoeff (j + 1) * (ono75CList m).getD j 0 := by
+    intro j hj
+    rw [ono75CList_getD m j (by simpa [Nat.lt_succ_iff] using hj)]
+    congr 2
+    omega
+  rw [Finset.sum_congr rfl this]
+  ring
+
+lemma ono75C_36 : ono75C 36 = 504886 := by decide +kernel
+
+/-- Upper bound: exp(6 pi) < 153552940. -/
+lemma ono75_exp_six_pi_lt : Real.exp (6 * π) < 153552940 := by
+  have hpi : π < 3.141592654 := lt_trans Real.pi_lt_d20 (by norm_num)
+  set x0 : ℝ := 19 - 6 * 3.141592654 with hx0
+  have hx0pos : (0 : ℝ) ≤ x0 := by rw [hx0]; norm_num
+  have hT : ∑ i ∈ Finset.range 7, x0 ^ i / (i.factorial : ℝ) ≤ Real.exp x0 :=
+    Real.sum_le_exp_of_nonneg hx0pos 7
+  have hmono : Real.exp x0 ≤ Real.exp (19 - 6 * π) := by
+    apply Real.exp_le_exp.mpr
+    rw [hx0]; linarith
+  have h19 : Real.exp 19 < (2.7182818286 : ℝ) ^ 19 := by
+    have : Real.exp 19 = Real.exp 1 ^ 19 := by
+      rw [← Real.exp_nat_mul]; norm_num
+    rw [this]
+    exact pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos 1).le (by norm_num)
+  have hsplit : Real.exp (6 * π) * Real.exp (19 - 6 * π) = Real.exp 19 := by
+    rw [← Real.exp_add]; congr 1; ring
+  have hTval : (11623502996 : ℝ) / 10000000000 ≤ ∑ i ∈ Finset.range 7, x0 ^ i / (i.factorial : ℝ) := by
+    rw [hx0]
+    norm_num [Finset.sum_range_succ, Nat.factorial]
+  have hE : (11623502996 : ℝ) / 10000000000 ≤ Real.exp (19 - 6 * π) := le_trans hTval (le_trans hT hmono)
+  have hpos : 0 < Real.exp (6 * π) := Real.exp_pos _
+  have : Real.exp (6 * π) * (11623502996 / 10000000000) < (2.7182818286 : ℝ) ^ 19 := by
+    calc Real.exp (6 * π) * (11623502996 / 10000000000)
+        ≤ Real.exp (6 * π) * Real.exp (19 - 6 * π) := by gcongr
+      _ = Real.exp 19 := hsplit
+      _ < _ := h19
+  have hnum : (2.7182818286 : ℝ) ^ 19 < 153552940 * (11623502996 / 10000000000) := by norm_num
+  nlinarith
+
+/-- The literal "nearest integer" reading of item (7) is FALSE: it fails at n = 36,
+    where the coefficient is 504886 but Ramanujan's expression is below 504885.5. -/
+theorem ono75_item7_nearest_integer_literal_false : ¬ ono75_item7_nearest_integer_literal := by
+  intro h
+  have h36 := h ono75C ono75C_zero ono75C_recurrence 36 (by norm_num)
+  rw [ono75C_36] at h36
+  have hsqrt : Real.sqrt ((36 : ℕ) : ℝ) = 6 := by
+    rw [show ((36 : ℕ) : ℝ) = 6 ^ 2 by norm_num]
+    exact Real.sqrt_sq (by norm_num)
+  rw [hsqrt, round_eq] at h36
+  have hpi_lo : (3 : ℝ) < π := Real.pi_gt_three
+  have hpi_hi : π < 3.141592654 := lt_trans Real.pi_lt_d20 (by norm_num)
+  have hE := ono75_exp_six_pi_lt
+  have hEpos : 0 < Real.exp (π * 6) := Real.exp_pos _
+  have hEinv : Real.exp (-(π * 6)) < 1 := by
+    have := Real.exp_lt_exp.mpr (show -(π * 6) < 0 by nlinarith)
+    simpa using this
+  have hEinvpos : 0 < Real.exp (-(π * 6)) := Real.exp_pos _
+  rw [show (6 : ℝ) * π = π * 6 by ring] at hE
+  -- F := the real expression; show F < 504885.5
+  have hF : (Real.cosh (π * 6) - Real.sinh (π * 6) / (π * 6)) / (4 * ((36 : ℕ) : ℝ))
+      < 504885.5 := by
+    rw [Real.cosh_eq, Real.sinh_eq]
+    have hs : (0 : ℝ) < π * 6 := by positivity
+    have hs_hi : π * 6 < 18.849555924 := by linarith
+    have key : (Real.exp (π * 6) + Real.exp (-(π * 6))) / 2
+        - (Real.exp (π * 6) - Real.exp (-(π * 6))) / 2 / (π * 6)
+        ≤ Real.exp (π * 6) * (1 / 2 - 1 / (2 * (π * 6))) + 1 := by
+      have h1 : Real.exp (-(π * 6)) * (1 / 2 + 1 / (2 * (π * 6))) ≤ 1 := by
+        have : 1 / (2 * (π * 6)) ≤ 1 / 2 := by
+          rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
+        nlinarith
+      have : (Real.exp (π * 6) + Real.exp (-(π * 6))) / 2
+          - (Real.exp (π * 6) - Real.exp (-(π * 6))) / 2 / (π * 6)
+          = Real.exp (π * 6) * (1 / 2 - 1 / (2 * (π * 6)))
+            + Real.exp (-(π * 6)) * (1 / 2 + 1 / (2 * (π * 6))) := by
+        field_simp; ring
+      linarith
+    have hcoef : 1 / 2 - 1 / (2 * (π * 6)) ≤ 1 / 2 - 1 / (2 * 18.849555924) := by
+      have : 1 / (2 * (18.849555924 : ℝ)) ≤ 1 / (2 * (π * 6)) := by
+        apply one_div_le_one_div_of_le (by positivity); linarith
+      linarith
+    have hcoefpos : (0 : ℝ) ≤ 1 / 2 - 1 / (2 * 18.849555924) := by norm_num
+    have hprod : Real.exp (π * 6) * (1 / 2 - 1 / (2 * (π * 6)))
+        ≤ 153552940 * (1 / 2 - 1 / (2 * 18.849555924)) := by
+      have hcp : 0 ≤ 1 / 2 - 1 / (2 * (π * 6)) := by
+        have : 1 / (2 * (π * 6)) ≤ 1 / 2 := by
+          rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
+        linarith
+      calc Real.exp (π * 6) * (1 / 2 - 1 / (2 * (π * 6)))
+          ≤ 153552940 * (1 / 2 - 1 / (2 * (π * 6))) := by gcongr
+        _ ≤ 153552940 * (1 / 2 - 1 / (2 * 18.849555924)) := by gcongr
+    have hnum : (153552940 : ℝ) * (1 / 2 - 1 / (2 * 18.849555924)) + 1 < 504885.5 * 144 := by
+      norm_num
+    rw [div_lt_iff₀ (by norm_num)]
+    norm_num at hnum ⊢
+    linarith
+  have hfloor := Int.floor_le
+    ((Real.cosh (π * 6) - Real.sinh (π * 6) / (π * 6)) / (4 * ((36 : ℕ) : ℝ)) + 1 / 2)
+  rw [← h36] at hfloor
+  norm_num at hfloor hF
+  linarith
+
 
 end DualScale.Elenchus.Candidates

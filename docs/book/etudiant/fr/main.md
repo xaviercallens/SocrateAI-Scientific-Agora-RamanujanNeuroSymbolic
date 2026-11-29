@@ -325,7 +325,7 @@ Nous avons soumis des pages des lettres de Ramanujan à Hardy à un audit en tro
 * La série de Bauer $\sum (-1)^n (4n+1)\left(\frac{(1/2)_n}{n!}\right)^3 = \frac{2}{\pi}$ (page 73).
 * Les fractions continues de Rogers–Ramanujan en $e^{-2\pi}$ et $e^{-\pi}$ (page 76) : accord à 50 chiffres.
 
-**[Faux]** Une affirmation de la première lettre (page 75, item 7) dit que le coefficient de $x^n$ d'une certaine série est « l'entier le plus proche » d'une expression explicite. Prise à la lettre, elle est fausse : 143 écarts pour $n \le 200$, le premier à $n = 20$ (coefficient $7336$, expression $7336{,}516$, qui s'arrondit à $7337$). Hardy l'avait déjà noté. L'idée — approcher un coefficient par le premier terme d'un développement — est exactement celle qui, corrigée, donnera la formule de Hardy–Ramanujan–Rademacher. L'erreur était le germe du théorème.
+**[Faux]** Une affirmation de la première lettre (page 75, item 7) dit que le coefficient de $x^n$ d'une certaine série est « l'entier le plus proche » d'une expression explicite. Prise à la lettre, elle est fausse : 143 écarts pour $n \le 200$, le premier à $n = 20$ (coefficient $7336$, expression $7336{,}516$, qui s'arrondit à $7337$). Hardy l'avait déjà noté. **[Lean ✓]** La machine le confirme sans calcul approché : à $n = 36$, le coefficient vaut exactement $504\,886$, alors que l'expression de Ramanujan reste strictement sous $504\,885{,}5$ (`ono75_item7_nearest_integer_literal_false`). L'idée — approcher un coefficient par le premier terme d'un développement — est exactement celle qui, corrigée, donnera la formule de Hardy–Ramanujan–Rademacher. L'erreur était le germe du théorème.
 
 **Deux leçons de formalisation.**
 

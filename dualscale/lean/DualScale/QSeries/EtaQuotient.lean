@@ -19,6 +19,7 @@
 
 import Mathlib.Data.Rat.Init
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.GCD
 import Mathlib.Tactic.Ring
 import DualScale.QSeries.Basic
 

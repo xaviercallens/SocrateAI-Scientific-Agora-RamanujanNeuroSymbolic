@@ -177,24 +177,28 @@ def _validate_reports(base: Path, errors: List[str]) -> None:
                     f"got {data.get('overall_verdict')!r}"
                 )
 
-    elenchus_ledger_path = base / "ramanujan_elenchus_audit_ledger.json"
-    if elenchus_ledger_path.is_file():
-        data = _load_json_object(elenchus_ledger_path, errors)
-        if data is not None:
-            if data.get("approved") is not True:
-                errors.append(
-                    f"{elenchus_ledger_path}: expected approved is True, got {data.get('approved')!r}"
-                )
-            if data.get("overall_verdict") != "APPROVED":
-                errors.append(
-                    f"{elenchus_ledger_path}: expected overall_verdict == 'APPROVED', "
-                    f"got {data.get('overall_verdict')!r}"
-                )
-            scores = data.get("elenchus_audit_scores")
-            if not isinstance(scores, dict) or not scores or not all(v is True for v in scores.values()):
-                errors.append(
-                    f"{elenchus_ledger_path}: all elenchus_audit_scores must be True, got {scores!r}"
-                )
+    for ledger_name in (
+        "ramanujan_elenchus_audit_ledger.json",
+        "ramanujan_horizon2_audit_ledger.json",
+    ):
+        ledger_path = base / ledger_name
+        if ledger_path.is_file():
+            data = _load_json_object(ledger_path, errors)
+            if data is not None:
+                if data.get("approved") is not True:
+                    errors.append(
+                        f"{ledger_path}: expected approved is True, got {data.get('approved')!r}"
+                    )
+                if data.get("overall_verdict") != "APPROVED":
+                    errors.append(
+                        f"{ledger_path}: expected overall_verdict == 'APPROVED', "
+                        f"got {data.get('overall_verdict')!r}"
+                    )
+                scores = data.get("elenchus_audit_scores")
+                if not isinstance(scores, dict) or not scores or not all(v is True for v in scores.values()):
+                    errors.append(
+                        f"{ledger_path}: all elenchus_audit_scores must be True, got {scores!r}"
+                    )
 
 
 def validate_certificates(cert_dir: Path | str = "dualscale/certificates") -> List[str]:

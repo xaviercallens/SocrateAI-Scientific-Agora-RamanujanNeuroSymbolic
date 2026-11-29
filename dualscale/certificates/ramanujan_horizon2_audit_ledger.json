@@ -1,0 +1,239 @@
+{
+  "workflow": "ramanujan_horizon2_workflow",
+  "methodology": "Socratic Elenchus (Prover -> Independent Skeptic -> Negative Controls -> Lean 4.33.1 Kernel & Mathesis-Gate -> Blind Auditor + Bounded Repair)",
+  "approved": true,
+  "overall_verdict": "APPROVED",
+  "live_lean_kernel_summary": {
+    "modules": {
+      "AllNAndPropositionsVerified.lean": {
+        "verified": 63,
+        "declared": 63
+      },
+      "CampaignV2Verified.lean": {
+        "verified": 275,
+        "declared": 275
+      },
+      "RamanujanElenchusCanon.lean": {
+        "verified": 253,
+        "declared": 253
+      },
+      "RamanujanHorizon2Core.lean": {
+        "verified": 69,
+        "declared": 69
+      }
+    },
+    "total_live_kernel_theorems": 660,
+    "axioms_subset": [
+      "propext"
+    ],
+    "horizon2_total_theorems": 168,
+    "horizon2_exported_audited_theorems": 69,
+    "horizon2_negative_controls_count": 16,
+    "canon_plus_horizon2_negative_controls_count": 36
+  },
+  "horizon2_lean_artifact": "dualscale/lean/DualScale/Discovery/RamanujanHorizon2Core.lean",
+  "horizon2_pytest_artifact": "tests/test_ramanujan_horizon2_core.py",
+  "roadmap_artifact": "docs/RAMANUJAN_LEAN4_ELENCHUS_ROADMAP.md",
+  "corpus_bib_artifact": "docs/literature/corpus_44.bib",
+  "corpus_bib_entries": 48,
+  "m2_remediated_files": [
+    "dualscale/lean/DualScale/QSeries/MockTheta.lean",
+    "dualscale/lean/DualScale/QSeries/ContinuedFraction.lean",
+    "dualscale/lean/DualScale/HoloAlg/Basic.lean",
+    "dualscale/lean/DualScale/HoloAlg/Operators.lean",
+    "dualscale/lean/DualScale/HoloAlg/VertexOperatorAlgebra.lean",
+    "dualscale/lean/DualScale/HoloAlg/F1Falsification.lean",
+    "dualscale/lean/DualScale/HoloAlg/ArnoldHydrodynamics.lean",
+    "dualscale/lean/DualScale/HoloAlg/Act1_TDuality.lean",
+    "dualscale/lean/DualScale/HoloAlg/Act2_Dictionary.lean",
+    "dualscale/lean/DualScale/HoloAlg/Act3_Resolution.lean",
+    "dualscale/lean/DualScale/HoloAlg/NewmanModular.lean",
+    "dualscale/lean/DualScale/Math/EtaQuotient.lean",
+    "tools/run_cache_discovery_batch.py",
+    "tools/monitor_rama.py",
+    "query_db.py",
+    "test_f1_wald_kerr.py",
+    "dualscale/certificates/f1_wald_falsification_certificate.json",
+    "tests/test_monitoring.py",
+    ".github/workflows/dualscale_ci.yml",
+    "dualscale/ci/run_certificates.py",
+    "tools/build_publication_packages.py"
+  ],
+  "elenchus_audit_scores": {
+    "r1_zero_custom_axioms": true,
+    "r2_zero_sorry": true,
+    "r3_anti_vacuity_and_sign_consistency": true,
+    "r4_grounded_citations_and_corpus_bib": true,
+    "r5_exact_arithmetic_and_negative_controls": true,
+    "elenchus_prover_skeptic_compliance": true
+  },
+  "audited_pillars": [
+    {
+      "pillar": "Pillar 1 (D1 / M8 / Lost Notebook Part III Ch. 2-4): Dyson Rank & Andrews-Garvan Crank mod 5/7/11",
+      "positive_theorems": [
+        "dysonRank_single_all_n",
+        "dysonRank_allOnes_all_n",
+        "crank_no_ones_eq_largest",
+        "crank_single_all_n",
+        "crank_allOnes_all_n",
+        "partitionsOf_length_matches_partList_14",
+        "dysonRank_equidist_mod5_p4_p9",
+        "dysonRank_equidist_mod5_p14",
+        "dysonRank_equidist_mod7_p5_p12",
+        "crank_equidist_mod5_p4_p9_p14",
+        "crank_equidist_mod7_p5_p12",
+        "crank_equidist_mod11_p6"
+      ],
+      "negative_controls": [
+        "neg_ctrl_dyson_rank_fails_mod11",
+        "neg_ctrl_crank_nonuniform_mod5_p3"
+      ],
+      "epistemic_tier": "A",
+      "audit_verdict": "APPROVED",
+      "notes": "Exact non-increasing partition enumeration partitionsOf matches partList 15 (p(4)=5, p(5)=7, p(6)=11, p(9)=30, p(12)=77, p(14)=135). Dyson rank and Andrews-Garvan (1988) crank definitions match verbatim; universal single/all-ones theorems and mod 5/7/11 equidistributions are kernel-verified (<= {propext}), with neg_ctrl_dyson_rank_fails_mod11 proving Dyson rank fails on p(6)=11 while crank succeeds."
+    },
+    {
+      "pillar": "Pillar 2 (D1/D2 / M6): Universal Glaisher's Partition Theorem (forall d >= 2, forall n)",
+      "positive_theorems": [
+        "oneSubQPow_mul_geomFactor",
+        "prodAllMinus_mul_prodGeom",
+        "prodAllMinus_split_mod",
+        "prodDiv_eq_prodDilatedMinus",
+        "prodAllMinus_stabilizes_all",
+        "prodGeom_stabilizes_all",
+        "prodNotDiv_stabilizes_all",
+        "glaisher_partition_theorem_all_d_all_n",
+        "glaisher_partition_theorem_all_d_all_len",
+        "glaisher_d2_d3_d4_d5_exact_16"
+      ],
+      "negative_controls": [
+        "neg_ctrl_glaisher_d1_degenerate",
+        "neg_ctrl_glaisher_d2_ne_d3"
+      ],
+      "epistemic_tier": "A",
+      "audit_verdict": "APPROVED",
+      "notes": "Non-circular universal FPS proof (forall d >= 2, forall n) using telescoping (1-q^m)(1+q^m+...+q^{(d-1)m}) = 1-q^{dm}, mod-d splitting, infinite-product stabilization, and unique FPS inverse cancellation; d in {2,3,4,5} match eta(d*tau)/eta(tau) through q^15."
+    },
+    {
+      "pillar": "Pillar 3 (D3/D4 / Lost Notebook Parts I-II): 5th/6th/7th-Order Mock Theta Functions & Cubic Continued Fraction C(q)",
+      "positive_theorems": [
+        "qPochInvList_exact_inverse_16",
+        "mock5_f0_stabilizes_all_n",
+        "mock7_F0_stabilizes_all_n",
+        "mock5_psi0_const_zero_all_M",
+        "mock7_F1_const_zero_all_M",
+        "mock5_f0_phi0_F0_psi0_chi0_f1_exact_16",
+        "mock5_chi0_eq_2F0_sub_phi0_neg_16",
+        "mock5_q_chi1_eq_2qF1_add_phi1_neg_16",
+        "mock6_phi_psi_rho_sigma_exact_16",
+        "mock6_lost_notebook_q_rho_sub_lam_neg_eq_psi_q2_16",
+        "mock7_F0_F1_F2_exact_16",
+        "euler_wallis_det_fps_all_k",
+        "cubic_cf_convergent_diff_vanishes_all_k",
+        "cubic_cf_matches_eta_quotient_16"
+      ],
+      "negative_controls": [
+        "neg_ctrl_mock5_chi0_sign_error",
+        "neg_ctrl_mock5_f0_not_legacy_stub",
+        "neg_ctrl_mock6_missing_neg_fails",
+        "neg_ctrl_cubic_cf_wrong_eta_sign_fails"
+      ],
+      "epistemic_tier": "A",
+      "audit_verdict": "APPROVED",
+      "notes": "Exact integer qPochList/qPochInvList generators and Lost Notebook identities (chi_0 = 2F_0 - phi_0(-q), q*chi_1 = 2q*F_1 + phi_1(-q), q*rho_6 - q*lam_6(-q) = psi_6(q^2)) match exact_qseries.py and MockTheta.lean 1:1; universal FPS Euler-Wallis determinant and q-adic convergence order k(k+1)/2 for C(q) match eta(tau)eta(6*tau)^3/(eta(2*tau)eta(3*tau)^3) through q^15."
+    },
+    {
+      "pillar": "Pillar 4 (D5/D9/D10 / M5): General Level-N Ono Thm 1.64-1.65 Cusp-Order Algebra & Roadmap Negative Controls",
+      "positive_theorems": [
+        "cuspOrderNum_append",
+        "cuspOrderNum_inv",
+        "cuspOrderNum_mul_inv_zero",
+        "cuspOrderNum_at_one_eq_onoSumNOverDR",
+        "cuspOrderNum_at_N_eq_N_mul_onoSumDR",
+        "ono164_closed_under_append",
+        "ono164_closed_under_inv",
+        "sturmBound_pos",
+        "ono165_level1_2_4_6_12_cusp_orders"
+      ],
+      "negative_controls": [
+        "neg_ctrl_saddlepoint_pentagonal_negative_ceff",
+        "neg_ctrl_saddlepoint_even_dilation_zero_odd_coeffs",
+        "neg_ctrl_nb1_nb3_cusp0_negative_ceff",
+        "neg_ctrl_rr_wrong_modulus_residues"
+      ],
+      "epistemic_tier": "A",
+      "audit_verdict": "APPROVED",
+      "notes": "Structurally terminating Euclidean myGcd (zero Quot.sound leak) and exact Ono Thm 1.65 cuspOrderNum / (24 * gcd(c^2, N)) verified across N in {1,2,4,6,12}, plus universal odd-coefficient vanishing for 1/eta(2*tau) and canonical c_eff(0) = -sum r_d/d sign consistency across Lean, certificates, DB queries, and monitoring."
+    },
+    {
+      "pillar": "Pillar 5 (D6 / M9): Chudnovsky (1988) & Ramanujan Level-2 (882) 1/pi Series",
+      "positive_theorems": [
+        "chudnovsky_k0_bracket_14_digits",
+        "chudnovsky_k1_bracket_28_digits",
+        "chudnovsky_ratio_lt_2e14_all_k",
+        "chudnovsky_ratio_lt_1e14_ge1",
+        "ramanujan_level2_k0_bracket_5_digits",
+        "ramanujan_level2_k1_bracket_11_digits",
+        "ramanujan_level2_k2_bracket_17_digits",
+        "ramanujan_level2_ratio_lt_1e5_all_k"
+      ],
+      "negative_controls": [
+        "neg_ctrl_chudnovsky_k0_fails_28_digits",
+        "neg_ctrl_chudnovsky_perturbed_13591408_fails_14_digits",
+        "neg_ctrl_chudnovsky_missing_alt_sign_fails_28_digits",
+        "neg_ctrl_ramanujan_level2_perturbed_1122_fails_5_digits"
+      ],
+      "epistemic_tier": "A",
+      "audit_verdict": "APPROVED",
+      "notes": "Exact Chudnovsky 14-digit & 28-digit squared integer brackets, Ramanujan Level-2 (4/pi, 1123+21460k, 882) 5/11/17-digit brackets, and universal forall k geometric convergence bounds (< 2e-14 for k>=0, < 1e-14 for k>=1, < 1e-5 for Level-2) verified alongside 4 sharp perturbation/sign negative controls."
+    }
+  ],
+  "deterministic_checks": {
+    "mathesis_gate_discovery_live_4_modules": {
+      "ok": true,
+      "rc": 0
+    },
+    "lean_h2_direct": {
+      "ok": true,
+      "rc": 0
+    },
+    "mathesis_gate_self_test": {
+      "ok": true,
+      "rc": 0
+    },
+    "mathesis_gate_strict": {
+      "ok": true,
+      "rc": 0
+    },
+    "audit_lean": {
+      "ok": true,
+      "rc": 0
+    },
+    "audit_citations_v3": {
+      "ok": true,
+      "rc": 0
+    },
+    "validate_refs": {
+      "ok": true,
+      "rc": 0
+    },
+    "run_certificates": {
+      "ok": true,
+      "rc": 0
+    },
+    "verify_qseries": {
+      "ok": true,
+      "rc": 0
+    },
+    "pytest": {
+      "ok": true,
+      "rc": 0
+    },
+    "preflight_clean": {
+      "ok": true,
+      "rc": 0
+    }
+  },
+  "defects_found": [],
+  "executive_audit_summary": "APPROVED after Stage 5 Round 1 Independent Blind Elenchus Audit (0 defects). All 4 gated Init-only Discovery modules pass live Lean 4.33.1 compilation and mathesis-gate footprint auditing with 660/660 theorems strictly <= {propext} (AllNAndPropositionsVerified: 63/63, CampaignV2Verified: 275/275, RamanujanElenchusCanon: 253/253, RamanujanHorizon2Core: 69/69 exported / 168 total with 16 neg_ctrl_* theorems). Milestone M2 legacy stub/sign remediation (MockTheta.lean, ContinuedFraction.lean, HoloAlg/*, Math/EtaQuotient.lean, monitor_rama.py, query_db.py, test_f1_wald_kerr.py, f1_wald_falsification_certificate.json) and Milestone M3 hygiene/CI/corpus_44.bib (48 entries) pass every deterministic gate (audit_lean: 49 files, mathesis_gate strict: 54 files, audit_citations: 0 warnings, run_certificates: PASS, verify_qseries: PASS, pytest: 55 passed, preflight_audit: 0 axioms / 0 sorry / 0 rfl / 10/10 CLI gates True)."
+}

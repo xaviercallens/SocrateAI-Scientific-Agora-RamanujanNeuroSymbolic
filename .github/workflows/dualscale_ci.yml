@@ -2,9 +2,9 @@ name: DualScale CI
 
 on:
   push:
-    branches: [ main, master, 'mathesis-gate/**' ]
+    branches: [ main, master, 'mathesis-gate/**', 'elenchus/**' ]
   pull_request:
-    branches: [ main, master, 'mathesis-gate/**' ]
+    branches: [ main, master, 'mathesis-gate/**', 'elenchus/**' ]
   workflow_dispatch:
 
 jobs:
@@ -87,7 +87,53 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lean NAMAGIRI.lean
 
+      - name: Run Lean kernel prover tests (need the lean binary)
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python -m pip install -r requirements.txt
+          pytest -v tests/test_exact_qseries_and_kernel.py -k TestLeanKernelProver
+
       - name: Run Live Footprint Verification on Discovery Modules
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           python3 tools/mathesis-gate/mathesis_gate.py dualscale/lean/DualScale/Discovery --exclude verify_ --exclude NormNumVerified --exclude Notebook
+
+  mathlib-full:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Elan and DualScale Lean Toolchain
+        run: |
+          TOOLCHAIN=$(cat dualscale/lean/lean-toolchain)
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TOOLCHAIN"
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Cache DualScale Lake & Mathlib Build
+        uses: actions/cache@v4
+        with:
+          path: dualscale/lean/.lake
+          key: ${{ runner.os }}-dualscale-lake-${{ hashFiles('dualscale/lean/lean-toolchain', 'dualscale/lean/lake-manifest.json') }}
+          restore-keys: |
+            ${{ runner.os }}-dualscale-lake-
+
+      - name: Fetch Mathlib Cache and Build DualScale
+        working-directory: dualscale/lean
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get && lake build DualScale
+
+      - name: Run Mathesis Gate on DualScale with Mathlib Env
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 tools/mathesis-gate/mathesis_gate.py . --lean-src dualscale/lean --lean-env dualscale/lean --exclude archive --exclude verify_

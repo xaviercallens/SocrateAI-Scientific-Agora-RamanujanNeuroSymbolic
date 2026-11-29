@@ -9,6 +9,7 @@ Ramanujan mock-theta catalog, and standalone zero-custom-axiom Lean 4 kernel pro
 from fractions import Fraction
 from pathlib import Path
 import re
+import shutil
 import pytest
 
 from src.lean.kernel_prover import (
@@ -73,6 +74,8 @@ class TestExactQSeries:
 
 
 class TestLeanKernelProver:
+    @pytest.mark.skipif(shutil.which("lean") is None,
+                        reason="needs the lean binary; run in the lean-kernel-live CI job")
     def test_zero_custom_axiom_kernel_proofs(self):
         ok, _, err = verify_single_eta_quotient_lean("unit_part", {1: -1}, coeff_len=10)
         assert ok, err

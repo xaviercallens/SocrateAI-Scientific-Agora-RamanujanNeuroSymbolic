@@ -29,8 +29,8 @@ def HolographicEnstrophyBound (Ω c_eff n κ : ℝ) : Prop :=
     `macroscopicEntropy 1 n = 2 * π`, enstrophy satisfies `Ω ≤ κ * (2 * π)` and `0 ≤ Ω`. -/
 theorem uniform_enstrophy_bps (Ω n κ : ℝ)
     (h_holo : HolographicEnstrophyBound Ω 1 n κ)
-    (h_c : macroscopicEntropy 1 n = 2 * pi) :
-    Ω ≤ κ * (2 * pi) ∧ 0 ≤ Ω := by
+    (h_c : macroscopicEntropy 1 n = 2 * π) :
+    Ω ≤ κ * (2 * π) ∧ 0 ≤ Ω := by
   rcases h_holo with ⟨h_ens, _h_kappa, h_bound⟩
   rw [h_c] at h_bound
   exact ⟨h_bound, h_ens⟩
@@ -38,7 +38,7 @@ theorem uniform_enstrophy_bps (Ω n κ : ℝ)
 /-- Conditional evaluation at level `n = 6` using `macroscopicEntropy_at_level_six`. -/
 theorem uniform_enstrophy_bps_at_six (Ω κ : ℝ)
     (h_holo : HolographicEnstrophyBound Ω 1 6 κ) :
-    Ω ≤ κ * (2 * pi) :=
+    Ω ≤ κ * (2 * π) :=
   (uniform_enstrophy_bps Ω 6 κ h_holo macroscopicEntropy_at_level_six).1
 
 end DualScale.Physics

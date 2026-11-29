@@ -15,9 +15,15 @@ variable {R : Type*} [CommRing R]
 
 /-- Structure of a 3x3 Magic Square over a commutative ring R with magic sum S. -/
 structure MagicSquare3 (R : Type*) [CommRing R] where
-  a11 : R; a12 : R; a13 : R
-  a21 : R; a22 : R; a23 : R
-  a31 : R; a32 : R; a33 : R
+  a11 : R
+  a12 : R
+  a13 : R
+  a21 : R
+  a22 : R
+  a23 : R
+  a31 : R
+  a32 : R
+  a33 : R
   S   : R
   -- Row sums
   h_r1 : a11 + a12 + a13 = S
@@ -63,10 +69,22 @@ theorem total_sum_3x3 (m : MagicSquare3 R) :
 
 /-- Structure of a 4x4 Magic Square over a commutative ring R with magic sum S. -/
 structure MagicSquare4 (R : Type*) [CommRing R] where
-  a11 : R; a12 : R; a13 : R; a14 : R
-  a21 : R; a22 : R; a23 : R; a24 : R
-  a31 : R; a32 : R; a33 : R; a34 : R
-  a41 : R; a42 : R; a43 : R; a44 : R
+  a11 : R
+  a12 : R
+  a13 : R
+  a14 : R
+  a21 : R
+  a22 : R
+  a23 : R
+  a24 : R
+  a31 : R
+  a32 : R
+  a33 : R
+  a34 : R
+  a41 : R
+  a42 : R
+  a43 : R
+  a44 : R
   S   : R
   -- Row sums
   h_r1 : a11 + a12 + a13 + a14 = S
@@ -108,11 +126,31 @@ theorem total_sum_4x4 (m : MagicSquare4 R) :
 
 /-- Structure of a 5x5 Magic Square over a commutative ring R with magic sum S. -/
 structure MagicSquare5 (R : Type*) [CommRing R] where
-  a11 : R; a12 : R; a13 : R; a14 : R; a15 : R
-  a21 : R; a22 : R; a23 : R; a24 : R; a25 : R
-  a31 : R; a32 : R; a33 : R; a34 : R; a35 : R
-  a41 : R; a42 : R; a43 : R; a44 : R; a45 : R
-  a51 : R; a52 : R; a53 : R; a54 : R; a55 : R
+  a11 : R
+  a12 : R
+  a13 : R
+  a14 : R
+  a15 : R
+  a21 : R
+  a22 : R
+  a23 : R
+  a24 : R
+  a25 : R
+  a31 : R
+  a32 : R
+  a33 : R
+  a34 : R
+  a35 : R
+  a41 : R
+  a42 : R
+  a43 : R
+  a44 : R
+  a45 : R
+  a51 : R
+  a52 : R
+  a53 : R
+  a54 : R
+  a55 : R
   S   : R
   -- Row sums
   h_r1 : a11 + a12 + a13 + a14 + a15 = S
@@ -159,20 +197,22 @@ theorem total_sum_5x5 (m : MagicSquare5 R) :
 /-! ## Arithmetic Progression Lemmas for Parameterized Magic Squares -/
 
 /-- Parameterized 3x3 Magic Square construction from parameters (x, a, b):
-    [[x+b,   x-a-b, x+a  ],
+    [[x-b,   x+a+b, x-a  ],
      [x-a+b, x,     x+a-b],
-     [x-a,   x+a+b, x-b  ]]
+     [x+a,   x-a-b, x+b  ]]
+    (Lucas's parametrization; an earlier version had columns 1 and 3 summing to
+    3x + 2b - 2a and 3x + 2a - 2b, which equal 3x only when a = b).
     This proves every parameterized matrix satisfies all magic square properties with S = 3 * x. -/
 def parameterizedMagicSquare3 (x a b : R) : MagicSquare3 R where
-  a11 := x + b
-  a12 := x - a - b
-  a13 := x + a
+  a11 := x - b
+  a12 := x + a + b
+  a13 := x - a
   a21 := x - a + b
   a22 := x
   a23 := x + a - b
-  a31 := x - a
-  a32 := x + a + b
-  a33 := x - b
+  a31 := x + a
+  a32 := x - a - b
+  a33 := x + b
   S   := 3 * x
   h_r1 := by ring
   h_r2 := by ring
@@ -192,7 +232,7 @@ theorem arithmetic_progression_center_row (x a b : R) :
   ring
 
 /-- Lemma: In the parameterized 3x3 magic square, the central column (a12, a22, a32)
-    forms an arithmetic progression with common difference (a + b). -/
+    forms an arithmetic progression with common difference -(a + b). -/
 theorem arithmetic_progression_center_col (x a b : R) :
     let m := parameterizedMagicSquare3 x a b
     m.a32 - m.a22 = m.a22 - m.a12 := by
@@ -200,7 +240,7 @@ theorem arithmetic_progression_center_col (x a b : R) :
   ring
 
 /-- Lemma: In the parameterized 3x3 magic square, the main diagonal (a11, a22, a33)
-    forms an arithmetic progression with common difference (-b). -/
+    forms an arithmetic progression with common difference b. -/
 theorem arithmetic_progression_main_diag (x a b : R) :
     let m := parameterizedMagicSquare3 x a b
     m.a33 - m.a22 = m.a22 - m.a11 := by
@@ -208,7 +248,7 @@ theorem arithmetic_progression_main_diag (x a b : R) :
   ring
 
 /-- Lemma: In the parameterized 3x3 magic square, the anti-diagonal (a13, a22, a31)
-    forms an arithmetic progression with common difference (-a). -/
+    forms an arithmetic progression with common difference a. -/
 theorem arithmetic_progression_anti_diag (x a b : R) :
     let m := parameterizedMagicSquare3 x a b
     m.a31 - m.a22 = m.a22 - m.a13 := by

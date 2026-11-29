@@ -1,4 +1,7 @@
 -- DualScale/HoloAlg/NewmanModular.lean
+import Mathlib.Data.Rat.Init
+import Mathlib.Data.Int.Basic
+import Mathlib.Tactic.NormNum
 /-!
 # Newman's Theorem on Eta-Quotients and Modular Forms on Γ₀(N)
 ==============================================================
@@ -13,14 +16,11 @@ following Newman (1956, 1959) and Gordon-Hughes (1993).
    - Congruence 1: ∑ d * r_d ≡ 0 [ZMOD 24]
    - Congruence 2: ∑ (N/d) * r_d ≡ 0 [ZMOD 24]
 2. `CuspOrder`:
-   - Holomorphic vanishing order at cusp c/d:
-     ord_{c}(f) = (N / (24 * gcd(c, N/c))) * ∑_{d | N} (gcd(c, d)^2 * r_d / d)
+   - Holomorphic vanishing order at cusp a/c (`c | N`, Ono 2004 Theorem 1.65):
+     ord_{a/c}(f) = (N / (24 * gcd(c^2, N))) * ∑_{d | N} (gcd(c, d)^2 * r_d / d)
 3. Zero-Axiom Lean 4 verification theorems.
 -/
 
-import Mathlib.Data.Rat.Init
-import Mathlib.Data.Int.Basic
-import Mathlib.Tactic.NormNum
 
 namespace DualScale.HoloAlg.Newman
 
@@ -59,12 +59,10 @@ theorem ramanujan_delta_weight : ramanujan_delta.weight = 12 := by
   norm_num
 
 theorem ramanujan_delta_congruence_1 : ramanujan_delta.mod24_sum_d % 24 = 0 := by
-  dsimp [ramanujan_delta, EtaState.mod24_sum_d]
-  norm_num
+  norm_num [ramanujan_delta, EtaState.mod24_sum_d]
 
 theorem ramanujan_delta_congruence_2 : ramanujan_delta.mod24_sum_Nd % 24 = 0 := by
-  dsimp [ramanujan_delta, EtaState.mod24_sum_Nd]
-  norm_num
+  norm_num [ramanujan_delta, EtaState.mod24_sum_Nd]
 
 /-- Dedekind Eta ground state η(τ) (Level N = 1, Weight k = 1/2) -/
 def dedekind_eta : EtaState := {

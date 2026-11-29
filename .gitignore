@@ -41,3 +41,4 @@ dualscale/lean/DualScale/Discovery/verify_*.lean
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+docs/book/etudiant/dist/

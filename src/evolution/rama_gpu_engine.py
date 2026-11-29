@@ -26,7 +26,7 @@ def vectorized_rama_search(batch_size: int = 1_000_000, d_max: int = 12) -> None
     # 2. Modular weight: k = (1/2) * sum(r_d)
     weight = 0.5 * torch.sum(exponents, dim=1)
 
-    # 3. Leading q-power = (1/24) * sum(d * r_d), and ground state shift E0 = -leading_q_power
+    # 3. Leading q-power = (1/24) * sum(d * r_d) (= E0 under convention C1); ground_state_shift = -leading_q_power = -E0 (T2 item 86)
     leading_q_power = (1.0 / 24.0) * torch.sum(divisors * exponents, dim=1)
     ground_state_shift = -leading_q_power
 

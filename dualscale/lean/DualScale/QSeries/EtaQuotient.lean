@@ -2,7 +2,7 @@
 -- =================================================================================
 -- Provides computable functions for modular weight (k), cusp-0 effective central
 -- charge (c_eff(0)), general cusp effective central charge c_eff(c), ground state
--- energy shift (E₀), and Ono Theorem 1.64 modularity checks from an eta-quotient's
+-- energy shift (-E₀ under convention C1, T2 item 86), and Ono Theorem 1.64 modularity checks from an eta-quotient's
 -- discrete factor list. All proofs use `norm_num` for machine-verified arithmetic.
 --
 -- IMPORTANT EPSTEMIC NOTE:
@@ -32,7 +32,7 @@ open DualScale.QSeries
 An eta-quotient is represented as a list of `(divisor, exponent)` pairs:
   f(τ) = ∏ η(dᵢ·τ)^{rᵢ}
 
-All physical quantities (k, c_eff, E₀) are computable from this list alone,
+All physical quantities (k, c_eff, shift = -E₀) are computable from this list alone,
 without expanding the infinite product.
 -/
 
@@ -72,10 +72,10 @@ def cuspCEff (eq : EtaQuot) (c : ℕ) : ℚ :=
 
 -- ═══════════════════════════════════════════════════════════════════════════════
 -- Task 1.6: Ground State Energy Shift & Ono (2004) Theorem 1.64 Checks
--- E₀ = -(1/24) · ∑ dᵢ · rᵢ
+-- shift = -(1/24) · ∑ dᵢ · rᵢ = -E₀ under convention C1 (T2 item 86)
 -- ═══════════════════════════════════════════════════════════════════════════════
 
-/-- Compute the ground state energy shift E₀ = -(1/24) · ∑ (dᵢ · rᵢ). -/
+/-- Ground-state shift `-(∑ d * r_d) / 24`, i.e. MINUS the leading q-exponent (order at infinity). Under convention C1 (T2 item 86) the vacuum energy is E_0 = +(∑ d * r_d) / 24 = h - c/24, so this function returns -E_0 (e.g. +1/24 for 1/eta). The `_E0` theorem names predate this note and denote this shift, not E_0. -/
 def groundStateShift (eq : EtaQuot) : ℚ :=
   -(eq.factors.foldl (fun acc dr => acc + (dr.1 : ℚ) * (dr.2 : ℚ)) 0) / 24
 

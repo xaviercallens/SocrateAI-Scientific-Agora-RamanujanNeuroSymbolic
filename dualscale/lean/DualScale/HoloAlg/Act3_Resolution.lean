@@ -14,20 +14,14 @@ open Classical
 open DualScale.Physics
 
 /--
-  Act III — Theorem 3 (Conditional Macroscopic Enstrophy Compactness, **Tier C / Tier L**):
-  Given:
-  - A concrete `DualScale.Physics.FluidSystem V` and precompactness predicate
-    `IsL2Precompact : Set V → Prop`,
-  - An explicit **Tier L** hypothesis `h_al : AubinLionsPrinciple sys IsL2Precompact`,
-  - A **Tier C** holographic boundary enstrophy bound `h_dual` from the
-    categorical composition `DualScaleFunctor κ hκ (HoloAlgFunctor n hn objN)`, and
-  - A uniform kinetic energy bound `h_ke_bound`,
-  the ensemble `S` satisfies `EnergyEnstrophyBounded sys S` and hence
-  `IsL2Precompact S`.
+  Act III corollary (relabeled 2026-11-29, T2 item 113): one application of the
+  hypothesis `h_al`. The enstrophy bound fed to `h_al` is any constant
+  `M ≥ 0` dominating the enstrophy; the holographic value from
+  `DualScaleFunctor` plays no role beyond being such a constant. This is a
+  bookkeeping corollary of `h_al`, not a "Theorem 3", and carries no Tier A
+  or Tier B weight.
 
-  **Epistemic Disclaimer:** This is a strictly conditional **Tier C / Tier L**
-  implication parameterized by explicit analytic and holographic hypotheses;
-  it is **NOT** an unconditional proof of 3D Navier-Stokes global regularity.
+  It is NOT a proof of 3D Navier-Stokes regularity or of any analytic estimate.
 -/
 theorem act3_macroscopic_enstrophy_bound {V : Type*}
     (sys : FluidSystem V) (IsL2Precompact : Set V → Prop)

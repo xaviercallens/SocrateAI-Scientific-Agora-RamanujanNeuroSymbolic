@@ -38,17 +38,8 @@ theorem vorticity_l2_bound_of_hypothesisU
   rw [h_vac_scale] at h_ens
   exact (le_div_iff₀ (by norm_num : (0 : ℝ) < (11672 : ℝ) / 10000)).mpr (by linarith)
 
-/-- Conditional Aubin–Lions compactness step (Tier L + Tier C):
-    given `AubinLionsCompactnessPrinciple fam`, uniform kinetic energy,
-    negative-Sobolev time-derivative regularity, and `HypothesisUOn fam`,
-    `fam` admits a strongly `L²(fam.Ω)`-convergent subsequence `seq k → 0`. -/
-lemma compactness_step_is_open
-    (fam : GalerkinFamily)
-    (h_al : AubinLionsCompactnessPrinciple fam)
-    (h_ke : KineticEnergyBound fam)
-    (h_dt : TimeDerivNegativeSobolevBound fam)
-    (hU : HypothesisUOn fam) :
-    AdmitsStrongL2SubsequenceLimit fam :=
-  aubin_lions_subsequence_of_hypothesisU fam h_al h_ke h_dt hU
+-- Removed 2026-11-29 (T2 item 119, R3): `compactness_step_is_open` only
+-- forwarded to `aubin_lions_subsequence_of_hypothesisU`, which was the
+-- hypothesis `AubinLionsCompactnessPrinciple fam` applied once.
 
 end DualScale.NS

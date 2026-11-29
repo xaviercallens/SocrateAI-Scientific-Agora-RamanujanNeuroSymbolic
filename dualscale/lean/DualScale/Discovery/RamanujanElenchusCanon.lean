@@ -837,6 +837,7 @@ def modularWeight (eq : EtaQuot) : Int × Nat :=
   let s := eq.factors.foldl (fun acc dr => acc + dr.2) 0
   ratNorm s 2
 
+/-- Ground-state shift `-(∑ d * r_d) / 24`, i.e. MINUS the leading q-exponent (order at infinity). Under convention C1 (T2 item 86) the vacuum energy is E_0 = +(∑ d * r_d) / 24 = h - c/24, so this function returns -E_0 (e.g. +1/24 for 1/eta). The `_E0` theorem names predate this note and denote this shift, not E_0. -/
 def groundStateShift (eq : EtaQuot) : Int × Nat :=
   let s := eq.factors.foldl (fun acc dr => acc + (dr.1 : Int) * dr.2) 0
   ratNorm (-s) 24

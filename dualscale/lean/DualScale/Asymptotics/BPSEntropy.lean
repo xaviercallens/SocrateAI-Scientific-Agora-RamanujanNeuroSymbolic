@@ -54,19 +54,12 @@ theorem macroscopicEntropy_at_level_six :
   have h1 : (1 : ℝ) * 6 / 6 = 1 := by norm_num
   rw [h1, Real.sqrt_one, mul_one]
 
-/-! ## Conditional Micro-Macro Bridge (Tier C) -/
+/-! ## Micro-macro bridge: removed (2026-11-29, T2 item 74, R3)
 
-/-- Conditional bridge: if a BPS eta-quotient's microscopic saddle-point entropy
-    equals a black hole's Bekenstein-Hawking entropy under an explicit area-law
-    identification hypothesis `h_area_law`, then Bekenstein-Hawking entropy matches
-    the Cardy formula and the state satisfies `isBPS eq`. -/
-theorem bps_micro_macro_match_conditional
-    (eq : EtaQuot) (bh : BlackHoleMacroData) (n : ℝ)
-    (h_bps : isBPS eq)
-    (h_area_law : bekensteinHawkingEntropy bh = saddlePointEntropy (cEff eq : ℝ) n) :
-    bekensteinHawkingEntropy bh = macroscopicEntropy (cEff eq : ℝ) n ∧ isBPS eq := by
-  refine ⟨?_, h_bps⟩
-  rw [h_area_law]
-  simp only [saddlePointEntropy, macroscopicEntropy]
+`bps_micro_macro_match_conditional` was circular. `saddlePointEntropy` and
+`macroscopicEntropy` are the same expression 2 pi sqrt(c n / 6), so the
+"match" was the hypothesis `h_area_law` rewritten. A real bridge needs a
+microscopic entropy defined independently (e.g. log of the eta-quotient
+coefficients) and an asymptotic theorem relating it to the Cardy formula. -/
 
 end DualScale.Asymptotics

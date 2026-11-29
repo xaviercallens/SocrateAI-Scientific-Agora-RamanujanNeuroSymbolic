@@ -92,7 +92,17 @@ for (let round = 1; round <= MAX_ROUNDS; round++) {
       { label: `review:r${round}:s${i}`, phase: 'Review', model: MODEL, schema: { type: 'object', properties: { findings: { type: 'array', items: FINDING_SCHEMA } }, required: ['findings'] } },
     )),
   )
-  const issues = reviews.flatMap(r => (r.findings || []).flatMap(f => (f.issues || []).map(i => ({ ...i, file: f.file }))))
+  const issues = reviews.filter(Boolean).flatMap(r => (r.findings || []).flatMap(f => (f.issues || []).map(i => ({ ...i, file: f.file }))))
+
+  // Repair: T1 fixes for issues that need no math judgment. Without this step
+  // the fixable count never falls and the loop always hits MAX_ROUNDS.
+  const fixable = issues.filter(i => !i.needs_t2)
+  if (fixable.length) {
+    await agent(
+      `${GUARDRAILS}\nFix ONLY these non-mathematical issues (hygiene, imports, docstring labels that overclaim, unused-hypothesis lint). Do not change any theorem or definition statement, do not change any number, and do not touch anything that needs T2 judgment. After editing, run lake build on each touched module from dualscale/lean and revert any edit that does not build. Return a short list of what you fixed and what you left. Issues: ${JSON.stringify(fixable)}`,
+      { label: `repair:r${round}`, phase: 'Review', model: MODEL },
+    )
+  }
 
   // 4. Formalize: T1 Haiku work from the explicit spec in the notebook
   // transcriptions. Output is a candidate in the Elenchus area only,
@@ -118,9 +128,13 @@ for (let round = 1; round <= MAX_ROUNDS; round++) {
 
   // Stop when the gate is clean and nothing remains for Haiku to fix.
   // T2 items remain open by design, so the loop never reports "certified".
-  const haikuFixable = issues.filter(i => !i.needs_t2).length
-  if (gate.clean && haikuFixable === 0) break
+  if (gate.clean && fixable.length === 0) break
 }
+
+// Status is computed here, not left to an agent. Candidates are statements
+// without proofs, so nothing reaches "certified" through this loop.
+const last = ledger.rounds[ledger.rounds.length - 1]
+ledger.status = last && last.clean && last.t2 === 0 ? 'READY_FOR_T2' : 'OPEN'
 
 await agent(
   `${GUARDRAILS}\nWrite ${LOOP_LEDGER} as JSON with this exact content: ${JSON.stringify(ledger)}. Do not claim certification. Final status must be one of OPEN or READY_FOR_T2.`,

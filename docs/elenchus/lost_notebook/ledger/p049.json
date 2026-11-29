@@ -1,0 +1,93 @@
+{
+ "page": 49,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-085.jpg",
+ "topic": "Table of the coefficients u_n, v_n (n = 1..100) of the Rogers-Ramanujan continued fraction and of its reciprocal, with u_175 and u_1000..u_1004, v_1000, v_1001",
+ "entries": [
+  {
+   "id": "p049-01",
+   "latex": "1/(1 + x/(1 + x^2/(1 + ...))) = u_0 + u_1 x + u_2 x^2 + ...",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "NOT_CHECKED",
+   "note": "Definition of u_n (Rogers-Ramanujan continued fraction without the factor x^(1/5)). Nothing to check by itself; the coefficients are checked in p049-03, -05, -08.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p049-02",
+   "latex": "1 + x/(1 + x^2/(1 + ...)) = v_0 + v_1 x + v_2 x^2 + ...",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "NOT_CHECKED",
+   "note": "Definition of v_n (the reciprocal series). Coefficients checked in p049-04, -06, -08.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p049-03",
+   "latex": "Table, u_n for n = 1..59 (n:u_n): 1:-1, 2:1, 3:0, 4:-1, 5:1, 6:-1, 7:1, 8:0, 9:-1, 10:2, 11:-3, 12:2, 13:0, 14:-2, 15:4, 16:-4, 17:3, 18:-1, 19:-3, 20:6, 21:-7, 22:5, 23:0, 24:-5, 25:9, 26:-10, 27:7, 28:-1, 29:-7, 30:14, 31:-16, 32:11, 33:-1, 34:-11, 35:20, 36:-22, 37:16, 38:-2, 39:-15, 40:29, 41:-33, 42:23, 43:-2, 44:-23, 45:41, 46:-45, 47:32, 48:-4, 49:-30, 50:57, 51:-64, 52:45, 53:-4, 54:-43, 55:78, 56:-86, 57:60, 58:-7, 59:-57",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "u_7 is an overwritten glyph (0 and 1 on top of each other), u_3 and u_8 heavily inked 0, u_58 partly under an ink blot (-7 visible), u_59 overwritten (both readers first read -59; a top bar and a ring are added over the digits). The computation gives u_7 = 1, u_58 = -7, u_59 = -57; the overwriting makes each compatible with the ink and they were adopted, so for these three cells the agreement is not independent evidence. All other cells were read before computing. Second reader: agree, with that caveat on u_59.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p049-04",
+   "latex": "Table, v_n for n = 1..59 (n:v_n): 1:1, 2:0, 3:-1, 4:0, 5:1, 6:1, 7:-1, 8:-2, 9:0, 10:2, 11:2, 12:-1, 13:-3, 14:-1, 15:3, 16:3, 17:-2, 18:-5, 19:-1, 20:6, 21:5, 22:-3, 23:-8, 24:-2, 25:8, 26:7, 27:-5, 28:-12, 29:-2, 30:13, 31:12, 32:-7, 33:-18, 34:-4, 35:18, 36:16, 37:-11, 38:-26, 39:-5, 40:27, 41:24, 42:-14, 43:-37, 44:-8, 45:37, 46:33, 47:-21, 48:-52, 49:-10, 50:53, 51:47, 52:-29, 53:-72, 54:-15, 55:71, 56:63, 57:-40, 58:-98, 59:-19",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "All 59 cells agree with the reading made before computing.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p049-05",
+   "latex": "Table, u_n for n = 41..100 (n:u_n): 41:-33, 42:23, 43:-2, 44:-23, 45:41, 46:-45, 47:32, 48:-4, 49:-30, 50:57, 51:-64, 52:45, 53:-4, 54:-43, 55:78, 56:-86, 57:60, 58:-7, 59:-57, 60:107, 61:-119, 62:83, 63:-8, 64:-79, 65:143, 66:-157, 67:110, 68:-12, 69:-103, 70:191, 71:-212, 72:147, 73:-14, 74:-139, 75:253, 76:-277, 77:193, 78:-22, 79:-180, 80:332, 81:-366, 82:254, 83:-25, 84:-238, 85:432, 86:-473, 87:328, 88:-35, 89:-305, 90:561, 91:-616, 92:426, 93:-43, 94:-397, 95:720, 96:-787, 97:545, 98:-59, 99:-504, 100:923",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "MISMATCH",
+   "agree_terms": 57,
+   "note": "Second reader, disputed: MISMATCH in one cell. u_98 is written -59 (a closed loop with a straight descender, not overwritten; both readers read -59 before computing; the 8 of the row label '98' is a different, open glyph, and the 8 of v_98 = -875 beside it is an ordinary 8). The exact coefficient is -58, so the first reader's adoption of -58 is not allowed by the ink; with -58 all 60 coefficients agree (check p049-05b). Probably a slip of the page. Rows 41..59 overlap p049-03 (u_59 overwritten, see there). u_96 = -787 and u_97 = 545 are the rewritten values (the struck ones were wrong). The check uses the product form of the continued fraction (Rogers-Ramanujan), which p049-03 confirms on the first 60 coefficients.",
+   "second_reader": "disputed"
+  },
+  {
+   "id": "p049-06",
+   "latex": "Table, v_n for n = 41..100 (n:v_n): 41:24, 42:-14, 43:-37, 44:-8, 45:37, 46:33, 47:-21, 48:-52, 49:-10, 50:53, 51:47, 52:-29, 53:-72, 54:-15, 55:71, 56:63, 57:-40, 58:-98, 59:-19, 60:99, 61:88, 62:-53, 63:-133, 64:-27, 65:131, 66:115, 67:-73, 68:-178, 69:-35, 70:177, 71:156, 72:-95, 73:-236, 74:-48, 75:232, 76:204, 77:-127, 78:-311, 79:-61, 80:308, 81:270, 82:-165, 83:-407, 84:-82, 85:397, 86:348, 87:-216, 88:-528, 89:-104, 90:519, 91:455, 92:-277, 93:-682, 94:-123, 95:664, 96:580, 97:-359, 98:-875, 99:-172, 100:855",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "MISMATCH",
+   "agree_terms": 53,
+   "note": "MISMATCH in exactly one cell: the ink has v_94 = -123, clearly written; the computed coefficient is -137. Every other cell of n = 41..100 agrees (checked separately in exploration: the only differences between the table as read and the computed u_n, v_n for n = 1..100 are the cells discussed in p049-03, -05 and this one). The page is wrong here, not the reading. v_92 = -277 and v_93 = -682 are the rewritten values and are correct.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p049-07",
+   "latex": "u_175 = 2[8?]000",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Second reader, corrected: the second digit is a rounded glyph closed at the bottom and reads 8 rather than 3 (the 3s of this page are angular with a flat top); both readers first read 28000. Plain integer computation of the product gives u_175 = 23000 exactly. Either the glyph is a 3 or the page has a slip; not decided. A single coefficient is not a 60-term check, hence NOT_CHECKED.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p049-08",
+   "latex": "u_1000 = +5993121914765; u_1001 = -6350438492321; u_1002 = +4250929592570; u_1003 = -425926536804; u_1004 = -3696977344774; v_1000 = +5610128323077; v_1001 = +4746999287152",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "All seven 13-digit values are exactly right (the check compares the seven integers, packed as one series; agree_terms = 60 means no difference). Written sideways in the right margin, with a rule between the u and the v values.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p049-09",
+   "latex": "v_1002 =",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Left blank by Ramanujan. The computed value is v_1002 = -2820232875415 (not on the page).",
+   "second_reader": "agree"
+  }
+ ]
+}

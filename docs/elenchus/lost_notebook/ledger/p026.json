@@ -1,0 +1,173 @@
+{
+ "page": 26,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-062.jpg",
+ "topic": "Decompositions of the theta series sum a^n x^{n^2/4} into products of Euler-type sums; asymptotic expansion of the continued fraction 1/(1+ a e^{-eps}/(1+ a e^{-2 eps}/(1+...))); a relation (1-v)/(1+v) = phi(x^5)/phi(x) for a product of two Rogers-Ramanujan continued fractions; product expansion of the partial theta function; three-parameter transformations with coefficients c_n",
+ "entries": [
+  {
+   "id": "p026-01",
+   "latex": "{1 + a x^{1/4}/(1-x) + a^2 x/((1-x)(1-x^2)) + [blot]/((1-x)(1-x^2)(1-x^3)) + ...} x {1 + (1/a^2) x/(1-x) + (1/a^4) x^4/((1-x)(1-x^2)) + (1/a^6) x^9/((1-x)(1-x^2)(1-x^3)) + ...} + {x^{1/4} + a x/(1-x) + a^2 x^{9/4}/((1-x)(1-x^2)) + ...}{1/a + (1/a^3) x^2/(1-x) + (1/a^5) x^6/((1-x)(1-x^2)) + ...} = {1 + (a+1/a) x^{1/4} + (a^2+1/a^2) x + ...} / ((1-x)(1-x^2)(1-x^3)...)   [Reading: [sum_{n>=0} a^n x^{n^2/4}/(x;x)_n][sum_{n>=0} a^{-2n} x^{n^2}/(x;x)_n] + [sum_{n>=0} a^n x^{(n+1)^2/4}/(x;x)_n][sum_{n>=0} a^{-2n-1} x^{n(n+1)}/(x;x)_n] = [sum_{n in Z} a^n x^{n^2/4}] / (x;x)_inf]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked with x -> q^4 at a=2. The numerator of the fourth term of the first series is under an ink blot; the fractional exponents (1/4, 9/4) are small but legible and are fixed by the pattern n^2/4, (n+1)^2/4. An ink blot ('66'-like scribble) covers the end of the third brace.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-01b",
+   "latex": "Same statement as p026-01: a=-1/3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p026-01 (a=-1/3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-02",
+   "latex": "1/(1+ a e^{-eps}/(1+ a e^{-2 eps}/(1+ ...))) = ((-1 + sqrt(1+4a))/(2a)) exp{ a eps/(1+4a) - a(1-a) eps^2/(2 (1+4a)^{5/2}[?]) + a(1-a)(1-14a) eps^3/(6 (1+4a)^4) - ... }",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Asymptotic expansion as eps -> 0; not a formal power series identity in q, so no exact check. The exponent 5/2 of (1+4a) in the eps^2 term is overwritten and hard to read. Numerical check with mpmath (40 digits, a = 0.3 and a = 2, eps = 0.02 and 0.01): with the exponent 5/2 the residual after three terms is ~1e-10 and scales like eps^4; with exponent 2 or 3 the residual stays ~1e-6 (order eps^2). So the numerics support 5/2 and the coefficients a/(1+4a), a(1-a)/2, a(1-a)(1-14a)/6. Second reader (agree): numerics repeated independently with mpmath (a = 0.3, 2; eps = 0.02, 0.01): residual 2.7e-10 -> 1.7e-11 with exponent 5/2 (ratio 16 = eps^4), about 1e-6 with 2 or 3.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-03",
+   "latex": "(1-x)(1-x^3)... (1 + x^3/(1-x^2) + x^10/((1-x^2)(1-x^4)) + ...) = 1 - x/(1-x^2) + x^3/((1-x^2)(1-x^4)) - ...   [Reading: (x;x^2)_inf sum_{n>=0} x^{2n^2+n}/(x^2;x^2)_n = sum_{n>=0} (-1)^n x^{n(n+1)/2}/(x^2;x^2)_n]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Right side runs into the margin; signs - + - read from the ink and confirmed (with all signs + the agreement is 1 term).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-04",
+   "latex": "(1-x)(1-x^3)... (1 + x/(1-x^2) + x^6/((1-x^2)(1-x^4)) + ...) = 1 - x^2/(1-x^2) + x^5[?]/((1-x^2)(1-x^4)) ...   [Reading: (x;x^2)_inf sum_{n>=0} x^{2n^2-n}/(x^2;x^2)_n = sum_{n>=0} (-1)^n x^{n(n+3)/2}/(x^2;x^2)_n]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The exponent in the third term on the right is heavily inked and can be read 5 or 6. Tried: x^6 with general exponent n(n+1) (agreement 5 terms only, and impossible since the left side has odd powers); x^5 with exponent n(n+3)/2 agrees to 60 terms. The computation decided for x^5. Second reader (agree): the glyph has a closed lower bowl and a bar to the right at the top, so it can be a 5; the 6 of the left side has no such bar. x^5 is allowed by the ink.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-05",
+   "latex": "N.B. a = 1. phi(x^{1/4}) can be separated to (phi(x^{1/4}) + phi(-x^{1/4})[?])/2 and (1/2){phi(x^{1/4}) - phi(-x^{1/4})[?]}",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose remark on p026-01 at a=1: the theta series in x^{1/4} splits into its even and odd parts. The arguments inside the four phi's are tiny and partly illegible (the minus signs are not visible); the reading given is the one that makes sense of 'separated'. Not a statement to check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-06",
+   "latex": "v = x/(1+ x^4[?]/(1+ x^8[?]/(1+ ...))) x 1/(1+ x/(1+ x^2/(1+ ...))),  then (1-v)/(1+v) = phi(x^5)/phi(x)   [Reading: v = x C(x^4) C(x) with C(q) = 1/(1+ q/(1+ q^2/(1+ ...))), i.e. v = R(x) R(x^4) for the Rogers-Ramanujan continued fraction R(q) = q^{1/5} C(q); (1-v)/(1+v) = phi(x^5)/phi(x)]",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The exponents in the first continued fraction are tiny: they can be read x^5, x^10 or x^4, x^8. Tried: x^5, x^10 (agreement 5 terms); the first fraction divided by the second, and phi(-x^5)/phi(-x) on the right (1-2 terms); x^4, x^8 agrees to 60 terms. The computation decided for x^4, x^8. Relation between R(q)R(q^4) and phi(q^5)/phi(q): identification from memory, not checked against the literature. Second reader (agree): the second exponent is a single glyph (8, not the two digits of 10), which favours x^4, x^8 independently of the computation.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-07",
+   "latex": "{1 + (a+1/a) x^{1/4} + (a^2+1/a^2) x + ...}{1 - a x^{1/4}/(1-x) + a^2 x/((1-x)(1-x^2)) - ...} - {1 - (a+1/a) x^{1/4} + (a^2+1/a^2) x - ...}{1 + a x^{1/4}/(1-x) + a^2 x/((1-x)(1-x^2)) + ...} = 2{x^{1/4}/a + x^{9/4}/(a^3(1-x)) + x^{25/4}/(a^5(1-x)(1-x^2)) + ...}(1-x)(1-x^2)(1-x^3)...   [Reading: theta(a) E(-a) - theta(-a) E(a) = 2 (x;x)_inf sum_{n>=0} a^{-2n-1} x^{(2n+1)^2/4}/(x;x)_n, with theta(a) = sum_{n in Z} a^n x^{n^2/4}, E(a) = sum_{n>=0} a^n x^{n^2/4}/(x;x)_n]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked with x -> q^4 at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-07b",
+   "latex": "Same statement as p026-07: a=-1/3",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p026-07 (a=-1/3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-08",
+   "latex": "{1 + a x^{1/(2s)}/(1-x) + a^2 x^{4/(2s)}/((1-x)(1-x^2)) + a^3 x^{9/(2s)}/((1-x)(1-x^2)(1-x^3)) + ...} x {1 + a^{-s} x^{s/2}/(1-x) + a^{-2s} x^{4s/2}/((1-x)(1-x^2)) + ...}  as x -> 1 ??",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "A question Ramanujan puts to himself (behaviour of the product as x -> 1; the line ends with two question marks). The small exponents 1/(2s), s/2 are partly legible. No statement to check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-09",
+   "latex": "1 + a x + a^2 x^4 + a^3 x^9 + ... = prod_{n=1}^{inf} {1 + a x^{2n-1}(1 + y_1 + y_2 + ...)}  where y_1 = (-1)^n[?] (x^{n(n+1)} - x^{(n+1)(n+2)} + ...)/(1 - 3x^2 + 5x^6 - 7x^10[sic; pattern requires 7x^12] + ...)  and  y_2 = [struck] ((n+1) x^{n(n+1)} - (n+2) x^{(n+1)(n+2)} + ...)/(1 - 3x^2 + 5x^6 - 7x^10[sic; pattern requires 7x^12] + ...) x (x^{n(n+1)} - x^{(n+1)(n+2)} + ...)/(1 - 3x^2 + ...)[?]   [Reading: y_1(n) = sum_{j>=n} (-1)^j x^{j(j+1)} / sum_{j>=0} (-1)^j (2j+1) x^{j(j+1)};  y_2(n) = [sum_{j>=n} (-1)^j (j+1) x^{j(j+1)}][sum_{j>=n} (-1)^j x^{j(j+1)}] / [sum_{j>=0} (-1)^j (2j+1) x^{j(j+1)}]^2]",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "NOT_CHECKED",
+   "note": "Product expansion of the partial theta function over its zeros; y_1, y_2, ... are successive corrections, and only two are given, so this is not an exact identity one can check to 60 terms. The second factor of y_2 is squeezed into the margin and partly struck. Partial exact computation done (not in checks): the coefficient of a^1 on the right, sum_n x^{2n-1}(1 + y_1(n)), is x - 2x^5 - 7x^7 - ...; with y_2 added it is x + 5x^7 + ..., so y_1 and y_2 as read cancel the error through x^6, as successive corrections should. Partial theta function as an entire function of a: identification from memory, not checked against the literature. Second reader (corrected): in BOTH denominators the ink reads '1 - 3x^2 + 5x^6 - 7x^10 + ...'; the first reader had silently written 7x^12. The pattern (2j+1) x^{j(j+1)} requires 12, so 10 is taken as a slip of the pen [sic]. Exact computation (not in checks, since this is an approximation statement and not an identity): the n-th zero factor z_n of the partial theta function, defined by sum_m a^m x^{m^2} = prod_n (1 + a x^{2n-1} z_n), was computed as a power series in x for n = 1, 2, 3 (Newton iteration on sum_{k>=-n} (-w)^k x^{k(k+1)} = 0, z_n = 1/w, to x^80). With the denominator 1 - 3x^2 + 5x^6 - 7x^12 + ..., z_n - 1 has order n(n+1), z_n - 1 - y_1 has order 2n(n+1) and z_n - 1 - y_1 - y_2 has order 3n(n+1) (n=1: 2, 4, 6; n=2: 6, 12, 18; n=3: 12, 24, 36), i.e. y_1, y_2 as read are exactly the first two corrections (with y_1 - y_2 the order stays 2n(n+1), so the sign of y_2 is +). With 7x^10 as inked the orders for n=3 drop to 22, 22. Still NOT_CHECKED: no 60-term identity is asserted on the page.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p026-10",
+   "latex": "If c_0 + c_1 lambda + c_2 lambda^2 + ... = (1+a lambda)(1+a lambda x)(1+a lambda x^2)... / ((1-b lambda)(1-b lambda x)... (1-c lambda)(1-c lambda x)...)  then  c_0 + c_1 x + c_2 x^3 + c_3 x^6 + ... = (1+cx)(1+cx^2)... {1 + x(b+a)/((1-x)(1+cx)) + x^3 (b+a)(b+ax)/((1-x)(1-x^2)(1+cx)(1+cx^2)) + ...}   [Reading: sum_{n>=0} c_n x^{n(n+1)/2} = (-cx;x)_inf sum_{n>=0} x^{n(n+1)/2} prod_{k<n}(b+a x^k) / ((x;x)_n (-cx;x)_n), with c_n = sum_{i+j+k=n} a^i x^{i(i-1)/2}/(x;x)_i * b^j/(x;x)_j * c^k/(x;x)_k]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at (a,b,c) = (2,3,5); c_n computed from the q-binomial theorem for n <= 10 (enough: n(n+1)/2 >= 60 from n = 11). The end of the right side is under the marginal blot.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-10b",
+   "latex": "Same statement as p026-10: (a,b,c) = (1/2,-3,2/3)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p026-10 ((a,b,c) = (1/2,-3,2/3)); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-11",
+   "latex": "1 + x(b+ax)/((1-x)(1-ax^2)) + x^3 (b+ax)(b+ax^2)/((1-x)(1-x^2)(1-ax^2)(1-ax^4)) + ... = (1+bx)(1+bx^2)(1+bx^3).../((1-ax)(1-ax^2)(1-ax^3)...) {(1-ax) - a x^6 (1-ax)/(1-x^2) x (b+ax)(b+ax^2)/((1+bx)(1+bx^2)) (1-ax^5) + a^2 x^22 (1-ax)(1-ax^3)/((1-x^2)(1-x^4)) x (b+ax)(b+ax^2)(b+ax^3)(b+ax^4)/((1+bx)(1+bx^2)(1+bx^3)(1+bx^4)) (1-ax^9) [blot] ...}   [Reading: sum_{n>=0} x^{n(n+1)/2} (b+ax)...(b+ax^n) / ((x;x)_n (ax^2;x^2)_n) = (-bx;x)_inf/(ax;x)_inf sum_{n>=0} (-1)^n a^n x^{5n^2+n} (ax;x^2)_n/(x^2;x^2)_n * prod_{k=1}^{2n}(b+ax^k)/(-bx;x)_{2n} * (1 - a x^{4n+1})]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Several x's are written over other letters (apparently q), and long fraction bars run through the middle of the second line, so that it looks struck out; read as fraction bars, the formula agrees to 60 terms at (a,b) = (2,3). Without the factors (b+ax^k)/(1+bx^k) the agreement is 6 terms. The first two lines of page 27 (crossed out there) restart the same formula.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-11b",
+   "latex": "Same statement as p026-11: (a,b) = (1/2,-3)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p026-11 ((a,b) = (1/2,-3)); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-12",
+   "latex": "1 - q^2/((1+aq)(1+aq^2)) x (b-a^2q^2)/(1-q^2) + ... = (1-bq^2)(1-bq^4)[?].../((1-a^2q^2)(1-[blot])...) x {(1-a^2q^2) + a q^3[?] (1-aq)/(1-q) x (b-a^2q^2)/(1-bq^2) ([blot]) ...}   [Reading: sum_{n>=0} (-1)^n q^{n(n+1)} prod_{k=1}^{n}(b-a^2q^{2k}) / ((q^2;q^2)_n (-aq;q)_{2n}) = (bq^2;q^2)_inf/(a^2q^2;q^2)_inf sum_{n>=0} a^n q^{n(5n+1)/2} (aq;q)_n/(q;q)_n * prod_{k=1}^{n}(b-a^2q^{2k})/(bq^2;q^2)_n * (1 - a^2 q^{4n+2})]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The right half of the last two lines is under a large ink blot and the fractions carry horizontal strokes (apparently struck out by Ramanujan). Legible: the first two terms on the left, the product (1-bq^2).../(1-a^2q^2)..., the term (1-a^2q^2), and 'a q^[3?] (1-aq)/(1-q) (b-a^2q^2)/(1-bq^2)'. The last factor of the second term and everything after it are NOT read from this page: the general term is supplied by analogy with the companion formula on page 28 (p028-05 and p028-12), i.e. exponent n(5n+1)/2 and last factor (1-a^2 q^{4n+2}). With that reconstruction the two sides agree to 60 terms at (a,b) = (2,3); this supports the reconstruction, it is not a reading of the hidden ink. Second reader (agree, with the same reservation): the visible ink (two terms on the left, the product, (1-a^2q^2), 'a q^3 (1-aq)/(1-q) (b-a^2q^2)/(1-bq^2)') matches the n=0,1 terms of the reconstruction; the last factor and the general term remain a reconstruction.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p026-12b",
+   "latex": "Same statement as p026-12: (a,b) = (1/2,-3)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p026-12 ((a,b) = (1/2,-3)); see that entry for the reading.",
+   "second_reader": "agree"
+  }
+ ]
+}

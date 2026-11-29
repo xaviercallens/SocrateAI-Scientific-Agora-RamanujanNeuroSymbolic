@@ -1,0 +1,166 @@
+{
+  "page": 41,
+  "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-077.jpg",
+  "topic": "Transformations of the series sum a^n x^(n(n+1)/2)/(bx;x)_n, Rogers-Ramanujan-type series with a parameter, a continued fraction for G(ax,lambda x)/G(a,lambda), and theta-quotient / false-theta expansions",
+  "entries": [
+    {
+      "id": "p041-01",
+      "latex": "\\phi(a) = 1 + \\frac{a x}{1-bx} + \\frac{a^2 x^3}{(1-bx)(1-bx^2)} + \\cdots = 1 + \\frac{a x(1+a x^2)}{1-bx} + \\frac{a^2 x^5 (b+ax)(1+a x^4)}{(1-bx)(1-bx^2)} + \\frac{a^3 x^{12}(b+ax)(b+ax^2)(1+ax^6)}{(1-bx)(1-bx^2)(1-bx^3)} + \\cdots",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "identity with free parameters; checked exactly at (a,b)=(2,3), (-3,5), (4,-2). The argument of phi on the page is written small, read as (a).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-02",
+      "latex": "= (1+ax) + \\frac{a x^2 (b+ax)(1+ax^3)}{1-bx} + \\frac{a^2 x^7 (b+ax)(b+ax^2)(1+ax^5)}{(1-bx)(1-bx^2)} + \\cdots",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "identity with free parameters; checked exactly at (a,b)=(2,3), (-3,5), (4,-2). Third member of the chain of p041-01. A stray mark stands before a^2 in the second term.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-03",
+      "latex": "\\phi(a) = (b+ax)\\,\\phi(ax) + 1 - b",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "identity with free parameters; checked exactly at (a,b)=(2,3), (-3,5), (4,-2). Functional equation of phi.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-04",
+      "latex": "(1-ax)(1-ax^2)(1-ax^3)\\cdots \\left\\{1 + \\frac{ax}{1-x} + \\frac{a^2x^4}{(1-x)(1-x^2)} + \\cdots\\right\\} = 1 - a^2x^2\\,\\frac{1-ax^2}{1-x} + a^4x^9\\,\\frac{(1-ax)(1-ax^4)}{(1-x)(1-x^2)} - \\cdots",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "identity with free parameters; checked exactly at (a,b)=(2,3), (-3,5), (4,-2). (a only). Identification from memory, not checked against the literature: the a-generalisation of the Rogers-Ramanujan identities (Rogers / Watson; a=1 gives the first Rogers-Ramanujan identity via the Jacobi triple product).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-05",
+      "latex": "= (1-a^2x^2) - a^2x^3\\,\\frac{(1-ax)(1-a^2x^6)}{1-x} + a^4x^{11}\\,\\frac{(1-ax)(1-ax^2)(1-a^2x^{10})}{(1-x)(1-x^2)} - \\cdots",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Second form of p041-04; checked at a = 2, -3, 4. The factor (1-a^2x^{10}) is written under the line, joined by a loop.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-06",
+      "latex": "\\text{Cor. } (1-ax)(1-ax^2)(1-ax^3)\\cdots \\left\\{1 + \\frac{ax^2}{1-x} + \\frac{a^2x^6}{(1-x)(1-x^2)} + \\cdots\\right\\} = (1-ax) - a^2x^4\\,\\frac{(1-ax)(1-ax^3)}{1-x} + a^4x^{13}\\,\\frac{(1-ax)(1-ax^2)(1-ax^5)}{(1-x)(1-x^2)} - \\cdots",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Checked at a = 2, -3, 4. Companion of p041-04 (second Rogers-Ramanujan identity at a=1); identification from memory, not checked against the literature.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-07",
+      "latex": "\\text{If } G(a,\\lambda) = 1 + \\frac{x(a+\\lambda)}{(1-x)(1+bx)} + \\frac{x^3(a+\\lambda)(a+\\lambda x)}{(1-x)(1-x^2)(1+bx)(1+bx^2)} + \\cdots \\text{ then } \\frac{G(ax,\\lambda x)}{G(a,\\lambda)} = \\cfrac{1}{1+\\cfrac{ax+\\lambda x}{1+\\cfrac{bx+\\lambda x^2}{1+\\cfrac{ax^2+\\lambda x^3}{1+\\cfrac{bx^2+\\lambda x^4}{1+\\cdots}}}}}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Checked exactly at (a,b,lambda) = (2,3,5), (-3,5,-2), (4,-2,3) with the fraction cut at depth 70 (the tail has order > 60). A crossed-out word precedes 'If'. Identification from memory, not checked against the literature: Entry 6.2.1-type three-parameter continued fraction of the lost notebook (Andrews-Berndt Part I, ch. 6).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-08",
+      "latex": "\\frac{1+2x^3+2x^{12}+\\cdots}{1+x+x^3+\\cdots} = 1 - x\\,\\frac{1-x}{1-x^4} + x^4\\,\\frac{(1-x)(1-x^3)}{(1-x^4)(1-x^8)} - \\cdots",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The numerator exponents (3, 12) are small; the computation gives numerator 1+2x^3+2x^12+2x^27+..., consistent with the ink.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-09",
+      "latex": "\\frac{1+x+x^5+x^8+\\cdots}{1+x+x^3+x^6+\\cdots} = 1 - x^3\\,\\frac{1-x}{1-x^4} + x^8\\,\\frac{(1-x)(1-x^3)}{(1-x^4)(1-x^8)} - \\cdots",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-10",
+      "latex": "\\frac{1}{1+x+x^3+x^6+\\cdots} = 1 - x\\,\\frac{1-x}{(1-x^2)^2} + x^4\\,\\frac{(1-x)(1-x^3)}{(1-x^2)^2(1-x^4)^2} - \\cdots",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-11",
+      "latex": "\\text{False * } \\frac{1+x-x^5-x^8+\\cdots}{1+x+x^3+x^6+\\cdots} = 1 - x^3\\,\\frac{1-x}{(1-x^2)^2} + x^8\\,\\frac{(1-x)(1-x^3)}{(1-x^2)^2(1-x^4)^2} - \\cdots",
+      "legibility": "clear",
+      "kind": "partial_theta",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The marginal word 'False' with an asterisk is read as Ramanujan's label 'false (theta function)' for the numerator, not as a statement that the identity is wrong: the identity agrees to 60 terms with the sign pattern + + - - + + ... . The same asterisk marks p041-12, whose series is also a false theta series.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-12",
+      "latex": "* \\ (1 - x + x^2 - x^5 + \\cdots)(1+x)(1+x^3)(1+x^5)\\cdots = 1 + \\frac{2x^3}{1-x^4} + \\frac{2x^8}{(1-x^2)(1-x^8)} + \\frac{2x^{15}}{(1-x^2)(1-x^4)(1-x^{12})} + \\cdots",
+      "legibility": "clear",
+      "kind": "partial_theta",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The series 1-x+x^2-x^5+x^7-x^12+... (pentagonal exponents with false-theta signs) was fixed by dividing the right side by the product; it matches the four written terms.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-13",
+      "latex": "\\frac{1+x^4+x^{12}+\\cdots}{1+x+x^7+\\cdots} = 1 - x\\,\\frac{1-x}{1-x^2} + x^4\\,\\frac{(1-x)(1-x^3)}{(1-x^2)(1-x^4)} - \\cdots",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The third denominator term is a small exponent that could be read x^2, x^3 or x^7; the computation gives 1+x+x^7+x^10+..., and x^7 is compatible with the ink. Reading decided by the computation.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-14",
+      "latex": "\\frac{1+x^4+x^{12}+\\cdots}{1+x^3+x^5+\\cdots} = 1 - x^3\\,\\frac{1-x}{1-x^2} + x^8\\,\\frac{(1-x)(1-x^3)}{(1-x^2)(1-x^4)} - \\cdots",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Second term on the right is cramped; denominators (1-x^2)(1-x^4) read by analogy with p041-13 and confirmed by the computation.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-15",
+      "latex": "1 + \\frac{aq}{1+aq^2} + \\frac{a^2q^3}{(1+aq^2)(1+aq^4)} + \\frac{a^3q^6}{(1+aq^2)(1+aq^4)(1+aq^6)} + \\cdots = (1+aq) + a^3q^6\\,\\frac{1-q}{1+aq^2}\\,(1+aq^5) + a^6q^{22}\\,\\frac{(1-q)(1-q^3)}{(1+aq^2)(1+aq^4)}\\,(1+aq^9) + \\cdots",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Written in a heavier pen with corrections (the numerators a^2q^3 and a^3q^6 are overwritten; a horizontal stroke stands above the second term). Checked at a = 2, -3, 4. The exponents 6 and 22 and the factors (1+aq^5), (1+aq^9) are as read; the general term 5n^2+n is inferred from 0, 6, 22.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p041-16",
+      "latex": "1 + q^4 + q^6 + q^{18[?]} + q^{22} + \\cdots",
+      "legibility": "partly",
+      "kind": "other",
+      "status": "NOT_CHECKED",
+      "note": "Unfinished fragment on the last line, no right-hand side; the fourth exponent is blotted (14 or 18). Nothing to check. Second reader: on a 2.2x crop the fourth exponent reads 18 (a '1' followed by a closed '8'), giving 1 + q^4 + q^6 + q^18 + q^22, the exponents n(5n+1) for n = 0, -1, 1, -2, 2, i.e. the theta series attached to the exponent 5n^2+n of p041-15. Transcription changed from q^{14[?]} to q^{18[?]}; the [?] is kept because the glyph is blotted. Still no right-hand side, so NOT_CHECKED stands.",
+      "second_reader": "corrected"
+    }
+  ]
+}

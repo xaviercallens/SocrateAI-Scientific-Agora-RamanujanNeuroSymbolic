@@ -1,0 +1,156 @@
+{
+ "page": 36,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-072.jpg",
+ "topic": "Two series for (x^5;x^5)_inf times the Rogers-Ramanujan continued fraction and its reciprocal; alternating series with (1+x^(3k+1)) and (1+x^(5k+2)) denominators as half-sums of false theta series and theta quotients; transformations of series in a",
+ "entries": [
+  {
+   "id": "p036-01",
+   "latex": "(1-x^5)(1-x^10)... [struck-out and blotted factor, a continued fraction 1/(1 + x/(1 + ...)) [?]] = 1/(1-x^2) - x/(1-x^3) - x^4/((1-x^2)(1-x^7)) + x^7[?]/((1-x^3)(1-x^8)) + ...",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The factor after the product is blotted and struck out, and the last two terms are blotted. The series was read from the visible pieces by the pattern of entry 02; of the three candidates (x^5;x^5)_inf times 1, C or 1/C (C the continued fraction of entry 02) only 1/C agrees, to 60 terms, and it is also what the difference of entries 11 and 10 gives. The computation decided it. Second reader: the visible terms 1/(1-x^2) - x/(1-x^3) - x^4/((1-x^2)(1-x^7)) + x^7/((1-x^3)(...)) match the general terms used; the struck-out factor after the product does look like a continued fraction '1/(1 + x/(1 + ...', but it is deleted on the page, so the left side verified here is partly a reconstruction (also implied by entries 10 and 11, which are checked independently).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-02",
+   "latex": "(1-x^5)(1-x^10)... (1 + x/(1 + x^2/(1 + ...))) = 1/(1-x) - x^3/(1-x^4) - x^2/((1-x)(1-x^6)) + x^11/(...) + x^9/(...) - ...",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The denominators of the x^11 and x^9 terms are only indicated by dots; they are (1-x^4)(1-x^9) and (1-x)(1-x^6)(1-x^11) by the pattern. Rogers-Ramanujan continued fraction (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-03",
+   "latex": "x/(1+x^2) - x^5/((1+x^2)(1+x^5)) + x^12/((1+x^2)(1+x^5)(1+x^8)) - ... = (1/2)(1 - x^3 + x^6 - x^15 + ...) - (1/2) (1 - 2x + 2x^4 - 2x^9 + ...)/((1-x^3)(1-x^9)(1-x^15)...)",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "A dot stands above the first term. The first denominator factor of the second term is overwritten.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-04",
+   "latex": "1/(1+x) - x^2/((1+x)(1+x^4)) + x^7/((1+x)(1+x^4)(1+x^7)) - ... = (1/2)(1 - x^3 + x^6 - x^15 + ...) + (1/2) (1 - 2x + 2x^4 - ...)/((1-x^3)(1-x^9)...)",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Case a = 1 of p038-04.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-05",
+   "latex": "1 - ax/(1+ax) + a^2x^3/((1+ax)(1+ax^2)) - ... = 1 - ax/(1+ax^2) + a^2x^2/((1+ax^2)(1+ax^4)) - ...",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2 and a = -2/3 (ids -NN and -NNb). Repeated on p038 (entry p038-07).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-05b",
+   "latex": "Same identity as p036-05 at a second value of the parameter(s) (or the other sign): 1 - ax/(1+ax) + a^2x^3/((1+ax)(1+ax^2)) - ... = 1 - ax/(1+ax^2) + a^2x^2/((1+ax^2)(1+ax^4)) - ...",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p036-05; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-06",
+   "latex": "1 - x/(1+x^2) + x^2/((1+x^2)(1+x^4)) - ... = 1 - x + x^2 - x^5 + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Case a = 1 of entry 05. False theta series on the pentagonal numbers.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-07",
+   "latex": "1/(1-x) - x/((1-x)(1-x^3)) + x^2/((1-x)(1-x^3)(1-x^5)) - ... = 1 + x^2 - x^10 - x^16 + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The same theta series reappears on p037 (entry p037-09).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-08",
+   "latex": "[struck out] 1 + x/(1-x) + x^3/((1-x)(1-x^3)) + x^5[?]/((1-x)(1-x^3)(1-x^5)) + ... = [struck out, illegible]",
+   "legibility": "illegible",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "The whole identity is deleted by the writer with a long stroke; the right side cannot be read. Not checked: there is no stated right side. Second reader: under the long stroke a second deleted line beginning with a product like (1+x)(1+x^3)... can be made out; nothing more.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-09",
+   "latex": "x/(1+x^3) - x^7/((1+x^3)(1+x^8)) + x^18/((1+x^3)(1+x^8)(1+x^13)) - ... = (1/2)(1 - x^4 + x^11 - ...) + (1/2) x (1 - x + x^14 - ...) - (1/2) (1 - x^2 - x^8[?] + ...)/((1+x)(1+x^2)...)",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The third term of the last numerator is blotted; it could be x^3 (which would make f(-x^2,-x^3)) or x^8. The series minus the two theta parts, times -2 (-x;x)_inf, was computed: it is 1 - x^2 - x^8 + x^14 + x^26 - ... = f(-x^2,-x^8), not f(-x^2,-x^3); with it the identity agrees to 60 terms. The computation decided it.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-10",
+   "latex": "x/(1-x^3) - x^7/((1-x^3)(1-x^8)) + ... = (1/2)(1 + x^4 - x^11 - x^23 + ...) + (1/2) x (1 + x - x^14 ...) - (1/2) (1-x^5)(1-x^10).../(1 + x/(1 + x^2/(1 + ...)))",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The continued fraction is written in small figures at the edge of the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-11",
+   "latex": "1/(1-x^2) - x^4/((1-x^2)(1-x^7)) + ... = (1/2)(1 + x^4 - x^11 - ...) + (1/2) x (1 + x - x^14 ...) + (1/2) (1-x^5)(1-x^10).../(1 + x/(1 + ...))",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Entry 11 minus entry 10 is entry 01.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-12",
+   "latex": "1/(1+x^2) - x^4/((1+x^2)(1+x^7)) + ... = and so on.",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "NOT_CHECKED",
+   "note": "No right side is written ('and so on'), so the entry itself is not checked. The completion by analogy with entry 09, (1/2) T1 + (1/2) x T2 + (1/2) f(-x^2,-x^8)/(-x;x)_inf, was computed and agrees to 60 terms (extra check p036-12x); it is an inference, not a statement of the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-13",
+   "latex": "1 - a^2x/(1-a^2x^2) + a^4x^4/((1-a^2x^2)(1-a^2x^4)) - ... = 1 - a (ax/(1+ax) + a^2x^2/((1+ax)(1+ax^2)) + ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The first numerator inside the bracket is corrected (a^2x written, then altered to ax). With ax the identity agrees to 60 terms. Checked at a = 2 and a = -2/3 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p036-13b",
+   "latex": "Same identity as p036-13 at a second value of the parameter(s) (or the other sign): 1 - a^2x/(1-a^2x^2) + a^4x^4/((1-a^2x^2)(1-a^2x^4)) - ... = 1 - a (ax/(1+ax) + a^2x^2/((1+ax)(1+ax^2)) + ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p036-13; see that entry.",
+   "second_reader": "agree"
+  }
+ ],
+ "second_reader_done": true
+}

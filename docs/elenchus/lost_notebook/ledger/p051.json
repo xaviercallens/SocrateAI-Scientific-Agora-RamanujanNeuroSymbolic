@@ -1,0 +1,157 @@
+{
+ "page": 51,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-087.jpg",
+ "topic": "Incomplete elliptic integrals attached to f(-t)f(-t^3)f(-t^5)f(-t^15) and f(-t)f(-t^2)f(-t^7)f(-t^14); Q, R and the integral of sqrt(Q); Eisenstein series R(x), R(x^5) and quadratic forms in Q, R of level 5",
+ "entries": [
+  {
+   "id": "p051-01",
+   "latex": "v = x . f^3(-x) f^3(-x^15) / {f^3(-x^3) f^3(-x^5)}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition used in p051-02..04.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-02",
+   "latex": "int_0^x f(-t) f(-t^3) f(-t^5) f(-t^15) dt = (1/5) int_{2 tan^-1( (1/sqrt5) sqrt((1 - 11v - v^2)/(1 + v - v^2)) )}^{2 tan^-1(1/sqrt5)} d phi / sqrt(1 - (9/25) sin^2 phi)",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Verified in differentiated form (exact power series, 60 terms); together with the common value 0 at x = 0 this is the identity itself as a formal statement. Also confirmed numerically with mpmath at x = 0.1 (25 digits). The modulus 9/25 is small in the ink.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-03",
+   "latex": "= (1/9) int_{2 tan^-1( [(1 - v((sqrt5-1)/2)^3)/(1 + v((sqrt5+1)/2)^3)] sqrt( [(1 + v(sqrt5+1)/2)/(1 - v(sqrt5-1)/2)] . [(1 - v((sqrt5+1)/2)^5)/(1 + v((sqrt5-1)/2)^5)] ) )}^{pi/2} d phi / sqrt(1 - (1/81) sin^2 phi)",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "NOT_CHECKED",
+   "note": "Not a power series identity over Q in an obvious form (sqrt5 inside the limit); no exact check written. Numerically (mpmath, x = 0.1) this expression equals the integral of p051-02 to 25 digits with the limits exactly as read. Marginal note: 'cubic tr^n very neat'.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-04",
+   "latex": "= (1/4) int_{tan^-1( (3 - sqrt5) sqrt( [(1 - v(sqrt5-1)/2)/(1 + v(sqrt5+1)/2)] . [(1 - v((sqrt5+1)/2)^5)/(1 + v((sqrt5-1)/2)^5)] ) )}^{tan^-1(3 - sqrt5)} d phi / sqrt(1 - (15/16) sin^2 phi)",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "NOT_CHECKED",
+   "note": "No exact check written (sqrt5 inside the limit). Numerically (mpmath, x = 0.1) equal to the integral of p051-02 to 25 digits with the limits as read.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-05",
+   "latex": "v = x f^4(-x) f^4(-x^14) / {f^4(-x^2) f^4(-x^7)}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition used in p051-06.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-06",
+   "latex": "int_0^x f(-t) f(-t^2) f(-t^7) f(-t^14) dt = ... int_{cos^-1( (1/7) . ((1+v)/(1-v)) . sqrt(13 + 16 sqrt2) )} d phi / sqrt(1 - ((16 sqrt2 - 13)/(32 sqrt2)) sin^2 phi)",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "NOT_CHECKED",
+   "note": "Ramanujan left the constant factor as dots and wrote only one limit; underlined note 'checks'. Incomplete statement, not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-07",
+   "latex": "Q = 1 + 240(1^3 x/(1-x) + 2^3 x^2/(1-x^2) + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definition.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-08",
+   "latex": "R = 1 - 504(1^5 x/(1-x) + 2^5 x^2/(1-x^2) + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definition.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-09",
+   "latex": "log{(Q sqrtQ - R)/(Q sqrtQ + R)} = int_{e^(-2 pi)}^x sqrtQ dx",
+   "legibility": "clear",
+   "kind": "integral",
+   "status": "MISMATCH",
+   "agree_terms": 1,
+   "note": "Second reader, disputed: the ink has 'sqrtQ dx' (clear, no divisor x). The first reader's check tested the integrand sqrt(Q) dx/x, which is not what is written. As written, x d/dx of the two sides gives x d/dx log{(Q^(3/2)-R)/(Q^(3/2)+R)} = x sqrt(Q), which is false (MISMATCH; the comparison is made after multiplying by a common factor, agreement on 1 coefficient). With dx/x the differentiated identity holds to 60 terms (check p051-09b), so the page omits the divisor x (or dx stands for d log x). The lower limit e^(-2 pi) is where R = 0 (the left side vanishes there); that constant of integration is not part of the power series check.",
+   "second_reader": "disputed"
+  },
+  {
+   "id": "p051-10",
+   "latex": "R^2/Q^3 = z, dz/z = -(Q^3 - R^2)/(QR)   'very useful'",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The right side is written without any differential (a differential equal to a function), so the statement cannot be tested literally; with dx/x supplied (x z'/z = -(Q^3-R^2)/(QR)) it holds to 60 terms, and that is what the check tests. Exponents in the right side are small in the ink. Second reader: agree with the reading of the ink; the verification is of the completed statement.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-11",
+   "latex": "1 - 504(1^5 x/(1-x) + ...) = {f^15(-x)/f^3(-x^5) - 500 x f^9(-x) f^3(-x^5) - 15625 x^2 f^3(-x) f^9(-x^5)} sqrt(1 + 22 x f^6(-x^5)/f^6(-x) + 125 x^2 f^12(-x^5)/f^12(-x))",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "End of the radical cut by the page edge; f^12/f^12 supplied by homogeneity and confirmed by the check. identification from memory, not checked against the literature (Ramanujan's level-5 formula for R).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-12",
+   "latex": "1 - 504(1^5 x^5/(1-x^5) + ...) = {f^15(-x)/f^3(-x^5) + 4 x f^9(-x) f^3(-x^5) - x^2 f^3(-x) f^9(-x^5)} sqrt(1 + 22 x f^6(-x^5)/f^6(-x) + 125 x^2 f^12(-x^5)/f^12(-x))",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second term and end of the radical faint at the page edge.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-13",
+   "latex": "A = 1 + 240(1^3 x/(1-x) + ...), B = 1 + 240(1^3 x^5/(1-x^5) + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definitions for p051-14.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-14",
+   "latex": "sqrt(A^2 + 94 A B + 625 B^2) = 12 sqrt5 {f^10(-x)/f^2(-x^5) + 26 x f^4(-x) f^4(-x^5) + 125 x^2 f^10(-x^5)/f^2(-x)}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked in squared form (both sides have positive constant term).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-15",
+   "latex": "A = 1 - 504(1^5 x/(1-x) + ...), B = 1 - 504(1^5 x^5/(1-x^5) + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definitions for p051-16.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p051-16",
+   "latex": "sqrt(5(A + 125B)^2 - 126^2 A B) = 252 {f^10(-x)/f^2(-x^5) + 62 x f^4(-x) f^4(-x^5) + 125 x^2 f^10(-x^5)/f^2(-x)} sqrt(f^10(-x)/f^2(-x^5) + 22 x [...]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Second reader, corrected (downgraded from VERIFIED_TO_N): the line stops after 'sqrt(f^10(-x)/f^2(-x^5) + 22 x' and the rest is a blot at the page edge, so the statement is incomplete in the ink and cannot be tested as written. If the radical is completed as f^10(-x)/f^2(-x^5) + 22 x f^4(-x) f^4(-x^5) + 125 x^2 f^10(-x^5)/f^2(-x) (supplied from p051-11 and homogeneity, not read), the squared identity 5(A+125B)^2 - 126^2 AB = 252^2 {...}^2 {radicand} holds to 60 terms (check p051-16b). That is evidence for the completion, not a verification of the page.",
+   "second_reader": "corrected"
+  }
+ ]
+}

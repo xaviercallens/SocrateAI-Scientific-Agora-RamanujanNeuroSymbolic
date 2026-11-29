@@ -1,0 +1,148 @@
+{
+ "page": 37,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-073.jpg",
+ "topic": "Partial (false) theta series in a and x as q-series: 1 - a^2x + a^3x^2 - a^5x^5 + ..., 1 - ax + a^3x^5 - a^4x^8 + ...; two series with (1+ax^k)(1+x^k/a) denominators; a symmetric two-parameter transformation",
+ "entries": [
+  {
+   "id": "p037-01",
+   "latex": "1 - a^2x + a^3x^2 - a^5x^5 + a^6x^7 - a^8x^12 + a^9x^15 - ... = 1 - a^2x/(1+ax) + a^4x^3/((1+ax)(1+ax^2)) - a^6x^6/((1+ax)(1+ax^2)(1+ax^3)) + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Signs in the first line are retouched. Checked at a = 2 and a = -2/3 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-01b",
+   "latex": "Same identity as p037-01 at a second value of the parameter(s) (or the other sign): 1 - a^2x + a^3x^2 - a^5x^5 + a^6x^7 - a^8x^12 + a^9x^15 - ... = 1 - a^2x/(1+ax) + a^4x^3/((1+ax)(1+ax^2)) - a^6x^6/((1+ax)(1+ax^2)(1+ax^3)) + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p037-01; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-02",
+   "latex": "1 - x + x^2 - x^5 + x^7 - ... = 1 - x/(1+x) + x^3/((1+x)(1+x^2)) - x^6/((1+x)(1+x^2)(1+x^3)) + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Case a = 1 of entry 01.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-03",
+   "latex": "= 1/(1+x) + x^3/((1+x)(1+x^2)(1+x^3)) + x^10/((1+x)(1+x^2)...(1+x^5)) + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second form of entry 02 (the terms of entry 02 added in pairs).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-04",
+   "latex": "= 1 - x/((1+x)(1+x^2)) - x^6/((1+x)(1+x^2)(1+x^3)(1+x^4)) - ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Third form of entry 02.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-05",
+   "latex": "1 + x/((1+ax)(1+x/a)) + x^2/((1+ax)(1+ax^2)(1+x/a)(1+x^2/a)) + ... = (1+a)(1 - a^2x + a^3x^2 - a^5x^5 + a^6x^7 - ...) - a (1 - a^2x + a^4x^3 - a^6x^6 + ...)/((1+ax)(1+x/a)(1+ax^2)(1+x^2/a)...)",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The first denominator is faint. Checked at a = 2 and a = -2/3 (ids -NN and -NNb). Special case b = 1/a of p040-01.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-05b",
+   "latex": "Same identity as p037-05 at a second value of the parameter(s) (or the other sign): 1 + x/((1+ax)(1+x/a)) + x^2/((1+ax)(1+ax^2)(1+x/a)(1+x^2/a)) + ... = (1+a)(1 - a^2x + a^3x^2 - a^5x^5 + a^6x^7 - ...) - a (1 - a^2x + a^4x^3 - a^6x^6 + ...)/((1+ax)(1+x/a)(1+ax^2)(1+x^2/a)...)",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p037-05; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-06",
+   "latex": "1 + abx/((1-ax)(1-bx)) + a^2b^2x^4/((1-ax)(1-ax^2)(1-bx)(1-bx^2)) + ... = 1 + a {bx/(1-ax) + b^2x^2/((1-ax)(1-ax^2)) + b^3x^3/((1-ax)(1-ax^2)(1-ax^3)) + ...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The sign after '1' on the right side is retouched (a '+' with a stroke under it) and the denominators on the right are overwritten. With '+' the identity agrees to 60 terms. Checked at (a,b) = (2, 3/5) and (-2/3, 5/2).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-06b",
+   "latex": "Same identity as p037-06 at a second value of the parameter(s) (or the other sign): 1 + abx/((1-ax)(1-bx)) + a^2b^2x^4/((1-ax)(1-ax^2)(1-bx)(1-bx^2)) + ... = 1 + a {bx/(1-ax) + b^2x^2/((1-ax)(1-ax^2)) + b^3x^3/((1-ax)(1-ax^2)(1-ax^3)) + ...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p037-06; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-07",
+   "latex": "1 - ax + a^3x^5 - a^4x^8 + a^6x^16 - ... = 1/(1+ax) - a^2x^2/((1+ax)(1+ax^3)) + a^4x^6/((1+ax)(1+ax^3)(1+ax^5)) - ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2 and a = -2/3 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-07b",
+   "latex": "Same identity as p037-07 at a second value of the parameter(s) (or the other sign): 1 - ax + a^3x^5 - a^4x^8 + a^6x^16 - ... = 1/(1+ax) - a^2x^2/((1+ax)(1+ax^3)) + a^4x^6/((1+ax)(1+ax^3)(1+ax^5)) - ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p037-07; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-08",
+   "latex": "x/((1+ax)(1+x/a)) + x^3/((1+ax)(1+ax^3)(1+x/a)(1+x^3/a)) + ... = (a - a^2x + a^4x^5 - a^5x^8 + ...) - (a - a^3x^2 + a^5x^6 - a^7x^12 + ...)/((1+ax)(1+x/a)(1+ax^3)(1+x^3/a)...)",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "In the second numerator the exponent of the a^3 term is overwritten (x^2). Checked at a = 2 and a = -2/3 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-08b",
+   "latex": "Same identity as p037-08 at a second value of the parameter(s) (or the other sign): x/((1+ax)(1+x/a)) + x^3/((1+ax)(1+ax^3)(1+x/a)(1+x^3/a)) + ... = (a - a^2x + a^4x^5 - a^5x^8 + ...) - (a - a^3x^2 + a^5x^6 - a^7x^12 + ...)/((1+ax)(1+x/a)(1+ax^3)(1+x^3/a)...)",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p037-08; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p037-09",
+   "latex": "1 + x^2 - x^10 - x^16 + ... = 1/(1+x) + x/((1+x)(1+x^3)) + x^2/((1+x)(1+x^3)(1+x^5)) + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Companion of p036-07 (x replaced by -x in the series; the theta side is even in x).",
+   "second_reader": "agree"
+  }
+ ],
+ "second_reader_done": true
+}

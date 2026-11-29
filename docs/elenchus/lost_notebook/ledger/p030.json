@@ -1,0 +1,116 @@
+{
+ "page": 30,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-066.jpg",
+ "topic": "Three-parameter (a, b, c) transformations of sums with denominators (a+cx)(a+cx^2)...; a symmetry statement in a and b; a transformation of sum x^{n(n+1)/2}(a-c)...(a-cx^{n-1})/((x;x)_n (ax;x)_n); a partly illegible block at the foot ending in the series 1 + x - x^5 - x^8 ...",
+ "entries": [
+  {
+   "id": "p030-01",
+   "latex": "(1+a){1/(a+cx) - bx/((a+cx)(a+cx^2)) x (1-cx)/(1+bx) + b^2x^3/((a+cx)(a+cx^2)(a+cx^3)) x (1-cx)(1-cx^2)/((1+bx)(1+bx^2)) - ...} = 1 + x(1-cx)/((1+ax)(1+bx)) + x^2(1-cx)(1-cx^2)/((1+ax)(1+ax^2)(1+bx)(1+bx^2)) + ... + (1-cx)(1-cx^2)(1-cx^3).../((1+ax)(1+ax^2)...(1+bx)(1+bx^2)...) {1/(a+cx) - bx/((a+cx)(a+cx^2)) + b^2x^3/((a+cx)(a+cx^2)(a+cx^3)) - ...}   [Reading: (1+a) sum_{n>=0} (-b)^n x^{n(n+1)/2} (cx;x)_n / (prod_{k=1}^{n+1}(a+cx^k) (-bx;x)_n) = sum_{n>=0} x^n (cx;x)_n/((-ax;x)_n (-bx;x)_n) + (cx;x)_inf/((-ax;x)_inf (-bx;x)_inf) sum_{n>=0} (-b)^n x^{n(n+1)/2}/prod_{k=1}^{n+1}(a+cx^k)]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Show-through and overwriting in the first line (the factor (1-cx)/(1+bx) of the second term is hard to make out; it is fixed by the clear third term). The last brace is written on two lines joined by a curved line. Checked at (a,b,c) = (2,3,5).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p030-01b",
+   "latex": "Same statement as p030-01: (a,b,c) = (1/2,-3,2/3)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p030-01 ((a,b,c) = (1/2,-3,2/3)); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p030-02",
+   "latex": "(1+1/a){1 - (b/a) x/(1+bx) + (b/a)^2 x^3/((1+bx)(1+bx^2)) - ...} = (1/a){1/(1+bx) - (b/a) (x/(1+ax)) 1/((1+bx)(1+bx^2)(1+bx^3)) + (b/a)^2 (x^3/((1+ax)(1+ax^2))) 1/((1+bx)(1+bx^2)...(1+bx^5)) - ...} + (1/x){x - (b/a) (x^3/(1+ax)) 1/((1+bx)(1+bx^2)) + (b/a)^2 (x^6/((1+ax)(1+ax^2))) 1/((1+bx)(1+bx^2)(1+bx^3)(1+bx^4)) - ...}   [Reading: (1+1/a) sum_{n>=0} (-b/a)^n x^{n(n+1)/2}/(-bx;x)_n = (1/a) sum_{n>=0} (-b/a)^n x^{n(n+1)/2}/((-ax;x)_n (-bx;x)_{2n+1}) + sum_{n>=0} (-b/a)^n x^{n(n+3)/2}/((-ax;x)_n (-bx;x)_{2n})]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The prefactor of the last brace is read as 1/x (so that its terms are 1, x^2, x^5, ...); there is show-through next to it. Tried exponent n^2 in the middle sum (agreement 3 terms); n(n+1)/2 as written agrees to 60 terms at (a,b) = (2,3).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p030-02b",
+   "latex": "Same statement as p030-02: (a,b) = (1/2,-3)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p030-02 ((a,b) = (1/2,-3)); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p030-03",
+   "latex": "(1+ax)(1+ax^2)... {1 + (bx/(1-x)) 1/((1+ax)(1+ax^2)...(1+ax^n)) + (b^2x^3/((1-x)(1-x^2))) 1/((1+ax)(1+ax^2)...(1+ax^{2n})) + ...}  is symmetric with respect to a and b.   [Reading: F_n(a,b) = (-ax;x)_inf sum_{k>=0} b^k x^{k(k+1)/2}/((x;x)_k (-ax;x)_{nk}) satisfies F_n(a,b) = F_n(b,a)]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The upper indices of the two denominators are overwritten; they are read as n and 2n (a general integer n). The check compares F_n(2,3) with F_n(3,2): p030-03 for n=1, p030-03b for n=2; both agree to 60 terms. For n=1 the symmetry is elementary (expand (-ax^{k+1};x)_inf). Only n=1 and n=2 were computed.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p030-03b",
+   "latex": "Same statement as p030-03: n=2",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p030-03 (n=2); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p030-04",
+   "latex": "1 + x(a-c)/((1-x)(1-ax)) + x^3(a-c)(a-cx)/((1-x)(1-x^2)(1-ax)(1-ax^2)) + ... = (1-cx)(1-cx^3)(1-cx^5).../((1-ax)(1-ax^2)(1-ax^3)...) {1 - (x^2/(1-x^2)) (c-a^2x)/(1-cx) + (x^6/((1-x^2)(1-x^4))) (c-a^2x)(c-a^2x^3)/((1-cx)(1-cx^3)) - ...}   [Reading: sum_{n>=0} x^{n(n+1)/2} prod_{k=0}^{n-1}(a-cx^k)/((x;x)_n (ax;x)_n) = (cx;x^2)_inf/(ax;x)_inf sum_{n>=0} (-1)^n x^{n(n+1)} prod_{k=0}^{n-1}(c-a^2x^{2k+1})/((x^2;x^2)_n (cx;x^2)_n)]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The numerators (c - a^2 x), (c - a^2 x^3) are heavily overwritten; read with the help of the clear denominators. Checked at (a,c) = (2,5).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p030-04b",
+   "latex": "Same statement as p030-04: (a,c) = (1/2,-3)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p030-04 ((a,c) = (1/2,-3)); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p030-05",
+   "latex": "ax/(1+a) {1 - ax/(1+ax) + a^2x^3/((1+ax)(1+ax^2)) - ...} x (1+ax)(1+ax^3)(1+ax^5)... = ax/(1+a)[struck over] + a^2x^4[?]/(1-x^2) x 1/(1+ax^2) + a^3x^9/((1-x^2)(1-x^4)) x 1/(1+ax^4) + ...   [Reading: (ax/(1+a)) (-ax;x^2)_inf sum_{n>=0} (-a)^n x^{n(n+1)/2}/(-ax;x)_n = sum_{n>=0} a^{n+1} x^{(n+1)^2}/((x^2;x^2)_n (1+ax^{2n}))]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Second reader (corrected; was NOT_CHECKED/illegible). Under the show-through the ink can be followed: the '=' stands at the end of the first line, the product 'x (1+ax)(1+ax^3)(1+ax^5)...' on the second line still belongs to the left side, and the third line is the right side, whose denominators read (1+ax^2) and (1+ax^4) (not 1+ax^3, 1+ax^5) and whose third term reads a^3x^9. The exponent of x in the second term is not legible; it was determined by computation: left side = ax/(1+a) + a^2x^4 + a^2(1-a)x^6 + ..., which forces a^2x^4/((1-x^2)(1+ax^2)). With the general term a^{n+1}x^{(n+1)^2}/((x^2;x^2)_n(1+ax^{2n})) (fits x, x^4, x^9 and the two visible denominators) both sides agree to 60 terms at a=2 and a=-1/3; with 1+ax^{2n+1} the agreement is 1 term. The first term on the right is overwritten/struck in the ink and is read ax/(1+a) (n=0 of the pattern). Evidence for the reading, not a proof. Checked at a=2.",
+   "second_reader": "corrected",
+   "agree_terms": 60
+  },
+  {
+   "id": "p030-05b",
+   "latex": "Same statement as p030-05: a=-1/3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p030-05 (a=-1/3); see that entry for the reading.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p030-06",
+   "latex": "1/(1+x)[?] + x/((1+x)(1+x^2))[?] ... (1+x)(1+x^3)(1+x^5)[?] ... = 1 + x - x^5 - x^8 -[?] x^16 + x^21 +[?] x^33 + x^40 + x^56 - ...",
+   "legibility": "illegible",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Last two lines of the page, under show-through. Only the final series is readable: its exponents 0, 1, 5, 8, 16, 21, 33, 40, 56 are exactly those of sum x^n (x;x^2)_n = 1 + x - x^5 - x^8 + x^16 + x^21 - x^33 - x^40 + x^56 - ... (p029-03), but the signs as they appear on the facsimile after x^8 do not follow that pattern (the marks may be show-through). The left side could not be read. Computed for orientation (not a check of this entry): sum x^n/(-x;x)_{n+1} and sum x^n/(-x;x)_n are not this series; sum x^n (x;x^2)_n/(-x;x)_{2n+1} = 1 - x^3 + x^9 - x^18 + x^30 - ... NOT_CHECKED because the left side is illegible. Second reader (agree, still illegible): re-read with enlarged crops; the left side is not recoverable from the facsimile. Tried (exact, to x^24, target support 0,1,5,8,16,21 with coefficients +-1): sums (+-1)^n x^{e(n)} N_n/D_n with e in {n, 2n, n(n+1)/2, n^2, n(n+3)/2}, N_n in {1, (x;x^2)_n, (-x;x^2)_n}, D_n in {(-x;x)_n, (-x;x)_{n+1}, (-x;x)_{2n}, (-x;x)_{2n+1}}, optionally multiplied by (-x;x^2)_inf^{+-1} or (-x;x)_inf, and the variants 1 + x*s, 2s, 2s - 1: no match.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+  "page": 44,
+  "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-080.jpg",
+  "topic": "Eisenstein series P(x), P(x^5) in terms of f(-x), f(-x^5) and a function F(lambda) with a differential equation; then the continued fraction 1/(1+(x^2+ax)/(1+(x^4+bx^2)/(1+(x^6+ax^3)/(1+...)))) in the nine cases a, b = 0, +-1 (orders 4, 5, 6, 8), and three further continued fractions",
+  "entries": [
+    {
+      "id": "p044-01",
+      "latex": "1 - 24\\left(\\frac{x}{1-x} + \\frac{2x^2}{1-x^2} + \\cdots\\right) = \\frac{f^5(-x)}{f(-x^5)}\\left\\{\\sqrt{1+22\\lambda+125\\lambda^2} - 30F(\\lambda)\\right\\}",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Faint line. This relation alone only defines F; the check takes F from this line (F = x + 8x^2 + 39x^3 + 152x^4 + ...) and verifies the differential equation of p044-03, 1 + (25/2)lambda + (5/(2 lambda))F^2 = F'(lambda) sqrt(1+22 lambda+125 lambda^2), multiplied through by lambda * x d(lambda)/dx so that every step is exact to x^59. The square root is computed as an exact power series. The coefficient 30 and the constants 22, 125 are as read; any other value would break the check. Identification from memory, not checked against the literature: Ramanujan's level-5 formulas for the Eisenstein series P(q), P(q^5) (Andrews-Berndt, Lost Notebook Part III, Eisenstein series chapter / Raghavan-Rangachari).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-02",
+      "latex": "1 - 24\\left(\\frac{x^5}{1-x^5} + \\frac{2x^{10}}{1-x^{10}} + \\cdots\\right) = \\frac{f^5(-x)}{f(-x^5)}\\left\\{\\sqrt{1+22\\lambda+125\\lambda^2} - 6F(\\lambda)\\right\\}",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Faint line. Checked with F defined by p044-01 (so the check is the compatibility of the two lines, equivalent to (5P(x^5)-P(x))/4 = f^5(-x)/f(-x^5) sqrt(1+22 lambda+125 lambda^2)).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-03",
+      "latex": "\\text{where } \\lambda = x\\,\\frac{f^6(-x^5)}{f^6(-x)} \\text{ and } 1 + \\frac{25}{2}\\lambda + \\frac{5}{2\\lambda}F^2(\\lambda) = F'(\\lambda)\\sqrt{1+22\\lambda+125\\lambda^2}",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Faint line; the fractions 25/2 and 5/(2 lambda) are small but readable. Checked with F taken from p044-02 (independently of p044-01), in the form (lambda + (25/2)lambda^2 + (5/2)F^2) * theta(lambda) = lambda * theta(F) * sqrt(...), theta = x d/dx. A Riccati-type equation for F in the variable lambda.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-04",
+      "latex": "\\cfrac{1}{1+\\cfrac{x^2+ax}{1+\\cfrac{x^4+bx^2}{1+\\cfrac{x^6+ax^3}{1+\\cdots}}}} \\qquad a = 0, \\pm1;\\ b = 0, \\pm1. \\quad \\underline{\\text{9 cases}}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "NOT_CHECKED",
+      "note": "Heading / definition for the nine cases p044-05 to p044-13; nothing to check by itself.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-05",
+      "latex": "\\text{Order 4 (i) } a=0,\\ b=+1:\\quad \\frac{(1-x)(1-x^5)(1-x^9)\\cdots}{(1-x^2)(1-x^6)(1-x^{10})\\cdots}\\cdot\\frac{(1-x^3)(1-x^7)(1-x^{11})\\cdots}{(1-x^2)(1-x^6)(1-x^{10})\\cdots} = \\cfrac{1}{1+\\cfrac{x}{1+\\cfrac{x^2+x}{1+\\cfrac{x^3}{1+\\cfrac{x^4+x^2}{1+\\cdots}}}}}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The value of b is overwritten ('+1' with a small correction above). Identification from memory, not checked against the literature: Ramanujan's continued fraction for (q;q^2)/(q^2;q^4)^2 type quotient (Entry 11/12, ch. 16).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-06",
+      "latex": "\\text{(ii) } a=0,\\ b=-1:\\quad 1 - x + x^3 - x^6 + \\cdots = \\cfrac{1}{1+\\cfrac{x}{1+\\cfrac{x^2-x}{1+\\cfrac{x^3}{1+\\cfrac{x^4-x^2}{1+\\cdots}}}}}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Same as p043-02 at a = 1.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-07",
+      "latex": "\\text{Order 5 (iii) } a=0,\\ b=0:\\quad \\frac{(1-x)(1-x^6)\\cdots}{(1-x^2)(1-x^7)\\cdots}\\cdot\\frac{(1-x^4)(1-x^9)\\cdots}{(1-x^3)(1-x^8)\\cdots} = \\cfrac{1}{1+\\cfrac{x}{1+\\cfrac{x^2}{1+\\cdots}}}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The exponents 4 and 9 in the second numerator are overwritten. The Rogers-Ramanujan continued fraction (without the factor x^{1/5}); identification from memory, not checked against the literature.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-08",
+      "latex": "\\text{Order 6 (iv) } a=1,\\ b=1:\\quad \\frac{(1-x)(1-x^7)(1-x^{13})\\cdots}{(1-x^3)(1-x^9)(1-x^{15})\\cdots}\\cdot\\frac{(1-x^5)(1-x^{11})(1-x^{17})\\cdots}{(1-x^3)(1-x^9)(1-x^{15})\\cdots} = \\cfrac{1}{1+\\cfrac{x+x^2}{1+\\cfrac{x^2+x^4}{1+\\cfrac{x^3+x^6}{1+\\cdots}}}}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Exponents 9 and 15 in the first denominator are overwritten. Identification from memory, not checked against the literature: Ramanujan's cubic continued fraction (without the factor x^{1/3}).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-09",
+      "latex": "\\text{(v) } a=-1,\\ b=1:\\quad \\text{change } x \\text{ to } -x \\text{ in (iv)}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Check: the continued fraction with a=-1, b=1 against the product of (iv) with x replaced by -x.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-10",
+      "latex": "\\text{(vi) } a=-1,\\ b=-1:\\quad 1 + x - x^5 - x^8 + x^{16} + x^{21} - x^{33} - \\cdots = \\cfrac{1}{1+\\cfrac{x^2-x}{1+\\cfrac{x^4-x^2}{1+\\cfrac{x^6-x^3}{1+\\cdots}}}}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The left side is the false theta series of p041-11.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-11",
+      "latex": "\\text{(vii) } a=1,\\ b=-1:\\quad \\text{change } x \\text{ to } -x \\text{ in (vi)}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Check: the continued fraction with a=1, b=-1 against the series of (vi) with x replaced by -x.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-12",
+      "latex": "\\text{Order 8 (viii) } a=1,\\ b=0:\\quad \\frac{(1-x)(1-x^9)(1-x^{17})\\cdots}{(1-x^3)(1-x^{11})(1-x^{19})\\cdots}\\cdot\\frac{(1-x^7)(1-x^{15})(1-x^{23})\\cdots}{(1-x^5)(1-x^{13})(1-x^{21})\\cdots} = \\cfrac{1}{1+\\cfrac{x^2+x}{1+\\cfrac{x^4}{1+\\cfrac{x^6+x^3}{1+\\cdots}}}}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Identification from memory, not checked against the literature: the Ramanujan-Goellnitz-Gordon continued fraction (without the factor x^{1/2}).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-13",
+      "latex": "\\text{(ix) } a=-1,\\ b=0:\\quad \\text{change } x \\text{ to } -x \\text{ in (viii)}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Check: the continued fraction with a=-1, b=0 against the product of (viii) with x replaced by -x. A rule is drawn under this line.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-14",
+      "latex": "1 - x + x^3 - x^6 + \\cdots = \\cfrac{1}{1+\\cfrac{x+x^2}{1+\\cfrac{x^3+x^4}{1+\\cfrac{x^5+x^6}{1+\\cdots}}}}",
+      "legibility": "partly",
+      "kind": "continued_fraction",
+      "status": "MISMATCH",
+      "agree_terms": 8,
+      "note": "MISMATCH under this reading: the continued fraction expands as 1 - x + x^3 - x^6 + x^8 - x^9 - x^10 + x^11 + 2x^12 - ..., which reproduces the four written terms but departs from the triangular-number series at x^8 (agreement on 8 coefficients). The small exponents were re-read on an enlarged crop: numerators x+x^2, x^3+x^4, x^5+x^6 are clear; on the left the third term could be x^2 or x^3 (x^3 fits the expansion). Other readings tried: numerators x^k+x^{2k} (that is case (iv)), x^{2k-1}+x^{3k-1}, x^{2k-1}+x^{k+1}: none gives the series. Either the left side is not meant to continue as sum (-1)^n x^{n(n+1)/2} (only four terms are written, followed by a dot), or the statement is not exact. Needs a second reader. Second reader: re-read on a 2.2x crop: numerators x+x^2, x^3+x^4, x^5+x^6 and partial denominators 1 as transcribed (the left side reads 1 - x + x^3 - x^6 + .). The mismatch stands. Tried in addition: an exhaustive search over numerators s1 x^(ak+b) + s2 x^(ck+d) (a, c in 0..4, b, d in -4..3, signs ++, +-, -+) with partial denominators 1: none reproduces sum (-1)^n x^(n(n+1)/2) to 12 terms. The fraction as written is not a simple theta quotient either (its expansion has coefficients 2, -2, 3, -5, ... and no periodic product exponents; quotients by (x;x), (-x;x), (x;x^2), (-x;x^2), (x^2;x^2), (-x^2;x^2) and by the triangular series are not sparse). Conclusion: the statement as written on the page is not an identity; whether a glyph is misread or Ramanujan's line is only approximate (agreement through x^7) is not decided.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-15",
+      "latex": "\\frac{(1+x^3)(1+x^7)(1+x^{11})\\cdots}{(1+x)(1+x^5)(1+x^9)\\cdots} = \\cfrac{1}{1+\\cfrac{x}{1+\\cfrac{x^3+x^2}{1+\\cfrac{x^5}{1+\\cfrac{x^7+x^4}{1+\\cdots}}}}}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "This is p043-03 with x -> x^2 and a = 1/x.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p044-16",
+      "latex": "1 - x + x^2 - x^5 + x^7 - \\cdots = \\cfrac{2}{2+\\cfrac{x+x}{1+\\cfrac{x^2+x^3}{1+\\cfrac{x^3+x^5}{1+\\cdots}}}}",
+      "legibility": "partly",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The leading '2' in numerator and denominator is written heavily over an earlier 1; read literally (2/(2+2x/(1+...))) it agrees to 60 terms, and so does the equivalent form 1/(1+x/(1+(x^2+x^3)/(1+...))). With 1/(1+(x+x)/(1+...)) it fails at the x coefficient. The left side is the false theta series of p041-12.",
+      "second_reader": "agree"
+    }
+  ]
+}

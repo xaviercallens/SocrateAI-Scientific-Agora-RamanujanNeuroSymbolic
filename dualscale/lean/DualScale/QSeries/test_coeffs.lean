@@ -3,7 +3,7 @@ import Mathlib.Data.List.Basic
 import DualScale.QSeries.Basic
 import DualScale.QSeries.EtaQuotient
 
-namespace DualScale.QSeries.EtaQuotient
+namespace DualScale.QSeries.EtaQuotient.TestCoeffs
 
 open DualScale.QSeries
 
@@ -39,4 +39,4 @@ def coeffs (eq : EtaQuot) (len : ℕ) : TruncQSeries :=
 #eval coeffs ⟨[(1, 1)]⟩ 20
 #eval coeffs ⟨[(1, -1)]⟩ 20
 
-end DualScale.QSeries.EtaQuotient
+end DualScale.QSeries.EtaQuotient.TestCoeffs

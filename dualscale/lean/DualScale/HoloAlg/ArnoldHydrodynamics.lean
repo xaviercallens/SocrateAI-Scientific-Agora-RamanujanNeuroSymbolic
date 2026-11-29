@@ -1,4 +1,7 @@
 -- DualScale/HoloAlg/ArnoldHydrodynamics.lean
+import Mathlib.Data.Rat.Init
+import Mathlib.Tactic.NormNum
+import DualScale.HoloAlg.VertexOperatorAlgebra
 /-!
 # Arnold's Symplectic Hydrodynamics & Virasoro-Boundary Duality
 ==============================================================
@@ -15,9 +18,6 @@ charge `c_eff`.
 3. `enstrophy_positivity_of_unitary`: `v.is_unitary → enstrophy_ratio v > 0`.
 -/
 
-import Mathlib.Data.Rat.Init
-import Mathlib.Tactic.NormNum
-import DualScale.HoloAlg.VertexOperatorAlgebra
 
 namespace DualScale.HoloAlg.Arnold
 

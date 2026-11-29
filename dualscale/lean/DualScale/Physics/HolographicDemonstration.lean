@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Summable
+import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 
@@ -29,7 +29,7 @@ def IsHolographicallyDual (v_hat : ℕ → ℝ) (c_eff : ℝ) : Prop :=
 
 /-- Enstrophy-like weighted Fourier series convergence predicate. -/
 def HasFiniteEnstrophy (v_hat : ℕ → ℝ) : Prop :=
-  Summable (fun n ↦ ((n : ℝ) ^ (3 / 2 : ℝ)) * (v_hat n)^2)
+  Summable (fun n : ℕ ↦ ((n : ℝ) ^ (3 / 2 : ℝ)) * (v_hat n)^2)
 
 /-- Conditional Tier A comparison theorem:
     assuming the Tier C ansatz `IsHolographicallyDual v_hat c_eff` with `c_eff > 0`
@@ -43,7 +43,7 @@ theorem bps_halts_kolmogorov_cascade
       Summable (fun n : ℕ => ((n : ℝ) ^ (3 / 2 : ℝ)) / BPS_Microstate_Growth c_eff n)) :
     HasFiniteEnstrophy v_hat := by
   have h_sum := h_exp_decay hc
-  apply summable_of_nonneg_of_le
+  refine Summable.of_nonneg_of_le ?_ ?_ h_sum
   · intro n
     have hn_nonneg : (n : ℝ) ^ (3 / 2 : ℝ) ≥ 0 :=
       Real.rpow_nonneg (Nat.cast_nonneg n) (3 / 2 : ℝ)
@@ -55,12 +55,10 @@ theorem bps_halts_kolmogorov_cascade
     · have hn_pos : n > 0 := Nat.pos_of_ne_zero hn
       have hn_nonneg : (n : ℝ) ^ (3 / 2 : ℝ) ≥ 0 :=
         Real.rpow_nonneg (Nat.cast_nonneg n) (3 / 2 : ℝ)
-      calc
-        ((n : ℝ) ^ (3 / 2 : ℝ)) * (v_hat n)^2
-          _ ≤ ((n : ℝ) ^ (3 / 2 : ℝ)) * (1 / BPS_Microstate_Growth c_eff n)
-              := mul_le_mul_of_nonneg_left (h_dual n hn_pos) hn_nonneg
-          _ = ((n : ℝ) ^ (3 / 2 : ℝ)) / BPS_Microstate_Growth c_eff n
-              := mul_one_div ((n : ℝ) ^ (3 / 2 : ℝ)) (BPS_Microstate_Growth c_eff n)
-  exact h_sum
+      calc ((n : ℝ) ^ (3 / 2 : ℝ)) * (v_hat n)^2
+          ≤ ((n : ℝ) ^ (3 / 2 : ℝ)) * (1 / BPS_Microstate_Growth c_eff n) :=
+            mul_le_mul_of_nonneg_left (h_dual n hn_pos) hn_nonneg
+        _ = ((n : ℝ) ^ (3 / 2 : ℝ)) / BPS_Microstate_Growth c_eff n :=
+            mul_one_div _ _
 
 end RAMA.Holography

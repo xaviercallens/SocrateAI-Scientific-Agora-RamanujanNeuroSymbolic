@@ -1,6 +1,9 @@
 -- DualScale/HoloAlg/Functors.lean
 import Mathlib.Data.Rat.Init
 import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Tactic.Linarith
 import DualScale.HoloAlg.Basic
 import DualScale.HoloAlg.Operators
 

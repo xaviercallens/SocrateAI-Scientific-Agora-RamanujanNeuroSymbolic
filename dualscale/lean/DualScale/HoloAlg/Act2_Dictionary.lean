@@ -18,7 +18,7 @@ open Classical
 -/
 def DualScaleProjectionAnsatz (objG : CategoryG) (κ : ℝ) (hκ : κ > 0) : Prop :=
   let objF := DualScaleFunctor κ hκ objG
-  objF.enstrophy_bound = κ * objG.bps_entropy ∧ objF.is_regular
+  objF.enstrophy_bound = κ * objG.bps_entropy ∧ objF.enstrophy_bound ≥ 0
 
 /--
   Act II — Theorem 2 (Projection Consistency, Conditional on Tier C Ansatz):

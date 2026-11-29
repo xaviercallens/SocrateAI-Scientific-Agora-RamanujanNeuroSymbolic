@@ -1,4 +1,14 @@
 -- DualScale/HoloAlg.lean
+import DualScale.HoloAlg.Basic
+import DualScale.HoloAlg.Operators
+import DualScale.HoloAlg.Functors
+import DualScale.HoloAlg.NewmanModular
+import DualScale.HoloAlg.VertexOperatorAlgebra
+import DualScale.HoloAlg.ArnoldHydrodynamics
+import DualScale.HoloAlg.F1Falsification
+import DualScale.HoloAlg.Act1_TDuality
+import DualScale.HoloAlg.Act2_Dictionary
+import DualScale.HoloAlg.Act3_Resolution
 /-!
 # Project NAMAGIRI: HoloAlg Master Library
 =========================================
@@ -15,14 +25,3 @@ Holographic Operator Algebras, Newman Modular Forms, and Arnold Hydrodynamics.
 - `DualScale.HoloAlg.ArnoldHydrodynamics`: Arnold symplectic diffeomorphism-Virasoro duality.
 - `DualScale.HoloAlg.F1Falsification`: Formal microstate ratio against Kerr Wald entropy.
 -/
-
-import DualScale.HoloAlg.Basic
-import DualScale.HoloAlg.Operators
-import DualScale.HoloAlg.Functors
-import DualScale.HoloAlg.NewmanModular
-import DualScale.HoloAlg.VertexOperatorAlgebra
-import DualScale.HoloAlg.ArnoldHydrodynamics
-import DualScale.HoloAlg.F1Falsification
-import DualScale.HoloAlg.Act1_TDuality
-import DualScale.HoloAlg.Act2_Dictionary
-import DualScale.HoloAlg.Act3_Resolution

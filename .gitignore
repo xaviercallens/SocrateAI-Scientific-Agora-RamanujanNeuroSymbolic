@@ -26,6 +26,8 @@ inputs/Srinivasa*
 
 # Lean build artifacts & temporary generated verification files
 dualscale/lean/.lake/
+# .lake may be a symlink to the second-disk cache (/mnt/data/xdev-cache/lake/...)
+dualscale/lean/.lake
 **/verify_*.lean
 lean4/verify_*.lean
 dualscale/lean/DualScale/Discovery/verify_*.lean

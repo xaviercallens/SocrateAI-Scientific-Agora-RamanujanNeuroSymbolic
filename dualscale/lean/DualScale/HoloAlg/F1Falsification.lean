@@ -1,4 +1,7 @@
 -- DualScale/HoloAlg/F1Falsification.lean
+import Mathlib.Data.Rat.Init
+import Mathlib.Tactic.NormNum
+import DualScale.HoloAlg.VertexOperatorAlgebra
 /-!
 # F1 Wald Entropy & Kerr Asymptotics Formalization (Tier X Falsification Record)
 ================================================================================
@@ -15,9 +18,6 @@ candidate confronted with the 4D extremal Kerr metric (`c_eff_kerr = 3`).
    positive-`c_eff(0)` Kerr/VOA unitarity claim.
 -/
 
-import Mathlib.Data.Rat.Init
-import Mathlib.Tactic.NormNum
-import DualScale.HoloAlg.VertexOperatorAlgebra
 
 namespace DualScale.HoloAlg.F1
 

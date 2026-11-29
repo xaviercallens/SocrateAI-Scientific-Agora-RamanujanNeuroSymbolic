@@ -51,8 +51,7 @@ theorem opW_empty : OpW ⟨[], 0⟩ = 0 := by
   The empty vacuum state has cusp-0 central charge 0 under Ĉ.
 -/
 theorem opC_empty : OpC ⟨[], 0⟩ = 0 := by
-  dsimp [OpC, RamanujanState.c_eff]
-  norm_num
+  norm_num [OpC, RamanujanState.c_eff]
 
 /--
   Single-factor weight eigenvalue: Ŵ |Ω_{(d, r)}⟩ = r / 2.

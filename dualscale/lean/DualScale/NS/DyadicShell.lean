@@ -89,7 +89,8 @@ lemma telescoping_energy_identity (u : ShellState) (N : ℕ) :
     simp [Finset.sum_range_succ, shell_rhs]
     ring
   | succ N ih =>
-    rw [Finset.sum_range_succ, Finset.sum_range_succ, ih]
+    rw [Finset.sum_range_succ, ih]
+    simp only [Finset.sum_range_succ]
     have h_rhs : shell_rhs u (N + 1) =
         k_n (N + 1) * (u N)^2 - k_n (N + 2) * u (N + 1) * u (N + 2) -
           nu * (k_n (N + 1))^2 * u (N + 1) := by

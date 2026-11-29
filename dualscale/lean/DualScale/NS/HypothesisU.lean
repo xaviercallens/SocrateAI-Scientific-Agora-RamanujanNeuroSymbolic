@@ -26,6 +26,7 @@ theorem vorticity_l2_bound_of_hypothesisU
   obtain ⟨C, hC_pos, hC⟩ := hU
   have h_vac_ne_shadow : c_eff_vacuum ≠ c_eff_shadow := by
     unfold c_eff_vacuum c_eff_shadow
+    show ((4141 : ℝ) / 10000) ≠ (6667 : ℝ) / 10000
     norm_num
   have h_vac_scale : bps_scaling c_eff_vacuum = (11672 : ℝ) / 10000 := by
     unfold bps_scaling

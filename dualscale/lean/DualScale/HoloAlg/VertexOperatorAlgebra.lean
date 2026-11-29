@@ -1,4 +1,6 @@
 -- DualScale/HoloAlg/VertexOperatorAlgebra.lean
+import Mathlib.Data.Rat.Init
+import Mathlib.Tactic.NormNum
 /-!
 # Ramanujan-Moonshine Vertex Operator Algebras (VOAs)
 =====================================================
@@ -18,8 +20,6 @@ its graded characters, and the identification with Dirac Bra-Ket states:
   so `deep_burn_voa` is NOT unitary at cusp 0 (it is an alternating-sign index).
 -/
 
-import Mathlib.Data.Rat.Init
-import Mathlib.Tactic.NormNum
 
 namespace DualScale.HoloAlg.VOA
 

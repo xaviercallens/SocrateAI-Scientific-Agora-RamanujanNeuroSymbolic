@@ -25,6 +25,6 @@ theorem act1_tdual_asymptotics (objN : CategoryN) (n : ℝ) (hn : n > 0) :
   · simp only [objG, HoloAlgFunctor]
   · dsimp [objG, HoloAlgFunctor]
     have h_unit : OpC objN.state > 0 := objN.is_unitary
-    exact (Rat.cast_pos (α := ℝ)).mpr h_unit
+    exact (Rat.cast_pos (K := ℝ)).mpr h_unit
 
 end DualScale.HoloAlg

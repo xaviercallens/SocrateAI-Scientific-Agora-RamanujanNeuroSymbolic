@@ -73,8 +73,7 @@ theorem foldl_add (l : List EtaFactor) (init : ℚ) :
   | nil => simp
   | cons hd tl ih =>
     simp only [List.foldl_cons]
-    rw [ih (init + (hd.r : ℚ)), ih (hd.r : ℚ)]
-    ring
+    linarith [ih (init + (hd.r : ℚ)), ih (0 + (hd.r : ℚ))]
 
 /-- Product identity: concatenation of factor lists corresponds to multiplying eta quotients,
     and their modular weights add additively. -/
@@ -92,8 +91,7 @@ theorem foldl_cEff_add (l : List EtaFactor) (init : ℚ) :
   | nil => simp
   | cons hd tl ih =>
     simp only [List.foldl_cons]
-    rw [ih (init - (hd.r : ℚ) / (hd.d : ℚ)), ih (0 - (hd.r : ℚ) / (hd.d : ℚ))]
-    ring
+    linarith [ih (init - (hd.r : ℚ) / (hd.d : ℚ)), ih (0 - (hd.r : ℚ) / (hd.d : ℚ))]
 
 /-- Central charge product identity: central charges add additively under product concatenation. -/
 theorem cEff_concat (eq1 eq2 : EtaQuotient) :
@@ -101,7 +99,6 @@ theorem cEff_concat (eq1 eq2 : EtaQuotient) :
   unfold cEff
   rw [List.foldl_append]
   rw [foldl_cEff_add eq2.factors]
-  ring
 
 theorem foldl_E0_add (l : List EtaFactor) (init : ℚ) :
     l.foldl (fun acc f => acc + (f.d : ℚ) * (f.r : ℚ)) init = init + l.foldl (fun acc f => acc + (f.d : ℚ) * (f.r : ℚ)) 0 := by
@@ -109,8 +106,7 @@ theorem foldl_E0_add (l : List EtaFactor) (init : ℚ) :
   | nil => simp
   | cons hd tl ih =>
     simp only [List.foldl_cons]
-    rw [ih (init + (hd.d : ℚ) * (hd.r : ℚ)), ih ((hd.d : ℚ) * (hd.r : ℚ))]
-    ring
+    linarith [ih (init + (hd.d : ℚ) * (hd.r : ℚ)), ih (0 + (hd.d : ℚ) * (hd.r : ℚ))]
 
 /-- Ground state energy shift identity: E₀ shifts add additively under product concatenation. -/
 theorem groundStateShift_concat (eq1 eq2 : EtaQuotient) :

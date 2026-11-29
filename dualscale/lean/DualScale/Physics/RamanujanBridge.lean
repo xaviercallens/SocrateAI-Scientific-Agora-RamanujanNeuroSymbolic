@@ -16,7 +16,10 @@ What is proved (Lean, Mathlib only, no hypotheses, no axioms):
 * the Neveu-Schwarz equation has the unique solution D = 10;
 * the Casimir coefficient -(pi^2/6) zeta(-3) = -pi^2/720;
 * the Cardy formula at c = 1 is the Hardy-Ramanujan exponent pi sqrt(2n/3),
-  and at c = 24 it is 4 pi sqrt n.
+  at c = 24 it is 4 pi sqrt n, at c = 2/5 it is 2 pi sqrt(n/15), and at
+  c = 6 Q1 Q5 it is 2 pi sqrt(Q1 Q5 n) (Strominger-Vafa);
+* Schwarzschild: S = 4 pi G M^2 from the area law, and dS/dM = 8 pi G M;
+* Gamma(4) zeta(4) = pi^4/15 and 1^2 + ... + 24^2 = 70^2.
 
 What is NOT proved here (physics, stated in the docstrings as context only):
 * that zeta regularization gives the physical vacuum energy;
@@ -105,5 +108,56 @@ theorem cardy_c24 (n : ℝ) : macroscopicEntropy 24 n = 4 * π * Real.sqrt n := 
   have h : (24 * n / 6 : ℝ) = 2 ^ 2 * n := by ring
   rw [h, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
   ring
+
+/-! ## Black holes: entropy, first law, and counting -/
+
+open DualScale.Asymptotics in
+/-- Lee-Yang minimal model (characters = Rogers-Ramanujan sums), c_eff = 2/5:
+    the Cardy formula gives 2 pi sqrt(n/15). -/
+theorem cardy_lee_yang (n : ℝ) : macroscopicEntropy (2 / 5) n = 2 * π * Real.sqrt (n / 15) := by
+  unfold macroscopicEntropy; congr 2; ring
+
+open DualScale.Asymptotics in
+/-- Strominger-Vafa: for central charge c = 6 Q1 Q5 the Cardy formula gives
+    2 pi sqrt(Q1 Q5 n), the Bekenstein-Hawking entropy of the D1-D5-P black hole.
+    This is the algebra only; that the microstates form such a CFT is physics. -/
+theorem cardy_strominger_vafa (Q1 Q5 n : ℝ) :
+    macroscopicEntropy (6 * (Q1 * Q5)) n = 2 * π * Real.sqrt (Q1 * Q5 * n) := by
+  unfold macroscopicEntropy; congr 2; ring
+
+open DualScale.Asymptotics in
+/-- Schwarzschild black hole (units c = hbar = k_B = 1): if the horizon area is
+    A = 16 pi G^2 M^2 then S = A / (4G) = 4 pi G M^2. The hypothesis is used. -/
+theorem schwarzschild_entropy (bh : BlackHoleMacroData) (M : ℝ)
+    (hA : bh.horizonArea = 16 * π * bh.newtonG ^ 2 * M ^ 2) :
+    bekensteinHawkingEntropy bh = 4 * π * bh.newtonG * M ^ 2 := by
+  unfold bekensteinHawkingEntropy
+  have := bh.hG_pos.ne'
+  rw [hA]; field_simp; ring
+
+/-- First law for Schwarzschild: dS/dM = 8 pi G M, so the Hawking temperature is
+    T = (dS/dM)^(-1) = 1 / (8 pi G M). -/
+theorem schwarzschild_first_law (G M : ℝ) :
+    HasDerivAt (fun m : ℝ => 4 * π * G * m ^ 2) (8 * π * G * M) M := by
+  have h := (hasDerivAt_pow 2 M).const_mul (4 * π * G)
+  have e : 4 * π * G * (((2 : ℕ) : ℝ) * M ^ (2 - 1)) = 8 * π * G * M := by
+    push_cast; ring
+  rw [e] at h; exact h
+
+/-- Stefan-Boltzmann / Planck constant: Gamma(4) zeta(4) = pi^4/15, the value of
+    int_0^infty x^3/(e^x - 1) dx. (The integral identity itself is not proved here.)
+    Hawking radiation is thermal, so this number sets a black hole's luminosity. -/
+theorem stefan_boltzmann_constant :
+    Complex.Gamma 4 * riemannZeta 4 = (π : ℂ) ^ 4 / 15 := by
+  have hG : Complex.Gamma (4 : ℂ) = 6 := by
+    rw [show (4 : ℂ) = ((3 : ℕ) : ℂ) + 1 by norm_num, Complex.Gamma_nat_eq_factorial]
+    norm_num [Nat.factorial]
+  rw [hG, riemannZeta_four]; ring
+
+/-- The cannonball identity: 1^2 + 2^2 + ... + 24^2 = 70^2. It is the only
+    nontrivial square pyramidal number that is a square (Watson 1918, not proved
+    here), and it underlies the Lorentzian construction of the Leech lattice in
+    26 dimensions. -/
+theorem cannonball_24 : ∑ k ∈ Finset.range 25, k ^ 2 = 70 ^ 2 := by decide
 
 end DualScale.Physics.RamanujanBridge

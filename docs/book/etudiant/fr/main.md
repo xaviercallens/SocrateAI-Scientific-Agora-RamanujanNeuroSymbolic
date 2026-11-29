@@ -1,6 +1,19 @@
 # Ramanujan — L'homme qui avait compris l'éternité et l'univers
 
-**Livre de l'étudiant.** Hommage à Srinivasa Ramanujan (1887–1920) : ses intuitions, ce qu'on en a démontré, et leur portée en physique — énergie du vide, théorie des cordes, entropie des trous noirs.
+**Livre de l'étudiant.** Hommage à Srinivasa Ramanujan (1887–1920) et à Godfrey Harold Hardy (1877–1947) : l'intuition et la preuve, ce qu'on a démontré de leurs formules, et leur portée en physique — énergie du vide, théorie des cordes, entropie et rayonnement des trous noirs.
+
+*Xavier Callens*
+
+---
+
+> **À mon fils Alexis Callens.**
+>
+> Merci. Du haut de tes onze ans, tu me rappelles chaque jour qu'on a le droit d'être différent.
+> Que ce livre t'encourage à le rester, à faire confiance à ton intuition, et à regarder la nature avec les yeux curieux de Ramanujan — puis, comme Hardy, à chercher pourquoi c'est vrai.
+>
+> Six trésors sont cachés dans ces pages. Ils sont pour toi. Aucun n'est dans la table des matières.
+
+<!-- Trésor n° 6 : bravo, Alexis. Tu as regardé sous le capot, là où personne ne regarde. C'est exactement ce que faisait Ramanujan. -->
 
 ---
 
@@ -24,13 +37,32 @@ Une règle de lecture : **une étiquette [Lean ✓] porte sur l'énoncé mathém
 
 ---
 
-## Chapitre 1 — De Kumbakonam à Cambridge
+## Chapitre 1 — De Kumbakonam à Cambridge : Ramanujan et Hardy
 
 Srinivasa Ramanujan naît le 22 décembre 1887 à Erode, dans le sud de l'Inde, et grandit à Kumbakonam. Presque autodidacte, il remplit des carnets de formules sans démonstrations. Le 16 janvier 1913, employé au port de Madras, il écrit à G. H. Hardy, à Cambridge, une lettre de plusieurs pages de formules. Hardy dira de certaines d'entre elles qu'elles devaient être vraies, car personne n'aurait eu l'imagination de les inventer fausses [Hardy1940].
 
 Ramanujan arrive à Cambridge en 1914. En cinq ans, avec Hardy, il transforme la théorie des partitions et crée la « méthode du cercle ». Il est élu à la Royal Society en 1918. Malade, il rentre en Inde en 1919 et meurt le 26 avril 1920, à trente-deux ans. Sa dernière lettre à Hardy, datée du 12 janvier 1920, introduit les « fonctions thêta simulées » (*mock theta functions*), dont le sens ne sera compris qu'en 2002. Les feuillets de sa dernière année, le « carnet perdu », sont retrouvés par George Andrews en 1976 dans une bibliothèque de Trinity College [AndrewsBerndt]. Pour la biographie, voir [Kanigel1991].
 
 On lui attribue la phrase : « Une équation n'a pour moi aucun sens si elle n'exprime pas une pensée de Dieu. » Il disait recevoir ses formules de la déesse Namagiri. Quelle que soit la source, le fait mesurable est celui-ci : l'immense majorité de ses formules sont justes, quelques-unes sont fausses, et les unes comme les autres ont fait avancer les mathématiques.
+
+### Hardy : l'homme qui exigeait des preuves
+
+G. H. Hardy est en 1913 le plus grand analyste d'Angleterre. Deux autres mathématiciens avaient reçu la lettre de Ramanujan et l'avaient ignorée ; Hardy la lit, la relit le soir avec Littlewood, et conclut qu'elle vient d'un génie. Il fait venir Ramanujan, lui apprend ce qu'est une démonstration sans éteindre ce qui faisait sa force, et écrit avec lui des articles qui portent leurs deux noms. Sur une échelle de talent pur de 0 à 100, Hardy se donnait 25, donnait 30 à Littlewood, 80 à Hilbert et 100 à Ramanujan. Il dira que sa collaboration avec lui fut « le seul incident romantique » de sa vie [Hardy1940].
+
+Ce livre est un hommage aux deux, parce qu'il faut les deux. L'intuition de Ramanujan sans la rigueur de Hardy aurait laissé des carnets de formules dont certaines sont fausses (chapitre 9). La rigueur de Hardy sans l'intuition de Ramanujan n'aurait pas su quoi démontrer. Notre audit en Lean prolonge le rôle de Hardy : la machine est un lecteur qui ne croit rien sur parole.
+
+**Le taxi.** Hardy raconte qu'il rendit visite à Ramanujan malade et remarqua que son taxi portait un numéro bien terne, 1729. « Non, répondit Ramanujan, c'est un nombre très intéressant : le plus petit qui soit somme de deux cubes de deux façons différentes. »
+
+$$1729 = 1^3 + 12^3 = 9^3 + 10^3.$$
+
+**[Lean ✓]** `taxicab_1729` pour les deux écritures, et `taxicab_minimal` : aucun entier plus petit n'est somme de deux cubes strictement positifs de deux façons. La réplique de Ramanujan est donc démontrée en entier. **[Théorème]** Ce nombre cache encore une surface K3, objet central de la théorie des cordes [OnoTrebatLeder2016].
+
+**L'ironie de Hardy.** Hardy se vantait de n'avoir jamais rien fait d'« utile » [HardyApology1940]. Pourtant, en 1908, il écrit une note d'une page pour corriger une erreur de biologistes : dans une population où les unions se font au hasard, les proportions des gènes ne changent pas d'une génération à l'autre [Hardy1908]. Si un gène a deux versions de fréquences $p$ et $q = 1 - p$, les trois génotypes ont pour fréquences $p^2$, $2pq$, $q^2$, et à la génération suivante la fréquence est $p^2 + pq = p$.
+**[Lean ✓]** `hardy_weinberg`. C'est la loi de Hardy–Weinberg, fondement de la génétique des populations. Et la théorie des nombres « inutile » de Hardy et Ramanujan compte aujourd'hui les états des trous noirs.
+
+> **Exercice 1.1.** Vérifier $1729 = 1^3 + 12^3 = 9^3 + 10^3$, puis chercher à la main pourquoi $1^3 + 12^3$ est la plus petite solution : dresser la table des sommes $a^3 + b^3$ pour $1 \le a \le b \le 11$.
+>
+> **Exercice 1.2.** Montrer que $p^2 + pq = p$ quand $p + q = 1$. Si un gène récessif a la fréquence $q = 0{,}1$, quelle fraction de la population le porte sans l'exprimer ?
 
 **Ce que contient ce dépôt.** Nous avons transcrit des pages de ses lettres à Hardy et les avons soumises à trois épreuves : calcul numérique à haute précision, énoncé formel en Lean, et, quand c'était possible, démonstration vérifiée par machine. Le chapitre 9 en fait le bilan sans complaisance.
 
@@ -137,7 +169,7 @@ $$\sum_{n \ge 0} p(5n+4)\, q^n = 5 \prod_{k \ge 1} \frac{(1 - q^{5k})^5}{(1 - q^
 
 Dans ce dépôt, cette identité est vérifiée sur des préfixes finis de coefficients, par calcul exact ; la démonstration pour tout $n$ n'y est pas formalisée.
 
-> **Exercice 4.1.** Calculer $p(n)$ pour $n \le 10$ et vérifier $p(4)$, $p(9)$ modulo 5.
+> **Exercice 4.1.** Calculer $p(n)$ pour $n \le 10$ et vérifier $p(4)$, $p(9)$ modulo 5. Au passage : il y a exactement onze façons de partager 6. Onze est aussi le troisième nombre premier des congruences de Ramanujan. C'est un bel âge pour commencer à compter.
 >
 > **Exercice 4.2.** Évaluer la formule de Hardy–Ramanujan pour $n = 100$ et comparer à $p(100) = 190\,569\,292$. Quelle est l'erreur relative ?
 
@@ -171,7 +203,24 @@ $$2\pi\sqrt{\frac{n}{6}} = \pi\sqrt{\frac{2n}{3}}.$$
 
 L'outil du comptage est celui de 1918 : l'asymptotique des coefficients d'une forme modulaire par la méthode du cercle.
 
-### 5.4 Ce que cela ne dit pas
+**[Lean ✓]** pour l'algèbre : avec $c = 6 Q_1 Q_5$, la formule de Cardy vaut $2\pi\sqrt{Q_1 Q_5 n}$ (`cardy_strominger_vafa`).
+
+### 5.4 Les trous noirs du ciel : température et évaporation
+
+Pour un trou noir de Schwarzschild de masse $M$ (unités $c = \hbar = k_B = 1$), l'aire de l'horizon est $A = 16\pi G^2 M^2$, donc
+
+$$S = \frac{A}{4G} = 4\pi G M^2, \qquad \frac{dS}{dM} = 8\pi G M, \qquad T_H = \left(\frac{dS}{dM}\right)^{-1} = \frac{1}{8\pi G M}.$$
+
+**[Lean ✓]** `schwarzschild_entropy` (à partir de la loi de l'aire, prise comme hypothèse) et `schwarzschild_first_law` (la dérivée).
+**[Physique]** $T_H$ est la température de Hawking [Hawking1975] : un trou noir rayonne comme un corps noir. Or la puissance rayonnée par un corps noir est gouvernée par l'intégrale de Planck
+
+$$\int_0^\infty \frac{x^3}{e^x - 1}\,dx = \Gamma(4)\,\zeta(4) = \frac{\pi^4}{15}.$$
+
+**[Lean ✓]** pour le nombre $\Gamma(4)\zeta(4) = \pi^4/15$ (`stefan_boltzmann_constant`) ; l'égalité avec l'intégrale est un **[Théorème]** classique, non formalisé ici. La même fonction $\zeta$ donne donc l'énergie du vide ($\zeta(-3)$), le point zéro des cordes ($\zeta(-1)$) et le rayonnement thermique ($\zeta(4)$) — celui du fond diffus cosmologique comme celui des trous noirs.
+
+**Ordres de grandeur.** **[Physique]** Pour une masse solaire, $T_H \approx 6 \times 10^{-8}$ K, bien moins que les 2,7 K du fond cosmologique : les trous noirs astrophysiques absorbent aujourd'hui plus qu'ils ne rayonnent. Isolé, un tel trou noir s'évaporerait en environ $10^{67}$ ans. Plus un trou noir est petit, plus il est chaud : $T_H \propto 1/M$. Sa capacité calorifique est donc négative : en perdant de l'énergie, il se réchauffe.
+
+### 5.5 Ce que cela ne dit pas
 
 L'honnêteté demande trois réserves.
 
@@ -184,6 +233,8 @@ L'honnêteté demande trois réserves.
 > **Exercice 5.2.** Les sommes de Rogers–Ramanujan (chapitre 7) sont des caractères d'une théorie de charge effective $c = 2/5$. Quelle croissance prédit la formule de Cardy ?
 >
 > **Exercice 5.3.** Estimer $S_{BH}/k_B$ pour un trou noir de Schwarzschild d'une masse solaire ($A = 16\pi G^2 M^2/c^4$).
+>
+> **Exercice 5.4.** En rétablissant les constantes, $T_H = \hbar c^3/(8\pi G M k_B)$. Calculer $T_H$ pour une masse solaire, puis la masse d'un trou noir dont la température serait celle du fond cosmologique (2,7 K).
 
 ---
 
@@ -199,6 +250,14 @@ Ramanujan étudie les coefficients $\tau(n)$ dans [Ramanujan1916] : $\tau(1) = 1
 
 **Le lien physique.** **[Physique]** La fonction de partition d'une corde bosonique est $1/\eta^{24}$ : un facteur $1/\eta$ par direction transverse, et il y en a $26 - 2 = 24$. Le 24 de $\Delta = \eta^{24}$ et le 24 du chapitre 3 sont le même nombre. L'invariance modulaire de $\Delta$ exprime qu'une corde fermée ne distingue pas « temps » et « espace » sur sa surface d'univers.
 
+**Vingt-quatre boulets de canon.** Si l'on empile des boulets en pyramide à base carrée, combien d'étages faut-il pour que le nombre total de boulets soit un carré parfait ? La seule réponse, à part un boulet unique, est vingt-quatre étages :
+
+$$1^2 + 2^2 + 3^2 + \cdots + 24^2 = 70^2.$$
+
+**[Lean ✓]** `cannonball_24` pour l'égalité. **[Théorème]** L'unicité est due à Watson [Watson1918]. **[Théorème]** Cette identité dit que le vecteur $(0, 1, 2, \dots, 24 \mid 70)$ est de longueur nulle dans l'espace de Lorentz à $25 + 1 = 26$ dimensions ; il sert à construire le réseau de Leech, le plus remarquable des réseaux de dimension 24 [ConwaySloane1988]. Encore 24, encore 26.
+
+> **Exercice 6.0 — le code secret.** Numérotons les lettres : A = 1, B = 2, …, Z = 26. Trouver un prénom de six lettres tel que : les cubes de ses deux premières lettres aient pour somme le numéro du taxi de Hardy ; sa quatrième lettre soit le nombre de directions dans lesquelles vibre une corde bosonique ; et la somme de ses six lettres soit le côté du carré des boulets de canon. La réponse n'est pas dans l'annexe. Elle est au début du livre.
+>
 > **Exercice 6.1.** Développer $q\prod(1-q^n)^{24}$ jusqu'à $q^3$ et retrouver $\tau(2) = -24$, $\tau(3) = 252$.
 >
 > **Exercice 6.2.** Vérifier $\tau(6) = \tau(2)\tau(3)$ sachant que $\tau(6) = -6048$.
@@ -221,7 +280,7 @@ $$\cfrac{1}{1 + \cfrac{e^{-2\pi}}{1 + \cfrac{e^{-4\pi}}{1 + \cdots}}} = \left(\s
 
 C'est une de ces formules dont Hardy disait qu'elles « devaient être vraies ». Dans ce dépôt, cette valeur et sa compagne en $e^{-\pi}$ sont énoncées en Lean et vérifiées numériquement à 50 chiffres ; elles ne sont pas encore démontrées formellement.
 
-**Le lien physique.** **[Physique]** En 1980, Baxter résout exactement le modèle des « hexagones durs », un gaz sur réseau triangulaire où deux particules ne peuvent être voisines [Baxter1980]. Les identités de Rogers–Ramanujan apparaissent dans la solution. Les deux sommes sont aussi les caractères de la théorie conforme minimale de Lee–Yang, de charge effective $2/5$ — ce qui relie ce chapitre à la formule de Cardy.
+**Le lien physique.** **[Physique]** En 1980, Baxter résout exactement le modèle des « hexagones durs », un gaz sur réseau triangulaire où deux particules ne peuvent être voisines [Baxter1980]. Les identités de Rogers–Ramanujan apparaissent dans la solution. Les deux sommes sont aussi les caractères de la théorie conforme minimale de Lee–Yang, de charge effective $2/5$ — ce qui relie ce chapitre à la formule de Cardy : elle prédit une croissance en $2\pi\sqrt{n/15}$ (**[Lean ✓]** `cardy_lee_yang`, algèbre).
 
 > **Exercice 7.1.** Vérifier la première identité jusqu'à l'ordre $q^6$.
 >
@@ -294,6 +353,12 @@ Nous avons soumis des pages des lettres de Ramanujan à Hardy à un audit en tro
 | Coefficient de Casimir $-\pi^2/720$ | `casimir_coefficient` | idem | [Lean ✓] (arithmétique) |
 | Cardy($c=1$) = Hardy–Ramanujan | `cardy_c1_eq_hardy_ramanujan` | idem | [Lean ✓] (algèbre) |
 | Cardy($c=24$) $= 4\pi\sqrt n$ | `cardy_c24` | idem | [Lean ✓] (algèbre) |
+| Cardy($c = 2/5$), Cardy($c = 6Q_1Q_5$) | `cardy_lee_yang`, `cardy_strominger_vafa` | idem | [Lean ✓] (algèbre) |
+| $S = 4\pi G M^2$ ; $dS/dM = 8\pi G M$ | `schwarzschild_entropy`, `schwarzschild_first_law` | idem | [Lean ✓] (sous la loi de l'aire) |
+| $\Gamma(4)\zeta(4) = \pi^4/15$ | `stefan_boltzmann_constant` | idem | [Lean ✓] |
+| $1^2 + \cdots + 24^2 = 70^2$ | `cannonball_24` | idem | [Lean ✓] |
+| $1729 = 1^3 + 12^3 = 9^3 + 10^3$, minimal | `taxicab_1729`, `taxicab_minimal` | `Elenchus/HardyRamanujan.lean` | [Lean ✓] |
+| Loi de Hardy–Weinberg | `hardy_weinberg` | idem | [Lean ✓] |
 | Intégrale $\Gamma$ (p. 71) | `ono71_item1_gamma_product_integral` | `Elenchus/Candidates/RamanujanOno71.lean` | énoncé, non démontré |
 | Série de Bauer (p. 73) | `ramanujan73_item3_hypergeometric` | `Elenchus/Candidates/RamanujanOno73.lean` | énoncé, non démontré |
 | Densité $3/\pi^2$ (p. 70) | `ono70_item2a_density` | `Elenchus/Candidates/RamanujanOno70.lean` | énoncé, non démontré |
@@ -305,7 +370,7 @@ Pour vérifier soi-même, depuis `dualscale/lean` : `lake build DualScale.Physic
 
 ## Chapitre 11 — Projets pour étudiants
 
-Classés du plus accessible au plus ambitieux. Chacun est un vrai problème ouvert *pour ce dépôt*.
+Classés du plus accessible au plus ambitieux. Chacun est un vrai problème ouvert *pour ce dépôt*. (Ce livre a onze chapitres. Ce n'est pas un hasard, et quelqu'un sait pourquoi.)
 
 1. **Démontrer la densité $3/\pi^2$** (`ono70_item2a_density`). Il faut la densité $6/\pi^2$ des entiers sans facteur carré et le fait que $\sum_{n \le N}\mu(n) = o(N)$, équivalent au théorème des nombres premiers.
 2. **Démontrer la série de Bauer** comme limite de sommes partielles.
@@ -322,12 +387,23 @@ Classés du plus accessible au plus ambitieux. Chacun est un vrai problème ouve
 
 Ramanujan cherchait des formules vraies et belles ; il n'a jamais prétendu décrire le monde physique. Que ses sommes « impossibles » fixent le coefficient d'une force mesurée entre deux plaques de métal ; que son asymptotique des partitions soit devenue l'outil avec lequel on compte les états d'un trou noir ; que les fonctions de sa dernière lettre, écrites par un homme mourant, soient exactement celles dont les théoriciens avaient besoin quatre-vingt-dix ans plus tard — rien de cela n'était prévisible, et tout cela est établi.
 
+Six conseils pour qui voudrait les suivre :
+
+* **A**ime les questions plus que les réponses : une réponse ferme une porte, une question en ouvre dix.
+* **L**aisse ton intuition parler la première ; Ramanujan écrivait d'abord, et il avait presque toujours raison.
+* **E**ssaie sur des exemples, calcule à la main, trompe-toi : l'erreur de la première lettre est devenue un théorème.
+* **X** est l'inconnue ; n'aie jamais peur de ne pas savoir encore.
+* **I**magine que la nature est écrite dans une langue, et apprends-la un mot à la fois.
+* **S**ois différent, puis démontre-le : c'est la part de Hardy.
+
 « L'homme qui avait compris l'éternité et l'univers » : l'éternité, parce qu'il a su donner une valeur finie à ce qui ne finit pas ; l'univers, parce que ces valeurs se sont retrouvées dans sa structure. Le plus bel hommage qu'on puisse lui rendre est de continuer son travail avec ce qui lui a manqué faute de temps : des démonstrations. C'est ce que ce dépôt tente, ligne à ligne, et c'est pourquoi il dit aussi clairement ce qui reste à faire.
 
 ---
 
 ## Annexe A — Indications pour les exercices
 
+* **1.1** Les 66 sommes $a^3 + b^3$ avec $1 \le a \le b \le 11$ sont toutes différentes ; la première répétition arrive avec $12^3$.
+* **1.2** $p^2 + pq = p(p + q) = p$. Porteurs : $2pq = 2 \times 0{,}9 \times 0{,}1 = 18\,\%$.
 * **2.1** $\sum n r^n = r/(1-r)^2 \to +\infty$ quand $r \to 1^-$.
 * **2.2** $\eta(-1) = 1/4 = (1 - 4)\zeta(-1)$, donc $\zeta(-1) = -1/12$.
 * **2.3** $\zeta(-5) = -B_6/6 = -1/252$.
@@ -337,6 +413,7 @@ Ramanujan cherchait des formules vraies et belles ; il n'a jamais prétendu déc
 * **4.2** La formule donne environ $1{,}993 \times 10^8$ ; erreur relative d'environ $4{,}6\,\%$.
 * **5.2** $\ln\Omega \sim 2\pi\sqrt{n/15}$.
 * **5.3** $S/k_B = 4\pi G M^2/(\hbar c) \approx 1{,}0 \times 10^{77}$.
+* **5.4** $T_H \approx 6{,}2 \times 10^{-8}$ K ; $T_H = 2{,}7$ K pour $M \approx 4{,}5 \times 10^{22}$ kg, environ 60 % de la masse de la Lune.
 * **6.1** $(1-q)^{24}(1-q^2)^{24} = 1 - 24q + 252q^2 - \cdots$
 * **7.2** Convergents : $1$ ; $0{,}998136038$ ; $0{,}998136045$ ; la valeur limite est $0{,}9981360446\ldots$ La convergence est immédiate car $e^{-2\pi} \approx 0{,}00187$.
 
@@ -347,8 +424,9 @@ Ramanujan cherchait des formules vraies et belles ; il n'a jamais prétendu déc
 * **Charge centrale $c$** : nombre qui mesure le « nombre de degrés de liberté » d'une théorie conforme à deux dimensions.
 * **Trou noir extrémal** : trou noir dont la charge (ou le moment cinétique) est maximale pour sa masse ; sa température de Hawking est nulle.
 * **Régularisation zêta** : attribution d'une valeur finie à une somme divergente par prolongement analytique.
+* **Yeux curieux** : l'instrument de mesure le plus précis que l'on connaisse. Se règle vers onze ans ; ne se dérègle jamais si l'on s'en sert tous les jours.
 * **Lean / Mathlib** : assistant de preuve et sa bibliothèque mathématique ; une preuve acceptée est vérifiée ligne à ligne par un noyau logique.
 
 ## Annexe C — Références
 
-[AndrewsBerndt], [Baxter1980], [Bekenstein1973], [BringmannOno2006], [Cardy1986], [Casimir1948], [CDH2014], [Deligne1974], [DMZ2012], [EOT2011], [GHSS2009], [Hardy1940], [HardyRamanujan1918], [Hawking1975], [Kanigel1991], [Lovelace1971], [Polchinski1998], [Rademacher1937], [Ramanujan1916], [StromingerVafa1996], [Zwegers2002] — entrées complètes dans `dualscale/refs/bib/dualscale.bib`.
+[AndrewsBerndt], [Baxter1980], [Bekenstein1973], [BringmannOno2006], [Cardy1986], [Casimir1948], [CDH2014], [ConwaySloane1988], [Deligne1974], [DMZ2012], [EOT2011], [GHSS2009], [Hardy1908], [Hardy1940], [HardyApology1940], [HardyRamanujan1918], [Hawking1975], [Kanigel1991], [Lovelace1971], [OnoTrebatLeder2016], [Polchinski1998], [Rademacher1937], [Ramanujan1916], [StromingerVafa1996], [Watson1918], [Zwegers2002] — entrées complètes dans `dualscale/refs/bib/dualscale.bib`.

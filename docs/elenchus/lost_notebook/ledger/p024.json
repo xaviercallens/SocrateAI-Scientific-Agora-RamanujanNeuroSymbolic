@@ -1,0 +1,87 @@
+{
+ "page": 24,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-060.jpg",
+ "topic": "Rogers-Ramanujan (mod 5) and Rogers-Selberg (mod 7) type identities with denominators (-q;q^2)_n (q^4;q^4)_n; two identities for sum q^(n(n+1)/2)/(q^2;q^2)_n",
+ "entries": [
+  {
+   "id": "p024-01",
+   "latex": "\\sum_{n\\ge0}\\frac{(-1)^nq^{3n^2}}{(-q;q^2)_n(q^4;q^4)_n} = \\frac{\\sum_{m\\in Z}(-1)^mq^{m(5m+1)/2}}{(q^2;q^2)_\\infty}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Rogers-Ramanujan type (modulus 5): identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p024-02",
+   "latex": "\\sum_{n\\ge0}\\frac{(-1)^nq^{3n^2-2n}}{(-q;q^2)_n(q^4;q^4)_n} = \\sum_{n\\ge0}\\frac{(-1)^nq^{3n^2+2n}}{(-q;q^2)_{n+1}(q^4;q^4)_n}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "First equality of a three-member chain.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p024-02b",
+   "latex": "\\sum_{n\\ge0}\\frac{(-1)^nq^{3n^2-2n}}{(-q;q^2)_n(q^4;q^4)_n} = \\frac{\\sum_{m\\in Z}(-1)^mq^{m(5m+3)/2}}{(q^2;q^2)_\\infty}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Second equality. Rogers-Ramanujan type (modulus 5): identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p024-03",
+   "latex": "\\sum_{n\\ge0}\\frac{q^{2n^2+2n}}{(-q;q^2)_n(q^4;q^4)_n} = \\frac{\\sum_{m\\in Z}(-1)^mq^{m(7m+3)/2}}{(q^2;q^2)_\\infty}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Rogers-Selberg identity (modulus 7): identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p024-04",
+   "latex": "\\sum_{n\\ge0}\\frac{q^{2n^2}}{(-q;q^2)_n(q^4;q^4)_n} = \\frac{\\sum_{m\\in Z}(-1)^mq^{m(7m+1)/2}}{(q^2;q^2)_\\infty}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Rogers-Selberg identity (modulus 7): identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p024-05",
+   "latex": "\\sum_{n\\ge0}\\frac{q^{2n^2+2n}}{(-q;q^2)_{n+1}(q^4;q^4)_n} = \\frac{\\sum_{m\\in Z}(-1)^mq^{m(7m+5)/2}}{(q^2;q^2)_\\infty}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Rogers-Selberg identity (modulus 7): identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p024-06",
+   "latex": "(-q;q^2)_\\infty(q^2;q^2)_\\infty\\sum_{n\\ge0}\\frac{q^{n(n+1)/2}}{(q^2;q^2)_n} = \\sum_{n\\ge0}\\frac{q^{n(2n+1)}}{(-q^2;q^2)_n} + 2\\sum_{n\\ge0}q^{(n+1)^2}(-q^2;q^2)_n",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Product read as (1+q)(1-q^2)(1+q^3)(1-q^4)...; right side made of fifth-order type series in q^2 and q: identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p024-07",
+   "latex": "(q^4;q^4)_\\infty\\sum_{n\\ge0}\\frac{q^{n(n+1)/2}}{(q^2;q^2)_n} = \\sum_{n\\ge0}q^{n(n+1)}(-q;q^2)_n + \\sum_{n\\ge1}\\frac{q^{n(2n-1)}}{(-q;q^2)_n}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Agrees on all 60 coefficients.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  }
+ ]
+}

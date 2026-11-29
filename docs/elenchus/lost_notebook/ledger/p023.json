@@ -1,0 +1,106 @@
+{
+ "page": 23,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-059.jpg",
+ "topic": "5-dissection of the rank-type series for n = 2 with explicit sqrt5 constants; identities for phi and fifth-order mock theta functions",
+ "entries": [
+  {
+   "id": "p023-01",
+   "latex": "\\sum_{m\\ge0}\\frac{q^{m^2}}{\\prod_{k=1}^m(1+\\frac{\\sqrt5+1}{2}q^k+q^{2k})} = a_0+a_1q+a_2q^2+a_3q^3+\\ldots",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition of a_m (page 20's f with n = 2). Sign in sqrt5 +- 1 corrected in ink, end of the line blotted; the + is confirmed by p023-02..06.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p023-02",
+   "latex": "\\sum_m a_{5m}q^m = -\\frac{\\sqrt5-1}{6}A(q) - \\frac{5+\\sqrt5}{6}\\Big\\{-1+\\sum_{n\\ge1}\\frac{q^n}{(q^{n+1};q)_n}\\Big\\}",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). Here x = 2cos(4pi/5) = -(sqrt5+1)/2, sqrt5 = -1 - 2x. The first term in the braces is read -1 (a stroke before the 1); confirmed. Second reader: constants re-derived by hand for x = -(sqrt5+1)/2: -(sqrt5-1)/6 = (1+x)/3, (5+sqrt5)/6 = (2-x)/3; the check encodes these.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p023-03",
+   "latex": "\\sum_m a_{5m+1}q^m = \\frac{(q^5;q^5)_\\infty}{(q,q^4;q^5)_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). ",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p023-04",
+   "latex": "\\sum_m a_{5m+2}q^m = -\\frac{\\sqrt5+1}{2}\\frac{(q^5;q^5)_\\infty}{(q^2,q^3;q^5)_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). ",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p023-05",
+   "latex": "\\sum_m a_{5m+3}q^m = \\frac{3+\\sqrt5}{6}D(q) + \\frac{\\sqrt5}{3}\\sum_{n\\ge1}\\frac{q^{n-1}}{(q^n;q)_n}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). Second reader: constants re-derived by hand: (3+sqrt5)/6 = (1-x)/3, sqrt5/3 = (-1-2x)/3; the check encodes these.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p023-06",
+   "latex": "a_4, a_9, a_{14}, a_{19}, \\ldots\\ are\\ all\\ zeros",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "The claim is that this component vanishes; to avoid an empty comparison the series 1/(1-q) is added to both sides (lhs = computed component + 1/(1-q), rhs = 1/(1-q)); the component is computed by the same code as the non-zero ones. Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). Checked for a_(5m+4), m < 30 (both parts). Second reader: the comparison is not vacuous: the left member is the computed component (plus the same shift), not a copy of the right member.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p023-07",
+   "latex": "2 + \\sum_{n\\ge1}\\frac{q^n}{(q^{n+1};q)_n} + A(q) = 3\\sum_{m\\ge0}\\frac{q^{5m^2}}{(q;q^5)_{m+1}(q^4;q^5)_m}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Agrees on all 60 coefficients.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p023-08",
+   "latex": "\\sum_{m\\ge0}\\frac{q^{5m^2}}{(q;q^5)_{m+1}(q^4;q^5)_m} = 1 + \\sum_{n\\ge1}\\frac{q^{2n^2}}{(q;q^2)_n} + q\\frac{\\sum_{m\\ge0}q^{5m(m+1)/2}}{(q^4,q^6;q^{10})_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Same as p020-13 with phi + 1.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p023-09",
+   "latex": "\\sum_{n\\ge0}\\frac{q^{n^2}}{(-q;q)_n} + 2\\sum_{m\\ge0}\\frac{q^{10m^2}}{(q^2;q^{10})_{m+1}(q^8;q^{10})_m} = 2 + \\frac{\\sum_{m\\in Z}(-1)^mq^{5m^2}}{(q,q^4;q^5)_\\infty}",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Denominators in the braces cramped at the page edge; read as phi(q^2)+1. Same as p019-05 (first mock theta conjecture): identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p023-10",
+   "latex": "\\sum_{n\\ge0}(-1)^nq^{n^2}(q;q^2)_n + \\sum_{m\\ge0}\\frac{q^{5m^2}}{(q;q^5)_{m+1}(q^4;q^5)_m} = 1 + \\frac{\\sum_{m\\in Z}q^{m(5m+1)/2}}{(q^2,q^8;q^{10})_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Same as p019-01.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  }
+ ]
+}

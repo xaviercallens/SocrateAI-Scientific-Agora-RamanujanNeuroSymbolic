@@ -1,0 +1,87 @@
+{
+ "page": 11,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-047.jpg",
+ "topic": "A general two-parameter (a, b) transformation and three corollaries (I, II, III) with one parameter a",
+ "entries": [
+  {
+   "id": "p011-01",
+   "latex": "1 + a q/((1-q^2)(1-bq)) + a^2 q^2/((1-q^2)(1-q^4)(1-bq)(1-bq^2)) + ... = [1 + b^2 q^3 (1-aq)/((1-q)(1-q^2)) + b^4 q^10 (1-aq)(1-aq^3)/((1-q)(1-q^2)(1-q^3)(1-q^4)) + ...]/[(1-aq)(1-aq^3)(1-aq^5)... (1-bq)(1-bq^2)...]  -  [b q/(1-q) + b^3 q^6 (1-aq^2)/((1-q)(1-q^2)(1-q^3)) + b^5 q^15 (1-aq^2)(1-aq^4)/((1-q)...(1-q^5)) + ...]/[(1-aq^2)(1-aq^4)(1-aq^6)... (1-bq)(1-bq^2)...]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2, b = 3. A correction is visible in the second numerator (a '+' struck out after bq/(1-q)).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p011-01b",
+   "latex": "same identity as p011-01, at a = 1/2, b = -2/3",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter point.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p011-02",
+   "latex": "Cor. I  (1-q^2)(1-q^6)(1-q^10)... { 1 + q (1-aq^2)/(1-q) + q^3 (1-aq^2)(1-aq^4)/((1-q)(1-q^2)) + ... } = (1-aq^4)(1-aq^8)... { 1 + q^4 (1-aq^2)/((1-q^2)(1-q^4)) + q^16 (1-aq^2)(1-aq^6)/((1-q^2)(1-q^4)(1-q^6)(1-q^8)) + ... } + (1-aq^2)(1-aq^6)... { q/(1-q^2) + q^9 (1-aq^4)/((1-q^2)(1-q^4)(1-q^6)) + q^25 (1-aq^4)(1-aq^8)/((1-q^2)...(1-q^10)) + ... }",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2. The second denominator factor on the left is faint: first read as (1-q)(1-q^3) (that is (q;q^2)_n), which disagrees at q^5; (1-q)(1-q^2) (that is (q;q)_n) is compatible with the ink and agrees to 60 terms (the right side is the one the main identity p011-01 gives with q -> q^2, b = -1/q). Several factors on the right are faded (numerator q^4 of the second term, the product (1-aq^2)(1-aq^6).. in front of the last braces).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p011-02b",
+   "latex": "same identity as p011-02, at a = -1/3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter point.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p011-03",
+   "latex": "Cor. II  (1-q^2)(1-q^6)(1-q^10)... { q + q^3 (1-aq^2)/(1-q) + q^6 (1-aq^2)(1-aq^4)/((1-q)(1-q^2)) + ... } = (1-aq^4)(1-aq^8)... { q + q^9 (1-aq^2)/((1-q^2)(1-q^4)) + q^25 (1-aq^2)(1-aq^6)/((1-q^2)...(1-q^8)) + ... } + (1-aq^2)(1-aq^6)... { q^4/(1-q^2) + q^16 (1-aq^4)/((1-q^2)(1-q^4)(1-q^6)) + q^36 (1-aq^4)(1-aq^8)/((1-q^2)...(1-q^10)) + ... }",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2. Same ambiguity as in Cor. I for the left denominators ((q;q)_n decided by the computation). The numerators q^6 (left, third term) and q^9 (right, second term) are faded and restored from the pattern.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p011-03b",
+   "latex": "same identity as p011-03, at a = -1/3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter point.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p011-04",
+   "latex": "Cor. III  (1-q)(1-q^3)(1-q^5)... { 1 - q^2 (1-aq)(1-aq^2)/(1-q^2) + q^6 (1-aq)(1-aq^2)(1-aq^3)(1-aq^4)/((1-q^2)(1-q^4)) - ... } = (1-aq^2)(1-aq^4)... { 1 + q^3 (1-aq)/((1-q)(1-q^2)) + q^10 (1-aq)(1-aq^3)/((1-q)(1-q^2)(1-q^3)(1-q^4)) + ... } - (1-aq)(1-aq^3)... { q/(1-q) + q^6 (1-aq^2)/((1-q)(1-q^2)(1-q^3)) + q^15 (1-aq^2)(1-aq^4)/((1-q)...(1-q^5)) + ... }",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2. The four numerator factors of the q^6 term on the left are faded (only '(1-aq)(1-aq^2)(...' is secure).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p011-04b",
+   "latex": "same identity as p011-04, at a = -1/3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter point.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "page": 20,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-056.jpg",
+ "topic": "5-dissections of the crank-type product F(q) and rank-type series f(q) at fifth roots of unity; A, B, C, D, phi, psi; four identities for phi, psi",
+ "entries": [
+  {
+   "id": "p020-01",
+   "latex": "F(q) = \\prod_{k\\ge1}\\frac{1-q^k}{1-2q^k\\cos\\frac{2n\\pi}{5}+q^{2k}}",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition. The page writes cos(4n pi/5) in the second factor; treated as a slip (see transcription): the dissection p020-03 holds only with the same angle in every factor. Second reader: on the enlarged crop the second factor does read cos(4n pi/5) (same glyph as the 4 of '4 q^(1/5)'), in F and again in f. The literal reading changes the q^2 coefficient of F by 2cos(2n pi/5) - 2cos(4n pi/5) != 0 while p020-03c holds with the uniform angle, so the literal reading cannot satisfy p020-03; I agree it is a slip, but this was argued, not run as a check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-02",
+   "latex": "f(q) = \\sum_{m\\ge0}\\frac{q^{m^2}}{\\prod_{k=1}^m(1-2q^k\\cos\\frac{2n\\pi}{5}+q^{2k})},\\quad n=1\\ or\\ 2",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition. Same slip cos(4n pi/5) in the second factor as in p020-01. Second reader: same remark as p020-01.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-03",
+   "latex": "[q^{0/5}]\\ F(q^{1/5}) = A(q)\\quad (F(q^{1/5}) = A - 4q^{1/5}\\cos^2\\frac{2n\\pi}{5}B + 2q^{2/5}\\cos\\frac{4n\\pi}{5}C - 2q^{3/5}\\cos\\frac{2n\\pi}{5}D)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). Computed for n = 1 (x = 2cos(2pi/5)); n = 2 follows by conjugation. Crank generating function at a fifth root of unity (Garvan's proof of the mod 5 crank dissection): identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-03b",
+   "latex": "[q^{1/5}]\\ F(q^{1/5}) = -4\\cos^2\\frac{2n\\pi}{5}\\,B(q)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). ",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-03c",
+   "latex": "[q^{2/5}]\\ F(q^{1/5}) = 2\\cos\\frac{4n\\pi}{5}\\,C(q)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). ",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-03d",
+   "latex": "[q^{3/5}]\\ F(q^{1/5}) = -2\\cos\\frac{2n\\pi}{5}\\,D(q)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). ",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-03e",
+   "latex": "[q^{4/5}]\\ F(q^{1/5}) = 0",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "The claim is that this component vanishes; to avoid an empty comparison the series 1/(1-q) is added to both sides (lhs = computed component + 1/(1-q), rhs = 1/(1-q)); the component is computed by the same code as the non-zero ones. Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). Second reader: the comparison is not vacuous: the left member is the computed component (plus the same shift), not a copy of the right member.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-04",
+   "latex": "[q^{0/5}]\\ f(q^{1/5}) = A(q) - 4\\sin^2\\frac{n\\pi}{5}\\phi(q)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). Computed for n = 1; n = 2 follows by conjugation. Rank generating function at a fifth root of unity: identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-04b",
+   "latex": "[q^{1/5}]\\ f(q^{1/5}) = B(q)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). ",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-04c",
+   "latex": "[q^{2/5}]\\ f(q^{1/5}) = 2\\cos\\frac{2n\\pi}{5}\\,C(q)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). ",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-04d",
+   "latex": "[q^{3/5}]\\ f(q^{1/5}) = -2\\cos\\frac{2n\\pi}{5}\\{D(q) + 4\\sin^2\\frac{2n\\pi}{5}\\frac{\\psi(q)}{q}\\}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). ",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-04e",
+   "latex": "[q^{4/5}]\\ f(q^{1/5}) = 0",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "The claim is that this component vanishes; to avoid an empty comparison the series 1/(1-q) is added to both sides (lhs = computed component + 1/(1-q), rhs = 1/(1-q)); the component is computed by the same code as the non-zero ones. Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). Second reader: the comparison is not vacuous: the left member is the computed component (plus the same shift), not a copy of the right member.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-05",
+   "latex": "A(q) = \\frac{\\sum_{m\\in Z}(-1)^mq^{m(5m+1)/2}}{(q,q^4;q^5)_\\infty^2}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition; used in the checks of this page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-06",
+   "latex": "B(q) = \\frac{(q^5;q^5)_\\infty}{(q,q^4;q^5)_\\infty}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition; used in the checks of this page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-07",
+   "latex": "C(q) = \\frac{(q^5;q^5)_\\infty}{(q^2,q^3;q^5)_\\infty}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition; used in the checks of this page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-08",
+   "latex": "D(q) = \\frac{\\sum_{m\\in Z}(-1)^mq^{m(5m+3)/2}}{(q^2,q^3;q^5)_\\infty^2}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition; used in the checks of this page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-09",
+   "latex": "\\phi(q) = -1 + \\sum_{m\\ge0}\\frac{q^{5m^2}}{(q;q^5)_{m+1}(q^4;q^5)_m}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition; used in the checks of pages 19-23.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-10",
+   "latex": "\\psi(q) = -1 + \\sum_{m\\ge0}\\frac{q^{5m^2}}{(q^2;q^5)_{m+1}(q^3;q^5)_m}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition; used in the checks of pages 19-23.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-11",
+   "latex": "\\sum_{n\\ge1}\\frac{q^{2n-1}}{(q^n;q)_n} = 3\\phi(q) + 1 - A(q)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Agrees on all 60 coefficients.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-12",
+   "latex": "\\sum_{n\\ge1}\\frac{q^{n}}{(q^n;q)_n} = 3\\psi(q) + qD(q)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Exponent of the third numerator not visible; general term q^n/(q^n;q)_n inferred from the first two terms.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p020-13",
+   "latex": "\\sum_{n\\ge1}\\frac{q^{2n^2}}{(q;q^2)_n} = \\phi(q) - q\\frac{\\sum_{m\\ge0}q^{5m(m+1)/2}}{(q^4,q^6;q^{10})_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Left side is a tenth-order type series: identification from memory, not checked against the literature. Second reader: transcription and check unchanged; identification in the note corrected: the left side is F_0(q) - 1 with F_0(q) = sum q^(2n^2)/(q;q^2)_n, a FIFTH-order mock theta function, not tenth-order. From memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p020-14",
+   "latex": "\\sum_{n\\ge1}\\frac{q^{2n^2-2n+1}}{(q;q^2)_n} = \\psi(q) + q\\frac{\\sum_{m\\ge0}q^{5m(m+1)/2}}{(q^2,q^8;q^{10})_\\infty}",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Second numerator exponent is a blotted digit (5, 6 or 8 possible), third reads 13. With exponents 1, 6, 15 (first reading) the sides agree to 5 terms only; with 1, 5, 13 = 2n^2-2n+1 to all 60: the computation decided the blotted digit. Second reader: transcription and check unchanged (the blotted exponent may be 5; third exponent 13 is clear); identification added: the left side is q F_1(q), F_1(q) = sum q^(2n(n+1))/(q;q^2)_(n+1), fifth order. From memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "corrected"
+  }
+ ]
+}

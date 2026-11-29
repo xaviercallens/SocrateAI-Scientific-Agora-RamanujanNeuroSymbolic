@@ -1,0 +1,103 @@
+{
+ "page": 21,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-057.jpg",
+ "topic": "asymptotics as q -> 1 of three q-series; quotients of fifth-order mock theta functions by 1+q+q^3+...; a two-variable identity",
+ "entries": [
+  {
+   "id": "p021-01",
+   "latex": "\\sum_{n\\ge0}\\frac{q^{n(n+1)/2}}{(q;q)_n^2} = \\sqrt{\\frac{t}{2\\sqrt5}}\\,e^{\\frac{\\pi^2}{5t}+\\frac{t}{8\\sqrt5}+O(t^2)},\\quad q=e^{-t}\\to1",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Not a power-series identity. Numerical test with mpmath (60 digits, t = 1/5 ... 1/640): log(lhs) - log(rhs as written) tends to -0.572365 = -(1/2) log(pi), so as read the constant is off by a factor sqrt(pi) (sqrt(t/(2 pi sqrt5)) fits); with that factor the remainder in the exponent behaves like O(t^2) (ratio 4 when t is halved). The facsimile shows no pi under the root: page or reading, undecided. Second reader: the root reads t/(2 sqrt5) with no pi on the crop. Numerical test repeated independently (mpmath, 40 digits, t = 1/20 .. 1/640): log(lhs) - log(rhs) -> -0.5723648 = -(1/2) log(pi); with the factor 1/sqrt(pi) the remainder is 0.0200 t^2. So the formula as written is off by sqrt(pi); page or facsimile, undecided.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p021-02",
+   "latex": "\\sum_{n\\ge0}q^{n(n+1)/2}(-q;q)_n = \\frac{1}{\\sqrt{(5-\\sqrt5)/2}}\\sqrt{\\frac{\\pi}{t}}\\,e^{\\frac{\\pi^2}{60t}+\\frac{11t}{60}} - \\{1-3t+\\frac{57t^2}{2}+O(t^3)\\},\\quad q=e^{-t}\\to1",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Not a power-series identity. Numerical test with mpmath (t down to 1/640): lhs minus the exponential term agrees with -(1 - 3t + 57t^2/2), the difference divided by t^3 staying bounded (about 420 and levelling off); with t/60 in place of 11t/60 it does not. So the glyph is 11, and the formula is numerically consistent. Second reader: numerical test repeated independently: (lhs - exponential term + 1 - 3t + 57t^2/2)/t^3 = 226, 294, 349, 387, 410 for t = 1/20 .. 1/320, bounded.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p021-03",
+   "latex": "\\sum_{n\\ge0}q^{(n+1)(n+2)/2}(-q;q)_n = \\frac{1}{\\sqrt{(5+\\sqrt5)/2}}\\sqrt{\\frac{\\pi}{t}}\\,e^{\\frac{\\pi^2}{60t}-\\frac{t}{60}} - \\{1-2t+18t^2+O(t^3)\\},\\quad q=e^{-t}\\to1",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Not a power-series identity. Numerical test with mpmath (t down to 1/640): consistent, the difference divided by t^3 stays bounded (about 265 and levelling off). Second reader: numerical test repeated independently: (difference)/t^3 = 142, 184, 218, 242, 257 for t = 1/20 .. 1/320, bounded.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p021-04",
+   "latex": "1 + \\frac{q}{1+q} + \\frac{q^4}{(1+q)(1+q^2)} + \\frac{q^9}{(1+q)(1+q^2)(1+q^3)} + \\ (struck\\ out)",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Line struck out by Ramanujan, no right-hand side.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p021-05",
+   "latex": "\\frac{\\sum_{n\\ge0}q^{n(n+1)/2}(-q;q)_n}{\\sum_{n\\ge0}q^{n(n+1)/2}} = \\sum_{n\\ge0}\\frac{q^{2n}}{(-q;q^2)_n(q^4;q^4)_n}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Agrees on all 60 coefficients.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p021-06",
+   "latex": "\\frac{1+\\sum_{n\\ge0}q^{(n+1)(n+2)/2}(-q;q)_n}{\\sum_{n\\ge0}q^{n(n+1)/2}} = \\sum_{n\\ge0}\\frac{q^{4n}}{(-q;q^2)_n(q^4;q^4)_n}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Agrees on all 60 coefficients.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p021-07",
+   "latex": "\\frac{\\sum_{n\\ge0}q^{(n+1)(n+2)/2}(-q;q)_n}{\\sum_{n\\ge0}q^{n(n+1)/2}} = \\sum_{n\\ge0}\\frac{q^{2n+1}}{(-q;q^2)_{n+1}(q^4;q^4)_n}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Agrees on all 60 coefficients.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p021-08",
+   "latex": "\\sum_{n\\ge0}\\frac{q^n}{(-q;q)_n(aq;q^2)_n} = 2\\sum_{n\\ge0}\\frac{a^nq^{2n^2}}{(aq;q^2)_n} - \\frac{(q;q^2)_\\infty}{(aq;q^2)_\\infty}\\sum_{n\\ge0}(-a)^nq^{n^2}(q;q^2)_n",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Free parameter a; this id checks a = 1/2.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p021-08b",
+   "latex": "p021-08 at a = -2/3",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Same identity at a = -2/3.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p021-08c",
+   "latex": "p021-08 at a = 3",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Same identity at a = 3.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  }
+ ]
+}

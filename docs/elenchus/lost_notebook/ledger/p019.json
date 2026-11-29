@@ -1,0 +1,94 @@
+{
+ "page": 19,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-055.jpg",
+ "topic": "fifth-order mock theta functions in terms of theta quotients and phi, psi (mock theta conjectures form); definitions for the 7th-root analogue, unfinished",
+ "entries": [
+  {
+   "id": "p019-01",
+   "latex": "\\sum_{n\\ge0}(-1)^nq^{n^2}(q;q^2)_n = \\frac{\\sum_{m\\in Z}q^{m(5m+1)/2}}{(q^2,q^8;q^{10})_\\infty} - \\phi(q)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "phi as on page 20 (with -1); without the -1 the two sides differ at q^0: the computation fixed the convention. Tenth-order type series on the left: identification from memory, not checked against the literature. Second reader: transcription and check unchanged (agree with the ink); only the identification in the note is corrected: the left side is the FIFTH-order phi_0(-q) (phi_0(q) = sum q^(n^2)(-q;q^2)_n), not a tenth-order series. From memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p019-02",
+   "latex": "\\sum_{n\\ge0}(-1)^nq^{(n+1)^2}(q;q^2)_n = q\\frac{\\sum_{m\\in Z}q^{m(5m+3)/2}}{(q^4,q^6;q^{10})_\\infty} - \\psi(q)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "psi as on page 20 (with -1). Second reader: transcription and check unchanged; identification added: the left side is -phi_1(-q), phi_1(q) = sum q^((n+1)^2)(-q;q^2)_n, fifth order. From memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p019-03",
+   "latex": "\\sum_{n\\ge0}q^{(n+1)(n+2)/2}(-q;q)_n = \\phi(q^2) + q\\frac{\\sum_{m\\in Z}(-1)^mq^{5m^2+4m}}{(q^2,q^3;q^5)_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Fifth-order psi_0(q); one of the mock theta conjectures (proved by Hickerson): identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p019-04",
+   "latex": "\\sum_{n\\ge0}q^{n(n+1)/2}(-q;q)_n = \\frac1q\\psi(q^2) + \\frac{\\sum_{m\\in Z}(-1)^mq^{5m^2+2m}}{(q,q^4;q^5)_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Checked after multiplying both sides by q. Fifth-order psi_1(q): identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p019-05",
+   "latex": "\\sum_{n\\ge0}\\frac{q^{n^2}}{(-q;q)_n} = \\frac{\\sum_{m\\in Z}(-1)^mq^{5m^2}}{(q,q^4;q^5)_\\infty} - 2\\phi(q^2)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Fifth-order f_0(q); first mock theta conjecture: identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p019-06",
+   "latex": "\\sum_{n\\ge0}\\frac{q^{n(n+1)}}{(-q;q)_n} = \\frac{\\sum_{m\\in Z}(-1)^mq^{5m^2}}{(q^2,q^3;q^5)_\\infty} - \\frac2q\\psi(q^2)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Checked after multiplying both sides by q. Fifth-order f_1(q); second mock theta conjecture: identification from memory, not checked against the literature.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p019-07",
+   "latex": "F(q) = \\prod_{k\\ge1}\\frac{1-q^k}{1-2q^k\\cos\\frac{2n\\pi}{7}+q^{2k}}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition only.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p019-08",
+   "latex": "f(q) = \\sum_{m\\ge0}\\frac{q^{m^2}}{\\prod_{k=1}^m(1-2q^k\\cos\\frac{2n\\pi}{7}+q^{2k})},\\quad n=1,2\\ or\\ 3",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition only.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p019-09",
+   "latex": "F(q^{1/7})",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Left unfinished by Ramanujan: no right-hand side on the page.",
+   "second_reader": "agree"
+  }
+ ]
+}

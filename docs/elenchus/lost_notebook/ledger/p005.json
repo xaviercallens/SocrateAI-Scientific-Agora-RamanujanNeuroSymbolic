@@ -1,0 +1,167 @@
+{
+ "page": 5,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-041.jpg",
+ "topic": "Further two-variable transformations: sums over (q;q^2) with partial theta series, an a,b identity, a 'doubtful' divergent one, and expansions of the generalised sixth-order series into Lambert-type series",
+ "entries": [
+  {
+   "id": "p005-01",
+   "latex": "(1+a) { q/(1-q) + q^3(1+aq)(1+aq^2)/((1-q)(1-q^3)) + q^5(1+aq)...(1+aq^4)/((1-q)(1-q^3)(1-q^5)) + ... } + 1 - aq + a^2q^3 - a^3q^6 + ... = (1+aq)(1+aq^2)(1+aq^3).../((1-q)(1-q^3)(1-q^5)...) { 1 - aq/(1+aq) + a^2q^3/((1+aq)(1+aq^2)) - ... }",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: (1+a) sum_{n>=0} q^{2n+1} (-aq;q)_{2n}/(q;q^2)_{n+1} + sum_{n>=0} (-a)^n q^{n(n+1)/2} = (-aq;q)_inf/(q;q^2)_inf * sum_{n>=0} (-a)^n q^{n(n+1)/2}/(-aq;q)_n. Two exponents were ambiguous: the power of q in the second term on the left (overwritten, 2 or 3) and in the third term of the right brace (2 or 3). Of the four combinations only (q^3, q^3), i.e. q^{2n+1} on the left and q^{n(n+1)/2} on the right, agrees to 60 terms; the other three fail at q^2. Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-01b",
+   "latex": "Same identity as p005-01, evaluated at a=-3.",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p005-01 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-02",
+   "latex": "1 + q(1-aq)/(1+q) + q^2(1-aq)(1-aq^3)/((1+q)(1+q^2)) + ... = 2(1 - aq^2 + a^2q^6 - a^3q^{12} + ...) - (1-q)(1-q^3)...(1-aq)(1-aq^3)... { 1/(1-aq) - aq^2/((1-aq)(1-aq^3)) + a^2q^6/((1-aq)(1-aq^3)(1-aq^5)) - ... }",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: sum_{n>=0} q^n (aq;q^2)_n/(-q;q)_n = 2 sum_{n>=0} (-a)^n q^{n(n+1)} - (q;q^2)_inf (aq;q^2)_inf sum_{n>=0} (-a)^n q^{n(n+1)}/(aq;q^2)_{n+1}. Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-02b",
+   "latex": "Same identity as p005-02, evaluated at a=-3.",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p005-02 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-03",
+   "latex": "1/(1+bq) + q(1-q)(a-b^2q)/((1+bq)(1+bq^2)(1+bq^3)) + q^2(1-q)(1-q^3)(a-b^2q)(a-b^2q^3)/(...) + ... = 1/(1-aq) - q(b+aq)/((1-aq)(1-aq^3)) + q^3(b+aq)(b+aq^2)/((1-aq)(1-aq^3)(1-aq^5)) - ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: sum_{n>=0} q^n (q;q^2)_n prod_{j=1..n}(a-b^2q^{2j-1}) / (-bq;q)_{2n+1} = sum_{n>=0} (-1)^n q^{n(n+1)/2} prod_{j=1..n}(b+aq^j) / (aq;q^2)_{n+1}. The denominator of the third term on the left is not written out (the factors (a-b^2q)(a-b^2q^3) are placed below the numerator). Checked at (a,b)=(2,5).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-03b",
+   "latex": "Same identity as p005-03, evaluated at (a,b)=(-3,-1/2).",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p005-03 ((a,b)=(-3,-1/2)); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-04",
+   "latex": "?? 1/(1-aq) - (1+q)(b+aq)/((1-aq)(1-aq^3)) + (1+q)(1+q^2)(b+aq)(b+aq^2)/((1-aq)(1-aq^3)(1-aq^5)) - ... = 1/(1+b) - q(b+aq)/((1+b)(1+bq)) + q^3(b+aq)(b+aq^2)/((1+b)(1+bq)(1+bq^2)) - ...",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "Reading: 'sum'_{n>=0} (-1)^n (-q;q)_n prod_{j=1..n}(b+aq^j)/(aq;q^2)_{n+1} = sum_{n>=0} (-1)^n q^{n(n+1)/2} prod_{j=1..n}(b+aq^j)/(-b;q)_{n+1}. Marked '??' in the margin by Ramanujan himself. For a numerical b the left side is not a formal power series in q (its n-th term has constant term b^n), which is why the first reader left it NOT_CHECKED. [Second reader] Corrected (status only; the transcription is confirmed on a crop). The two sides are formal power series in the two variables (b, q), since every factor (b+aq^j) has positive total degree, so the identity can be tested exactly on a slice b = beta*q^m, m >= 1, where the n-th term of the left side has order >= n. On the slice b = 5q with a = 2 the two sides agree on all 60 coefficients. Scope of the claim: a formal identity in (b, q) on the tested slices (also b = 5q^2 at a = 2 and b = -7q^3 at a = 1/3, run once in a scratch script and not recorded as ledger rows, 60 terms each); nothing is claimed for numerical b, where the left side diverges.",
+   "second_reader": "corrected",
+   "agree_terms": 60
+  },
+  {
+   "id": "p005-04b",
+   "latex": "?? 1/(1-aq) - (1+q)(b+aq)/((1-aq)(1-aq^3)) + (1+q)(1+q^2)(b+aq)(b+aq^2)/((1-aq)(1-aq^3)(1-aq^5)) - ... = 1/(1+b) - q(b+aq)/((1+b)(1+bq)) + q^3(b+aq)(b+aq^2)/((1+b)(1+bq)(1+bq^2)) - ...",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second slice for p005-04: b = q^2/2, a = -3; see that entry for the reading and for the scope of the claim.",
+   "second_reader": "added"
+  },
+  {
+   "id": "p005-05",
+   "latex": "1 - q^2(1-q^2)/((1+aq^4)(1+q^4/a)) + q^8(1-q^2)(1-q^6)/((1+aq^4)(1+aq^8)(1+q^4/a)(1+q^8/a)) - ... + (1+a)(1+1/a) { q/((1-aq)(1-q/a)) + q^2(1+q)(1+q^2)/((1-aq)(1-aq^3)(1-q/a)(1-q^3/a)) + ... } = (1+q+q^3+...)/((1-q)(1-q^3)...) * (1+aq^2)(1+aq^6)...(1+q^2/a)(1+q^6/a).../((1+aq^4)(1+aq^8)...(1+q^4/a)(1+q^8/a)...) x 1/((1-aq)(1-aq^3)...(1-q/a)(1-q^3/a)...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: sum_{n>=0} (-1)^n q^{2n^2} (q^2;q^4)_n/((-aq^4;q^4)_n (-q^4/a;q^4)_n) + (1+a)(1+1/a) sum_{n>=0} q^{n+1} (-q;q)_{2n}/((aq;q^2)_{n+1}(q/a;q^2)_{n+1}) = psi(q)/(q;q^2)_inf * (-aq^2;q^4)_inf (-q^2/a;q^4)_inf / ( (-aq^4;q^4)_inf (-q^4/a;q^4)_inf (aq;q^2)_inf (q/a;q^2)_inf ). The prefactor of the second series is smudged ('+(1+a)(1+1/a)' read from traces); the alternatives (1+a) or (1+1/a) alone fail at q^1, (1+a)(1+1/a) agrees to 60 terms. Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-05b",
+   "latex": "Same identity as p005-05, evaluated at a=-3.",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p005-05 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-06",
+   "latex": "(1+aq)(1+aq^2)...(1+q/a)(1+q^2/a)...(1-q)(1-q^2)... x { 1 - q(1-q)/((1+aq^2)(1+q^2/a)) + q^4(1-q)(1-q^3)/(...) - ... } = 1 + (a+1/a-2) q/(1+q) + (a^2+1/a^2+2) q^3/(1+q^2) + (a^3+1/a^3-2) q^6/(1+q^3) + ...",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: (-aq;q)_inf (-q/a;q)_inf (q;q)_inf sum_{n>=0} (-1)^n q^{n^2} (q;q^2)_n/((-aq^2;q^2)_n(-q^2/a;q^2)_n) = 1 + sum_{n>=1} (a^n + a^{-n} + 2(-1)^n) q^{n(n+1)/2}/(1+q^n). Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-06b",
+   "latex": "Same identity as p005-06, evaluated at a=-3.",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p005-06 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-07",
+   "latex": "(1+1/a) { q/((1-aq)(1-q/a)) + q^2(1+q)(1+q^2)/((1-aq)(1-aq^3)(1-q/a)(1-q^3/a)) + ... } = [ ( q/(1-aq) + q/(a-q) ) - ( q^4/(1-aq^3) + q^4/(a-q^3) ) + ( q^9/(1-aq^5) + q^9/(a-q^5) ) - ... ] / (1 - 2q + 2q^4 - 2q^9 + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: (1+1/a) sum_{n>=0} q^{n+1} (-q;q)_{2n}/((aq;q^2)_{n+1}(q/a;q^2)_{n+1}) = (1/phi(-q)) sum_{n>=1} (-1)^{n-1} q^{n^2} ( 1/(1-aq^{2n-1}) + 1/(a-q^{2n-1}) ). Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-07b",
+   "latex": "Same identity as p005-07, evaluated at a=-3.",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p005-07 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-08",
+   "latex": "= [ (1+1/a) q/(1-q) - (a+1/a^2) q^4/(1-q^3) + (a^2+1/a^3) q^9/(1-q^5) - ... ] / ( 1 - (a+1/a)q + (a^2+1/a^2)q^4 - ... )   [second form of entry 07, last line of the page]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: (1+1/a) sum_{n>=0} q^{n+1} (-q;q)_{2n}/((aq;q^2)_{n+1}(q/a;q^2)_{n+1}) = sum_{n>=1} (-1)^{n-1} (a^{n-1}+a^{-n}) q^{n^2}/(1-q^{2n-1}) / sum_{n in Z} (-a)^n q^{n^2}. Bottom line, crowded; the denominator coefficients are partly overwritten. Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p005-08b",
+   "latex": "Same identity as p005-08, evaluated at a=-3.",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p005-08 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  }
+ ]
+}

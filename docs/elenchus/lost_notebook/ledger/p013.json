@@ -1,0 +1,145 @@
+{
+ "page": 13,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-049.jpg",
+ "topic": "Five false-theta evaluations, one squared-denominator series, the sixth-order mock theta functions phi, psi with four relations (and two companion series)",
+ "entries": [
+  {
+   "id": "p013-01",
+   "latex": "1/(1+q) - q^2 (1-q)/((1+q)(1+q^2)(1+q^3)) + q^6 (1-q)(1-q^3)/((1+q)(1+q^2)(1+q^3)(1+q^4)(1+q^5)) - ... = 1 - q + q^3 - q^6 + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "A '+' is written over a deleted sign before the third term. False theta series.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-02",
+   "latex": "1/(1+q) + q (1-q)^2/((1+q)(1+q^2)(1+q^3)) + q^2 (1-q)^2 (1-q^3)^2/((1+q)(1+q^2)...(1+q^5)) + ... = 1 - q^2 + q^6 - q^12 + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second denominator faded.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-03",
+   "latex": "1/(1+q) + q (1-q)/((1+q)(1+q^2)(1+q^3)) + q^2 (1-q)(1-q^3)/((1+q)(1+q^2)...(1+q^5)) + ... = 1 - q^3 + q^9 - q^18 + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The exponent of q in the second numerator is corrected by the writer (a struck-out 3 or 2 [?]); q^1 is the value that agrees.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-04",
+   "latex": "1/(1+q) + q (1-q)/((1+q)(1+q^3)) + q^2 (1-q)(1-q^3)/((1+q)(1+q^3)(1+q^5)) + ... = 1 - q^4 + q^12 - q^24 + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading unambiguous; agreement on all 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-05",
+   "latex": "1/(1+q) + q (1-q)/((1+q)(1+q^3)) + q^2 (1-q)(1+q^2)/((1+q)(1+q^3)(1+q^5)) + ... = 1 - q^6 + q^18 - q^36 + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The numerator (1-q)(1+q^2) is written clearly; continuing it with alternating signs, (1-q)(1+q^2)(1-q^3)(1+q^4)..., gives agreement to 60 terms. The other continuations tried, (q;q)_n, (q^2;q^2)_n, (q;q^2)_n(-q^2;q^2)_n, do not.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-06",
+   "latex": "q/(1-q)^2 + q^3 (1+q)(1+q^2)/((1-q)^2 (1-q^3)^2) + q^5 (1+q)(1+q^2)(1+q^3)(1+q^4)/((1-q)^2 (1-q^3)^2 (1-q^5)^2) + ... = (1/2) (1 - q + q^3 - q^6 + ...)/{(1-q)(1-q^3)(1-q^5)...}^3 - (1/2)(1 - q^2 + q^6 - q^12 + ...)",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading unambiguous; agreement on all 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-07",
+   "latex": "phi(q) = 1 - q(1-q)/((1+q)(1+q^2)) + q^4 (1-q)(1-q^3)/((1+q)(1+q^2)(1+q^3)(1+q^4)) - ...",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Definition (used in p013-09..14). Sixth-order mock theta function phi: identification from memory, not checked against the literature.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-08",
+   "latex": "psi(q) = q/(1+q) - q^4 (1-q)/((1+q)(1+q^2)(1+q^3)) + q^9 (1-q)(1-q^3)/((1+q)(1+q^2)(1+q^3)(1+q^4)[(1+q^5)]) - ...",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Definition. The last denominator stops at (1+q^4) at the edge of the page; (1+q^5) is supplied from the pattern. Sixth-order psi: identification from memory, not checked against the literature.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-09",
+   "latex": "phi(q^3) - psi(q^{1/3}) - q^{-1} psi(q^3) = (1 + q + q^3 + ...)(1-q^2)^2 (1-q^4)^2 ... / [(1 + q^{1/3} + q + ...)(1 + q^3 + q^9 + ...)]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked after q -> q^3 and multiplication by q (q^3 after the substitution). identification from memory, not checked against the literature (sixth-order relation).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-10",
+   "latex": "[psi(w q^{1/3}) - psi(w^2 q^{1/3})]/((w - w^2) q^{1/3}) = (1 + q^{1/3} + q + ...)(1 + q^3 + q^9 + ...)(1-q)^2 (1-q^3)^2 ... / (1 + q + q^3 + q^6 + ...)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked after q -> q^3 and multiplication by q^{1/3}. The squared product at the end of the numerator is cramped: (1-q)^2(1-q^3)^2.. was chosen against (1-q)^2(1-q^2)^2.. and (1-q^2)^2(1-q^4)^2.. by the computation.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-11",
+   "latex": "q^{-1} psi(q^2) + 1/(1-q) + q(1+q)/((1-q)(1-q^3)) + q^3 (1+q)(1+q^2)/((1-q)(1-q^3)(1-q^5)) + ... = (1+q)^2 (1+q^3)^2 (1+q^5)^2 ... (1 + q + q^5 + ...)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked after multiplication by q. The series is the sixth-order rho(q): identification from memory, not checked against the literature.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-12",
+   "latex": "(1/2) phi(q^2) + q/(1-q) + q^3 (1+q)/((1-q)(1-q^3)) + q^6 (1+q)(1+q^2)/((1-q)(1-q^3)(1-q^5)) + ... = (1/2)(1+q)^2 (1+q^3)^2 (1+q^5)^2 ... (1 + 2q^3 + 2q^12 + ...)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The series is the sixth-order sigma(q): identification from memory, not checked against the literature.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-13",
+   "latex": "[= , continuing p013-12]  phi(q^2) - { 1 - (1+q)/(1-q) + (1+q)(1+q^3)/((1-q)(1+q^2)) - ... }",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The series in braces does not converge as a formal power series (every term has constant term 1). The check uses the reading 'mean of two consecutive partial sums' (the terms stabilise coefficientwise, so the mean of the 60th and 61st partial sums is exact below q^60; the mean of the 59th and 60th gives the same series). VERIFIED only under that reading of the divergent series. The denominators were first read (1-q)(1-q^3) and the numerators (1+q)(1+q^2); several such readings disagree. The reading adopted, numerators (-q;q^2)_n and denominators (1-q)(1+q^2)(1-q^3)..., is compatible with the ink ('(1-q)(1+q^2)' is what is written) and was suggested by the known sixth-order function mu(-q): identification from memory, not checked against the literature. Second reader: the ink was re-read ((1+q)/(1-q), then (1+q)(1+q^3)/((1-q)(1+q^2))) and agrees with the transcription; the VERIFIED status depends on the stated summation rule for the divergent series, which is not written on the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p013-14",
+   "latex": "[= , continuing p013-11]  2 q^{-1} psi(q^2) + { 1 + q (1+q)/(1-q) + q^2 (1+q)(1+q^3)/((1-q)(1+q^2)) + ... }",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked after multiplication by q. Same reading of numerators and denominators as p013-13 (the second numerator factor can be read (1+q^2) or (1+q^3); (1+q^3) agrees). The series is lambda(-q) of the sixth-order family: identification from memory, not checked against the literature.",
+   "second_reader": "agree"
+  }
+ ]
+}

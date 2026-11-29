@@ -1,0 +1,97 @@
+{
+ "page": 16,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-052.jpg",
+ "topic": "Two identities with parameter a and partial-theta-like series in a^2; an (a, b) transformation; two series over (q;q)_inf and phi(-q^2); a sixth-order mock theta combination equal to a Lambert series over (q;q)_inf",
+ "entries": [
+  {
+   "id": "p016-01",
+   "latex": "(1+aq)(1+aq^2).../((1+q)(1+q^2)...) { 1 + q (1-aq)/(1-q^2) + q^4 (1-aq)(1-aq^2)/((1-q^2)(1-q^4)) + ... } = 1 - q^2 (1-a^2q^2)(1-a^2q^4)/(1-q^4) + q^8 (1-a^2q^2)(1-a^2q^4)(1-a^2q^6)[(1-a^2q^8)]/((1-q^4)(1-q^8)) - ... + a { q + q^3 (1-a^2q^2)/(1+q) - q^6 (1-a^2q^2)(1-a^2q^4)/((1+q)(1-q^2)) - ... }",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2. In the last braces the signs written are +, +, -, and the denominators read (1+q), (1+q)(1-q^2) (partly faded): the general term with sign (-1)^{n(n+3)/2} and denominator (-q;-q)_n is inferred from these three terms and from p016-02. The fourth factor (1-a^2q^8) of the q^8 term runs off the edge and is supplied. First factor of the q^2 term is overwritten.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p016-01b",
+   "latex": "same identity as p016-01, at a = -1/3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter point.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p016-02",
+   "latex": "(1+aq)(1+aq^2).../((1+q)(1+q^2)...) { 1 + q^2 (1-aq)/(1-q^2) + q^6 (1-aq)(1-aq^2)/((1-q^2)(1-q^4)) + ... } = 1 - q (1-a^2q^2)/(1+q) - q^3 (1-a^2q^2)(1-a^2q^4)/((1+q)(1-q^2)) + ... + a { q - q^7 (1-a^2q^2)(1-a^2q^4)/(1-q^4) + q^17 (1-a^2q^2)...(1-a^2q^8)/((1-q^4)(1-q^8)) - ... }",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2. The denominator of the q^3 term is partly faded ('(1+ .. )(1-q^2)').",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p016-02b",
+   "latex": "same identity as p016-02, at a = -1/3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter point.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p016-03",
+   "latex": "[1 + b q (1-aq)/(1-q^2) + b^2 q^4 (1-aq)(1-aq^2)/((1-q^2)(1-q^4)) + ...]/[(1-aq)(1-aq^2)(1-aq^3)...] = (1+bq)(1+bq^3)... { 1 + a^2 q^2/((1-q)(1-q^2)) * 1/(1+bq) + a^4 q^4/((1-q)(1-q^2)(1-q^3)(1-q^4)) * 1/((1+bq)(1+bq^3)) + ... } + (1+bq^2)(1+bq^4)... { a q/(1-q) + a^3 q^3/((1-q)(1-q^2)(1-q^3)) * 1/(1+bq^2) + ... }",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2, b = 3. The numerator a^4 of the third term is overwritten.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p016-03b",
+   "latex": "same identity as p016-03, at a = -1/3, b = 1/2",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter point.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p016-04",
+   "latex": "1 + q (1+q)/((1-q)(1-q^2)) + q^4 (1+q)(1+q^3) [?]/((1-q)(1-q^2)(1-q^3)(1-q^4)) + ... = (1 - 2q^6 + 2q^24 - ...)/((1-q)(1-q^2)(1-q^3)...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The left side is badly faded (numerators '..(1+q)', 'q^4 (1+ ..)'). Three continuations of the numerator were tried: (-q;q)_n, (-q^2;q^2)_n, (-q;q^2)_n; only (-q;q^2)_n gives the written right side (to 60 terms).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p016-05",
+   "latex": "1/(1-q) [?] + q^2 (1+q^2)/((1-q)(1-q^2)(1-q^3)) + q^6 (1+q^2)(1+q^4)/((1-q)(1-q^2)(1-q^3)(1-q^4)(1-q^5)) + ... = (1 + q + q^5 + q^8 + ...)/(1 - 2q^2 + 2q^8 - ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The first term and most of the second are faded (the first is read 1/(1-q) from the pattern); the third term and the right side are legible. Numerators (-q;q)_n and (-q;q^2)_n disagree.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p016-06",
+   "latex": "1 - q (1-q)/((1+q)(1+q^2)) + q^4 (1-q)(1-q^3)/((1+q)(1+q^2)(1+q^3)(1+q^4)) - ... + 2 { q (1+q)/(1-q) + q^2 (1+q)(1+q^2)(1+q^3)/((1-q)(1-q^3)) + q^3 (...) + ... } = [1 + 6 ( q^2/(1-q^2) - q^4/(1-q^4) + q^8/(1-q^8) - q^10/(1-q^10) + ... )]/((1-q)(1-q^2)(1-q^3)...)",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The numerator of the first fraction is faded ('q(1-q)' restored from p013-07). The Lambert series is a(q^2) = 1 + 6q^2 + 6q^6 + 6q^8 + 12q^14 + ..., the cubic theta function of Borwein type at q^2: identification from memory, not checked against the literature. Agreement to 60 terms.",
+   "second_reader": "agree"
+  }
+ ]
+}

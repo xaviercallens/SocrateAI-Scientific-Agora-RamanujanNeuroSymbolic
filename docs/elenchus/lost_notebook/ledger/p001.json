@@ -1,0 +1,127 @@
+{
+ "page": 1,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-037.jpg",
+ "topic": "Two-variable q-series transformations (sums with (aq;q^2), (q/a;q^2) denominators), a three-parameter a,b,c transformation, and a partial-fraction expansion of (q;q)^3 over a theta function",
+ "entries": [
+  {
+   "id": "p001-01",
+   "latex": "(1+1/a) { 1/((1-aq)(1-q/a)) + q(1+q)(1+q^2)/((1-aq)(1-aq^3)(1-q/a)(1-q^3/a)) + q^2(1+q)...(1+q^4)/(...) + ... } - { 1/(1-aq) + q(1+q)/((1-aq)(1-aq^3)) + q^2(1+q)(1+q^2)/((1-aq)(1-aq^3)(1-aq^5)) + ... } = (1+q)(1+q^2)(1+q^3).../((1-aq)(1-aq^3)(1-aq^5)...) { 1/((a-q)(1-q)) + q^4/((a-q)(a-q^3)(1-q)(1-q^3)) + q^{12}/(...) + ... }",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: (1+1/a) sum_{n>=0} q^n (-q;q)_{2n} / ((aq;q^2)_{n+1} (q/a;q^2)_{n+1}) - sum_{n>=0} q^n (-q;q)_n / (aq;q^2)_{n+1} = (-q;q)_inf/(aq;q^2)_inf * sum_{n>=0} q^{2n(n+1)} / ( prod_{k=0..n}(a-q^{2k+1}) * (q;q^2)_{n+1} ). Third term of the right-hand sum is written only as q^12 over dots; exponents 0, 4, 12 read as 2n(n+1). Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-01b",
+   "latex": "Same identity as p001-01, evaluated at a=-3.",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p001-01 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-02",
+   "latex": "= 1/((1-q)(1-q/a)) + aq(1+q/a)(1+q^2/a)/((1-q)(1-q^3)(1-q/a)(1-q^3/a)) + ...   [fourth line, starting with '=' directly under entry 01]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: sum_{n>=0} q^n (-q;q)_{2n} / ((aq;q^2)_{n+1} (q/a;q^2)_{n+1}) = sum_{n>=0} a^n q^n (-q/a;q)_{2n} / ((q;q^2)_{n+1} (q/a;q^2)_{n+1}). The denominator of the second term is partly smudged ((1-q)(1-q^3) read from traces). What the '=' refers to was ambiguous: as a third member of entry 01 it fails at the constant term (1 against 1/a); the computation decided that it equals the first braced series of entry 01 alone (without the factor 1+1/a), which agrees to 60 terms. Checked at a=2. [Second reader] Glyphs re-read on an enlarged crop: the line is as transcribed (the first two denominator factors of the second term are traces only). Recomputed independently: as a third member of entry 01 the line fails at the constant term, also after multiplying entry 01 by a, 1+a or 1+1/a; it agrees to 60 terms with the first braced series alone. The VERIFIED status therefore belongs to that interpretation of the '=' sign, which the page layout does not state.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-02b",
+   "latex": "Same identity as p001-02, evaluated at a=-3.",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p001-02 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-03",
+   "latex": "q + q^2(1+aq)(1+bq)/(1+cq) + q^3(1+aq)(1+aq^2)(1+bq)(1+bq^2)/((1+cq)(1+cq^2)) + ... = (c/(ab)) { q(c+1)/((c/a-q)(c/b-q)) + q^3(c+1)(c+q)/((c/a-q)(c/a-q^2)(c/b-q)(c/b-q^2)) + q^6(c+1)(c+q)(c+q^2)/(...) + ... } - (c/(ab)) * (1+aq)(1+aq^2)...(1+bq)(1+bq^2).../((1+cq)(1+cq^2)(1+cq^3)...) * { q/((c/a-q)(c/b-q)) + q^4/((c/a-q)(c/a-q^2)(c/b-q)(c/b-q^2)) + ... }",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: sum_{n>=0} q^{n+1} (-aq;q)_n (-bq;q)_n / (-cq;q)_n = (c/(ab)) sum_{n>=1} q^{n(n+1)/2} prod_{k=0..n-1}(c+q^k) / prod_{k=1..n}((c/a-q^k)(c/b-q^k)) - (c/(ab)) (-aq;q)_inf (-bq;q)_inf/(-cq;q)_inf * sum_{n>=1} q^{n^2} / prod_{k=1..n}((c/a-q^k)(c/b-q^k)). The denominator product under (1+aq)...(1+bq)... is faint (read as (1+cq)(1+cq^2)(1+cq^3)...). Checked at (a,b,c)=(2,3,5).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-03b",
+   "latex": "Same identity as p001-03, evaluated at (a,b,c)=(1/2,-3,7).",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p001-03 ((a,b,c)=(1/2,-3,7)); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-04",
+   "latex": "1 + (c+q)/((a+q)(b+q)) + q(c+q)(c+q^2)/((a+q)(a+q^2)(b+q)(b+q^2)) + ... + c(1+1/a)(1+1/b) { q/((c/a-q)(c/b-q)) + q^3(c+q)/((c/a-q)(c/a-q^2)(c/b-q)(c/b-q^2)) + ... } = (1+q/c)(1+q^2/c)(1+q^3/c)... { (1+c/(ab)) + q(ab/c + c^2/(a^2b^2)) + q^3(a^2b^2/c^2 + c^3/(a^3b^3)) + ... } / [ (1-aq/c)(1-aq^2/c)...(1-bq/c)(1-bq^2/c)... x (1+q/a)(1+q^2/a)...(1+q/b)(1+q^2/b)... ]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: sum_{n>=0} q^{n(n-1)/2} prod_{k=1..n}(c+q^k)/((a+q^k)(b+q^k)) + c(1+1/a)(1+1/b) sum_{n>=1} q^{n(n+1)/2} prod_{k=1..n-1}(c+q^k) / prod_{k=1..n}((c/a-q^k)(c/b-q^k)) = (-q/c;q)_inf / ((aq/c;q)_inf (bq/c;q)_inf (-q/a;q)_inf (-q/b;q)_inf) * sum_{n>=0} q^{n(n+1)/2} ((ab/c)^n + (c/(ab))^{n+1}). An arrow on the page moves the braced theta series into the numerator. Whether the line 'x (1+q/a)(1+q^2/a)...(1+q/b)(1+q^2/b)...' continues the numerator or the denominator was ambiguous in the layout; with it in the numerator the identity fails at q^1, with it in the denominator (where the line physically sits, under the fraction bar) it agrees to 60 terms: the computation decided. Checked at (a,b,c)=(2,3,5).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-04b",
+   "latex": "Same identity as p001-04, evaluated at (a,b,c)=(1/2,-3,7).",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p001-04 ((a,b,c)=(1/2,-3,7)); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-05",
+   "latex": "1/(1+a) - ( q/(1+aq) + q/(a+q) ) + ( q^3/(1+aq^2) + q^3/(a+q^2) ) - ... = (1 - 3q + 5q^3 - ...) / ( (1+a) + q(1/a + a^2) + q^3(1/a^2 + a^3) + ... )",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: 1/(1+a) + sum_{n>=1} (-1)^n q^{n(n+1)/2} ( 1/(1+aq^n) + 1/(a+q^n) ) = sum_{n>=0} (-1)^n (2n+1) q^{n(n+1)/2} / sum_{n>=0} (a^{n+1} + a^{-n}) q^{n(n+1)/2}. Numerator coefficients are hard to read on the image ('1 - 3q + 5q^3 -' read from traces; the numerator must be (q;q)_inf^3 for the identity to hold, and that is what the traces are compatible with). Partial-fraction expansion of (q;q)^3 / theta (identification from memory, not checked against the literature). Checked at a=2. [Second reader] Numerator re-read on a crop: '1 - 3q + [5]q^3 -' is compatible with the ink; the 5 is a blotted glyph and stays uncertain.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-05b",
+   "latex": "Same identity as p001-05, evaluated at a=-3.",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p001-05 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-06",
+   "latex": "(1+a) { 1/(1+a) + ( q^3/(1+aq^2) + q^3/(a+q^2) ) + ( q^{10}/(1+aq^4) + q^{10}/(a+q^4) ) + ... } = (1+q+q^3+...) { 1 - q(1-q)/((1+aq^2)(1+q^2/a)) + q^4(1-q)(1-q^3)/(...) - ... }",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: (1+a) { 1/(1+a) + sum_{n>=1} q^{n(2n+1)} ( 1/(1+aq^{2n}) + 1/(a+q^{2n}) ) } = psi(q) * sum_{n>=0} (-1)^n q^{n^2} (q;q^2)_n / ((-aq^2;q^2)_n (-q^2/a;q^2)_n),  psi(q) = sum_{n>=0} q^{n(n+1)/2}. Last line of the page; the third term on the right is cut to its numerator. The series on the right is the two-variable generalisation of the sixth-order mock theta function phi(q) used on pages 3-5 and 8 (identification from memory, not checked against the literature). Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p001-06b",
+   "latex": "Same identity as p001-06, evaluated at a=-3.",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p001-06 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  }
+ ]
+}

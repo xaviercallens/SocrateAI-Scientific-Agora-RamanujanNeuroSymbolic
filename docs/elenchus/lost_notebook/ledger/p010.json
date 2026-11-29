@@ -1,0 +1,157 @@
+{
+ "page": 10,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-046.jpg",
+ "topic": "A two-base (x, y) series transformation; three series with theta quotients of modulus 7 (labelled (1), (2), (3)); a symmetric a/b transformation with base q and q^n; three series with squared denominators",
+ "entries": [
+  {
+   "id": "p010-01",
+   "latex": "1 + a b x y/(y (1-ax)(1-by)) + a^2 b^2 (xy)^3/(y^2 (1-ax)(1-ax^2)(1-by)(1-by^2)) + ... = 1 - b + b { 1/(1-ax) + a b x y [?]/((1-ax)(1-ax^2)(1-by)) + a^2 b^2 (xy)^3/((1-ax)(1-ax^2)(1-ax^3)(1-by)(1-by^2)) + ... },   |xy| < 1",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second reader, corrected (was MISMATCH). Two changes after enlarging the first two lines. (i) On the left, a 'y' stands in front of the first denominator and a 'y^2' in front of the second ('y(1-ax)(1-by)', 'y^2(1-ax)(1-ax^2)(1-by)(1-by^2)'): the first reader took them for show-through of page 9; they are needed, they turn the numerators into a b x and a^2 b^2 x^3 y. (ii) In the braces the second numerator is 'a b x y' (the mark above x is show-through, not an exponent 2) and the third is a^2 b^2 (xy)^3 with no extra x^2. That second numerator stays [?]: it is overlaid, and the choice xy against x^2 y was made with the help of the computation. Checked at x = q, y = q^2, a = 2, b = 3: 60 terms (and at two more points, p010-01b, p010-01c). The first reader's literal reading (no y^n on the left, x^2 y on the right) still fails at q^1. The words under the formula read '|xy| < 1.' and '(ex. 1st order)' [?].",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p010-01b",
+   "latex": "same identity as p010-01 (second reader's reading), at x = q^2, y = q, a = -1/3, b = 1/2",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further parameter point for the corrected reading of p010-01.",
+   "second_reader": "added"
+  },
+  {
+   "id": "p010-01c",
+   "latex": "same identity as p010-01 (second reader's reading), at x = q^3, y = q^2, a = 5/7, b = -2",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further parameter point for the corrected reading of p010-01.",
+   "second_reader": "added"
+  },
+  {
+   "id": "p010-02",
+   "latex": "(1)  1 - q/(1-q^4) * 1/(1+q) + q^4/((1-q^4)(1-q^8)) * 1/((1+q)(1+q^3)) - ... = [1 + q^10 + q^11 + ... - q(1 + q^4 + q^17 + ...)]/((1-q^2)(1-q^4)(1-q^6)...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The signs between the terms of the left side are overlaid (first read as all '+', which disagrees at q^1); with alternating signs (-1)^n, compatible with the ink, the identity agrees to 60 terms: the computation decided. The right side is clear. A modulus-7 identity of Rogers-Selberg type in the variable -q: identification from memory, not checked against the literature.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-03",
+   "latex": "(1), second form:  = (1-q^7)(1-q^14).../((1-q^2)(1-q^4)...) * (1 - q^2 - q^5 + ...)/(1 + q + q^6 + ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked against the same left side as p010-02. Numerator and denominator of the last quotient are partly overlaid; reading consistent with the quintuple product identity (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-04",
+   "latex": "(2)  1 - q^3/(1-q^4) * 1/(1+q) + q^8/((1-q^4)(1-q^8)) * 1/((1+q)(1+q^3)) - ... = [1 + q^8 + q^13 + ... - q^2(1 + q + q^20 + ...)]/((1-q^2)(1-q^4)(1-q^6)...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Left side almost entirely overlaid: visible are '1/(1+q)', '(1-q^4)(1-q^8)', '(1+q)(1+q^3)'. The exponents n(n+2) and the signs were fixed by the computation among the exponents n^2, n^2+n, n^2+2n, (n+1)^2 and the two sign patterns; the right side is legible ('1 + q^8 + q^13 + ... - q^2(1 + q + q^20 + ...)').",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-05",
+   "latex": "(2), second form:  = (1-q^7)(1-q^14).../((1-q^2)(1-q^4)...) * (1 - q^3 - q^4 + ...)/(1 + q^2 + q^5 + ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Heavily overlaid; only fragments 'q^3', 'q^4', 'q^2', 'q^5' are visible. Reading by analogy with (1) and (3), confirmed to 60 terms.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-06",
+   "latex": "(3)  1/(1+q) - q^3/(1-q^4) * 1/((1+q)(1+q^3)) + q^8/((1-q^4)(1-q^8)) * 1/((1+q)(1+q^3)(1+q^5)) - ... = [1 + q^5 + q^16 + ... - q(1 + q^2 + q^19 + ...)]/((1-q^2)(1-q^4)(1-q^6)...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The '-' before the second term and the numerators q^3, q^8 are visible; agreement to 60 terms.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-07",
+   "latex": "(3), second form:  = (1-q^7)(1-q^14).../((1-q^2)(1-q^4)...) * (1 - q - q^6 + ...)/(1 + q^3 + q^4 + ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Partly overlaid ('1 - q - q^6' and '1 + q^3 + q^4' can be made out).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-08",
+   "latex": "(1+bq^n)(1+bq^{2n})(1+bq^{3n})... { 1 + a q/(1-q) * 1/(1+bq^n) + a^2 q^3/((1-q)(1-q^2)) * 1/((1+bq^n)(1+bq^{2n})) + ... } = (1+aq)(1+aq^2)(1+aq^3)... { 1 + b q^n/(1-q^n) * 1/((1+aq)(1+aq^2)...(1+aq^n)) + b^2 q^{3n}/((1-q^n)(1-q^{2n})) * 1/((1+aq)(1+aq^2)...(1+aq^{2n})) + ... }",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at n = 2, a = 2, b = 3. Overlaid in places (the factor (1+bq^{2n}) of the product and the numerators a q, a^2 q^3 were completed from the symmetric right side).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-08b",
+   "latex": "same identity as p010-08, at n = 3, a = -1/3, b = 1/2",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter point.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-08c",
+   "latex": "same identity as p010-08, at n = 1, a = 2, b = 3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Third parameter point (n = 1).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-09",
+   "latex": "1 + q/(1-q)^2 + q^2/((1-q)^2 (1-q^2)^2) + ... = (1 - q + q^3 - q^6 + ...)/((1-q)^2 (1-q^2)^2 ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Numerator of the third term and the squares in the product are partly overlaid. False-theta numerator.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-10",
+   "latex": "1 + q^2/(1-q)^2 + q^4/((1-q)^2 (1-q^2)^2) + ... = (1 - 2q + 2q^3 - 2q^6 + ...)/((1-q)^2 (1-q^2)^2 ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Right side legible ('1 - 2q + 2q^3 - 2q^6 +'); the numerators q^2, q^4 on the left are partly overlaid.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p010-11",
+   "latex": "(1 - 2q + 2q^4 - 2q^9 + ...) { 1 + q/(1-q)^2 + q^3 [?]/((1-q)^2 (1-q^2)^2) + ... } = 1 - q/(1-q^2) + q^3/((1-q^2)(1-q^4)) - q^6 [?]/((1-q^2)(1-q^4)(1-q^6)) + ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Two glyphs decided by the computation: the numerator of the third term in the braces looks like q^2 or q^3 (with q^n, or with q^{n^2}, the identity fails at q^2 or q^3; with q^{n(n+1)/2} it holds to 60 terms), and the last numerator on the right looks like q^6 or q^8 (q^6 fits n(n+1)/2). The theta series in front is overlaid ('.. - 2q^9 + ..' visible).",
+   "second_reader": "agree"
+  }
+ ]
+}

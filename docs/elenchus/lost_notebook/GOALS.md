@@ -1,0 +1,32 @@
+# Manuscript loop: goals
+
+Purpose: go back to the manuscript images (Ramanujan's letters to Hardy and the "lost notebook",
+Narosa 1988 facsimile) and turn what is written there into checked statements, then say what
+they mean for mathematics and physics. The earlier automatic extraction kept about a quarter of
+the statements on a page and marked legible items as illegible; this loop re-reads the images.
+
+Each round of the loop runs a workflow, then the gates, then updates the table below.
+
+## Goals and how each is measured
+
+| Goal | Done when | Measured by |
+|---|---|---|
+| G1 Letters re-read | all 8 letter pages compared with the image; each `[?]` either resolved with a Layer-0 check or kept with a stated reason | `docs/elenchus/transcriptions/ramanujan-ono-*.md`, section "Image re-read" |
+| G2 Lost notebook transcribed | 133 of 133 pages have `pages/pNNN.md` and `ledger/pNNN.json` | `python3 tools/lost_notebook/validate_ledger.py` (pages count, 0 errors) |
+| G3 Exact triage | every q-series identity on a page is VERIFIED_TO_N, MISMATCH or NOT_CHECKED with a reason; every MISMATCH was re-read by a second reader | same validator; `second_reader` field |
+| G4 Lean | page 75 items (2), (3), (4), (6) have candidate statements; proofs where tractable; 0 `sorry`, 0 axioms | Lean build, `preflight_audit.py --summary` |
+| G5 Sequences | integer sequences from verified series compared with the classical catalog and the OEIS | `docs/elenchus/lost_notebook/SEQUENCES.md` |
+| G6 Implications | one document on consequences in mathematics and in physics (black holes, string theory), each claim tagged Lean / Layer-0 / literature / conjecture, every literature claim resolving in `dualscale/refs/bib/dualscale.bib` | `docs/elenchus/lost_notebook/IMPLICATIONS.md`, `validate_refs.py` |
+
+## Rules
+
+- A finite agreement of power series is evidence that a reading is right. It is not a proof.
+- A MISMATCH is a result: either the reading is wrong or the page is. Say which, if known.
+- Nothing here changes the status of the repository: it stays OPEN and not certified.
+- Page numbering: manuscript page NNN is image `lost_nb_p-(NNN+36).jpg` (page 13 is `p-049`).
+
+## Progress
+
+| Round | Letters pages | Lost-notebook pages | Entries (verified / mismatch / not checked) | Notes |
+|---|---|---|---|---|
+| 1 | 8 of 8 | 24 (1 to 24) | 222 / 6 / 36 | 222 counts ledger rows (extra parameter values and labelled variants included). Letters: 4 items legible and numerically false as written. Lean: 4 candidates, 10 proved lemmas and special cases on page 75. |

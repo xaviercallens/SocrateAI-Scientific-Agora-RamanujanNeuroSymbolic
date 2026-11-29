@@ -17,6 +17,22 @@
 
 ---
 
+## Prelude — For Ramanujan, and for Namagiri
+
+This book is a tribute. It is addressed first to a man, Srinivasa Ramanujan, and through him to the one he thanked for everything he found: Namagiri, the goddess of his family, worshipped at the temple of Namakkal, in the Tamil country.
+
+Here is what his biographer reports [Kanigel1991]. His mother had prayed to Namagiri for a child. Ramanujan said that the goddess gave him his formulas in dreams; he once told of having seen a red screen, as if formed by flowing blood, on which a hand was writing elliptic integrals that he noted down on waking. And when it had to be decided whether he would cross the sea to join Hardy — something an orthodox Brahmin was not supposed to do — it was again to Namagiri that they turned: by this account, the journey was accepted only after a pilgrimage to Namakkal and a dream of his mother's.
+
+Hardy, for his part, believed in no god, and he always thought that his friend worked as all mathematicians do: by calculating enormously, by guessing, by checking. This book does not decide between them. It records two facts. The first: what Ramanujan called Namagiri — that source which gave him the result before the reason — produced thousands of formulas, almost all of them correct, which generations took a century to prove. The second: none of these formulas became a theorem before someone, patiently, wrote out its proof.
+
+An honest tribute therefore owes three things. To Namagiri, the respect due to intuition: one does not explain where an idea comes from, one receives it and writes it down. To Hardy, the proof. And to Ramanujan, the truth about his formulas, including those that are false — because a man who said that an equation had to express a thought of God would not have wanted an error to be passed over out of politeness.
+
+> *To the goddess of Namakkal, who whispered the formulas;*
+> *to Ramanujan, who listened to them;*
+> *to Hardy, who asked why.*
+
+---
+
 ## Foreword: how to read this book
 
 The title is a tribute, not a historical thesis. Ramanujan never wrote a line of physics. He knew nothing of quantum mechanics, of black holes, or of strings. What is true, and what is enough for wonder, is this: the objects he discovered for their beauty alone — tamed divergent sums, partitions, the $\eta$ function, mock theta functions — became, fifty to a hundred years later, the natural language of questions about the vacuum, the dimension of spacetime and the entropy of black holes.
@@ -34,6 +50,18 @@ For a tribute to be worthy of him, it must be exact. Every statement in this boo
 References in square brackets, such as [HardyRamanujan1918], point to `dualscale/refs/bib/dualscale.bib`.
 
 One reading rule: **a [Lean ✓] tag applies to the exact mathematical statement, never to the physical interpretation surrounding it.** Lean certifies that $\zeta(-1) = -1/12$; it does not certify that nature regularizes its sums in this way.
+
+**Three ways of reading.** Each idea is presented three times, as Ramanujan, Hardy and the machine would have done:
+
+1. *the intuition* — a diagram, an example, a calculation done by hand;
+2. *the human proof* — the one an undergraduate or master's student can write on the blackboard (Appendix E);
+3. *the proof in Lean 4* — the one a machine checks step by step (Appendix D, which teaches how to read it).
+
+![From the letter to the theorem](figures/pipeline.svg)
+
+*Figure 1 — The path followed by every formula in this book. Most of the formulas in the letters still stop at the second-to-last box: stated, tested, not yet proved here.*
+
+Boxes titled "**For Alexis.**" explain the idea of the chapter to an eleven-year-old reader. Older students are allowed to read them too; that is often where one sees whether one has understood.
 
 ---
 
@@ -56,6 +84,12 @@ This book is a tribute to both, because both are needed. Ramanujan's intuition w
 $$1729 = 1^3 + 12^3 = 9^3 + 10^3.$$
 
 **[Lean ✓]** `taxicab_1729` for the two representations, and `taxicab_minimal`: no smaller integer is a sum of two strictly positive cubes in two ways. Ramanujan's reply is therefore proved in full. **[Theorem]** This number also hides a K3 surface, a central object of string theory [OnoTrebatLeder2016].
+
+![Sums of two cubes](figures/taxicab_1729.svg)
+
+*Figure 2 — All the sums $a^3 + b^3$ for $1 \le a \le b \le 12$. Only one number appears twice: 1729. Human proof: Appendix E.1.*
+
+> **For Alexis.** Ramanujan knew numbers the way you know your friends: each one had its own character. For him, 1729 was not "a taxi number", it was "the one that is twice a sum of two cubes". Your father, for his part, does Hardy's job, but with a computer: he takes Ramanujan's formulas one by one and asks a very stubborn machine to check every step. The machine believes nobody, not even Ramanujan. That is why it can be trusted.
 
 **Hardy's irony.** Hardy boasted of never having done anything "useful" [HardyApology1940]. Yet, in 1908, he wrote a one-page note to correct an error made by biologists: in a population where mating occurs at random, the proportions of genes do not change from one generation to the next [Hardy1908]. If a gene has two versions with frequencies $p$ and $q = 1 - p$, the three genotypes have frequencies $p^2$, $2pq$, $q^2$, and in the next generation the frequency is $p^2 + pq = p$.
 **[Lean ✓]** `hardy_weinberg`. This is the Hardy–Weinberg law, the foundation of population genetics. And the "useless" number theory of Hardy and Ramanujan today counts the states of black holes.
@@ -91,6 +125,18 @@ $$\zeta(-1) = -\frac{1}{12}, \qquad \zeta(-3) = \frac{1}{120}.$$
 
 What the machine certifies: the two values of $\zeta$ and the Abel sum. What it does not certify: that "$1+2+3+\cdots$" *means* $\zeta(-1)$. That is a choice of interpretation — the right one, according to the whole literature, but a choice.
 
+**The intuition, through a diagram.** Let us soften the sum: instead of $1 + 2 + 3 + \cdots$, let us compute $\sum n\,e^{-\varepsilon n}$, in which each term is slightly damped. This sum converges, and it is known exactly (Appendix E.2):
+
+$$\sum_{n \ge 1} n\, e^{-\varepsilon n} = \frac{1}{\varepsilon^2} - \frac{1}{12} + \frac{\varepsilon^2}{240} - \cdots$$
+
+When the damping disappears ($\varepsilon \to 0$), the sum blows up like $1/\varepsilon^2$: this is the expected infinity. But once that part is removed, a number remains, always the same: $-1/12$. This is what Ramanujan called the "constant" of the series.
+
+![The softened sum](figures/zeta_regularisation.svg)
+
+*Figure 3 — The curve is computed exactly. It arrives at $-1/12$ as $\varepsilon \to 0$. The next term, $\varepsilon^2/240$, is $\zeta(-3)/2$: the $1/120$ of the second formula of the letter is already there.*
+
+> **For Alexis.** Imagine an infinite pile of sand. It cannot be weighed. But if you always take away the same "obvious" mountain, the same small handful is left each time, and that handful weighs $-1/12$. It is not that $1+2+3+\cdots$ "makes" $-1/12$: it is that infinity, neatly put away, leaves a trace, and that Ramanujan knew how to read it.
+
 > **Exercise 2.1.** Show that the series $1 + 2 + 3 + \cdots$ is not summable in Abel's sense. Why, then, must one go through $\zeta$?
 >
 > **Exercise 2.2.** With $\eta(s) = \sum (-1)^{n-1} n^{-s} = (1 - 2^{1-s})\zeta(s)$, recover $\zeta(-1) = -1/12$ from the Abel sum $1 - 2 + 3 - \cdots = 1/4$.
@@ -119,6 +165,10 @@ $$\frac12 \sum_{n \ge 1} n \;\longrightarrow\; \frac12\,\zeta(-1) = -\frac{1}{24
 **[Lean ✓]** `zero_point_boson`.
 
 This $1/24$ is everywhere. It is the exponent of the Dedekind $\eta$ function, $\eta(\tau) = q^{1/24}\prod_{n \ge 1}(1 - q^n)$; it is the shift $L_0 - c/24$ of conformal field theories; and it is the reason for the number 24 of Chapter 6.
+
+![Modes of a string](figures/string_modes.svg)
+
+*Figure 4 — A string vibrates only in integer modes. Each mode $n$ keeps, even at rest, an energy $\tfrac{n}{2}\hbar\omega_1$. Their sum is "$\tfrac12(1 + 2 + 3 + \cdots)$": the series of the 1913 letter.*
 
 ### 3.3 Why 26, why 10
 
@@ -153,11 +203,21 @@ A *partition* of $n$ is a way of writing $n$ as a sum of positive integers, disr
 
 $$\sum_{n \ge 0} p(n)\, q^n = \prod_{k \ge 1} \frac{1}{1 - q^k}.$$
 
+![The eleven partitions of 6](figures/partitions_6.svg)
+
+*Figure 5 — Each partition can be drawn as rows of squares (Ferrers diagram). For 6, there are eleven of them.*
+
+> **For Alexis.** Take six sweets and arrange them in piles, from the biggest to the smallest. How many different arrangements are there? Eleven — count them on the drawing. With 100 sweets, there are more than 190 million, and with 200, nearly four trillion. Nobody can count them one by one. Ramanujan and Hardy found a formula that gives the answer without counting. That is what "counting the infinite" means.
+
 **[Theorem]** Hardy and Ramanujan [HardyRamanujan1918]:
 
 $$p(n) \sim \frac{1}{4n\sqrt3}\, \exp\!\left(\pi\sqrt{\frac{2n}{3}}\right).$$
 
 This is the birth of the circle method. Rademacher [Rademacher1937] turned it into an *exact* formula, a convergent series whose sum is the integer $p(n)$. For $n = 200$, eight terms of the asymptotic series of Hardy and Ramanujan were already enough to recover, to within one unit, the value $p(200) = 3{,}972{,}999{,}029{,}388$ computed by hand by MacMahon [HardyRamanujan1918].
+
+![p(n) and the Hardy–Ramanujan formula](figures/partitions_asymptotic.svg)
+
+*Figure 6 — On the left, the exact $p(n)$ (computed by recurrence) and the 1918 formula: at this scale, they cannot be told apart. On the right, their ratio, which tends to 1. An elementary proof of the bound $\ln p(n) \le \pi\sqrt{2n/3}$ is given in Appendix E.4; the $\pi$ there comes from $\zeta(2) = \pi^2/6$.*
 
 **[Theorem]** Ramanujan's congruences: for every $n$,
 
@@ -220,6 +280,12 @@ $$\int_0^\infty \frac{x^3}{e^x - 1}\,dx = \Gamma(4)\,\zeta(4) = \frac{\pi^4}{15}
 
 **Orders of magnitude.** **[Physics]** For one solar mass, $T_H \approx 6 \times 10^{-8}$ K, far less than the 2.7 K of the cosmic background: astrophysical black holes today absorb more than they radiate. Isolated, such a black hole would evaporate in about $10^{67}$ years. The smaller a black hole is, the hotter it is: $T_H \propto 1/M$. Its heat capacity is therefore negative: as it loses energy, it heats up.
 
+![Hawking temperature](figures/hawking_temperature.svg)
+
+*Figure 7 — $T_H = \hbar c^3 / (8\pi G M k_B)$. A black hole is hotter than the sky only if it is lighter than about 60% of the Moon.*
+
+> **For Alexis.** A black hole has a temperature, like a cup of hot chocolate. And where there is a temperature, there are "little pieces that move": so the black hole must be made of something that can be counted. How many ways are there to build it? For some very special black holes, physicists have managed this count, with a formula of the same family as the one for the piles of sweets of Chapter 4. Ramanujan was counting partitions; without knowing it, he was preparing the tool for counting the inside of black holes.
+
 ### 5.5 What this does not say
 
 Honesty calls for three reservations.
@@ -255,6 +321,10 @@ Ramanujan studies the coefficients $\tau(n)$ in [Ramanujan1916]: $\tau(1) = 1$, 
 $$1^2 + 2^2 + 3^2 + \cdots + 24^2 = 70^2.$$
 
 **[Lean ✓]** `cannonball_24` for the equality. **[Theorem]** Uniqueness is due to Watson [Watson1918]. **[Theorem]** This identity says that the vector $(0, 1, 2, \dots, 24 \mid 70)$ has zero length in Lorentzian space of $25 + 1 = 26$ dimensions; it is used to construct the Leech lattice, the most remarkable of the lattices of dimension 24 [ConwaySloane1988]. 24 again, 26 again.
+
+![The cannonballs](figures/cannonball_24.svg)
+
+*Figure 8 — The 24-layer pyramid contains $1 + 4 + 9 + \cdots + 576 = 4900$ cannonballs, exactly enough to make a square of side 70. Human proof: Appendix E.5.*
 
 > **Exercise 6.0 — the secret code.** Let us number the letters: A = 1, B = 2, …, Z = 26. Find a six-letter first name such that: the cubes of its first two letters sum to the number of Hardy's taxi; its fourth letter is the number of directions in which a bosonic string vibrates; and the sum of its six letters is the side of the cannonball square. The answer is not in the appendix. It is at the beginning of the book.
 >
@@ -327,6 +397,12 @@ We subjected pages of Ramanujan's letters to Hardy to a three-level audit: indep
 
 **[False]** A statement in the first letter (page 75, item 7) says that the coefficient of $x^n$ in a certain series is "the nearest integer" to an explicit expression. Taken literally, it is false: 143 discrepancies for $n \le 200$, the first at $n = 20$ (coefficient $7336$, expression $7336.516$, which rounds to $7337$). Hardy had already noted this. **[Lean ✓]** The machine confirms it with no approximate computation: at $n = 36$ the coefficient is exactly $504\,886$, while Ramanujan's expression stays strictly below $504\,885.5$ (`ono75_item7_nearest_integer_literal_false`). The idea — approximating a coefficient by the first term of an expansion — is exactly the one which, corrected, would give the Hardy–Ramanujan–Rademacher formula. The error was the seed of the theorem.
 
+![The failure of the nearest-integer rule](figures/item7_refutation.svg)
+
+*Figure 9 — Gap between Ramanujan's expression and the true coefficient. As long as the point stays inside the band, "the nearest integer" is the right one. From $n = 20$ onward, the points leave it. The case $n = 36$ is proved in Lean; the human proof is in Appendix E.8.*
+
+> **For Alexis.** Even Ramanujan made a mistake, and that does not matter at all. His formula worked for the first nineteen numbers, so he wrote it as if it always worked. Your father's machine found the exact place where it breaks. And the best part: the same idea, corrected, gave Hardy and Ramanujan a much better formula. A mistake you look straight in the face becomes a discovery.
+
 **Two lessons in formalization.**
 
 1. *A conditionally convergent series is not an "infinite sum" for the machine.* Bauer's series converges, but not absolutely. In Lean, the infinite sum of such a real family equals $0$ by convention; our first statement was therefore false, even though the formula is true. It had to be stated as a limit of partial sums.
@@ -345,7 +421,7 @@ We subjected pages of Ramanujan's letters to Hardy to a three-level audit: indep
 | Abel: $1-2+3-\cdots = 1/4$ | `ramanujan67_abel_one_minus_two_plus_proof` | idem | [Lean ✓] |
 | $\sum \mu(n)/n^2 = 6/\pi^2$, $\sum \mu(n)^2/n^2 = 15/\pi^2$ | `ono70_hasSum_moebius_two`, `ono70_hasSum_moebius_sq_two` | `Elenchus/Candidates/RamanujanOno70.lean` | [Lean ✓] |
 | $\zeta(8) = \pi^8/9450$ | `ono70_hasSum_zeta_eight` | idem | [Lean ✓] |
-| Sums over the odd squarefree integers | `ono70_item2b_sum_sq_proof`, `ono70_item2c_sum_fourth_proof` | idem | [Lean ✓] |
+| Sums over squarefree integers with an odd number of prime factors | `ono70_item2b_sum_sq_proof`, `ono70_item2c_sum_fourth_proof` | idem | [Lean ✓] |
 | $\tfrac12\zeta(-1) = -1/24$ | `zero_point_boson` | `Physics/RamanujanBridge.lean` | [Lean ✓] |
 | $\zeta(-1, 1/2) = 1/24$ | `hurwitz_half_neg_one` | idem | [Lean ✓] |
 | $a = 1 \iff D = 26$ | `bosonic_critical_dimension` | idem | [Lean ✓] (arithmetic) |
@@ -359,6 +435,7 @@ We subjected pages of Ramanujan's letters to Hardy to a three-level audit: indep
 | $1^2 + \cdots + 24^2 = 70^2$ | `cannonball_24` | idem | [Lean ✓] |
 | $1729 = 1^3 + 12^3 = 9^3 + 10^3$, minimal | `taxicab_1729`, `taxicab_minimal` | `Elenchus/HardyRamanujan.lean` | [Lean ✓] |
 | Hardy–Weinberg law | `hardy_weinberg` | idem | [Lean ✓] |
+| Page 75 (7), literal reading: **false** | `ono75_item7_nearest_integer_literal_false` | `Elenchus/Candidates/RamanujanOno75.lean` | [Lean ✓] (refutation) |
 | $\Gamma$ integral (p. 71) | `ono71_item1_gamma_product_integral` | `Elenchus/Candidates/RamanujanOno71.lean` | stated, not proved |
 | Bauer's series (p. 73) | `ramanujan73_item3_hypergeometric` | `Elenchus/Candidates/RamanujanOno73.lean` | stated, not proved |
 | Density $3/\pi^2$ (p. 70) | `ono70_item2a_density` | `Elenchus/Candidates/RamanujanOno70.lean` | stated, not proved |
@@ -400,6 +477,24 @@ Six pieces of advice for anyone who would like to follow them:
 
 ---
 
+## Letter to Alexis — what your father does
+
+Alexis,
+
+You sometimes ask me what I do in front of my screens. Here is the answer, and it fits on one page.
+
+More than a hundred years ago, a young man in India, Ramanujan, filled notebooks with magnificent formulas. He almost never said *why* they were true. He said that a goddess, Namagiri, whispered them to him. An English professor, Hardy, believed him enough to bring him over, and not enough to do without proofs. Between the two of them, they changed mathematics.
+
+I do not find formulas the way Ramanujan did. I do something else: I build tools to **check**. I take a page from one of his letters. I copy it out carefully, sign by sign. I ask a computer to calculate both sides of the "=" sign to fifty digits, to see whether they look alike. Then comes the hardest part: writing the formula in a language called Lean, so precise that no vague sentence gets through, and looking for a proof that the machine accepts. It refuses everything that is not perfectly justified. When it says yes, you can count on it: what is written is proved.
+
+Often, it says no. Sometimes it is I who made a mistake. Sometimes it is the copy of the letter. Once, it was Ramanujan. In this book, you will see written everywhere what is proved, what is not yet proved, and what is false. That is the part of my work I am proudest of: never saying "it is proved" when it is not.
+
+Why am I telling you this? Because you have the two qualities that are needed. You see things differently from other people: keep that, it is Ramanujan's part. And you ask "why?" until there are no answers left: keep that too, it is Hardy's part. Machines know how to check. They do not yet know how to wonder. That is your job.
+
+Your father
+
+---
+
 ## Appendix A — Hints for the exercises
 
 * **1.1** The 66 sums $a^3 + b^3$ with $1 \le a \le b \le 11$ are all different; the first repetition arrives with $12^3$.
@@ -426,7 +521,228 @@ Six pieces of advice for anyone who would like to follow them:
 * **Zeta regularization**: assignment of a finite value to a divergent sum by analytic continuation.
 * **Curious eyes**: the most precise measuring instrument known. It is tuned around the age of eleven; it never goes out of tune if it is used every day.
 * **Lean / Mathlib**: proof assistant and its mathematical library; an accepted proof is checked line by line by a logical kernel.
+* **Namagiri**: goddess of Ramanujan's family, worshipped at Namakkal; he attributed his formulas to her. In this book: the name of intuition, the kind that gives the result before the reason.
+* **Kernel**: the small program, at the heart of Lean, that checks every step of a proof. It is the only one that has to be trusted.
+* **Tactic**: instruction given to Lean to move forward in a proof (`norm_num`, `ring`, `decide`…). See Appendix D.
 
 ## Appendix C — References
 
 [AndrewsBerndt], [Baxter1980], [Bekenstein1973], [BringmannOno2006], [Cardy1986], [Casimir1948], [CDH2014], [ConwaySloane1988], [Deligne1974], [DMZ2012], [EOT2011], [GHSS2009], [Hardy1908], [Hardy1940], [HardyApology1940], [HardyRamanujan1918], [Hawking1975], [Kanigel1991], [Lovelace1971], [OnoTrebatLeder2016], [Polchinski1998], [Rademacher1937], [Ramanujan1916], [StromingerVafa1996], [Watson1918], [Zwegers2002] — full entries in `dualscale/refs/bib/dualscale.bib`.
+
+---
+
+## Appendix D — Reading Lean 4 in half an hour
+
+This appendix does not make you a Lean user. It teaches you to *read* the theorems of this repository, and to know what they guarantee.
+
+### D.1 What a proof assistant is
+
+Lean 4 is a language in which one writes mathematical statements and their proofs. A small program, the **kernel**, checks every step. A proof may be written with all the help one wants — automatic tactics, artificial intelligence, intuition: none of that counts. Only the kernel decides. **Mathlib** is the shared library: more than a million lines of mathematics already checked, including the $\zeta$ function, the Bernoulli numbers and the Euler products used here.
+
+The underlying idea fits in one sentence: *a statement is a type, a proof is an object of that type.* To check a proof is to check that an object really has the announced type — a mechanical check.
+
+### D.2 Reading a first theorem
+
+```lean
+theorem cannonball_24 : ∑ k ∈ Finset.range 25, k ^ 2 = 70 ^ 2 := by decide
+```
+
+| Piece | Reading |
+|---|---|
+| `theorem cannonball_24` | the result is given a name |
+| `:` … `:=` | between the two, the **statement** |
+| `∑ k ∈ Finset.range 25, k ^ 2` | $\sum_{k=0}^{24} k^2$ (`range 25` contains $0, 1, \dots, 24$) |
+| `by decide` | the **proof**: "compute both sides and compare" |
+
+The statement is what must be read with care: it is the statement that says what is proved. The proof, for its part, does not need to be believed; the kernel has checked it.
+
+### D.3 A proof in two pieces
+
+```lean
+theorem taxicab_1729 : (1729 : ℕ) = 1 ^ 3 + 12 ^ 3 ∧ (1729 : ℕ) = 9 ^ 3 + 10 ^ 3 := by
+  constructor <;> norm_num
+```
+
+The symbol `∧` means "and". `constructor` splits the goal in two; `<;> norm_num` applies to each half the tactic `norm_num`, which knows how to compute with numbers.
+
+### D.4 An equivalence: why $D = 26$
+
+```lean
+theorem bosonic_critical_dimension (D : ℂ) :
+    -((D - 2) / 2 * riemannZeta (-1 : ℂ)) = 1 ↔ D = 26 := by
+  rw [zeta_neg_one]
+  constructor
+  · intro h; linear_combination 24 * h
+  · rintro rfl; norm_num
+```
+
+A step-by-step reading, with the human proof alongside:
+
+| Lean | On the blackboard |
+|---|---|
+| `(D : ℂ)` | "Let $D$ be a complex number." |
+| `↔` | "if and only if" |
+| `rw [zeta_neg_one]` | $\zeta(-1)$ is replaced by $-1/12$ (a theorem already proved) |
+| `constructor` | the two directions are handled separately |
+| `intro h; linear_combination 24 * h` | forward direction: multiplying the hypothesis by 24 gives $D - 2 = 24$ |
+| `rintro rfl; norm_num` | converse: set $D = 26$ and compute |
+
+What this theorem **does not say**: that the universe has 26 dimensions. It says that the equation has a single solution. The physics lies in the choice of the equation.
+
+### D.5 Hypotheses are parameters
+
+```lean
+theorem taxicab_minimal (a b c d : ℕ) (ha : 0 < a) (hab : a ≤ b) (hc : 0 < c) (hcd : c ≤ d)
+    (h : a ^ 3 + b ^ 3 = c ^ 3 + d ^ 3) (hlt : a ^ 3 + b ^ 3 < 1729) : a = c ∧ b = d
+```
+
+Everything in parentheses before the last `:` is assumed; what follows is concluded. Here: if two ways of writing a number as a sum of two positive cubes give the same number, smaller than 1729, then they are the same way of writing it.
+
+This is also how this repository treats physics. A physical law is never added as an axiom: it appears as an explicit hypothesis. The theorem `schwarzschild_entropy` assumes the area law, written in black and white in its statement. The reader therefore always sees what is taken for granted.
+
+### D.6 A small dictionary of tactics
+
+| Tactic | What it does | Human equivalent |
+|---|---|---|
+| `norm_num` | computes with explicit numbers | "one checks numerically" |
+| `ring` | proves an algebraic identity | "by expanding" |
+| `linarith` | concludes from linear inequalities | "by adding the inequalities" |
+| `rw [h]` | rewrites using the equality `h` | "by $h$" |
+| `simp` | simplifies using known rules | "after simplification" |
+| `decide` | runs a finite computation | "by enumeration of cases" |
+| `intro`, `constructor` | introduces a hypothesis; splits a goal | "suppose…"; "let us prove both points" |
+| `exact` | supplies exactly the proof required | "this is theorem X" |
+
+### D.7 What Lean guarantees, and the pitfalls
+
+For each theorem, the command `#print axioms` lists what it rests on. In this repository, one should read at most `propext`, `Classical.choice`, `Quot.sound`: the three standard axioms of classical logic in Lean. The word `sorry` ("proof to come") is forbidden in a result marked [Lean ✓].
+
+But Lean checks only what has been written for it. Three pitfalls that we actually ran into:
+
+1. **The infinite sum of a non-summable series equals 0.** By convention, `∑'` equals $0$ when the family is not summable — and, for real numbers, "summable" means absolutely convergent. Our first statement of Bauer's series was therefore *false* even though the formula is true (Chapter 9).
+2. **$1/0 = 0$ and $2 - 5 = 0$.** In Lean, division by zero equals $0$, and subtraction of natural numbers stops at $0$. These are convenient conventions, but a badly written statement can become true for the wrong reasons.
+3. **A theorem can be true and empty.** A former "theorem" of this repository equated two entropies defined by the same formula. Lean accepted it; it said nothing. It was removed (Chapter 5.5).
+
+The machine checks the proof. The question "does the statement really say what we mean?" remains human. It is the part of Hardy that cannot be automated.
+
+### D.8 Trying it yourself
+
+Without installing anything: open `live.lean-lang.org`, write `import Mathlib` and then the theorem `cannonball_24` above. Change 70 to 71 and watch Lean refuse.
+
+With the repository: install `elan`, then, from `dualscale/lean`, run `lake build DualScale.Elenchus.HardyRamanujan`. Then open the file in VS Code with the Lean 4 extension: by placing the cursor inside a proof, one sees at each line what remains to be proved.
+
+---
+
+## Appendix E — Human proofs
+
+Each proof begins with the idea, then gives the proof, then says what Lean has checked. Level: undergraduate mathematics or physics.
+
+### E.1 The taxi: 1729 is the smallest
+
+*Idea.* There are only a few cubes below 1729: those of 1 to 12. It is enough to look at all their sums.
+
+*Proof.* If $a^3 + b^3 < 1729$ with $1 \le a \le b$, then $b \le 11$, because $12^3 + 1 = 1729$. The 66 sums $a^3 + b^3$ with $1 \le a \le b \le 11$ are pairwise distinct (Figure 2: no value is repeated below the line $b = 12$). So no integer smaller than 1729 has two representations. And $1729 = 1^3 + 12^3 = 9^3 + 10^3$ has two. $\blacksquare$
+
+*In Lean.* `taxicab_minimal` follows exactly this plan: bound $b, d < 12$, then finite enumeration by `decide` (`taxicab_small`). It is a proof "by exhaustion of cases", perfectly rigorous, which the machine carries out without tiring.
+
+### E.2 The trace of infinity: $1/\varepsilon^2 - 1/12$
+
+*Idea.* A geometric series can be differentiated term by term.
+
+*Proof.* For $\varepsilon > 0$, $\sum_{n \ge 0} e^{-\varepsilon n} = \dfrac{1}{1 - e^{-\varepsilon}}$. Differentiating with respect to $\varepsilon$ and changing sign:
+
+$$\sum_{n \ge 1} n\, e^{-\varepsilon n} = \frac{e^{-\varepsilon}}{(1 - e^{-\varepsilon})^2} = \frac{1}{4 \sinh^2(\varepsilon/2)}.$$
+
+Now $\dfrac{1}{\sinh^2 x} = \dfrac{1}{x^2} - \dfrac13 + \dfrac{x^2}{15} - \cdots$; with $x = \varepsilon/2$,
+
+$$\sum_{n \ge 1} n\, e^{-\varepsilon n} = \frac{1}{\varepsilon^2} - \frac{1}{12} + \frac{\varepsilon^2}{240} - \cdots \qquad \blacksquare$$
+
+*What this proves.* That the softened sum has constant term $-1/12$. That this constant term is $\zeta(-1)$ is a general **[Theorem]** (Mellin transform): the coefficients of the expansion are $\zeta(-1), \zeta(-3)/2, \dots$
+
+*Another route (Exercise 2.2).* The same differentiation with $r = -e^{-\varepsilon}$ gives the Abel sum $1 - 2 + 3 - \cdots = 1/4$. Since $1 - 2 + 3 - \cdots = (1 - 4)(1 + 2 + 3 + \cdots)$ in the sense of the functions $\eta(s) = (1 - 2^{1-s})\zeta(s)$ at $s = -1$, one recovers $\zeta(-1) = -1/12$.
+
+*In Lean.* `ramanujan67_abel_series_closed_form` proves $\sum (-1)^k (k+1) r^k = 1/(1+r)^2$ for $|r| < 1$, then the limit. The value $\zeta(-1) = -1/12$ comes from Mathlib's formula $\zeta(-k) = (-1)^k B_{k+1}/(k+1)$ and from $B_2 = 1/6$.
+
+### E.3 Why 26
+
+*Proof.* $a = -\dfrac{D-2}{2}\,\zeta(-1) = \dfrac{D-2}{24}$. So $a = 1 \iff D - 2 = 24 \iff D = 26$. For the superstring, $\dfrac{D-2}{2}\left(\dfrac{1}{24} + \dfrac{1}{12}\right) = \dfrac{D-2}{16}$, and $\dfrac{D-2}{16} = \dfrac12 \iff D = 10$. $\blacksquare$
+
+Two lines: all the difficulty lies upstream, in the physics that imposes $a = 1$, and in the meaning given to $\zeta(-1)$.
+
+### E.4 Counting partitions: the bound $\ln p(n) \le \pi\sqrt{2n/3}$
+
+*Idea.* The generating series $P(q) = \sum p(n) q^n = \prod_k (1 - q^k)^{-1}$ contains all the $p(n)$ at once. A single term of a sum of positive terms is smaller than the sum.
+
+*Proof.* For $0 < q < 1$, $p(n)\,q^n \le P(q)$. Let us compute $\ln P(q)$ by expanding $-\ln(1 - x) = \sum_m x^m/m$:
+
+$$\ln P(q) = \sum_{k \ge 1} \sum_{m \ge 1} \frac{q^{km}}{m} = \sum_{m \ge 1} \frac{1}{m} \cdot \frac{q^m}{1 - q^m}.$$
+
+Set $q = e^{-t}$, $t > 0$. Then $\dfrac{q^m}{1 - q^m} = \dfrac{1}{e^{mt} - 1} \le \dfrac{1}{mt}$, because $e^x - 1 \ge x$. So
+
+$$\ln P(e^{-t}) \le \frac{1}{t} \sum_{m \ge 1} \frac{1}{m^2} = \frac{\pi^2}{6t}, \qquad \text{hence} \qquad \ln p(n) \le nt + \frac{\pi^2}{6t} \quad \text{for every } t > 0.$$
+
+The right-hand side is minimal for $t = \pi/\sqrt{6n}$, where the two terms are each equal to $\pi\sqrt{n/6}$. So $\ln p(n) \le 2\pi\sqrt{n/6} = \pi\sqrt{2n/3}$. $\blacksquare$
+
+*What one sees in it.* The Hardy–Ramanujan exponent comes from $\zeta(2) = \pi^2/6$. The optimal choice of $t$ is a "saddle point": it is, in miniature, the circle method, and it is the calculation that physicists call the Cardy formula. Check: $\ln p(100) \approx 19.07 \le 25.65$.
+
+*In Lean.* Not formalized here: it is project 4 of Chapter 11. The asymptotic equivalent $\ln p(n) \sim \pi\sqrt{2n/3}$ requires a lower bound as well.
+
+### E.5 The cannonballs
+
+*Proof.* By induction, $\sum_{k=1}^{n} k^2 = \dfrac{n(n+1)(2n+1)}{6}$: the formula is true for $n = 1$, and $\dfrac{n(n+1)(2n+1)}{6} + (n+1)^2 = \dfrac{(n+1)(n+2)(2n+3)}{6}$. For $n = 24$:
+
+$$\frac{24 \cdot 25 \cdot 49}{6} = 4 \cdot 25 \cdot 49 = (2 \cdot 5 \cdot 7)^2 = 70^2. \qquad \blacksquare$$
+
+*The intuition.* $n(n+1)(2n+1)/6$ has to be a square. For $n = 24$, the three factors $24/6 = 4$, $25$ and $49$ are *each* a square. It is a small miracle, and [Watson1918] proved that, for $n > 1$, the sum is a square for no other $n$.
+
+*In Lean.* `cannonball_24`, by direct computation (`decide`).
+
+### E.6 The sums of page 70
+
+*Statement.* Over the squarefree integers $n$ having an odd number of prime factors, $\sum 1/n^2 = 9/(2\pi^2)$.
+
+*Idea.* The Möbius function $\mu(n)$ equals $-1$ on these integers, $+1$ on the squarefree integers with an even number of factors, $0$ elsewhere. So the indicator function we want is $\tfrac12\left(\mu(n)^2 - \mu(n)\right)$.
+
+*Proof.* By Euler product, for $s > 1$:
+
+$$\sum_n \frac{\mu(n)}{n^s} = \prod_p \left(1 - p^{-s}\right) = \frac{1}{\zeta(s)}, \qquad \sum_n \frac{\mu(n)^2}{n^s} = \prod_p \left(1 + p^{-s}\right) = \prod_p \frac{1 - p^{-2s}}{1 - p^{-s}} = \frac{\zeta(s)}{\zeta(2s)}.$$
+
+So the sum we want equals $\dfrac12\left(\dfrac{\zeta(s)}{\zeta(2s)} - \dfrac{1}{\zeta(s)}\right)$. With $\zeta(2) = \pi^2/6$ and $\zeta(4) = \pi^4/90$: $\dfrac12\left(\dfrac{15}{\pi^2} - \dfrac{6}{\pi^2}\right) = \dfrac{9}{2\pi^2}$. For $s = 4$, with $\zeta(8) = \pi^8/9450$: $\dfrac12\left(\dfrac{105}{\pi^4} - \dfrac{90}{\pi^4}\right) = \dfrac{15}{2\pi^4}$. $\blacksquare$
+
+*In Lean.* `ono70_item2b_sum_sq_proof` and `ono70_item2c_sum_fourth_proof` follow this plan word for word. The extra work, invisible on the blackboard, is to justify every convergence and every infinite product.
+
+### E.7 Temperature of a black hole
+
+*Proof.* Assuming the area law, $S(M) = 4\pi G M^2$. So $dS/dM = 8\pi G M$. Thermodynamics defines temperature by $1/T = dS/dE$, and $E = M$ (with $c = 1$): $T_H = 1/(8\pi G M)$. $\blacksquare$
+
+*In Lean.* `schwarzschild_first_law` is exactly the derivative. The area law and the identification $E = M$ are physics.
+
+### E.8 Where Ramanujan was wrong
+
+*Ramanujan's statement.* The coefficient $c_n$ of $x^n$ in $1/(1 - 2x + 2x^4 - 2x^9 + \cdots)$ would be the nearest integer to
+
+$$F(n) = \frac{1}{4n}\left(\cosh(\pi\sqrt n) - \frac{\sinh(\pi\sqrt n)}{\pi\sqrt n}\right).$$
+
+*Exact computation of the coefficients.* The product of the series and its inverse equals 1, so for $n \ge 1$:
+
+$$c_n = 2c_{n-1} - 2c_{n-4} + 2c_{n-9} - 2c_{n-16} + \cdots, \qquad c_0 = 1.$$
+
+One finds $1, 2, 4, 8, 14, 24, 40, 64, \dots$ and, continuing, $c_{36} = 504\,886$.
+
+*Upper bound for $F(36)$.* Since $\sqrt{36} = 6$, we need $e^{6\pi}$. Let us write $e^{6\pi} = e^{19}/e^{19 - 6\pi}$, with $19 - 6\pi \approx 0.1504$. On the one hand, $e < 2.7182818286$ bounds $e^{19}$ from above. On the other hand, $e^x \ge 1 + x + \cdots + x^6/720$ bounds $e^{19-6\pi}$ from below by $1.16235029$. Hence $e^{6\pi} < 153\,552\,940$. Finally, with $s = 6\pi$,
+
+$$\cosh s - \frac{\sinh s}{s} \le e^{s}\left(\frac12 - \frac{1}{2s}\right) + 1,$$
+
+which gives $F(36) < 504\,885.5$. The nearest integer to $F(36)$ is therefore at most $504\,885$, and not $504\,886$. $\blacksquare$
+
+*Why $n = 36$ and not $n = 20$?* The first failure is at $n = 20$, but one would have to bound $e^{\pi\sqrt{20}}$ on both sides: the perfect square avoids a square root. Choosing the counterexample that is easiest to *prove*, and not the first one, is a habit of formalization.
+
+*What should have been read.* $F(n)$ is the first term of an exact expansion of Rademacher type. Ramanujan had the right first term and believed that it was enough.
+
+*In Lean.* `ono75_item7_nearest_integer_literal_false`. The coefficients are defined by the recurrence and $c_{36}$ is computed by the kernel; the upper bound follows the lines above.
+
+### E.9 Hardy's law
+
+*Proof.* With $p + q = 1$: $p' = p^2 + \tfrac12 (2pq) = p(p + q) = p$. $\blacksquare$
+
+One line. Hardy almost apologized for publishing it. It founded a science.

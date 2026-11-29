@@ -87,6 +87,14 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lean NAMAGIRI.lean
 
+      - name: Run Lean kernel prover tests (need the lean binary)
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python -m pip install -r requirements.txt
+          pytest -v tests/test_exact_qseries_and_kernel.py -k TestLeanKernelProver
+
       - name: Run Live Footprint Verification on Discovery Modules
         run: |
           export PATH="$HOME/.elan/bin:$PATH"

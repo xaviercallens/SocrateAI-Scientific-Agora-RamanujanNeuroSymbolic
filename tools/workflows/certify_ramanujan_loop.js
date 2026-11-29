@@ -33,7 +33,7 @@ const LOOP_LEDGER = 'docs/elenchus/CERTIFICATION_LOOP.json'
 const GUARDRAILS = [
   'Read AGENTS.md first.',
   'NEVER read lean4/verify_*.lean, dualscale/lean/DualScale/Discovery/verify_*.lean, .lake/, inputs/, input/, docs/**/*.pdf, *.log, or namagiri.db.',
-  'NEVER run lake build or lake update. NEVER run git commit or git rm.',
+  'Lean builds: run `lake build <Module>` from dualscale/lean (Mathlib is precompiled in .lake on the second disk). NEVER run lake update, lake clean, or `lake exe cache get` (they would replace the shared Mathlib build). NEVER run git commit or git rm.',
   'Rules: R1 no custom axioms. R2 any sorry marks the target OPEN, never Tier A. R3 no Prop := True, no by trivial, no bare rfl tautologies, no unused primary hypotheses, no sign-inverted constants. R4 citations must resolve in dualscale/refs/bib/dualscale.bib. R5 certificates use exact arithmetic.',
   'If math soundness, a proof strategy, a sign, or a tier is in doubt, do NOT decide it. Write it to the T2 queue instead.',
 ].join('\n')
@@ -80,7 +80,7 @@ for (let round = 1; round <= MAX_ROUNDS; round++) {
   // 2. Gate: zero-token shell preflight first.
   phase('Gate')
   const gate = await agent(
-    `${GUARDRAILS}\nRun: python3 .agents/skills/rigorous-math-workflow/scripts/preflight_audit.py --summary . Then, for each standalone Init-only Lean file (no Mathlib import), run ${LEAN_BIN} <file> and record exit status. Never run lake build. Return JSON {summary:string, leanFailures:[string], clean:boolean}. clean is true only if axioms=0, sorry=0, verify_* count=0, no certificate contradictions, no vacuous DB rows, and leanFailures is empty.`,
+    `${GUARDRAILS}\nRun: python3 .agents/skills/rigorous-math-workflow/scripts/preflight_audit.py --summary . Then from dualscale/lean run: lake build $(find DualScale -name '*.lean' ! -name 'verify_*' | sed 's#\\.lean$##; s#/#.#g') and record every failing module (lines starting with ✖) and any "declaration uses 'sorry'" warning in leanFailures. Return JSON {summary:string, leanFailures:[string], clean:boolean}. clean is true only if axioms=0, sorry=0, verify_* count=0, no certificate contradictions, no vacuous DB rows, and leanFailures is empty.`,
     { label: `gate:r${round}`, phase: 'Gate', model: MODEL, schema: { type: 'object', properties: { summary: { type: 'string' }, leanFailures: { type: 'array', items: { type: 'string' } }, clean: { type: 'boolean' } }, required: ['summary', 'leanFailures', 'clean'] } },
   )
 

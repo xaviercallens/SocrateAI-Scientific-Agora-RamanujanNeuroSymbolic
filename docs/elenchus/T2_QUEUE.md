@@ -1003,3 +1003,27 @@ These items are now settled by Lean proofs, not by review. Each proof uses only
 - **Ono73 (3)** (item 180): statement repaired to a partial-sum limit. Not proved;
   status returns to OPEN candidate (no longer false as encoded).
 - **Ono67 header "two items"** (item 188): fixed; the header now lists three proved items.
+
+## Library R3 cleanup (2026-11-29)
+
+- **#74 `bps_micro_macro_match_conditional`**: REMOVED (circular; `saddlePointEntropy`
+  and `macroscopicEntropy` are the same expression). Explanatory note left in
+  `Asymptotics/BPSEntropy.lean`.
+- **#110 `act2_projection_consistency`**: REMOVED (reflexive conjunct plus one
+  `mul_nonneg`). The ansatz holds by the definition of `DualScaleFunctor`.
+- **#111 `act1_tdual_asymptotics`**: REMOVED (definitional unfolding plus structure fields).
+- **#113 `act3_macroscopic_enstrophy_bound`**: KEPT, RELABELED as a one-step
+  corollary of `h_al` with no tier weight (still referenced by
+  `tools/workflows/ramanujan_horizon2_workflow.py`).
+- **#119 `aubin_lions_subsequence_of_hypothesisU`** and its forwarder
+  `compactness_step_is_open`: REMOVED (equivalent to the hypothesis
+  `AubinLionsCompactnessPrinciple`).
+- **#86 `groundStateShift`**: values UNCHANGED, documentation CORRECTED. The value is
+  -(sum d r_d)/24, which is minus the leading q-exponent, so it equals -E_0 under C1.
+  This sign is used the same way in Lean, in Python (`ground_state_shift =
+  -leading_q_power`) and in the certificates. The defect was the name "E_0" only.
+  The docstrings in all five Lean definitions, in the generator
+  `src/lean/kernel_prover.py` and in the Python comments now say -E_0. The
+  generated `*_E0` theorem names are kept for ledger stability, and their meaning
+  is documented. Flipping the sign repository-wide (code, certificates, book)
+  remains a human decision.

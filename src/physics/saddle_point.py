@@ -110,7 +110,7 @@ class SaddlePointEvaluator:
         # 2. Cusp-0 effective central charge c_eff(0) = -sum(r_d / d)
         c_eff_cusp0 = -sum(Fraction(r, d) for d, r in exponents.items())
 
-        # 3. Leading q-power = (1/24) * sum(d * r_d) and ground state shift E0 = -leading_q_power
+        # 3. Leading q-power = (1/24) * sum(d * r_d) (= E0 under convention C1); ground_state_shift = -leading_q_power = -E0 (T2 item 86)
         sum_dr = sum(d * r for d, r in exponents.items())
         leading_q_power_exact = Fraction(sum_dr, 24)
         ground_state_shift_exact = -leading_q_power_exact

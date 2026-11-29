@@ -45,7 +45,7 @@ def modularWeight (eq : EtaQuotient) : ℚ :=
 def cEff (eq : EtaQuotient) : ℚ :=
   eq.factors.foldl (fun acc f => acc - (f.r : ℚ) / (f.d : ℚ)) 0
 
-/-- Ground state energy shift E₀ = -(1/24) · ∑ (d · r_d). -/
+/-- Ground-state shift `-(∑ d * r_d) / 24`, i.e. MINUS the leading q-exponent (order at infinity). Under convention C1 (T2 item 86) the vacuum energy is E_0 = +(∑ d * r_d) / 24 = h - c/24, so this function returns -E_0 (e.g. +1/24 for 1/eta). The `_E0` theorem names predate this note and denote this shift, not E_0. -/
 def groundStateShift (eq : EtaQuotient) : ℚ :=
   -(eq.factors.foldl (fun acc f => acc + (f.d : ℚ) * (f.r : ℚ)) 0) / 24
 
@@ -108,7 +108,7 @@ theorem foldl_E0_add (l : List EtaFactor) (init : ℚ) :
     simp only [List.foldl_cons]
     linarith [ih (init + (hd.d : ℚ) * (hd.r : ℚ)), ih (0 + (hd.d : ℚ) * (hd.r : ℚ))]
 
-/-- Ground state energy shift identity: E₀ shifts add additively under product concatenation. -/
+/-- Ground state energy shift identity: ground-state shifts (-E₀ under C1) add under product concatenation. -/
 theorem groundStateShift_concat (eq1 eq2 : EtaQuotient) :
     groundStateShift ⟨eq1.factors ++ eq2.factors⟩ = groundStateShift eq1 + groundStateShift eq2 := by
   unfold groundStateShift
@@ -122,7 +122,7 @@ theorem ramanujan_delta_weight :
   unfold modularWeight
   norm_num
 
-/-- Ramanujan Delta function ground state energy shift E₀ = -1. -/
+/-- Ramanujan Delta = q ∏ (1 - q^n)^24 has leading exponent +1, so its ground-state shift (-E_0 under C1) is -1. -/
 theorem ramanujan_delta_E0 :
     groundStateShift ⟨[⟨1, 24⟩]⟩ = -1 := by
   unfold groundStateShift

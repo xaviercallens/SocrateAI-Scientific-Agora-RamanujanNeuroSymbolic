@@ -134,16 +134,10 @@ def AubinLionsCompactnessPrinciple (fam : GalerkinFamily) : Prop :=
   (KineticEnergyBound fam ∧ TimeDerivNegativeSobolevBound fam ∧ HypothesisUOn fam) →
     AdmitsStrongL2SubsequenceLimit fam
 
-/-- Conditional compactness theorem: under an explicit `AubinLionsCompactnessPrinciple`
-    hypothesis and uniform kinetic energy, time-derivative, and Hypothesis U bounds,
-    `fam` admits a strongly `L²`-convergent subsequence `seq k → 0`. -/
-theorem aubin_lions_subsequence_of_hypothesisU
-    (fam : GalerkinFamily)
-    (h_al : AubinLionsCompactnessPrinciple fam)
-    (h_ke : KineticEnergyBound fam)
-    (h_dt : TimeDerivNegativeSobolevBound fam)
-    (hU : HypothesisUOn fam) :
-    AdmitsStrongL2SubsequenceLimit fam :=
-  h_al ⟨h_ke, h_dt, hU⟩
+-- Removed 2026-11-29 (T2 item 119, R3): `aubin_lions_subsequence_of_hypothesisU`
+-- was the single application `h_al ⟨h_ke, h_dt, hU⟩`. Because
+-- `AubinLionsCompactnessPrinciple fam` is itself the implication
+-- (bounds) → (conclusion), the theorem was equivalent to its hypothesis.
+-- Callers should apply the hypothesis directly.
 
 end DualScale.NS.AubinLions

@@ -20,18 +20,9 @@ def DualScaleProjectionAnsatz (objG : CategoryG) (κ : ℝ) (hκ : κ > 0) : Pro
   let objF := DualScaleFunctor κ hκ objG
   objF.enstrophy_bound = κ * objG.bps_entropy ∧ objF.enstrophy_bound ≥ 0
 
-/--
-  Act II — Theorem 2 (Projection Consistency, Conditional on Tier C Ansatz):
-  Applying `DualScaleFunctor Ψ` to `objG` with `κ > 0` satisfies
-  `DualScaleProjectionAnsatz objG κ hκ`, yielding a non-negative `enstrophy_bound`
-  from `objG.is_physical`.
--/
-theorem act2_projection_consistency (objG : CategoryG) (κ : ℝ) (hκ : κ > 0) :
-    DualScaleProjectionAnsatz objG κ hκ := by
-  dsimp [DualScaleProjectionAnsatz, DualScaleFunctor]
-  constructor
-  · simp only
-  · have h_phys := objG.is_physical
-    exact mul_nonneg (le_of_lt hκ) h_phys
+-- Removed 2026-11-29 (T2 item 110, R3): `act2_projection_consistency` proved
+-- `DualScaleProjectionAnsatz` by unfolding. Its first conjunct reduced to
+-- `κ * bps_entropy = κ * bps_entropy` and its second to one `mul_nonneg`.
+-- The ansatz holds by the definition of `DualScaleFunctor`; it is not a result.
 
 end DualScale.HoloAlg

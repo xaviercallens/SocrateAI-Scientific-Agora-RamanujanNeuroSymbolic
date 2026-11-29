@@ -39,5 +39,5 @@ Status: transcription only. Nothing here is verified. Uncertain glyphs are marke
 Statements only (`def ... : Prop`). Nothing is proved.
 - (1): `ono75_item1_square_log_sum` (residual tends to 0; weaker than the full expansion)
 - (5): `ono75_item5_near_identity` (|deficit - 1.0125e-440| <= 5e-445)
-- (7): `ono75_item7_nearest_integer_literal`. This is the literal reading, which is false. It must never be promoted.
+- (7): `ono75_item7_nearest_integer_literal`. This is the literal reading, which is false. It must never be promoted. REFUTED in Lean (2026-11-29): `ono75_item7_nearest_integer_literal_false` proves the negation with standard axioms only. At n = 36 the coefficient is exactly 504886 (`ono75C_36`, kernel-checked) and the expression is below 504885.5 (from `ono75_exp_six_pi_lt`: exp(6 pi) < 153552940).
 - (2), (3), (6): no candidate (illegible). (4): no candidate (leading coefficient disputed).

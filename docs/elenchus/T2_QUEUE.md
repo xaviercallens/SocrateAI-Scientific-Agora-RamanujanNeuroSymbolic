@@ -1000,6 +1000,9 @@ These items are now settled by Lean proofs, not by review. Each proof uses only
   PROVED unconditionally under the squarefree reading (item 190). The Dirichlet
   hypotheses of the conditional theorems are discharged by Euler products in the
   same file.
+- **Ono75 (7)** (items 171, 194): the literal nearest-integer reading is REFUTED by
+  `ono75_item7_nearest_integer_literal_false` (failure at n = 36: coefficient 504886,
+  expression < 504885.5). The asymptotic meaning is still a T2 question.
 - **Ono73 (3)** (item 180): statement repaired to a partial-sum limit. Not proved;
   status returns to OPEN candidate (no longer false as encoded).
 - **Ono67 header "two items"** (item 188): fixed; the header now lists three proved items.

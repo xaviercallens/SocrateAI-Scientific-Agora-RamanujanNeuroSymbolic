@@ -18,5 +18,5 @@
   }
  ],
  "status": "OPEN",
- "status_note": "Gates and full lake build clean. Proved unconditionally (standard axioms only): Ono67 (a),(c),(d) and Ono70 (2)(b),(2)(c). All other Elenchus candidates are statements without proof, and 81 UNSOUND / 15 NEEDS_HUMAN T2 items remain open. Not certified. See docs/elenchus/AUDIT_2026-11-29.md section 8."
+ "status_note": "Gates and full lake build clean. Proved unconditionally (standard axioms only): Ono67 (a),(c),(d) and Ono70 (2)(b),(2)(c). Refuted by proof: Ono75 (7) literal reading. All other Elenchus candidates are statements without proof, and 81 UNSOUND / 15 NEEDS_HUMAN T2 items remain open. Not certified. See docs/elenchus/AUDIT_2026-11-29.md section 8."
 }

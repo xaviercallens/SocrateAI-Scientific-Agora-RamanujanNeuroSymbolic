@@ -8,33 +8,33 @@ Tier A/B/C/X adjudication and mathematical sign-off are reserved for T2.
 | Page | Item | Issue |
 |---|---|---|
 | 67 | (b) | Series base unreadable: "1 - 1^1 + 1^2 - 1^3 ... = .596". Needs a clean copy. |
-| 67 | (e) | Gamma identity: finite-sum extent on the RHS is ambiguous ("to n terms"). Check the identity numerically at n = 1 (hand estimate about 1.2756 vs 4/pi = 1.2732) and fix the reading. |
-| 70 | (2)(a) | "All nos containing an odd no of dissimilar prime divisors" as literally read includes 4 (one distinct prime). The list and constants 3/pi^2, 9/(2 pi^2) match the squarefree reading. T2 to fix the set. |
+| 67 | (e) | Gamma identity: finite-sum extent on the RHS is ambiguous ("to n terms"). Check the identity numerically at n = 1 (hand estimate about 1.2756 vs 4/pi = 1.2732) and fix the reading. Layer-0 update (mpmath, 30 digits, consistency review 2026-11-29): with the finite sum over k = 0..n-1, both sides agree to 30 digits at n = 1 (= 4/pi), 2 and 3; the 1.2756 hand estimate was a truncation error. Numerical evidence only; the scan reading stays [?]. No Lean candidate. |
+| 70 | (2)(a) | "All nos containing an odd no of dissimilar prime divisors" as literally read includes 4 (one distinct prime). The list and constants 3/pi^2, 9/(2 pi^2) match the squarefree reading. T2 to fix the set. (Later pass: item 190 finds the squarefree reading forced by the values.) |
 | 70 | (3) | "+ (1/2) of the no of divisors of n" is not exact at n = 1 (LHS 1; RHS 0.6544) or at n = 2 (LHS 3; RHS 2.695). Likely an asymptotic statement. T2 to decide the intended claim. |
-| 71 | (1) | Parameter "6" vs symbol b. Infinite-product integrand convergence and the intended product need T2. |
+| 71 | (1) | Parameter "6" vs symbol b. Infinite-product integrand convergence and the intended product need T2. (Later pass: item 183 and AUDIT_2026-11-29.md section 4; product convergence and the b reading are numerically supported, statement still OPEN.) |
 | 73 | (2), (4), (5), (7), (8), (9) | Uncertain glyphs. Not formalized. |
 | 74 | (3), (6), (7) | Uncertain glyphs and fractional powers. Not formalized. |
 | 74 | (4) | Parameter ranges (integral limits a) and the psi/phi roles need T2. |
 | 75 | (2), (3) | Right-hand sides partly illegible. Not formalized. |
 | 75 | (6) | Continued-fraction display partly illegible. Shape is a reconstruction. |
 | 76 | (2), (3), (4) | Continued-fraction nesting partly illegible. |
-| 76 | (6) | Sign pattern of the continued fraction partly illegible. |
+| 76 | (6) | Sign pattern of the continued fraction partly illegible. (Later pass: item 196; only the alternating pattern reproduces the stated value.) |
 
 ## Mathematical concerns (T2 must adjudicate; no decision made here)
 
-1. **Sign/constant suspicion, page 75 item (4).** The Euler-Maclaurin check gives the leading term 2 zeta(3)/x^3 for sum_k k^2/(e^{kx}-1), because the integral of t^2/(e^{xt}-1) over (0, infinity) equals 2 zeta(3)/x^3. The image reads "3/x^3". The constant terms -1/(12x) and x/1440 agree with Euler-Maclaurin. T2 to adjudicate whether this is a misreading or an error in the manuscript. No candidate is written.
+1. **Sign/constant suspicion, page 75 item (4).** The Euler-Maclaurin check gives the leading term 2 zeta(3)/x^3 for sum_k k^2/(e^{kx}-1), because the integral of t^2/(e^{xt}-1) over (0, infinity) equals 2 zeta(3)/x^3. The image reads "3/x^3". The constant terms -1/(12x) and x/1440 agree with Euler-Maclaurin. T2 to adjudicate whether this is a misreading or an error in the manuscript. No candidate is written. Layer-0 update (mpmath, consistency review 2026-11-29): with leading coefficient 2, the full transcribed right side (through x^7/159667200) matches the sum to 2.3e-16 at x = 0.2, 8.8e-13 at x = 0.5 and 4.9e-10 at x = 1. With 3 it is off by about 9.6 at x = 0.5. Numerical evidence only.
 2. **Page 74 item (4)**: the statement psi(p, n) vs phi(p, x) has no formal proof obligation as written. T2 to fix the intended hypotheses.
 3. **Page 74 item (8), general n**: needs the Bernoulli-sign convention (Ramanujan's B_{4n} positive vs Mathlib's bernoulli). n = 1 is numerically consistent (hand check, about 0.00193 on both sides).
 4. **Page 74 item (5)**: self-reciprocal relation. Numerically consistent at (alpha, beta) = (1, pi) (hand check, about 0.739 on both sides). A conditional Lean statement is written; T2 to confirm the sign and hypothesis set.
-5. **Page 73 item (11)**: numerically consistent (hand check, difference about 6e-7). A Lean statement is written.
+5. **Page 73 item (11)**: numerically consistent. The earlier hand-check figure "difference about 6e-7" is wrong (see item 108: residual -4.5e-15; mpmath at 25 digits in the 2026-11-29 consistency review gives 1.3e-26). A Lean statement is written; it is not proved.
 6. **Page 73 item (1)**: the polylog identity is consistent with the standard formula Li_3(1/2) = (7/8) zeta(3) - (pi^2/12) log 2 + (log 2)^3/6. A Lean statement is written.
 7. **Page 67 items (a), (c), (d)**: regularized values. The meaning depends on the summation method (Abel for (a), zeta regularization for (c) and (d)). Lean statements are written; T2 to confirm the regularization.
-8. **Page 75 item (7)**: the n = 1 and n = 2 coefficients (2 and 4) match the stated nearest-integer formula (hand check). The statement is a non-trivial claim about a theta-type inverse series; T2 to confirm.
+8. **Page 75 item (7)**: the n = 1 and n = 2 coefficients (2 and 4) match the stated nearest-integer formula (hand check). The statement is a non-trivial claim about a theta-type inverse series; T2 to confirm. **Superseded by items 171 and 194:** the literal nearest-integer reading is FALSE (143 mismatches for n <= 200, first at n = 20: 7336 vs 7336.516).
 9. **Page 70 item (1)**: 2^p 3^q count (1/2) log(2n) log(3n) / (log 2 log 3). Leading term matches the expected (log n)^2 / (2 log 2 log 3). The exact form is asymptotic; T2 to confirm.
-10. **Page 75 item (1)**: Euler-Maclaurin shape confirmed (constant term matches zeta'(-2), and -1/(360x) matches B_4 for t^2 log t). Asymptotic claim; T2 to confirm the intended statement.
+10. **Page 75 item (1)**: Euler-Maclaurin shape confirmed (constant term zeta(3)/(4 pi^2) equals -zeta'(-2), and -1/(360x) matches B_4 for t^2 log t). Asymptotic claim; T2 to confirm the intended statement.
 11. **Page 76 items (5), (6)**: Rogers-Ramanujan continued fraction at q = e^{-2 pi} and q = e^{-pi}. The fifth-root prefactor matches e^{2pi/5} for (5). T2 to fix the continued-fraction formalization.
-12. **Page 73 items (5), (7), (9)**: sums with coth/cosh/sinh terms, numeric check needed before any formalization.
-13. **Page 67 item (e)**: the Gamma-ratio identity is consistent at n = 1 (hand estimate). T2 to fix the finite-sum reading and the formal statement.
+12. **Page 73 items (5), (7), (9)**: sums with coth/cosh/sinh terms, numeric check needed before any formalization. Layer-0 hints (mpmath, 30 digits, consistency review 2026-11-29; these are not readings of the scan): (5) matches 19 pi^7/56700 to 4e-31 if the denominators "17, 27, 37" are read as 1^7, 2^7, 3^7; (9) matches pi^7/23040 to 5e-32 if "17, 37" are read as 1^7, 3^7; (7) as transcribed gives 3.23633e-5 vs 3.23635e-5, so it agrees only to 5 significant digits and the transcribed form is probably not exact.
+13. **Page 67 item (e)**: the Gamma-ratio identity is consistent at n = 1 (hand estimate). T2 to fix the finite-sum reading and the formal statement. Layer-0 update: with the sum over k = 0..n-1 it agrees to 30 digits at n = 1, 2, 3 (see the table above).
 
 ## Lean candidates written (statements only, unverified)
 
@@ -42,7 +42,7 @@ Tier A/B/C/X adjudication and mathematical sign-off are reserved for T2.
 - `dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno73.lean` (4 defs)
 - `dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno74.lean` (2 defs)
 
-These files are not built. `lake build` was not run, as instructed. Nothing is proved and no theorem is asserted.
+These files are not built. `lake build` was not run, as instructed. Nothing is proved and no theorem is asserted. (Superseded on the build point: later rounds built all candidate files with `lake build`; see CERTIFICATION_LOOP.json and AUDIT_2026-11-29.md section 1. Building only checks that the statements typecheck; nothing is proved.)
 
 ---
 
@@ -83,7 +83,7 @@ Reasoning: ζ(−3) = 1/120 is correct. The statement "1^3+2^3+… = 1/120" is o
 **Elenchus candidate: ramanujan73_item1_polylog**: SOUND.
 Reasoning: Σ_{k≥1} 1/(k^3 2^k) = Li_3(1/2) = (ln 2)^3/6 − (π²/12) ln 2 + (7/8) ζ(3), and Σ_{n≥0} 1/(2n+1)^3 = (7/8) ζ(3). The stated identity matches.
 
-**Elenchus candidate: ramanujan73_item3_hypergeometric**: SOUND (Bauer's series).
+**Elenchus candidate: ramanujan73_item3_hypergeometric**: SOUND (Bauer's series). **Overturned by item 180:** the classical value is right, but the series is not absolutely summable, so the Lean `tsum` is 0 and the Prop as encoded is false.
 Reasoning: Σ (−1)^n (4n+1) ((1/2)_n/n!)^3 = 2/π is the standard Bauer identity.
 
 **Elenchus candidate: ramanujan73_item6_cosh_sum**: SOUND numerically, not proved.
@@ -197,15 +197,15 @@ Each item below is NEEDS_HUMAN or UNSOUND, with the reason. The reviewer did not
 
 **lean4/test_macro.lean, line 16**: UNSOUND as a Tier A label (same generic ring identity as evo_gate).
 
-**Elenchus candidate: ramanujan74_item5_self_reciprocal (αβ = π)**: NEEDS_HUMAN. The symmetric case α = β = √π satisfies the identity trivially, which is consistent with αβ = π. The general self-reciprocity constant must be checked against the classical formula before the hypothesis is used.
+**Elenchus candidate: ramanujan74_item5_self_reciprocal (αβ = π)**: NEEDS_HUMAN. The symmetric case α = β = √π satisfies the identity trivially, which is consistent with αβ = π. The general self-reciprocity constant must be checked against the classical formula before the hypothesis is used. (Later passes: items 169 and 184 rate it SOUND numerically; still not proved.)
 
-**Elenchus candidate: ramanujan73_item11_arctan_integral**: NEEDS_HUMAN. Not checked here.
+**Elenchus candidate: ramanujan73_item11_arctan_integral**: NEEDS_HUMAN. Not checked here. (Later passes: items 108 and 168.)
 
-**Elenchus candidate: ramanujan74_item8_bernoulli_n1**: NEEDS_HUMAN. Not checked here.
+**Elenchus candidate: ramanujan74_item8_bernoulli_n1**: NEEDS_HUMAN. Not checked here. (Later passes: items 109, 170 and 184.)
 
 ### Summary
 
-- SOUND: MagicSquare line 180 and 182 are UNSOUND, not sound (see above). SOUND items: Rademacher constants, RogersRamanujan hypothesis form, DedekindEtaSTransform, the Elenchus identities for item1, item3, item6 (numeric), and ramanujan67_abel, plus the arithmetic checks listed above.
+- SOUND: MagicSquare line 180 and 182 are UNSOUND, not sound (see above). SOUND items: Rademacher constants, RogersRamanujan hypothesis form, DedekindEtaSTransform, the Elenchus identities for item1, item3 (overturned for the Lean encoding by item 180), item6 (numeric), and ramanujan67_abel_one_minus_two_plus, plus the arithmetic checks listed above.
 - UNSOUND (needs repair before sign-off): MagicSquare lines 180, 182; Functors line 39 (R3); Act2_Dictionary line 29; NewmanModular lines 15 and 45; PicardFuchs line 43; DyadicShell line 67; NS/AubinLions line 94; HypothesisU line 44; Physics/AubinLions line 41; CFMVortex line 21; HolographicDemonstration line 38; MasterDualScale line 21; Phase/Basic line 41; SusyBreaking line 14; Notebook1 line 53; Notebook3 line 48; evo_gate lines 7 and 14; test_macro line 16.
 - NEEDS_HUMAN: everything else listed above.
 
@@ -282,8 +282,8 @@ Scope note: verdicts below are based on the item descriptions as relayed and on 
 | 63 | lean4/test_macro.lean | Tier A label | UNSOUND (label) |
 | 64 | SusyBreaking/Basic.lean | Tier A physics claim | NEEDS_HUMAN |
 | 65 | SusyBreaking/Basic.lean | cross-reference unverified | NEEDS_HUMAN |
-| 66 | Elenchus/Candidates/RamanujanOno67.lean | identities (a),(c),(d) | SOUND (identities verified) |
-| 67 | Elenchus/Candidates/RamanujanOno73.lean | candidate identities | SOUND for (3) and (1),(6),(11) as candidates; NEEDS_HUMAN for transcription |
+| 66 | Elenchus/Candidates/RamanujanOno67.lean | identities (a),(c),(d) | SOUND (values correct; statements only, not proved in Lean) |
+| 67 | Elenchus/Candidates/RamanujanOno73.lean | candidate identities | SOUND for (1),(6),(11) as candidates; (3) overturned to UNSOUND as encoded (item 180); NEEDS_HUMAN for transcription |
 | 68 | Elenchus/Candidates/RamanujanOno74.lean | conditional (5), n=1 (8) | NEEDS_HUMAN |
 | 69 | docs/elenchus/transcriptions/ramanujan-ono-69.md | no identity | NEEDS_HUMAN (no candidate) |
 | 70 | docs/elenchus/transcriptions/ramanujan-ono-70.md | set definition, asymptotics | NEEDS_HUMAN |
@@ -419,7 +419,7 @@ Scope note: verdicts below are based on the item descriptions as relayed and on 
 
 66. **Elenchus/Candidates/RamanujanOno67.lean, identities (a), (c), (d): SOUND.** Abel sum 1−2+3−… = 1/4 (Abel-regularized). ζ(−1) = −1/12. ζ(−3) = 1/120. These are standard. Item (b) is unreadable and item (e) has an ambiguous extent. Neither has a candidate, and that is correct.
 
-67. **Elenchus/Candidates/RamanujanOno73.lean: SOUND for the stated candidate identities (3), (1), (6), (11) as candidates.** (3) Σ(−1)^n(4n+1)((1/2)_n/n!)³ = 2/π is Bauer's known identity. (6) and (1) and (11) depend on transcription of the source, which is NEEDS_HUMAN. The other items are correctly excluded.
+67. **Elenchus/Candidates/RamanujanOno73.lean: SOUND for the stated candidate identities (3), (1), (6), (11) as candidates.** (3) Σ(−1)^n(4n+1)((1/2)_n/n!)³ = 2/π is Bauer's known identity (but see item 180: the `tsum` encoding is false because the series is only conditionally convergent). (6) and (1) and (11) depend on transcription of the source, which is NEEDS_HUMAN. The other items are correctly excluded.
 
 68. **Elenchus/Candidates/RamanujanOno74.lean: NEEDS_HUMAN.** Item (5) is conditional on explicit positivity and product hypotheses. Check that the hypotheses are non-trivial. Item (8) covers only n=1, so it is a partial candidate.
 
@@ -708,7 +708,7 @@ Scope: 97 items that the certification-loop auditors routed to T2. No Lean file 
 163. **Ono67 (c), zeta(-1) = -1/12: SOUND.** The zeta-regularized reading is the intended one. It can be proved from Mathlib, and then it can be promoted.
 164. **Ono67 (d), zeta(-3) = 1/120: SOUND.** Same as item 163.
 165. **Ono73 (1), polylog: SOUND.** Float residual 1.6e-12, at the level of the series truncation error. The identity is equivalent to Landen's Li_3(1/2) = (7/8) zeta(3) - (pi^2/12) log 2 + (log 2)^3/6, using sum 1/(2n+1)^3 = (7/8) zeta(3).
-166. **Ono73 (3), Bauer 2/pi: SOUND.** This is Bauer's classical 1859 series. The averaged partial sums agree to 1e-9 with the slow alternating convergence. R4: add a bib entry.
+166. **Ono73 (3), Bauer 2/pi: SOUND. (Overturned by item 180 for the Lean encoding.)** This is Bauer's classical 1859 series. The averaged partial sums agree to 1e-9 with the slow alternating convergence. R4: add a bib entry.
 167. **Ono73 (6), cosh sum = pi^5/768: SOUND.** Float residual 1.1e-16.
 168. **Ono73 (11), arctan integral: SOUND.** Residual -4.5e-15 (see item 108).
 169. **Ono74 (5), self-reciprocal relation: SOUND.** The hypotheses α, β > 0 and αβ = π are explicit and used. Residuals are 1e-14 and -3.6e-15.
@@ -756,10 +756,10 @@ Layer-0 numerics used mpmath and are float or high-precision evidence, not certi
 173. **Ono75 (1): numerically consistent.** With the -1/(360x) term included, the residual is 1.3e-7, 1.3e-10 and 1.3e-13 at x = 10, 100 and 1000, which is O(x^-3). The candidate states only that the residual tends to 0. That is weaker than Ramanujan's "&c." expansion.
 174. **Ono70 (2) set reading (squarefree, odd Omega).** Under this reading, (2)(a), (2)(b) and (2)(c) are consistent at Layer 0. The density is 0.303955 vs 3/pi^2 = 0.303964 at N = 2e5. The 1/n^2 sum is 0.455944 vs 0.455945 (truncated at 2e5). The 1/n^4 sum agrees to 1e-11. The reduction to sum mu^2/n^s = zeta(s)/zeta(2s) and sum mu/n^s = 1/zeta(s) is proved in Lean; those two Dirichlet hypotheses are not. T2: adjudicate the reading. If it is accepted, the next step is to discharge the hypotheses from Mathlib.
 175. **Ono70 (1), (3), (4): asymptotic readings chosen.**
-    - (1): the error is read as o(log n). The Layer-0 values of (count - formula)/log n are -0.0056, -0.011 and -0.0125 at n = 1e6, 1e12 and 1e30. These do not show convergence to 0 at these sizes. T2: decide whether o(log n) is the right claim. Equidistribution of p log 2 + q log 3 suggests it is, but this was not checked.
+    - (1): the error is read as o(log n). The Layer-0 values of (count - formula)/log n are -0.0056, -0.011 and -0.0125 at n = 1e6, 1e12 and 1e30. These do not show convergence to 0 at these sizes. T2: decide whether o(log n) is the right claim. Equidistribution of p log 2 + q log 3 suggests it is, but this was not checked. (Resolved by item 189: o(log n) is the Hardy-Littlewood 1922 result.)
     - (3): read as the Dirichlet form, error O(sqrt n). The (1/2) d(n) term is not captured.
     - (4): read as count ~ K N / sqrt(log N) with K in (0.764, 0.765).
-176. **Ono71: hypotheses 0 < a < b + 1/2 chosen; the glyph "6" is read as b.** At Layer 0, (a, b) = (1, 2) agrees to 13 digits. (1/2, 1) gives 0.636639 vs 0.636620, a gap of 2e-5 that is not resolved. It is likely quadrature precision on the slowly converging infinite product, but this is not established. T2: confirm the hypotheses, and re-run at higher precision, for example via the |Gamma(a+ix)|^2 closed form of the integrand.
+176. **Ono71: hypotheses 0 < a < b + 1/2 chosen; the glyph "6" is read as b.** At Layer 0, (a, b) = (1, 2) agrees to 13 digits. (1/2, 1) gives 0.636639 vs 0.636620, a gap of 2e-5 that is not resolved. **Superseded by item 183 and AUDIT_2026-11-29.md section 4: the gap was a quadrature error; both sides equal 2/pi to 30 digits at (1/2, 1), and also agree at (1, 2) and (0.3, 0.7). The formula has no defect at these points; the statement remains OPEN.** It is likely quadrature precision on the slowly converging infinite product, but this is not established. T2: confirm the hypotheses, and re-run at higher precision, for example via the |Gamma(a+ix)|^2 closed form of the integrand.
 177. **Ono76 (1), (5), (6): continued fractions formalized as limits of the finite truncations `ono76CF`.**
     - (5) and (6) agree to 50 digits at depth 60.
     - (6) uses numerators (-1)^k e^{-k pi}. That is the sign pattern that matches the RHS, but the scan is partly illegible.
@@ -987,3 +987,19 @@ Most auditor items repeat findings that items 74 to 179 already settled. Those a
 - **Confirmed false:** Ono75 (7), literal reading. The RHS is the first Zuckerman term.
 - **Still NEEDS_HUMAN:** Ono70 (3) (which error exponent was claimed), S12 54000 (items 94 and 211), typo04 and typo14, Tier L (148), the eigenvalue certificates (158), and soundness of the Bool modularity proxy (181).
 - **R4 additions needed:** Hardy-Littlewood 1922, Landau 1908, Zuckerman 1939, Sturm 1987, Dirichlet 1849 (or a textbook, for example Apostol Thm 3.3), and Berndt Notebooks I, II and III.
+
+## Resolutions by proof (2026-11-29, after the second pass)
+
+These items are now settled by Lean proofs, not by review. Each proof uses only
+`[propext, Classical.choice, Quot.sound]` (`#print axioms`), with no hypotheses.
+
+- **Ono67 (a), (c), (d)** (`ramanujan67_*_proof`): PROVED for the stated formal
+  readings (Abel sum; zeta(-1), zeta(-3)). Open interpretive question only:
+  whether these regularizations are Ramanujan's meaning.
+- **Ono70 (2)(b), (2)(c)** (`ono70_item2b_sum_sq_proof`, `ono70_item2c_sum_fourth_proof`):
+  PROVED unconditionally under the squarefree reading (item 190). The Dirichlet
+  hypotheses of the conditional theorems are discharged by Euler products in the
+  same file.
+- **Ono73 (3)** (item 180): statement repaired to a partial-sum limit. Not proved;
+  status returns to OPEN candidate (no longer false as encoded).
+- **Ono67 header "two items"** (item 188): fixed; the header now lists three proved items.

@@ -13,7 +13,9 @@ Only items (5) and (8) are stated. Item (5) is a conditional statement with
 explicit hypotheses (alpha, beta > 0 and alpha * beta = pi). Item (8) is stated
 for n = 1 only. Its general-n form needs the Bernoulli-number convention
 (Ramanujan's B_{4n} is positive), which is a T2 decision.
-Items (1)-(4), (6), (7) are in the T2 queue without a Lean statement.
+Items (3), (4), (6), (7) are in the T2 queue without a Lean statement. Items (1)
+and (2) have neither a Lean statement nor a T2 entry yet; both converge only
+conditionally, so a `tsum` encoding would be false (see Ono73 item (3)).
 -/
 
 open Real
@@ -33,7 +35,7 @@ def ramanujan74_item5_self_reciprocal : Prop :=
 /-- Item (8), n = 1 case: sum_{k>=1} k^4 / (e^{k pi} - e^{-k pi})^2
     = (1/pi) ( B_4/8 + sum_{k>=1} k^3 / (e^{2 k pi} - 1) ), with Ramanujan's B_4 = 1/30, so B_4/8 = 1/240.
     The shifted index k+1 in Lean corresponds to Ramanujan's k starting at 1.
-    Numerically both sides agree to about 6 significant figures (hand check).
+    Numerically both sides agree to 40 digits (mpmath, 0.0019307655...); not a proof.
     Candidate statement; T2 to confirm the convention for B_4. -/
 def ramanujan74_item8_bernoulli_n1 : Prop :=
   (∑' k : ℕ, ((k : ℝ) + 1) ^ 4 / (Real.exp (((k : ℝ) + 1) * Real.pi)

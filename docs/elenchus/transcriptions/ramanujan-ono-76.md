@@ -36,6 +36,13 @@ Status: transcription only. Nothing here is verified. Uncertain glyphs are marke
 
 ## Notes
 - (1) is a Ramanujan-type continued fraction for a ratio of Gamma functions. T2 numeric check.
-- (4) involves Rogers-Ramanujan-type continued fractions in u and v. The exact nesting is a T2 item.
-- (5) and (6) are the Rogers-Ramanujan continued fraction values at q = e^{-2 pi} and q = e^{-pi} (with signs). The two RHS forms are legible. The fifth-root prefactor is e^{2pi/5} and e^{pi/5} respectively.
+- (4) involves Rogers-Ramanujan-type continued fractions in u and v. The exact nesting is a T2 item. The numerator as read here, 1 - 3u + 4u^2 - 3u^3 + u^4, differs from the published form 1 - 2u + 4u^2 - 3u^3 + u^4 (T2 queue item 178). The reading above is left unchanged until it is checked against the scan.
+- (5) and (6) are the Rogers-Ramanujan continued fraction values at q = e^{-2 pi} and q = e^{-pi} (with signs). The two RHS forms are legible. The fifth-root prefactor is e^{2pi/5} and e^{pi/5} respectively. Layer-0 (mpmath, depth 80, 40 digits, consistency review 2026-11-29): (5) agrees to working precision. (6) agrees to 2e-41 with numerators (-1)^k e^{-k pi}. The all-plus pattern gives 0.95865018, not 1.04507772. So the stated value supports the alternating reading (T2 queue item 196), but the scan is still marked [?].
 - (7) is a claim, not an identity.
+
+## Lean candidates (dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno76.lean)
+Statements only (`def ... : Prop`), using the truncation `ono76CF`. Nothing is proved.
+- (1): `ono76_item1_gamma_cf` (for x > 0)
+- (5): `ono76_item5_rogers_ramanujan_2pi`
+- (6): `ono76_item6_rogers_ramanujan_pi` (alternating signs)
+- (2), (3): no candidate (nesting illegible). (4): no candidate (v illegible; numerator discrepancy). (7): no candidate (no closed form).

@@ -37,3 +37,20 @@ Status: transcription only. Nothing here is verified. Uncertain glyphs are marke
 - (1), (3), (6), (11) are cleanly legible.
 - (2), (4), (5), (7), (8), (9) have uncertain glyphs. They are T2 items until read against a clean copy.
 - (10) is not an identity. It is an unspecified claim.
+- Layer-0 hints (mpmath, 30 digits, consistency review 2026-11-29). These are numerical evidence, not readings of the scan, so every [?] stays:
+  - (1), (6), (11): both sides agree to working precision (residuals 0, 1e-31, 1e-26).
+  - (2): the series 1 + 9 (1/4)^4 + 17 ((1.5)/(4.8))^4 + ..., with general term (8n+1) ((1/4)_n/n!)^4, equals 2 sqrt(2) / (sqrt(pi) Gamma(3/4)^2) to 30 digits. The third term as transcribed fits the (1/4)_n pattern, but the second term is transcribed as (1/2)^4, and the RHS as transcribed has Gamma(3/4)^2 in the numerator. Both points need the scan.
+  - (4): agrees with 1/24 to working precision with the exponent read as 13.
+  - (5): agrees with 19 pi^7/56700 (to 4e-31) only if the denominators "17, 27, 37" are read as 1^7, 2^7, 3^7.
+  - (9): agrees with pi^7/23040 (to 5e-32) only if "17, 37" are read as 1^7, 3^7.
+  - (7): as transcribed, LHS 3.23633e-5 vs RHS 3.23635e-5. This agrees to only 5 significant digits, so the transcribed form is probably not exact.
+  - (8): not checked (third denominator cut off).
+- (3) caution (T2 queue item 180): Bauer's series converges only conditionally. The original Lean `tsum` encoding was false (the real `tsum` of a non-absolutely-summable series is 0). Fixed 2026-11-29: the candidate is now stated as the limit of the partial sums, which is the classical meaning.
+
+## Lean candidates (dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno73.lean)
+Statements only (`def ... : Prop`). Nothing is proved.
+- (1): `ramanujan73_item1_polylog`
+- (3): `ramanujan73_item3_hypergeometric` (restated as a partial-sum limit; see above; not proved)
+- (6): `ramanujan73_item6_cosh_sum`
+- (11): `ramanujan73_item11_arctan_integral`
+- (2), (4), (5), (7), (8), (9): no candidate (uncertain glyphs). (10): no candidate (not an identity).

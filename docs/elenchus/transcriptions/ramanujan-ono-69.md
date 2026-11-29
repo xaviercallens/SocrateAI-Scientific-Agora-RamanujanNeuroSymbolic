@@ -23,3 +23,4 @@ I [section I] I have found a function which exactly represents the no. of prime 
 - The displayed formula integral_2^x dt/log t + P(x) is a quoted claim from page 36 of the manuscript, not a stated identity proved here.
 - The phrase about P(e^{3 pi x}) is only partly legible.
 - The section I claim gives no explicit formula on this page. It is a claim without a formula, so no Lean candidate is written for it.
+- There is no RamanujanOno69.lean: this page states no identity to formalize.

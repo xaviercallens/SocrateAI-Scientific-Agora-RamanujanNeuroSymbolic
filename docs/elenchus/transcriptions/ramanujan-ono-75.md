@@ -30,6 +30,14 @@ Status: transcription only. Nothing here is verified. Uncertain glyphs are marke
     = the nearest integer to (1/(4n)) { cosh(pi sqrt(n)) - sinh(pi sqrt(n)) / (pi sqrt(n)) }.
 
 ## Notes
-- (1) is an Euler-Maclaurin type asymptotic. The constant 1/(4 pi^2) times the odd-cube sum matches zeta'(-2) = -zeta(3)/(4 pi^2) in shape. The "-1/(360 x)" term matches the B_4 correction for f(t) = t^2 log t. The statement is asymptotic, with "&c." indicating the continuation.
-- (4) The Euler-Maclaurin check gives leading term 2 zeta(3)/x^3 (because the integral of t^2/(e^{xt}-1) over (0, infinity) equals 2 zeta(3)/x^3). The constant terms -1/(12x) and x/1440 match Euler-Maclaurin. The coefficient "3" as read disagrees with "2". This is a T2 item and no candidate is written for it.
-- (7) The n = 1 and n = 2 cases agree with the coefficient of x^n (values 2 and 4) when the RHS is evaluated numerically.
+- (1) is an Euler-Maclaurin type asymptotic. The constant is 1/(4 pi^2) times the full cube sum 1/1^3 + 1/2^3 + ... = zeta(3), and zeta(3)/(4 pi^2) = -zeta'(-2) (checked with mpmath to 30 digits). The "-1/(360 x)" term matches the B_4 correction for f(t) = t^2 log t. Layer-0 (mpmath): without the -1/(360x) term the residual is -1/(360x) + O(x^-3); with it the residual is 1.3e-7, 1.3e-10, 1.3e-13 at x = 10, 100, 1000. The statement is asymptotic, with "&c." indicating the continuation.
+- (4) The Euler-Maclaurin check gives leading term 2 zeta(3)/x^3 (because the integral of t^2/(e^{xt}-1) over (0, infinity) equals 2 zeta(3)/x^3). The constant terms -1/(12x) and x/1440 match Euler-Maclaurin. The coefficient "3" as read disagrees with "2". Layer-0 (mpmath): with 2, the full right side as transcribed (through x^7/159667200) matches to 2e-16 at x = 0.2 and 9e-13 at x = 0.5. This is a T2 item and no candidate is written for it.
+- (5) Layer-0 (independent audit, AUDIT_2026-11-29.md section 4): 1/1000 - S = 1.01249403491e-440, consistent with "1.0125 nearly".
+- (7) The n = 1 and n = 2 cases agree with the coefficient of x^n (values 2 and 4) when the RHS is evaluated numerically. The literal nearest-integer claim is nevertheless FALSE: the coefficients are the overpartition numbers, and exact computation finds 143 mismatches for n <= 200, the first at n = 20 (coefficient 7336, RHS 7336.516, which rounds to 7337). Re-checked in the 2026-11-29 consistency review. See T2 queue items 171 and 194.
+
+## Lean candidates (dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno75.lean)
+Statements only (`def ... : Prop`). Nothing is proved.
+- (1): `ono75_item1_square_log_sum` (residual tends to 0; weaker than the full expansion)
+- (5): `ono75_item5_near_identity` (|deficit - 1.0125e-440| <= 5e-445)
+- (7): `ono75_item7_nearest_integer_literal`. This is the literal reading, which is false. It must never be promoted.
+- (2), (3), (6): no candidate (illegible). (4): no candidate (leading coefficient disputed).

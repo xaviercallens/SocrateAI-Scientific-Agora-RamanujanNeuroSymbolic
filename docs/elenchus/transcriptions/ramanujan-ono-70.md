@@ -37,7 +37,16 @@ III. I have found out expressions for finding not only irregularly increasing fu
     and theta(x) is very small when compared with the previous integral. K and theta(x) have been exactly found though complicated.
 
 ## Notes
-- (2)(a) As read, the set is "all nos containing an odd no of dissimilar prime divisors". The listed members are squarefree (30 and 42 are squarefree with three prime factors, and 4 is not listed although it has one distinct prime factor). The density 3/pi^2 and the value 9/(2 pi^2) are consistent with restriction to squarefree n. This restriction is a T2 question.
+- (2)(a) As read, the set is "all nos containing an odd no of dissimilar prime divisors". The listed members are squarefree (30 and 42 are squarefree with three prime factors, and 4 is not listed although it has one distinct prime factor). The density 3/pi^2 and the value 9/(2 pi^2) are consistent with restriction to squarefree n. This restriction is a T2 question. (T2 queue item 190: only the squarefree reading reproduces the stated values.)
 - (2)(b), (2)(c) are Dirichlet-series values under the same squarefree reading. They are not verified here.
 - (3) The "+ (1/2) of the no of divisors of n" term is not exact at small n as read. This is a T2 question.
 - (4) The constant K = .764... matches the Landau-Ramanujan constant to the digits shown. The "theta(x) is small" claim is asymptotic.
+
+## Lean candidates (dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno70.lean)
+The `def ... : Prop` entries are statements only. Each uses an asymptotic reading, which is weaker than Ramanujan's "=".
+- (1): `ono70_item1_smooth23_count`
+- (2)(a): `ono70_item2a_density`
+- (2)(b): `ono70_item2b_sum_sq`; (2)(c): `ono70_item2c_sum_fourth`. Both are PROVED unconditionally (`ono70_item2b_sum_sq_proof`, `ono70_item2c_sum_fourth_proof`; standard axioms only). The Dirichlet values sum mu/n^s = 1/zeta(s) and sum mu^2/n^s = zeta(s)/zeta(2s) (s = 2, 4) are proved in the same file from Mathlib's Euler product, with zeta(8) = pi^8/9450 from B_8 = -1/30. The proofs concern the squarefree reading of the set (T2 item 190).
+- (3): `ono70_item3_divisor_sum` (O(sqrt n) error; a weaker true reading, which drops the (1/2) d(n) term; T2 queue item 192).
+- (4): `ono70_item4_two_squares`
+- Item I's prime-counting claim, item II (An + B, 4n-1 vs 4n+1) and the opening of item III state no formula, so they have no candidate.

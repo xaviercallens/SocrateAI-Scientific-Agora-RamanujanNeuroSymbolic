@@ -39,3 +39,11 @@ Status: transcription only. Nothing here is verified. Uncertain glyphs are marke
 - (5) is the self-reciprocal form. It is the most direct conditional statement on this page.
 - (8) is the Bernoulli-number formula. Its n = 1 case has been checked numerically (see the candidate file).
 - Items (3), (6), (7) have transcription uncertainty.
+- Layer-0 check (mpmath, 30 digits, consistency review 2026-11-29), numerical evidence only: (1) both sides equal 0.8645026534612020403627957643; (2) both sides equal -0.2818647483156117819119795945; (5) at (alpha, beta) = (1, pi) both sides equal 0.7395305857247879454; (8) at n = 1 both sides equal 0.001930765502285994939.
+
+## Lean candidates (dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno74.lean)
+Statements only (`def ... : Prop`). Nothing is proved.
+- (5): `ramanujan74_item5_self_reciprocal` (conditional on alpha, beta > 0 and alpha beta = pi)
+- (8): `ramanujan74_item8_bernoulli_n1` (n = 1 only; general n needs the Bernoulli convention)
+- (3), (6), (7): no candidate (transcription uncertainty). (4): no candidate (hypotheses and ranges not fixed; T2 queue).
+- (1), (2): no candidate yet. They are legible and agree numerically (above), but no Lean statement was written, and they have no T2 queue entry. Both series converge only conditionally, so a `tsum` encoding would be false for the reason in T2 queue item 180. A candidate must use limits of partial sums.

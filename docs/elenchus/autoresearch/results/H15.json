@@ -1,0 +1,20 @@
+{
+ "id": "H15",
+ "status": "false",
+ "score": 2,
+ "evidence": "Original statement false: 11 of 53 ledger rows labelled mock_theta have periodic product exponents (ids p013-11,p018-04b,p018-04c,p022-01,p022-02,p022-04,p022-05,p031-03,p079-01b,p079-05b,p079-07b); each is a left side that the identity equates to a pure product/theta quotient (relation or dissection piece), so periodicity is expected. Sub-scores E2 N0 V0 F0. Revised statement (new statement, counted): the 13 defining mock theta q-series built here from their sums (third order f,phi,psi,omega,nu; fifth order f0,f1,F0,F1,phi0,phi1,psi0,psi1; 100 terms, periods M<=24 with >=30 equalities, also q->-q) have NON-periodic exponents: holds for all 13 (no period found); controls: eta quotients periodic (3/3), perturbed ones not (3/3), f3*(1+q^3) not; E_4 and E_6 (modular, not eta quotients) also non-periodic, so the test is one-directional (periodic => eta-quotient; non-periodic does not prove mock). Revised sub-scores E2 N0 V0 F0 = 2, status known (non-modularity is Zwegers). Statements tried: 2 plus 1 control family.",
+ "controls": "7/7 original controls ok; 6/6 new controls ok; E4,E6 non-periodic noted",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": [
+   "web search: mock theta functions not modular eta quotient Zwegers harmonic Maass form Bringmann Ono"
+  ],
+  "result": "Non-modularity of mock theta functions (Zwegers 2002; Bringmann-Ono; Zagier Bourbaki survey) is standard. No novelty claim."
+ },
+ "lean_plan": null,
+ "revised": {
+  "statement": "13 classical defining mock theta series are not eta quotients (exponent vector non-periodic to 100 terms)",
+  "status": "known",
+  "score": 2
+ }
+}

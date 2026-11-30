@@ -1,0 +1,21 @@
+{
+ "id": "H05",
+ "status": "known",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 1
+ },
+ "evidence": "A=(q^3,q^5;q^8)/(q,q^7;q^8): coefficient 0 iff n=3 mod 4 or n=4; B=1/A: 0 iff n=2 mod 4, both exact for n<16000 (vs 6000). Independent sum-side check: G = A*H exactly to q^1500, H equals 1/(q^3,q^4,q^5;q^8) (a first version of my script had the wrong residue set for H; corrected and rerun, True). Signs per residue mod 8 constant for n>=10 (A: +,+,+,0,-,-,-,0; B: +,-,0,+,-,+,0,-), |coef| non-decreasing within class (no decrease to 16000). Finite evidence only.",
+ "controls": "Controls from h05.py (4/4 fail); perturbed G fails.",
+ "novelty_search": "Web search (standard), 2026-11-30, mathematics queries only; no source opened beyond result snippets. Absence of a hit is not novelty. Queries: Goellnitz-Gordon continued fraction 4n+2 vanishing. Found: a stated vanishing result alpha(4n+2)=beta(4n+3)=0 for products with (q,q^7;q^8),(q^3,q^5;q^8) (Andrews-Bressoud / Alladi-Gordon setting). The progression vanishing is KNOWN. Isolated zero at n=4 and the 'iff' not located (Chen-Huang 2005 not opened).",
+ "lean_plan": "2-dissection via Ramanujan 1psi1 or theta identities: not in Mathlib, F=1.",
+ "scripts": [
+  "experiments/h05.py",
+  "experiments/round1/h05_r1.py"
+ ],
+ "round": 1,
+ "date": "2026-11-30"
+}

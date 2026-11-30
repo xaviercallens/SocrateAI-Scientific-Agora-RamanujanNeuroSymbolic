@@ -1,0 +1,42 @@
+{
+ "id": "H11",
+ "status": "keep",
+ "score": 5,
+ "subscores": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 0
+ },
+ "evidence": "Claim K_min(n) <= ceil((8pi/13) sqrt(n)/ln n) with certified intervals (tail bound < 3e-14 at n<=360): holds for all 2<=n<=360 (baseline, max ratio 0.924) and, this round, for every 3rd n in [361,639] and every 40th n in [640,2200] (133 cases, no violation, max ratio K_min/bound 0.932, K_min=7 at n=1000..1500). A heuristic term-size argument (term_k > 1/2 iff 4 pi sqrt(n)/k > about 6.5 ln n plus lower-order logs) suggests the constant is right and the ratio stays below 1, but this is not a proof; the claim is asymptotic and finite data cannot settle it; ceil slack is large relative to the margin.",
+ "controls": "4/4 controls refuted (halved constant, I_12, Kloosterman +1, n^-6).",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": "web search 'Rademacher exact formula number of terms needed to round ... 1/eta^24'; hits: Kong-Teo arXiv:2302.03835 (remainder O(n^-1/4) after N~sqrt n terms), Johansson arXiv:1205.5991 (O(n^{1/2+o(1)}) cost)",
+  "result": "No source found for the sqrt(n)/ln n term count or the 1/eta^24 case; not found in searched sources, NOT a novelty claim. The statement is a heuristic corollary of the term size."
+ },
+ "lean_plan": null,
+ "iterations": 2,
+ "round": "1 (log_round1_1.tsv)",
+ "round1_status": "inconclusive",
+ "round1_score": 4,
+ "round2": {
+  "date": "2026-11-30",
+  "script": "experiments/h11_round2.py (tail form: S_K - d(n) = -sum_{k>K} term_k by Rademacher's theorem; no exact d(n) needed; Kloosterman via 100-bit cos with error interval, Bessel via iv, rigorous tail bound < 1e-9)",
+  "cross_check": "359/359 K_min values (2<=n<=360) identical to the round-1 partial-sum-vs-product algorithm (h11.py)",
+  "cases_total": 1548,
+  "range": "all 2<=n<=1300; every 11th n in [361,3000]; isolated n = 10007,10009,10010,100003,100019,10^6+3,10^6+33,10^7+19,10^7+79,10^8+7",
+  "violations_of_claim": 0,
+  "max_ratio_Kmin_over_raw_bound": 0.969,
+  "at_n": 100000007,
+  "ratio_trend": "0.905 (1e4), 0.94 (1e5), 0.96 (1e6..1e7), 0.969 (1e8): slowly increasing toward 1, still below",
+  "K_abs": "same with |term_k| (coherent signs): K_abs <= K_min+5 and also within the bound at every tested n (max ratio 0.974)",
+  "falsification": "constant multiplied by 0.97: 0 failures; by 0.95: 4 failures (n>=10^6); by 0.9: 6 (n>=10^5); by 0.85: 20 (n>=2121); by 0.5: 1403. Round-1 controls (halved constant, I_12, Kl+1, n^-6) 4/4 refuted. The constant is therefore tight to about 3-5 percent in the tested range, the ceil slack is what keeps the statement true at 10^8.",
+  "heuristic_model": "uncertified mpmath model (not evidence): worst-case coherent Weil envelope |Kl|=c sqrt(k) gives ratio crossing 1 near n~1e15-1e20 (1.009 at 1e20); the root-mean-square (random sign) model stays below 1 (0.992 at 1e40) and tends to 1 from below like 1 - lnln n/(6.5 ln n). So the claim with constant 8pi/13 needs genuine cancellation in sum_k Kl(-1,n;k)/k f(k); Weil alone gives only constant 8pi/12.5 (factor 1.04). No proof found.",
+  "proof_attempt": "Hand argument gives the leading constant (term_k ~ e^x n^-13/2, x=4 pi sqrt(n)/k) and the tail-sum structure, but the statement as written (all K'>=K, ceil, all n>=2) is not proved: obstacle = sub-Weil cancellation in Kloosterman sums / dependence on lnln n terms. Not a theorem found anywhere.",
+  "literature_round2": "Searched 2026-11-30 (web, arXiv, OEIS): Barquero-Sanchez, De Rasis, Sirolli, Villegas-Morales arXiv:2504.01384 (explicit tail bound Theorem 6.3; choose N with |R(n,N)|<1/2; example 5-coloured n=10^6 N=29,881; no asymptotic for N, expect O(n^{1/2}) cost); Johansson arXiv:1205.5991 and Rademacher 1937/Lehmer 1938-39 (O(sqrt n) terms for p(n), remainder O(n^-1/4)); Iskander-Jain-Talvola (Rademacher formula for colored partitions); Bringmann-Kane-Rolen-Tripp arXiv:2405.19441 (p_24 log-concavity); Williams (short proof, k<=24 colours); OEIS A006922 = 1/eta^24 coefficients (search by initial terms 1,24,324,3200,25650,176256; no formula about term counts). Result: no source states K_min ~ (8pi/13) sqrt(n)/ln n or sharp term count; NOT a novelty claim (such a statement may be folklore or in unindexed text).",
+  "lean_plan": "Statement as conditional Prop in deep/H11_scratch.lean (compiles; defs only, no theorem). Mathlib has ModularForm and eta-type objects but no Bessel I, no Kloosterman sums, no Rademacher/circle method; proof would need all analytic input as hypotheses (R1) and a sub-Weil cancellation estimate that is not established. Effort: months for the unconditional statement; a conditional wrapper would be near-vacuous. Not recommended for the final 5.",
+  "verdict": "Empirically supported to n=1e8, independent algorithm agrees, constant sharp to 3-5 percent, unproved, not found in literature searched; not Lean-feasible.",
+  "iterations": 3
+ }
+}

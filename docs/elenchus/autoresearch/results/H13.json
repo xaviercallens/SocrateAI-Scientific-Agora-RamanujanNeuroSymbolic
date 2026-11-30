@@ -1,0 +1,21 @@
+{
+ "id": "H13",
+ "status": "known",
+ "score": 3,
+ "subscores": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 0
+ },
+ "evidence": "Andrews-Dragonette partial sum with K=40 terms, certified intervals, within 1/2 of alpha(n) for ALL 1<=n<=1600 and every 23rd n up to 3993 (1305 new cases beyond n=400, no failure). Worst certified abs error at K=40 rose from 0.23 (n<=400) to 0.38 (n up to 4000); K_min max 33 (<=15 for n<=400): the margin is shrinking, so K=40 will fail for larger n (conditional convergence). Theorem (Bringmann-Ono 2006); this checks normalisation only.",
+ "controls": "4/4 controls refuted (baseline: dropped sign, shifted argument, wrong prefactor exponent, wrong Bessel argument).",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": "repository literature review; Andrews 1966, Dragonette 1952, Bringmann-Ono Invent. Math. 165 (2006), Andersen-Anderson arXiv:2509.02777; no new web query (calibration)",
+  "result": "known theorem"
+ },
+ "lean_plan": null,
+ "iterations": 1,
+ "round": "1 (log_round1_1.tsv)"
+}

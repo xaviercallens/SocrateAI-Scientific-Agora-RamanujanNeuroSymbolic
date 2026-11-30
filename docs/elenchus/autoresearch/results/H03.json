@@ -1,0 +1,21 @@
+{
+ "id": "H03",
+ "status": "known",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 1
+ },
+ "evidence": "Zero sets u_n: {3,8,13,23}, v_n: {2,4,9} exact for n<14000 (vs 6000 before). Refinement tested (new observation, 2 statements): for every n>=1 with u_n != 0 the sign depends only on n mod 5 (u: +,-,+,-,- for residues 0..4; v: +,+,-,-,-), no deviation to 14000; |u_n| strictly increasing within each residue class for n>=150 and min |u_n| (n>=150)=649, min|v_n|=2001. Continued fraction depth 40 matches product to q^39 (h03.py). Finite evidence; all-n proof not done here.",
+ "controls": "5 controls from h03.py fail (extra zero 28, drop 23, q->q^2 stretch, u zero at 2, v zero at 3).",
+ "novelty_search": "Web search (standard), 2026-11-30, mathematics queries only; no source opened beyond result snippets. Absence of a hit is not novelty. Queries: Rogers-Ramanujan continued fraction coefficients zero Richmond Szekeres Hirschhorn. Found (snippets of arXiv 2503.17950 / Chern-Tang 2021): Andrews: c(2)=c(4)=c(9)=0, d(3)=d(8)=0; Hirschhorn 1998: periodic sign pattern mod 5 with extra exceptions d(13)=d(23)=0. This matches our zero sets and sign pattern exactly. KNOWN, including the sign refinement.",
+ "lean_plan": "General proof needs 5-dissection (Hirschhorn quintuple product): not in Mathlib, F=1. Finite decide on range would be only a finite check.",
+ "scripts": [
+  "experiments/h03.py",
+  "experiments/round1/h03_r1.py"
+ ],
+ "round": 1,
+ "date": "2026-11-30"
+}

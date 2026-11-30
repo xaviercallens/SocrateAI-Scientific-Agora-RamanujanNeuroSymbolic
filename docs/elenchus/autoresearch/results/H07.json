@@ -1,0 +1,40 @@
+{
+ "id": "H07",
+ "status": "known",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "evidence": "pbar via recurrence pbar(n)=2 sum (-1)^(k+1) pbar(n-k^2) computed mod 2^64 (exact modular arithmetic; agrees with exact big ints n<3000). Claim: all 14293 primes N=7 mod 16 below 1.5e6 give 64 mod 128, all 14277 primes N=15 mod 16 give 0 mod 128: 0 counterexamples (earlier 817 primes). Sharpened S2: pbar(n)=8*sigma(n) mod 128 for ALL n=7 mod 8 (composites too), 187500 cases to 1.5e6, 0 counterexamples; the prime claim is the corollary sigma(N)=N+1. Mechanism (exact, n<=20000, 2500 cases): pbar(n)=-8 sigma(n)+32 a5(n)+64 a6(n) mod 128 for n=7 mod 8, with a_j the number of ordered j-tuples of positive squares summing to n (terms j<=3 vanish, 1/theta(-q)=sum (-2)^j S^j), and a5=0 mod 4, a6 even in all 2500 cases. So S2 is equivalent to those two divisibilities, which are checked but not proved here. Finite agreement, not proof.",
+ "controls": "Controls fail: all-N (composites), mod 256, constant 64 for all n=7 mod 8, multiplier 4*sigma, 8*sigma mod 256 (all fail).",
+ "novelty_search": "Web search (standard), 2026-11-30, mathematics queries only; no source opened beyond result snippets. Absence of a hit is not novelty. 3 queries (overpartition mod 128 sigma; Kim/mod 128 sums of five squares). Found: Mahlburg (overpartition mod small powers of 2) already expresses pbar via representation counts c_k(n) as sums of k positive squares, and Cui-Gu use r_k(n) for infinite families; this is the mechanism used here, so the reduction is NOT new. No source found stating pbar(n)=8 sigma(n) mod 128 for n=7 mod 8 or the 16-class prime form (search failure only; sources not opened; likely derivable by experts from r_5, r_6 formulas).",
+ "lean_plan": "Plan: (1) PowerSeries identity 1/theta(-q)=sum(-2)^j S^j mod 128 (feasible); (2) r_4(n)=8 sigma(n) (Lagrange four squares exact formula, Jacobi) is not in Mathlib; (3) a5=0 mod 4, a6 even needs sums of 5/6 squares: F=1 overall. Conditional Lean theorem with r_4 formula and a5,a6 divisibility as explicit hypotheses is feasible.",
+ "scripts": [
+  "experiments/h07.py",
+  "experiments/round1/h07_r1.py"
+ ],
+ "round": 1,
+ "date": "2026-11-30",
+ "round2": {
+  "date": "2026-11-30",
+  "status": "known",
+  "score": 4,
+  "score_breakdown": {
+   "E": 3,
+   "N": 0,
+   "V": 0,
+   "F": 1
+  },
+  "evidence": "Independent algorithm (Horner on pbar = sum_{j<=6}(-2)^j x^j mod 128, sparse exact int32, scripts experiments/round2/h07_r2.py) cross-checked against exact big ints n<4000 and the round-1 recurrence mod 2^64 for n<150000. Range N=6,000,000: S2 pbar(n)=8 sigma(n) mod 128 for all 750,000 n=7 mod 8: 0 counterexamples; prime claim 103,245 primes (51,596 of 7 mod 16; 51,649 of 15 mod 16): 0 counterexamples. Controls fail at stated rates (mod 256: 44%, 4 sigma: 59%, 8(n+1) on composites: 51%, constant 64: 66%, 8 sigma+64: 100%, shifted index: 46%). Structural checks (h07_r2b.py): pbar == (-1)^n r_63 mod 128 (n<=6000 exact); Glaisher r_6 exact n<=3000; r4=8 sigma and r5=r6 mod 128 (even mod 256) for all 125,000 n=7 mod 8 below 1e6. Exploratory classes n=1,3,5 mod 8 and 3 mod 4: no c with pbar = c sigma mod 128 (4 extra statements tried, all negative). HAND PROOF FOUND (see deep/H07.md): for n=7 mod 8, pbar = -16 c4 + 32 c5 - 64 c6 mod 128; c1..c3=0 (no 3 squares = 7 mod 8, decide in ZMod 8), 16 c4 = r4 = 8 sigma (Jacobi), c5 = 0 mod 4 because phi^5 = phi(q^2)^2 phi mod 4 and x^2+2y^2+2z^2 = 7 mod 8 has no solutions (decide), c6 even because phi^6 = phi(q^2)^3 mod 2 and odd n; sigma(n)=0 mod 8 by divisor pairing, so -8 sigma = 8 sigma mod 128. Prime claim follows from sigma(N)=N+1. This is Kim 2008 (Integers 8, A38) method; his closing example paragraph contains the ingredients.",
+  "novelty_search": "Round 2, 2026-11-30, math queries only: web search x3 (Kim 'overpartition function modulo 128' r_5; pbar mod 128 n=7 mod 8 sigma congruence; extended mode), Kim's paper fetched from EMIS (Integers 8 (2008) A38) and read: proof of Thm 1 (Mahlburg expansion P=1+sum 2^k(-1)^(n+k)c_k(n)q^n, r4=8 sigma'(n), c5=0 mod 4, c6 even for odd n, example n=7 mod 8 gives pbar = -16 c4 mod 128). OEIS A015128 fetched: only 'a(8n+7) divisible by 64' (Fortin-Jacob-Mathieu), no mod 128 or sigma statement. Conclusion: S2 and the prime form are an immediate corollary of Kim's argument; explicit '8 sigma mod 128' and 'prime N mod 16' phrasing not found verbatim in searched sources, but derivation is short, so status known (corollary), not new.",
+  "lean_plan": "Compiled in scratch (dualscale/lean, no axioms/sorry): no_three_sq_mod8 and no_x2_2y2_2z2_mod8 by decide over ZMod 8; arithmetic reduction (8|sigma, P=-8sigma mod 128 => P=8sigma mod 128); prime corollary via sigma_one_apply and Nat.Prime.sum_divisors with omega. Missing in Mathlib: Jacobi four-square count r4=8 sigma (only Lagrange existence, NumberTheory/SumFourSquares.lean); decide on sigma over a range hits maxRecDepth. Route: (1) PowerSeries identity 1/theta4 = sum (-2)^j x^j mod 128 (units/geometric series in PowerSeries (ZMod 128)); (2) coefficient of x^j = (-1)^n * ordered positive-square j-tuples, combinatorial; (3) r4 formula as explicit hypothesis (R1) or prove via Jacobi (large, weeks); (4) phi^4=phi(q^2)^2 mod 4, phi^6 mod 2 Frobenius in PowerSeries (ZMod 2) (moderate). Conditional theorem with r4=8 sigma as hypothesis: about 3-5 days. Full unconditional: needs Jacobi four squares, estimate 2-4 weeks.",
+  "scripts_round2": [
+   "experiments/round2/h07_r2.py",
+   "experiments/round2/h07_r2b.py"
+  ],
+  "verdict": "Known corollary of Kim 2008 / Mahlburg method; now proved by hand (finite agreement upgraded to an elementary proof modulo Jacobi's four-square theorem). Not new. Candidate for Lean as a conditional verification exercise, labelled known."
+ }
+}

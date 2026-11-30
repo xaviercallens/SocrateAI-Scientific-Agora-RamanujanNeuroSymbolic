@@ -812,3 +812,6 @@ numbers" (1918); "Some properties of $p(n)$, the number of partitions of $n$" (1
 analysis" (1919, with Rogers); L. J. Rogers, "Second memoir on the expansion of certain infinite
 products" (1894); L. J. Mordell, "On Mr. Ramanujan's empirical expansions of modular functions"
 (1917).
+
+## Autoresearch loop (2026-11-30)
+A literature review of novelty and a 21-hypothesis autoresearch loop were run; see `../autoresearch/REPORT.md`. Result: no established new mathematics; 13 of 21 hypotheses were already known, 5 were false, and five Lean 4 files (`DualScale/Elenchus/Autoresearch/`) record one unconditional negative result (H21) and four conditional theorems whose imported classical identities are explicit hypotheses.

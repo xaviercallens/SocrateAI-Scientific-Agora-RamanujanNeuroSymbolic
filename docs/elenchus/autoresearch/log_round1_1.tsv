@@ -1,0 +1,22 @@
+id	iter	change	metric	status
+H08	0	baseline h08.py, N=2000	9/9 controls refuted, 8000 cases, 4.8 s	kept
+H08	1	range to q^4999 (same script, argv 5000)	9/9 controls, 20000 cases, 29 s	kept
+H09	0	baseline h09.py n<6000	10/10 controls refuted; 22 s	kept
+H09	1	extend to n<12000, fresh [6000,12000)	all four laws hold; no new zeros; 92 s	kept
+H09	2	calibration sign periods of f and psi	f alternating, psi>=0 (outside the claim)	discarded
+H10	0	baseline h10.py n<3200	10/10 controls; 46 s	kept
+H10	1	scan all primes 3<=p<200 x Legendre classes	law holds exactly for p in {3,5,7,11,23}, no other prime; class 0 only p=3	kept
+H10	2	valuation / p+1|24 observation	v_3>=2 on class -1; set = {p: p+1|24}, post hoc	kept as note
+H10	3	literature check	Miezaki-Waldherr probable overlap; status downgraded to inconclusive, V=0	kept
+H11	0	baseline h11.py n<=360	4/4 controls, max ratio 0.924; 76 s	kept
+H11	1	sample n up to 2200 (dense 361-639, step 40 beyond), K_min with certified intervals	133 cases, 0 violations, max ratio 0.932; 274 s	kept
+H11	2	heuristic term-size explanation	lowers N, no new test	kept as note
+H12	0	baseline h12.py n<6000	101/101 controls; 5.7 s	kept
+H12	1	range n<14000 (fresh [1500,14000))	0 violations all three claims; 32 s	kept
+H12	2	unbiased scan mod 8l, l up to 29, train <6000 test [6000,14000)	classes = Legendre prediction exactly for 5,7,11; none for others	kept
+H12	3	identify mod 5 with Waldherr (classes 27,35 mod 40)	mod 5 part is known	kept as note
+H13	0	baseline h13.py n<=400, K=40	4/4 controls, max err 0.23; 19 s	kept
+H13	1	n up to ~4000 (all to 1600, step 23 beyond)	1305 cases, 0 failures, max err 0.38, K_min max 33; 12 s	kept
+H14	0	baseline h14.py D<10000	11/11 controls; 7.5 s	kept
+H14	1	extend D<20000	0 violations, 30 s	kept
+H14	2	unbiased scan p<=31 and 2-adic/3-adic valuations	no new primes; sharper 2-adic law (v_2>=7 at D=3 mod 8)	kept

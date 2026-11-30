@@ -1,0 +1,164 @@
+{
+ "page": 75,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-111.jpg",
+ "topic": "Continuation of page 74: expansions of the products A and of the components of F, unknown multipliers A, B solved for in Q(sqrt5), the 0 and 3 (mod 5) components written with the fifth-order mock theta series chi_0 and chi_1, and the cube (1 + ((sqrt5+1)/2) q)^3.",
+ "entries": [
+  {
+   "id": "p075-01",
+   "latex": "1 + 2q + 2q^2 + q^3 + 2q^4",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Expansion only. It is the beginning of A(q) = (1-q^2-q^3+...)/((1-q)^2(1-q^4)^2...) = (q^5;q^5)G^2/H: computed 1 + 2q + 2q^2 + q^3 + 2q^4 + 3q^5 + ..., all five written coefficients agree.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-02",
+   "latex": "[-(sqrt5+1)/2 struck]  - (sqrt5+1)/2 q - (sqrt5+1)/2 q^2 - (3+sqrt5)/2 q^3 - (sqrt5+1)/2 q^4",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Expansion only, written under entry 01. These are exactly a_5, a_10, a_15, a_20 of F (computed in Q(sqrt5): a_0 = 1, a_5 = a_10 = -(1+sqrt5)/2, a_15 = -(3+sqrt5)/2, a_20 = -(1+sqrt5)/2). Context (pages 74-80): F(q) = sum_{n>=0} q^{n^2}/prod_{k=1..n}(1 + ((sqrt5+1)/2) q^k + q^{2k}) = sum a_n q^n (page 80); A = (q^5;q^5)G^2/H, D = (q^5;q^5)H^2/G with G, H the Rogers-Ramanujan products.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-03",
+   "latex": "1 - 2q + q^2 - 2q^4 [struck] ;   1 + 2q + 2q^2 + q^3 [struck]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Two struck expansions (the second repeats entry 01). Scratch.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-04",
+   "latex": "1 - q + q^2 - q^5 + q^7 - q^12 + q^15 - q^22      (small figures 2, 3, 5, 6, 9 written above the terms q, q^2, q^5, q^7, q^15)   [Reading: sum_{n>=0} (-1)^n q^{n(3n+1)/2} (1 - q^{2n+1})]",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "NOT_CHECKED",
+   "note": "Expression only. The exponents are the pentagonal numbers and the small figures are the exponents of a in the series 1 - a^2 q + a^3 q^2 - a^5 q^5 + a^6 q^7 - a^8 q^12 + a^9 q^15 - ... of p080-02, here at a = 1.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-05",
+   "latex": "1 + q + q^3 + q^7 - q^8",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Isolated expansion, not identified. No check. Second reader: identified: it is the expansion of the series written on the next line (p075-06). Computed: sum_{n>=0} (-1)^n q^{n(3n+1)/2}/((1-q^{n+1})...(1-q^{2n+1})) = 1 + q + q^3 + q^7 - q^8 - q^14 - q^20 - ..., so all five written terms agree and the last exponent is 8 (no doubt left).",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p075-06",
+   "latex": "1/(1-q) - q^2/((1-q^2)(1-q^3)) + q^7/[3 4 5] ...   [Reading: sum_{n>=0} (-1)^n q^{n(3n+1)/2} / ((1-q^{n+1})(1-q^{n+2})...(1-q^{2n+1}))   (the figures 3 4 5 under q^7 read as the denominator (1-q^3)(1-q^4)(1-q^5))]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Beginning of a series; the third term is cut by the line below. No general term, no check. Second reader: the third term is not cut: it is + q^7 with the small figures '3 4 5' written under it, an abbreviation of the denominator (1-q^3)(1-q^4)(1-q^5). General term (-1)^n q^{n(3n+1)/2}/((1-q^{n+1})...(1-q^{2n+1})): exponents 0, 2, 7 and the three denominators fit. Its expansion is the line above (p075-05). The closed lacunary form found by computation is recorded in p075-06b.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p075-06b",
+   "latex": "Second reader's observation, not on the page: sum_{n>=0} (-1)^n q^{n(3n+1)/2}/((1-q^{n+1})...(1-q^{2n+1})) = sum_{k>=0} (-1)^k q^{k(15k+1)/2} (1 + q^{5k+1} + q^{9k+3} + q^{14k+7})",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The series of p075-06 (general term inferred from its three written terms) is lacunary with coefficients +-1: 1 + q + q^3 + q^7 - q^8 - q^14 - q^20 - q^29 + q^31 + q^42 + q^52 + q^66 - ... The right side is a pattern fitted by the second reader to the computed exponents (checked separately up to q^399), not a formula read from the manuscript and not compared with the literature. Agreement on 60 coefficients (11 of them non-zero); evidence, not a proof.",
+   "second_reader": "added"
+  },
+  {
+   "id": "p075-07",
+   "latex": "- (5+sqrt5)/4[?] ( q/(1-q) + q^3/((1-q^2)(1-q^3)) + q^5 ...   [whole line struck]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Struck. The bracket is chi_0(q) - 1 = sum_{n>=0} q^{2n+1}/((1-q^{n+1})...(1-q^{2n+1})) (identification from memory, not checked against the literature); it reappears in p075-12.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-08",
+   "latex": "2A - (sqrt5+1)/2 B ;   2A - (sqrt5-1)/2 B[?] ;   A - (3+sqrt5)/2 B[?] ;   = 4A - (sqrt5+1) B ;   3A = (sqrt5-1)/2 B ;   A = (sqrt5+1)/...[?]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Elimination between two unknown multipliers A, B (not the products called A, D in these notes). Middle lines doubtful. Algebra, not a power series statement.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-09",
+   "latex": "A - B = 1 ;   [A + B + 2C = 1 struck] ;   2A + 2B = 1[?] ;   [A + B + 2C = 1 struck] ;   - (5+sqrt5)/6 ;   - (sqrt5+3)/6[?] ;   1 -",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Linear conditions on the multipliers and two values. Scratch algebra; the value (5+sqrt5)/6 is the multiplier that appears in p075-12.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-10",
+   "latex": "2 q^{1/2}[?]  (1 + q + q^3 + ...)/((1-q^4)(1-q^6)(1-q^14)...)[?] ;   (1-q)^2 (1-q^4)^2 ;   1 - q^2 - q^3 +",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Fragments; the denominators of the first are uncertain. The last two are the denominator and numerator of A(q). No statement. Second reader: same reading. The legible denominators 4, 6, 14 are the residues +-4, +-6 (mod 20), i.e. the beginning of H(q^2) = 1/((q^4;q^10)(q^6;q^10)); the numerator 1 + q + q^3 is the beginning of psi(q). Not checked (no equality).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-11",
+   "latex": "q + 2q^2 + 2q^3 + 3q^4 + 3q^5 + 4q^6[?]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Expansion only; the same as on page 74 (q*chi_1(q), computed q + 2q^2 + 2q^3 + 3q^4 + 3q^5 + 4q^6). The last two terms are overwritten.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-12",
+   "latex": "(sqrt5-1)/6 . (1 - q^2 - q^3 ...)/((1-q)^2 (1-q^4)^2 ...) + 1 - (5+sqrt5)/6 (q + q^2 + 2q^3 + q^4 ...)   [Reading: ((sqrt5-1)/6) A(q) + 1 - ((5+sqrt5)/6) (chi_0(q) - 1),   chi_0(q) = sum_{n>=0} q^n/((1-q^{n+1})...(1-q^{2n}))]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "MISMATCH",
+   "agree_terms": 0,
+   "note": "No equality is written; by its place (after the multipliers of entry 09 and before p075-14, which is the 3 (mod 5) component) it is tested as the 0 (mod 5) component a_0 + a_5 q + a_10 q^2 + ... of F. The bracket is read as chi_0(q) - 1 = q + q^2 + 2q^3 + q^4 + 3q^5 + ... As read it fails at the constant term ((5+sqrt5)/6 instead of 1). The variant p075-12b, which differs in the sign of the first term and in the constant, holds. Either a sign and the constant are misread (the first sign would have to be a minus lost at the edge of the line, and the constant is a single stroke read as 1) or this is an intermediate, uncorrected line of the working; not decided. Context (pages 74-80): F(q) = sum_{n>=0} q^{n^2}/prod_{k=1..n}(1 + ((sqrt5+1)/2) q^k + q^{2k}) = sum a_n q^n (page 80); A = (q^5;q^5)G^2/H, D = (q^5;q^5)H^2/G with G, H the Rogers-Ramanujan products. Second reader: re-read on an enlarged crop: the ink is as transcribed, '(sqrt5-1)/6 . A + 1 - (5+sqrt5)/6 (q + q^2 + 2q^3 + q^4)', with a clear plus and a clear 1. The mismatch stands; it is in the page (an intermediate line), not in the reading. As a 0 (mod 5) component the written line is also wrong at q: 2(sqrt5-1)/6 - (5+sqrt5)/6 = (sqrt5-7)/6 against a_5 = -(1+sqrt5)/2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-12b",
+   "latex": "Variant of p075-12, not the ink: a_0 + a_5 q + a_10 q^2 + ... = -((sqrt5-1)/6) A(q) + (5+sqrt5)/6 - ((5+sqrt5)/6)(chi_0(q) - 1)",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The combination that does hold (equivalent to p080-06 together with chi_0 = 2 + 3 phi - A, which was also checked to 60 terms in the scratch run). 30 coefficients of the rational part and 30 of the sqrt5 part. Evidence, not a proof. Second reader: check is not vacuous; this is a variant supplied by the first reader, not a statement of the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-13",
+   "latex": "-2A[?] + (sqrt5+1)/2 B = A + (sqrt5-1)/2 B ;   (3+sqrt5)/6 B = A",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Algebra for the multipliers. As read, the first line gives B = 3A, not the second line, so a sign or a factor of the first line is misread; the value (3+sqrt5)/6 is the multiplier used in p075-14.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-14",
+   "latex": "(3+sqrt5)/6 . (1 - q - q^4 ...)/((1-q^2)^2 (1-q^3)^2 ...) + (sqrt5/3) { 1 + 2q + 2q^2 + 3q^3 + 3q^4 ... }   [Reading: ((3+sqrt5)/6) D(q) + (sqrt5/3) chi_1(q),   chi_1(q) = sum_{n>=0} q^n/((1-q^{n+1})...(1-q^{2n+1}))]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No equality is written; tested as the 3 (mod 5) component a_3 + a_8 q + a_13 q^2 + ... of F (page 80 leaves the right side of that component blank; page 74 gives it as (sqrt5+1)/2 D + sqrt5{...}). The brace is chi_1(q), the series written on page 74 divided by q. Agreement on 30 coefficients of the rational part and 30 of the sqrt5 part (F computed to q^154). Together with p074-12b this is equivalent to chi_1(q) = D(q) + 3 psi(q)/q, i.e. Ramanujan obtains here a relation of the type of the mock theta conjectures (identification from memory, not checked against the literature). Evidence, not a proof. Context (pages 74-80): F(q) = sum_{n>=0} q^{n^2}/prod_{k=1..n}(1 + ((sqrt5+1)/2) q^k + q^{2k}) = sum a_n q^n (page 80); A = (q^5;q^5)G^2/H, D = (q^5;q^5)H^2/G with G, H the Rogers-Ramanujan products. Second reader: ink re-read (clear). The check tests the written expression against the component a_{5m+3} of F; that left side is not on this page (page 80 has 'a_3 + a_8 q + a_13 q^2 + =' followed by a blank), so the equality is an attribution, well supported by 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p075-15",
+   "latex": "1 + 3((sqrt5+1)/2) q [x struck] - 3.(3+sqrt5)/2 q^2 + (sqrt5+2)[q^3] ;   [struck block:] 1 + 2q + 2q^2 + q^3 + 3.(sqrt5+1)/2 (q + q^2 + q^3) - 3.(3+sqrt5)/2 (q^2) + (sqrt5+2) q^3 ;   1 + (7+3sqrt5)/2 q - q^2[?] + (9+5sqrt5)/2 q^3[?]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Scratch expansion. The coefficients 3g, 3g^2 = 3(3+sqrt5)/2 and g^3 = sqrt5 + 2 are those of the cube of 1 + g q with g = (sqrt5+1)/2 (g^2 = (3+sqrt5)/2 and g^3 = 2 + sqrt5 hold exactly), and 2 + 3g = (7+3sqrt5)/2. The block is struck through by Ramanujan.",
+   "second_reader": "agree"
+  }
+ ]
+}

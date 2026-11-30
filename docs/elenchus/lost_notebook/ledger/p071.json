@@ -1,0 +1,309 @@
+{
+ "page": 71,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-107.jpg",
+ "topic": "Top: arithmetic with squares and three trial quotients to the modulus 11. Middle: trial series sum q^n (q;q)_n/(-q;q)_n^2 and a Lambert series, expanded long-hand, with an unfinished equality between them. Lower right, upside down: the list 0,1,2,3,4,6 of quotients to the modulus 7 with integers 1,1,2,3,5,4, the 7-dissection of the crank generating function (of sum p(n) q^n modulo 7).",
+ "entries": [
+  {
+   "id": "p071-01",
+   "latex": "9^2 + 7^2 - 3^2          [struck: 7^2 ...]  5^2 + 3^2 - 1^2 ; 9^2 + 3^2 - 7^2 [struck]                         1 ; 7^2 + 1^2 - ... [struck] ; 130 ; 81 106 ; 25 ; 90 [struck] 82 ; 49 74      58 [struck] 50 ; 9 ; 5^2 + 3^2",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Arithmetic with the squares (11-2a)^2 = 81, 49, 25, 9, 1 that give the leading exponents of the quotients of page 70: 81+49 = 130, 81+25 = 106, 81+1 = 82, 49+25 = 74, 49+1 = 50 (the sums written are right). Not a power series statement; not checked by the validator.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-02",
+   "latex": "- 4/8 [struck]            - 3/8             - ?/8 [struck] ; (4,7)(11) / ((1,10)(2,9))     (2,9)(11) / ((1,10)(5,6))     (5,6)(11) / ((3,8) [?] (4,7)) ; = 11/8 + 11/8 [?] [struck]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Three quotients in the notation of page 70 with a fraction above each (their leading exponents [?]). None of the three occurs among the ten terms of page 70, so they are trial terms. The first denominator pair of the third quotient is blotted ((3,8) or (2,9) [?]). Not checked: nothing is equated to them.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-03",
+   "latex": "q/(1+q)^2  -  q^3 (1-q) / ((1+q)^2 (1+q^2)^2)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Two terms of a series, nothing equated; the exponent 2 on the first denominator is overwritten. Not checked: general term not determined by two terms (trial computation of sum (-1)^(n-1) q^(2n-1) (q;q)_(n-1)/(-q;q)_n^2 gives q - 2q^2 + 2q^3 - q^4 + 3q^5 - ..., which matches p071-08 only to q^4).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-04",
+   "latex": "1 + q (1-q)/(1+q)^2 + q^2 (1-q)(1-q^2) / ((1+q)^2 (1+q^2)^2) + ...",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "A series, nothing equated on this line (see p071-12). Computed expansion of the reading: 1 + q - 2q^2 + 3q^3 - 7q^4 + 11q^5 - 13q^6 + ..., which agrees with the coefficients the writer obtains in p071-05 (q - 2q^2 + 3q^3 - 7q^4). Not checked: no second side.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-05",
+   "latex": "1 + q - 2q^2 + 3 [?] q^3 [struck] ; q - 3q^2 + 5q^3 - 7q^4 ; q^2 - 3q^3 + 2 [?] q^4 ; q^3 - 3 [?] q^4 ... ; (1 - q + q^2 -) ... q^4 [?] ; q - 2q^2 + 3q^3 - 7 [overwritten] q^4",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Long-hand expansion of p071-04 term by term: q(1-q)/(1+q)^2 = q - 3q^2 + 5q^3 - 7q^4 + ... (right), then the next terms, and the column sum q - 2q^2 + 3q^3 - 7q^4, which equals the computed expansion of p071-04 minus 1 up to q^4. Intermediate expansion; nothing is equated to it. Not checked: not an identity.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-06",
+   "latex": "1 - (1-q)/(1+q)^2 [?] + q . (1-q)(1-q^2) / (...) [denominator a scrawl] ; - q^3 . (1-q) [?] ...",
+   "legibility": "illegible",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "A second series at the right of p071-05, joined to p071-04 by a dotted line; denominators not legible. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-07",
+   "latex": "3q - 5q^2 + 7q^3 - 9q^4 + 11q^5 [+ 13 q^6 struck] ; + q - 3q^2 + 2q^3 + 2q^4 - q^5 - 5q^6 ; - q^3 + 3q^4 - 2q^5 + q^6 [?] ;                         + q^6",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Intermediate expansion; nothing is equated to it. Not checked: not an identity. (3q - 5q^2 + 7q^3 - ... is the expansion of q(3+q)/(1+q)^2 [hand check], a variant of the first term of p071-04.)",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-08",
+   "latex": "q/(1+q) - q^2/(1+q^2) ; + q^3/(1+q^3) - q^4/(1+q^4) ; + q^5/(...) ; 4 { q - 2q^2 + 2q^3 - q^4 + 2q^5 ;                     - 4q^6 ;                     + 2q^7",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "A Lambert series and the beginning of its expansion inside a brace with prefactor 4. Computed: sum_{n>=1} (-1)^(n-1) q^n/(1+q^n) = q - 2q^2 + 2q^3 - q^4 + 2q^5 - 4q^6 + 2q^7 + 0q^8 + 3q^9 - ..., so the seven written coefficients are right. Not checked by the validator: the written right side is a truncated expansion, not a closed form.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-09",
+   "latex": "1 - 3 + 5 - 7 + 9 ; 1 + 0 - 3 + 0 + 8 [?] ; 9 - 15 + 5 ; - 11 + 21 - 15 ; 13 - 27 + 25 - 7 ; 1 - 3 + 4 [?] + 2 - 1 ; - 3 + 9 ; - 7",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Columns of bare coefficients used in the expansions p071-05 and p071-07. Scratch work, no statement.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-10",
+   "latex": "q . (1-q)/(1+q) + q^4 . (1-q^2)/(1+q^2)   [crossed by a long curve] ; q - 3q^2 + 4q^3 ; - 4q^4 + 8 [?] q^5 - ; + 15 ; - 4 [?] ; - 8 ; - 3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Another trial series and the start of its expansion; coefficients overwritten. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-11",
+   "latex": "4 ( 1/(1+q) - q [?]/(1+q^2) + 1/(1+q^3) ...   [struck]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Struck line. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-12",
+   "latex": "4 [overwritten, perhaps struck] ( 1/2 - q/(1+q) + q^2/(1+q^2) - q^3/(1+q^3) ) ; = 1 + q (1-q)/(1+q)^2 +",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "The only line of the page with an equality sign between two series, but it is unfinished (the right side stops after one term and \"+\") and the prefactor is overwritten. As it stands it is false: 4(1/2 - q/(1+q) + ...) = 2 - 4q + 8q^2 - ..., and with prefactor 2 it is 1 - 2q + 4q^2 - ..., while the series of p071-04 is 1 + q - 2q^2 + ... (computed). It reads as a trial that the writer abandoned. Recorded NOT_CHECKED rather than MISMATCH because the left prefactor and the continuation of the right side are not determined by the ink.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-13",
+   "latex": "+ 1 - 5q + 10q^2 - 11q^3 + 11q^4",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Quotient of the long division p071-14 [?]. Intermediate expansion; nothing is equated to it. Not checked: not an identity.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-14",
+   "latex": "(1 - 4q + 4q^2 + 4q^4) / (1 + q - 2q^2 - 4 [?] q^3)   [crossed by one oblique stroke]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "A quotient of two truncated series. The numerator is the beginning of phi(-q)^2 = 1 - 4q + 4q^2 + 4q^4 - 8q^5 + ... (phi(q) = sum q^(n^2)); the denominator begins like the series of p071-04 (1 + q - 2q^2 + 3q^3 - ...), the last coefficient being overwritten. Not checked: truncated polynomials, nothing equated.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-15",
+   "latex": "q . (1-q)/(1+q)^2 - q^3 + 3q^4 - 3 [?] q^5",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Intermediate expansion; nothing is equated to it. Not checked: not an identity.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-16",
+   "latex": "- q^3 . (1-q)(1-q^2)^2 / ((1+q)^2 (1+q^2)^2)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "A single term; the square on (1-q^2) is clear, unlike the corresponding term of p071-04. Nothing equated. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-17",
+   "latex": "(upside down, right of the middle) ; 1 + q - 3q^2 + 5q^3 ;      + q^2 - 3q^3 ;            + q^3 ; (upside down, foot) ; 1 + 2q^2 [?] + q^3 + q^4 + 2q^5 [struck] ; q + q^3 + q^4 + q^5",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Short expansions written with the page reversed, and two rows at the foot. Intermediate expansion; nothing is equated to it. Not checked: not an identity. Second reader (corrected): the two rows given as '(right way up, foot left)' were the same ink as the two '(upside down, foot)' rows, read a second time in the other direction; the duplicate is removed. The rows are upside down like the modulus-7 list beside them.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p071-18",
+   "latex": "(upside down)  0.   [a first numerator struck out; under it, crossed by the strokes: (3 [?], 4) (7) [?]; a struck (2,5) beside it] / ((1,6)(2,5))        1",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "First entry of a list numbered 0, 1, 2, 3, 4, 6 (no 5), written upside down in the lower right: the modulus-7 analogue of the list of page 70. The numerator is scribbled over and cannot be read; the denominator (1,6)(2,5) and the label 1 are clear. Not checked as written. See p071-18c, p071-18d for the numerator that the computation requires. Second reader (corrected): at eight-fold enlargement the numerator is not wholly illegible. Above is a first attempt, struck by two long strokes; below it, touching the fraction bar, stand a pair '( . , 4)' whose first digit is 2 or 3, and '(7)'. A pair ending in 4 can only be (3,4) in this notation, so the ink allows (3,4)(7), which is the numerator the computation requires (p071-18c).",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p071-18c",
+   "latex": "0.   [(3,4)(7)] / ((1,6)(2,5))     [numerator read by the second reader as (3 [?], 4)(7) [?] under the strokes; first obtained by computation]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written. Identification (by computation; the theorem from memory, not checked against the literature: the 7-dissection of the crank generating function): with z a primitive 7th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 0 mod 7 is 1 times this quotient, with (7) = (q^7;q^7)_inf and (a,7-a) = (q^a;q^7)_inf (q^(7-a);q^7)_inf as on manuscript page 70. The check tests the integer combination sum_k 2^(k-1) (M(k,7,7n+0) - M(0,7,7n+0)) of crank counts against the quotient times its first coefficient (fitted, so the first coefficient agrees by construction). The numerator (3,4)(7) is NOT a reading: it was obtained by factoring the computed residue-0 component as an infinite product, the ink being struck out. What the agreement supports is the legible denominator (1,6)(2,5). Second reader (corrected): the numerator is partly legible, see p071-18; the ink allows (3,4)(7). Tried and rejected by computation: numerators (7), (2,5)(7), (1,6)(7) agree with the residue-0 crank component on 3, 2, 1 coefficients only. Each of the three D_k was also tested separately against c_k times the quotient: 60 coefficients each.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p071-18d",
+   "latex": "[integer beside entry 0]   1     [with the supplied numerator (3,4)(7)]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 1 written beside the quotient (p(0) mod 7). Check: sum_n p(7n+0) q^n = 1 * quotient (mod 7), both sides reduced to residues 0..6. Numerator supplied by computation, see p071-18c. Second reader (corrected): numerator partly legible, see p071-18 and p071-18c.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p071-19a",
+   "latex": "(upside down)  1.   (7) / (1,6)        1",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written. Identification (by computation; the theorem from memory, not checked against the literature: the 7-dissection of the crank generating function): with z a primitive 7th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 1 mod 7 is (z + 1/z - 1) times this quotient, with (7) = (q^7;q^7)_inf and (a,7-a) = (q^a;q^7)_inf (q^(7-a);q^7)_inf as on manuscript page 70. The check tests the integer combination sum_k 2^(k-1) (M(k,7,7n+1) - M(0,7,7n+1)) of crank counts against the quotient times its first coefficient (fitted, so the first coefficient agrees by construction). 60 coefficients agree. Second reader (agree): glyphs re-read on a crop; each of the three D_k separately equals c_k times the quotient to 60 coefficients; the residue-5 component (no entry 5 on the page) is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-19b",
+   "latex": "[integer beside entry 1]   1",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 1 written beside the quotient (p(1) mod 7). Check: sum_n p(7n+1) q^n = 1 * quotient (mod 7), both sides reduced to residues 0..6. 60 coefficients agree.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-20a",
+   "latex": "(upside down)  2.   (2,5)(7) / ((1,6)(3,4))        2",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written. Identification (by computation; the theorem from memory, not checked against the literature: the 7-dissection of the crank generating function): with z a primitive 7th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 2 mod 7 is (z^2 + 1/z^2) times this quotient, with (7) = (q^7;q^7)_inf and (a,7-a) = (q^a;q^7)_inf (q^(7-a);q^7)_inf as on manuscript page 70. The check tests the integer combination sum_k 2^(k-1) (M(k,7,7n+2) - M(0,7,7n+2)) of crank counts against the quotient times its first coefficient (fitted, so the first coefficient agrees by construction). 60 coefficients agree. Second reader (agree): glyphs re-read on a crop; each of the three D_k separately equals c_k times the quotient to 60 coefficients; the residue-5 component (no entry 5 on the page) is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-20b",
+   "latex": "[integer beside entry 2]   2",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 2 written beside the quotient (p(2) mod 7). Check: sum_n p(7n+2) q^n = 2 * quotient (mod 7), both sides reduced to residues 0..6. 60 coefficients agree.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-21a",
+   "latex": "(upside down)  3.   (7) / (2,5)        3",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written. Identification (by computation; the theorem from memory, not checked against the literature: the 7-dissection of the crank generating function): with z a primitive 7th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 3 mod 7 is (z^3 + 1/z^3 + 1) times this quotient, with (7) = (q^7;q^7)_inf and (a,7-a) = (q^a;q^7)_inf (q^(7-a);q^7)_inf as on manuscript page 70. The check tests the integer combination sum_k 2^(k-1) (M(k,7,7n+3) - M(0,7,7n+3)) of crank counts against the quotient times its first coefficient (fitted, so the first coefficient agrees by construction). 60 coefficients agree. Second reader (agree): glyphs re-read on a crop; each of the three D_k separately equals c_k times the quotient to 60 coefficients; the residue-5 component (no entry 5 on the page) is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-21b",
+   "latex": "[integer beside entry 3]   3",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 3 written beside the quotient (p(3) mod 7). Check: sum_n p(7n+3) q^n = 3 * quotient (mod 7), both sides reduced to residues 0..6. 60 coefficients agree.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-22a",
+   "latex": "(upside down)  4.   (7) / (3,4)        5",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written. Identification (by computation; the theorem from memory, not checked against the literature: the 7-dissection of the crank generating function): with z a primitive 7th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 4 mod 7 is -(z + 1/z) times this quotient, with (7) = (q^7;q^7)_inf and (a,7-a) = (q^a;q^7)_inf (q^(7-a);q^7)_inf as on manuscript page 70. The check tests the integer combination sum_k 2^(k-1) (M(k,7,7n+4) - M(0,7,7n+4)) of crank counts against the quotient times its first coefficient (fitted, so the first coefficient agrees by construction). 60 coefficients agree. Second reader (agree): glyphs re-read on a crop; each of the three D_k separately equals c_k times the quotient to 60 coefficients; the residue-5 component (no entry 5 on the page) is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-22b",
+   "latex": "[integer beside entry 4]   5",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 5 written beside the quotient (p(4) mod 7). Check: sum_n p(7n+4) q^n = 5 * quotient (mod 7), both sides reduced to residues 0..6. 60 coefficients agree.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-23a",
+   "latex": "(upside down)  6.   (1,6) / ((3,4)(2,5))        4",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 7,
+   "note": "No left-hand side is written. Identification (by computation; the theorem from memory, not checked against the literature: the 7-dissection of the crank generating function): with z a primitive 7th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 6 mod 7 is (z + 1/z + z^3 + 1/z^3) times this quotient, with (7) = (q^7;q^7)_inf and (a,7-a) = (q^a;q^7)_inf (q^(7-a);q^7)_inf as on manuscript page 70. The check tests the integer combination sum_k 2^(k-1) (M(k,7,7n+6) - M(0,7,7n+6)) of crank counts against the quotient times its first coefficient (fitted, so the first coefficient agrees by construction). As written, without a factor (7) in the numerator, the check FAILS at the coefficient of q^7 (agreement on 7 coefficients only). All the other entries of the list carry (7); with (7) supplied the entry agrees to 60 coefficients (p071-23c). I enlarged the entry: there is no (7) in the ink, and the entry number 6 is written over another digit. So the page is wrong here by the omitted factor (a slip of the pen), not the reading. Second reader (agree): re-read at three-fold enlargement, no (7) in the ink of entry 6, while entries 1 to 4 show it clearly. Tested separately: D_1 and D_3 fail at q^7 without (7) and agree to 60 coefficients with it; D_2 is zero on both sides. The mismatch stands as a slip of the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-23b",
+   "latex": "[integer beside entry 6]   4     [entry as written, without (7)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 7,
+   "note": "The integer 4 written beside the quotient (p(6) mod 7). Check: sum_n p(7n+6) q^n = 4 * quotient (mod 7), both sides reduced to residues 0..6. With the quotient as written (no factor (7)) the congruence fails at q^7 (7 coefficients agree). With (7) supplied it holds, see p071-23d. Second reader (agree): mismatch stands, see p071-23a.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-23c",
+   "latex": "6.   (1,6) [(7)] / ((3,4)(2,5))        4     [factor (7) supplied, not in the ink]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written. Identification (by computation; the theorem from memory, not checked against the literature: the 7-dissection of the crank generating function): with z a primitive 7th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 6 mod 7 is (z + 1/z + z^3 + 1/z^3) times this quotient, with (7) = (q^7;q^7)_inf and (a,7-a) = (q^a;q^7)_inf (q^(7-a);q^7)_inf as on manuscript page 70. The check tests the integer combination sum_k 2^(k-1) (M(k,7,7n+6) - M(0,7,7n+6)) of crank counts against the quotient times its first coefficient (fitted, so the first coefficient agrees by construction). Entry 6 with the factor (7) that every other entry of the list has; supplied, not read. 60 coefficients agree. Second reader (agree): a supplied-factor variant, correctly labelled as not in the ink.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p071-23d",
+   "latex": "[integer beside entry 6]   4     [factor (7) supplied]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 4 written beside the quotient (p(6) mod 7). Check: sum_n p(7n+6) q^n = 4 * quotient (mod 7), both sides reduced to residues 0..6. With the factor (7) supplied. 60 coefficients agree.",
+   "second_reader": "agree"
+  }
+ ]
+}

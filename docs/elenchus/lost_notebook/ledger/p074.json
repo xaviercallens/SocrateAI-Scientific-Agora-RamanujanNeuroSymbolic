@@ -1,0 +1,125 @@
+{
+ "page": 74,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-110.jpg",
+ "topic": "Working towards the 5-dissection of F(q) = sum q^{n^2}/prod(1 + ((sqrt5+1)/2) q^k + q^{2k}) (rank-type series at a fifth root of unity): the series itself, a Lambert-type series with sqrt5, the fifth-order mock theta series q*chi_1(q) with its expansion, the component (sqrt5+1)/2 * D + sqrt5{...}; sign tallies and arithmetic of fractions.",
+ "entries": [
+  {
+   "id": "p074-01",
+   "latex": "(top left, tallies of signs) -2 ;  -1 +1 ;  1+1-1-1-1 ;  + - ;  1-1+1+1 ;  1-1 ;   1+1-1 [struck] ;  x ;  1+1-1+1+1+1 [struck] ;  1+1-1 ;  2+1 ;  27[?]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Tallies of +1/-1 (coefficients collected by hand), several rows struck. Scratch.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p074-02",
+   "latex": "(upper right, sideways) 1+1-1-1+1 ;  1-1+1+1 ;  1+2-1-1-1+1 [struck] ;  1+1-1-1-1+1 [struck] ;  2+1-1 ;  2+1-1+1+1 [struck] ;  1+1-1+1+1 ;  2+1-1+1+1 ;  1+2-1-1 ;  -1 [struck] ;  1+1-1-1 ...",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "More sign tallies, about half struck. Scratch.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p074-03",
+   "latex": "q(1-q^25)(1-q^50) ... {1 + q/(1 + q.(sqrt5+1)/2 + q^2) + ...}   [Reading: q (q^25;q^25)_inf * sum_{n>=0} q^{n^2}/prod_{k=1..n}(1 + ((sqrt5+1)/2) q^k + q^{2k})   (general term taken from page 80)]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Expression only (no equality). The brace is the series F(q) of page 80; the second fraction and what follows the brace are written sideways and run into the sign tallies. Context (pages 74-80): F(q) = sum_{n>=0} q^{n^2}/prod_{k=1..n}(1 + ((sqrt5+1)/2) q^k + q^{2k}) = sum a_n q^n (page 80); A = (q^5;q^5)G^2/H, D = (q^5;q^5)H^2/G with G, H the Rogers-Ramanujan products.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p074-04",
+   "latex": "q/(1 + q.(sqrt5-1)/2 + q^2) - q^2/(1 + q^2.(sqrt5-1)/2 + q^4) - q^3/... ;   q + q^2 - q^3.(sqrt5+1)/2 + q^5[?].(sqrt5+1)/2 - [q^4 struck] - q^6[?].(sqrt5-1)/2 ;   [struck sign] (5+sqrt5)/2 q^2 [-/+ overwritten] sqrt5 q^3[?] [-/+ overwritten] (5+sqrt5)/2 q^6",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "A Lambert-type series with denominators 1 + q^n(sqrt5-1)/2 + q^2n and two lines of its expansion; the signs of the later terms are overwritten and several exponents are doubtful. Not reconstructed (no general term can be read off), so no check. Second reader: re-read on an enlarged crop, same reading. Tried (exact, Q(sqrt5)): sum e_n q^n/(1 + c q^n + q^2n) with c = (sqrt5-1)/2 and c = (sqrt5+1)/2 and the sign patterns (n/5), (+,-,-,-,...), alternating: every one has a non-integer coefficient of q^2 (-(1+sqrt5)/2 or -(3+sqrt5)/2), none gives the written 'q + q^2 - ...'. So the second line is not the expansion of the first under these readings; still not reconstructed.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p074-05",
+   "latex": "-1 + (sqrt5+1)/2 + 1 [first and last struck] ;   1 - (sqrt5+1)/2 + (sqrt5+1)/2 ;   (1 - q^5 - q^10 ...",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Scratch arithmetic in sqrt5 and the beginning of a bracket. No statement.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p074-06",
+   "latex": "q/(1-q) + q^2/((1-q^2)(1-q^3)) + q^3/((1-q^3)(1-q^4)(1-q^5)) [+ ...]     q + 2q^2 + 2q^3 + 3q^4 + 3q^5 + 4q^6   [Reading: sum_{n>=1} q^n / ((1-q^n)(1-q^{n+1})...(1-q^{2n-1})) = q * chi_1(q)]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "The series and, on the next line, its expansion (no equality sign; the last coefficient is overwritten, 4 over 3). This is q*chi_1(q), chi_1 the fifth-order mock theta function (identification from memory, not checked against the literature). Computed exactly: sum_{n>=1} q^n/((1-q^n)...(1-q^{2n-1})) = q + 2q^2 + 2q^3 + 3q^4 + 3q^5 + 4q^6 + 4q^7 + 6q^8 + ..., so all six written coefficients are right. Status NOT_CHECKED because the page gives a finite expansion, which cannot agree to 60 terms.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p074-07",
+   "latex": "q.(1+q)/(1-q) + q^4 + q^5 + q^6 [struck, last term left] ;   q/(1-q) + q^2/(1-q^2) + q^3/(1-q^3) [struck]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Two struck trial expressions. No statement.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p074-08",
+   "latex": "1/(5.pi/4)[?] - ... pi/4[?] ;   14/pi x 4/6 . pi/14[?] ;   242/588 ;  10/22 ;  251/588[?] ;  4.0 ;  .4 ;  29.0/20.[?]",
+   "legibility": "illegible",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Small arithmetic with fractions, partly sideways and struck; the glyphs read as pi may be the digit 7 followed by a stroke. Too uncertain to check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p074-09",
+   "latex": "(sideways) 9/40 + 5/12 - 1/20 ;   (21+50)/120 ;   71/120",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Arithmetic of fractions, not a power series statement. It is right: 27/120 + 50/120 - 6/120 = 71/120 (exact rational arithmetic).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p074-10",
+   "latex": "(sideways) 5/24 - 9/40 ;   25/120 [- 27/120] ;   -1/60",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Arithmetic of fractions; right: 25/120 - 27/120 = -1/60. The second numerator is hidden by a curved stroke.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p074-11",
+   "latex": "(sideways) [9/40 struck] + 5/12 - [9/20 struck] ;   17/40 ;   50 ;   -4/120",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Struck arithmetic; the relation between the three results is not clear. Second reader: the last value is -4/120 without doubt: with 9/40 struck, 5/12 - 9/20 = 50/120 - 54/120 = -4/120 (exact). The '50' is the numerator of 5/12 over 120. 17/40 remains unexplained.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p074-12",
+   "latex": "(sideways) (sqrt5+1)/2 . (1 - q - q^4 ...)/((1-q^2)^2 (1-q^3)^2 ...) + sqrt5 { q + q^3/(1-q[?]) + q^9[?]/((1-q)(1-q^[?]) ...   [Reading: ((sqrt5+1)/2) * D(q) + sqrt5 * { ... }   with D(q) = (q^5;q^5)_inf (q;q^5)_inf (q^4;q^5)_inf / ((q^2;q^5)_inf^2 (q^3;q^5)_inf^2)]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Expression only (no equality; it is the 3 (mod 5) component of F, see p074-12b). The first term is clear. Inside the brace the denominators are small and the third term runs into the arithmetic of entry 08: the third exponent looks like 4 (Ramanujan's 4) and could be 9. The literal reading q + q^3/(1-q) + q^4/((1-q)(1-q^2)...) has no evident general term, so it is not checked. Context (pages 74-80): F(q) = sum_{n>=0} q^{n^2}/prod_{k=1..n}(1 + ((sqrt5+1)/2) q^k + q^{2k}) = sum a_n q^n (page 80); A = (q^5;q^5)G^2/H, D = (q^5;q^5)H^2/G with G, H the Rogers-Ramanujan products. Second reader: on an enlarged crop the third exponent is a closed loop with a tail: 9 or 7, not Ramanujan's open 4; transcription changed to q^9[?]. The second denominator is 1-q (clear). Computed against psi(q)/q of p074-12b: q + q^3/(1-q) agrees with it through q^6; adding q^9/((1-q)(1-q^2)) fails at q^7, adding q^7/((1-q)(1-q^2)) (which would be q*sum q^{n^2+n}/(q;q)_n = q H(q)) fails at q^8, adding q^4/((1-q)(1-q^2)) fails at q^4. So no reading of the third term makes the written brace equal to psi(q)/q beyond q^7.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p074-12b",
+   "latex": "Completion of p074-12, NOT the literal ink: a_3 + a_8 q + a_13 q^2 + ... = ((sqrt5+1)/2) D(q) + sqrt5 * psi(q)/q,   psi(q) = -1 + sum_{n>=0} q^{5n^2}/((q^2;q^5)_{n+1} (q^3;q^5)_n)",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The brace of p074-12 replaced by psi(q)/q = q + q^3 + q^4 + q^5 + q^6 + 2q^7 + ... = q/(1-q^2) + q^4/((1-q^2)(1-q^3)(1-q^7)) + ... (the companion of the function phi(q) that Ramanujan defines on page 77). The first two written terms q + q^3/(1-q...) are compatible with it up to q^3 only if the denominator is 1-q^2; this is a reconstruction, labelled as such. Check: F computed to q^154, its coefficients a_{5m+3} (m < 30) compared with the right side in Q(sqrt5); rational and sqrt5 parts interleaved, 30 coefficients each. Evidence, not a proof. psi: identification from memory, not checked against the literature. Second reader: the check is sound and not vacuous (component a_{5m+3} of F against the closed form), but this entry is a reconstruction, not a statement of the page: it must not be counted as a verified transcription. The sentence above about the denominator is wrong: q + q^3/(1-q), as written, agrees with psi(q)/q through q^6, whereas q + q^3/(1-q^2) fails at q^4. See p074-12 for what the ink allows.",
+   "second_reader": "corrected"
+  }
+ ]
+}

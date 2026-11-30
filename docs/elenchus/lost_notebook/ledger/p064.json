@@ -1,0 +1,82 @@
+{
+ "page": 64,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-100.jpg",
+ "topic": "Scratch arithmetic (rows of integers with exponents, signed sums) and, written sideways, the quotient (1 - 2q^11 - q^22 + ...)/(1 - q^2 - q^9 + q^15 + ...) expanded to q^33.",
+ "entries": [
+  {
+   "id": "p064-01",
+   "latex": "21 19 18 17^2 16^2 15^4 14^4 13^7 ;   6 4 3 2 1 0^2 ;   7 5[?] 3 2 1 0 ;   15 11 10 9 8 7^3",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Rows of integers with raised figures, upper left. One figure of the third row is overwritten. Meaning not established (the raised figures look like multiplicities); not checked. Second reader (agree): in the first row the raised figures against 21, (20), 19, 18, 17, 16, 15, 14, 13 are 1, (0), 1, 1, 2, 2, 4, 4, 7 = p(k) - p(k-1) for k = 0..8, the number of partitions of k with no part 1 (arithmetic checked by hand from p = 1, 1, 2, 3, 5, 7, 11, 15, 22). An observation only; what the row is used for is not established.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p064-02",
+   "latex": "31 ;   32 [large] ;   6 3 0^2 ;   [struck] 6 3 0 ^3 ;   4 2 1 ;   [triangular array] 21 19 18 17 16 15^2 14 ^3 / 17 15 14 13 / 16 14 13 / 15 13 / 14     [faint dotted marks and a faint printed-looking trace at the right edge]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Upper right. Number rows and a triangular array of integers; not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p064-03",
+   "latex": "[struck] 8 - 7 + 6 - 5 + 4 + 1 ... 14 11 10 9 8 7 ;   [struck] -14 -13 -10 -9 -8 -7 ;   [struck] 13 + 12 + 9 + 8 + 7 ;   [struck] -12 -11 -8 -7 ;   11 + 10 + 7 ;   8 - 6 + 4 + 1 + 0^2  [struck: 15 10] ;   15 13 11 10 9 8 7 [partly struck] ;   1 + 0 ;   [struck] -13 -11 -9 -8 -7 ;   7 - 6 [struck: - 5 + 4^2] ;   [struck] 11 9 7 ;   8 7^2 ;   - 5 + 4^2 - 3^2 + 1^2 + 0 ;   8 . 7^2",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Signed sums of integers, most of them struck out; middle of the page. Read as far as the deletions allow; no statement to check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p064-04",
+   "latex": "202 224 246 268 [struck: 290] 301 323 345",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "A row of numbers written sideways beside the series (steps of 22, with 290 struck and the row continuing 301, 323, 345). Meaning not established; not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p064-05",
+   "latex": "1 - q - q^2 + q^5 + q^7",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Beginning of (q;q)_inf (the first q is retouched). Both sides cut at q^11: these five terms are all the terms below q^12.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p064-06",
+   "latex": "1 - 2q - q^2 + 2q^3 + q^4 + 2q^5 - 2q^6",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The square of the line above: (q;q)_inf^2 = 1 - 2q - q^2 + 2q^3 + q^4 + 2q^5 - 2q^6 + 0q^7 - ...; both sides cut at q^7. With q -> q^11 this is the numerator of p064-07 and of p063-02.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p064-07",
+   "latex": "( 1 - 2q^11 - q^22 + 2q^33 + q^44 + 2q^55 - 2q^66 ) / ( 1 - q^2 - q^9 + q^15 + q^29 - q^39 - q^60 )  [=]  1 + q^2 + q^4 + q^6 + q^8 + q^9 + q^10 + q^12 + q^13 + q^14 + q^15 + q^16 + q^17 + 2q^18 + q^19 + 2q^20 + q^21 + 2q^22 + q^23 + 2q^24 + q^25 + 3q^26 + 2q^27 + 3q^28 + 2q^29 + 3q^30 + 2q^31 + 3q^32 + 3q^33   [Reading: (q^11;q^11)_inf^2 / sum_{n in Z} (-1)^n q^{n(11n+7)/2}]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No '=' is written: the series stands under the quotient. Compared with (q^11;q^11)_inf^2/sum (-1)^n q^{n(11n+7)/2}: all 34 written coefficients (q^0..q^33) agree; both sides are cut at q^33 before the comparison. Two exponents are blotted (q^8, q^10) and the exponent of q^23 is written like '20'; the computed series fixes them. The denominator exponent 39 is retouched. Companion of p063-02: the component (q^11;q^11)_inf/((q^2;q^11)_inf (q^9;q^11)_inf) (identification from memory, not checked against the literature). Second reader (agree): on the turned crop the term after 2q^22 is inked 'q^20'; it stands at the q^23 place between 2q^22 and 2q^24 and the coefficient 1 is correct, so only the exponent is a slip of the pen.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p064-08",
+   "latex": "[lower left, written sideways the other way; most rows struck] 7-1-1 ; 4+4-1-1 ; 4+3-1 ; 5+3-1 ; 9-1-1 ; 4+3-1 ; 5+4-1-1 ; 6+4-1-1 ; 6+5-2-1 ; 5+4-1-1 ; 8+5-1-1-1 ; 7+6-2-1 ; 7+5-2-1",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Small signed sums, evidently the additions for the coefficients of a series by a recurrence, as on page 63 (which series was not established; the rows are too short to fix n). Not checked.",
+   "second_reader": "agree"
+  }
+ ]
+}

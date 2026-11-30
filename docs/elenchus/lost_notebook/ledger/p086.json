@@ -1,0 +1,108 @@
+{
+ "page": 86,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-122.jpg",
+ "topic": "Tables of small integers: three rows of coefficients (0..23) of three slowly growing q-series, the first written out as 1 + ... + 2q^8 + ... + 11q^23; rows of 0/1 digits; a list 8 11 14 18 20 21 23; a fraction sum; the same tables recopied below and in the margins",
+ "entries": [
+  {
+   "id": "p086-01",
+   "latex": "Row 1: 1 1 1 1 1 1 1 1 2 2 2 3 3 3 4 4 | 4 4 5 5 6 7 8 9 10 11      Row 2: 0 0 0 0 0 1 1 1 1 2 2 2 2 3[?] 3 4 | 3 4 4 5 6 7 7 9 9 11      Row 3: 0 0 1 0 1 1 1 1 1 1 2 2 3 3[?] 4 4 | 4 4 5 5 7 7 8 9 10 11      [Reading: coefficients of q^0..q^15, then, after a gap, of q^14..q^23 (the two blocks overlap in two columns)]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Three coefficient sequences; two faint digits near the right end of the first block. The series are not identified: I tried single eta-type products prod (q^r, q^{m-r}; q^m)^e with e in {-1,0,1} for m = 5,7,8,9,10,11,12,13 (no match), and the seventh-order mock theta functions do not fit row 1 (which is 1 for q^0..q^7). Left open after the time box. Second reader: the three rows were re-read on a crop (both blocks) with the same result, including the two faint 3s; series still not identified.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p086-02",
+   "latex": "[marks + and a crossed circle at the left]  0 0 1 0 0 1 0 1 1 0 , [struck: 0 1 0 1 1]      0 1 0 1 1 1 1 1 1 1 ,      1 1 1 1 1 1 1  ,",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Three rows of 0/1, apparently continued across the commas. Not identified.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p086-03",
+   "latex": "1 +  [gap]  + 2q^8 + 2q^9 + 2q^10 + 3q^11 + 3q^12 + 3q^13 + 4q^14 + 4q^15 + 5q^16 + 5q^17 + 6q^18 + 7q^19 + 8q^20 + 9q^21 + 10q^22 + 11q^23      [struck below: 1/(1 - q ..)]",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Internal consistency only: the sixteen written terms are exactly entries 8..23 of row 1 of p086-01 (two independent transcriptions of the same numbers agree; this also fixes how the two blocks of p086-01 overlap). It says nothing about what the series is. The coefficients 9 and 10 are overwritten.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p086-04",
+   "latex": "11/12[?] - 25[?]/88 ;  242 - 75 over 264 ;  167/264 ;  167/792 ;  18",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Arithmetic: 11/12 - 25/88 = (242 - 75)/264 = 167/264 holds exactly (checked with exact fractions), and 167/792 = (1/3)(167/264); this is how the two blotted numerators/denominators were resolved (the ink alone would also allow 11/72 and 18/88).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p086-05",
+   "latex": "[struck: 8 9 10]      8 11 14 [struck: 16[?]] 18 [struck: 19] 20 21 [struck: 22] 23      [struck: 1 4 7 10 ..]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Probably the parts k of a trial product prod 1/(1-q^k) for row 1: with parts {1,8,11,14,18,20,21} the number of partitions of n reproduces row 1 for n <= 21 (hand count) but gives 11, not 10, at n = 22. Recorded as an observation, not a statement of the page. Second reader: see p086-05b, the list (struck numbers included) is the set of exponents where row 1 increases.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p086-06",
+   "latex": "[lower copy, rows labelled 3, 1, 2 at the left] 3: 1 1 1 1 1 1 1 1 2 2 2 3 3 3      1: 0 0 0 0 0 1 1 1 1 2 2 2 2 [?]      2: 0 0 1 0 1 1 1 1 1 1 2 2 3 3      then  4 4 5 5 [struck] 6 7 8 9 10 11 / 3 4 4 5 [struck] 6 7 7 9 9 11 / 4 4 5 5 [struck] 7 7 8 9 10 11",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Recopy of p086-01 (agrees with it where both are legible); a diagonal stroke crosses the middle columns.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p086-07",
+   "latex": "0 0 1 0 0 1 0 1 1 0 0 1 0 1 0 1 1 1 1 1 1 1 1 , 1 1 1 1 1 1 2[?]      [next row] [struck 1] 2 1 2 2 2 2 3 2 3 3 3 3 3 3 3 4 4 4 4 4 4 5 5 5      [struck: 0 1 0 0 1 1 0 1 . 0 1 0]      1 1 1 1 2 1 2 2 1",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Long rows; counts of repeated digits uncertain by one or two. Not identified.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p086-08",
+   "latex": "[small two-column tally, lower left] 3 2 | 3 ;  0 0 | 4 0[?] ;  4 4 | 4 4 ;  5 5[struck] | 5 5 ;  5 5 | 6 6[struck] ;  7 7 | 7 7 ;  8 7 | 8 7 ;  9 9 | 10 9",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Small and overwritten.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p086-09",
+   "latex": "[left margin, sideways] 1 0 0 1 1 0 1 1 1 1 , 1 1 2 1 2 2 2 2 3 3 , / 3 4 4 4 5 5 5 6 7 7 , 8 8 9 10 10 11      0 1 0 0 1 0 0 1 1 1 , 1 1 1 2 1 2 3 2 2 3 , / 3 3 4 4 4 5 5 6 7 7 , 7 9 9 [?] 11 11",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Two further coefficient sequences (36 and about 35 terms, grouped in tens by commas). Not identified (same product search as for p086-01, no match).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p086-10",
+   "latex": "[right margin, sideways: four or five long rows of 0 and 1, e.g. '1 0 1 0 0 1 0 0 0 1 0 1 1 ...' and '1 0 0 1 0 0 0 0 ...', with 2s near one end]      [bottom right, struck: 0 0 1 0 0 1 0 ;  1 0 1 1 0 0 1 ..]",
+   "legibility": "illegible",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Rows run into each other and into deletions; no reliable digit-by-digit reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p086-05b",
+   "latex": "[Internal consistency of p086-05 with row 1 of p086-01] (1 - q)(row 1 as a polynomial of degree 23) = 1 + q^8 + q^11 + q^14 + q^16 + q^18 + q^19 + q^20 + q^21 + q^22 + q^23 (mod q^24)",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Added by the second reader. The ten numbers of the list p086-05, the struck ones 16, 19, 22 included, are exactly the places where row 1 of p086-01 increases by one (first differences of 1,1,1,1,1,1,1,1,2,2,2,3,3,3,4,4,5,5,6,7,8,9,10,11). Arithmetic between two transcriptions made independently by the first reader (the struck 16 carried a [?]). The struck entries are the ones that are sums of earlier ones (16 = 8+8, 19 = 8+11, 22 = 8+14 = 11+11), which fits the first reader's remark that Ramanujan was looking for the parts of a product; it does not identify the series.",
+   "second_reader": "added"
+  }
+ ]
+}

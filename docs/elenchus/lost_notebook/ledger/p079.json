@@ -1,0 +1,109 @@
+{
+ "page": 79,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-115.jpg",
+ "topic": "Numerical discovery of relations of mock-theta-conjecture type: the fifth-order series psi_0(q), f_0(q) and phi_0(-q) combined with phi(q) or phi(q^2) (phi as on page 77), expanded to about q^13, and trial divisions of the remainders by simple factors.",
+ "entries": [
+  {
+   "id": "p079-01",
+   "latex": "[1 +]  q + q^3(1+q) + q^6(1+q)(1+q^2) + ...  - { 1/(1-q^2) + q^10/((1-q^2)(1-q^8)) ... } = q - q^2 + q^3 + q^7 + q^9 - q^10 + q^11 - q^12 + 2q^13      (a sign like psi or u_1 above the first series; the leading '1 +' is added below a struck term)   [Reading: 1 + sum_{n>=0} q^{(n+1)(n+2)/2} (-q;q)_n - sum_{n>=0} q^{10n^2}/((q^2;q^10)_{n+1} (q^8;q^10)_n) = q - q^2 + q^3 + q^7 + ...]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "The first series is the fifth-order mock theta function psi_0(q), the brace is 1 + phi(q^2) with phi as defined on page 77 (identification from memory, not checked against the literature). Computed exactly: psi_0(q) - phi(q^2) = q - q^2 + q^3 + q^7 + q^9 - q^10 + q^11 - q^12 + 2q^13 - q^14 + 2q^15 + ...: all nine written terms agree (coefficients of q^4, q^5, q^6, q^8 are 0). NOT_CHECKED only because the right side is a finite expansion; the closed form is checked in p079-01b.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p079-01b",
+   "latex": "Closed form, not on the page: psi_0(q) - phi(q^2) = q (q^10;q^10)_inf H(q) H(q^2)/G(q)   [Reading: sum_{n>=0} q^{(n+1)(n+2)/2}(-q;q)_n - phi(q^2) = q (q^10;q^10)_inf / ((q^2;q^5)_inf (q^3;q^5)_inf (q^4;q^10)_inf (q^6;q^10)_inf) * (q;q^5)_inf (q^4;q^5)_inf]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The remainder that Ramanujan expands in p079-01 (and tries to divide by 1+q, (1-q^2)(1-q^8), ... in entries 03-04) is this product; it was found here by a small search over products of G(q), H(q), G(q^2), H(q^2) with (q^5;q^5) or (q^10;q^10), not read from the page. A relation of mock-theta-conjecture type (identification from memory, not checked against the literature). Agreement on 60 coefficients; evidence, not a proof. Second reader: check not vacuous; closed form supplied by the first reader, not a statement of the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p079-02",
+   "latex": "[1 - q + q^2 + q^6 + q^8 - q^9 struck] + q^10 - q^11 + 2q^12 ;   1 - [fraction bar]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "The expansion of entry 01 divided by q (partly struck); consistent with the computation. Finite expansion.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p079-03",
+   "latex": "(1 + q^3 + q^7 + q^8 [+ q^12])/(1+q) ;   [1 - q + q^3 - q^4 struck]/(1 - q ...) ;   (1 + q^3 + q^6 + q^7 + q^8)/(1+q) ;   [(1+q^2)/(1-q^2) (1-q^3)(1-q^7) struck] (1-q^8)[?] ;   [(1-q)/(1-q^2) struck]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Trial factorisations of the remainder of entry 01. Computed: (psi_0(q) - phi(q^2))(1+q)/q = 1 + q^3 + q^6 + q^7 + q^8 + q^12 + q^13 + ..., which is the third quotient as written. Scratch, no statement.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p079-04",
+   "latex": "[(1-q)(1-q^4)/((1-q^2)(1-q^3)) struck] ;   (1 - q + [q^5 struck] + q^6 [- 2q^9 struck])/((1-q^2)(1-q^8)) ;   [(1-q^5)(1-q ...) struck] + q^2 + [q^6] + 2q^7[?] + q^5 ;   (1 + q^3 + q^5 + q^6 + ...)/(1+q) [struck]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "More trial quotients, mostly struck. Scratch.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p079-05",
+   "latex": "2( 1/(1-q^2) + q^10/((1-q^2)(1-q^8)) ...) + { 1 + q/(1+q) + . } = 2 +  1 + q + q^2 + q^3 + 2q^4 + q^6 + q^7 + 2q^8 + q^9   [Reading: 2(1 + phi(q^2)) + sum_{n>=0} q^{n^2}/(-q;q)_n = 2 + (1 + q + q^2 + q^3 + 2q^4 + q^6 + ...)]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "The brace is the fifth-order mock theta function f_0(q) = sum q^{n^2}/(-q;q)_n (identification from memory, not checked against the literature). Computed exactly: f_0(q) + 2 phi(q^2) = 1 + q + q^2 + q^3 + 2q^4 + 0 q^5 + q^6 + q^7 + 2q^8 + q^9 + 2q^10 + ...: all written coefficients agree (a blot covers the sign before q^2; the computation gives +). Finite expansion; the closed form is checked in p079-05b.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p079-05b",
+   "latex": "Closed form, not on the page: f_0(q) + 2 phi(q^2) = (q^5;q^5)_inf (q^5;q^10)_inf / ((q;q^5)_inf (q^4;q^5)_inf)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The first mock theta conjecture for f_0 (identification from memory, not checked against the literature); the page has only the expansion of the left side and the trial quotient of entry 06. Agreement on 60 coefficients; evidence, not a proof. Second reader: check not vacuous; closed form supplied by the first reader, not a statement of the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p079-06",
+   "latex": "(1 [+ q^4 struck] - 2q^5 + q^6[?] [+ q^8 + q^9 struck])/((1-q)(1-q^4)(1-q^6))",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Trial quotient for the series of entry 05. Computed: (f_0(q) + 2phi(q^2))(1-q)(1-q^4)(1-q^6) = 1 - 2q^5 + q^9 + q^11 + ..., so 1 - 2q^5 is right and the q^6 term is not (it is one of the corrected terms). Scratch.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p079-07",
+   "latex": "(sideways) - 1 + 1 - q(1-q) + q^4(1-q)(1-q^3) - q^9 ... + [1 struck] 1/(1-q) + q^5/((1-q)(1-q^4)) [...] = [struck -1] 1 + 2q^2 + q^3 + 2q^4 + q^5 + 2q^6 + q^7 + 3q^8 + 2q^9   [Reading: -1 + sum_{n>=0} (-1)^n q^{n^2} (q;q^2)_n + sum_{n>=0} q^{5n^2}/((q;q^5)_{n+1}(q^4;q^5)_n) = 1 + 2q^2 + q^3 + ...]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "The first series is phi_0(-q) = sum (-1)^n q^{n^2}(q;q^2)_n (fifth order), the second 1 + phi(q) as on page 77 (identification from memory, not checked against the literature); the third factor 1-q^6 of the last denominator is not written. Computed exactly: phi_0(-q) + phi(q) = 1 + 2q^2 + q^3 + 2q^4 + q^5 + 2q^6 + q^7 + 3q^8 + 2q^9 + 4q^10 + ...: all written coefficients agree. Finite expansion; closed form in p079-07b. Second reader: the first series is written one term further than transcribed: after q^4(1-q)(1-q^3) the line ends with '- q^9' at the edge (the next term of sum (-1)^n q^{n^2}(q;q^2)_n); added to the text. No equality sign is visible before the expansion (a stroke before the leading 1 is struck).",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p079-07b",
+   "latex": "Closed form, not on the page: phi_0(-q) + phi(q) = (q^5;q^5)_inf G(q^2) H(q)/H(q^2)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Mock theta conjecture for phi_0 (identification from memory, not checked against the literature). Ramanujan's quotient in entry 08 gives its first factors 1/((1-q^2)(1-q^8)) = start of G(q^2). Agreement on 60 coefficients; evidence, not a proof. Second reader: check not vacuous; closed form supplied by the first reader, not a statement of the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p079-08",
+   "latex": "(sideways) (1 + q^2 + q^3 + q^9 ...)/((1-q^2)(1-q^8)) ;   [...]/((1-q)(1-q^2)(1-q^3)) [struck]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Trial quotient for the series of entry 07. Computed: (phi_0(-q) + phi(q))(1-q^2)(1-q^8) = 1 + q^2 + q^3 + q^9 + q^11 + ..., exactly as written. Scratch; no statement.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "page": 84,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-120.jpg",
+ "topic": "A few lines of scratch work at the top of an otherwise blank page: combinations of a_1, a_2, 4 sin^2, short q-series",
+ "entries": [
+  {
+   "id": "p084-01",
+   "latex": "[blotted and struck] a_3[?] + ... + a_2[?] + 1 + 2      [struck: a_2 + 1]",
+   "legibility": "illegible",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Ink blots; unreadable.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p084-02",
+   "latex": "[struck: -2 - a_2]      a_1 + 2      - a_1",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Fragments.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p084-03",
+   "latex": "[struck: a_4 + a_2 + 1 + a_1]      4 sin^2 (n pi / 7[?])",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "The denominator under n pi is blotted (5 or 7); page 85 has 8 sin^2(3n pi/7) cos(2n pi/7), which suggests 7. Second reader: on a 5x crop the blotted denominator looks more like 5 (or 8) than 7; undecidable from the ink, [?] kept. The argument from page 85 for 7 is context, not a reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p084-04",
+   "latex": "[struck: 1 + q + 2q^2 -]      1 + q/(1-q^2)[?] + q^5/ ____",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Unfinished; denominators partly struck.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p084-05",
+   "latex": "1 + 2q^2[?]         1 - a q + a^2 q^2",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Fragments.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p084-06",
+   "latex": "q + q^3 + q^4      + 1/a - (1/a) q[?]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Fragments (the last q is struck or blotted).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p084-07",
+   "latex": "1 - q - q^3",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Compare p082-02 (1 - q - q^3 + q^7 - q^8).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p084-08",
+   "latex": "[struck: 1 - q^2]      1 - q - q^2 - q^4 + q^11",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "The same polynomial is struck out on page 82 (p082-08).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p084-09",
+   "latex": "q / ((1-q^2)(1-q^3))",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Isolated fraction.",
+   "second_reader": "agree"
+  }
+ ]
+}

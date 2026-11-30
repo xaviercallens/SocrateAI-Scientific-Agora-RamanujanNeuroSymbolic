@@ -1,0 +1,187 @@
+{
+ "page": 60,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-096.jpg",
+ "topic": "Working sheet on fifth order mock theta functions: the series q/(1-q) + q^5/((1-q)(1-q^4)(1-q^6)) + ..., the series q/(1-q) + q^3/((1-q^2)(1-q^3)) + ..., the theta quotient (1 - q^2 - q^3 + ...)/((1-q)^2(1-q^4)^2...), their expansions, and trial rational expressions.",
+ "entries": [
+  {
+   "id": "p060-01",
+   "latex": "-2[?] ( q/(1-q) + q^{5 or 6}[?]/((1-q)(1-q^4)(1-q^6)) + ... q^{20}[?] )  =  2 + ( q/(1-q) + q^3/((1-q^2)(1-q^3)) + ... q^7[?]   [Reading: -2 sum_{n>=0}' q^{5n^2}/((q;q^5)_{n+1}(q^4;q^5)_n) = 2 + sum_{n>=0} q^{2n+1}/(q^{n+1};q)_{n+1}   (sum' = the n = 0 term taken as q/(1-q))]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "MISMATCH",
+   "agree_terms": 0,
+   "note": "First two lines. The exponent in the second term of each bracket is heavily overwritten (5 or 6 in the first line; 3 in the second), the leading '-2' is not certain, and neither bracket is closed by a general term. MISMATCH for the most literal reading -2 (Phi1 - 1) = 2 + X1 (the constant terms are 0 and 2). Also tried: exponents 1, 6, 21 in the first bracket (q Phi1) and 1, 3, 7 in the second (sum q^{n^2+n+1}/(q^{n+1};q)_{n+1}); no combination of these readings is an identity. The relation that does hold between these series and the quotient of line 3 is p060-03-id. Either the line is an abandoned trial or a prefactor is misread. Second reader (agree): re-read on enlarged crops; '-2(' and '= 2 + (' are what the ink shows. Recomputed (exact, 30 coefficients, rank of the coefficient matrix): among Phi1 - 1, q Phi1, X1, X2, S1, F0 and 1 the only linear relation is 3(Phi1 - 1) + 1 = S1 + X1 (p060-03-id); no relation involves the two brackets alone. The mismatch stands; the line may run on into line 3 (the theta quotient), which would make it a fragment of p060-03-id.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-02",
+   "latex": "31 [isolated number]   [deleted: q ++]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Stray number and a deleted fragment between lines 2 and 3; nothing to check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-03",
+   "latex": "(1 - q^2 - q^3 + ...)/((1-q)^2 (1-q^4)^2 ...)  +  q/(1-q) + q^3/((1-q^2)(1-q^3)) + ...   [Reading: (q^2,q^3,q^5;q^5)_inf/((q;q^5)_inf^2 (q^4;q^5)_inf^2) + sum_{n>=0} q^{2n+1}/(q^{n+1};q)_{n+1}]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "An expression without '='; not checked as written. The denominator is read (1-q)^2(1-q^4)^2, the exponents 2 being small. Its value is identified in p060-03-id.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-03-id",
+   "latex": "Identification (not written as an equation on the page): the expression p060-03 equals 1 + 3 ( q/(1-q) + q^5/((1-q)(1-q^4)(1-q^6)) + q^20/((1-q)(1-q^4)(1-q^6)(1-q^9)(1-q^11)) + ... ), the series in the first bracket of p060-01",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Agrees to 60 terms with the general terms of 'Reading' in p060-03 and p060-01. Since 1 + q/(1-q) + q^3/((1-q^2)(1-q^3)) + ... coincides to 60 terms with the fifth order mock theta function chi_0(q) = sum q^n/(q^{n+1};q)_n, the identification reads chi_0(q) = 2 + 3 Phi(q) - (theta quotient of p060-03), which has the shape of one of the 'mock theta conjectures' for the fifth order functions (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-04",
+   "latex": "1 + 2 + 1 + 1   [small sums written between the lines; further right, later: 3 + 3 - 2 ; 1 + 2 + 1 + 1 + 1 ; deleted 4 + 4 - 1 - 1 ; 6 + 3 - 2 - 1 ; deleted 1 + 1 + 1 + 1 ; 3 + 2 (deleted)]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Small additions used to obtain coefficients of the expansions (for instance 6 + 3 - 2 - 1 = 6). Arithmetic scratch; not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-05",
+   "latex": "1 + 2q + 2q^2 + q^3 + 2q^4 + 3q^5 + 4q^6 + 3q^7 + 3q^8 + 4q^9 + 6q^10 + 6q^11     [a second '3q^9' is written below the line, not deleted]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Expansion written under the quotient of p060-03. Compared with (q^2,q^3,q^5;q^5)_inf/((q;q^5)_inf^2 (q^4;q^5)_inf^2): the 12 written coefficients (q^0..q^11) agree; both sides are cut at q^11 before the comparison, so 'VERIFIED_TO_N' means these 12 coefficients, no more. The stray '3q^9' does not belong to this series (coefficient of q^9 is 4).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-06",
+   "latex": "1 + q - q^3  [above]   ( 1 - q^7 - q^8 + q (1 - q^2 - q^13) ) / ( 1 - q - q^4 + q^7 + q^13 )   (1 - q^5)(1 - q^10 [?] ...   [Reading: { f(-q^7,-q^8) + q f(-q^2,-q^13) } (q^5;q^5)_inf / f(-q,-q^4),  f(-q^a,-q^b) = sum_n (-1)^n q^{(a+b)n(n-1)/2 + an}]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "A second form of the quotient of p060-03, without '='; the product (1-q^5)(1-q^10).. to the right is partly deleted. '1 + q - q^3' above the numerator is simply its expansion. Not checked as written; see p060-06-id.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-06-id",
+   "latex": "Identification (not written as an equation on the page): { (1 - q^7 - q^8 + ...) + q (1 - q^2 - q^13 + ...) } (1-q^5)(1-q^10)... / (1 - q - q^4 + q^7 + q^13 - ...) = (1 - q^2 - q^3 + ...)/((1-q)^2(1-q^4)^2(1-q^6)^2...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Agrees to 60 terms, with the factor (q^5;q^5)_inf; without that factor the two sides agree only to q^4, and with (1-q^5)(1-q^10) alone to q^14. So the page's second form is the same function as the quotient of p060-03.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-07",
+   "latex": "[deleted] 1 + 2q",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Deleted beginning of an expansion; nothing to check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-08",
+   "latex": "q/(1-q) + q^5/((1-q)(1-q^4)(1-q^6))  ;   q/(1-q) ( 1 + q^4/((1-q^4)(1-q^6))  ;   1/(1-q^4)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The first two terms of the series of p060-01 and the same with q/(1-q) taken out (a curved line joins the two); '1/(1-q^4)' is a further fragment below. The check is the exact rational identity between the first two expressions.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-09",
+   "latex": "q + q^2 + 2q^3 + q^4 + 3q^5 + 2q^6 + 3q^7 + 3q^8 + 5q^9 + 3q^10 + 6q^11",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Written to the right of p060-08, but it is not the expansion of that series (which begins q + q^2 + q^3 + q^4 + 2q^5). The computation identifies it: these are the coefficients of q/(1-q) + q^3/((1-q^2)(1-q^3)) + q^5/((1-q^3)(1-q^4)(1-q^5)) + ... (second bracket of p060-01, general term sum q^{2n+1}/(q^{n+1};q)_{n+1}). Both sides cut at q^11: the 11 written coefficients agree.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-10",
+   "latex": "[deleted line] ... = 3(1 - q(1 - ...) + 3     [deleted, right] q^2/(1-q) + q^8/((1-q)(1-...",
+   "legibility": "illegible",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "A deleted line and a deleted fragment (the latter is the beginning of the series in the second bracket of p060-11). Not legible enough to state; not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-11",
+   "latex": "1/(1-q) + q^5/((1-q)(1-q^4)(1-q^6)) ... - ( 1 + q^2/(1-q) + q^8/((1-q)(1-q^3)) ...       [expansion, three lines below]  q + q^5 + q^6 + q^7 + q^9 + q^10 + q^11 + q^12   [Reading: sum_{n>=0} q^{5n^2}/((q;q^5)_{n+1}(q^4;q^5)_n) - sum_{n>=0} q^{2n^2}/(q;q^2)_n]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The numerator 1 of the first fraction is retouched (possibly q changed to 1). Read as the difference of two series and, below it, its expansion (the two are separated by deleted work, so the link is inferred). Both sides cut at q^12: the difference is q + q^5 + q^6 + q^7 + q^9 + q^10 + q^11 + q^12 exactly as written (no q^8 term). The second series is the fifth order mock theta function F_0(q) (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-12",
+   "latex": "[deleted] - q(1-q) + q^4 (1-q)(1-q^3) -",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Deleted fragment (curved deletion strokes run through it). Not checked. Second reader (agree): the curved strokes through this line also run down to the lines below, so they may be linking strokes rather than a deletion. The line is the beginning of phi_0(-q) - 1 = sum_{n>=1} (-1)^n q^{n^2}(q;q^2)_n and enters the expansion p060-13.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-13",
+   "latex": "1 + 2q^2 + q^3 + 2q^4 + 2q^6 + q^7  [below the line: + q^5 + 3q^8]   [Reading: sum_{n>=0} q^{5n^2}/((q;q^5)_{n+1}(q^4;q^5)_n) + sum_{n>=1} (-1)^n q^{n^2} (q;q^2)_n = 1 + 2q^2 + q^3 + 2q^4 + q^5 + 2q^6 + q^7 + 3q^8 + ...]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second reader (corrected; the first reader had 'series not identified'): the nine written coefficients (q^0..q^8: 1, 0, 2, 1, 2, 1, 2, 1, 3, the terms q^5 and 3q^8 being added under the line) are exactly those of 1/(1-q) + q^5/((1-q)(1-q^4)(1-q^6)) + ... - q(1-q) + q^4(1-q)(1-q^3) - ..., i.e. the first series of p060-11 followed by the line p060-12 that stands directly above this expansion (sum q^{5n^2}/((q;q^5)_{n+1}(q^4;q^5)_n) + sum_{n>=1} (-1)^n q^{n^2}(q;q^2)_n). Both sides cut at q^8: nine coefficients, no more. Found by a search over small integer combinations of the series of this page (all solutions are this same series, because of the relations of p060-03-id and chi_0 = 2F_0 - phi_0(-q)); that the expansion belongs to these two lines is inferred from the layout. It also agrees to q^7 with the trial expression p060-14, (1+q^2)(1+q^3)/(1-q^2) - q^5 - q^7, which gives 2q^8 against the written (and correct) 3q^8.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p060-14",
+   "latex": "(1+q^2)/(1-q^2) . (1+q^3) - q^5 = q^7 [the last sign may be '-']",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Trial rational expression for the series p060-13 (see the note there). Not a statement; not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-15",
+   "latex": "1 + q^4 + q^5 + q^6 + q^8 + q^9 + q^10 + q^11",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The series of p060-11 divided by q. Both sides cut at q^11: agrees with (sum q^{5n^2}/((q;q^5)_{n+1}(q^4;q^5)_n) - sum q^{2n^2}/(q;q^2)_n)/q.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-16",
+   "latex": "(1 + q^5 + [deleted q^6] q^15[?]) / ((1-q^4)(1-q^6))",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Trial rational form for the series p060-15: (1+q^5)/((1-q^4)(1-q^6)) reproduces that series up to q^13 and fails at q^14 (2 against 1). Not an identity; not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p060-17",
+   "latex": "[fractions at the foot] 1/20 + 5/12 - 27/40[?] (deleted) ; - 1/120[?] ; - 3/8 ; [deleted] 1/20 ... 5/12 ; 3/40[?] - 11/3?[?]",
+   "legibility": "illegible",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Small numerical fractions, several deleted, digits uncertain. No statement recoverable; not checked.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "page": 88,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-124.jpg",
+ "topic": "Continuation of the table of page 87: p(n) mod 2, 3, 5, 7, 11 for n = 51..100 (left) and n = 101..150 (right), under the heading 2 3 5 7 11",
+ "entries": [
+  {
+   "id": "p088-01",
+   "latex": "Heading 2 3 5 7 11; column 1 of the left table: p(n) mod 2 for n = 51..100 (see the table in pages/p088.md)",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Every legible cell against the exactly computed p(n) mod 2, illegible cells left out (46 of 50 legible, all agree). This column was transcribed with the computed table already available, so the reading is less independent than for page 87; cells where the ink alone did not decide were left out rather than filled in. The cell of n = 72 is overwritten (8 or 1) and that of n = 95 is an ambiguous stroke. Second reader: the left table (n = 51..100) was read again on three 2.4x crops and written down before any comparison; every cell I could read agrees both with the first reader's cell and with p(n) mod m.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p088-02",
+   "latex": "Column 2 (left table): p(n) mod 3 for n = 51..100",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "As p088-01: 49 of 50 legible, all agree. Second reader: the left table (n = 51..100) was read again on three 2.4x crops and written down before any comparison; every cell I could read agrees both with the first reader's cell and with p(n) mod m.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p088-03",
+   "latex": "Column 3 (left table): p(n) mod 5 for n = 51..100",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "As p088-01: 49 of 50 legible, all agree. The cell of n = 53 is written over a blot (reads 1). Second reader: the left table (n = 51..100) was read again on three 2.4x crops and written down before any comparison; every cell I could read agrees both with the first reader's cell and with p(n) mod m.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p088-04",
+   "latex": "Column 4 (left table): p(n) mod 7 for n = 51..100",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "As p088-01: 48 of 50 legible, all agree. Second reader: the left table (n = 51..100) was read again on three 2.4x crops and written down before any comparison; every cell I could read agrees both with the first reader's cell and with p(n) mod m.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p088-05",
+   "latex": "Column 5 (left table): p(n) mod 11 for n = 51..100",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "As p088-01: 39 of 50 legible, all agree. This column runs into the show-through of the right table, hence the larger number of cells left out. Second reader: independent re-reading as for p088-01. I could not read the cells of n = 71, 79, 97 that the first reader gives (7, 2, 8), and I read n = 96 as 0 (correct, left out by the first reader). One cell does not look right: n = 83, where the ink resembles 9 and the value is 0; it lies under the show-through of the right table and stays out of the check, so it is neither confirmed nor a proven slip.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p088-06",
+   "latex": "Right table: p(n) mod 2, 3, 5, 7, 11 for n = 101..150 (see pages/p088.md)",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "No check recorded as a verification, because the reading was not independent: under the show-through I could only confirm cells against the computed residues. 215 of 250 cells are positively compatible with p(n) mod m, none clearly contradicts it; the remaining cells are undecidable. One cell to re-read: n = 141, mod 7, where the ink looks more like 6 than the correct 5. Second reader: not re-read cell by cell (mirror-image show-through); NOT_CHECKED stands. For n = 141 the value of p(141) mod 7 is 5.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p088-07",
+   "latex": "[foot of the page] a scribbled word ('Estimate'[?]) and a flourish; three or four faint rows of digits (2 - 3 - 0 .., 0 0 - 0 ..) continuing below row 150; a faint pencil-like note 'N Add[?] ... 94'[?]",
+   "legibility": "illegible",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Not readable; partly show-through from the other side of the leaf.",
+   "second_reader": "agree"
+  }
+ ]
+}

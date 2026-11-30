@@ -1,0 +1,269 @@
+{
+ "page": 70,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-106.jpg",
+ "topic": "Ten terms q^(r/11) x (quotient of products to the modulus 11), r = 0,1,2,3,4,5,7,8(as 19),9,10, each with a small integer: the 11-dissection of the crank generating function at an 11th root of unity (equivalently, of sum p(n) q^n modulo 11). Scratch expansions in the left column, unrelated decimal arithmetic at the foot.",
+ "entries": [
+  {
+   "id": "p070-01",
+   "latex": "(1-q^11)(1-q^22) ... / ((1-q)(1-q^10) ...)  + q^(1/11) [numerator blank] / ((1-q)(1-q^2)(1-q^3) ...)   [the whole line struck by a wavy stroke] ;                                     1 - q^2",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "The first, abandoned line: the first term is written out as an infinite product, which fixes the meaning of the shorthand used below: (11)/(1,10) = (1-q^11)(1-q^22).../((1-q)(1-q^10)...). The second term is unfinished. Not checked (struck by the writer); the first fraction is checked as p070-02a.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-02a",
+   "latex": "(11) / (1,10)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written on the page. Identification (by computation; the theorem from memory, not checked against the literature: the 11-dissection of the crank generating function, F. Garvan 1988): with z a primitive 11th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 0 mod 11 is 1 times q^(0/11) times this quotient (q^(1/11) written for q). The check tests the integer combination sum_k 2^(k-1) (M(k,11,11n+0) - M(0,11,11n+0)) of crank counts against the quotient times its first coefficient: 60 coefficients agree, the first by construction (the constant is fitted), the other 59 not. Notation as fixed by the struck first line (p070-01): (11) = (q^11;q^11)_inf, (a,11-a) = (q^a;q^11)_inf (q^(11-a);q^11)_inf; if (a,b) meant the full theta function f(-q^a,-q^b) every term would lose a factor (11). This term stands at the top right and has no integer beside it; its coefficient is 1 = -(sum of z^k + 1/z^k). Second reader (agree): glyphs re-read on crops. The check is not vacuous (crank counts against the written quotient). Stronger test run by the second reader, outside the validator: each of the five series D_k(q) separately equals c_k times the quotient to 60 coefficients; the residue-6 component, for which the page has no term, is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-03a",
+   "latex": "+ q^(1/11) (5,6)(11) / ((2,9)(3,8))        1",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written on the page. Identification (by computation; the theorem from memory, not checked against the literature: the 11-dissection of the crank generating function, F. Garvan 1988): with z a primitive 11th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 1 mod 11 is (z + 1/z - 1) times q^(1/11) times this quotient (q^(1/11) written for q). The check tests the integer combination sum_k 2^(k-1) (M(k,11,11n+1) - M(0,11,11n+1)) of crank counts against the quotient times its first coefficient: 60 coefficients agree, the first by construction (the constant is fitted), the other 59 not. Notation as fixed by the struck first line (p070-01): (11) = (q^11;q^11)_inf, (a,11-a) = (q^a;q^11)_inf (q^(11-a);q^11)_inf; if (a,b) meant the full theta function f(-q^a,-q^b) every term would lose a factor (11). Second reader (agree): glyphs re-read on crops. The check is not vacuous (crank counts against the written quotient). Stronger test run by the second reader, outside the validator: each of the five series D_k(q) separately equals c_k times the quotient to 60 coefficients; the residue-6 component, for which the page has no term, is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-03b",
+   "latex": "sum_n p(11n+1) q^n == 1 * (q^5,q^6;q^11)_inf (q^11;q^11)_inf / ((q^2,q^9;q^11)_inf (q^3,q^8;q^11)_inf) (mod 11)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 1 written at the right of the term. Check: sum_n p(11n+1) q^n = 1 * quotient (mod 11), both sides reduced to residues 0..10; 60 coefficients agree. This is the reduction of the crank dissection modulo (1 - z), i.e. a dissection of the partition generating function modulo 11. p(1) = 1 mod 11.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-04a",
+   "latex": "+ q^(2/11) (3,8)(11) / ((1,10)(4,7))       2",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written on the page. Identification (by computation; the theorem from memory, not checked against the literature: the 11-dissection of the crank generating function, F. Garvan 1988): with z a primitive 11th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 2 mod 11 is (z^2 + 1/z^2) times q^(2/11) times this quotient (q^(1/11) written for q). The check tests the integer combination sum_k 2^(k-1) (M(k,11,11n+2) - M(0,11,11n+2)) of crank counts against the quotient times its first coefficient: 60 coefficients agree, the first by construction (the constant is fitted), the other 59 not. Notation as fixed by the struck first line (p070-01): (11) = (q^11;q^11)_inf, (a,11-a) = (q^a;q^11)_inf (q^(11-a);q^11)_inf; if (a,b) meant the full theta function f(-q^a,-q^b) every term would lose a factor (11). Second reader (agree): glyphs re-read on crops. The check is not vacuous (crank counts against the written quotient). Stronger test run by the second reader, outside the validator: each of the five series D_k(q) separately equals c_k times the quotient to 60 coefficients; the residue-6 component, for which the page has no term, is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-04b",
+   "latex": "sum_n p(11n+2) q^n == 2 * (q^3,q^8;q^11)_inf (q^11;q^11)_inf / ((q,q^10;q^11)_inf (q^4,q^7;q^11)_inf) (mod 11)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 2 written at the right of the term. Check: sum_n p(11n+2) q^n = 2 * quotient (mod 11), both sides reduced to residues 0..10; 60 coefficients agree. This is the reduction of the crank dissection modulo (1 - z), i.e. a dissection of the partition generating function modulo 11. p(2) = 2 mod 11.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-05a",
+   "latex": "+ q^(3/11) (2,9)(11) / ((1,10)(3,8))       3",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written on the page. Identification (by computation; the theorem from memory, not checked against the literature: the 11-dissection of the crank generating function, F. Garvan 1988): with z a primitive 11th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 3 mod 11 is (z^3 + 1/z^3 + 1) times q^(3/11) times this quotient (q^(1/11) written for q). The check tests the integer combination sum_k 2^(k-1) (M(k,11,11n+3) - M(0,11,11n+3)) of crank counts against the quotient times its first coefficient: 60 coefficients agree, the first by construction (the constant is fitted), the other 59 not. Notation as fixed by the struck first line (p070-01): (11) = (q^11;q^11)_inf, (a,11-a) = (q^a;q^11)_inf (q^(11-a);q^11)_inf; if (a,b) meant the full theta function f(-q^a,-q^b) every term would lose a factor (11). Second reader (agree): glyphs re-read on crops. The check is not vacuous (crank counts against the written quotient). Stronger test run by the second reader, outside the validator: each of the five series D_k(q) separately equals c_k times the quotient to 60 coefficients; the residue-6 component, for which the page has no term, is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-05b",
+   "latex": "sum_n p(11n+3) q^n == 3 * (q^2,q^9;q^11)_inf (q^11;q^11)_inf / ((q,q^10;q^11)_inf (q^3,q^8;q^11)_inf) (mod 11)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 3 written at the right of the term. Check: sum_n p(11n+3) q^n = 3 * quotient (mod 11), both sides reduced to residues 0..10; 60 coefficients agree. This is the reduction of the crank dissection modulo (1 - z), i.e. a dissection of the partition generating function modulo 11. p(3) = 3 mod 11.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-06a",
+   "latex": "+ q^(4/11) (11) / (2,9)                    5",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written on the page. Identification (by computation; the theorem from memory, not checked against the literature: the 11-dissection of the crank generating function, F. Garvan 1988): with z a primitive 11th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 4 mod 11 is (z^2 + 1/z^2 + z^4 + 1/z^4 + 1) times q^(4/11) times this quotient (q^(1/11) written for q). The check tests the integer combination sum_k 2^(k-1) (M(k,11,11n+4) - M(0,11,11n+4)) of crank counts against the quotient times its first coefficient: 60 coefficients agree, the first by construction (the constant is fitted), the other 59 not. Notation as fixed by the struck first line (p070-01): (11) = (q^11;q^11)_inf, (a,11-a) = (q^a;q^11)_inf (q^(11-a);q^11)_inf; if (a,b) meant the full theta function f(-q^a,-q^b) every term would lose a factor (11). Second reader (agree): glyphs re-read on crops. The check is not vacuous (crank counts against the written quotient). Stronger test run by the second reader, outside the validator: each of the five series D_k(q) separately equals c_k times the quotient to 60 coefficients; the residue-6 component, for which the page has no term, is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-06b",
+   "latex": "sum_n p(11n+4) q^n == 5 * (q^11;q^11)_inf / (q^2,q^9;q^11)_inf (mod 11)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 5 written at the right of the term. Check: sum_n p(11n+4) q^n = 5 * quotient (mod 11), both sides reduced to residues 0..10; 60 coefficients agree. This is the reduction of the crank dissection modulo (1 - z), i.e. a dissection of the partition generating function modulo 11. p(4) = 5 mod 11.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-07a",
+   "latex": "+ q^(5/11) (4,7)(11) / ((2,9)(5,6))        7",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written on the page. Identification (by computation; the theorem from memory, not checked against the literature: the 11-dissection of the crank generating function, F. Garvan 1988): with z a primitive 11th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 5 mod 11 is -(z^2 + 1/z^2 + z^4 + 1/z^4) times q^(5/11) times this quotient (q^(1/11) written for q). The check tests the integer combination sum_k 2^(k-1) (M(k,11,11n+5) - M(0,11,11n+5)) of crank counts against the quotient times its first coefficient: 60 coefficients agree, the first by construction (the constant is fitted), the other 59 not. Notation as fixed by the struck first line (p070-01): (11) = (q^11;q^11)_inf, (a,11-a) = (q^a;q^11)_inf (q^(11-a);q^11)_inf; if (a,b) meant the full theta function f(-q^a,-q^b) every term would lose a factor (11). Second reader (agree): glyphs re-read on crops. The check is not vacuous (crank counts against the written quotient). Stronger test run by the second reader, outside the validator: each of the five series D_k(q) separately equals c_k times the quotient to 60 coefficients; the residue-6 component, for which the page has no term, is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-07b",
+   "latex": "sum_n p(11n+5) q^n == 7 * (q^4,q^7;q^11)_inf (q^11;q^11)_inf / ((q^2,q^9;q^11)_inf (q^5,q^6;q^11)_inf) (mod 11)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 7 written at the right of the term. Check: sum_n p(11n+5) q^n = 7 * quotient (mod 11), both sides reduced to residues 0..10; 60 coefficients agree. This is the reduction of the crank dissection modulo (1 - z), i.e. a dissection of the partition generating function modulo 11. p(5) = 7 mod 11.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-08a",
+   "latex": "+ q^(7/11) (11) / (3,8)                    4",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written on the page. Identification (by computation; the theorem from memory, not checked against the literature: the 11-dissection of the crank generating function, F. Garvan 1988): with z a primitive 11th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 7 mod 11 is (z + 1/z + z^4 + 1/z^4) times q^(7/11) times this quotient (q^(1/11) written for q). The check tests the integer combination sum_k 2^(k-1) (M(k,11,11n+7) - M(0,11,11n+7)) of crank counts against the quotient times its first coefficient: 60 coefficients agree, the first by construction (the constant is fitted), the other 59 not. Notation as fixed by the struck first line (p070-01): (11) = (q^11;q^11)_inf, (a,11-a) = (q^a;q^11)_inf (q^(11-a);q^11)_inf; if (a,b) meant the full theta function f(-q^a,-q^b) every term would lose a factor (11). Second reader (agree): glyphs re-read on crops. The check is not vacuous (crank counts against the written quotient). Stronger test run by the second reader, outside the validator: each of the five series D_k(q) separately equals c_k times the quotient to 60 coefficients; the residue-6 component, for which the page has no term, is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-08b",
+   "latex": "sum_n p(11n+7) q^n == 4 * (q^11;q^11)_inf / (q^3,q^8;q^11)_inf (mod 11)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 4 written at the right of the term. Check: sum_n p(11n+7) q^n = 4 * quotient (mod 11), both sides reduced to residues 0..10; 60 coefficients agree. This is the reduction of the crank dissection modulo (1 - z), i.e. a dissection of the partition generating function modulo 11. p(7) = 4 mod 11.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-09a",
+   "latex": "q^(19/11) = q x   [+ q^(8/11) (1,10)(11) / (5,6)  struck] ; + q^(8/11) . (1,10)(11) / ((4,7)(5,6))     6",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written on the page. Identification (by computation; the theorem from memory, not checked against the literature: the 11-dissection of the crank generating function, F. Garvan 1988): with z a primitive 11th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 8 mod 11 is (z + 1/z + z^3 + 1/z^3 + z^4 + 1/z^4) times q^(19/11) times this quotient (q^(1/11) written for q). The check tests the integer combination sum_k 2^(k-1) (M(k,11,11n+8) - M(0,11,11n+8)) of crank counts against the quotient times its first coefficient: 60 coefficients agree, the first by construction (the constant is fitted), the other 59 not. Notation as fixed by the struck first line (p070-01): (11) = (q^11;q^11)_inf, (a,11-a) = (q^a;q^11)_inf (q^(11-a);q^11)_inf; if (a,b) meant the full theta function f(-q^a,-q^b) every term would lose a factor (11). The writer first put this term as q^(8/11)(1,10)(11)/(5,6), struck it, noted \"q^(19/11) = q x\" and rewrote it with denominator (4,7)(5,6): the residue-8 part starts at q^19, not q^8 (the fitted constants are the crank counts at n = 19). The exponent of the rewritten term is read 8/11 with the factor q understood from the note beside it; the computation confirms the shift by one. Second reader (agree): glyphs re-read on crops. The check is not vacuous (crank counts against the written quotient). Stronger test run by the second reader, outside the validator: each of the five series D_k(q) separately equals c_k times the quotient to 60 coefficients; the residue-6 component, for which the page has no term, is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-09b",
+   "latex": "sum_n p(11n+8) q^n == 6 * q . (q,q^10;q^11)_inf (q^11;q^11)_inf / ((q^4,q^7;q^11)_inf (q^5,q^6;q^11)_inf) (mod 11)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 6 written at the right of the term. Check: sum_n p(11n+8) q^n = 6 * q * quotient (mod 11), both sides reduced to residues 0..10; 60 coefficients agree. This is the reduction of the crank dissection modulo (1 - z), i.e. a dissection of the partition generating function modulo 11. Here p(8) = 22 = 0 mod 11; the 6 is p(19) = 490 = 6 mod 11, in agreement with the shift q^(19/11).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-10a",
+   "latex": "+ q^(9/11) [(1,10) struck] (11) / (4,7)    8",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written on the page. Identification (by computation; the theorem from memory, not checked against the literature: the 11-dissection of the crank generating function, F. Garvan 1988): with z a primitive 11th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 9 mod 11 is -(z^4 + 1/z^4 + 1) times q^(9/11) times this quotient (q^(1/11) written for q). The check tests the integer combination sum_k 2^(k-1) (M(k,11,11n+9) - M(0,11,11n+9)) of crank counts against the quotient times its first coefficient: 60 coefficients agree, the first by construction (the constant is fitted), the other 59 not. Notation as fixed by the struck first line (p070-01): (11) = (q^11;q^11)_inf, (a,11-a) = (q^a;q^11)_inf (q^(11-a);q^11)_inf; if (a,b) meant the full theta function f(-q^a,-q^b) every term would lose a factor (11). A factor (1,10) first written in the numerator is struck; the computation agrees with the corrected form. Second reader (agree): glyphs re-read on crops. The check is not vacuous (crank counts against the written quotient). Stronger test run by the second reader, outside the validator: each of the five series D_k(q) separately equals c_k times the quotient to 60 coefficients; the residue-6 component, for which the page has no term, is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-10b",
+   "latex": "sum_n p(11n+9) q^n == 8 * (q^11;q^11)_inf / (q^4,q^7;q^11)_inf (mod 11)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 8 written at the right of the term. Check: sum_n p(11n+9) q^n = 8 * quotient (mod 11), both sides reduced to residues 0..10; 60 coefficients agree. This is the reduction of the crank dissection modulo (1 - z), i.e. a dissection of the partition generating function modulo 11. p(9) = 8 mod 11.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-11a",
+   "latex": "+ q^(10/11) [(1,10) struck] (11) / (5,6)   9",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No left-hand side is written on the page. Identification (by computation; the theorem from memory, not checked against the literature: the 11-dissection of the crank generating function, F. Garvan 1988): with z a primitive 11th root of unity, the part of (q;q)_inf/((zq;q)_inf (q/z;q)_inf) in exponents = 10 mod 11 is -(z^3 + 1/z^3) times q^(10/11) times this quotient (q^(1/11) written for q). The check tests the integer combination sum_k 2^(k-1) (M(k,11,11n+10) - M(0,11,11n+10)) of crank counts against the quotient times its first coefficient: 60 coefficients agree, the first by construction (the constant is fitted), the other 59 not. Notation as fixed by the struck first line (p070-01): (11) = (q^11;q^11)_inf, (a,11-a) = (q^a;q^11)_inf (q^(11-a);q^11)_inf; if (a,b) meant the full theta function f(-q^a,-q^b) every term would lose a factor (11). A factor (1,10) first written in the numerator is struck; the computation agrees with the corrected form. The exponent is small: 10/11 (not 4/11, which already occurs); the computation decided it. Second reader (agree): glyphs re-read on crops. The check is not vacuous (crank counts against the written quotient). Stronger test run by the second reader, outside the validator: each of the five series D_k(q) separately equals c_k times the quotient to 60 coefficients; the residue-6 component, for which the page has no term, is zero to 60 coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-11b",
+   "latex": "sum_n p(11n+10) q^n == 9 * (q^11;q^11)_inf / (q^5,q^6;q^11)_inf (mod 11)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The integer 9 written at the right of the term. Check: sum_n p(11n+10) q^n = 9 * quotient (mod 11), both sides reduced to residues 0..10; 60 coefficients agree. This is the reduction of the crank dissection modulo (1 - z), i.e. a dissection of the partition generating function modulo 11. p(10) = 9 mod 11.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-12",
+   "latex": "1/11 [?] - 1/264 = 4/12 [?] + (-7 [?] - 49 - 25)/88   [partly struck] ; 1/12 - 2/88 [struck]        81/88",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Arithmetic of exponents: 81, 49, 25 are (11-2a)^2 for a = 1, 2, 3, and 1/264 = 1/(24*11); these are the leading exponents of the theta quotients (the same sums of squares are worked on manuscript page 71, p071-01). The first fractions are overwritten. Not checked: scratch arithmetic, reading uncertain.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-13",
+   "latex": "1 + q^2 + q^3 + q^4 + q^6 + q^8 [struck] + q^9 [struck] + q^10 [struck] + q^11 [struck] ;                               - q^11 ; 1 - q - q^2 + q^5 + q^7 [struck]        1 - q^2 - q^9 ; 1 - q - q^4 [struck]                    1 - q^3 + q^8 [?] ; 1 + q^4 [struck] - q^5 - q^8 [struck] - q^11 [struck] ;       - q^6 ; 1 + q + q^2 + q^4 + q^5 + q^6 + q^7 [struck] ; 1 - q^3 + q^4          1 - q [?] [struck] ; 1 - q^4 - q^7 ; 1 + q + q^3 + q^4 ; 1 - q^2 + q^3 + q^4 [struck] - q^5 ; 1 + q^2 + q^4 + q^6 [struck] ; 1 + q^2 + q^5 [partly struck] ; 1 + q^3 + q^6 [struck] ; 1 - q + q^5 [?] ; 1 + q^4 ; 1 + q^5",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "The left column of the page: first terms of the expansions of the quotients (short polynomials 1 +- q^a +- q^b ...), about half of them struck. Several exponents are uncertain. Scratch, nothing equated. Not checked. Second reader (corrected): three of the unstruck rows are identified: 1 - q^2 - q^9, 1 - q^3 -+ q^8 and 1 - q^4 - q^7 are the first terms of the pairs (2,9), (3,8), (4,7) in the notation of the page ((q^a;q^11)_inf (q^(11-a);q^11)_inf = 1 - q^a - q^(11-a) + q^11 + ...). In the second of them the sign before q^8 is crossed by a vertical stroke; the pattern requires a minus, the ink is kept as + [?].",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p070-14",
+   "latex": "2/7 [?] + sqrt(2) (cos(pi/4) - sin(pi/4) [?]) / sqrt(1 - sin(pi/8) [?])   [partly struck] ; 1 - 4/12 [?] ; 1.3 [?] ; .28 ; 1.58",
+   "legibility": "illegible",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "A small trigonometric and decimal jotting in the middle of the page, unrelated in appearance to the rest; the arguments of the trigonometric functions cannot be read with confidence. 1.3 + .28 = 1.58. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-15",
+   "latex": "(1-q)^11 (1-q^2)^11 [?] ; 1 + 2q + 5q^2 [struck]   (3) ; 5 ; 3 4 ; 1 - q^4 [struck]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "The exponent 11 on both factors is written as two strokes (11, or a ditto mark [?]). If (1-q)^11 (1-q^2)^11 ... is meant, it is the product congruent to (11) = (q^11;q^11)_inf modulo 11, which is how the labels of the terms reduce the dissection to one of sum p(n) q^n modulo 11. Scratch. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-16",
+   "latex": "1 + q + 2q^2 + 3q^3 + 5q^4 ; - 4q^5 + 4q^7 [- 4 struck] 6 q^8 ; - 3q^9 - 2q^10 ; [small integers 5, 7, 2 above and 4, 6, 8, 9 below, joined by strokes to the terms]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "The partition numbers p(0..10) = 1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42 reduced modulo 11 to least absolute residues: 1, 1, 2, 3, 5, -4, 0, 4, 0, -3, -2 (hand arithmetic). The page agrees, with no q^6 term, except at q^8, where a first coefficient is struck and replaced by a doubly underlined 6, the label of the residue-8 term (p(19) mod 11, see p070-09b). The small integers are the labels 5, 7, 2, 4, 6, 8, 9 of the terms. Not a power series identity; not checked by the validator.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p070-17",
+   "latex": "[written sideways at the foot, a column of decimal arithmetic] ; 2.25000 ;  .08293 ; [1 or a rule stroke] 2.33293 ;   .00992 ; [1 or a rule stroke] 2.3428 [5 ?] ; 11720 ;  4300 ;  2930 ; 13700 ; 13185 ;  5150 ... ; 11187 ; 11459 ; 11187 ;  2723",
+   "legibility": "illegible",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "A long division or successive subtraction in decimals, written with the page turned; digits overwritten, several lines illegible. Unrelated in appearance to the q-series. Not checked. Second reader (corrected): the first lines are an addition, 2.25000 + .08293 = 2.33293 and 2.33293 + .00992 = 2.34285 (hand arithmetic). The glyph read as a leading 1 in 12.33293 and 12.3428 is therefore most probably the end of the rule stroke, not a digit; kept with [?].",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p070-18",
+   "latex": "(upside down, at the very foot) ; ... q^3 [struck] + q^2 - 1 ; ... q^4 [?] + q^3 [struck] + q^2 [circled, joined to the line above] + 1 ; - ( q^4 [?] + q^3 [?] + q + 1 )   [underlined]",
+   "legibility": "illegible",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Fragments of polynomials written upside down across the bottom edge, partly cut by the scan caption. Not checked.",
+   "second_reader": "agree"
+  }
+ ]
+}

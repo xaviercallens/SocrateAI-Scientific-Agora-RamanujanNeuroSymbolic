@@ -1,0 +1,213 @@
+{
+ "page": 82,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-118.jpg",
+ "topic": "Scratch work on the partial theta sum f(a) + f(1/a)/a, f(a) = sum a^{3n} q^{n(3n+1)/2}(1 - a^2 q^{2n+1}), against 2/(1+a) sum q^n/((1+aq)..(1+q/a)..), specialised at a = -q^{-1/5} and -q^{-2/5}; golden-ratio fragments at the foot",
+ "entries": [
+  {
+   "id": "p082-01",
+   "latex": "1 + q - q^2 - q^5 + q^7 + q^12 - q^15 - q^22 + q^26 + q^35 - q^40",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Exponents are the generalised pentagonal numbers 0,1,2,5,7,12,15,22,26,35,40; signs + + - - + + - - + + - in the order written (some signs are overwritten: the page first had other signs under q^2, q^15, q^35). Not a theta series f(a,b) with a, b = +-q, +-q^2 (the signs of q^5 and q^7 are incompatible, checked by hand); no equals sign; not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-02",
+   "latex": "1 - q - q^3 + q^7 - q^8",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Compare p082-17/18: the sum f + f(1/a)/a at a = -q^{-1/5} begins 1 - q - q^3 - q^7 + q^8; here the last two signs are the other way round. Trial line, no statement.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-03",
+   "latex": "2( 1/(1+a) + q/((1+aq)(1+q/a)[?]) ..      [breaks off. Reading: (2/(1+a)) sum_{n>=0} q^n / ((-aq;q)_n (-q/a;q)_n)]",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "NOT_CHECKED",
+   "note": "The second denominator is cramped; (1+aq)(1+q/a) is the reading that makes p082-04b true. Expression only.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-04",
+   "latex": "1 + 1/a - a^2 q + a^3 q^2 - a^5 q^5 + a^6 q^7      - (1/a^3) q + (1/a^4) q^2 [struck: - (1/a^6) q^5 ?]      [Reading: f(a) + f(1/a)/a with f(a) = sum_{n>=0} a^{3n} q^{n(3n+1)/2} (1 - a^2 q^{2n+1})]",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "NOT_CHECKED",
+   "note": "Expression only (no equals sign); the general term is inferred from the six written terms in a and the three in 1/a.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-04b",
+   "latex": "[Not on the page: relation found by computation between p082-03 and p082-04] (2/(1+a)) sum_{n>=0} q^n/((-aq;q)_n(-q/a;q)_n) = f(a) + f(1/a)/a - {sum_{n>=0} (-1)^n (a^{2n+1} + a^{-2n-1}) q^{n(n+1)/2}} / ((1+a)(-aq;q)_inf(-q/a;q)_inf), at a = 2",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The two lines of the page are not equal as they stand: they differ by the theta quotient shown, which Ramanujan does not write here. This is twice the symmetrised form of a partial theta identity of the lost notebook, sum q^n/((-aq)_n(-q/a)_n) = (1+a) f(a) - a sum (-1)^n a^{2n} q^{n(n+1)/2} / ((-aq)_inf(-q/a)_inf) (identification from memory, not checked against the literature). Exact check at a = 2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-04c",
+   "latex": "Same statement as p082-04b at a = 1/3",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-05",
+   "latex": "a = - q^{-1/5} [?]      [above and beside: 0 5 12 ; 8 ; struck 25]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "The numerator of the exponent is a small stroke that can be read 1 or 4. The computation decides 1: the line p082-06 that follows is exactly the left side of p082-03 at a = -q^{-1/5} after q -> q^5 (up to the factor -q), and p082-17, p082-18 are f(a) and f(1/a)/a at that value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-06",
+   "latex": "[struck: 2] 1/(1-q) + q^5/((1-q)(1-q^4)(1-q^6)) + q^10/ ..      [Reading: sum_{n>=0} q^{5n} / ((q;q^5)_{n+1} (q^4;q^5)_n)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Expression only; see p082-06b.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-06b",
+   "latex": "[Not on the page: p082-04b at a = -q^{-1/5}, q -> q^5] -2q sum_{n>=0} q^{5n}/((q;q^5)_{n+1}(q^4;q^5)_n) = (1 - q - q^3 - q^7 + q^8 + q^14 + q^20 + q^29 - q^31 - ..) - {sum_{n>=0} (-1)^n (q^{5n(n+1)/2-2n} + q^{5n(n+1)/2+2n+2})} / ((q;q^5)_inf (q^4;q^5)_inf)",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Ties together the lines p082-06, p082-17, p082-18 and p082-19 of the page; the theta quotient (with the Rogers-Ramanujan product in the denominator) is again not on the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-07",
+   "latex": "1 - q -+[overwritten] q^3 - q^10 + q^15       + q - q^6 + q^10 - q^21",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Exponents 0,1,3,10,15 and 1,6,10,21 are triangular numbers; purpose unclear. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-08",
+   "latex": "[struck: 1 - q^3]  [struck: 1 - q - q^2 - q^4 + q^11]      1 - q - q^2  + q^[?] ..",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Deleted trial lines.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-09",
+   "latex": "1 - q + q^2 + q^4 - q^11 - q^15 + q^18      1 - q + q^14 - q^17",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Trial lines. The first has the exponents of p082-15 + p082-16 (0,1,2,4,11,15,18) but other signs; not a statement.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-10",
+   "latex": "1/(1+q^2) + q^5/ ____ [unfinished]         1 + q - q^2 + q^5 - q^7",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Unfinished.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-11",
+   "latex": "1 - q + q^4 - q^15 + q^23         a = - q^{-2/5} [?]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "First attempt at f(a) for a = -q^{-2/5}: the signs of q^4 and q^15 are wrong here and corrected on the next line (p082-15). The numerator of the exponent in 'a = ' looks like 1 or 2; the computation (p082-15, p082-16) decides 2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-15",
+   "latex": "1 - q - q^4 + q^15 + q^23[?]      [Reading: f(a) at a = -q^{-2/5}, q -> q^5, i.e. sum (-1)^n q^{5n(3n+1)/2 - 6n} (1 - q^{10n+1})]",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Finite expansion check: the five written terms agree with the series through q^23 (the comparison stops at the last written exponent; the next term of the series, -q^44, is not on the page). The last exponent is blotted (20 or 23): 23 by computation, and the line above has q^23 clearly.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-16",
+   "latex": "- q^2 + q^11 + q^18      [Reading: f(1/a)/a at a = -q^{-2/5}, q -> q^5]",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Finite expansion check through q^18 (next term of the series, -q^37, not written).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-17",
+   "latex": "1 - q^3 - q^7 + q^20 + q^29      [Reading: f(a) at a = -q^{-1/5}, q -> q^5, i.e. sum (-1)^n q^{5n(3n+1)/2 - 3n} (1 - q^{10n+3})]",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Finite expansion check through q^29 (next term of the series, -q^52, not written). The exponent 20 is overwritten on the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-18",
+   "latex": "- q + q^8 + q^14 - q^31      [Reading: f(1/a)/a at a = -q^{-1/5}, q -> q^5]",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Finite expansion check through q^31 (next term, -q^42, not written).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-19",
+   "latex": "2 - (1 + q + q^3 + q^7 - q^8 - q^14 - q^20 - q^29 + q^31",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Exact polynomial identity: 2 - (...) equals the sum of the two preceding lines p082-17 + p082-18. The closing bracket is missing on the page; the exponent 20 is overwritten.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-20",
+   "latex": "[struck: 1 + q - q^13 - q^19]      [struck: 1 - q -]   1 - q^7 + q^8 + q^29 - q^31  over  1 + q^2 - q^10 -",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "A quotient of two short polynomials; the numerator is the part of p082-17 + p082-18 without -q - q^3 + q^14 + q^20. Not identified, not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-21",
+   "latex": "{1 + q - q^2 (sqrt5+1)/2 - q^3 (sqrt5-1)/2 + 2q^5 + q^6 + [gap] + q^8 (sqrt5-1)/2} / [struck: (1-q)(1-q^2)(1-q^3)]      [struck: + 1 + q + q^3 + ..]      1 - q^2 (sqrt5+1)/2",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Golden-ratio coefficients (compare page 81); irrational, no exact check; not identified.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p082-22",
+   "latex": "1 - 2q^2 + 2q^8  ( [struck: 1 + q + q^2 +] )         (1+q)(1+q^3)(1+q^5) ..",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Fragments; no statement.",
+   "second_reader": "agree"
+  }
+ ]
+}

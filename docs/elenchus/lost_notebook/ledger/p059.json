@@ -1,0 +1,244 @@
+{
+ "page": 59,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-095.jpg",
+ "topic": "Continuation of page 58: for n = 13..26 the small factors of the crank coefficient lambda_n, with marginal numbers; then a bilateral Lambert-type series, its expansion, and the formula expressing the crank generating function as {1 + sum of q-powers times (a_k - a_{k-1})}/(q;q)_inf; scratch work below.",
+ "entries": [
+  {
+   "id": "p059-01",
+   "latex": "13. (a_1 - 1)(a_2 - a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_13, the coefficient of q^13 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^13 lambda_13(x) by the listed product (polynomials in x; the series variable of the check stands for x).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-02",
+   "latex": "14. (a_2 + 1)(a_3 + 1)(a_4 + a_2 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_14, the coefficient of q^14 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^14 lambda_14(x) by the listed product (polynomials in x; the series variable of the check stands for x).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-03",
+   "latex": "15. a_1 a_2 (a_5 + a_4 + a_3 + a_2 + a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_15, the coefficient of q^15 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^15 lambda_15(x) by the listed product (polynomials in x; the series variable of the check stands for x). Margin number to the left of this line: 16x4[?] (overwritten) (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-04",
+   "latex": "16. (a_3 + 1)(a_3 + a_2 + a_1 + 1)(a_5 + a_4 + a_3 + a_2 + a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_16, the coefficient of q^16 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^16 lambda_16(x) by the listed product (polynomials in x; the series variable of the check stands for x). Margin number to the left of this line: -23 (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-05",
+   "latex": "17. (a_2 + 1)(a_3 + 1)(a_5 + a_4 + a_3 + a_2 + a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_17, the coefficient of q^17 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^17 lambda_17(x) by the listed product (polynomials in x; the series variable of the check stands for x). Margin number to the left of this line: 27x17[?] (with a cross above) (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-06",
+   "latex": "18. (a_4 + a_2 + 1)(a_3 + a_2 + a_1 + 1)(a_5 + a_4 + a_3 + a_2 + a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_18, the coefficient of q^18 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^18 lambda_18(x) by the listed product (polynomials in x; the series variable of the check stands for x). Margin number to the left of this line: -25 (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-07",
+   "latex": "19. a_2 (a_1 - 1)(a_4 + a_2 + 1)(a_3 + a_2 + a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_19, the coefficient of q^19 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^19 lambda_19(x) by the listed product (polynomials in x; the series variable of the check stands for x). Margin number to the left of this line: 49 (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-08",
+   "latex": "20. (a_3 + 1)(a_2 - a_1 + 1)(a_5 + a_4 + a_3 + a_2 + a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_20, the coefficient of q^20 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^20 lambda_20(x) by the listed product (polynomials in x; the series variable of the check stands for x). Margin number to the left of this line: -7.19 (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-09",
+   "latex": "21. a_1 a_2 (a_3 + 1)(a_2 - a_1 + 1)(a_5 + a_4 + a_3 + a_2 + a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_21, the coefficient of q^21 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^21 lambda_21(x) by the listed product (polynomials in x; the series variable of the check stands for x). Margin number to the left of this line: 9 (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-10",
+   "latex": "22. a_2 (a_3 + 1)(a_1 - 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_22, the coefficient of q^22 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^22 lambda_22(x) by the listed product (polynomials in x; the series variable of the check stands for x). n = 22 is beyond the last coefficient (q^21) written out on page 58. Margin number to the left of this line: -7 (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-11",
+   "latex": "23. (a_1 - 1)(a_4 + a_2 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_23, the coefficient of q^23 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^23 lambda_23(x) by the listed product (polynomials in x; the series variable of the check stands for x). n = 23 is beyond the last coefficient (q^21) written out on page 58. Margin number to the left of this line: -9 (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-12",
+   "latex": "24. (a_3 + 1)(a_4 + a_2 + 1)(a_3 + a_2 + a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_24, the coefficient of q^24 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^24 lambda_24(x) by the listed product (polynomials in x; the series variable of the check stands for x). n = 24 is beyond the last coefficient (q^21) written out on page 58. Margin number to the left of this line: -11.15 (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-13",
+   "latex": "25. a_2 (a_1 - 1)(a_5 + a_4 + a_3 + a_2 + a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_25, the coefficient of q^25 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^25 lambda_25(x) by the listed product (polynomials in x; the series variable of the check stands for x). n = 25 is beyond the last coefficient (q^21) written out on page 58. Margin number to the left of this line: -11 (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-14",
+   "latex": "26. a_2 (a_3 + 1)(a_3 + a_2 + a_1 + 1)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "List of the 'small' factors of lambda_26, the coefficient of q^26 of the crank generating function of page 58 (a_k = x^k + x^{-k}); the remaining large factor is not written here. Checked as exact divisibility of x^26 lambda_26(x) by the listed product (polynomials in x; the series variable of the check stands for x). n = 26 is beyond the last coefficient (q^21) written out on page 58. Margin number to the left of this line: -4 (see p059-15).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-15",
+   "latex": "[left margin, beside the lines 15..26] 16 [struck: x 11] ; -23 ; 27 [struck: x 1[1?], a cross above] ; -25 ; 49 ; -7.19 ; 9 ; -7 ; -9 ; -11.15 ; -11 ; -4     [right of line 15, heavy ink] 25[?] . 8     [faint, right of line 16] 'Add ...' (a few illegible words)",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Marginal numbers, several underlined; meaning not established. Tried (sympy, not in the validator): values at x = 1, -1, i and at cube and sixth roots of unity of the cofactor lambda_n / (listed factors). Partial matches only: at x = -1 the cofactor is -23 for n = 16 and -11 for n = 25; for n = 20 and 24 the cofactor takes the values 19, 7 and 15, 11 at x = 1, -1 (margin: -7.19 and -11.15); |lambda_n(-1)| = 16, 27, 25 for n = 15, 17, 18. The entries for n = 19, 21, 22 (cofactor at -1 is +7), 23, 26 are not explained by this. Not checked. Second reader (corrected): on an enlarged crop the struck figures of the first and third margin entries read '16 x 11' and '27 x 1[1?]' (the first reader had 16x4[?] and 27x17[?]). 16 x 11 = 176 = p(15) and 27 x 11 = 297 = p(17), and lambda_n(1) = p(n) (the crank product at x = 1 is 1/(q;q)_inf), so the struck parts are factorisations of p(15) and p(17) (arithmetic exact; the last digit of the second is not certain in the ink). Recomputed (sympy): lambda_n(-1) = -16, 23, -27, 25 for n = 15, 16, 17, 18, i.e. the four first margin numbers 16, -23, 27, -25 are -lambda_n(-1); for n = 19..26, -lambda_n(-1) = 30, -35, 40, -42, 45, -55, 66, -68, which is NOT what the margin shows (49, -7.19, 9, -7, -9, -11.15, -11, -4). Other partial matches: lambda_21 = 9 at a primitive cube root of unity; the cofactor of line 22 is 7 and of line 25 is -11 at x = -1. No single rule found; still NOT_CHECKED.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p059-16",
+   "latex": "1/(1+a) - ( q/(1+aq) + q/(a+q) ) + q^3/(1+aq^2) + q^3/(a+q^2)   [Reading: sum_{n in Z} (-1)^n q^{n(n+1)/2}/(1 + a q^n)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "An expression, not an equation: the first terms of the bilateral series below. Not checked as written. Computed separately (60 terms at a = 2): the series equals (q;q)_inf^2 / ((1+a)(-aq;q)_inf(-q/a;q)_inf), i.e. with a = -x it is 1/(1-x) times the crank product of page 58.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-17",
+   "latex": "1 - { q(a_1 + 1) - q^2 (a_2 + a_1) + q^3 (a_3 + a_2) - } + q^3 (a_1 + 1) - q^5 (a_2 + a_1)   [Reading: (1+a) sum_{n in Z} (-1)^n q^{n(n+1)/2}/(1+aq^n) = 1 + sum_{m>=1} (-1)^m sum_{k>=1} (-1)^{k-1} q^{m(m+1)/2 + m(k-1)} (a_k + a_{k-1}),  with a_0 written as 1]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 1,
+   "note": "Read as the expansion of (1+a) times the expression p059-16, with a_k = a^k + a^{-k} (relation inferred from the layout, no '=' is written). MISMATCH at q^1 as written: the first bracket of each group must be a_1 + 2 (= a_1 + a_0), not a_1 + 1. The ink shows '+1' both times, each time in a patch of ink spatter. In the next formula (p059-18) the corresponding '(a_1 - 2)' is visibly a '2' written over a '1': the same slip, corrected there and left standing here. Corrected form: p059-17-corr. Checked at a = 2. Second reader (agree): both brackets read (a_1 + 1) on the crop; mismatch stands as a slip on the page, corrected by Ramanujan himself in the next formula.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-17-corr",
+   "latex": "Corrected form (not what the page says): 1 - { q(a_1 + 2) - q^2 (a_2 + a_1) + q^3 (a_3 + a_2) - ... } + { q^3 (a_1 + 2) - q^5 (a_2 + a_1) + ... } - ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Same check as p059-17 with a_0 = 2; a = 2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-17-corr-b",
+   "latex": "Corrected form of p059-17 at a = -1/3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-18",
+   "latex": "[ 1 + q(a_1 - 2) + q^2 (a_2 - a_1) + q^3 (a_3 - a_2) + q^4 (a_4 - a_3) + - { q^3 (a_1 - 2) + q^5 (a_2 - a_1) + q^7 (a_3 - a_2) + q^9 (a_4 - a_3) - } + { q^6 (a_1 - 2) + q^9 (a_2 - a_1) + q^12 (a_3 - a_2) + q^15 (a_4 - a_3) } - { q^10 (a_1 - 2) + q^14 (a_2 - a_1) + q^18 (a_3 - a_2) + q^22 (a_4 - a_3) } + { q^15 (a_1 - 2) + q^20 (a_2 - a_1) + q^25 (a_3 - a_2) } - { q^21 (a_1 - 2) + } ] / ( 1 - q - q^2 + q^5 + q^7 - q^12 - q^15 + q^22 )   [Reading: { 1 + sum_{m>=1} (-1)^{m-1} sum_{k>=1} q^{m(m+1)/2 + m(k-1)} (a_k - a_{k-1}) } / (q;q)_inf = prod_{k>=1} (1-q^k)/((1-x q^k)(1-q^k/x)),  a_0 = 2]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The quotient is followed by the series p059-19, which is the crank series of page 58; the check therefore compares the quotient (general term as in 'Reading', denominator (q;q)_inf) with prod (1-q^k)/((1-xq^k)(1-q^k/x)) at x = 2, a_k = x^k + x^{-k}. In every group the first bracket was first written (a_1 - 1) and the 1 overwritten by 2; several subscripts in the right-hand part of the lines are sketchy.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-18b",
+   "latex": "Same statement as p059-18 at x = -3/2",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-19",
+   "latex": "1 + q(a_1 - 1) + a_2 q^2 + (a_3 + 1) q^3 + q^4 (a_4 + a_2 + 1) + q^5 (a_5 + a_3 + a_1 + 1)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Written under the quotient p059-18 (its expansion). First six crank coefficients, as on page 58; exact polynomial identity in x for the six coefficients together (coefficient of q^n placed at x^{9n}). Small figures 2 and 4 are written above and around this line and the q^4 bracket is partly smudged.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p059-20",
+   "latex": "[lower half of the page, scratch] a_5 + [deleted] + a_3 ; a_5 + 1 + a_2 + a_4 ; a_3 + a_1 + 1 ; + a_3 + [deleted] ; [right edge, sideways] a_3 + a_2 + a_1 + 1 / a_5 - a_4 + a_2 (see p059-21), with a column of crossed figures 8 7 6 5 4 3 2 1 ; and columns of small digits written sideways and upside down (among them 8 6 4, 6 2, 5 3 1, 8 6 4, 6 6, 10 8, 7 5, 5 7 5)",
+   "legibility": "illegible",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Scratch work: fragments of sums of a_k (apparently the collection of terms for the coefficients of the line above) and digit columns in several orientations. Mostly illegible as mathematics; no statement to check. Second reader (corrected): one fragment is legible when the image is turned: at the right edge, written sideways, 'a_3 + a_2 + a_1 + 1' and under it 'a_5 - a_4 + a_2' (entered as p059-21), beside a column of crossed figures 8 7 6 5 4 3 2 1. The rest stays illegible as mathematics.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p059-21",
+   "latex": "[right edge, written sideways, one under the other] a_3 + a_2 + a_1 + 1 ;   a_5 - a_4 + a_2   [Reading: a_1 a_2 (a_3 + a_2 + a_1 + 1)(a_5 - a_4 + a_2) = lambda_11]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Added by the second reader. Two expressions without any sign between them. They are the two factors of the last bracket of the q^11 line of page 58: (a_3 + a_2 + a_1 + 1)(a_5 - a_4 + a_2) = a_8 + a_5 + a_4 + a_3 + a_2 + a_1 + 2. The check is the exact polynomial identity a_1 a_2 (a_3 + a_2 + a_1 + 1)(a_5 - a_4 + a_2) = lambda_11 (x^11 lambda_11, degree 22; a proof of that identity). That the two expressions are meant as a product is inferred, not written.",
+   "second_reader": "added"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "page": 87,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-123.jpg",
+ "topic": "Table of the partition function modulo small primes: p(n) mod 2, 3, 5, 7, 11 for n = 1..47 (foot of the page lost), with p(n) mod 13, 17, 19, 23 for n = 5..17, and tallies of how often each residue occurs for n = 1..50 and 51..100",
+ "entries": [
+  {
+   "id": "p087-01",
+   "latex": "Column 1 of the table: p(n) mod 2 for n = 1..47 (see the table in pages/p087.md)",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Identification: the five columns are p(n) mod 2, 3, 5, 7, 11 (no heading on this page; page 88 continues the table under the heading 2 3 5 7 11). Check: every legible cell of this column against the exactly computed p(n) mod 2; illegible cells are left out of the comparison (42 of 47 cells legible, all agree). Rows 5..43 were read before the residues were computed. A comparison restricted to legible cells confirms the identification, it does not reconstruct the blotted cells.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p087-02",
+   "latex": "Column 2: p(n) mod 3 for n = 1..47",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "As p087-01: 44 of 47 cells legible, all agree with p(n) mod 3.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p087-03",
+   "latex": "Column 3: p(n) mod 5 for n = 1..47",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "As p087-01: 40 of 47 cells legible, all agree with p(n) mod 5. The cell of n = 34 is empty on the page (the value is 0).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p087-04",
+   "latex": "Column 4: p(n) mod 7 for n = 1..47",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "As p087-01: 40 of 47 cells legible, all agree with p(n) mod 7.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p087-05",
+   "latex": "Column 5: p(n) mod 11 for n = 1..47",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "As p087-01: 43 of 47 cells legible, all agree with p(n) mod 11. In row 43 the ink looks like '10' where the value is 0 (cell left out). Second reader: rows 5..44 re-read on crops before comparing; same reading. Row 43: the stroke between '2' and '0' that looked like '10' is a slanted dash as far as I can tell; the cell stays out of the check, so 'all agree' is over the 43 other legible cells.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p087-06",
+   "latex": "Four further columns for n = 5..17, between ruled lines: p(n) mod 13, 17, 19, 23",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Identification by computation: 39 of 52 cells legible (rows 5 to 8 are under blots), all agree with p(n) mod 13, 17, 19, 23.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p087-07",
+   "latex": "Tallies, first column: number of n in 1..50 with p(n) = r: mod 3: 22, 14, 14; mod 5: 15, 9, 12, 9, 5; mod 7: 17, 11, 8, 6, ?, ?, ?",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The twelve legible counts equal the exact counts over n = 1..50 (which shows the table went to n = 50 although rows 48..50 are lost here). The mod 2 and mod 11 counts and the last three mod 7 counts are blotted.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p087-08",
+   "latex": "Tallies, second column: number of n in 51..100: mod 2: 21, 29; mod 3: ?, ?, 20; mod 5: 17, 6, 7, 8, 12",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The eight legible counts equal the exact counts over n = 51..100 (the rows of page 88, left column). The mod 5 counts 8 and 12 are taken from the recopied block at the lower left, where 17 and 12 are partly blotted. Second reader: in the recopied block the last count is a '2' set off to the right with the '1' merged into a blot; 12 is the reading under which the five counts add to 50. Weakest cell of this entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p087-09",
+   "latex": "[top right margin] 5 11 [?]",
+   "legibility": "illegible",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Two or three small digits, not readable.",
+   "second_reader": "agree"
+  }
+ ]
+}

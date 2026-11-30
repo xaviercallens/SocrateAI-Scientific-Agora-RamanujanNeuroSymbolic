@@ -440,6 +440,14 @@ Nous avons soumis des pages des lettres de Ramanujan à Hardy à un audit en tro
 | Série de Bauer (p. 73) | `ramanujan73_item3_hypergeometric` | `Elenchus/Candidates/RamanujanOno73.lean` | énoncé, non démontré |
 | Densité $3/\pi^2$ (p. 70) | `ono70_item2a_density` | `Elenchus/Candidates/RamanujanOno70.lean` | énoncé, non démontré |
 | Constante de Landau–Ramanujan (p. 70) | `ono70_item4_two_squares` | idem | énoncé, non démontré |
+| $p_0,\dots,p_{12}$ de $1/E_6$, $p_{12} = 524663917940510191509934144603104$ (carnet perdu, p. 104) | `e6InvCoeff_table`, `e6InvCoeff_twelve` | `Elenchus/LostNotebook/FourthPowersAndE6.lean` | [Lean ✓] (fini) |
+| $\mu^4 + \nu^4 + (\mu+\nu)^4 = 2(\mu^2+\mu\nu+\nu^2)^2$ (p. 94) | `fourth_powers_identity` | idem | [Lean ✓] |
+| 79 n'est pas somme de 18 puissances quatrièmes | `seventyNine_not_sum_18_fourth_powers` | idem | [Lean ✓] |
+| Coefficients du crank $\lambda_1,\dots,\lambda_{21}$ tels qu'écrits p. 58 ; la ligne $n=21$ telle qu'encrée est **fausse** | `crank_1`, …, `crank_21`, `crank_21_inked_false` | `Elenchus/LostNotebook/CrankCoefficients.lean` | [Lean ✓] (fini) |
+| Coefficients $u_n, v_n$ du produit de Rogers–Ramanujan, $n \le 100$ ; $u_{98}$ et $v_{94}$ diffèrent des valeurs encrées | `rrU_table`, `rrV_table`, `rrU_inked_iff`, `rrV_inked_iff` | `Elenchus/LostNotebook/RRFractionCoefficients.lean` | [Lean ✓] (fini) |
+| Relations thêta simulées d'ordre 5 de la p. 19, 60 premiers coefficients | `p019_05_mod_q60`, `p019_06_mod_q60`, … | `Elenchus/LostNotebook/MockThetaOrder5.lean` | [Lean ✓] (60 termes, pas l'identité) |
+| Page 75 (2), cas $x = 1,\dots,6$ | `ono75_item2_case_one`, …, `ono75_item2_case_six` | `Elenchus/Candidates/RamanujanOno75.lean` | [Lean ✓] (cas particuliers) |
+| Page 73 (8), lecture littérale : **fausse** | `ramanujan73_item8_literal_false` | `Elenchus/Candidates/RamanujanOno73.lean` | [Lean ✓] (réfutation) |
 
 Pour vérifier soi-même, depuis `dualscale/lean` : `lake build DualScale.Physics.RamanujanBridge`, puis `#print axioms` sur le théorème choisi. On doit lire seulement `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -746,3 +754,49 @@ ce qui donne $F(36) < 504\,885{,}5$. L'entier le plus proche de $F(36)$ est donc
 *Preuve.* Avec $p + q = 1$ : $p' = p^2 + \tfrac12 (2pq) = p(p + q) = p$. $\blacksquare$
 
 Une ligne. Hardy s'excusait presque de la publier. Elle a fondé une science.
+
+---
+
+## Annexe F — Les manuscrits relus : ce qui a changé, ce que Lean vérifie maintenant
+
+*D'où cela vient.* Après la première version de ce livre, les photographies des huit lettres à Hardy et les 133 pages du *Carnet perdu* (fac-similé Narosa, [Narosa1988]) ont été relues page par page, par deux lecteurs IA indépendants pour chacune. Chaque énoncé qui est une identité de série formelle a ensuite été testé par calcul exact de ses 60 premiers coefficients. Le résultat est dans `docs/elenchus/lost_notebook/` : 812 lignes vérifiées, 35 désaccords, 667 énoncés qui ne sont pas des identités de séries (tableaux, asymptotiques, prose). **Aucun humain n'a relu ces transcriptions.** Trois niveaux doivent rester séparés : la *lecture* (ce qui est écrit), la *vérité* (est-ce correct), la *preuve* (est-ce établi). Soixante coefficients qui concordent soutiennent une lecture ; ils ne prouvent rien.
+
+### F.1 Ce que la relecture a changé
+
+- **Les lettres.** Les items marqués « illisibles » sont lisibles. Les erreurs précédentes étaient les nôtres : un signe de factorielle pris pour un chiffre, un « 2 » lu « 3 ». Page 75, item (4), le coefficient dominant est $2$ et non $3$ : la formule de Ramanujan est donc correcte et le « désaccord » a disparu. L'item (2) se lit $\theta = \tfrac13 + \tfrac{4}{135(x+k)}$ avec $k$ entre $\tfrac{8}{45}$ et $\tfrac{2}{21}$ ; pour tout entier $x$ de $1$ à $1000$, le $k(x)$ calculé est strictement entre les deux.
+- **Quatre items sont lisibles et faux tels qu'écrits.** Page 73, item (7) (un $\sinh$ là où un $\cosh$ donne l'égalité à 40 chiffres), item (8) (membre de droite de signe opposé), page 70/71 item III (3) (une approximation écrite comme une égalité), page 75 item (7) (entier le plus proche). Personne ne doit les corriger en silence : ils sont consignés tels qu'écrits.
+- **Le Carnet perdu.** Sur les 35 désaccords, 26 sont jugés des erreurs de plume sur la page elle-même et 9 sont des lectures qui restent ouvertes. Un exemple : la liste de la page 61 oublie $n = 214$ ; une étude publiée de ces tables signale le même oubli. Beaucoup d'autres erreurs de plume ne sont pas connues comme déjà relevées, ce qui veut seulement dire que les lecteurs n'ont pas pu ouvrir les volumes d'Andrews et Berndt ([AndrewsBerndt]).
+
+### F.2 Ce que Lean vérifie maintenant
+
+Chacun de ces résultats est un théorème de ce dépôt. L'étiquette porte sur l'énoncé exact, jamais sur ce qu'il suggère.
+
+| Résultat | Nom Lean | Fichier (`dualscale/lean/DualScale/`) | Statut |
+|---|---|---|---|
+| $p_0,\dots,p_{12}$ de $1/E_6$, $p_{12} = 524663917940510191509934144603104$ (carnet perdu, p. 104) | `e6InvCoeff_table`, `e6InvCoeff_twelve` | `Elenchus/LostNotebook/FourthPowersAndE6.lean` | [Lean ✓] (fini) |
+| $\mu^4 + \nu^4 + (\mu+\nu)^4 = 2(\mu^2+\mu\nu+\nu^2)^2$ (p. 94) | `fourth_powers_identity` | idem | [Lean ✓] |
+| 79 n'est pas somme de 18 puissances quatrièmes | `seventyNine_not_sum_18_fourth_powers` | idem | [Lean ✓] |
+| Coefficients du crank $\lambda_1,\dots,\lambda_{21}$ tels qu'écrits p. 58 ; la ligne $n=21$ telle qu'encrée est **fausse** | `crank_1`, …, `crank_21`, `crank_21_inked_false` | `Elenchus/LostNotebook/CrankCoefficients.lean` | [Lean ✓] (fini) |
+| Coefficients $u_n, v_n$ du produit de Rogers–Ramanujan, $n \le 100$ ; $u_{98}$ et $v_{94}$ diffèrent des valeurs encrées | `rrU_table`, `rrV_table`, `rrU_inked_iff`, `rrV_inked_iff` | `Elenchus/LostNotebook/RRFractionCoefficients.lean` | [Lean ✓] (fini) |
+| Relations thêta simulées d'ordre 5 de la p. 19, 60 premiers coefficients | `p019_05_mod_q60`, `p019_06_mod_q60`, … | `Elenchus/LostNotebook/MockThetaOrder5.lean` | [Lean ✓] (60 termes, pas l'identité) |
+| Page 75 (2), cas $x = 1,\dots,6$ | `ono75_item2_case_one`, …, `ono75_item2_case_six` | `Elenchus/Candidates/RamanujanOno75.lean` | [Lean ✓] (cas particuliers) |
+| Page 73 (8), lecture littérale : **fausse** | `ramanujan73_item8_literal_false` | `Elenchus/Candidates/RamanujanOno73.lean` | [Lean ✓] (réfutation) |
+
+Pour vérifier : depuis `dualscale/lean`, `lake env lean DualScale/Elenchus/LostNotebook/<fichier>.lean`, puis `#print axioms` sur un théorème. On ne doit lire que `propext`, `Classical.choice`, `Quot.sound`. Les évaluations par le noyau sont longues (des minutes) pour les plus grands tableaux.
+
+### F.3 Comment lire ces théorèmes (un exemple)
+
+*La page du crank.* Ramanujan écrit le coefficient de $q^n$ dans $\prod_{k\ge1} \frac{1-q^k}{(1-xq^k)(1-q^k/x)}$ comme un produit de petits polynômes en $a_k = x^k + x^{-k}$. Lean représente un tel polynôme symétrique par une liste d'entiers (les coefficients de $1, a_1, a_2, \dots$), la multiplication suivant la règle $a_i a_j = a_{i+j} + a_{|i-j|}$. Le théorème `crank_k` dit : le coefficient calculé à partir de la définition égale le produit de la page. Pour $n = 21$ la page oublie un facteur ; `crank_21_inked_false` dit que le produit tel qu'encré n'est *pas* le coefficient (termes constants $44$ et $48$). Deux contrôles relient la définition à quelque chose d'indépendant : en $x = 1$ les coefficients doivent être les nombres de partitions $p(n)$ (`crank_at_one`), et ils doivent vérifier la récurrence donnée par la dérivée logarithmique (`crank_logDeriv`).
+
+*Ce que cela ne dit pas.* Que le produit infini a ces coefficients pour tout $n$ ; que la page est complète ; ni rien sur le crank comme statistique des partitions.
+
+### F.4 Ce qui n'est pas prouvé
+
+- Une identité du Carnet perdu **en entier**. Seuls des énoncés finis (60 coefficients, $n \le 21$, $n \le 100$) et des cas particuliers sont en Lean.
+- Le théorème de Rogers–Ramanujan lui-même, et l'égalité de la fraction continue de la page avec le produit dont les coefficients sont tabulés.
+- La page 75 item (2) pour tout $x$ ; les items (3), (4), (6) de la même page sont énoncés comme candidats, non prouvés.
+- La congruence $p(5n+4) \equiv 0 \pmod 5$ pour tout $n$. C'est un théorème de Ramanujan, avec une preuve classique ; il n'est **pas** formalisé ici.
+
+### F.5 Pourquoi cela compte pour le fil du livre
+
+Le chapitre 9 disait que les lettres contiennent des erreurs à côté de vérités stupéfiantes. La relecture rend cette affirmation vérifiable page par page : la plupart des identités tiennent jusqu'au dernier coefficient qu'on sait calculer ; quelques-unes non, et on sait exactement où. C'est le couple intuition et preuve de ce livre, appliqué à tout un carnet : Namagiri propose, l'arithmétique des entiers juge, et la personne décide de ce que cela signifie.

@@ -42,7 +42,7 @@ Each round of the loop runs a workflow, then the gates, then updates the table b
 | G1 Letters re-read | Done: 8 of 8 pages. One `[?]` remains (a pencil note on page 76). Four items are legible and numerically false as written. |
 | G2 Lost notebook transcribed | Done: 133 of 133 pages; the validator reports 0 errors. |
 | G3 Exact triage | Done: every entry has a status and a `second_reader` field. 35 mismatches remain, 26 judged slips on the page and 9 open readings. |
-| G4 Lean | Partly done: candidates for page 75 items (2), (3), (4), (6); proved special cases only. No lost-notebook identity is proved in Lean. |
+| G4 Lean | Partly done: finite statements and special cases are proved (crank page 58 for n <= 21, Rogers–Ramanujan coefficients to n = 100, 1/E_6 table, fifth-order mock theta relations to 60 coefficients, page 75 item (2) for x = 1..6, refutation of page 73 item (8) as written). No lost-notebook identity is proved in full. p(5n+4) = 0 mod 5 for all n is not done. |
 | G5 Sequences | Partly done: pages 1 to 88; 76 of 285 non-parametric sequences were looked up in the OEIS. |
 | G6 Implications | Done as drafts by AI agents, reviewed by AI agents. Not read by a human. |
 
@@ -52,3 +52,5 @@ Each round of the loop runs a workflow, then the gates, then updates the table b
 2. Sequences: extend to pages 89 to 133 and look up the remaining sequences.
 3. A human reading of the 9 open mismatches and of the entries whose glyphs were settled by the computation rather than by the ink (each note says so).
 4. A comparison with the Andrews–Berndt volumes, which the agents could not open, to see which slips are already recorded.
+
+| 6 (Lean and book) | — | — | — | Lean files under `Elenchus/LostNotebook/`; student book Appendix F (FR and EN); MATHEMATICS.md reviewed (40 coherence tests, 40 pass). |

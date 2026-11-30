@@ -440,6 +440,14 @@ We subjected pages of Ramanujan's letters to Hardy to a three-level audit: indep
 | Bauer's series (p. 73) | `ramanujan73_item3_hypergeometric` | `Elenchus/Candidates/RamanujanOno73.lean` | stated, not proved |
 | Density $3/\pi^2$ (p. 70) | `ono70_item2a_density` | `Elenchus/Candidates/RamanujanOno70.lean` | stated, not proved |
 | Landau–Ramanujan constant (p. 70) | `ono70_item4_two_squares` | idem | stated, not proved |
+| $p_0,\dots,p_{12}$ of $1/E_6$, $p_{12} = 524663917940510191509934144603104$ (lost notebook, p. 104) | `e6InvCoeff_table`, `e6InvCoeff_twelve` | `Elenchus/LostNotebook/FourthPowersAndE6.lean` | [Lean ✓] (finite) |
+| $\mu^4 + \nu^4 + (\mu+\nu)^4 = 2(\mu^2+\mu\nu+\nu^2)^2$ (p. 94) | `fourth_powers_identity` | idem | [Lean ✓] |
+| 79 is not a sum of 18 fourth powers | `seventyNine_not_sum_18_fourth_powers` | idem | [Lean ✓] |
+| Crank coefficients $\lambda_1,\dots,\lambda_{21}$ as written on p. 58; the line for $n=21$ as inked is **false** | `crank_1`, …, `crank_21`, `crank_21_inked_false` | `Elenchus/LostNotebook/CrankCoefficients.lean` | [Lean ✓] (finite) |
+| Coefficients $u_n, v_n$ of the Rogers–Ramanujan product, $n \le 100$; $u_{98}$ and $v_{94}$ differ from the inked values | `rrU_table`, `rrV_table`, `rrU_inked_iff`, `rrV_inked_iff` | `Elenchus/LostNotebook/RRFractionCoefficients.lean` | [Lean ✓] (finite) |
+| Fifth-order mock theta relations of p. 19, first 60 coefficients | `p019_05_mod_q60`, `p019_06_mod_q60`, … | `Elenchus/LostNotebook/MockThetaOrder5.lean` | [Lean ✓] (60 terms, not the identity) |
+| Page 75 (2), the cases $x = 1,\dots,6$ | `ono75_item2_case_one`, …, `ono75_item2_case_six` | `Elenchus/Candidates/RamanujanOno75.lean` | [Lean ✓] (special cases) |
+| Page 73 (8), literal reading: **false** | `ramanujan73_item8_literal_false` | `Elenchus/Candidates/RamanujanOno73.lean` | [Lean ✓] (refutation) |
 
 To check for yourself, from `dualscale/lean`: `lake build DualScale.Physics.RamanujanBridge`, then `#print axioms` on the chosen theorem. One should read only `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -746,3 +754,49 @@ which gives $F(36) < 504\,885.5$. The nearest integer to $F(36)$ is therefore at
 *Proof.* With $p + q = 1$: $p' = p^2 + \tfrac12 (2pq) = p(p + q) = p$. $\blacksquare$
 
 One line. Hardy almost apologized for publishing it. It founded a science.
+
+---
+
+## Appendix F — The manuscripts re-read: what changed, what Lean now checks
+
+*Where this comes from.* After the first version of this book, the photographs of the eight letters to Hardy and all 133 pages of the *Lost Notebook* (Narosa facsimile, [Narosa1988]) were read again, page by page, by two independent AI readers each. Every statement that is a formal power series identity was then tested by exact computation of its first 60 coefficients. The result is in `docs/elenchus/lost_notebook/`: 812 verified rows, 35 mismatches, 667 statements that are not power series identities (tables, asymptotics, prose). **No human has read these transcriptions.** Three levels must stay separate: *reading* (what is written), *truth* (is it correct), *proof* (is it established). Sixty matching coefficients support a reading; they prove nothing.
+
+### F.1 What re-reading changed
+
+- **The letters.** The items that had been marked "illegible" are legible. The earlier errors were ours: a factorial sign read as a digit, a "2" read as a "3". On page 75, item (4), the leading coefficient is $2$, not $3$, so the formula of Ramanujan is correct and the "disagreement" disappeared. Item (2) reads $\theta = \tfrac13 + \tfrac{4}{135(x+k)}$ with $k$ between $\tfrac{8}{45}$ and $\tfrac{2}{21}$; for every integer $x$ from $1$ to $1000$ the computed $k(x)$ lies strictly between them.
+- **Four items are legible and false as written.** Page 73, item (7) (a $\sinh$ where a $\cosh$ gives equality to 40 digits), item (8) (right-hand side of the wrong sign), page 70/71 item III (3) (an approximation written as an equality), page 75 item (7) (nearest integer). Nobody should correct them silently: they are recorded as written.
+- **The Lost Notebook.** Of the 35 mismatches, 26 are judged slips on the page itself and 9 are readings that stay open. One example: the list on page 61 omits $n = 214$; a published study of these tables records the same omission. Many other slips are not known to have been noted before, which means only that the readers could not open the Andrews–Berndt volumes ([AndrewsBerndt]).
+
+### F.2 What Lean now checks
+
+Each of these is a theorem of this repository. The tag applies to the exact statement, never to what it suggests.
+
+| Result | Lean name | File (`dualscale/lean/DualScale/`) | Status |
+|---|---|---|---|
+| $p_0,\dots,p_{12}$ of $1/E_6$, $p_{12} = 524663917940510191509934144603104$ (lost notebook, p. 104) | `e6InvCoeff_table`, `e6InvCoeff_twelve` | `Elenchus/LostNotebook/FourthPowersAndE6.lean` | [Lean ✓] (finite) |
+| $\mu^4 + \nu^4 + (\mu+\nu)^4 = 2(\mu^2+\mu\nu+\nu^2)^2$ (p. 94) | `fourth_powers_identity` | idem | [Lean ✓] |
+| 79 is not a sum of 18 fourth powers | `seventyNine_not_sum_18_fourth_powers` | idem | [Lean ✓] |
+| Crank coefficients $\lambda_1,\dots,\lambda_{21}$ as written on p. 58; the line for $n=21$ as inked is **false** | `crank_1`, …, `crank_21`, `crank_21_inked_false` | `Elenchus/LostNotebook/CrankCoefficients.lean` | [Lean ✓] (finite) |
+| Coefficients $u_n, v_n$ of the Rogers–Ramanujan product, $n \le 100$; $u_{98}$ and $v_{94}$ differ from the inked values | `rrU_table`, `rrV_table`, `rrU_inked_iff`, `rrV_inked_iff` | `Elenchus/LostNotebook/RRFractionCoefficients.lean` | [Lean ✓] (finite) |
+| Fifth-order mock theta relations of p. 19, first 60 coefficients | `p019_05_mod_q60`, `p019_06_mod_q60`, … | `Elenchus/LostNotebook/MockThetaOrder5.lean` | [Lean ✓] (60 terms, not the identity) |
+| Page 75 (2), the cases $x = 1,\dots,6$ | `ono75_item2_case_one`, …, `ono75_item2_case_six` | `Elenchus/Candidates/RamanujanOno75.lean` | [Lean ✓] (special cases) |
+| Page 73 (8), literal reading: **false** | `ramanujan73_item8_literal_false` | `Elenchus/Candidates/RamanujanOno73.lean` | [Lean ✓] (refutation) |
+
+To check: from `dualscale/lean`, `lake env lean DualScale/Elenchus/LostNotebook/<file>.lean`, then `#print axioms` on a theorem. One should read only `propext`, `Classical.choice`, `Quot.sound`. The evaluations by the kernel are long (minutes) for the larger tables.
+
+### F.3 How to read these theorems (a worked example)
+
+*The crank page.* Ramanujan writes the coefficient of $q^n$ in $\prod_{k\ge1} \frac{1-q^k}{(1-xq^k)(1-q^k/x)}$ as a product of small polynomials in $a_k = x^k + x^{-k}$. Lean represents such a symmetric polynomial as a list of integers (the coefficients of $1, a_1, a_2, \dots$), with multiplication following the rule $a_i a_j = a_{i+j} + a_{|i-j|}$. The theorem `crank_k` says: the coefficient computed from the definition equals the product on the page. For $n = 21$ the page leaves out one factor; `crank_21_inked_false` says that the product as inked is *not* the coefficient (constant terms $44$ and $48$). Two cross-checks tie the definition to something independent: at $x = 1$ the coefficients must be the partition numbers $p(n)$ (`crank_at_one`), and they must satisfy the recurrence given by the logarithmic derivative (`crank_logDeriv`).
+
+*What it does not say.* That the infinite product has these coefficients for all $n$; that the page is complete; or anything about the crank as a statistic on partitions.
+
+### F.4 What is not proved
+
+- Any Lost Notebook identity **in full**. Only finite statements (60 coefficients, $n \le 21$, $n \le 100$) and special cases are in Lean.
+- The Rogers–Ramanujan theorem itself, and the equality of the page's continued fraction with the product whose coefficients are tabulated.
+- Page 75 item (2) for every $x$; items (3), (4), (6) of the same page are stated as candidates, not proved.
+- The congruence $p(5n+4) \equiv 0 \pmod 5$ for all $n$. It is Ramanujan's theorem, with a classical proof; it is **not** formalized here.
+
+### F.5 Why it matters for the book's thread
+
+Chapter 9 said that the letters contain errors next to astonishing truths. The re-reading makes that statement checkable page by page: most identities hold to the last coefficient we can compute; a few do not, and we know exactly where. That is the intuition-and-proof pair of this book, applied to a whole notebook: Namagiri proposes, the arithmetic of the integers judges, and the person decides what it means.

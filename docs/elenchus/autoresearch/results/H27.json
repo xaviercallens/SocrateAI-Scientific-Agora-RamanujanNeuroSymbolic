@@ -1,0 +1,14 @@
+{
+ "id": "H27",
+ "status": "keep",
+ "score": 7,
+ "score_breakdown": {"E": 3, "N": 1, "V": 1, "F": 2},
+ "round": "3-deep",
+ "evidence": "Round 3: M in 2..120, d<=2M+2, 0 mismatches. Deep (experiments/h27_round2.py, second algorithm = three-term recurrence evaluated at a primitive d-th root of unity in F_P, two primes; nonzero value = exact refutation): all d<=2200 and all 2<=M<=2200 for both L0 and L1, 0 mismatches against the prediction (9.7 million (d,M,family) cases). Exact Z[x]/Phi_d (no modular arithmetic) for d<=120, M<=400, both families: 0 mismatches (240 runs). Because deg L0(M) is about M^2/4, 'all d' is covered only for M<=93 (d<=2200); for larger M the claim is verified for d<=2200 only (the earlier d<=2M+2 cap was a real gap and is reported). 6/6 perturbed predictions fail. Finite agreement is evidence, not proof, except for the part proved in Lean.",
+ "proved_in_lean": "For every d>0 with 5|d and every k: Phi_d | L0(X, k*d+d-1) and Phi_d | L1(X, k*d) (dualscale/lean/DualScale/Elenchus/Autoresearch/H27.lean; direction 'divisor implies divisibility', all such d at once). Not proved: the converse (no other cyclotomic factors), and the families Phi_M | L0(M) for M=+-2 mod 5, Phi_{M+1} | L1(M).",
+ "controls": "6/6 refuted (reproduced in h27_round2.py).",
+ "novelty_search": "2026-11-30, web (standard mode): (1) 'cyclotomic polynomial factors of Schur polynomials Rogers-Ramanujan finite q-Fibonacci divisibility': found Schur-polynomials-at-roots-of-unity (arXiv 2403.10817, different objects), Warnaar partial sums (math/0108193), Hou-type simple proofs of Schur/Bressoud polynomials (math/0701802), Stanley cyclotomic identities; none treats cyclotomic factors of Schur's polynomial. (2) fetched arXiv 1604.07977 (Cigler, survey of q-Fibonacci divisibility): abstract only, no statement on 5|d found on the fetched page; (3) Pan, arXiv math/0508546: prime p=+-1 mod 5 gives [p]_q | G_{p-1}(q) (same circle as the first family). OEIS: a search by initial terms of the number sequence was not informative (L0/L1 are polynomials, not integer sequences); no OEIS check of the d-sets possible. Not searched: zbMATH, MathOverflow, Andrews-Berndt volumes. Result: the 5|d family not found in these sources. NOT a novelty claim; it follows from Schur's formula in a few lines (see deep/H27.md) and may well be in the q-series literature.",
+ "lean_plan": "DONE for the 5|d family (see proved_in_lean). Remaining: M=+-2 mod 5 (Phi_M | L0(M)): needs M-th root evaluation of the Schur-Andrews sum with M=d, where [d, m] vanishes for 0<m<d, leaving only m=0,d terms: feasible with the same tools, est. 1-2 hours (L1 analogue Phi_{M+1}|L1(M) is the same statement shifted). Converse (completeness of the d-set): needs a classification of when the monodromy entry P_21(d) vanishes; no route known.",
+ "scripts": ["experiments/h27.py", "experiments/h27_round2.py"],
+ "date": "2026-11-30"
+}

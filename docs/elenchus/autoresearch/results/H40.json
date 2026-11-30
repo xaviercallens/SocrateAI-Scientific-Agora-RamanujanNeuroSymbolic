@@ -1,0 +1,43 @@
+{
+ "id": "H40",
+ "status": "known",
+ "score": 6,
+ "subscores": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 3
+ },
+ "evidence": "0 failures: 110823 (k,p,n) cases, k<=48, n<=900, primes 2..23, plus prime-power refinement; independent method agrees. E3 (controls and independent method), N0 (elementary), V0 (elementary and standard), F3 (general, a few hours).",
+ "controls": {
+  "total": 5,
+  "refuted_as_intended": 5,
+  "note": "5 refuted of 5"
+ },
+ "novelty_search": "No dedicated search; the statement is the freshman's dream applied to Euler's product; assumed known (V=0).",
+ "lean_plan": "Theorem over ZMod p: in (ZMod p)[X], (prod_{m=1}^N (1-X^m))^(p*j) = expand p ((prod (1-X^m))^j) by ZMod.expand_card and map_prod; coefficients vanish off multiples of p by Polynomial.coeff_expand; pass to the inverse power series (unit). Prime-power version by induction on a with (1-x)^(p^a) = (1-x^p)^(p^(a-1)) mod p^a (Int.ModEq pow lemma).",
+ "run": {
+  "id": "H40",
+  "ok": true,
+  "range": "n<=900, k<=48",
+  "cases": 110823,
+  "controls_failed": 5,
+  "controls_total": 5,
+  "seconds": 7.4,
+  "detail": {
+   "fails_mod_p": 0,
+   "fails_mod_pa": 0,
+   "first_fail": null,
+   "independent_method_agrees_k_le_12_n_le_260": true,
+   "control_violation_counts": {
+    "wrong_k_p2": 438,
+    "mod_p2": 157,
+    "shift_index": 200,
+    "wrong_j": 52,
+    "mod_p_a_plus_1": 100
+   }
+  }
+ },
+ "iterations": 3,
+ "round": "3 (log_round3_C.tsv)"
+}

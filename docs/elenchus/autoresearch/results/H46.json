@@ -1,0 +1,62 @@
+{
+ "id": "H46",
+ "status": "known",
+ "score": 6,
+ "subscores": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 2
+ },
+ "evidence": "0 failures n<=1200 for (a),(a'),(b),(c); independent rank-difference computation agrees; 15/15 controls refuted. E3 N1 V0 F2 (f, phi parts: Euler's identity and Frobenius in ZMod 2 [[X]] feasible in days; nu part needs an extra identity).",
+ "controls": {
+  "total": 15,
+  "refuted_as_intended": 15,
+  "note": "15 refuted of 15"
+ },
+ "novelty_search": "WebSearch 2026-11-30 'mock theta function nu(q) parity of coefficients modulo 2 ...': found the APSY and parity papers, snippets only.",
+ "lean_plan": "Plan: over ZMod 2 power series, truncate sums; (1+X^k)^2 = 1+X^(2k) by CharTwo.add_sq; Euler identity sum z^n q^(n(n-1))/(q^2;q^2)_n = prod(1+z q^(2k)) as a PowerSeries identity (Finset induction on a truncated version); conclude f = phi mod 2. Rank-symmetry argument for mod 4 would need Dyson rank, not in Mathlib.",
+ "run": {
+  "id": "H46",
+  "ok": true,
+  "range": "n<=1200",
+  "cases": 3603,
+  "controls_failed": 15,
+  "controls_total": 15,
+  "seconds": 3.2,
+  "detail": {
+   "results": {
+    "a_f_eq_P_mod2": true,
+    "a2_f_eq_P_mod4_(rank_symmetry:_alpha-p=-2N_odd,_N_odd_even)": true,
+    "b_phi_eq_P_mod2": true,
+    "c_nu_eq_TP_mod2": true,
+    "independent_alpha_equals_rank_difference_n<=200": true
+   },
+   "first_n_where_control_differs_from_P_mod2": {
+    "psi": 0,
+    "chi": 2,
+    "omega": 1,
+    "rho": 1
+   },
+   "control_counts": {
+    "psi_eq_P_mod2": 1,
+    "psi_eq_TP_mod2": 1,
+    "chi_eq_P_mod2": 1,
+    "chi_eq_TP_mod2": 1,
+    "omega_eq_P_mod2": 1,
+    "omega_eq_TP_mod2": 1,
+    "rho_eq_P_mod2": 1,
+    "rho_eq_TP_mod2": 1,
+    "f_eq_P_mod3": 1,
+    "phi_eq_P_mod3": 1,
+    "f_eq_P_mod8": 1,
+    "phi_eq_P_mod4": 1,
+    "nu_eq_P_mod2": 1,
+    "nu_eq_T1P_mod2_(k(k+1)/2)": 1,
+    "nu_eq_T3(k-1)P_mod2": 1
+   }
+  }
+ },
+ "iterations": 1,
+ "round": "3 (log_round3_C.tsv)"
+}

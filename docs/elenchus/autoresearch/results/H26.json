@@ -1,0 +1,48 @@
+{
+ "id": "H26",
+ "status": "known",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "evidence": "Exponents c_n of S: -1,-1,-2,-2,-4,-4,-8,-10,-17,-24,-41,-61,... growing geometrically, no period <=100 on [120,420). Positive controls (G, H, G(-q)) periodic as predicted. Negative statement, finite window: evidence only.",
+ "controls": "3/3 positive controls behaved as predicted (periods 5, 5, 20). Note controls_failed in h26.py counts positive controls that wrongly failed (0).",
+ "novelty_search": "No source queried for this exact sum beyond the general RR search of 2026-11-30; not found; no claim.",
+ "lean_plan": "Done in round 2 (conditional form): DualScale/Elenchus/Autoresearch/H26.lean. Next: formalise the formal-to-analytic transfer (PowerSeries to analytic on the unit ball), and S1 at q=4/5.",
+ "scripts": [
+  "experiments/h26.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30",
+ "round2": {
+  "date": "2026-11-30",
+  "status": "known (statement true; reason is elementary and the underlying facts are in the literature/OEIS); proved in Lean conditionally on the formal-to-analytic transfer",
+  "score": 5,
+  "subscores": "E3 N0 V0 F2",
+  "computation": "series of S and S1 to q^1199 by two loop structures (iterative 1/(q)_k vs partition table), identical; exponents c_n by Moebius inversion of the log-derivative to n<1200 and by an independent successive-peeling algorithm to n<300, identical; product of (1-q^n)^(-c_n) reconstructs the series to q^59. No eventual period <=150 on [150,1200) for either sum. All c_n negative for the last 30 indices; log2|c_n|/n -> 0.787 (S) and 0.498 (S1), toward log2(1/rho). Exact Fraction bisection: real zero of S at 0.576148(7..8), of S1 at 0.704180(4..5); 1/rho(S)=1.73566, matching OEIS A003116 (d=1.7356628245, radius 0.5761). Rigorous Fraction certificates S(3/5)<0 (upper bound -1128797279/26656000000) and S1(4/5)<0 (alternating bound, ratio<1).",
+  "falsification": "z-family sum_k z^k q^(k^2)/(q)_k, z in {1,-1/4,-1/2,-1,-2,-3}, a=0,1, rational sample q=i/10: z=1 never negative (control: positive, G,H are products), z=-1/4 never negative on the grid (no claim), z<=-1/2 negative somewhere. Controls G, H (period 5) and G(-q) (period 20) from round 1 remain periodic.",
+  "hand_proof": "If c_n bounded, prod (1-q^n)^(-c_n)=exp(sum c_n sum_m q^(nm)/m) converges absolutely on |q|<1, is analytic, positive on (0,1), and has the formal product as Taylor series. S is analytic on |q|<1. Equal Taylor series give equal functions. S(3/5)<0 contradicts positivity. The formal-to-analytic transfer is standard but only sketched here. Obstacle for unbounded exponents: none needed, the true exponents grow like (1/0.5761)^n because S has a zero at 0.5761.",
+  "novelty_search": {
+   "date": "2026-11-30",
+   "sources": [
+    "OEIS by initial terms: S = A039924 (g.f. exactly this sum; Fine 26.11, Ramanujan lost notebook form, Lehmer tridiagonal determinant, Ekhad-Zeilberger arXiv:1808.06730), S1 = A224898",
+    "OEIS A003116 = 1/S: positive coefficients, a(n)~c d^n, d=1.7356628245, radius of convergence 0.5761 (Pringsheim: S has a real zero there)",
+    "web search standard: signed Rogers-Ramanujan sum not product, z-deformation z=-1, Lehmer tridiagonal reciprocal"
+   ],
+   "result": "S and S1 are known functions; the real zero (radius 0.5761) of S is known through A003116 and implies S is not a bounded-exponent product. No source stating the non-product claim in these words was found in snippets, which is not novelty. V=0."
+  },
+  "lean": {
+   "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H26.lean",
+   "status": "compiles (flock lake env lean, no output), #print axioms of no_periodic_product: propext, Classical.choice, Quot.sound. No sorry, no native_decide.",
+   "proved": "limit_neg (any limit of the partial sums of S(3/5) is <0), tprod_pos_of_bounded, no_bounded_product and no_periodic_product (conditional on the analytic identity at q=3/5 as hypothesis).",
+   "not_proved": "formal power series identity implies the analytic identity; S1 certificate in Lean; unbounded exponents."
+  },
+  "scripts": [
+   "experiments/round2/h26_r2_deep.py",
+   "experiments/round2/h26_r2_output.json"
+  ]
+ }
+}

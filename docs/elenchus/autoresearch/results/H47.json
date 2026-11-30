@@ -1,0 +1,55 @@
+{
+ "id": "H47",
+ "status": "known",
+ "score": 5,
+ "subscores": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "evidence": "0 violations in 41359 (k,m) cases; 6/6 controls refuted. E3 N0 V0 F2.",
+ "controls": {
+  "total": 6,
+  "refuted_as_intended": 6,
+  "note": "6 refuted of 6"
+ },
+ "novelty_search": "No dedicated search; elementary.",
+ "lean_plan": "Plan: define p_k via PowerSeries (invOfUnit of the truncated product, or coefficients of a recursive definition), prove (1-X)*P_k = P_{k-1}*Q with Q non-negative coefficient series; coefficient comparison by induction. Mathlib: PowerSeries.coeff_mul, Finset.sum_antidiagonal; infinite Euler product needs a truncation argument.",
+ "run": {
+  "id": "H47",
+  "ok": true,
+  "range": "k=2..60, m<=700",
+  "cases": 41359,
+  "controls_failed": 6,
+  "controls_total": 6,
+  "seconds": 13.4,
+  "detail": {
+   "violations": {
+    "i": 0,
+    "ii": 0,
+    "iii": 0,
+    "iv": 0
+   },
+   "independent_method_agrees": true,
+   "control_violation_counts": {
+    "increment>=p_{k-1}(m)+p_{k-1}(m-1)": 3260,
+    "strict_increase_k=1": 1,
+    "increment>=p_{k-1}(m)+1": 118,
+    "decreasing": 41300,
+    "iii_with_p_instead_of_r": 1190,
+    "k_decreasing_p_k(m)<=p_{k-1}(m)": 41300
+   },
+   "p24(1..6)": [
+    24,
+    324,
+    3200,
+    25650,
+    176256,
+    1073720
+   ]
+  }
+ },
+ "iterations": 2,
+ "round": "3 (log_round3_C.tsv)"
+}

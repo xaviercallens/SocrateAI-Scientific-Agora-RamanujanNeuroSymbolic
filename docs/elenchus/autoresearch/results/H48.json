@@ -1,0 +1,20 @@
+{
+ "id": "H48",
+ "status": "known",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "evidence": "Exact for n<12000: tau(n) odd for exactly the 55 odd squares below 12000, no other n. Independent: Hecke table reproduces tau for all n<12000; sigma_11 parity route agrees. Finite agreement is evidence; the general statement follows from Jacobi (published).",
+ "controls": "4/4 controls have counterexamples (first: n=4, n=3, n=1, n=25).",
+ "novelty_search": "Web search (standard), 2026-11-30, mathematics queries only; OEIS text search by initial terms where stated; no source opened beyond result summaries. Absence of a hit is not novelty. Queries: 'Ramanujan tau function tau(n) odd if and only if n is an odd square'; OEIS by terms 1,-24,252,-1472,4830,-6048. Found: stated as well-known with proof via Jacobi triple product (arXiv 2101.02933, 2603.29970). KNOWN.",
+ "lean_plan": "General theorem, conditional on Jacobi cube (hypothesis E^3 = sum (-1)^m (2m+1) X^(m(m+1)/2), R1, as in H06). Steps: char-2 Frobenius (E^8 = expand 8 E in PowerSeries (ZMod 2)), coeff of expand, (2m+1)^2 = 8*(m(m+1)/2)+1 (omega), uniqueness of m by odd-square decoding. Parity of 2m+1 mod 2 gives coefficient 1. Mathlib: PowerSeries.expand, ZMod 2 frobenius, Nat.sqrt. No sorry; feasible in hours-days. Not attempted in Lean this session.",
+ "scripts": [
+  "experiments/h48.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30"
+}

@@ -69,3 +69,15 @@ All five compile (`lake env lean`, 0 errors; H04 ≈ 142 s, others ≤ 20 s CPU)
 3. H04: finiteness of all zeros; link the partition list to `partNum`. 4. H12: literature search for mod 7, 11, and a Lean exercise. 5. H11: certified intervals, or leave open.
 6. Finish the unsearched literature gaps; ask a specialist.
 7. Human review before anything leaves the repository.
+
+## 8. Round 3 (55 hypotheses)
+
+Added after sections 1-7 (which are unchanged, so their counts and "no unconditional theorem" statement describe the state after round 2). Written by an AI agent session; no human review. Details: `SELECTION_ROUND3.md`, `JEPA_RETEST.md`, `DISCOVERIES.md`.
+
+- **Hypotheses.** H22-H55 added (34 new). By the current result files: known 23, false 7 (H30, H35, H36, H38, H43, H53, H54), keep 3 (H27, H42, H45), discard 1 (H28). No new mathematics established; the three "keep" items are evidence-level (H27 partly in Lean; H45 proved in Lean but trivial; H42 finite certificate only).
+- **Section 5 is superseded on one point.** Round 2 said no unconditional theorem had been produced and listed Jacobi's eta-cubed identity as the first hypothesis to remove. It is now proved: `JacobiCube.lean` (`jacobi_cube`, `jacobi_cube_tprod`, `coeff_jacobi_cube`) and `RamanujanCongruences.lean` (`euler_partSeries_mul`, `ramanujan_mod5`, `ramanujan_mod7`, `jacobi_cube_zmod`, `H06_euler_unconditional`). Both files recompiled in this session with `lake env lean`, 0 errors, no `sorry`/`axiom`/`native_decide`; `#print axioms` = propext, Classical.choice, Quot.sound. They are classical theorems formalised (Jacobi, Euler, Ramanujan 1919, Kiming-Olsson 1992), not discoveries. H06 (known) is now unconditional, and the hypotheses of H48 and of `ramanujan_mod5_of_euler_jacobi` are discharged.
+- **Adversarial review (second session, 2026-11-30).** Recompiled JacobiCube, RamanujanCongruences, H26, H27, H42, H45 (0 errors; only linter warnings); `#print axioms` re-checked on the main theorems of JacobiCube, RamanujanCongruences and H27 (propext, Classical.choice, Quot.sound only); status counts (23/7/3/1) recounted from the result files; experiments h30 and h45 re-run with the recorded outputs. Wording was weakened where it overreached (H45 "trivial"; H27 modular evidence is not exact verification). This is still AI review, not human review.
+- **JEPA-LeanLM retest.** 1/12 (one linear `omega`); it returns the nearest of 169 HiveMind lemmas, not Mathlib; no DeepSeek-Prover route in the gateway; all proofs hand-written.
+- **Literature this session** (snippets only): no Lean formalisation of p(5n+4) or p(7n+5) found; nothing found on the cyclotomic-factor pattern of H27 (see `DISCOVERIES.md` for queries and what was not searched). Not novelty.
+- **Still open.** H27 converse and the M = +-2 mod 5 families, H42 asymptotics, p(11n+6), H04 finiteness, H07/H14 identities, human review.
+- **Book.** Appendix J (`docs/book/etudiant/parts/corollaries_fr.md`, `corollaries_en.md`) explains these results and what Lean does and does not check.

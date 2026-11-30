@@ -1,0 +1,74 @@
+{
+ "id": "H44",
+ "status": "known",
+ "score": 4,
+ "subscores": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "evidence": "0 failures to n<=320 (M_2 = 2np(n) used as sanity), 6/6 controls refuted. E3 N0 V0 F1 (needs the crank generating function and Eisenstein/Ramanujan identities).",
+ "controls": {
+  "total": 6,
+  "refuted_as_intended": 6,
+  "note": "6 refuted of 6"
+ },
+ "novelty_search": "WebSearch 2026-11-30 'Atkin Garvan relations between the ranks and cranks ... quasimodular'.",
+ "lean_plan": null,
+ "run": {
+  "id": "H44",
+  "ok": true,
+  "range": "n<=320",
+  "cases": 963,
+  "controls_failed": 6,
+  "controls_total": 6,
+  "seconds": 1.6,
+  "detail": {
+   "M4_coeffs[1,E2,E2^2,E4]": [
+    "1/80",
+    "-1/24",
+    "1/48",
+    "1/120"
+   ],
+   "M4_bad_n": [],
+   "M4_fresh_equations": 308,
+   "M6_coeffs[1,E2,E2^2,E4,E2^3,E2E4,E6]": [
+    "1/448",
+    "-1/64",
+    "5/192",
+    "1/96",
+    "-5/576",
+    "-1/96",
+    "-1/252"
+   ],
+   "M6_bad_n": [],
+   "M8_coeffs[1,E2,E2^2,E4,E2^3,E2E4,E6,E2^4,E2^2E4,E4^2,E2E6]": [
+    "1/2304",
+    "-1/192",
+    "7/384",
+    "7/960",
+    "-35/1728",
+    "-7/288",
+    "-1/108",
+    "35/6912",
+    "7/576",
+    "19/2880",
+    "1/108"
+   ],
+   "M8_bad_n": [],
+   "M8_fresh_equations": 290,
+   "M6_fresh_equations": 300,
+   "control_counts": {
+    "M4_without_E4": 1,
+    "rank_N2_in_span(1,E2)": 1,
+    "rank_N2_in_span(1,E2,E2^2,E4)": 1,
+    "M4_without_E2^2": 1,
+    "M4_with_E6_instead_of_E4": 1,
+    "M4_coeff_perturbed": 1
+   }
+  }
+ },
+ "iterations": 2,
+ "round": "3 (log_round3_C.tsv)"
+}

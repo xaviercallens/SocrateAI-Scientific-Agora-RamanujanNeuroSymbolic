@@ -1,0 +1,150 @@
+{
+ "id": "H43",
+ "status": "false",
+ "score": 4,
+ "subscores": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "evidence": "Counterexample: t=25, n=24: crank class counts (r=0..24) = [95,90,90,83,80,70,66,56,51,44,40,35,35,35,35,40,44,51,56,66,70,80,83,90,90], p(24)/25 = 63 (brute-force enumeration agrees). All six t fail at the first three n; calibration as expected. E3 N0 V0 F1 (n=24 certificate by decide).",
+ "controls": {
+  "total": 5,
+  "refuted_as_intended": 5,
+  "note": "5 expected-behaviour controls, all as expected"
+ },
+ "novelty_search": "No dedicated search (negative stress test; failure is the expected folklore).",
+ "lean_plan": "Finite certificate: crank counts of the 1575 partitions of 24 by decide; not a general theorem.",
+ "run": {
+  "id": "H43",
+  "ok": true,
+  "range": "n<=900",
+  "cases": 48,
+  "controls_failed": 5,
+  "controls_total": 5,
+  "seconds": 0.1,
+  "detail": {
+   "claim_equidistributed_per_t": {
+    "25": [
+     false,
+     false,
+     false
+    ],
+    "35": [
+     false,
+     false,
+     false
+    ],
+    "49": [
+     false,
+     false,
+     false
+    ],
+    "55": [
+     false,
+     false,
+     false
+    ],
+    "77": [
+     false,
+     false,
+     false
+    ],
+    "121": [
+     false,
+     false,
+     false
+    ]
+   },
+   "calibration_hold_5_7_11_must_be_true": {
+    "5": [
+     true,
+     true,
+     true
+    ],
+    "7": [
+     true,
+     true,
+     true
+    ],
+    "11": [
+     true,
+     true,
+     true
+    ]
+   },
+   "control_fail_13_17_19": {
+    "13": [
+     false,
+     false,
+     false
+    ],
+    "17": [
+     false,
+     false,
+     false
+    ],
+    "19": [
+     false,
+     false,
+     false
+    ]
+   },
+   "rank_5_7_must_hold_11_25_must_fail": {
+    "5": [
+     true,
+     true,
+     true
+    ],
+    "7": [
+     true,
+     true,
+     true
+    ],
+    "11": [
+     false,
+     false,
+     false
+    ],
+    "25": [
+     false,
+     false,
+     false
+    ]
+   },
+   "counterexample_n24_t25_class_counts": [
+    95,
+    90,
+    90,
+    83,
+    80,
+    70,
+    66,
+    56,
+    51,
+    44,
+    40,
+    35,
+    35,
+    35,
+    35,
+    40,
+    44,
+    51,
+    56,
+    66,
+    70,
+    80,
+    83,
+    90,
+    90
+   ],
+   "p24": 1575,
+   "p24_over_25": 63,
+   "bruteforce_enumeration_agrees": true
+  }
+ },
+ "iterations": 1,
+ "round": "3 (log_round3_C.tsv)"
+}

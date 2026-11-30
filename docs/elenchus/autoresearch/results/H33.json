@@ -1,0 +1,17 @@
+{
+ "id": "H33",
+ "status": "known",
+ "score": 5,
+ "score_breakdown": "E2 N0 V0 F3",
+ "evidence": "n<12000, 3 methods, 0 mismatches, odd-forcing checked over all triples with sum<96008; all n representable. 5/5 perturbed controls refuted after replacing two uninformative controls (the uninformative ones are why E=2, not 3).",
+ "controls": "5/5 refuted (after fix)",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "note": "Classical Gauss/Legendre; known."
+ },
+ "lean_plan": "theorem: (exists a b c, n = T a + T b + T c) <-> exists x y z, 8*n+3 = x^2+y^2+z^2 : forward x=2a+1 ...; backward: squares mod 8 in {0,1,4}, sum=3 forces all =1 mod 8, so x,y,z odd (decide on ZMod 8 / Nat.sq_mod_eight style case split). Hours (F3).",
+ "scripts": [
+  "experiments/h33.py"
+ ],
+ "round": 3
+}

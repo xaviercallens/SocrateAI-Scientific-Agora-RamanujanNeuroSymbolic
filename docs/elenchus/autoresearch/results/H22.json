@@ -1,0 +1,20 @@
+{
+ "id": "H22",
+ "status": "known",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 3
+ },
+ "evidence": "Verified exactly: 700 values of M by direct binomial sums, 45 by polynomial evaluation, 0 failures, two independent routes. 6/6 controls refuted. Finite check; the general statement follows from L0_rec at q=1 and Fa_rec.",
+ "controls": "6 of 6 perturbed statements refuted (see h22.py).",
+ "novelty_search": "Web search 2026-11-30 (standard): 'Schur polynomials Rogers-Ramanujan ... Fibonacci q=-1' found Andrews' q-Fibonacci framing (Schur recursion S_n=S_{n-1}+q^{n-2}S_{n-2}); classical. Known.",
+ "lean_plan": "theorem L0_one (M) : L0 (1:ℤ) M = Nat.fib (M+1) and L1_one : L1 (1:ℤ) M = Nat.fib M; from L0_rec/L1_rec (with b=1, pow_one simp) by two-step induction, base cases by simp [L0]. Fa version via L0_eq_Fa. Hours.",
+ "scripts": [
+  "experiments/h22.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30"
+}

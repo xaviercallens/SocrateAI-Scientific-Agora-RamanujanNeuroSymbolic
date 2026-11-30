@@ -1,0 +1,20 @@
+{
+ "id": "H30",
+ "status": "false",
+ "score": 3,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 0
+ },
+ "evidence": "FALSE. L0(q,11) = [1,1,1,1,2,2,3,3,4,5,6,6,7,7,8,8,9,8,9,8,8,7,7,5,5,4,3,2,2,1,1] is not unimodal (8,9,8,9,8). L0 fails for every odd M in 11..21 (and more), L1 already for M=3..8 (first failure M=3). Gaussian binomial control unimodal as it must. Note: a scratch look at M<30 before writing the experiment hinted at this; the experiment is the record.",
+ "controls": "Positive controls passed (Gaussian binomials n<=41 unimodal; test function sanity).",
+ "novelty_search": "Not applicable (false).",
+ "lean_plan": "null (false); a counterexample could be verified by decide on the coefficient list (finite, L0 11).",
+ "scripts": [
+  "experiments/h30.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30"
+}

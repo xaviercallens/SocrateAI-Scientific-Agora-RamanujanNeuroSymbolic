@@ -1,0 +1,20 @@
+{
+ "id": "H29",
+ "status": "known",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 3
+ },
+ "evidence": "0 mismatches in 12880+ pairs by two routes; 5/5 controls refuted.",
+ "controls": "5/5 refuted.",
+ "novelty_search": "Web 2026-11-30: results discuss q=-1 as Euler characteristic of real Grassmannians; exact formula text not displayed in snippets. Treated as classical; not new.",
+ "lean_plan": "theorem gb_neg_one (n k): gb (-1:ℤ) n k = if n%2=0 ∧ k%2=1 then 0 else (Nat.choose (n/2) (k/2) : ℤ); induction on n with gb_succ_succ, case split on parities, Nat.choose_succ_succ; omega for index arithmetic. Hours to a day.",
+ "scripts": [
+  "experiments/h29.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30"
+}

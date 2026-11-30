@@ -1,0 +1,122 @@
+{
+ "page": 18,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-054.jpg",
+ "topic": "5-dissection of the rank-type series F(q) at fifth roots of unity; definitions of phi, psi; scratch work",
+ "entries": [
+  {
+   "id": "p018-01",
+   "latex": "F(q) = \\sum_{m\\ge0} \\frac{q^{m^2}}{\\prod_{k=1}^m(1-2q^k\\cos\\frac{2n\\pi}{5}+q^{2k})},\\quad n=1,2",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition (called f(q) on page 20).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-02",
+   "latex": "\\phi(q) = \\sum_{m\\ge0} \\frac{q^{5m^2}}{(q;q^5)_{m+1}(q^4;q^5)_m}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition; here WITHOUT the -1 that page 20 puts in phi.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-03",
+   "latex": "\\psi(q) = \\sum_{m\\ge0} \\frac{q^{5m^2}}{(q^2;q^5)_{m+1}(q^3;q^5)_m}",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition; here WITHOUT the -1 that page 20 puts in psi.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-04",
+   "latex": "[q^{0/5}]\\ F(q^{1/5}):\\quad \\sum_m a_{5m}q^m = \\frac{\\sum(-1)^mq^{m(5m+1)/2}}{(q,q^4;q^5)_\\infty^2} - 4\\sin^2\\frac{n\\pi}{5}\\{\\phi(q)-1\\}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). Computed for n = 1 (x = 2cos(2pi/5)); n = 2 follows by conjugation. This is the mod-5 rank dissection (Atkin and Swinnerton-Dyer / Garvan): identification from memory, not checked against the literature. Second reader: the check uses page 20's phi (= page 18's phi - 1), which is exactly the '{phi(q) - 1}' written on this page.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-04b",
+   "latex": "[q^{1/5}]\\ F(q^{1/5}):\\quad \\sum_m a_{5m+1}q^m = \\frac{(q^5;q^5)_\\infty}{(q,q^4;q^5)_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). ",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-04c",
+   "latex": "[q^{2/5}]\\ F(q^{1/5}):\\quad \\sum_m a_{5m+2}q^m = 2\\cos\\frac{2n\\pi}{5}\\frac{(q^5;q^5)_\\infty}{(q^2,q^3;q^5)_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). ",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-04d",
+   "latex": "[q^{3/5}]\\ F(q^{1/5}):\\quad \\sum_m a_{5m+3}q^m = -2\\cos\\frac{2n\\pi}{5}\\Big\\{\\frac{\\sum(-1)^mq^{m(5m+3)/2}}{(q^2,q^3;q^5)_\\infty^2} + 4\\sin^2\\frac{2n\\pi}{5}\\frac{\\psi(q)-1}{q}\\Big\\}",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). This term is overwritten on the page (blotted leading sign, struck group in the numerator, mark on the argument of psi). The reading adopted is the one of the clean copy on page 20; it agrees with the computation. Not tried: other signs. Second reader: re-read the overwritten q^(3/5) term on an enlarged crop: leading sign is a blot over a stroke, numerator '1 [struck group] q^4 + q^7 + ..', denominator (1-q^2)^2(1-q^3)^2(1-q^7)^2, then '+ 4 sin^2(2n pi/5)' continued on the next line by '(1/q){psi(q[^3?]) - 1}'. The adopted reading is allowed by the ink; the check tests exactly that reading with psi of page 18 minus 1.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-04e",
+   "latex": "[q^{4/5}]\\ F(q^{1/5}):\\quad \\sum_m a_{5m+4}q^m = 0 \\ (no\\ q^{4/5}\\ term\\ on\\ the\\ page)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "The claim is that this component vanishes; to avoid an empty comparison the series 1/(1-q) is added to both sides (lhs = computed component + 1/(1-q), rhs = 1/(1-q)); the component is computed by the same code as the non-zero ones. Coefficients lie in Z[x], x^2 = 1 - x; compared as the packed series U(q^2) + q V(q^2): this component for m < 30, both the rational and the x part (original series used up to q^154). Second reader: the comparison is not vacuous: the left member is the computed component (plus the same shift), not a copy of the right member.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-05",
+   "latex": "\\frac{\\psi(q^3)-1}{q} + \\frac{(q^5;q^5)_\\infty}{(q,q^4;q^5)_\\infty(q^{15};q^{15})_\\infty} = \\sum_m\\frac{q^{15m^2}}{(q;q^{15})_{m+1}(q^{14};q^{15})_m} + q^4\\sum_m\\frac{q^{15m^2}}{(q^4;q^{15})_{m+1}(q^{11};q^{15})_m}\\quad[?]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "note": "Scratch line, partly legible; most faithful reading, MISMATCH (agrees to 5 terms). It is unclear whether the first expression belongs to this line; the second series on the right shows only two terms with unreadable denominators, so its general term is a guess; the last product could be (q^15;q^15) or contain q^30. Also tried: dropping the first expression, (q^30;q^30) in place of (q^15;q^15), both signs of the two extra terms; none gives agreement. The reading is the likely culprit. Second reader: mismatch stands. Clear on the crop: '= 1/(1-q) + q^15/((1-q)(1-q^14)(1-q^16)) + .. + q^4/(1-q^4) + q^[15 or 19]/((1-q^4)..)' and the product '1/((1-q)(1-q^4)(1-q^6)..) * {(1-q^5)(1-q^10)..}/((1-q^15)(1-q^30)..)'; the sign between '(1/q){psi(..)-1}' and that product is struck. Additional exact trial (90 terms): none of the 12 combinations M15(1) +- q^4 M15(4) +- q^5 M5(2)(q^3) (+-q^5, 0) is an infinite product (Euler-product exponents do not stay periodic), so no sign choice rescues the reading. Scratch line: general terms are guesses.",
+   "agree_terms": 5,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-06",
+   "latex": "\\{\\phi(q^3)-1\\} + \\sum_m\\frac{q^{15m^2}}{(q^2;q^{15})_{m+1}(q^{13};q^{15})_m} - q^5\\sum_m\\frac{q^{15m^2}}{(q^7;q^{15})_{m+1}(q^8;q^{15})_m} = \\frac{(q^5;q^5)_\\infty}{(q^2,q^3;q^5)_\\infty(q^{15};q^{15})_\\infty}\\quad[?]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "note": "Scratch line, partly legible; most faithful reading, MISMATCH (agrees to 5 terms). Only the first term of each series is written; general terms are guesses by analogy with phi, psi. Also tried: (q^30;q^30) in the product, both signs of phi(q^3) and of the third series; the left side is not a simple product in any of these. The reading is the likely culprit. Second reader: mismatch stands. Additional exact trial (90 terms): M15(2) +- q^3 M5(1)(q^3) +- q^b M15(a) for (a,b) = (7,5), (8,5), (7,7), (8,8), (12,12), (13,13) is never an infinite product. Scratch line written very fast: general terms are guesses.",
+   "agree_terms": 5,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-07",
+   "latex": "a_7 + a_5 + a_0 + a_1 + \\ldots;\\quad 3a_2 + 2a_1 + 2 \\ldots",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Scratch arithmetic with symbols a_j, largely struck out; no statement to check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p018-08",
+   "latex": "2 - 2\\cos\\frac{4\\pi}{5}\\ [?]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Isolated scratch expression (probably 4 sin^2(2pi/5)); no statement to check.",
+   "second_reader": "agree"
+  }
+ ]
+}

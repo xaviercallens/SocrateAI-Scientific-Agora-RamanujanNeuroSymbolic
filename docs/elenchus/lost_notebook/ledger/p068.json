@@ -1,0 +1,70 @@
+{
+ "page": 68,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-104.jpg",
+ "topic": "Scratch sheet: a sum of rational functions of q with denominators (1+q)(1+q^2)(1-q^3); many rows of short polynomials up to q^10, several written slanting or upside down; rows of bare signed coefficients at the foot.",
+ "entries": [
+  {
+   "id": "p068-01",
+   "latex": "- 1/(1-q) + 1/(1-q^2) + q/((1+q)(1-q^3)) + q^2 (1 + q - q^2) / ((1+q)(1+q^2)(1-q^3) [?]) ; + q^4 (1 - 3q^2 - 2q^3 + q^4 + q^5) / ((1+q)(1+q^2)(1-q^3))  + q^7 [struck] ; + q^6 (2 - 4 [?] q^2 + q^3) / (1+q^2)  + q^8 (1 + 2q) [struck]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "A sum of fractions, nothing equated; the last factor of the fourth denominator is written below the line and looped (1-q^3 [?]); in the last line a digit before q^2 is overwritten (4 or 1 [?]). Not checked: no second side, and the terms do not follow a visible general law.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p068-02",
+   "latex": "q^6 (1 + 2q + 2q^4) / (1 + q^2)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Written alone at the right, below p068-01; nothing equated. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p068-03",
+   "latex": "- q^2 - q^3 - q^4 [three terms struck] - q^5 ; - q^4 - q^5 - 3q^6 | - 2q^7 + q^8 + q^9 ; - q^4 - 3q^6 + q^7 | + q^9 ; - q^4 - 3q^6 | - 2 [?] q^9 ; - q^4 - q^6 - q^8 | - q^9",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Five rows, cut by a long curved vertical stroke (shown as |); the part to the right of the stroke is written upside down or slanting, so the exponents there are uncertain. Intermediate expansion in a long-hand computation; nothing is equated to it. Not checked: not an identity.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p068-04",
+   "latex": "1 + q - q^2 [struck] ... 1 + 2q + q^2 - q^4 [struck through] ;                                    - q^3",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Intermediate expansion in a long-hand computation; nothing is equated to it. Not checked: not an identity.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p068-05",
+   "latex": "q + 2q^2 + 2 [?] q^3 + 2q^4 + q^5 - 2q^6 - q^7 + 2q^9 + q^10 ; q + q^2 + q^3 + q^4 - 2q^6 [?] + q^7 - q^8 + 3q^9 - 2q^10 ; q + q^2 + q^3 + 2q^4 + q^5 - q^6 [struck] + 3q^7 + 2q^9 + q^10 ; q + 2q^2 + 2q^3 + 2q^4 + q^5 - 2q^7 - q^8 + 2q^9 + q^10 ; q + q^2 + q^3 + q^4 - 2q^7 + q^8 + q^9 ; q + q^2 + q^3 + 2q^4 + q^5 + 2q^6 + 2q^8 + 2q^9 + q^10 [?] ; q + q^2 + q^3 [struck] + q^4 + q^5 + q^6 + q^7 + q^8 ;                                 + q^9 [?] + q^10",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Seven slanting rows of polynomials of degree 10, each beginning with q; the exponent glyphs 3 and 5 are hard to tell apart in this hand and several coefficients 2/3 are uncertain. The rows are not labelled. Intermediate expansion in a long-hand computation; nothing is equated to it. Not checked: not an identity.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p068-06",
+   "latex": "1 + 2 + 2 - 1 - 1 ... [struck] ; 2 + 1 + 2",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Bare coefficients. Scratch work, no statement.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p068-07",
+   "latex": "(upside down, foot of the page) ; + 1 [struck]      - 1 - 1 ; + 1 + 1 + 1 + 1 [struck] - 2 + 2 - 1 - 1 - 1 [struck] ; - 2 - 2 [struck] - 1 + 2 [struck] - 1 - 1 + 1 + 1 + 1 [struck] ; - 1 - 2 - 2 [struck] + 1 + 1 - 1 + 2 [struck] + 1 + 1 + 1 [struck] ; - 1 + 2 ; - 2      + 1 - 2 + 2           - 1 ; + 1   + 1 - 1 + 1 [struck] - 2 [struck] + 1 + 1 + 1 [crossed] - 1 [?] ; 1 - 1 - 1 - 1 + 1 - 2",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Rows of signed coefficients without powers of q, most of them struck; read with the page reversed. Which series they belong to is not stated. Scratch work, no statement.",
+   "second_reader": "agree"
+  }
+ ]
+}

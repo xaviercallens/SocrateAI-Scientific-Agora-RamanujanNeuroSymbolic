@@ -1,0 +1,25 @@
+{
+ "page": 128,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-164.jpg",
+ "topic": "Second sheet of the last letter to Hardy: prose. The function (C) as an example of an unclosed asymptotic form; the footnotes * and +; the question whether an Eulerian series with neat exponential singularities at roots of unity is a theta function plus an O(1) function; the definition of a 'Mock theta-function'.",
+ "entries": [
+  {
+   "id": "p128-01",
+   "latex": "The function (C) is a simple example of a function behaving in an unclosed form at the singularities.\n* The coefft. of 1/t in the index of e happens to be pi^2/5 in this particular case. It may be some other transcendental numbers in other cases.\n+ The coeffts. of t, t^2, ... happen to be 1/(8 sqrt 5), ... in this case. In other cases they may turn out to be some other algebraic numbers.",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Footnotes to the display (C) of page 127. They fix the reading pi^2/(5t) there (numerically confirmed, see p127-06). 'a simple function' was first written, then 'example of a' inserted.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p128-02",
+   "latex": "Now a very interesting question arises. Is the converse of the statements concerning the forms (A) and (B) true? That is to say: Suppose there is a function in the Eulerian form and suppose that all or an infinity of points q = e^{2 i pi m/n} are exponential singularities and also suppose that at these points the asymptotic form of the function closes as neatly as in the cases of (A) and (B). The question is: - is the function taken the sum of two functions one of which is an ordinary theta function and the other a (trivial) function which is O(1) at all the points e^{2 i pi m/n}? The answer is it is not necessarily so. When it is not so I call the function Mock theta-function. I have not proved rigorously that it is not necessarily so. But I have constructed a number of examples in which it is inconceivable to construct a theta function to cut out the singularities",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose: Ramanujan's definition of a mock theta function. Not a formula. The sentence continues on page 129.",
+   "second_reader": "agree"
+  }
+ ]
+}

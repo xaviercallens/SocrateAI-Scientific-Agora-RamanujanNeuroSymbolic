@@ -1,0 +1,175 @@
+{
+ "page": 81,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-117.jpg",
+ "topic": "Scratch work: the series sum (-1)^n q^{n(n+1)/2}(a^n+...+a^-n) at a fifth root of unity (a+1/a+1 = (sqrt5+1)/2) and its 5-dissection; 5- and 10-dissections of sum q^{n(n+1)/2}; golden-ratio coefficient series written sideways and upside down",
+ "entries": [
+  {
+   "id": "p081-01",
+   "latex": "(1-q)(1-q^3) .. (      [breaks off; a large flourish 'U[?]o' to the right]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Unfinished product; nothing to check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-02",
+   "latex": "1 - q - q^2      1 + a q (sqrt5 + 2)[?]      a - 1     -(a + 1)      (a+1)/(a-1) = (sqrt5+1)/2 [?]      a = (3+sqrt5)/(sqrt5-1) [?]      [right margin, sideways: 1 + 1/a]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Small and partly overwritten. The two last lines are mutually consistent: (a+1)/(a-1) = (sqrt5+1)/2 gives a = (3+sqrt5)/(sqrt5-1) (elementary algebra, checked by hand), which supports the reading of the two fractions. Not a power series identity.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-03",
+   "latex": "1 - q(a + 1/a + 1) + q^3(a^2 + 1/a^2 + a + 1/a + 1) -      [Reading: sum_{n>=0} (-1)^n q^{n(n+1)/2} (a^n + a^{n-1} + ... + a^{-n})]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Expression only, no equals sign on the page. The exponent of the second q is small and could be read 2 or 3; 3 = n(n+1)/2 is the one that fits the pattern (see p081-03b).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-03b",
+   "latex": "[Not on the page: identification of p081-03] sum_{n>=0} (-1)^n q^{n(n+1)/2} (a^n + ... + a^{-n}) = prod_{n>=1} (1-q^n)(1-a q^n)(1-q^n/a), at a = 2",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The product is not written on the page (line p081-01 may be its beginning with a different base). Jacobi triple product divided by (1-a): identification from memory, not checked against the literature; confirmed here to 60 terms at a = 2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-03c",
+   "latex": "Same statement as p081-03b at a = 1/3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p081-03b.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-04",
+   "latex": "[struck through] 1 - q^2(a^2 + 1/a^2 + 1) + q^6(a^4 + 1/a^4 + a^2 + 1/a^2 + 1) -   - q^10[?]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Struck by Ramanujan; it is p081-03 with q -> q^2 and a -> a^2. Not checked (deleted line).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-05",
+   "latex": "(1 - q^20 - q^30 + ) + q^2 (a^2 + 1/a^2)(1 - q^10 - q^40 + )      [Reading: for a a primitive fifth root of unity, sum_{n>=0} (-1)^n q^{n(n+1)} (a^n + ... + a^{-n}) = sum_k (-1)^k q^{5k(5k+1)} + (a^2+1/a^2) q^2 sum_k (-1)^k q^{5k(5k+3)}, k over all integers]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "This is p081-03 with q -> q^2 specialised to a^5 = 1 (the page gives a + 1/a + 1 = (sqrt5+1)/2 further down, i.e. a = exp(2 pi i/5)). Checked exactly in the basis {1, s = a^2+1/a^2} of Q(sqrt5) using 1 + a + 1/a + a^2 + 1/a^2 = 0: this entry is the part free of s; p081-05b is the coefficient of s. The general term of the two brackets (theta series with exponents 5k(5k+1) and 5k(5k+3)) is inferred from the three written terms of each.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-05b",
+   "latex": "Same statement as p081-05: coefficient of a^2 + 1/a^2, i.e. q^2(1 - q^10 - q^40 + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "See p081-05.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-06",
+   "latex": "(1+q)(1+q^4) . / (1-q^2)(1+q^4)[struck, illegible]       (1-q^4)^4[?] (1-q^6)^4[?]       (1-q^10)      [struck: 1 - 3q^2 + ... ; + q^[?] - q^[?]]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Fragments, partly struck; exponents 4 on the two brackets uncertain. No statement to check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-08",
+   "latex": "(1 - q^4 - q^6 ..) + 2[?] q^{2/5} (1 - q^2 - q^8)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "This is p081-05 after q -> q^{1/5} if the glyph read '2' stands for the factor (a^2 + 1/a^2) (the same glyph recurs in p081-12). With a literal 2 it is not what p081-05 gives. Fractional powers and an irrational coefficient: no check written.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-09",
+   "latex": "[1 + q + q^3 + struck through] q^6 + q^10 + q^15 + q^21 + q^28 + q^36 + q^45 + q^55 + q^66 + q^78 + q^91 + q^105 + q^120 + q^136      [Reading: sum_{n>=0} q^{n(n+1)/2}; the list runs down the right margin]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The 17 written exponents are exactly the triangular numbers 0..136 (the first three terms are under a deletion stroke but legible). Check: written exponents against n(n+1)/2 (only those below 60 are within the precision; all 17 were also compared by eye).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-10",
+   "latex": "{1 + q^2 + q^3 + q^{3/5}(1 + q + q^5[?]) + q^{2/5}[?](1 + q^5 + q^10[?] ..)} / {(1-q^2)(1-q^4)(1-q^6)[?]}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Attempted 5-dissection of sum q^{n(n+1)/10}. The first group 1 + q^2 + q^3 is right (triangular numbers 0, 10, 15). The two other groups as I read them do not match the true dissection q^{1/5}(1+q+q^4+q^7+..) + q^{3/5}(1+q^5+q^15+..): either a slip on the page or my reading of these very small exponents. Not checked. Second reader: on the crop both fractional exponents look like 3/5; neither group matches the true dissection whichever way they are read. Kept NOT_CHECKED.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-12",
+   "latex": "{(1 - q^2 - q^3) + 2[?] q^{2/10} (1 - q - q^4)} / {(1-q)(1-q^[?]) ..}       [margin: 5 10 15 20 struck; T[?] 20/2]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "p081-05 after q -> q^{1/10} (same remark on the glyph '2' as in p081-08). Denominator partly hidden by sideways writing.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-13",
+   "latex": "1 + q[?] + q^12 + q^19 + q^21 + q^{1/10}(1 + q^2 + q^9 + ..) + q^{3/10}(1 + q^15 + q^25 +) + q^{6/10}(1 + q^3 + q^6 + q^13 +) + q^{15/10}(1 + q^3 + q^4 + q^{28/10}(1 + q^5 +) +      [Reading: the 10-dissection of sum_{n>=0} q^{n(n+1)/20}]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked after q -> q^10: every triangular number below 60 (0,1,3,6,10,15,21,28,36,45,55) occurs exactly once among the written terms and no written term below 60 is a non-triangular number. The second term of the first group is overwritten (q or q^5); the computation decides q (10 is triangular, 50 is not). The written terms beyond the precision (120, 190, 210, 91, 153, 253, 66, 136, 78) are also triangular (checked by eye).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-14",
+   "latex": "[left margin, sideways] (1-q)(1-q^2) .. / {(1 + q (sqrt5+1)/2 + q^2)(1 + q^2 (sqrt5+1)/2[?] + ..) ..}       (1 - q - q^2 ..)(1 - q (sqrt5+1)/2 + q^6 (sqrt5+1)/2 - q^10",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Irrational coefficients: no exact check in qcheck. The second factor of the second line is p081-03 at a = exp(2 pi i/5): by the exact computation of p081-05 (with q in place of q^2) that series is 1 - q^10 - q^15 + .. + (a^2+1/a^2)(q - q^6 - ..), and a^2+1/a^2 = -(sqrt5+1)/2, which gives 1 - q(sqrt5+1)/2 + q^6(sqrt5+1)/2 - q^10: consistent with the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-15",
+   "latex": "[sideways] a + 1/a + 1 = (sqrt5+1)/2      a^2 + 1/a^2      (sqrt5-1)/2      a^3 + 1/a^3      a + 1/a      -(a^3 + 1/a^3)   -(a^2 + 1/a^2)   -(3-sqrt5)/2 [?]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Values of a^k + a^-k for a = exp(2 pi i/5): a + 1/a = (sqrt5-1)/2, a^2 + 1/a^2 = -(sqrt5+1)/2 (known values, consistent with the first line). Layout too tangled to pair every expression with a value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p081-16",
+   "latex": "[upside down] 1 + (sqrt5-1)/2 q + (sqrt5-2) q^2 [struck]      1 - (3-sqrt5)/2 q + (sqrt5 -+ 1)/2[?] q^2 + (sqrt5-2) q^3 - (3-sqrt5) q^5      1 - q - q^2 + q^5 -  over  [struck: 1 + q (sqrt5+1)/2]  1 + (sqrt5-1)/2 q      [further fragments: - (sqrt5-1)/2 ... + 1 ; - (5[?]+sqrt5)/2 + {1 + - }]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Not identified. Tried numerically (floating point, 8 terms): (q;q)_inf times or divided by prod (1 + c q^n + q^2n) for c = +-(sqrt5+-1)/2, and 1/prod alone; none reproduces the written coefficients 1, -(3-sqrt5)/2, (sqrt5+-1)/2, sqrt5-2, [q^4 absent], -(3-sqrt5). Left open after the time box. Second reader: two glyphs re-read on a 2x crop of the page turned upside down. (i) The last fragment is '- (5[?]+sqrt5)/2 + {1 + - }' (numerator 5+sqrt5 or 3+sqrt5), not '(sqrt5-1)/2'. (ii) In the q^2 coefficient the sign between sqrt5 and 1 is overwritten; minus is at least as likely as plus, so it is now written (sqrt5 -+ 1)/2 [?]. Still not identified: an exhaustive floating-point search over products (q;q)^a (q^2;q^2)^b (q^5;q^5)^c prod(1 + c q^n + q^2n)^d, exponents -2..2, c = +-(sqrt5+-1)/2, finds no series with coefficients 1, -(3-sqrt5)/2, *, sqrt5-2, *, -(3-sqrt5).",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p081-17",
+   "latex": "[right of p081-06, small] 0 1 4[?] / 3",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Added by the second reader: isolated small digits omitted from the first transcription (possibly residues of triangular numbers mod 5: 0, 1, 3; the '4' may be a stray mark). No statement.",
+   "second_reader": "added"
+  }
+ ]
+}

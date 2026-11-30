@@ -1,0 +1,200 @@
+{
+  "page": 47,
+  "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-083.jpg",
+  "topic": "Lambert-series representations of f^3(-x^3)/f(-x) and of f^2(-x^5) times u, v, u^2/v, v^2/u (u, v the Rogers-Ramanujan functions), the Rogers-Ramanujan continued fraction as their quotients, and class-invariant equations for sqrt47, sqrt23, sqrt39, sqrt31 written as terminating continued fractions",
+  "entries": [
+    {
+      "id": "p047-01",
+      "latex": "(0)\\quad \\frac{f^3(-x^3)}{f(-x)} = \\left(\\frac{1}{1-x}+\\frac{x}{1-x^4}+\\frac{x^2}{1-x^7}+\\cdots\\right) - \\left(\\frac{x}{1-x^2}+\\frac{x^3}{1-x^5}+\\frac{x^5}{1-x^8}+\\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The denominators of the last two terms of the second bracket are blotted (read 1-x^5, 1-x^8). Identification from memory, not checked against the literature: the generating function of 3-cores / the cubic theta function a(q)-type Lambert series.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-02",
+      "latex": "u = 1 + \\frac{x}{1-x} + \\frac{x^4}{(1-x)(1-x^2)} + \\cdots;\\qquad v = 1 + \\frac{x^2}{1-x} + \\frac{x^6}{(1-x)(1-x^2)} + \\cdots",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "NOT_CHECKED",
+      "note": "Definitions; nothing to check by themselves.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-03",
+      "latex": "(1)\\quad \\{(1-x^5)(1-x^{10})(1-x^{15})\\cdots\\}^2\\,u = \\left(\\frac{1}{1-x^2}+\\frac{x}{1-x^7}+\\frac{x^2}{1-x^{12}}+\\cdots\\right) - \\left(\\frac{x^2}{1-x^3}+\\frac{x^6}{1-x^8}+\\frac{x^{10}}{1-x^{13}}+\\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The last denominator (1-x^13) is cut by the margin.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-04",
+      "latex": "(2)\\quad \\{(1-x^5)(1-x^{10})(1-x^{15})\\cdots\\}^2\\,v = \\left(\\frac{1}{1-x}+\\frac{x^3}{1-x^6}+\\frac{x^6}{1-x^{11}}+\\cdots\\right) - \\left(\\frac{x}{1-x^4}+\\frac{x^3}{1-x^9}+\\frac{x^5}{1-x^{14}}+\\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "A '+' sign in the first bracket is overwritten.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-05",
+      "latex": "(3)\\quad \\{(1-x^5)(1-x^{10})(1-x^{15})\\cdots\\}^2\\,\\frac{u^2}{v} = \\left(\\frac{1}{1-x}+\\frac{x}{1-x^6}+\\frac{x^2}{1-x^{11}}+\\cdots\\right) - \\left(\\frac{x^3}{1-x^4}+\\frac{x^7}{1-x^9}+\\frac{x^{11}}{1-x^{14}}+\\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-06",
+      "latex": "(4)\\quad \\{(1-x^5)(1-x^{10})(1-x^{15})\\cdots\\}^2\\,\\frac{v^2}{u} = \\left(\\frac{1}{1-x^2}+\\frac{x^2}{1-x^7}+\\frac{x^4}{1-x^{12}}+\\cdots\\right) - \\left(\\frac{x}{1-x^3}+\\frac{x^4}{1-x^8}+\\frac{x^7}{1-x^{13}}+\\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Small exponents in the second bracket (denominators 1-x^3, 1-x^8, 1-x^13) partly smudged; confirmed by the computation.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-07",
+      "latex": "(0) = \\frac{1+x}{1-x} + x^5\\cdot\\frac{1+x^4}{1-x^4} + x^{16}\\cdot\\frac{1+x^7}{1-x^7} + \\cdots - \\left(x\\cdot\\frac{1+x^2}{1-x^2} + x^8\\cdot\\frac{1+x^5}{1-x^5} + x^{21}\\cdot\\frac{1+x^8}{1-x^8} + \\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-08",
+      "latex": "(1) = \\left(\\frac{1}{1-x}+\\frac{x^2}{1-x^6}+\\frac{x^4}{1-x^{11}}+\\cdots\\right) - \\left(\\frac{x^2}{1-x^4}+\\frac{x^5}{1-x^9}+\\frac{x^8}{1-x^{14}}+\\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-09",
+      "latex": "(2) = \\left(\\frac{1}{1-x^3}+\\frac{x}{1-x^8}+\\frac{x^2}{1-x^{13}}+\\cdots\\right) - \\left(\\frac{x}{1-x^2}+\\frac{x^5}{1-x^7}+\\frac{x^9}{1-x^{12}}+\\cdots\\right)",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The denominators in the first bracket are faint (1-x^3, 1-x^8, 1-x^13) and the last term runs into the margin; the reading follows the visible exponents and agrees to 60 terms.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-10",
+      "latex": "(3) = \\frac{1+x}{1-x} + x^7\\cdot\\frac{1+x^6}{1-x^6} + x^{24}\\cdot\\frac{1+x^{11}}{1-x^{11}} + \\cdots - \\left(x^3\\cdot\\frac{1+x^4}{1-x^4} + x^{16}\\cdot\\frac{1+x^9}{1-x^9} + x^{39}\\cdot\\frac{1+x^{14}}{1-x^{14}} + \\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The numerator 1+x^9 and the exponent 39 are overwritten.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-11",
+      "latex": "(4) = \\frac{1+x^2}{1-x^2} + x^9\\cdot\\frac{1+x^7}{1-x^7} + x^{28}\\cdot\\frac{1+x^{12}}{1-x^{12}} + \\cdots - \\left(x\\cdot\\frac{1+x^3}{1-x^3} + x^{12}\\cdot\\frac{1+x^8}{1-x^8} + x^{33}\\cdot\\frac{1+x^{13}}{1-x^{13}} + \\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "The middle term of the second bracket is overwritten (read x^12 (1+x^8)/(1-x^8)).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-12",
+      "latex": "\\cfrac{1}{1+\\cfrac{x}{1+\\cfrac{x^2}{1+\\cdots}}} = \\frac{(2)}{(1)} = \\sqrt{\\frac{(2)}{(3)}} = \\sqrt{\\frac{(4)}{(1)}} = \\sqrt[3]{\\frac{(4)}{(3)}}",
+      "legibility": "clear",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Check: the continued fraction (depth 60) against v/u = H(x)/G(x). The remaining equalities are immediate from (1) = E^2 u, (2) = E^2 v, (3) = E^2 u^2/v, (4) = E^2 v^2/u. The index of the last root is 3. Second reader: the first check tested only the first equality (continued fraction = v/u) and declared the other three immediate. The check now tests the whole chain with (1), (2), (3), (4) taken from their Lambert series of p047-03 to p047-06 (independent of u, v): C (1) = (2), C^2 (3) = (2), C^2 (1) = (4), C^3 (3) = (4), C the continued fraction, and finally C = v/u; all agree to 60 terms. Statement unchanged.",
+      "second_reader": "corrected"
+    },
+    {
+      "id": "p047-13",
+      "latex": "(1) = \\left(\\frac{1}{1-x}+\\frac{x^4}{1-x^{11}}+\\frac{x^8}{1-x^{21}}+\\cdots\\right) - \\left(\\frac{x^5}{1-x^9}+\\frac{x^{11}}{1-x^{19}}+\\frac{x^{17}}{1-x^{29}}+\\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "A small mark stands before the first term of the second bracket.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-14",
+      "latex": "(2) = \\left(\\frac{1}{1-x^3}+\\frac{x^2}{1-x^{13}}+\\frac{x^4}{1-x^{23}}+\\cdots\\right) - \\left(\\frac{x^5}{1-x^7}+\\frac{x^{13}}{1-x^{17}}+\\frac{x^{21}}{1-x^{27}}+\\cdots\\right)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Last term at the margin (x^21/(1-x^27)).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-15",
+      "latex": "\\text{[(3) = struck out] If } \\frac{K'}{K} = \\sqrt{47} \\text{ and } 2^{1/3}(kk')^{1/12} = x\\quad \\text{(i) then } 1 - \\cfrac{x}{1-\\cfrac{x^2}{1-\\cfrac{x^3}{1-\\cfrac{x^4}{1}}}} = 0.",
+      "legibility": "partly",
+      "kind": "modular_equation",
+      "status": "NOT_CHECKED",
+      "note": "Singular-modulus statement, not a q-series identity: no exact check. Numerical check with mpmath (30 digits): with x = sqrt2/f(sqrt(-47)) (Weber's f), which equals 2^{1/3}(kk')^{1/12} at K'/K = sqrt47, the continued fraction is 0 to 30 digits. The exponents 1/3 and 1/12 are small and partly overwritten; the computation confirms them.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-16",
+      "latex": "\\boxed{\\sqrt{23}.\\quad 1 - \\cfrac{x^2}{1-\\cfrac{x^3}{1}} = 0\\ [\\ldots?]}",
+      "legibility": "partly",
+      "kind": "modular_equation",
+      "status": "NOT_CHECKED",
+      "note": "Written inside a loop at the right, with a further small fragment after it ('1 - x/(1 - ...)', illegible). Numerical check with mpmath: x = sqrt2/f(sqrt(-23)) gives 1 - x^2/(1-x^3) = 0 to 30 digits (x^3 + x^2 - 1 = 0). Not an exact q-series check.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-17",
+      "latex": "\\text{If } \\frac{K'}{K} = \\sqrt{39},\\ \\frac{L'}{L} = \\sqrt{\\tfrac{13}{3}},\\quad \\left(\\frac{kk'}{ll'}\\right)^{1/12} = x\\quad \\text{(ii) then } 1 - \\cfrac{x}{1-\\cfrac{x^2}{1-\\cfrac{x^3}{1}}} = 0",
+      "legibility": "partly",
+      "kind": "modular_equation",
+      "status": "NOT_CHECKED",
+      "note": "Numerical check with mpmath (30 digits): x = f(sqrt(-13/3))/f(sqrt(-39)) = G_{13/3}/G_{39} = 0.58069183199295240153 is a root (so is its reciprocal). The exponent 1/12 is small. Not an exact q-series check.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-18",
+      "latex": "\\sqrt{31}.\\quad 1 - \\cfrac{x}{1-\\cfrac{x^{3[?]}}{1}} = 0",
+      "legibility": "partly",
+      "kind": "modular_equation",
+      "status": "NOT_CHECKED",
+      "note": "The exponent in the second numerator is a blot. Numerical check with mpmath: with x = sqrt2/f(sqrt(-31)), 1 - x/(1-x^3) = 0 to 30 digits (x^3 + x - 1 = 0), while 1 - x/(1-x^2) = -0.277; the exponent 3 is therefore adopted (decided by the computation).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-19",
+      "latex": "\\text{(i)}\\quad x = \\sqrt2\\,e^{-\\frac{\\pi}{24}\\sqrt{47}}\\left(1-e^{-\\pi\\sqrt{47}}\\right)\\left(1+e^{-2\\pi\\sqrt{47}}\\right)\\left(1-e^{-3\\pi\\sqrt{47}}\\right)\\cdots",
+      "legibility": "partly",
+      "kind": "numeric",
+      "status": "NOT_CHECKED",
+      "note": "The denominator of pi/24 is overwritten (12 or 24) and the third factor runs off the page. Numerical check with mpmath: sqrt2 e^{-pi sqrt47/24} prod (1-q^{2k-1})(1+q^{2k}), q = e^{-pi sqrt47}, equals sqrt2/f(sqrt(-47)) = 0.57647142961955061049 to 30 digits and is the root of p047-15; 24 is adopted.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p047-20",
+      "latex": "\\text{(ii)}\\quad x = e^{-\\frac{\\pi}{12}\\sqrt{\\frac{13}{3}}}\\left(1+e^{-\\pi\\sqrt{\\frac{13}{3}}}\\right)\\left(1+e^{-5\\pi\\sqrt{\\frac{13}{3}}}\\right)\\cdots\\times\\left(1+e^{-7\\pi\\sqrt{\\frac{13}{3}}}\\right)\\cdots",
+      "legibility": "partly",
+      "kind": "numeric",
+      "status": "NOT_CHECKED",
+      "note": "The factor with 7 is written on a second line after a multiplication sign; the denominator of pi/12 is small. Numerical check with mpmath: e^{-pi sqrt(13/3)/12}(1+q)(1+q^5)(1+q^7)(1+q^11)..., q = e^{-pi sqrt(13/3)}, equals f(sqrt(-13/3))/f(sqrt(-39)) = 0.5806918..., the root of p047-17.",
+      "second_reader": "agree"
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+ "page": 54,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-090.jpg",
+ "topic": "Cubes of theta functions of modulus 15 (3-dissections), a general theorem on sums of n-th powers of theta functions with the cases n = 2, 3, 4, 5, 7, four Rogers-Ramanujan type series of modulus 20, a finite continued fraction identity, and the Euler product of x f^3(-x) f^3(-x^7)",
+ "entries": [
+  {
+   "id": "p054-01",
+   "latex": "If A = f(-x^7,-x^8), B = x f(-x^2,-x^13), then A + B = {f(-x^2,-x^3)/f(-x,-x^4)} f(-x^5)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-02",
+   "latex": "(A - B) = f(-x^(2/3),-x^(3/3)) + x^(2/3) f(-x^3,-x^12)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Something is deleted before '(A - B)'. Fractional exponents very small; they are the ones of the 3-dissection of f(-x^(2/3),-x) and agree after x -> x^3.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-03",
+   "latex": "A^3 + B^3 = {f(-x^6,-x^9)/f(-x^3,-x^12)} f^3(-x^5)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-04",
+   "latex": "(A - B)^3 = f(-x^2,-x^3) . f^3(-x,-x^4)/f(-x^3,-x^12) + x^2 f^3(-x^3,-x^12)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The second term is written on the next line inside a loop joined to this formula.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-05",
+   "latex": "A^3 - B^3[?]  see note",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "A cross-reference in words, underlined; the left member is overwritten or struck through (second reader: it looks like 'A^3 + B^3' with a heavy stroke through it; A^3 - B^3 would be the member not given above). No formula to check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-06",
+   "latex": "A = f(-x^4,-x^11) ;  B = x f(-x,-x^14).",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definitions for p054-07..10.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-07",
+   "latex": "A - B = {f(-x,-x^4)/f(-x^2,-x^3)} f(-x^5)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-08",
+   "latex": "A + B = -(1/x^(1/3)) {f(-x^(1/3),-x^(4/3)) - f(-x^6,-x^9)}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Fractional exponents very small; confirmed after x -> x^3.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-09",
+   "latex": "A^3 - B^3 = {f(-x^3,-x^12)/f(-x^6,-x^9)} f^3(-x^5)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Arguments in the numerator smudged.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-10",
+   "latex": "(A + B)^3 = { f(-x,-x^4) f^3(-x^2,-x^3)/f(-x^6,-x^9) - f^3(-x^6,-x^9) } / (-x).   'A^3 + B^3 see note'",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The words 'A^3 + B^3 see note' (underlined) stand at the left of the second line of this formula.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-11",
+   "latex": "f^5(a^3 b^2, a^2 b^3) + a f^5(a b^2, a^4 b^3) + b f^5(a^2 b, a^3 b^4) + a^3 b f^5(b, a^5 b^4) + a b^3 f^5(a, a^4 b^5) = f(a,b) { f^5(-ab)/f(-a^5 b^5) + 5ab f^5(-a^5 b^5)/f(-ab) }",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "First pair of arguments faint; one deletion in the third term. Two free parameters: checked at (a,b) = (x, x^2), (2x/3, -x/2) and (-3x^2, x/5), all inside the one check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-12",
+   "latex": "7 :—  f^7(-ab)/f(-a^7 b^7) + 7ab f^3(-ab) f^3(-a^7 b^7) + 7 a^2 b^2 f^7(-a^7 b^7)/f(-ab)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Only the function F(ab) is written, after the label '7'. Checked through the general theorem at (a,b) = (x, x^2) and (2x/3, -x/2). The last quotient is cramped at the page edge.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-13",
+   "latex": "3 :—  [x = ab]  { f^9(-x)/f^3(-x^3) + 27 x f^9(-x^3)/f^3(-x) }^(1/3) = psi^3(x)/psi(x^3) + 3x psi^3(x^3)/psi(x)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "'x = ab' is written small above the dash. The displayed equality holds to 60 terms, and so does the n = 3 case of p054-17 with this F at (a,b) = (x, x^2) (asserted inside the check). identification from memory, not checked against the literature: both sides are the cubic theta function a(x).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-14",
+   "latex": "2 :—  phi(sqrt x)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Only F is written. Checked through the general theorem (two terms) at (A,B) = (1, x) and (1/2, 3x); A is taken constant so that B/A has no negative power of x.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-15",
+   "latex": "4 :—  phi^3(x^2) + (2 sqrt x)^3 psi^3(x^4).",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Only F is written. Checked at (A,B) = (1, x) and (1/2, 3x). 'To n terms' is taken in the order of p054-17: k = 0, 1, -1, 2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-16",
+   "latex": "If f(± sqrt x)/f(-x^2) = A ± B then A^2 - B^2 = f^3(-x)/f^3(-x^2)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-17",
+   "latex": "alpha = a^((n+1)/2) b^((n-1)/2) ; beta = a^((n-1)/2) b^((n+1)/2) ; delta = ab.  f^n(alpha, beta) + a f^n(alpha delta, beta/delta) + b f^n(alpha/delta, beta delta) + a^3 b f^n(alpha delta^2, beta/delta^2) + ... to n terms = f(a,b) F(ab), where F(x) = 1 + 2n x^((n-1)/2) + ..., n ≠ 1.",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "General theorem; the argument of F is corrected in the ink (a deletion). What is checked: for n = 3, 9, 11 the quotient (left side)/f(a,b) is the same series for two different pairs (a,b) with the same product ab = x^3, and it begins 1 + 2n x^((n-1)/2) (asserted). The cases n = 2, 3, 4, 5, 7 with explicit F are p054-11..15.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-18",
+   "latex": "f(x^7, x^8) - x f(x^2, x^13) = (1-x)(1-x^3)(1-x^5)... f(-x^4,-x^6)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-19",
+   "latex": "f(x^4, x^11) - x f(x, x^14) = (1-x)(1-x^3)(1-x^5)... f(-x^2,-x^8)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-20",
+   "latex": "1 + x/((1)(2)) + x^4/((1)(2)(3)(4)) + ... = 1/{(1-x)(1-x^3)(1-x^5)...} . 1/{(1-x^4)(1-x^16)(1-x^24)...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "A small mark above the second fraction. identification from memory, not checked against the literature (Slater's list, modulus 20).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-21",
+   "latex": "1/(1) + x^2/((1)(2)(3)) + x^6/((1)(2)(3)(4)(5)) + ... = 1/{(1-x)(1-x^3)(1-x^5)...} . 1/{(1-x^2)(1+x^3)(1+x^7)...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Only three factors of the second product are written; the continuation (minus signs for n = ±2, ±8, plus signs for n = ±3, ±7 mod 20) was obtained by factoring the series and is the simplest pattern containing the written factors.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-22",
+   "latex": "1 + x^2/((1)(2)) + x^6/((1)(2)(3)(4)) + ... = 1/{(1-x)(1-x^3)(1-x^5)...} . 1/{(1+x)(1-x^4)(1-x^6)...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Same remark as p054-21 for the continuation of the product.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-23",
+   "latex": "1/(1) + x^3/((1)(2)(3)) + x^8/((1)(2)(3)(4)(5)) + ... = 1/{(1-x)(1-x^3)(1-x^5)...} . 1/{(1-x^8)(1-x^12)(1-x^28)...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Last factor smudged (x^28).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-24",
+   "latex": "1 + ax/(1 + a^2 x^4/(1 + a^2 x^8/(1 + a^2 x^12/(1 + ...  to n terms  =  1/(1 - ax/(1 + ax/(1 - ax^3/(1 + ax^3/(1 - ...  to 2n terms",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The words under the two fractions are read 'to n terms' and 'to 2n terms'; one word is struck out under the right side. Exact for the finite fractions: checked at (a, n) = (1/2, 4), (-2/3, 7), (3, 2).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p054-25",
+   "latex": "If sum a_n x^n = x f^3(-x) f^3(-x^7) then sum a_n/n^s = 1/(1 + 7^(1-s)) . prod_p 1/(1 - p^(2-2s)) x prod_q 1/(1 + 2 c_q q^(-s) + q^(2(1-s))), where p ≡ 3, 5, 6 (mod 7), q ≡ 1, 2, 4 [(mod 7)], c_q = 7u^2 - v^2 ..., q = 7u^2 + v^2",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The exponent of the p-factor and the residues of q are overwritten (a deletion after 'q ≡ 1, 2, 4'). The Dirichlet series statement is translated into coefficients: the first 60 coefficients built from the Euler product equal those of x f^3(-x) f^3(-x^7). For q = 2 one needs half-integers (u = v = 1/2, c_2 = 3/2), which the page's 'q = 7u^2 + v^2' does not say. The sign convention of c_q (7u^2 - v^2 with the + sign in the Euler factor) is confirmed by the computation.",
+   "second_reader": "agree"
+  }
+ ]
+}

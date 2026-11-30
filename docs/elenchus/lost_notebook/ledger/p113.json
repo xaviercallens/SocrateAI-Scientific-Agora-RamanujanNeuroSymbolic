@@ -1,0 +1,43 @@
+{
+ "page": 113,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-149.jpg",
+ "topic": "Letter to Hardy dated 28th June 1918: proofs of the partition paper, request to mention the results for 1/g_2 and 1/g_3, correction of the cosine arguments (factor k), cheque of 100 pounds",
+ "entries": [
+  {
+   "id": "p113-01",
+   "latex": "I sent you the proofs. In 1.16[?] you say that the partition method gives exact values only in the case of 4, 6 and 8 squares. What about 3, 5, 7 squares? Are they not exact?",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose. The reference after 'In' is faint (a section or page number such as 1.16).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p113-02",
+   "latex": "I am sending you the analogous results in the case of g_2[?]. Please mention these in the paper without proof. After all we have got only two neat examples to offer, viz g_2 and g_3. So please don't omit the results. You can write many things at the foot notes instead of the body of the paper so that they will occupy very much less space.",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose. 'results in the case of g_2' is faint and read with the help of pages 114-115, which are the enclosure (results for 1/g_2); 'two neat' is underlined.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p113-03",
+   "latex": "I made a slight mistake in the proof of the least no. of terms; instead of writing 2 cos(2 k n pi/p + 8 tan^(-1) theta), 2 cos(2 k (n-1) pi/p + 8 tan^(-1) theta), 2 cos(2 k (n-2) pi/p + 8 tan^(-1) theta), ... where k is a positive integer less than p. I omitted k in my letter. I don't think the arguments are affected. Are they?",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose with formulas but no identity. The first and third cosines are faint ('8 tan^(-1) theta' read from the second, which is clear); k is inserted above the line in the first.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p113-04",
+   "latex": "Recently I received my scholarship from the Madras University. I am sending you with this letter a cheque for 100 pounds for the present. Ever yours S. Ramanujan",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose.",
+   "second_reader": "agree"
+  }
+ ]
+}

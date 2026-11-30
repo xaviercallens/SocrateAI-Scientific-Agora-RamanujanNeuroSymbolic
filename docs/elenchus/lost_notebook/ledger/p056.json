@@ -1,0 +1,166 @@
+{
+ "page": 56,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-092.jpg",
+ "topic": "Quotients f(-x)/f(-x^5) in terms of phi and psi, the parameter k of the Rogers-Ramanujan continued fraction, product expansions of psi(x^2) ± x psi(x^10), phi(x) ± phi(x^5) and their sqrt5 analogues, and two formulas for R(sqrt x), R(x^4) in k",
+ "entries": [
+  {
+   "id": "p056-01",
+   "latex": "f^3(-x)/f^3(-x^5) = {psi(x)/psi(x^5)} . {psi^2(x) - 5x psi^2(x^5)}/{psi^2(x) - x psi^2(x^5)}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The exponents of f on the left are faint; 3 and 3 is the only pair up to 6 that agrees (and the pair the ink suggests).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-02",
+   "latex": "f^6(-x^2)/f^6(-x^10) = {psi^4(x)/psi^4(x^5)} . {psi^2(x) - 5x psi^2(x^5)}/{psi^2(x) - x psi^2(x^5)}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The left member is at the end of the first line, the right member on the second.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-03",
+   "latex": "f^3(-x^2)/(x f^3(-x^10)) = {phi(x)/phi(x^5)} . {5 phi^2(x^5) - phi^2(x)}/{phi^2(x) - phi^2(x^5)}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The exponents of f are small (3 agrees; 6 does not).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-04",
+   "latex": "f^6(-x)/(x f^6(-x^5)) = {phi^4(-x)/phi^4(-x^5)} . {5 phi^2(-x) - phi^2(-x^5)}/{phi^2(-x^5) - phi^2(-x)}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 2,
+   "note": "MISMATCH as written (third coefficient). With the numerator 5 phi^2(-x^5) - phi^2(-x) the identity holds to 60 terms (check p056-04b); that is also what x -> -x in the pattern of p056-03 and p050-20 gives. In the enlarged crop the numerator reads '5 phi^2(-x) - phi^2(-x^5)' with no exponent 5 in the first argument, so the two arguments appear to be interchanged on the page (the denominators and phi^4 quotient are smudged). Second reader: confirmed in an enlarged crop: numerator '5 phi^2(-x) - phi^2(-x^5)', denominator 'phi^2(-x^5) - phi^2(-x)'; the MISMATCH stands and is a slip of the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-05",
+   "latex": "If k^(1/5) ((1-k)/(1+k))^(2/5) = x^(1/5)/(1 + x/(1 + ...)),  k^(2/5) ((1+k)/(1-k))^(1/5) = x^(2/5)/(1 + x^2/(1 + ...))",
+   "legibility": "partly",
+   "kind": "modular_equation",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Hypothesis of p056-06; the two conditions are compatible (both hold to 60 terms for k = R(x) R^2(x^2)). Same statement as p053-10. Fractional exponents small.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-06",
+   "latex": "then 1/k - k + 1 = psi^2(x)/(x psi^2(x^5)).",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "With k = R(x) R^2(x^2).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-07",
+   "latex": "psi(x^2) + x psi(x^10) = (1-x^10)(1-x^20)(1-x^30)... / {(1-x)(1+x^3)(1+x^7)(1-x^9)(1-x^11)...}   [margin: ?]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Ramanujan put a question mark in the margin; the identity is correct to 60 terms.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-08",
+   "latex": "phi(x) + phi(x^5) = 2 f(x, x^9) . (1-x^8)(1-x^12).../{(1-x^4)(1-x^16)...}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-09",
+   "latex": "phi(x) - phi(x^5) = 2x f(x^3, x^7) . (1-x^4)/(1-x^8) . (1-x^16)/(1-x^12) ...",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-10",
+   "latex": "psi(x^2) + x psi(x^10) = f(x^2, x^8) . (1-x^2)(1-x^3).../{(1-x)(1-x^4)...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Only two factors are written in numerator and denominator and the second exponents are faint (3 and 4); the continuation mod 10 was obtained by factoring the series.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-11",
+   "latex": "psi(x^2) - x psi(x^10) = f(x^4, x^6) . (1-x)(1-x^4).../{(1-x^2)(1-x^3)...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Same remark as p056-10.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-12",
+   "latex": "psi(x^2) - x sqrt5 psi(x^10) = (1-x^2)(1-x^4)(1-x^6)... / {(1 + x (sqrt5-1)/2 + x^2)(1 + x (sqrt5+1)/2 + x^2) x (1 + x^3 (sqrt5-1)/2 + x^6)(1 + x^3 (sqrt5+1)/2 + x^6)...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked in Q(sqrt5): the rational part is compared with (x^2;x^2)_inf and the sqrt5 part is asserted to vanish. The powers of x in the second pair of factors are faint; x^3, x^6 (product over odd n) is what the factorisation of the series gives.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-13",
+   "latex": "phi(x) + sqrt5 phi(x^5) = (1 + sqrt5) (1-x^2)(1-x^4)... / {(1 - x (sqrt5-1)/2 + x^2)(1 - x^2 (sqrt5+1)/2 + x^4)(1 - x^3 (sqrt5-1)/2 + x^6)(1 - x^4 (sqrt5+1)/2 + x^8)...}   (change sqrt5 to -sqrt5).",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The numerator is overwritten at its beginning ('1 + sqrt5' squeezed in). Checked in Q(sqrt5), rational part and sqrt5 part both (the second asserted inside the check). The remark in brackets gives the conjugate identity.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-14",
+   "latex": "If Q(x) = x . (1-x^5)^5[?] (1-x^10)^5[?] ... / {(1-x)(1-x^2)...}[?],  sqrt( Q(x^(1/5))/Q(x) ) = [ {1/sqrt F(x)}^5 + {((sqrt5-1)/2) sqrt F(x)}^5 ] / [ {1/sqrt F(x^(1/5))}^5 + {((sqrt5-1)/2) sqrt F(x^(1/5))}^5 ]   'change sqrt5 to -sqrt5'",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Heavily corrected: the definition of Q is overwritten and partly struck, several strokes cross the fraction, F is not defined on the page (presumably the continued fraction R). Two readings were tried with F = R, Q(x) = x f^5(-x^5)/f(-x) and Q(x) = x f^6(-x^5)/f^6(-x); neither makes the two sides agree as series in x^(1/5) (they differ at the first or second coefficient, in Q(sqrt5)). Left NOT_CHECKED rather than MISMATCH because the reading itself is unsure. Second reader: the definition of Q stays unreadable in an enlarged crop (exponents of the two products not decidable). An interpretation that does hold to 60 terms, offered as a conjecture about what is meant and not as a reading (check p056-14b): Q(x) = x f^6(-x^5)/f^6(-x), F = R, the mark before Q(x^(1/5))/Q(x) a tick rather than a root sign, and 'change sqrt5 to -sqrt5' meaning that the right side is to be multiplied by its conjugate; then, because {F^(-5/2) + a^5 F^(5/2)} times its conjugate is F^-5 - 11 - F^5, the line says Q(x^(1/5))/Q(x) = (R(x)^-5 - 11 - R(x)^5)/(R(x^(1/5))^-5 - 11 - R(x^(1/5))^5). Status unchanged.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-15",
+   "latex": "x^(1/10)/(1 + sqrt x/(1 + x/(1 + ...))) = k^(1/10) (1+k)^(4/5) (1-k)^(1/5)[?] / {sqrt k + sqrt(1 + k - k^2)}",
+   "legibility": "partly",
+   "kind": "modular_equation",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "In the numerator a factor after k^(1/10) is struck out and replaced, by a curved line, with the product '(1+k)^(4/5) (1-k)^(?/5)' written above at the left; the second exponent is blotted. Exponents (4/5, 1/5) were obtained by fitting two coefficients and then agree on all 60 (in y = sqrt x); 4/5 is what the ink shows for the first, and the second is compatible with it. The computation, not the ink, decides the second exponent. Second reader: agree with the description of the ink; the first exponent can be read 4/5 or 2/5 and the second is a blot, so the 60-term agreement verifies the fitted exponents (4/5, 1/5), which the ink allows but does not by itself give.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p056-16",
+   "latex": "x^(4/5)/(1 + x^4/(1 + x^8/(1 + ...))) = 2 k^(4/5)[?] / {sqrt(1 - k^2) + sqrt(1 - 4k - k^2)}",
+   "legibility": "partly",
+   "kind": "modular_equation",
+   "status": "MISMATCH",
+   "agree_terms": 1,
+   "note": "MISMATCH as read (second coefficient). This is the last line of the page; the bottom of the denominator is cut by the edge of the photograph and blotted, and the exponents on the left (x^(4/5), x^4, x^8) and of k are small. With an extra factor ((1-k)/(1+k))^(1/10) on the right the identity holds to 60 terms (check p056-16b), so a factor of that kind is probably lost in the cut or blotted part; the reading as it stands is kept. Second reader: re-read from an enlarged crop; the numerator '2 k^(?/5)' stands alone with clean paper after it, the blot is inside the second radical of the denominator (1 - [blot] k ...), and the exponents on the left are small (4/5 or 2/5; x^4 or x^5; x^8). Nothing in the ink supplies the missing factor: the MISMATCH stands.",
+   "second_reader": "agree"
+  }
+ ]
+}

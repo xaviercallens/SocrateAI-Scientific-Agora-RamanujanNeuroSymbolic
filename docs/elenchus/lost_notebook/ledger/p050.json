@@ -1,0 +1,235 @@
+{
+ "page": 50,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-086.jpg",
+ "topic": "Rogers-Ramanujan continued fraction as a quotient of theta functions, the 5-dissection and the 2-dissection of its coefficients, two theta identities of degree 5 and Eisenstein series Q(x), Q(x^5) in f(-x), f(-x^5)",
+ "entries": [
+  {
+   "id": "p050-01",
+   "latex": "1/(1 + x/(1 + x^2/(1 + ...))) = {(1 - x^4 - x^11 + x^23 + x^37 ...) - x(1 - x - x^14 + x^17 + x^43 ...)} / (1 - x^5 - x^10 + x^25 + x^35 - ...)",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The exponents written are exactly the first terms of the three theta series.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-02",
+   "latex": "1 + x/(1 + x^2/(1 + ...)) = {(1 - x^7 - x^8 + x^29 + x^31 ...) + x(1 - x^2 - x^13[?] + x^19 + x^41 ...)} / (1 - x^5 - x^10 + x^25 + x^35 - ...)",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The third exponent of the second bracket looks like 10 rather than 13 in the ink (second reader: same impression); x^19 and x^41 fix the series as f(-x^2,-x^13), and the check tests that reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-03",
+   "latex": "1/(1 + x/(1 + x^2/(1 + ...))) = u_0 + u_1 x + u_2 x^2 + ...",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "NOT_CHECKED",
+   "note": "Definition (same as p049-01).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-04",
+   "latex": "1 + x/(1 + x^2/(1 + ...)) = v_0 + v_1 x + v_2 x^2 + ...",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "NOT_CHECKED",
+   "note": "Definition (same as p049-02).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-05",
+   "latex": "u_0 + u_5 x + u_10 x^2 + ... = {f(-x^34,-x^41) + x^3 f(-x^16,-x^59)} / f(-x)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "5-dissection of the continued fraction, residue 0. Left side built from 300 coefficients of the product form.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-06",
+   "latex": "u_1 + u_6 x + u_11 x^2 + ... = - {f(-x^31,-x^44) + x^2 f(-x^19,-x^56)} / f(-x)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Arguments of the second theta function faint.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-07",
+   "latex": "u_2 + u_7 x + u_12 x^2 + ... = {f(-x^29,-x^46) + x^7 f(-x^4,-x^71)} / f(-x)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "On the page the right sides of this line and the next are written in the other order; Ramanujan circled the two left sides and drew crossing lines to exchange them. The pairing given here follows his lines, and the computation confirms it (the other pairing disagrees at the constant term).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-08",
+   "latex": "u_3 + u_8 x + u_13 x^2 + ... = - x^3 . {f(-x^14,-x^61) - x f(-x^11,-x^64)} / f(-x)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "See p050-07 for the exchange. A '-' is written over the '=' and the stroke under x^3 is read as the start of the fraction bar, i.e. -x^3 multiplies the whole quotient; the computation decides this grouping (u_3 = u_8 = u_13 = 0, u_18 = -1).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-09",
+   "latex": "u_4 + u_9 x + u_14 x^2 + ... = - {f(-x^26,-x^49) + x^8 f(-x,-x^74)} / f(-x)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second theta function faint.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-10",
+   "latex": "v_0 + v_5 x + v_10 x^2 + ... = {f(-x^37,-x^38) + x^4 f(-x^13,-x^62)} / f(-x)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "First pair of exponents faint (37, 38).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-11",
+   "latex": "v_1 + v_6 x + v_11 x^2 + ... = {f(-x^32,-x^43) + x^6 f(-x^7,-x^68)} / f(-x)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "First pair of exponents faint (32, 43).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-12",
+   "latex": "v_2 + v_7 x + v_12 x^2 + ... = - x . {f(-x^23,-x^52) - x^7 f(-x^2,-x^73)} / f(-x)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-13",
+   "latex": "v_3 + v_8 x + v_13 x^2 + ... = - {f(-x^28,-x^47) + x f(-x^22,-x^53)} / f(-x)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-14",
+   "latex": "v_4 + v_9 x + v_14 x^2 + ... = - x^2 . {f(-x^17,-x^58) - x^3 f(-x^8,-x^67)} / f(-x)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-15",
+   "latex": "u_0 + u_2 x + u_4 x^2 + ... = (1+x)(1+x^4)(1+x^6)(1+x^9)... f(-x^2)/phi(-x^5)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "2-dissection, even part. The argument of f in the last quotient is faint (x^2).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-16",
+   "latex": "u_1 + u_3 x + u_5 x^2 + ... = 1/{(1+x^2)(1+x^3)(1+x^7)(1+x^8)...} . f(-x^10)/phi(-x^5)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 0,
+   "note": "MISMATCH as written: the two sides differ by the sign (u_1 = -1, the right side starts with +1). With a minus sign in front the identity holds to 60 terms (check p050-16b). No minus sign is visible on this line (second reader: a short stroke after (1+x^8) at the base line is the trailing dots or the bar of the next fraction, not a sign), while the line of p050-18 carries a '-1' that should not be there: the minus sign seems to have been put on the wrong one of the two lines.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-17",
+   "latex": "v_0 + v_1 x + v_2 x^2 + ... = (1+x^2)(1+x^3)(1+x^7)(1+x^8)... f(-x^2)/phi(-x^5)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 1,
+   "note": "Second reader, corrected: the subscripts on the left are clearly 0, 1, 2 in the ink (enlarged crop), not 0, 2[?], 4[?] as first transcribed. As written the left side is the whole series v and the identity is false (MISMATCH, agreement on the constant term only). With the subscripts emended to 0, 2, 4, as the pattern of the three other lines requires, it holds to 60 terms (check p050-17b). A slip of the page in the subscripts.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p050-18",
+   "latex": "v_1 + v_3 x + v_5 x^2 + ... = -1/{(1+x)(1+x^4)(1+x^6)(1+x^9)...} . f(-x^10)/phi(-x^5)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 0,
+   "note": "MISMATCH as written: the '-1' in the numerator is clear in the ink, but v_1 = +1; without the minus sign the identity holds to 60 terms (check p050-18b). See p050-16.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-19",
+   "latex": "f^2(-x) f^2(-x^5) = {psi^2(x) - x psi^2(x^5)}{psi^2(x) - 5x psi^2(x^5)}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Degree-5 theta identity; identification from memory, not checked against the literature (Berndt, Notebooks Part III, ch. 19).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-20",
+   "latex": "16 x f^2(-x^2) f^2(-x^10) = {phi^2(x) - phi^2(x^5)}{5 phi^2(x^5) - phi^2(x)}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Companion of p050-19.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-21",
+   "latex": "[struck out] f^10(-x)/f^2(-x^5) - 125 x^2 f^10(-x^5)/f^2(-x) = (25/24){1 + 240(1^3 x^5/(1-x^5) + ...)} - (1/24){1 + 240(1^3 x/(1-x) + ...)}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The whole line is crossed out by Ramanujan and partly blotted; the reading (in particular 125 x^2 and the coefficients 25/24, 1/24) was completed with the help of p050-22 and -23, of which it is the combination (25 Q(x^5) - Q(x))/24. As read it is true to 60 terms, so it was not struck out for being wrong.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-22",
+   "latex": "1 + 240(1^3 x/(1-x) + 2^3 x^2/(1-x^2) + ...) = f^10(-x)/f^2(-x^5) + 250 x f^4(-x) f^4(-x^5) + 3125 x^2 f^10(-x^5)/f^2(-x)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Right end of the line runs into the page edge and is smudged. Eisenstein series Q = E_4 on Gamma_0(5).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p050-23",
+   "latex": "1 + 240(1^3 x^5/(1-x^5) + 2^3 x^10/(1-x^10) + ...) = f^10(-x)/f^2(-x^5) + 10 x f^4(-x) f^4(-x^5) + 5 x^2 f^10(-x^5)/f^2(-x)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Last term smudged at the page edge.",
+   "second_reader": "agree"
+  }
+ ]
+}

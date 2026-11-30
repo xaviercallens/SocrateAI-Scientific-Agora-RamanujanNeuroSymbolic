@@ -1,0 +1,117 @@
+{
+ "page": 31,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-067.jpg",
+ "topic": "A reciprocity in alpha, beta for sums over products (1-alpha x^i y^j); relations between sum (-1)^n q^{n^2}/(-q^2;q^2)_n, sum q^{n^2}/(-q;q)_n^2 and (q;q^2)_inf^3 (q^2;q^2)_inf; false-theta expansions of sum x^n/(-x;x)_{2n} and sum x^n/(-x;x)_{2n+1} and theta quotients I, II for sum x^n/(x;x)_{2n}, sum x^n/(x;x)_{2n+1}; an identity for sum x^{n(n+1)}/(x;x^2)_{n+1}",
+ "entries": [
+  {
+   "id": "p031-01",
+   "latex": "1/(1-alpha) + beta/((1-alpha x)(1-alpha y)) + beta^2/((1-alpha x^2)(1-alpha xy)(1-alpha y^2)) + beta^3/((1-alpha x^3)(1-alpha x^2y)(1-alpha xy^2)(1-alpha y^3)) + ... = 1/(1-beta) + alpha/((1-beta x)(1-beta y)) + alpha^2/((1-beta x^2)(1-beta xy)(1-beta y^2)) + ...   (Can be extended to x, y, z, ...)   [Reading: sum_{n>=0} beta^n / prod_{k=0}^{n}(1 - alpha x^{n-k} y^k) = sum_{n>=0} alpha^n / prod_{k=0}^{n}(1 - beta x^{n-k} y^k)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Four free quantities. Checked as formal power series on the specialisations (alpha, beta, x, y) = (2q, 3q^2, q, q^2) and (-q^2/2, 3q, q^2, q) (alpha and beta need positive order for the sums to converge q-adically). The remark in parentheses (extension to more variables) was not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p031-01b",
+   "latex": "Same statement as p031-01: (alpha, beta, x, y) = (-q^2/2, 3q, q^2, q)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Further exact check of p031-01 ((alpha, beta, x, y) = (-q^2/2, 3q, q^2, q)); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p031-02",
+   "latex": "1 - q/(1+q^2) + q^4/((1+q^2)(1+q^4)) - q^9/((1+q^2)(1+q^4)(1+q^6)) + ... = (1/2){1 + q/(1+q)^2 + q^4/((1+q)^2(1+q^2)^2) + q^9/((1+q)^2(1+q^2)^2(1+q^3)^2) + ...} + (1/2){(1-q)(1-q^3)(1-q^5)...}^3 (1-q^2)(1-q^4)(1-q^6)...   [Reading: sum_{n>=0} (-1)^n q^{n^2}/(-q^2;q^2)_n = (1/2) sum_{n>=0} q^{n^2}/(-q;q)_n^2 + (1/2) (q;q^2)_inf^3 (q^2;q^2)_inf]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Read as written. The two sums are the third-order mock theta functions phi(q) (left) and f(q) (right), and this is the classical relation 2 phi(-q) - f(q) = theta-quotient in the form with q -> -q (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p031-03",
+   "latex": "{1 - q/(1+q^2) + q^4/((1+q^2)(1+q^4)) - ...} - 2{q/(1+q) - q^4/((1+q)(1+q^3)) + q^9[?]/((1+q)(1+q^3)(1+q^5)) - ...} = {(1-q)(1-q^3)(1-q^5)...}^3 (1-q^2)(1-q^4)(1-q^6)...   [Reading: sum_{n>=0} (-1)^n q^{n^2}/(-q^2;q^2)_n - 2 sum_{n>=1} (-1)^{n-1} q^{n^2}/(-q;q^2)_n = (q;q^2)_inf^3 (q^2;q^2)_inf]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The exponent in the third term of the second brace looks like 7 or 9; read 9 (pattern n^2), and the check agrees to 60 terms. The second sum is the third-order mock theta function psi at -q up to sign (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p031-04",
+   "latex": "(1 - x^11 + x^13 - ...) + x(1 - x^5 + x^19 - ...) = 1 + x/((1+x)(1+x^2)) + x^2/((1+x)(1+x^2)(1+x^3)(1+x^4)) + ...   [Reading: sum_{n>=0} x^n/(-x;x)_{2n} = sum_{n>=0} x^{12n^2+n}(1 - x^{22n+11}) + x sum_{n>=0} x^{12n^2+7n}(1 - x^{10n+5})]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Three terms of each false theta series are written; the general exponents 12n^2+n, 12n^2+23n+11, 12n^2+7n, 12n^2+17n+5 are inferred from them. False theta function identity (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p031-05",
+   "latex": "(1 - x^7 + x^17 - ...) + x^2(1 - x + x^23 - ...) = 1/(1+x) + x/((1+x)(1+x^2)(1+x^3)) + x^2/((1+x)...(1+x^5)) + ...   [Reading: sum_{n>=0} x^n/(-x;x)_{2n+1} = sum_{n>=0} x^{12n^2+5n}(1 - x^{14n+7}) + x^2 sum_{n>=0} x^{12n^2+11n}(1 - x^{2n+1})]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Companion of p031-04; general exponents inferred from the three written terms of each series.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p031-06",
+   "latex": "I.  [(1 + x^11 + x^13 + ...) - x(1 + x^5 + x^19 + ...)] / (1 - 2x + 2x^4 - 2x^9 + ...) = 1 + x/((1-x)(1-x^2)) + x^2/((1-x)(1-x^2)(1-x^3)(1-x^4)) + ...   [Reading: sum_{n>=0} x^n/(x;x)_{2n} = [sum_{n>=0} x^{12n^2+n}(1 + x^{22n+11}) - x sum_{n>=0} x^{12n^2+7n}(1 + x^{10n+5})] / phi(-x)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Labelled I. The numerator is the theta series obtained from p031-04 by making all signs + inside the brackets and - between them.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p031-07",
+   "latex": "II.  [(1 + x^7 + x^17 + ...) - x^2(1 + x + x^23 + ...)] / (1 - 2x + 2x^4 - 2x^9[?] + ...) = 1/(1-x) + x/((1-x)(1-x^2)(1-x^3)) + x^2/((1-x)...(1-x^5)) + ...   [Reading: sum_{n>=0} x^n/(x;x)_{2n+1} = [sum_{n>=0} x^{12n^2+5n}(1 + x^{14n+7}) - x^2 sum_{n>=0} x^{12n^2+11n}(1 + x^{2n+1})] / phi(-x)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Labelled II. The last written term of the denominator looks like '3x^5' or '2x^9' on the facsimile; read as the theta series 1 - 2x + 2x^4 - 2x^9 (same as in I), and the check agrees to 60 terms.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p031-08",
+   "latex": "I  = (1 + x^3 + x^5 + x^14 + ...)/((1-x)(1-x^2)(1-x^3)...)   [Reading: sum_{n>=0} x^n/(x;x)_{2n} = [sum_{n in Z} x^{n(4n-1)}]/(x;x)_inf]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second expression for I. Exponents 0, 3, 5, 14 read as n(4n-1), n in Z (next: 18, 33, 39). The series I times (x;x)_inf was computed exactly and is 1 + x^3 + x^5 + x^14 + x^18 + x^33 + x^39 + ... (identification from memory, not checked against the literature: Slater-type identity).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p031-09",
+   "latex": "II = (1 + x + x^7 + x^10 + ...)/((1-x)(1-x^2)(1-x^3)...)   [Reading: sum_{n>=0} x^n/(x;x)_{2n+1} = [sum_{n in Z} x^{n(4n-3)}]/(x;x)_inf]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second expression for II. Exponents 0, 1, 7, 10 read as n(4n-3), n in Z (next: 22, 27, 45, 52).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p031-10",
+   "latex": "1/(1-x) + x^2/((1-x)(1-x^3)) + x^6/((1-x)(1-x^3)(1-x^5)) + ... = x/(1-x^2)^2 + x^9/((1-x^2)^2(1-x^6)^2) + x^25/((1-x^2)^2(1-x^6)^2(1-x^10)^2) + ... + (1 + x^2 + x^6 + x^12 + ...)/((1-x^2)(1-x^6)(1-x^10)...)   [Reading: sum_{n>=0} x^{n(n+1)}/(x;x^2)_{n+1} = sum_{n>=0} x^{(2n+1)^2}/(x^2;x^4)_{n+1}^2 + psi(x^2)/(x^2;x^4)_inf]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Some overwriting and show-through in the first line (the second and third numerators are retouched); the right side is clear. Agrees to 60 terms as read. The case a=1 of the last formula of page 32 (p032-05). Second reader (agree): the exponent of the third numerator on the left is retouched and could be taken for 8; 6 = n(n+1) is the reading that agrees.",
+   "second_reader": "agree"
+  }
+ ]
+}

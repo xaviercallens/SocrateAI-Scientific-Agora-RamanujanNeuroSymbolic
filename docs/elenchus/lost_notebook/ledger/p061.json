@@ -1,0 +1,273 @@
+{
+ "page": 61,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-097.jpg",
+ "topic": "Tables of integers n classifying the crank coefficients lambda_n of pages 58-59 by their residue modulo a_2 (five lists) and modulo a_1 - 1 (lists marked +1, -1, 0); then the 3-dissection of (q;q)_inf and of (q;q)_inf^2/(q^3;q^3)_inf.",
+ "entries": [
+  {
+   "id": "p061-01",
+   "latex": "2, 8, 9, 10, 11, 15, 19, 21, 22, 25, 26, 27, 28, 30, 31, 34, 40, 42, 45, 46, 47, 50, 55, 57, 58, 59, 62, 66, 70, 74, 75, 78, 79, 86, 94, 98, 106, 110, 122, 126, 130, 142, 154, 158, 170, 174, 206",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Identified by computation (the page gives only the numbers): these 47 numbers are exactly the n with 1 <= n <= 320 for which lambda_n is divisible by a_2 (compare the factor a_2 in the lines 2, 8, 9, 10, 11, 15, 19, 21 of page 58 and 22, 25, 26 of page 59). The check compares the written list with the computed one, complete up to n = 320 (exact arithmetic modulo x^4 + 1). Whether the list is complete beyond 320 is not checked. Tables of this kind for the crank coefficients are discussed in the literature on Ramanujan's cranks (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-02",
+   "latex": "14, 16, 18, 24, 32, 48, 56, 72, 82, 88, 90, 104, 114, 138, 146, 162, 178, 186, 194, 202, 210, 218, 226, 234, 242, 250, 266",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Identified by computation (the page gives only the numbers): exactly the n with 1 <= n <= 320 for which lambda_n = 1 modulo a_2. Several numbers in the first row are small (24, 32, 48, 56); 234 is cramped. The computed list fixes them.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-03",
+   "latex": "4 6 12 20 36 38 44 52 54 60 68 76 92 102 118 134 150 166 182 190 222 238 254 270 286 302",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "MISMATCH",
+   "agree_terms": 20,
+   "note": "Identified by computation (the page gives only the numbers): the n for which lambda_n = -1 modulo a_2. MISMATCH with the complete list up to 320: the computed list contains 214 (between 190 and 222), which is not on the page; every number on the page is correct. So the page omits one value (p061-03-corr is the list with 214 inserted). Second reader (agree): list re-read on the crop; 190 is followed directly by 222, there is no 214.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-03-corr",
+   "latex": "List p061-03 with 214 inserted between 190 and 222 (not on the page)",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Equals the complete list of n <= 320 with lambda_n = -1 modulo a_2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-04",
+   "latex": "1 7 17 23 33 39 41 49 63 71 73 81 87 89 95 105 111 119 121 127 143 159",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Identified by computation (the page gives only the numbers): exactly the n <= 320 for which lambda_n = a_1 - 1 modulo a_2. The 41 is inserted above the line; the 2 of 23 is overwritten.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-05",
+   "latex": "3, 5, 13, 29, 35, 37, 43, 51, 53, 61, 67, 69, 77, 83, 85, 91, 93, 99, 107  [then, struck through: 115 123 139 155]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "MISMATCH",
+   "agree_terms": 19,
+   "note": "Identified by computation (the page gives only the numbers): the n for which lambda_n = -(a_1 - 1) modulo a_2. MISMATCH for the list as left on the page (without the struck numbers): the complete list up to 320 also contains 115, 123, 139, 155, which are precisely the four numbers written and then struck out. The 51 is inserted above the line. See p061-05b.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-05b",
+   "latex": "List p061-05 with the four struck numbers 115, 123, 139, 155 restored",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Equals the complete list of n <= 320 with lambda_n = -(a_1 - 1) modulo a_2: the deletion on the page removed four correct values.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-06",
+   "latex": "+1 -- 12, 18, 24, 30, 42, 54 ;   +1 -- 7, 31, 43, 49, 67, 73, 85, [second row] 10, 91, 97, 109 ;   +1 -- 5, 11, 29, 35, 41, 47, 53, 59, 71",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Identified by computation (the page gives only the numbers): the union of the three rows marked +1 is exactly the set of n <= 320 with lambda_n = +1 modulo a_1 - 1. The rows sort the numbers by n modulo 6 (0; 1; 5), with the single exception 10, written at the start of the continuation of the second row.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-07",
+   "latex": "-1 -- 2, 20, 26, 32, 38, 56, 62, 68 ;   -1 -- 3, 9, 15, 21, 27, 39 ;   -1 -- 4, 16, 28, 40, 52, 64, 70, 130, [second row] 76, 94, 106, 118",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Identified by computation (the page gives only the numbers): the union of the three rows marked -1 is exactly the set of n <= 320 with lambda_n = -1 modulo a_1 - 1 (rows sorted by n modulo 6: 2; 3; 4). A cross stands after 118.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-08",
+   "latex": "0 -- 1, 6, 13, 19, 25, 37, [second row] 55, 61 ;   8, 14, 44, 33 ;   22, 34, 46, 58, 82 ;   [struck through: 17, 23]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "MISMATCH",
+   "agree_terms": 5,
+   "note": "Identified by computation (the page gives only the numbers): the n for which lambda_n is divisible by a_1 - 1 (right-hand column of the lower table). MISMATCH for the list as left on the page: the complete list up to 320 is these 17 numbers together with 17 and 23, the two numbers written and struck out. (The factor a_1 - 1 is indeed listed for n = 13, 19, 22, 23, 25 on pages 58-59.) See p061-08b.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-08b",
+   "latex": "List p061-08 with the struck numbers 17, 23 restored",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Equals the complete list of n <= 320 with lambda_n divisible by a_1 - 1.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-09",
+   "latex": "[below a rule, right column] 14, 17, 21, 24, 33, 39   [21, 24 and 33, 39 struck through; 17 overwritten]   [Reading: { n : lambda_n = 0 modulo a_1 + 1 } = { 14, 17 }   (n <= 320)]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second reader (corrected; the first reader had 'meaning not established'): the two numbers left standing, 14 and 17, are exactly the n <= 320 for which lambda_n vanishes at a primitive cube root of unity, i.e. the n for which lambda_n is divisible by a_1 + 1 (equivalently the vanishing coefficients of (q;q)_inf^2/(q^3;q^3)_inf, the product p061-10 written just below). The check compares [number of such n, then the n] = [2, 14, 17], complete for n <= 320 (exact integer arithmetic). The struck numbers are not zeros: the coefficients at n = 21, 24, 33, 39 are 9, 9, 18, 27. (On pages 58-59 the factor a_2 + 1 = (a_1 - 1)(a_1 + 1) is indeed listed for n = 14 and 17 only.) The 17 is overwritten.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p061-10",
+   "latex": "(1-q)^2 (1-q^2)^2 (1-q^3)^2 ... / ( (1-q^3)(1-q^6)(1-q^9) ... )   [Reading: (q;q)_inf^2/(q^3;q^3)_inf]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "An expression, no equation. It is the crank product at x a primitive cube root of unity, since (1-xq^k)(1-q^k/x) = (1-q^{3k})/(1-q^k) there (elementary). The lines below dissect it according to the powers of q modulo 3 (after q -> q^{1/3}). Not checked as written.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-11",
+   "latex": "1 - q - q^2 + q^5 + q^7 - q^12 - q^15 + q^22 + q^26 - q^35",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "(q;q)_inf by Euler's pentagonal number theorem; the ten written terms are all the terms up to q^39 (next term -q^40). Both sides cut at q^39.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-12",
+   "latex": "(1 + 2q - 2q^2 - 2q^3 - 2q^5 - q^8) / (1 - q - q^2 + q^5 ...)     [expansion, struck through]  1 + 3q + 2q^2 + 3q^3 + [?]q^4",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Quotient and its (deleted) expansion. Both sides cut at q^3: (1 + 2q - 2q^2 - 2q^3 - 2q^5 - q^8)/(q;q)_inf = 1 + 3q + 2q^2 + 3q^3 + ... (the coefficient of q^4, illegible under the deletion, is 5). The denominator is written faintly. For the origin of the numerator see p061-12-id. Second reader (agree): a small '5' is written above the struck expansion at the q^4 place, which is the computed coefficient of q^4.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-12-id",
+   "latex": "Identification (not written as an equation on the page): 1 + 2q - 2q^2 - 2q^3 - 2q^5 - q^8 is A0^2 + 2q A1 A2 up to q^8",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "A0^2 + 2q A1 A2 is the component with integral powers of q of (q^{1/3};q^{1/3})_inf^2. Its expansion is 1 + 2q - 2q^2 - 2q^3 + 0q^4 - 2q^5 + 0q^6 + 0q^7 - q^8 + 2q^9 + ...; cut at q^8 it is exactly the written numerator.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-13",
+   "latex": "1 - 2q + 2q^2",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Written to the right of p061-12. An expression only; identified in p061-13-id. Not checked as written.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-13-id",
+   "latex": "Identification (not written as an equation on the page): 1 - 2q + 2q^2 is 2 A0 A2 - A1^2 up to q^3",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "2 A0 A2 - A1^2 = 1 - 2q + 2q^2 + 0q^3 - 3q^4 + ...; this is the numerator written out in p061-15.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-14",
+   "latex": "1 - q^4 - q^5 - q^{1/3}[?] (1 - q^2 - q^7) - q^{2/3} (1 - q - q^8)   [Reading: (q^{1/3};q^{1/3})_inf = A0(q) - q^{1/3} A1(q) - q^{2/3} A2(q), where A0, -q^{1/3}A1, -q^{2/3}A2 collect the terms (-1)^n q^{n(3n-1)/6} with n(3n-1)/2 = 0, 1, 2 (mod 3)]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The 3-dissection of (q^{1/3};q^{1/3})_inf (first terms of each component). The first fractional exponent is cramped; 1/3 is what the dissection requires and the ink allows. Checked after q -> q^3 with the full components (general terms in 'Reading'): (q;q)_inf = A0(q^3) - q A1(q^3) - q^2 A2(q^3).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-15",
+   "latex": "+ [?] - (1 - q^2 - q^7 + [deleted: q^13 + q^23])^2 + 2 (1 - q - q^8 + .)(1 - q^4 - q^5 +)  /  (1 - q - q^2 + q^5 + q^7)   [Reading: { 2 A0 A2 - A1^2 } / (q;q)_inf]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Expression: (2 A2 A0 - A1^2)/(q;q)_inf, the bar extending under the second product only. A mark before the first bracket ('+6' or '+i.') is not read. Not checked as written; see p061-15-id and p061-18.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-15-id",
+   "latex": "Identification (not written as an equation on the page): (q^{1/3};q^{1/3})_inf^2 = (A0^2 + 2q A1 A2) - q^{1/3} (2 A0 A1 - q A2^2) - q^{2/3} (2 A0 A2 - A1^2)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked after q -> q^3, to 60 terms. So the numerators of p061-12 and p061-15 are the q^0 and (minus the) q^{2/3} components of (q^{1/3};q^{1/3})_inf^2, i.e. the page is computing the 3-dissection of the product p061-10 with q replaced by q^{1/3}.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-16",
+   "latex": "1 - q^2 - q^7 + q^13 + q^20[?] - q^33 - q^48[?]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 20,
+   "note": "The component A1. Second reader (corrected): on an enlarged crop the fifth exponent is '20' (a closed round second digit, unlike the open 3s of the q^33 next to it); the first reader had adopted 23 because the computation requires it. As inked the line disagrees with A1 at q^20 (A1 has + q^23); see p061-16-corr. In the struck bracket of p061-15 the same term looks like q^23. The last exponent (45 or 48) is read 48.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p061-16-corr",
+   "latex": "Corrected form (q^23 for the inked q^20): 1 - q^2 - q^7 + q^13 + q^23 - q^33 - q^48",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "With q^23 the seven written terms are exactly all the terms of A1 below q^60.",
+   "second_reader": "added"
+  },
+  {
+   "id": "p061-17",
+   "latex": "1 - q^4 - q^5 + q^17 + q^19 - q^39 - q^42",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The component A0 in full: the seven written terms are exactly all its terms below q^60.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-18",
+   "latex": "[struck through] 1 - q + 2q^2 + q^3",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Deleted expansion written under the quotient p061-15. Both sides cut at q^3: (2 A0 A2 - A1^2)/(q;q)_inf = 1 - q + 2q^2 + q^3 + ..., as written.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p061-19",
+   "latex": "1 + q^2 + q^4 + q^6[?] - q^7 + q^8 - q^9 [struck?] + q^10      [below, crossed by a vertical stroke: (1 - q^[?])/(1 - q^2)]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Last line; one exponent overwritten, one term (and the sign before q^10) retouched. The first reader tried 1/A1 and ratios of A0, A1, A2: none matches. Second reader: see p061-19-id. Not checked as written.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p061-19-id",
+   "latex": "Identification (not written as an equation on the page): the line p061-19 is the expansion of (1 - q^7)/(1 - q^2) as far as q^10",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Added by the second reader. Under the line stands a small fraction, crossed by a vertical stroke, whose denominator is 1 - q^2 and whose numerator is '1 - q^[?]'. With numerator 1 - q^7 its expansion is 1 + q^2 + q^4 + q^6 - q^7 + q^8 - q^9 + q^10 - ..., i.e. every term of the line p061-19 (both sides cut at q^10: eleven coefficients). The exponent 7 is not legible in the ink: it is chosen because it reproduces the line, so this is an identification, not a reading. (1 - q^2 - q^7 are the first terms of A1.)",
+   "second_reader": "added"
+  }
+ ]
+}

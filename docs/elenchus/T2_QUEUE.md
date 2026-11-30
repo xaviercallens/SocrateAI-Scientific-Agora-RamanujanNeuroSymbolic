@@ -1030,3 +1030,53 @@ These items are now settled by Lean proofs, not by review. Each proof uses only
   generated `*_E0` theorem names are kept for ledger stability, and their meaning
   is documented. Flipping the sign repository-wide (code, certificates, book)
   remains a human decision.
+
+## Image re-read of the letters, 2026-11-29 (manuscript loop, round 1)
+
+The eight letter photographs were compared again with the transcriptions, glyph by glyph, by AI
+agents, and every changed reading was tested numerically (mpmath, 40 digits) or exactly. Details
+are in the section "Image re-read (2026-11-29)" of each `transcriptions/ramanujan-ono-*.md`.
+No human has confirmed these readings. Numerical agreement supports a reading; it proves nothing.
+This section supersedes the earlier rows of this file where they say "illegible" or "uncertain
+glyphs" for the items listed here. Rows about mathematical adjudication stay as they are.
+
+Readings resolved (legible on the image, numerically consistent, ready for Lean candidates):
+
+| Page | Item | Earlier reading -> image reading | Evidence |
+|---|---|---|---|
+| 67 | (b) | "1 - 1^1 + 1^2 - ..." -> 1 - 1! + 2! - 3! + &c = .596... | Borel sum e·E1(1) = 0.59634736...; the summation method must be stated before a candidate is written |
+| 67 | (e) | extent of the finite sum -> "to n terms" means k = 0..n-1 | residual below 1.2e-41 at n = 1..5, 7 |
+| 69 | remainder | P(x), e^{3 pi x} -> rho(x), e^{2 pi x} | rho(e^{2 pi k}) = -7.43, -57.25, -951.42 for k = 1, 2, 3 |
+| 70/71 | III (2)-(4) | these items are on image 71, not 70 (text not moved) | (2)(b) 9/(2 pi^2) and (2)(c) 15/(2 pi^4) agree to 40 digits; the list is the first 17 n with mu(n) = -1 |
+| 71 | IV (1) | "6 or b" -> the letter b | true for every b tested, so the choice rests on the glyph alone |
+| 73 | (2) | (1/2)^4, Gamma(3/4)^2 in the numerator -> (1/4)^4, 2 sqrt 2/(sqrt pi Gamma(3/4)^2) | agrees to 5e-41 |
+| 73 | (5), (9) | denominators 17, 27, 37 -> 1^7, 2^7, 3^7 | agree with 19 pi^7/56700 and pi^7/23040 |
+| 73 | (10) | (pi/k)^3 -> (n/k)^3 | checked at n = 1, 2, 3 |
+| 74 | (3) | unread -> factorial signs: sum (-1)^k x^{2k} (3k)!/(k!(2k)!)^3 = {sum x^k/(k!)^3}{sum (-x)^k/(k!)^3} | exact coefficients through x^40 |
+| 74 | (6), (7) | [?] removed | agree to 40 digits |
+| 75 | (2) | x^k/k!, k+8, 9/21 -> x^x/x!, x+k, k between 8/45 and 2/21 | k(x) decreasing inside (2/21, 8/45) for x = 1..1000 |
+| 75 | (3) | (x/4)^5 -> (x/1!)^5, (x^2/2!)^5, ... | theta(x) is about 0.024/x |
+| 75 | (4) | leading coefficient 3 -> 2 | residual 9e-13 at x = 0.5; queue item 1 and review row 72 are closed as a first-pass misreading |
+| 75 | (6) | reconstruction -> 2a + 1/(a + 2/(2a + 3/(a + 4/(2a + &c)))) | agrees to 4e-62 |
+| 76 | (2) | k^2 - m^2 -> alternating 1^2 - n^2, 2^2 - m^2, ... | residual 3e-40 |
+| 76 | (4) | (5/x)/(1+...), 1 - 3u -> v = x^{1/5}/(1 + x/(1 + ...)), 1 - 2u + 4u^2 - 3u^3 + u^4 | residual 2e-52; item 178 is closed |
+| 76 | (6) | sign pattern -> alternating signs are in the ink | residual 5e-51; NEEDS_HUMAN lifted for the sign question (item 196, review row 73) |
+
+Legible, and numerically FALSE as written (do not formalize the literal text as true; T2 to decide
+whether each is a slip in the letter, ideally against the published edition):
+
+| Page | Item | What the ink says | What the numbers say |
+|---|---|---|---|
+| 70/71 | III (3) | divisor sum with the (1/2) d(n) term, as an equality | residual 0.35, 1.5, 7.8, 68 at n = 1, 1e2, 1e4, 1e6: an approximation, not an equality |
+| 73 | (7) | sinh in all three denominators | differs by 2.3e-10; with cosh((2k+1) pi) - cosh(pi) it agrees to 40 digits |
+| 73 | (8) | (pi/8) coth^2(5 pi/2) - 4689/11890 | equal in magnitude to 40 digits, opposite in sign |
+| 75 | (7) | nearest integer | first numerical failure at n = 20; refuted in Lean with the witness n = 36 |
+
+Lean, page 75 (`Candidates/RamanujanOno75.lean`): candidates `ono75_item2_theta_bounds`,
+`ono75_item3_fifth_power_series`, `ono75_item4_lambert_square_three_terms` (weaker than the letter:
+three terms only), `ono75_item6_erf_continued_fraction` are OPEN. Proved: the cases x = 1, 2, 3 of
+item (2) and elementary bounds on the continued-fraction truncations. A proved special case does
+not prove a candidate.
+
+New work items: candidates for 73 (2), (4), (5), (9); 74 (1), (2), (3), (6), (7); 76 (2), (3), (4),
+each with the convergence hypotheses that the letter leaves unstated.

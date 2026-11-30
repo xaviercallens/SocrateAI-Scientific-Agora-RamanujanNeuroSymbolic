@@ -1,0 +1,46 @@
+{
+ "page": 62,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-098.jpg",
+ "topic": "Three short lines of working on mock theta functions: 2(-1 + q/(1-q) + ...) + 3(1 + q/(1+q) + q^4/((1+q)(1+q^2)) + ...) and its first coefficients; the rest of the page is blank.",
+ "entries": [
+  {
+   "id": "p062-01",
+   "latex": "2 ( -1 + q/(1-q)[?] + q^3[?]/((1-q^2)(1-q^3)) ...     + 3 { 1 + q/(1+q) + q^4/(1+ ...  [this second line is struck through]     = 1 + 5q - q^2 + 7q^3 + 2q^4 + 6q^5   [Reading: 2 ( -1 + sum_{n>=0} q^{2n+1}/(q^{n+1};q)_{n+1} ) + 3 sum_{n>=0} q^{n^2}/(-q;q)_n = 1 + 5q - q^2 + 7q^3 + 2q^4 + 6q^5 + ...]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The exponent of the second numerator is heavily overwritten (2 or 3) and the first denominator is retouched (1-q, with a deleted exponent). The computation decides: with q/(1-q) + q^3/((1-q^2)(1-q^3)) + ... (the series of page 60) and with the struck line 3 f_0 included, the expansion is 1 + 5q - q^2 + 7q^3 + 2q^4 + 6q^5 exactly as written; both sides cut at q^5 (six coefficients). The same six coefficients result if the bracket is read -1 + q/(1-q^2) + q^2/((1-q^3)(1-q^4)) + ... (chi_0(q) - 2), since chi_0 = 1 + X1 to 60 terms; the ink cannot separate these two readings. f_0 and chi_0 are fifth order mock theta functions (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p062-02",
+   "latex": "4 [in the margin]     [struck through] 1 - q/(1+q) - q^4/(1 ...",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "A marginal 4 and a deleted beginning (1 minus the terms of f_0). Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p062-03",
+   "latex": "1 - q/(1-q) - q^3/((1-q^2)(1-q^3)) - q^5 ...  [a '+' is written above the second minus sign]     + 3 { 1 + q/(1+q) + q^4/((1+q)(1+q^2))     [struck through] 4 + 2q - 4q^2 - 5q^3   [a '1' is written under the 5]   [Reading: 1 - sum_{n>=0} q^{2n+1}/(q^{n+1};q)_{n+1} + 3 sum_{n>=0} q^{n^2}/(-q;q)_n = 4 + 2q - 4q^2 - 5q^3]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "MISMATCH",
+   "agree_terms": 3,
+   "note": "MISMATCH for the struck expansion as first written: 1 - X1 + 3 f_0 = 4 + 2q - 4q^2 + q^3 - ..., so the coefficient of q^3 is +1, not -5 (first disagreement at q^3; both sides cut at q^3). The '1' written under the 5 is the correction; see p062-03-corr. Second reader (agree): crop re-read; the struck line is 4 + 2q - 4q^2 - 5q^3 with a 1 under the 5. With the '+' written above the second minus sign (alternating signs) the coefficient of q^3 would be 3, so the non-alternating reading is the one that gives the corrected 1.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p062-03-corr",
+   "latex": "p062-03 with the correction written under the line: 4 + 2q - 4q^2 + q^3",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Both sides cut at q^3: agrees. The sign of the corrected term is not written on the page (only the digit 1); + is what the computation gives.",
+   "second_reader": "agree"
+  }
+ ]
+}

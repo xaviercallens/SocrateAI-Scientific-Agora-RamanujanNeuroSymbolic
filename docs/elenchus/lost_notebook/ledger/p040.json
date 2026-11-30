@@ -1,0 +1,155 @@
+{
+ "page": 40,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-076.jpg",
+ "topic": "Two-parameter (a, b) series: a decomposition of sum x^n/((-ax)_n(-bx)_n) into a partial theta series and a product; its antisymmetric consequence as an infinite product; a Heine-type transformation; three continued fractions equal to G(ax)/G(a) with the functional equation of G",
+ "entries": [
+  {
+   "id": "p040-01",
+   "latex": "1 + x/((1+ax)(1+bx)) + x^2/((1+ax)(1+ax^2)(1+bx)(1+bx^2)) + ... = (1 + 1/a) {1 - (b/a) . x/(1+bx) + (b/a)^2 x^3/((1+bx)(1+bx^2)) - ...} - (1/a) . (1 - (b/a) x + (b^2/a^2) x^3 - (b^3/a^3) x^6 + ...)/((1+ax)(1+bx)(1+ax^2)(1+bx^2)...)",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "A blot stands between the first two terms. Checked at (a,b) = (2, 3/5) and (-2/3, 5/2) (ids -01, -01b). For b = 1/a this is p037-05 (with a replaced by 1/a).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-01b",
+   "latex": "Same identity as p040-01 at a second value of the parameter(s) (or the other sign): 1 + x/((1+ax)(1+bx)) + x^2/((1+ax)(1+ax^2)(1+bx)(1+bx^2)) + ... = (1 + 1/a) {1 - (b/a) . x/(1+bx) + (b/a)^2 x^3/((1+bx)(1+bx^2)) - ...} - (1/a) . (1 - (b/a) x + (b^2/a^2) x^3 - (b^3/a^3) x^6 + ...)/((1+ax)(1+bx)(1+ax^2)(1+bx^2)...)",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p040-01; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-02",
+   "latex": "(1 + 1/b) {1 - (a/b) . x/(1+ax) + (a/b)^2 . x^3/((1+ax)(1+ax^2)) - ...} - (1 + 1/a) {1 - (b/a) . x/(1+bx) + (b/a)^2 . x^3/((1+bx)(1+bx^2)) - ...} = (1/b - 1/a) . (1 - (a/b)x)(1 - (a/b)x^2).../((1+ax)(1+ax^2)...) . (1 - (b/a)x)(1 - (b/a)x^2).../((1+bx)(1+bx^2)...) x (1-x)(1-x^2)(1-x^3)...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The numerators x^3 in both brackets and the last product (1-x)(1-x^2)(1-x^3)... are mixed with show-through. Checked at the same two pairs (a,b).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-02b",
+   "latex": "Same identity as p040-02 at a second value of the parameter(s) (or the other sign): (1 + 1/b) {1 - (a/b) . x/(1+ax) + (a/b)^2 . x^3/((1+ax)(1+ax^2)) - ...} - (1 + 1/a) {1 - (b/a) . x/(1+bx) + (b/a)^2 . x^3/((1+bx)(1+bx^2)) - ...} = (1/b - 1/a) . (1 - (a/b)x)(1 - (a/b)x^2).../((1+ax)(1+ax^2)...) . (1 - (b/a)x)(1 - (b/a)x^2).../((1+bx)(1+bx^2)...) x (1-x)(1-x^2)(1-x^3)...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p040-02; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-03",
+   "latex": "(1-a)(1-ax)(1-ax^2)... {1 + a/((1-x)(1-bx)) + a^2/((1-x)(1-x^2)(1-bx)(1-bx^2)) + ...} = 1 + abx/((1-x)(1-bx)) + a^2b^2x^4/((1-x)(1-x^2)(1-bx)(1-bx^2)) + ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The left side is a power series in a, not in x (each term a^n has a constant term in x), so it cannot be evaluated at a rational a in the tool. It was checked exactly on the specialisations a = 2x, b = 3/5 (id -03) and a = -(2/3)x^2, b = 5/2 (id -03b), where both sides are power series in x; both agree to 60 terms. This tests the identity only on those curves. A limiting case of Heine's transformation (identification from memory, not checked against the literature). Second reader: the check is not vacuous but it is weaker than the others (two one-parameter specialisations of a).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-03b",
+   "latex": "Same identity as p040-03 at a second value of the parameter(s) (or the other sign): (1-a)(1-ax)(1-ax^2)... {1 + a/((1-x)(1-bx)) + a^2/((1-x)(1-x^2)(1-bx)(1-bx^2)) + ...} = 1 + abx/((1-x)(1-bx)) + a^2b^2x^4/((1-x)(1-x^2)(1-bx)(1-bx^2)) + ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p040-03; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-04",
+   "latex": "1/(1 + ax/(1 + (ax^2+bx)/(1 + ax^3/(1 + (ax^4+bx^2)/(1 + ...))))) = G(ax)/G(a)",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The first continued fraction of the chain; its tail is mixed with show-through (the fourth partial numerator is read ax^4+bx^2 by the pattern). Checked against G(ax)/G(a) to 60 terms at (a,b) = (2, 3/5) and (-2/3, 5/2).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-04b",
+   "latex": "Same identity as p040-04 at a second value of the parameter(s) (or the other sign): 1/(1 + ax/(1 + (ax^2+bx)/(1 + ax^3/(1 + (ax^4+bx^2)/(1 + ...))))) = G(ax)/G(a)",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p040-04; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-05",
+   "latex": "= 1/(1 + ax/(1 + bx + ax^2/(1 + bx^2 + ...))) = G(ax)/G(a)",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second continued fraction of the chain; some strokes are deleted. Checked to 60 terms at the same two pairs (a,b).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-05b",
+   "latex": "Same identity as p040-05 at a second value of the parameter(s) (or the other sign): = 1/(1 + ax/(1 + bx + ax^2/(1 + bx^2 + ...))) = G(ax)/G(a)",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p040-05; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-06",
+   "latex": "= 1/(1-b + (b+ax)/(1-b + (b+ax^2)/(1-b + ...)))     |b| < 1 [?]",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "NOT_CHECKED",
+   "note": "Third continued fraction, written at the right with a doubly underlined remark that looks like '|b| < 1'. Not a formal power series in x (every level has the constant b), so no exact check. It follows formally from the functional equation of entry 08 (which is checked). A floating-point evaluation at a = 0.5, b = 0.3, x = 0.2 (200 levels) gave 0.9152316290279193 for both the continued fraction and G(ax)/G(a); that is a numerical observation, not an exact check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-07",
+   "latex": "where G(a) = 1 + ax/((1-x)(1+bx)) + a^2x^4/((1-x)(1-x^2)(1+bx)(1+bx^2)) + ...",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definition, nothing to check by itself; used in entries 04, 05, 06 and 08. A blot stands before 'G(a)'.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-08",
+   "latex": "and G(a) = (1-b) G(ax) + (b + ax) G(ax^2)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Mixed with show-through: the middle of the line is read '(1-b) G(ax) + (b+ax) G(ax^2)'; the computation confirms it to 60 terms at (a,b) = (2, 3/5) and (-2/3, 5/2). For b = 0 this is the functional equation behind the Rogers-Ramanujan continued fraction (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-08b",
+   "latex": "Same identity as p040-08 at a second value of the parameter(s) (or the other sign): and G(a) = (1-b) G(ax) + (b + ax) G(ax^2)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p040-08; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p040-09",
+   "latex": "[show-through only: mirror-image lines in the lower third of the page]",
+   "legibility": "illegible",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Nothing is written by Ramanujan in the lower third of this page; the marks are mirror-image show-through from page 39. Not transcribed, not checked.",
+   "second_reader": "agree"
+  }
+ ],
+ "second_reader_done": true
+}

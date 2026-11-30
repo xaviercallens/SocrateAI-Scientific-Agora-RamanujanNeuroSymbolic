@@ -1,0 +1,121 @@
+{
+  "page": 46,
+  "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-082.jpg",
+  "topic": "Rogers-Ramanujan continued fraction: two integral representations, a continued fraction with parameter k, the value at roots of unity, relations between theta quotients s and t of level 10, and two explicit values at e^{-pi sqrt3}, e^{-pi/sqrt3}",
+  "entries": [
+    {
+      "id": "p046-01",
+      "latex": "\\cfrac{\\sqrt[5]{x}}{1+\\cfrac{x}{1+\\cfrac{x^2}{1+\\cdots}}} = \\frac{\\sqrt5-1}{2}\\,\\exp\\left(-\\frac15\\int_x^1\\frac{(1-t)^5(1-t^2)^5\\cdots}{(1-t^5)(1-t^{10})\\cdots}\\,\\frac{dt}{t}\\right)",
+      "legibility": "partly",
+      "kind": "integral",
+      "status": "NOT_CHECKED",
+      "note": "Integral representation, not a formal power series identity: no exact check. Numerical check with mpmath (quadrature, 12 digits): at x = 1/2 both sides are 0.618018378196, at x = 1/10 both are 0.574113828932. The exponents 5 on the numerator factors are hidden by show-through and are read with the help of this check; the limits x and 1 are clear. Identification from memory, not checked against the literature: Ramanujan's integral formula for the Rogers-Ramanujan continued fraction (lost notebook p. 46; Andrews-Berndt Part I, ch. 1).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p046-02",
+      "latex": "= \\frac{\\sqrt5-1}{2} - \\cfrac{\\sqrt5}{1+\\dfrac{3+\\sqrt5}{2}\\,\\exp\\left(\\dfrac{1}{\\sqrt5}\\displaystyle\\int_0^x\\frac{(1-t)^5(1-t^2)^5\\cdots}{(1-t^{1/5})(1-t^{2/5})\\cdots}\\,\\frac{dt}{t^{4/5}}\\right)}",
+      "legibility": "partly",
+      "kind": "integral",
+      "status": "NOT_CHECKED",
+      "note": "Second integral representation; no exact check. Numerical check with mpmath: at x = 1/2 the right side gives 0.61801837 against 0.61801838 for the continued fraction, at x = 1/10 0.574101 against 0.574114 (the integrand is singular like t^{-4/5} at 0 and the quadrature was not pushed further; agreement to 5-8 digits). The integrand is almost entirely under show-through: the denominator (1-t^{1/5})(1-t^{2/5})... and dt/t^{4/5} are read from fragments and from the fact that this choice reproduces the value; treat the transcription of the integrand as partly reconstructed.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p046-03",
+      "latex": "\\cfrac{1}{1+\\cfrac{2+x}{1+\\cfrac{2+x^2}{1+\\cdots}}} = \\cfrac{1}{2+\\cfrac{x}{2+x+\\cfrac{x^2}{2+x^2+\\cfrac{x^3}{2+x^3+\\cdots}}}}",
+      "legibility": "partly",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Case k = 2 (alpha = 2, beta = 1) of p046-04. The right side is crossed by show-through (the first quotient looks like x/2+..., and signs inside 2+x, 2+x^3 are unclear); read by analogy with p046-04 and confirmed by the computation. Exact check: the left fraction is limit-periodic, so its tail is replaced by its constant limit 2 at depth 64; both sides then agree to 60 terms (series 1/2 - x/8 + 3x^2/32 - ...). Second reader: the left fraction has partial numerators with constant term 2, so it is not x-adically convergent; the check's replacement of the tail by the limit alpha = 2 is an interpretation (the analytic limit), stated here so that 'agree 60' is not over-read.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p046-04",
+      "latex": "\\text{If } \\alpha = \\frac{1+\\sqrt{1+4k}}{2} \\text{ and } \\beta = \\frac{-1+\\sqrt{1+4k}}{2},\\quad \\cfrac{1}{1+\\cfrac{k+x}{1+\\cfrac{k+x^2}{1+\\cfrac{k+x^3}{1+\\cdots}}}} = \\cfrac{1}{\\alpha+\\cfrac{x}{\\alpha+\\beta x+\\cfrac{x^2}{\\alpha+\\beta x^2+\\cfrac{x^3}{\\alpha+\\beta x^3+\\cdots}}}}",
+      "legibility": "partly",
+      "kind": "continued_fraction",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Checked exactly at k = 6 (alpha, beta = 3, 2), k = 3/4 (3/2, 1/2) and k = 12 (4, 3), where alpha and beta are rational, with the same treatment of the limit-periodic tail as in p046-03. The second and third numerators k+x^2, k+x^3 are overwritten. Second reader: same remark as p046-03 on the limit-periodic tail; only rational (alpha, beta) were tested.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p046-05",
+      "latex": "\\text{If } x = e^{2i\\pi r/s},\\ r, s \\text{ prime to each other, and } \\cfrac{a}{1+\\cfrac{ax}{1+\\cfrac{ax^2}{1+\\cdots\\cfrac{ax^{s-2}}{1}}}} = \\frac{P(a)}{Q(a)},\\ \\text{then}\\quad \\cfrac{a}{1+\\cfrac{ax}{1+\\cfrac{ax^2}{1+\\cdots}}}\\ \\text{to}\\ \\infty = \\frac{P(a)+\\frac12\\left(-1+\\sqrt{1+4a^{s}}\\right)}{Q(a)}",
+      "legibility": "partly",
+      "kind": "continued_fraction",
+      "status": "NOT_CHECKED",
+      "note": "Value of the continued fraction at a root of unity: not a power series identity, no exact check. Numerical check with mpmath (20 digits, depth 4000) at (r,s,a) = (1,3,0.3), (1,5,0.7), (2,5,0.4): the infinite fraction equals (P + (1/2)(-1+sqrt(1+4a^s)))/Q to all digits, where P/Q is the unreduced finite fraction ending with ax^{s-2}/1. The exponent of a under the root is a blot on the page: a^s is confirmed by this check (with a in place of a^s the formula is numerically false). The letters r, s in the exponent of e are small and partly hidden.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p046-06",
+      "latex": "\\text{If } t = \\sqrt[6]{x}\\cdot\\frac{(1+x^5)(1+x^{10})\\cdots}{(1+x)(1+x^2)\\cdots}\\quad\\text{then (i) } \\frac{\\phi(-x)}{\\phi(-x^5)} = s",
+      "legibility": "partly",
+      "kind": "other",
+      "status": "NOT_CHECKED",
+      "note": "Definitions of t and s used in p046-07 to p046-10. The index of the root is small: 6 (required by p046-07 to p046-09, where x^{1/6}, x^{1/3}, x^{1/2} appear as t, t^2, t^3).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p046-07",
+      "latex": "\\frac{f(-x)}{\\sqrt[6]{x}\\,f(-x^5)} = \\frac{s}{t}",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "With s and t as defined in p046-06 this is an elementary identity between infinite products (checked as (x;x)/(x^5;x^5) = s/(t x^{-1/6})). Second reader: the first check built s and t from hand-written eta-quotients, so that s/t reduced to f(-x)/f(-x^5) by cancellation of the same symbols (vacuous). The check now takes phi(-x), phi(-x^5) from their theta series sum (-1)^n x^(n^2) and t from the product (1+x^5)(1+x^10).../((1+x)(1+x^2)...) exactly as the page defines them; the agreement to 60 terms then tests the statement (it rests on Gauss's product for phi(-x) and Euler's (-x;x) = 1/(x;x^2)). Statement unchanged.",
+      "second_reader": "corrected"
+    },
+    {
+      "id": "p046-08",
+      "latex": "\\frac{f(-x^2)}{\\sqrt[3]{x}\\,f(-x^{10})} = \\frac{s}{t^2}",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Elementary product identity given the definitions; checked as (x^2;x^2)/(x^10;x^10) = s/(t x^{-1/6})^2. Second reader: same correction of the check as p046-07 (s from the theta series of phi, t from the products of the page; no longer a cancellation of identical eta-quotients). Statement unchanged.",
+      "second_reader": "corrected"
+    },
+    {
+      "id": "p046-09",
+      "latex": "\\frac{\\psi(x)}{\\sqrt{x}\\,\\psi(x^5)} = \\frac{s}{t^3}",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Elementary product identity given the definitions; checked as psi(x)/psi(x^5) = s/(t x^{-1/6})^3. The left side is heavily overwritten on the page. Second reader: same correction of the check as p046-07; in addition psi(x), psi(x^5) are now taken from the series sum x^(n(n+1)/2). Statement unchanged.",
+      "second_reader": "corrected"
+    },
+    {
+      "id": "p046-10",
+      "latex": "s = \\frac12\\left\\{\\sqrt{1+2\\sqrt5\\,t^3+t^6} + \\sqrt{1-2\\sqrt5\\,t^3+t^6}\\right\\}",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Checked in the rationalised form s^4 + 5t^6 = s^2(1+t^6), exact to 60 terms. The end of the second radical runs into the margin ('+t^6' is written below the line); the variants s^4 + t^6 = s^2(1+5t^6) and s^4 + 5t^6 = s^2(1-t^6) fail at the x coefficient, so the reading 1 +- 2 sqrt5 t^3 + t^6 is the one compatible with both ink and computation. A genuine modular relation of level 10 (not a consequence of the definitions). Second reader: check re-run with s from the theta series of phi and t from the page's products (see p046-07); the rationalisation s^4 - s^2(1+t^6) + 5t^6 = 0 was re-derived by hand from the two radicals.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p046-11",
+      "latex": "\\cfrac{e^{-\\pi\\sqrt3/5}}{1-\\cfrac{e^{-\\pi\\sqrt3}}{1+\\cfrac{e^{-2\\pi\\sqrt3}}{1-\\cdots}}} = \\frac{-(3+\\sqrt5)+\\sqrt{6(5+\\sqrt5)}}{4}",
+      "legibility": "partly",
+      "kind": "numeric",
+      "status": "NOT_CHECKED",
+      "note": "Numerical value, no exact check. The left side is almost illegible (show-through); the right side reads (.. (3+sqrt5) + sqrt(6(5+sqrt5)))/4 with the leading sign hidden. Numerical identification with mpmath: S(q) = q^{1/5}/(1 - q/(1 + q^2/(1 - q^3/(1 + ...)))) takes the value (-(3+sqrt5)+sqrt(6(5+sqrt5)))/4 = 0.33826121271771642765 exactly at q = e^{-pi sqrt3} (root found: -log q/pi = 1.7320508075688772935), which matches the visible fragments e^{-pi sqrt3 ...}. With a plus sign in front the value would exceed 1. The argument was fixed by the computation, not by the ink alone.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p046-12",
+      "latex": "\\cfrac{e^{-\\pi/(5\\sqrt3)}}{1-\\cfrac{e^{-\\pi/\\sqrt3}}{1+\\cfrac{e^{-2\\pi/\\sqrt3}}{1-\\cdots}}} = \\frac{-(3-\\sqrt5)+\\sqrt{6(5-\\sqrt5)}}{4}",
+      "legibility": "partly",
+      "kind": "numeric",
+      "status": "NOT_CHECKED",
+      "note": "Numerical value, no exact check. Same situation as p046-11: the right side (.. (3-sqrt5) + sqrt(6(5-sqrt5)))/4 is clear apart from the leading sign; S(q) equals (-(3-sqrt5)+sqrt(6(5-sqrt5)))/4 = 0.82709091528520179100 at q = e^{-pi/sqrt3} (root found: -log q/pi = 0.57735026918962576451), matching the fragments e^{-pi/sqrt3 ...} on the page. Identification from memory, not checked against the literature: Ramanujan's values of S(q) = -R(-q) at e^{-pi sqrt3} and e^{-pi/sqrt3} (reciprocity pair).",
+      "second_reader": "agree"
+    }
+  ]
+}

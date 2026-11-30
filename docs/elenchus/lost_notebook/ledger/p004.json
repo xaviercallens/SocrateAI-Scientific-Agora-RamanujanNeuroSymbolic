@@ -1,0 +1,136 @@
+{
+ "page": 4,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-040.jpg",
+ "topic": "phi(-q)^3 as a combination of Lambert series; 'summable' (divergent, averaged) two-variable series; Lambert-series expansions of sixth-order mock theta functions multiplied by theta series",
+ "entries": [
+  {
+   "id": "p004-01",
+   "latex": "(1+2q+2q^4+...) (1 + 4q^2/(1+q^2) + 4q^6/(1+q^4) + 4q^{12}/(1+q^6) + ...) - 8(1+q^2+q^6+...) ( q/(1+q) + q^4/(1+q^3) + q^9/(1+q^5) + ... ) = (1 - 2q + 2q^4 - 2q^9 + ...)^3   Generalisations simple and similar.",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: phi(q) (1 + 4 sum_{n>=1} q^{n(n+1)}/(1+q^{2n})) - 8 psi(q^2) sum_{n>=1} q^{n^2}/(1+q^{2n-1}) = phi(-q)^3,  phi(q)=sum_{n in Z} q^{n^2}, psi(q)=sum_{n>=0} q^{n(n+1)/2}. The exponent in the third term of the second bracket looks like 3; read q^9 (pattern q^{n^2}).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p004-02",
+   "latex": "1 - q(1-q)/((1+aq^2)(1+q^2/a)) + q^4(1-q)(1-q^3)/((1+aq^2)(1+aq^4)(1+q^2/a)(1+q^4/a)) - ... = [marginal note: (summable)] 1 - (1-q)/((1+aq)(1+q/a)) + (1-q)(1-q^3)/((1+aq)(1+aq^2)(1+q/a)(1+q^2/a)) - ... + (1/2) (1-q)(1-q^3)(1-q^5)...(1 - 2q + 2q^4 - ...) / ((1+aq)(1+aq^2)...(1+q/a)(1+q^2/a)...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: sum_{n>=0} (-1)^n q^{n^2} (q;q^2)_n / ((-aq^2;q^2)_n (-q^2/a;q^2)_n) = S + (1/2) (q;q^2)_inf phi(-q) / ((-aq;q)_inf (-q/a;q)_inf),  S = 'sum' of the divergent series sum_{n>=0} (-1)^n (q;q^2)_n / ((-aq;q)_n (-q/a;q)_n). The second series does not converge (its terms tend to a non-zero limit); Ramanujan marks it '(summable)'. Check convention: S is taken as the mean of two consecutive partial sums, which is a well-defined formal power series because consecutive terms differ by O(q^{n+1}). Under that convention the identity agrees to 60 terms; this is a check of the reading under a stated convention, not of an ordinary convergent identity. Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p004-02b",
+   "latex": "Same identity as p004-02, evaluated at a=-3.",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p004-02 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p004-03",
+   "latex": "(1+1/a) { 1/(1-q) - (1+aq)(1+q/a)/((1-q)(1-q^3)) + (1+aq)(1+aq^2)(1+q/a)(1+q^2/a)/((1-q)(1-q^3)(1-q^5)) - ... } = { (1+1/a) - q(a+1/a^2) + q^3(a^2+1/a^3) - ... } / 2",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: (1+1/a) * 'sum'_{n>=0} (-1)^n (-aq;q)_n (-q/a;q)_n / (q;q^2)_{n+1} = (1/2) sum_{n>=0} (-1)^n (a^n + a^{-n-1}) q^{n(n+1)/2}. Divergent series, same 'summable' convention as entry 02 (mean of two consecutive partial sums). The denominators of the third term are faint. Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p004-03b",
+   "latex": "Same identity as p004-03, evaluated at a=-3.",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p004-03 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p004-04",
+   "latex": "1 + q(1-q)/((1+aq)(1+q/a)) + q^2(1-q)(1-q^3)/((1+aq)(1+aq^2)(1+q/a)(1+q^2/a)) + ... = (1+a)(1 - aq + a^2q^3 - a^3q^6 + ...) - a (1-q)(1-q^3).../((1+aq)(1+aq^2)...(1+q/a)(1+q^2/a)...) * (1 - a^2q^2 + a^4q^6 - ...)",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: sum_{n>=0} q^n (q;q^2)_n / ((-aq;q)_n (-q/a;q)_n) = (1+a) sum_{n>=0} (-a)^n q^{n(n+1)/2} - a (q;q^2)_inf/((-aq;q)_inf (-q/a;q)_inf) * sum_{n>=0} (-a^2)^n q^{n(n+1)}. Two partial theta series on the right. Checked at a=2.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p004-04b",
+   "latex": "Same identity as p004-04, evaluated at a=-3.",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value for p004-04 (a=-3); see that entry for the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p004-05",
+   "latex": "(1+q+q^2+q^5+...) { 1 - q(1-q)/((1+q)(1+q^2)) + q^4(1-q)(1-q^3)/((1+q)...(1+q^4)) - ... } = 1 + 2q^2 (1+q^2)/(1+q^3) + 2q^7 (1+q^4)/(1+q^6) + ...",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: ( sum_{n in Z} q^{n(3n-1)/2} ) * sum_{n>=0} (-1)^n q^{n^2} (q;q^2)_n/(-q;q)_{2n} = 1 + 2 sum_{n>=1} q^{n(3n+1)/2} (1+q^{2n})/(1+q^{3n}). The braced series is the sixth-order mock theta function phi(q) (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p004-06",
+   "latex": "(1+q^3+q^[7?]+...) { 1 - q(1-q)/((1+q)(1+q^2)) + q^4(1-q)(1-q^3)/((1+q)...(1+q^4)) - ... } = 1/(1+q) + q^2/(1+q^2) + q^3/(1+q^4) + q^8/(1+q^5) + q^[?]/(1+q^7) + ... = sum_{n=-inf}^{inf} q^{3n(n+1)/2} / (1+q^{3n+1})",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "MISMATCH",
+   "agree_terms": 7,
+   "note": "Reading (literal): (1 + q^3 + q^7 + ...) * sum_{n>=0} (-1)^n q^{n^2} (q;q^2)_n/(-q;q)_{2n} = sum_{n in Z} q^{3n(n+1)/2}/(1+q^{3n+1}). [Second reader] Corrected. On an enlarged crop the third exponent of the prefactor is a 7 (open top, no loop), unlike the 9 written in '1+q^3+q^9+' in entry 08 of the same page; the first reader also saw a 7 but adopted 9. With the prefactor as written, 1+q^3+q^7+..., the identity fails at q^7 whatever the continuation (computed: agreement on 7 coefficients; the check uses the three written terms). With psi(q^3) = 1+q^3+q^9+... it agrees to 60 terms (entry 06v). So either the glyph is an open 9 or the page has a slip of the pen 7 for 9; the bilateral sum on the right is fully legible. The explicit terms 1/(1+q), q^2/(1+q^2), q^3/(1+q^4), q^8/(1+q^5) match n = 0, -1, 1, -2 of the bilateral sum (checked by hand); the exponent in the fifth term q^?/(1+q^7) is illegible (the general term gives q^9).",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p004-06v",
+   "latex": "[variant of entry 06 with the third exponent of the prefactor read as 9]  (1+q^3+q^9+...) { 1 - q(1-q)/((1+q)(1+q^2)) + q^4(1-q)(1-q^3)/((1+q)...(1+q^4)) - ... } = sum_{n=-inf}^{inf} q^{3n(n+1)/2} / (1+q^{3n+1})",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: psi(q^3) * sum_{n>=0} (-1)^n q^{n^2} (q;q^2)_n/(-q;q)_{2n} = sum_{n in Z} q^{3n(n+1)/2}/(1+q^{3n+1}). This is the first reader's original entry 06 (same check). It is what the page says only if the glyph read as 7 is an open 9; see entry 06.",
+   "second_reader": "added"
+  },
+  {
+   "id": "p004-07",
+   "latex": "(1+q+q^2+...) { q/(1+q) - q^4(1-q)/((1+q)(1+q^2)(1+q^3)) + ... } = q/(1+q) + q^2/(1+q^2) + q^5/(1+q^4) + q^7/(1+q^5) + ...",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: ( sum_{n in Z} q^{n(3n-1)/2} ) * sum_{n>=0} (-1)^n q^{(n+1)^2} (q;q^2)_n/(-q;q)_{2n+1} = sum_{k>=1} ( q^{k(3k-1)/2}/(1+q^{3k-2}) + q^{k(3k+1)/2}/(1+q^{3k-1}) ). The denominator of the second braced term is faint. The prefactor is written only as 1+q+q^2+...; the computed quotient is 1+q+q^2+q^5+q^7+... (pentagonal exponents, as in entry 05). The braced series is the sixth-order mock theta function psi(q) (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p004-08",
+   "latex": "1 - (1-q^3)/(1+q^3)^2 + (1-q^3)(1-q^9)/((1+q^3)^2(1+q^6)^2) - ... - 2( q/(1+q) - q^4(1-q)/((1+q)(1+q^2)(1+q^3)) + ... ) = (1/2) (1 - 2q + 2q^4 - ...)^2 / (1 + q^3 + q^9 + ...)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Reading: 'sum'_{n>=0} (-1)^n (q^3;q^6)_n/(-q^3;q^3)_n^2 - 2 sum_{n>=0} (-1)^n q^{(n+1)^2} (q;q^2)_n/(-q;q)_{2n+1} = (1/2) phi(-q)^2/psi(q^3). The first series is divergent (no power of q in front of the terms); checked with the 'summable' convention of entry 02 (mean of two consecutive partial sums). Under that convention it agrees to 60 terms. [Second reader] The page carries no '(summable)' mark on this entry; the averaging convention is the first reader's (it is the one Ramanujan marks on entry 02 of the same page).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p004-09",
+   "latex": "q/(1+q) + q^3(1+q^2)/((1+q)(1+q^2)(1+q^3)) + q^5(1+q^2)(1+q^6)/((1+q)...(1+q^5)) + ...   [next line: '1 =' or a stray stroke followed by '=', then nothing]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Reading: sum_{n>=0} q^{2n+1} (-q^2;q^4)_n / (-q;q)_{2n+1}  (left side only). Unfinished entry: the right-hand side was never written, so there is nothing to check. The series itself begins q - q^2 + 2q^3 - 2q^4 + 3q^5 - 4q^6 + 5q^7 - 6q^8 + 7q^9 - ... (computed).",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "page": 52,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-088.jpg",
+ "topic": "Incomplete elliptic integrals of f^2(-t) f^2(-t^5)/sqrt(t) and relatives in terms of the Rogers-Ramanujan continued fraction; a small table of moduli of degrees 1, 3, 9; a formula for 1/t^5 + t^5 with a constant C",
+ "entries": [
+  {
+   "id": "p052-01",
+   "latex": "5^(3/4) int_0^x f^2(-t) f^2(-t^5) dt/sqrt(t) = int_0^{2 tan^-1( 5^(3/4) sqrt(x) f^3(-x^5)/f^3(-x) )} d phi / sqrt(1 - (1/(5 sqrt5)) ((sqrt5-1)/2)^5 sin^2 phi)",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "NOT_CHECKED",
+   "note": "A few characters are struck out between the integral sign and f^2(-t); the prefactor 5^(3/4) and the lower limit are overwritten. Numerically (mpmath) the two sides agree to 15 digits at x = 0.1 and x = 0.37 (the limit of the quadrature of the left side, which has a 1/sqrt(t) endpoint). identification from memory, not checked against the literature (Andrews-Berndt, Lost Notebook Part I, chapter on incomplete elliptic integrals).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p052-02",
+   "latex": "= 2 int_{cos^-1{ ( ((sqrt5+1)/2) . x^(1/5)/(1 + x/(1 + x^2/(1 + ...))) )^(5/2) }}^{pi/2} d phi / sqrt(1 - (1/(5 sqrt5)) ((sqrt5-1)/2)^5 sin^2 phi)",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "NOT_CHECKED",
+   "note": "The exponent 5/2 is written after the closing brace. Numerically equal to the right side of p052-01 to 25 digits (x = 0.1, 0.37).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p052-03",
+   "latex": "Table (alpha ; alpha(1-alpha)). Left: '1.' (sqrt5+1)/(2 sqrt5) ; 1/5.  '3.' (1/(5 sqrt5)) ((sqrt5-1)/2)^5 ; 1/5^3.  '9.' ((sqrt5+1)/(2 sqrt5)) ( (2^(1/3) - 1)/(1 + ((sqrt5+1)/2) 4^(1/3)[?]) )^8 ; (1/5) ( (2^(1/3) - 1)/(4^(1/3) + 1) )^8.  Right ('Conjugate'): '1' (sqrt5-1)/(2 sqrt5) ; 1/5.  '3' (1/(5 sqrt5)) ((sqrt5+1)/2)^5 ; [1/125].  [9] (1/(5 sqrt5)) ((sqrt5+1)/2)^5 x ( (10^(1/3) - 1)/(1 + ((3+sqrt5)/(2 sqrt5)) 10^(1/3)) )^8 ; (1/125) x ( (10^(1/3) - 1)/(1 + (4/5)^(1/3)) )^8",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Numerical table, no power series. mpmath: alpha(1-alpha) = 1/5 and 1/125 for the four rows of degrees 1 and 3 (exact). Degree 9, right side: the two expressions agree to 25 digits as read. Degree 9, left side: as read (4^(1/3) in the first denominator) the two expressions do NOT agree (5.73e-10 against 2.07e-9); they agree to 25 digits if that cube root is 2^(1/3). The glyph in the ink looks like the 4 of the second expression, so either the page has a slip or the glyph is a 2: recorded as [?].",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p052-04",
+   "latex": "5^(1/4) int_0^x f^2(-t) f^2(-t^5) dt/sqrt(t) = int_0^{2 tan^-1( 5^(1/4) sqrt(x) psi(x^5)/psi(x) )} d phi / sqrt(1 - ((sqrt5+1)/(2 sqrt5)) sin^2 phi)   'Correct?[?] for phi also'",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "NOT_CHECKED",
+   "note": "The first factor of the integrand is overwritten (read f^2(-t)). Numerically (mpmath) the two sides agree to 15 digits at x = 0.1 and 0.37 with this reading. The words underneath are read 'Correct? for phi also' [?].",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p052-05",
+   "latex": "int_0^{2 tan^-1( 5^(1/4) x^(1/10) sqrt( f(-x^5)/f(-x^(1/5)) ) )} d phi / sqrt(1 - ((sqrt5-1)/(2 sqrt5)) sin^2 phi) = 2 int_{cos^-1{ ( ((sqrt5+1)/2) . x^(1/5)/(1 + x/(1 + x^2/(1 + ...))) )^(1/2) }}^{pi/2} d phi / sqrt(1 - ((sqrt5-1)/(2 sqrt5)) sin^2 phi)",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "NOT_CHECKED",
+   "note": "Numerically (mpmath) the two sides agree to 25 digits at x = 0.1 and 0.37.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p052-06",
+   "latex": "[5^(-3/4) ->] int_0^x f^5(-x) / sqrt( f(-x^(1/5)) f(-x^5) ) . dx/x^(9/10) = (1/sqrt5) int_0^{2 tan^-1( 5^(3/4) x^(1/10) . [ (f(-x^(1/5)) + x^(1/5) f(-x^5)) / (f(-x^(1/5)) + 5 x^(1/5) f(-x^5)) ] . sqrt( f(-x^5)/f(-x^(1/5)) ) )} d phi / sqrt(1 - ((sqrt5+1)/2)^5 (1/(5 sqrt5)) sin^2 phi)",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "NOT_CHECKED",
+   "note": "The factor 5^(-3/4) is written in the left margin with an arrow to the integral; the upper limit is very small and partly overwritten. Numerically (mpmath, after t = s^10) 5^(-3/4) times the left integral equals the right side to 25 digits at x = 0.1 and 0.37, and both equal the common value of p052-05; without the factor 5^(-3/4) they differ.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p052-07",
+   "latex": "If x^(1/5)/(1 + x/(1 + x^2/(1 + ...))) = t, then 1/t^5 + t^5 = f^3(-x)/(2 sqrt(x) f^3(-x^5)) . { C + int_x^1 (1/(z sqrt z)) f^8(-z)/f^4(-z^5) dz + 125 int_0^x sqrt(z) f^8(-z^5)/f^4(-z) dz }",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "NOT_CHECKED",
+   "note": "Not checked exactly (the integrals have no power series form). Second reader, numerical test with mpmath (25 digits, x = 0.1 and x = 0.37, t from the product form): the quantity (1/t^5 + t^5) . 2 sqrt(x) f^3(-x^5)/f^3(-x) - int_x^1 - 125 int_0^x is the same constant at both points, 10.44084750803909537..., so the shape of the formula is right; but that constant equals 5^(3/4)(4E - 2K) for the modulus of p052-08 to 25 digits, not the C of p052-08 as read, which contains a further term -pi (5^(3/4)(-pi + 4E - 2K) = -0.0637006...). See p052-08. Exponents 8 and 4 small in the ink.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p052-08",
+   "latex": "where C = 5^(3/4) { -pi + 4 int_0^{pi/2} sqrt(1 - ((sqrt5-1)/2)^5 (1/(5 sqrt5)) sin^2 phi) d phi - 2 int_0^{pi/2} d phi / sqrt(1 - ((sqrt5-1)/2)^5 (1/(5 sqrt5)) sin^2 phi) }  = ( involving (sqrt5+1)/(2 sqrt5) from psi )",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "The '-pi' is clear in the ink. Second reader, numerical (mpmath, 25 digits): with C as written, 5^(3/4)(-pi + 4E - 2K) = -0.0637006383..., the formula of p052-07 fails at x = 0.1 and 0.37; it holds to 25 digits at both points with C = 5^(3/4)(4E - 2K) = 10.4408475080..., i.e. without the term -pi. Either the page has a slip in C or the integral from x to 1 in p052-07 is meant differently; not decided, NOT_CHECKED (numerical evidence only). The second line is a remark in words, not a formula.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p052-09",
+   "latex": "(For 0 & 1 subs. e^(-2 pi)) -C = (16/5^(1/4)[?]) (sqrt5 + 2);  e^(-2 pi/sqrt5)) -C = 4 ((sqrt5+1)/2)^(5/2);  e^(-2 pi/5)) C = (16/5^(1/4)[?]) (sqrt5 + 2)   } 'corresponding integral for 1/t + t'[?]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Three values of the constant when the limits 0 and 1 of p052-07 are replaced by e^(-2 pi), e^(-2 pi/sqrt5), e^(-2 pi/5). The root of 5 in the denominators is uncertain. Second reader: the words at the right read 'corresponding integral for 1/t + t' with no exponent 5 visible (first transcribed 1/t^5 + t^5). Not checked.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p052-10",
+   "latex": "[struck out] int_0^x f(-t) f(-t^3) f(-t^5) f(-t^15) dt = ... int_{cos^-1( (1/3) ((1+v)/(1-v)) sqrt(9 sqrt10 - 9)[?] )} d phi / sqrt(1 - ((19 + 9 sqrt10)/(16 sqrt10))[?] sin^2 phi)",
+   "legibility": "partly",
+   "kind": "integral",
+   "status": "NOT_CHECKED",
+   "note": "Crossed out by Ramanujan with several strokes; constants hard to read under the strokes. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p052-11",
+   "latex": "[struck out] v = x f^3(-x) f^3(-x^15) / {f^3(-x^3) f^3(-x^5)}",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition belonging to the struck-out integral (same v as p051-01); a short note in Tamil script stands beside it [?].",
+   "second_reader": "agree"
+  }
+ ]
+}

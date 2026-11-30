@@ -1,0 +1,97 @@
+{
+ "page": 22,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-058.jpg",
+ "topic": "relations between fifth-order mock theta functions in q and the page 19-20 series in q^2, each equal to a theta quotient",
+ "entries": [
+  {
+   "id": "p022-01",
+   "latex": "\\sum q^{n(n+1)/2}(-q;q)_n + \\sum(-1)^nq^{2(n+1)^2-1}(q^2;q^4)_n = \\sum\\frac{q^{n(n+1)}}{(-q;q)_n} + 2\\sum\\frac{q^{(2n+1)^2}}{(q^2;q^4)_{n+1}}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "First equality of a three-member chain.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p022-01b",
+   "latex": "\\sum q^{n(n+1)/2}(-q;q)_n + \\sum(-1)^nq^{2(n+1)^2-1}(q^2;q^4)_n = \\frac{\\sum_{m\\in Z}q^{m^2}}{(q^2,q^8;q^{10})_\\infty(-q^3,-q^7;q^{10})_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Second equality. The denominator is written (1-q^2)(1+q^3)(1+q^7)...; the mixed signs are right: with all minus signs the sides agree to 3 terms only.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p022-02",
+   "latex": "\\sum\\frac{q^{n(n+1)}}{(-q;q)_n} - 2\\sum(-1)^nq^{2(n+1)^2-1}(q^2;q^4)_n = \\frac{\\sum_{m\\in Z}(-1)^mq^{m^2}}{(q^2,q^3;q^5)_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Agrees on all 60 coefficients.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p022-03",
+   "latex": "\\sum q^{n(n+1)/2}(-q;q)_n - \\sum\\frac{q^{(2n+1)^2}}{(q^2;q^4)_{n+1}} = \\frac{\\sum_{m\\ge0}q^{m(m+1)}}{(q^4,q^{16};q^{20})_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Second term of the braces is q^9/((1-q^2)(1-q^6)): general exponent (2n+1)^2; the alternative 2(n+1)(2n+1)-1 (q, q^11, ...) agrees to 9 terms only.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p022-04",
+   "latex": "\\sum q^{(n+1)(n+2)/2}(-q;q)_n + \\sum(-1)^nq^{2n^2}(q^2;q^4)_n = \\sum\\frac{q^{n^2}}{(-q;q)_n} + 2\\sum\\frac{q^{4(n+1)^2}}{(q^2;q^4)_{n+1}}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "First equality of a three-member chain.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p022-04b",
+   "latex": "\\sum q^{(n+1)(n+2)/2}(-q;q)_n + \\sum(-1)^nq^{2n^2}(q^2;q^4)_n = \\frac{\\sum_{m\\in Z}q^{m^2}}{(-q,-q^9;q^{10})_\\infty(q^4,q^6;q^{10})_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Second equality; denominator written (1+q)(1-q^4)(1-q^6)..., mixed signs confirmed (all minus: 1 term).",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p022-05",
+   "latex": "\\sum\\frac{q^{n^2}}{(-q;q)_n} - 2\\sum(-1)^nq^{2n^2}(q^2;q^4)_n = -\\frac{\\sum_{m\\in Z}(-1)^mq^{m^2}}{(q,q^4;q^5)_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Agrees on all 60 coefficients.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p022-06",
+   "latex": "\\sum q^{(n+1)(n+2)/2}(-q;q)_n - \\sum\\frac{q^{4(n+1)^2}}{(q^2;q^4)_{n+1}} = q\\frac{\\sum_{m\\ge0}q^{m(m+1)}}{(q^8,q^{12};q^{20})_\\infty}",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "note": "Agrees on all 60 coefficients.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  },
+  {
+   "id": "p022-07",
+   "latex": "\\sum_{n\\ge1}\\frac{q^{n(2n-1)}}{(q;q^2)_n} + \\sum_{n\\ge0}(-1)^nq^{n(n+1)}(q;q^2)_n = (q^2;q^2)_\\infty^{2}\\sum_{n\\ge0}\\frac{q^{n(n+1)/2}}{(q;q)_n^2}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "note": "The exponent 2 on the product is an ink blot on the page. Without it the sides agree to 2 terms only, with it to all 60: the computation decided. Second reader: on the crop there is a blot exactly at the exponent position after the closing brace of the product; an exponent 2 is allowed by the ink but not legible. The check tests the squared product as stated.",
+   "agree_terms": 60,
+   "second_reader": "agree"
+  }
+ ]
+}

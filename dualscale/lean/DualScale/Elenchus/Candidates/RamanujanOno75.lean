@@ -5,15 +5,21 @@ import Mathlib
 
 Source transcription: docs/elenchus/transcriptions/ramanujan-ono-75.md
 
-Status: OPEN CANDIDATES, with one exception. Items (1) and (5) are statements only.
+Status: OPEN CANDIDATES, with one exception. Items (1) to (6) are statements only
+(candidates), with a few proved special cases and elementary lemmas listed below.
 Item (7), literal reading, is REFUTED: `ono75_item7_nearest_integer_literal_false`
 proves its negation (standard axioms only), using the failure at n = 36.
 
-Stated: items (1), (5), (7).
-Not stated:
-* (2), (3), (6): the denominators, the range, or the continued fraction are illegible.
-* (4): the leading coefficient is read as 3 but Euler-Maclaurin gives 2. This is
-  already in the T2 queue.
+Stated: items (1), (2), (3), (4), (5), (6), (7).
+* (2), (3), (6) were first recorded as illegible and (4) with leading coefficient 3;
+  the image re-read gives the readings used in the section "Items (2), (3), (4), (6)".
+* (4) is stated in a weaker form than the letter (first three terms only).
+
+Proved (none of these proves a candidate):
+* `ono75Theta_spec`: the definition of theta in item (2) satisfies the letter's equation;
+* `ono75_item2_case_one`, `_two`, `_three`: item (2) at x = 1, 2, 3 only;
+* `ono75CF_ge`, `ono75CF_pos`, `ono75CF_zero_bounds`: the truncations of the continued
+  fraction of item (6) are positive and lie in [2a, 2a + 1/a].
 
 WARNING on item (7). A Layer-0 exact-integer check of the literal "nearest integer"
 reading against the coefficients of 1/(1 - 2x + 2x^4 - 2x^9 + ...) finds 143
@@ -214,5 +220,187 @@ theorem ono75_item7_nearest_integer_literal_false : ¬ ono75_item7_nearest_integ
   norm_num at hfloor hF
   linarith
 
+/-! ## Items (2), (3), (4), (6): candidates from the image re-read
+
+Readings used (image re-read of page 75; they replace the earlier "illegible" verdict):
+* (2) theta = 1/3 + 4/(135(x + k)) with k between 2/21 and 8/45;
+* (3) denominator 5x^2 - x + theta, theta -> 0;
+* (4) leading coefficient 2 (the earlier reading 3 is numerically false);
+* (6) continued fraction 2a + 1/(a + 2/(2a + 3/(a + 4/(2a + ...)))).
+Each candidate was checked numerically (mpmath, 40 digits) before being stated. A numerical
+check is evidence, not a proof: the four `def ... : Prop` below are OPEN. -/
+
+/-- Item (2): the theta of the letter, solved from
+    1 + x/1! + ... + x^(x-1)/(x-1)! + (x^x/x!) theta = e^x/2.
+    (For x = 0 the formula gives 1/2; the letter is about positive integers.) -/
+noncomputable def ono75Theta (x : ℕ) : ℝ :=
+  (Real.exp x / 2 - ∑ k ∈ Finset.range x, (x : ℝ) ^ k / (k.factorial : ℝ))
+    * (x.factorial : ℝ) / (x : ℝ) ^ x
+
+/-- `ono75Theta` does satisfy the defining equation of the letter (proved; this is only the
+    statement that the definition above is the right one, not Ramanujan's claim). -/
+theorem ono75Theta_spec (x : ℕ) :
+    (∑ k ∈ Finset.range x, (x : ℝ) ^ k / (k.factorial : ℝ))
+      + (x : ℝ) ^ x / (x.factorial : ℝ) * ono75Theta x = Real.exp x / 2 := by
+  have hf : (x.factorial : ℝ) ≠ 0 := by exact_mod_cast x.factorial_ne_zero
+  have hp : (x : ℝ) ^ x ≠ 0 := by
+    rcases Nat.eq_zero_or_pos x with rfl | hx
+    · simp
+    · exact pow_ne_zero _ (by exact_mod_cast hx.ne')
+  unfold ono75Theta
+  field_simp
+  ring
+
+/-- Item (2) at one integer x: theta(x) = 1/3 + 4/(135(x + k)) with 2/21 < k < 8/45,
+    written as two strict inequalities on theta(x). -/
+def ono75Item2At (x : ℕ) : Prop :=
+  1 / 3 + 4 / (135 * ((x : ℝ) + 8 / 45)) < ono75Theta x
+    ∧ ono75Theta x < 1 / 3 + 4 / (135 * ((x : ℝ) + 2 / 21))
+
+/-- Item (2), candidate (OPEN): for every integer x >= 1, theta(x) = 1/3 + 4/(135(x + k))
+    with k strictly between 2/21 and 8/45.
+    Both inequalities are stated strict: 8/45 is the value of k at x = 0 (theta(0) = 1/2) and
+    2/21 is the limit of k as x -> infinity, so neither is attained for x >= 1.
+    Layer-0 check (mpmath): k(1) = 0.14810, k(2) = 0.12693, k(10) = 0.10236,
+    k(100) = 0.095963, k(1000) = 0.0953106, and 2/21 = 0.0952381; the bounds hold at
+    x = 1..6, 10, 100, 1000. Proved below for x = 1, 2, 3 only. -/
+def ono75_item2_theta_bounds : Prop :=
+  ∀ x : ℕ, 1 ≤ x → ono75Item2At x
+
+/-- theta(1) = e/2 - 1 (exact). -/
+theorem ono75Theta_one : ono75Theta 1 = Real.exp 1 / 2 - 1 := by
+  simp [ono75Theta]
+
+/-- theta(2) = e^2/4 - 3/2 (exact). -/
+theorem ono75Theta_two : ono75Theta 2 = Real.exp 1 ^ 2 / 4 - 3 / 2 := by
+  have e2 : Real.exp ((2 : ℕ) : ℝ) = Real.exp 1 ^ 2 := by
+    rw [← Real.exp_nat_mul]; simp
+  unfold ono75Theta
+  rw [e2]
+  norm_num [Finset.sum_range_succ, Nat.factorial]
+  ring
+
+/-- theta(3) = e^3/9 - 17/9 (exact). -/
+theorem ono75Theta_three : ono75Theta 3 = Real.exp 1 ^ 3 / 9 - 17 / 9 := by
+  have e3 : Real.exp ((3 : ℕ) : ℝ) = Real.exp 1 ^ 3 := by
+    rw [← Real.exp_nat_mul]; simp
+  unfold ono75Theta
+  rw [e3]
+  norm_num [Finset.sum_range_succ, Nat.factorial]
+  ring
+
+/-- SPECIAL CASE x = 1 of item (2) (proved). It does not prove `ono75_item2_theta_bounds`. -/
+theorem ono75_item2_case_one : ono75Item2At 1 := by
+  have hlo := Real.exp_one_gt_d9
+  have hhi := Real.exp_one_lt_d9
+  unfold ono75Item2At
+  rw [ono75Theta_one]
+  constructor <;> norm_num <;> linarith
+
+/-- SPECIAL CASE x = 2 of item (2) (proved). It does not prove `ono75_item2_theta_bounds`. -/
+theorem ono75_item2_case_two : ono75Item2At 2 := by
+  have hlo : (2.7182818283 : ℝ) ^ 2 < Real.exp 1 ^ 2 :=
+    pow_lt_pow_left₀ Real.exp_one_gt_d9 (by norm_num) (by norm_num)
+  have hhi : Real.exp 1 ^ 2 < (2.7182818286 : ℝ) ^ 2 :=
+    pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos 1).le (by norm_num)
+  unfold ono75Item2At
+  rw [ono75Theta_two]
+  constructor <;> norm_num at hlo hhi ⊢ <;> linarith
+
+/-- SPECIAL CASE x = 3 of item (2) (proved). It does not prove `ono75_item2_theta_bounds`. -/
+theorem ono75_item2_case_three : ono75Item2At 3 := by
+  have hlo : (2.7182818283 : ℝ) ^ 3 < Real.exp 1 ^ 3 :=
+    pow_lt_pow_left₀ Real.exp_one_gt_d9 (by norm_num) (by norm_num)
+  have hhi : Real.exp 1 ^ 3 < (2.7182818286 : ℝ) ^ 3 :=
+    pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos 1).le (by norm_num)
+  unfold ono75Item2At
+  rw [ono75Theta_three]
+  constructor <;> norm_num at hlo hhi ⊢ <;> linarith
+
+/-- Item (3), candidate (OPEN):
+    sum_{n >= 0} (x^n/n!)^5 = (sqrt 5/(4 pi^2)) e^(5x) / (5x^2 - x + theta(x)) with
+    theta(x) -> 0 as x -> +infinity. Here theta is eliminated: the statement is that
+    (sqrt 5/(4 pi^2)) e^(5x) / (the series) - (5x^2 - x) tends to 0.
+    This is exactly the letter's claim "theta vanishes when x is infinite"; no rate is claimed.
+    Layer-0 check (mpmath): theta = 5.70e-3, 1.25e-3, 3.03e-4 at x = 5, 20, 80. -/
+def ono75_item3_fifth_power_series : Prop :=
+  Tendsto
+    (fun x : ℝ =>
+      Real.sqrt 5 / (4 * Real.pi ^ 2) * Real.exp (5 * x)
+          / (∑' n : ℕ, (x ^ n / (n.factorial : ℝ)) ^ 5)
+        - (5 * x ^ 2 - x))
+    atTop (𝓝 0)
+
+/-- Item (4), candidate (OPEN), WEAKER than the letter. The letter gives
+    sum_{k >= 1} k^2/(e^(kx) - 1) = 2 zeta(3)/x^3 - 1/(12x) + x/1440 + x^3/181440
+      + x^5/7257600 + x^7/159667200 + ... for small x.
+    Only the first three terms are stated here, in the form
+    (series - 2 zeta(3)/x^3 + 1/(12x)) / x -> 1/1440 as x -> 0+.
+    The terms x^3/181440 and beyond, and the nature of the "..." (asymptotic, not claimed
+    convergent), are not formalised. zeta(3) is written as 1/1^3 + 1/2^3 + ... as in item (1).
+    The leading coefficient is 2; the earlier transcription read 3, which is false.
+    Layer-0 check (mpmath): the quotient is 6.9583e-4, 6.94500e-4, 6.944447e-4 at
+    x = 1/2, 1/10, 1/50, and 1/1440 = 6.944444e-4; the next two coefficients also match
+    1/181440 and 1/7257600 to 4 digits at x = 1/50. -/
+def ono75_item4_lambert_square_three_terms : Prop :=
+  Tendsto
+    (fun x : ℝ =>
+      ((∑' k : ℕ, ((k : ℝ) + 1) ^ 2 / (Real.exp (((k : ℝ) + 1) * x) - 1))
+          - (2 * (∑' n : ℕ, (1 : ℝ) / ((n : ℝ) + 1) ^ 3) / x ^ 3 - 1 / (12 * x))) / x)
+    (𝓝[>] 0) (𝓝 (1 / 1440))
+
+/-- Item (6): truncations of the continued fraction
+    2a + 1/(a + 2/(2a + 3/(a + 4/(2a + ...)))).
+    `ono75CF a n j` is the tail starting at level j (partial denominator 2a if j is even,
+    a if j is odd; partial numerator j + 1 below it), cut after n further levels.
+    `ono75CF a n 0` is the n-th truncation of the whole fraction. -/
+noncomputable def ono75CF (a : ℝ) : ℕ → ℕ → ℝ
+  | 0, j => if j % 2 = 0 then 2 * a else a
+  | n + 1, j => (if j % 2 = 0 then 2 * a else a) + ((j : ℝ) + 1) / ono75CF a n (j + 1)
+
+/-- Item (6), candidate (OPEN): for a > 0,
+    integral_0^a e^(-x^2) dx = sqrt(pi)/2 - e^(-a^2)/(2a + 1/(a + 2/(2a + 3/(a + ...)))),
+    the continued fraction being the limit of its truncations `ono75CF a n 0`.
+    Layer-0 check (mpmath): the difference at truncation 300 is 8e-6, 8e-22, < 1e-40 for
+    a = 1/4, 1, 3 (convergence is slow for small a). -/
+def ono75_item6_erf_continued_fraction : Prop :=
+  ∀ a : ℝ, 0 < a →
+    Tendsto (fun n : ℕ => Real.sqrt Real.pi / 2 - Real.exp (-a ^ 2) / ono75CF a n 0)
+      atTop (𝓝 (∫ x in (0 : ℝ)..a, Real.exp (-x ^ 2)))
+
+/-- Every truncated tail is at least a, hence positive, when a > 0 (proved). So no
+    division by zero occurs in `ono75_item6_erf_continued_fraction`. Elementary lemma only. -/
+theorem ono75CF_ge (a : ℝ) (ha : 0 < a) (n j : ℕ) : a ≤ ono75CF a n j := by
+  induction n generalizing j with
+  | zero =>
+    unfold ono75CF
+    split_ifs <;> linarith
+  | succ n ih =>
+    have hpos : 0 < ono75CF a n (j + 1) := lt_of_lt_of_le ha (ih (j + 1))
+    have hq : 0 ≤ ((j : ℝ) + 1) / ono75CF a n (j + 1) := by positivity
+    unfold ono75CF
+    split_ifs <;> linarith
+
+/-- Positivity of every truncated tail for a > 0 (proved; elementary lemma only). -/
+theorem ono75CF_pos (a : ℝ) (ha : 0 < a) (n j : ℕ) : 0 < ono75CF a n j :=
+  lt_of_lt_of_le ha (ono75CF_ge a ha n j)
+
+/-- Every truncation of item (6) lies between 2a and 2a + 1/a (proved):
+    2a <= ono75CF a n 0 <= 2a + 1/a. Elementary lemma only; it says nothing about the limit. -/
+theorem ono75CF_zero_bounds (a : ℝ) (ha : 0 < a) (n : ℕ) :
+    2 * a ≤ ono75CF a n 0 ∧ ono75CF a n 0 ≤ 2 * a + 1 / a := by
+  cases n with
+  | zero =>
+    simp [ono75CF]
+    exact ha.le
+  | succ n =>
+    have hge := ono75CF_ge a ha n 1
+    have hpos := ono75CF_pos a ha n 1
+    have h1 : (0 : ℝ) ≤ 1 / ono75CF a n 1 := by positivity
+    have h2 : 1 / ono75CF a n 1 ≤ 1 / a := one_div_le_one_div_of_le ha hge
+    simp [ono75CF]
+    constructor
+    · simpa using h1
+    · simpa using h2
 
 end DualScale.Elenchus.Candidates

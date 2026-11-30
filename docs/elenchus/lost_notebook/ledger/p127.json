@@ -1,0 +1,61 @@
+{
+ "page": 127,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-163.jpg",
+ "topic": "First sheet of the last letter to Hardy (January 1920, mock theta functions): Eulerian series (A), (B), their closed exponential asymptotics at q = e^{-t}, t -> 0, and the series (C) whose asymptotic expansion does not close.",
+ "entries": [
+  {
+   "id": "p127-01",
+   "latex": "If we consider a theta-function in the transformed Eulerian form e.g.\n(A)  1 + q/(1-q)^2 + q^4/((1-q)^2 (1-q^2)^2) + q^9/((1-q)^2 (1-q^2)^2 (1-q^3)^2) + ...   [Reading: (A) = sum_{n>=0} q^{n^2}/(q;q)_n^2]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definition of the series (A); nothing is asserted on the page beyond the asymptotic p127-03. (Remark, not on the page: (A) = 1/(q;q)_inf.)",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p127-02",
+   "latex": "(B)  1 + q/(1-q) +[?] q^4/((1-q)(1-q^2)) + q^9/((1-q)(1-q^2)(1-q^3)) + ...\nand determine the nature of the singularities at the points q = 1, q^2 = 1, q^3 = 1, q^4 = 1, q^5 = 1, ... we know how beautifully the asymptotic form of the function can be expressed in a very neat and closed exponential form.   [Reading: (B) = sum_{n>=0} q^{n^2}/(q;q)_n]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definition of (B) (the Rogers-Ramanujan sum). The sign before the third term is a short stroke that could be read '-'; '+' is the general term and is what the asymptotic p127-04 requires.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p127-03",
+   "latex": "For instance when q = e^{-t} and t -> 0\n(A) = sqrt(t/(2 pi)) e^{pi^2/(6t) - t/24} [*] + o(1) [+]",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Asymptotic statement. mpmath: at t = 0.3 and t = 0.1 the difference (A) - sqrt(t/2pi) e^{pi^2/6t - t/24} is below 1e-33 (the true error is exponentially small).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p127-04",
+   "latex": "(B) = e^{pi^2/(15t) - t/60} / sqrt((5 - sqrt 5)/2) [*] + o(1) [+]",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Asymptotic statement. mpmath: the difference is 1.7e-11 at t = 0.3 and 1.9e-32 at t = 0.1.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p127-05",
+   "latex": "and similar results at other singularities. * It is not necessary that there should be only one term like this. There may be many terms but the number of terms must be finite. + Also o(1) may turn out to be O(1). That is all. For instance when q -> 1 the function\n{(1-q)(1-q^2)(1-q^3)...}^{-120}\nis equivalent to the sum of five terms like (*) together with O(1) instead of o(1).",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Prose with one formula; an asymptotic claim, not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p127-06",
+   "latex": "If we take a number of functions like (A) and (B) it is only in a limited number of cases the terms close as above; but in the majority of cases they never close as above. For instance when q = e^{-t} and t -> 0\n(C)  1 + q/(1-q)^2 + q^3/((1-q)^2 (1-q^2)^2) + q^6/((1-q)^2 (1-q^2)^2 (1-q^3)^2) + ...\n = sqrt(t/(2 sqrt 5)) e^{pi^2/([5 or 6] t) [*] + a_1 t [+] + a_2 t^2 + ... + O(a_k t^k)}\nwhere a_1 = 1/(8 sqrt 5), and so on.   [Reading: (C) = sum_{n>=0} q^{n(n+1)/2}/(q;q)_n^2 ~ sqrt(t/(2 pi sqrt 5)) exp(pi^2/(5t) + t/(8 sqrt 5) + ...)   [numerically supported form]]",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Asymptotic statement. Two points of reading. (1) The denominator under pi^2 looks like '6t' in the ink, but page 128 says the coefficient of 1/t 'happens to be pi^2/5'; mpmath decides for 5: with pi^2/(5t), log(C) - log(prefactor) - pi^2/(5t) = 0.0189 at t = 0.3 and 0.0058 at t = 0.1, close to a_1 t = t/(8 sqrt 5) = 0.0168, 0.0056, while pi^2/(6t) leaves 1.1 and 3.3. (2) The terms a_1 t + a_2 t^2 + ... are written on the raised line, i.e. in the exponent, which is also what the numbers require. (3) The prefactor: the page has sqrt(t/(2 sqrt 5)); the numerical agreement above was obtained with sqrt(t/(2 pi sqrt 5)), i.e. with a factor pi that I do not see in the ink. So as written the prefactor seems to lack pi (or the pi is lost in the bracket). Second reader: enlargement confirms the ink: denominator glyph under pi^2 looks like '6t', the prefactor is sqrt(t/(2 sqrt 5)) with no pi, and the O in O(a_k t^k) is underlined. The discrepancies with page 128 (pi^2/5) and with the numerics (factor pi) stand as discrepancies of the page or of the facsimile.",
+   "second_reader": "agree"
+  }
+ ]
+}

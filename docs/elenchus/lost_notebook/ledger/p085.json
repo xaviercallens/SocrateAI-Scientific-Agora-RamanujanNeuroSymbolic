@@ -1,0 +1,82 @@
+{
+ "page": 85,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-121.jpg",
+ "topic": "Two bilateral Lambert-type sums with denominators 1-q^{5n+1} (top); below, sideways and upside down, a small table of combinations of a_1, a_2, a_3 (a_k = 2cos(2k pi/7)?) and 8 sin^2(3n pi/7) cos(2n pi/7)",
+ "entries": [
+  {
+   "id": "p085-01",
+   "latex": "2( 1/(1-q) - q^10/(1-q^6) + q^9/(1-q^4) + q^35/(1-q^11) - q^34/(1-q^9)      [Reading: 2 sum_{n in Z} (-1)^n q^{5n(3n+1)/2} / (1 - q^{5n+1}); the terms n = -1, -2 are written as + q^9/(1-q^4), - q^34/(1-q^9)]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Expression only, bracket not closed. A blot covers the sign before q^34/(1-q^9); minus is what the bilateral pattern requires. See p085-01b.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p085-01b",
+   "latex": "[Not on the page: identification of p085-01] sum_{n in Z} (-1)^n q^{5n(3n+1)/2}/(1 - q^{5n+1}) = (q^5;q^5)_inf sum_{n>=0} q^{5n^2} / ((q;q^5)_{n+1} (q^4;q^5)_n)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Lambert-series form of the rank generating function, sum q^{n^2}/((xq)_n(q/x)_n) = ((1-x)/(q)_inf) sum (-1)^n q^{n(3n+1)/2}/(1-xq^n), with q -> q^5 and x = q (identification from memory, not checked against the literature). The right side is not on the page; the agreement to 60 terms confirms the reading of the exponents 10, 9, 35, 34 and of the signs.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p085-02",
+   "latex": "1/(1-q) + q^4/(1-q^4) + q^15/(1-q^11) + q^29/(1-q^14) - q^5/(1-q^6) - q^14/(1-q^9)      [Reading: sum_{n in Z} (-1)^n q^{5n(n+1)/2} / (1 - q^{5n+1})]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Expression only. A struck '1' or blot precedes the first fraction; the exponent 29 is overwritten. See p085-02b.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p085-02b",
+   "latex": "[Not on the page: identification of p085-02] sum_{n in Z} (-1)^n q^{5n(n+1)/2}/(1 - q^{5n+1}) = (q^5;q^5)_inf^2 / ((q;q^5)_inf (q^4;q^5)_inf)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Classical evaluation sum (-1)^n q^{n(n+1)/2}/(1-xq^n) = (q)_inf^2/((x)_inf(q/x)_inf) with q -> q^5, x = q (identification from memory, not checked against the literature). Right side not on the page; confirms the reading to 60 terms.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p085-03",
+   "latex": "[sideways table] 0: [blank]   1: a_1 - 1   2: a_2   3: -a_2 - a_1   4: -a_1   5: 0   6: -(a_2 + 1)",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Seven rows indexed 0..6 (residues mod 7?). No statement to check. Second reader: identified in p085-03b as the coefficients of q^0..q^6 of the crank generating function at z = exp(2 pi i/7).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p085-04",
+   "latex": "[sideways, beside the table] a_3 + 1[?] ;  a_3 + a_2 + 1 ;  a_4 + .. ;  a ;  a_2 [struck: + a_4 + 1] // ;  a ;  a_6 ;  (a_1 - 1)(a_2 + a_3) [struck: + a_5 + ..] ;  [struck a_3] + a_1 - [struck a_2] ;  + a_3 ;  a_2 + 1",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Subscripts small, several overwritten.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p085-05",
+   "latex": "[upside down] a_1 - 1 ;  -a_3 -+ a_2 [struck: + a_1] + 1 = 0[?] ;  [struck: 2 cos ..] ;  -a_1 (a_2 + a_1 - 1) [inner part struck] ;  a_1[?](a_3 + 2) ;  -a_3 - 2 ;  8 sin^2 (3n pi/7) cos (2n pi/7) [?]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "The arguments of sin^2 and cos are small and partly overwritten (3n pi/7 and 2n pi/7 as best reading). If a_k = 2cos(2k pi/7) then a_1 + a_2 + a_3 = -1, compatible with the fragments, but nothing here is a checkable statement.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p085-03b",
+   "latex": "[Not on the page: identification of the table p085-03] for z = exp(2 pi i/7), a_k = z^k + z^-k: prod_{k>=1} (1-q^k)/((1-z q^k)(1-q^k/z)) = 1 + (a_1 - 1) q + a_2 q^2 - (a_2 + a_1) q^3 - a_1 q^4 + 0 q^5 - (a_2 + 1) q^6 + ...",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Added by the second reader. The seven rows 0..6 of the sideways table are the coefficients of q^0..q^6 of the crank generating function at a seventh root of unity, reduced with a_1 + a_2 + a_3 = -1 to the basis {1, a_1, a_2}. Exact check: the six written rows 1..6 (row 0 is blank on the page; the value is 1) against the coefficients computed from the product as Laurent polynomials in z and reduced in the same basis; the three basis coordinates of the coefficient of q^n are stored at exponents 3(n-1), 3(n-1)+1, 3(n-1)+2. All 18 coordinates agree. Only seven coefficients are on the page, so this is a finite comparison. Identification by computation; the name 'crank' and any reference to the published analysis of these pages are from memory, not checked against the literature.",
+   "second_reader": "added"
+  }
+ ]
+}

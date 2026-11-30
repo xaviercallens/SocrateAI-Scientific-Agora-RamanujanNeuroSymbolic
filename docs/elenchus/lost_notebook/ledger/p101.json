@@ -1,0 +1,52 @@
+{
+ "page": 101,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-137.jpg",
+ "topic": "Sheet (5), end of the same letter: proof that (7) terms give alpha_n as nearest integer; signature.",
+ "entries": [
+  {
+   "id": "p101-01",
+   "latex": "large values of n. As before let the [last] term we have taken, viz. [the (7)]th term be  (8)  C(2cos... + 2cos... + ...) e^{2 pi n/lambda}/lambda^4  where lambda is a number belonging to the class 1, 2, 5, 10, 13, 17, ... and let the subsequent numbers be lambda', lambda'', lambda''', ...",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Set-up. The exponent of lambda in the denominator is faint (4 by agreement with the next lines). Nothing to compute.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p101-02",
+   "latex": "Now the number of cos's in (8) is the number of ways in which lambda can be expressed as the sum of two squares, it follows that in (8)  |2cos... + 2cos... + ...| <= d(lambda)  where d(lambda) is the number of divisors of lambda.",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "'in (8) is' replaces a crossed-out 'depends upon'. Elementary bound (r_2-type count <= d); not computed.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p101-03",
+   "latex": "Hence the absolute value of the sum of all the remaining terms to infinity is less than  C{ d(lambda')/lambda'^4 e^{2 pi n/lambda'} + d(lambda'')/lambda''^4 e^{2 pi n/lambda''} + ... }  = O{ lambda'^{-4+o(1)} e^{2 pi n/lambda'} + lambda''^{-4+o(1)} e^{2 pi n/lambda''} + ... }  = O e^{2 pi n/lambda} ( lambda'^{-4+o(1)} + lambda''^{-4+o(1)} + ... )  = O{ e^{2 pi n/lambda} ( (lambda+1)^{-4+o(1)} + (lambda+2)^{-4+o(1)} + ... ) }  = O lambda^{-3+o(1)} e^{2 pi n/lambda};",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Chain of O-estimates; a false start '< C{ d(lambda+1) ...' is crossed out at the beginning of the second line. Not a power-series identity; not computed.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p101-04",
+   "latex": "But p(lambda) = (7) so that, in virtue of (5),  (9)  lambda ~ 2 pi n/(3 log n) (1 + epsilon)",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "By hand from (5): 3 lambda/(2 pi sqrt(log lambda)) = n(1+eps)/(log n)^{3/2} gives lambda ~ 2 pi n (1+eps)/(3 log n). Not a machine check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p101-05",
+   "latex": "Hence  O(lambda^{-3+o(1)} e^{2 pi n/lambda}) = O(n^{-3 epsilon/(1 + epsilon) + o(1)}) = o(1).  Thus we have completed the proof.  Yours  S. Ramanujan",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "By hand: 2 pi n/lambda = 3 log n/(1+eps), so e^{2 pi n/lambda} lambda^{-3} = n^{3/(1+eps) - 3 + o(1)} = n^{-3 eps/(1+eps) + o(1)}. Not a machine check.",
+   "second_reader": "agree"
+  }
+ ]
+}

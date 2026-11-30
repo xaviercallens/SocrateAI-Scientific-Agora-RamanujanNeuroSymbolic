@@ -1,0 +1,148 @@
+{
+ "page": 33,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-069.jpg",
+ "topic": "Ten series with numerators (1+ax)(1+x/a)... over (x^2;x^2) or (x^4;x^4) type denominators, summed as theta quotients; special cases a = 1, -1, cube roots of unity; one divergent series marked 'Summable'",
+ "entries": [
+  {
+   "id": "p033-01",
+   "latex": "1 + x^2(1+ax)(1+x/a)/((1-x^2)(1-x^4)) + x^8(1+ax)(1+ax^3)(1+x/a)(1+x^3/a)/((1-x^2)(1-x^4)(1-x^6)(1-x^8)) + ... = (1 + x^3(a+1/a) + x^12(a^2+1/a^2) + ...)/((1-x^2)(1-x^4)(1-x^6)...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The last factor of the second numerator and the last denominator factor run into the page edge and are partly covered; read by the pattern. Checked at a = 2 and a = -3/2 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p033-01b",
+   "latex": "Same identity as p033-01 at a second value of the parameter(s) (or the other sign): 1 + x^2(1+ax)(1+x/a)/((1-x^2)(1-x^4)) + x^8(1+ax)(1+ax^3)(1+x/a)(1+x^3/a)/((1-x^2)(1-x^4)(1-x^6)(1-x^8)) + ... = (1 + x^3(a+1/a) + x^12(a^2+1/a^2) + ...)/((1-x^2)(1-x^4)(1-x^6)...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p033-01; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p033-02",
+   "latex": "e.g. 1 + x(1+x)/((1-x)(1-x^2)) + x^4(1+x)(1+x^3)/((1-x)(1-x^2)(1-x^3)(1-x^4)) + ... = (1 + x^2 + x^4 + x^10 + ...)/(1 - x - x^3 + x^6 + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "A struck-out symbol stands under the x^2 of the numerator. Numerator exponents n(3n+1): 0, 2, 4, 10, 14, ...",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p033-03",
+   "latex": "1 + x^2(1-x)^2/((1-x^2)(1-x^4)) + x^8(1-x)^2(1-x^3)^2/((1-x^2)(1-x^4)(1-x^6)(1-x^8)) + ... = (1 + x + x^2 + x^5 + x^7 + ...)/(1 + x + x^3 + x^6 + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Case a = -1 of entry 01, rewritten by Ramanujan as a quotient of two theta series with positive coefficients.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p033-04",
+   "latex": "1 + x^2(1-x^3)/((1-x)(1-x^2)(1-x^4)) + x^8(1-x^3)(1-x^9)/((1-x)(1-x^2)(1-x^3)[?](1-x^4)(1-x^6)(1-x^8)) + ... = (1 - x - x^5 + x^8 + ...)/(1 - x - x^2 + x^5 + ...) (1-x^9)(1-x^27)...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Case a = -(cube root of unity) of entry 01. The denominator of the third term is written on two lines and its factors (1-x^2), (1-x^3) are scrawled; the reading (x;x^2)_n (x^2;x^2)_{2n} is the one that agrees. Second reader: the third denominator is written on two lines, (1-x)(1-x^2)(1-x^.)(1-x^4) over (1-x^6)(1-x^8), where the first line is the product of (1-x)(1-x^3) and (1-x^2)(1-x^4); the reading stands.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p033-05",
+   "latex": "1 + x/(1-x) . (1+ax)(1+x/a)/(1-x^4) + x^4/((1-x)(1-x^3)) . (1+ax)(1+ax^3)(1+x/a)(1+x^3/a)/((1-x^4)(1-x^8)) + ... = (1 + x^2(a+1/a) + x^8(a^2+1/a^2) + ...)/(1 - x - x^3 + x^6 + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The factors of the second term are written on two lines. Checked at a = 2 and a = -3/2 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p033-05b",
+   "latex": "Same identity as p033-05 at a second value of the parameter(s) (or the other sign): 1 + x/(1-x) . (1+ax)(1+x/a)/(1-x^4) + x^4/((1-x)(1-x^3)) . (1+ax)(1+ax^3)(1+x/a)(1+x^3/a)/((1-x^4)(1-x^8)) + ... = (1 + x^2(a+1/a) + x^8(a^2+1/a^2) + ...)/(1 - x - x^3 + x^6 + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p033-05; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p033-06",
+   "latex": "1 +- x(1+x)/(1-x^4) + x^4(1+x)(1+x^3)/((1-x^4)(1-x^8)) +- ... = (1 +- (x+x^2) + (x^5+x^7) +- ...)/((1-x^4)(1-x^8)(1-x^12)...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Both signs checked: upper sign id p033-06, lower sign id p033-06b. With the lower sign the numerator is Euler's (x;x)_inf.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p033-06b",
+   "latex": "Same identity as p033-06 at a second value of the parameter(s) (or the other sign): 1 +- x(1+x)/(1-x^4) + x^4(1+x)(1+x^3)/((1-x^4)(1-x^8)) +- ... = (1 +- (x+x^2) + (x^5+x^7) +- ...)/((1-x^4)(1-x^8)(1-x^12)...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p033-06; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p033-07",
+   "latex": "1 + x^3(1+x)/(1-x^4) + x^8(1+x)(1+x^3)/((1-x^4)(1-x^8)) + ... = (1 + x^3 + x^9 + ...)/((1-x^4)(1-x^8)...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Written on one crowded line; the right side is squeezed into the margin.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p033-08",
+   "latex": "1 + x(1+x^3)/((1-x^2)(1-x^4)) + x^4(1+x^3)(1+x^6)/((1-x^2)(1-x^4)(1-x^6)(1-x^8)) + ... = (1 - x^2 - x^6 + ...)/(1 - x - x^3 + ...) (1+x^6)(1+x^18)...",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 10,
+   "note": "MISMATCH at x^10 for the page as written. Second reader: the second numerator is clearly (1+x^3)(1+x^6) in the ink (enlarged crop; the 6 is the same glyph as in the x^6 of the line below), so the first reader's 'x^9[?]' is not a reading of the ink but a correction. With the literal factors, general term x^(n^2)(-x^3;x^3)_n/(x^2;x^2)_{2n}, the series leaves the stated right side at x^10. With (1+x^3)(1+x^9)..., i.e. (-x^3;x^6)_n, which is what entry 05 gives at a = cube root of unity, it agrees to 60 terms (extra check p033-08x). So the right side is correct and the page has a slip of the pen (x^6 for x^9) in the one term written out; the status records the page as written.",
+   "second_reader": "disputed"
+  },
+  {
+   "id": "p033-09",
+   "latex": "1 + x(1-x^3)/((1-x)^2(1-x^4)) + x^4(1-x^3)(1-x^6)/((1-x)^2(1-x^3[?])^2(1-x^4)(1-x^8)) + ... = (1 + x^2 + x^6 + ...)/(1 - x - x^3 + ...) (1-x^6)(1-x^18)...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 10,
+   "note": "MISMATCH at x^10 for the page as written. Second reader: the second numerator is clearly (1-x^3)(1-x^6) in the ink (enlarged crop), not (1-x^3)(1-x^9); the squared factor after (1-x)^2 is a squiggle that can be 2 or 3 and is taken as (1-x^3)^2 (the reading most favourable to the page). With the literal numerator, general term x^(n^2)(x^3;x^3)_n/((x;x^2)_n^2 (x^4;x^4)_n), the series leaves the stated right side at x^10 (with (1-x)^2(1-x^2)^2 it fails already at x^6). With (1-x^3)(1-x^9)..., i.e. (x^3;x^6)_n, which is what entry 05 gives at a = -(cube root of unity), it agrees to 60 terms (extra check p033-09x). So the right side is correct and the page has a slip of the pen (x^6 for x^9), the same as in entry 08; the status records the page as written.",
+   "second_reader": "disputed"
+  },
+  {
+   "id": "p033-10",
+   "latex": "* 1 - (1+ax)(1+x/a)/(1-x^4) + (1+ax)(1+ax^3)(1+x/a)(1+x^3/a)/((1-x^4)(1-x^8)) - ... = (1 - x(a+1/a) + x^4(a^2+1/a^2) - ...)/(2(1 + x^2 + x^6 + ...))    * Summable",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "VERIFIED_TO_N",
+   "note": "Every term has constant term 1, so the left side is not a convergent formal power series in x: Ramanujan himself marks it '* Summable'. Second reader: it can be checked exactly in the sense the word suggests. Below x^60 the n-th term equals (-1)^n L for n >= 30 (L the limiting product), so the partial sums oscillate between two series and their mean S_M + t_M/2 is the same for every M >= 30; this is the (C,1) or Abel sum of each coefficient. That mean agrees with the stated right side, (sum (-a)^n x^(n^2))/(2 psi(x^2)), to 60 terms at a = 2 and a = -3/2 (ids -10, -10b). VERIFIED_TO_N here means: verified with 'summable' read as this coefficientwise mean; it is evidence, not a proof, and it is an interpretation of the word 'Summable'.",
+   "agree_terms": 60,
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p033-10b",
+   "latex": "* 1 - (1+ax)(1+x/a)/(1-x^4) + (1+ax)(1+ax^3)(1+x/a)(1+x^3/a)/((1-x^4)(1-x^8)) - ... = (1 - x(a+1/a) + x^4(a^2+1/a^2) - ...)/(2(1 + x^2 + x^6 + ...))    * Summable",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p033-10 (a = -3/2); see that entry.",
+   "second_reader": "added"
+  }
+ ],
+ "second_reader_done": true
+}

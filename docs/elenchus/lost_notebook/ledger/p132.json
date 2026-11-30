@@ -1,0 +1,43 @@
+{
+ "page": 132,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-168.jpg",
+ "topic": "Postcard from Ramanujan to Hardy, December 1916 (printed caption): how many terms of the Hardy-Ramanujan series for p(n) are needed for the nearest integer to be p(n).",
+ "entries": [
+  {
+   "id": "p132-01",
+   "latex": "It is really[?] very remarkable to get a result with an error of O(n^{-1/4})[?] which is as good as [struck] that with higher powers of n in this problem. Let C_s be the s-series which is O(s) and Omega(1).",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Prose. The first error term is overwritten; O(n^{-1/4}) is a guess at the struck glyphs.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p132-02",
+   "latex": "Suppose now that s is about beta sqrt(n)/log n where beta = 4 pi sqrt(2/3)[?]. Then\nO sum_{alpha(s)}^{alpha(s)}[?]  |c_s| sqrt(s)/(s . n) . e^{(pi/s) sqrt(2n/3)} = O(s sqrt(s) n^{-3/4}) = O(log n)^{-3/2}[?].\nIt would therefore follow from your arguments that the error by taking about beta sqrt(n)/log n terms is O(log n)^{-3/2}[?].",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Order-of-magnitude statement, not checked. The fraction under the root in beta reads 2/3 or 3/3 and the final exponent is overwritten. Consistency (arithmetic only, not a verification): with s = beta sqrt(n)/log n and beta = 4 pi sqrt(2/3), e^{(pi/s) sqrt(2n/3)} = n^{1/4}, and s sqrt(s) n^{-3/4} = beta^{3/2} (log n)^{-3/2}; this supports the readings 2/3 and -3/2. The limits of the sum are illegible. Second reader: the limits of the sum look like 'O(s)' / 'alpha(s)' above and below the sigma; not resolved.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p132-03",
+   "latex": "Again suppose that s is about alpha sqrt(n)/log n where alpha = (4 pi/5) sqrt(2/3).\nThen |c_s| sqrt(s)/(s . n) e^{(pi/s) sqrt(2n/3)} = Omega(n^{1/4}/sqrt(s)) = Omega(sqrt(log n)).",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Order-of-magnitude statement, not checked. Consistency (arithmetic only): with this alpha, e^{(pi/s) sqrt(2n/3)} = n^{5/4}, so the term is n^{1/4}/sqrt(s) times |c_s|, and n^{1/4}/sqrt(s) = sqrt(log n)/sqrt(alpha).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p132-04",
+   "latex": "It therefore appears that, in order that p(n) may be the nearest integer to the approximate sum, s need not be taken beyond beta sqrt(n)/log n and cannot be taken below alpha sqrt(n)/log n (for all n and very likely for every n too since Omega in the above equations appears to be not mere negation of o). I hope you can easily prove these. Then the problem is completely solved. Major MacMahon was kind enough to send me a typewritten copy of the 200 numbers. The approximation gives the exact number. I think you heard this already from him. With kind regards to your mother and sister   yours sincerely   S. Ramanujan",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose (underlined from 'in order that' to 'alpha sqrt(n)/log n'). The words inside the bracket are small and partly guessed.",
+   "second_reader": "agree"
+  }
+ ]
+}

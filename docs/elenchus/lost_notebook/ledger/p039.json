@@ -1,0 +1,107 @@
+{
+ "page": 39,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-075.jpg",
+ "topic": "The third-order mock theta function f(x^3) in terms of two-denominator series and phi(-x)^2/(x^3;x^3); sum of the two series of p038; a three-series identity with product (x;x)^2/(x^3;x^3); a half-difference of partial thetas; a relation between the series with parameters a, -a and a^2",
+ "entries": [
+  {
+   "id": "p039-01",
+   "latex": "1 + x^3[?]/(1+x^3)^2 + x^12[?]/((1+x^3)^2(1+x^6)^2) + ... = 4 {x/((1+x)(1+x^2)) + x^7/((1+x)(1+x^2)(1+x^4)(1+x^5)) + x^19/(...) + ...} + (1 - 2x + 2x^4 - 2x^9 + ...)^2/((1-x^3)(1-x^6)(1-x^9)...)",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Both numerators on the left are blotted out (only 'x' with a smeared exponent remains); x^3 and x^12 are supplied from the case a = 1 of entry 03, and with them the identity agrees to 60 terms. The left side is then the third-order mock theta function f(q) = sum q^(n^2)/(-q;q)_n^2 at q = x^3 (identification from memory, not checked against the literature). Second reader: confirmed that the two left numerators are blotted out; the denominators (1+x^3)^2 and (1+x^3)^2(1+x^6)^2 are legible. The left side is therefore partly supplied, not read.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p039-02",
+   "latex": "1/(1+ax) - a^2x^2/((1+ax)(1+ax^4)) + a^4x^7/((1+ax)(1+ax^4)(1+ax^7)) - ... + ax/(1+ax^2) - a^3x^5/((1+ax^2)(1+ax^5)) + a^5x^12/((1+ax^2)(1+ax^5)(1+ax^8)) - ... = 1 - a^2x^3 + a^3x^6 - a^5x^15 + a^6x^21 - ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Sum of p038-04 and p038-05. The exponent of a in the second term of the second line is overwritten (a^3). Checked at a = 2 and a = -2/3 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p039-02b",
+   "latex": "Same identity as p039-02 at a second value of the parameter(s) (or the other sign): 1/(1+ax) - a^2x^2/((1+ax)(1+ax^4)) + a^4x^7/((1+ax)(1+ax^4)(1+ax^7)) - ... + ax/(1+ax^2) - a^3x^5/((1+ax^2)(1+ax^5)) + a^5x^12/((1+ax^2)(1+ax^5)(1+ax^8)) - ... = 1 - a^2x^3 + a^3x^6 - a^5x^15 + a^6x^21 - ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p039-02; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p039-03",
+   "latex": "1 + x^3/((1+ax^3)(1+x^3/a)) + x^12/((1+ax^3)(1+x^3/a)(1+ax^6)(1+x^6/a)) + ... - (1+a) {x/((1+ax)(1+x^2/a)) + x^7/((1+ax)(1+x^2/a)(1+ax^4)(1+x^5/a)) + ...} - (1+1/a) {x/((1+x/a)(1+ax^2)) + x^7/((1+x/a)(1+ax^2)...) + ...} = {(1-x)(1-x^2)(1-x^3)...}^2/((1-x^3)(1-x^6)(1-x^9)...) . 1/((1+ax)(1+ax^2)(1+ax^3)... x (1+x/a)(1+x^2/a)(1+x^3/a)...)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2 and a = -2/3 (ids -NN and -NNb). Two-variable generalisation of entry 01 (a = 1).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p039-03b",
+   "latex": "Same identity as p039-03 at a second value of the parameter(s) (or the other sign): 1 + x^3/((1+ax^3)(1+x^3/a)) + x^12/((1+ax^3)(1+x^3/a)(1+ax^6)(1+x^6/a)) + ... - (1+a) {x/((1+ax)(1+x^2/a)) + x^7/((1+ax)(1+x^2/a)(1+ax^4)(1+x^5/a)) + ...} - (1+1/a) {x/((1+x/a)(1+ax^2)) + x^7/((1+x/a)(1+ax^2)...) + ...} = {(1-x)(1-x^2)(1-x^3)...}^2/((1-x^3)(1-x^6)(1-x^9)...) . 1/((1+ax)(1+ax^2)(1+ax^3)... x (1+x/a)(1+x^2/a)(1+x^3/a)...)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p039-03; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p039-04",
+   "latex": "(1/2)(1 - a^2x + a^3x^2 - a^5x^5 + ...) - (1/2)(1 - a^2x - a^3x^2 + ...) = a^3x^2/(1+a^2x^3) - a^7x^8/((1+a^2x^3)(1+a^2x^7)) + a^11x^18/(1 + ...) - ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The second bracket is read as the two-variable Euler series 1 - a^2x - a^3x^2 + a^5x^5 + a^6x^7 - ...; the denominator of the third term is only indicated by dots. Checked at a = 2 and a = -2/3 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p039-04b",
+   "latex": "Same identity as p039-04 at a second value of the parameter(s) (or the other sign): (1/2)(1 - a^2x + a^3x^2 - a^5x^5 + ...) - (1/2)(1 - a^2x - a^3x^2 + ...) = a^3x^2/(1+a^2x^3) - a^7x^8/((1+a^2x^3)(1+a^2x^7)) + a^11x^18/(1 + ...) - ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p039-04; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p039-05",
+   "latex": "1/(2(a+1)) {1 + x/((1+ax)(1+x/a)) + x^4/((1+ax)(1+x/a)(1+ax^2)(1+x^2/a)) + ...} + 1/(2(a-1)) {1 + x/((1-ax)(1-x/a)) + x^4/((1-ax)(1-x/a)(1-ax^2)(1-x^2/a)) + ...} = a {x/((1+a^2x)(1+x^3/a^2)) + x^9/((1+a^2x)(1+x^3/a^2)(1+a^2x^5)(1+x^7/a^2)) + ...} + (1-x^4)(1-x^8)(1-x^12).../((1+a^2x)(1+x^3/a^2)(1+a^2x^5)...) x (1 + 2x + 2x^4 + 2x^9 + ...)/((a - 1/a) - (a^3 - 1/a^3)x^2 + (a^5 - 1/a^5)x^6 - ...)",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Long entry over eight lines; the ends of several lines are cut by the page edge and the sign before the x^6 term of the last denominator is retouched ('+' is the reading that agrees, as the alternation requires). Checked at a = 2 and a = -2/3 (ids -NN and -NNb). The two bracketed series are Ramanujan's two-variable form of the third-order mock theta function f (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p039-05b",
+   "latex": "Same identity as p039-05 at a second value of the parameter(s) (or the other sign): 1/(2(a+1)) {1 + x/((1+ax)(1+x/a)) + x^4/((1+ax)(1+x/a)(1+ax^2)(1+x^2/a)) + ...} + 1/(2(a-1)) {1 + x/((1-ax)(1-x/a)) + x^4/((1-ax)(1-x/a)(1-ax^2)(1-x^2/a)) + ...} = a {x/((1+a^2x)(1+x^3/a^2)) + x^9/((1+a^2x)(1+x^3/a^2)(1+a^2x^5)(1+x^7/a^2)) + ...} + (1-x^4)(1-x^8)(1-x^12).../((1+a^2x)(1+x^3/a^2)(1+a^2x^5)...) x (1 + 2x + 2x^4 + 2x^9 + ...)/((a - 1/a) - (a^3 - 1/a^3)x^2 + (a^5 - 1/a^5)x^6 - ...)",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p039-05; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p039-06",
+   "latex": "[struck out] (1/2)(1 - a^2x + a^3x^2 - a^5x^5 + ...) [...] = [...]/(1+a^2) - a^4[?]x^2[?]/((1+a^2x)(1+ [...])) [...]",
+   "legibility": "illegible",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Two last lines, struck out by the writer and heavily blotted; only the opening bracket (the series of p037-01) and fragments of two fractions can be read. Not checked: no complete statement can be recovered. Second reader: agreed. The legible fragments, '(1/2)(1 - a^2x + a^3x^2 - ...' and '= [.]/(1+a^2[.]) - a^4x^2/((1+a^2x)(1+...', fit the half-sum companion of entry 04, (1/2){partial theta} + (1/2){Euler-type series} = sum (-1)^n a^(4n) x^(2n^2)/(-a^2x;x^4)_(n+1), which agrees to 60 terms at a = 2 (extra check p039-06x); that is a reconstruction, not a reading, so the entry stays NOT_CHECKED.",
+   "second_reader": "agree"
+  }
+ ],
+ "second_reader_done": true
+}

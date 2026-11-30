@@ -1,0 +1,335 @@
+{
+ "page": 57,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-093.jpg",
+ "topic": "Rogers-Ramanujan type series phi(a) = sum a^k x^{mk^2+nk}/(x;x)_k and its functional equation; an infinite product for sum a^k x^{k^2}/(x;x)_k with correction series y_1, y_2, ...; finite Rogers-Ramanujan continued fractions at roots of unity; a product formula phi(a)phi(b); the polynomials P_n(a) (convergents of the Rogers-Ramanujan continued fraction), their recurrences, and a table of their values when x^n = 1.",
+ "entries": [
+  {
+   "id": "p057-01",
+   "latex": "phi(a) = 1 + a x^{m+n}/(1-x) + a^2 x^{4m+2n}/((1-x)(1-x^2)) + ...   [Reading: phi(a) = sum_{k>=0} a^k x^{m k^2 + n k}/(x;x)_k]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definition (nothing to check). The exponent of the second term is small; 4m+2n is what the ink shows and what the general term gives.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-02",
+   "latex": "phi(a) = phi(ax) + a x^{m+n} phi(a x^{2m}) ;   phi(ax)/phi(a) = psi(a)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at (m,n,a) = (1,0,2). The second half of the line defines psi.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-02b",
+   "latex": "Same statement as p057-02 at (m,n,a) = (2,1,-3/2)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-02c",
+   "latex": "Same statement as p057-02 at (m,n,a) = (1/2,1/2,3)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Half-integer m and n (exponents k(k+1)/2 are integers); here x^{2m} = x.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-03",
+   "latex": "1 = psi(a) + a x^{m+n} psi(a) psi(ax) psi(ax^2) ... psi(a x^{2m-1})   [Reading: 1 = psi(a) + a x^{m+n} prod_{j=0}^{2m-1} psi(a x^j)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at (m,n,a) = (1,0,2) with psi(a) = phi(ax)/phi(a). The check returns the equivalent pair psi(a) and 1 - a x^{m+n} prod, because the validator rejects a constant left side.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-03b",
+   "latex": "Same statement as p057-03 at (m,n,a) = (2,1,-3/2)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Product of four psi factors.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-04",
+   "latex": "infinity > a > -infinity, m < 1/2 ;     a >= -(2m-1)^{2m-1}/(2m)^{2m}, m >= 1/2",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Range of a (apparently for the convergence of an iteration built on the previous line); both conditions are underlined. Not a power series identity; not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-05",
+   "latex": "1 + a x/(1-x) + a^2 x^4/((1-x)(1-x^2)) + ... = prod_{n=1}^{infinity} { 1 + a x^{2n-1}/(1 - x^n y_1 - x^{2n} y_2 - x^{3n} y_3 - ...) }   [Reading: sum_{k>=0} a^k x^{k^2}/(x;x)_k = prod_{n>=1} (1 + a x^{2n-1}/(1 - sum_{k>=1} x^{kn} y_k))]",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "The y_k are functions of x alone (next entry): the statement describes the zeros of the left side as a function of a, a = -x^{-(2n-1)}(1 - x^n y_1 - x^{2n} y_2 - ...). Not a formal power series identity in one variable; not checked exactly. Numerical evidence (mpmath, 40 digits, x = 0.1 and 0.2, zeros n = 1, 2, 3 found by root finding): see p057-06. Known as Ramanujan's product for the 'entire Rogers-Ramanujan function' (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-06",
+   "latex": "y_1 = 1/((1-x) psi^2(x)),   y_2 = 0,   y_4 = y_1 y_3,   y_3 = (x + x^3)/((1-x)(1-x^2)(1-x^3) psi^2(x)) - (x/(1-x) + 3x^3/(1-x^3) + 5x^5/(1-x^5) + ...)/((1-x)^3 psi^6(x))",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Here psi(x) = sum_{k>=0} x^{k(k+1)/2} (the classical psi, not the psi(a) of the top of the page). Not checked exactly. Numerically (mpmath): with D_n = -a_n x^{2n-1} for the n-th zero a_n, (1 - D_n - x^n y_1)/x^{2n} tends to 0 like x^n y_3, and (1 - D_n - x^n y_1 - x^{3n} y_3)/x^{4n} = 0.005698, 0.005258, 0.0052178 for n = 1, 2, 3 at x = 0.1, against y_1 y_3 = 0.0052133 (same behaviour at x = 0.2: 0.01391, 0.01213, 0.011827 against 0.011754). This supports y_1, y_2 = 0, y_3 and y_4 = y_1 y_3 as read.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-07",
+   "latex": "If x^6 = 1 + x^4, then 0 = 1 - ix/1 - x^2/1 + ix^3/1 + x^4/1 - ix^5/1 - x^6/1",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "NOT_CHECKED",
+   "note": "Finite continued fraction 1 - ix/(1 - x^2/(1 + ix^3/(1 + x^4/(1 - ix^5/(1 - x^6))))) with i = sqrt(-1). The sign between 1 and x^4 in the hypothesis is faint. Not a power series identity. Checked symbolically (sympy, not in the validator): the numerator of the continued fraction factors as (x^6 - x^4 - 1)(x^6 + i x^5 - x^4 - i x^3 + x^2 + i x - 1), so the statement holds with the hypothesis x^6 = 1 + x^4, which settles the faint sign. Second reader (agree): factorisation recomputed independently (sympy, extension i): (x^6 - x^4 - 1)(x^6 + i x^5 - x^4 - i x^3 + x^2 + i x - 1); without the factors i the numerator has no such factor.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-08",
+   "latex": "If x^n = 1, n = 2, 3 (mod 5), (x primitive), then 1 + x/1+ x^2/1+ ... + x^{n-1}/1 = 0",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "NOT_CHECKED",
+   "note": "Value at a primitive n-th root of unity; not a power series identity. Numerically confirmed (floating point) for n = 2, 3, 7, 8, 12, 13, 17, 18 at x = exp(2 pi i/n).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-09",
+   "latex": "If x^n = 1, n = 1, 4 (mod 5), (x primitive), then 1/1+ x/1+ x^2/1+ ... + x^{n-2}/1 = 0",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "NOT_CHECKED",
+   "note": "Not a power series identity. Numerically confirmed for n = 4, 6, 9, 11, 14, 16, 19, 21 at x = exp(2 pi i/n) (the continued fraction 1 + x/1+ ... + x^{n-2}/1 is infinite there, so its reciprocal vanishes).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-10",
+   "latex": "If x^n = 1, n = 0 (mod 5), ((x^n - 1)/(x^{n/5} - 1) = 0), then (i) 1 + x/1+ x^2/1+ ... + x^{n-2}/1 = 0 ; (ii) 1/1+ x/1+ x^2/1+ ... + x^{n-1}/1 = 0",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "NOT_CHECKED",
+   "note": "Not a power series identity. Numerically confirmed for n = 5, 10, 15, 20 at x = exp(2 pi i/n).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-11",
+   "latex": "If phi(a) = 1 + a x/(1-x^2) + a^2 x^3/((1-x^2)(1-x^4)) + a^3 x^6/((1-x^2)(1-x^4)(1-x^6)) + ..., then phi(a) phi(b) = 1 + x/(1-x^2) (a+b) + x^3/((1-x^2)(1-x^4)) (a + b/x)(a + bx) + x^6/((1-x^2)(1-x^4)(1-x^6)) (a+b)(a + b/x^2)(a + bx^2) + ...   [Reading: phi(a) = sum_{n>=0} a^n x^{n(n+1)/2}/(x^2;x^2)_n ;  phi(a) phi(b) = sum_{n>=0} x^{n(n+1)/2}/(x^2;x^2)_n prod_{k=0}^{n-1} (a + b x^{n-1-2k})]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at (a,b) = (2,3).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-11b",
+   "latex": "Same statement as p057-11 at (a,b) = (1/2,-3)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second parameter value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-12",
+   "latex": "P_n(a) = 1 + a x (1-x^n)/(1-x) + a^2 x^4 (1-x^{n-1})(1-x^{n-2})/((1-x)(1-x^2)) + ...   [Reading: P_n(a) = sum_{k>=0} a^k x^{k^2} [n+1-k choose k]_x  (Gaussian binomial; finite sum)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definition (nothing to check on its own; it is used by all the following checks, which would fail with another reading). The first factor of the second numerator is overwritten; (1-x^{n-1}) is what the Gaussian binomial requires.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-13",
+   "latex": "P_{n-1}(a) P_{n-1}(ax) - P_n(a) P_{n-2}(ax) = (-a)^n x^{n(n+1)/2}",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Exact polynomial identity at (n,a) = (7,2). The check moves the monomial to the other side.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-13b",
+   "latex": "Same statement as p057-13 at (n,a) = (5,-3/2)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-14",
+   "latex": "P_n(a) = P_{n-1}(ax) + a x P_{n-2}(ax^2)   } P_0(a) = 1, P_{-1}(a) = 1",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Exact polynomial identity at (n,a) = (8,2). An '=' sign is rewritten over a deletion. The initial values P_0 = P_{-1} = 1 are bracketed against this line and the next.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-14b",
+   "latex": "Same statement as p057-14 at (n,a) = (5,-3/2)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-15",
+   "latex": "P_n(a) = P_{n-1}(a) + a x^n P_{n-2}(ax)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "MISMATCH",
+   "agree_terms": 9,
+   "note": "MISMATCH, and the ink is clear: the last argument is written (a x) (enlarged crop). With the page's own definition of P_n this is false for n >= 3 (it holds for n = 1, 2); checked at (n,a) = (8,2), first disagreement at x^9. The true recurrence has P_{n-2}(a): see p057-15-corr. So this is a slip of the pen on the page (the argument ax of the line above was carried down), not a reading problem. Second reader (agree): crop re-read, the argument is (a x); mismatch stands as a slip on the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-15-corr",
+   "latex": "Corrected form (not what the page says): P_n(a) = P_{n-1}(a) + a x^n P_{n-2}(a)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Exact polynomial identity at (n,a) = (8,2). This is the standard recurrence of the convergents; it also follows from the continued fraction p057-16.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-15-corr-b",
+   "latex": "Corrected form of p057-15 at (n,a) = (5,-3/2)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-16",
+   "latex": "(P_{n-1}(ax) + epsilon P_{n-2}(ax))/(P_n(a) + epsilon P_{n-1}(a)) = 1/1+ ax/1+ ax^2/1+ ... + ax^n/(1+epsilon)",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Exact identity of rational functions of x, checked as power series at (n,a,epsilon) = (6,2,1/3). There is a deleted stroke after P_n(a in the denominator.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-16b",
+   "latex": "Same statement as p057-16 at (n,a,epsilon) = (5,-1/2,3)",
+   "legibility": "clear",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-17",
+   "latex": "If epsilon = 1/1+ ax/1+ ax^2/1+ ... + ax^n/(1 + lambda epsilon), then epsilon = (P_{n-2}(ax) + z)/P_{n-1}(a) ; where lambda z^2 + z {P_n(a) + lambda P_{n-2}(ax)} = (-a)^n x^{n(n+1)/2}",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The fraction bar under P_{n-2}(ax) is prolonged under '+ z', which is how it is read here; a word is deleted before 'lambda z^2'. Checked as power series at (n,a,lambda) = (4,2,3): z is the root of the quadratic that vanishes at x = 0 (computed exactly by iteration), and the resulting epsilon satisfies the fixed-point equation of the continued fraction to 60 terms. That root is the one with the positive sign of the square root, in agreement with the marginal note p057-18. Second reader (agree): on the crop the bar under P_{n-2}(ax) does run on under + z.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-17b",
+   "latex": "Same statement as p057-17 at (n,a,lambda) = (3,-1/2,2/5)",
+   "legibility": "partly",
+   "kind": "continued_fraction",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-18",
+   "latex": "[written vertically in the left margin] The ambiguous sign in the solution of z is positive (always)",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose remark on p057-17; 'always' is underlined and a word before it is deleted. Not a formula. Consistent with the check of p057-17 (the root used there is the one that is small at x = 0).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-19",
+   "latex": "If x^n = 1 (x primitive), then P_{n-1}(a) + a P_{n-3}(ax) = 1",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked exactly for prime n as a divisibility of polynomials in x: P_{n-1}(a) + a P_{n-3}(ax) - 1 is divisible by 1 + x + ... + x^{n-1}; here (n,a) = (7,2). Also confirmed numerically (floating point) for all n from 2 to 21 at x = exp(2 pi i/n), a = 0.7.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-19b",
+   "latex": "Same statement as p057-19 at (n,a) = (5,-3/2)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second value (n prime).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-20",
+   "latex": "P_{n-2}(a) P(ax) - P_{n-3}(ax) P(a) = (-a)^{n-1} x^{n(n-1)/2} P(a x^n)   [Reading: P(a) = sum_{k>=0} a^k x^{k^2}/(x;x)_k]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "P without index is the infinite series P(a) = sum_k a^k x^{k^2}/(x;x)_k (limit of P_n). Checked at (n,a) = (5,2). The exponent n(n-1)/2 is small and partly blotted; the computation agrees with it.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-20b",
+   "latex": "Same statement as p057-20 at (n,a) = (4,-1/3)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second value.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-21",
+   "latex": "If x^n = 1, (x primitive), then [table]  columns: P_{n-2}(1), P_{n-2}(x), P_{n-1}(1), P_{n-3}(x).  Row n = 1, 4 (mod 5): + x^{1/5}, + 1/x^{1/5}, 1, 0.  Row n = 2, 3 (mod 5): - x^{1/5}, - 1/x^{1/5}, 0, 1.  Row n = 0 (mod 5): 0 *, 0 *, -(x^{-2n/5} + x^{2n/5}), -(x^{-n/5} + x^{n/5})",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Values at roots of unity; not a power series identity. The exponents in the last row are tiny; -2n/5, 2n/5 and -n/5, n/5 are read from an enlarged crop and confirmed by the numbers. Numerical check (floating point, all 489 primitive n-th roots of unity for n = 2..40): columns 3 and 4 as stated; for n not divisible by 5, P_{n-2}(1) = s w and P_{n-2}(x) = s/w with w^5 = x and s = +1 or -1 as in the table (the particular fifth root is not specified on the page); for 5 | n the first two columns vanish and the last two are -(x^{-2n/5} + x^{2n/5}) and -(x^{-n/5} + x^{n/5}).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p057-22",
+   "latex": "* x need not be primitive; it is enough that (x^n - 1)/(x^{n/5} - 1) = 0",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Footnote to the two starred zeros of the table; partly rubbed. Numerically confirmed for (n, order of x) = (10,5), (15,5), (20,5), (20,10), (30,15), (30,10): P_{n-2}(1) = P_{n-2}(x) = 0.",
+   "second_reader": "agree"
+  }
+ ]
+}

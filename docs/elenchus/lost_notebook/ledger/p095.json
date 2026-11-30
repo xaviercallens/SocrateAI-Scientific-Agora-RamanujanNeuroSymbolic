@@ -1,0 +1,52 @@
+{
+ "page": 95,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-131.jpg",
+ "topic": "Letter to Hardy on sums of fourth powers (facsimile printed sideways, two sheets per page; sheet order (1) p93 right, (2) p94 left, (3) p94 right, (4) p93 left, (5) p95, (6) p96). Sheet (5): s = 10 would give 30 (even) and 31 (odd) fourth powers; s = 5 impossible; 18 and 19 fourth powers appear to suffice without exception; 78 and 79",
+ "entries": [
+  {
+   "id": "p095-01",
+   "latex": "[sheet (5)] (5)\nfunction I don't think the value of s will be so high as 10.\ns = 10 gives { even nos. — 30 fourth powers ; odd nos. — 31 fourth powers",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose; 3s = 30 and 3s+1 = 31 for s = 10 (arithmetic).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p095-02",
+   "latex": "s = 5 is certainly impossible; for if we had s = 5 then all even numbers after a certain point would be expressible as the sum of 15 fourth powers which is certainly false.",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose. (Known reason, from memory: the numbers 31*16^k need 16 fourth powers.) Not checked here.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p095-03",
+   "latex": "As a matter of fact it appears that all even numbers without exception can be expressed as the sum of 18 fourth powers while the odd numbers without exception can be expressed as the sum of 19 fourth powers.",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "A conjecture-style statement about all integers; only the range below 100 was computed (dynamic programme over 1, 16, 81): the maximum number of fourth powers needed is 19, attained only at 79, and the only even number needing 18 is 78.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p095-04",
+   "latex": "There cannot be a better result than this (for all numbers) since 78 = 4.2^4 + 14.1^4 and 79 = 4.2^4 + 15.1^4",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Arithmetic: 4*16 + 14 = 78, 4*16 + 15 = 79. Dynamic programme: 78 needs exactly 18 and 79 exactly 19 fourth powers. Numerical, not a power-series identity.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p095-05",
+   "latex": "though it may be likely that all numbers after a certain point can be expressed as the sum of 16 fourth powers.",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose conjecture (this is the statement later proved by Davenport, G(4) = 16; from memory, not checked against the literature).",
+   "second_reader": "agree"
+  }
+ ]
+}

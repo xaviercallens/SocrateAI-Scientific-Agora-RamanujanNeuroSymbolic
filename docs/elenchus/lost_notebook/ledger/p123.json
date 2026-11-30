@@ -1,0 +1,106 @@
+{
+  "page": 123,
+  "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-159.jpg",
+  "topic": "Loose sheet on the coefficients of 1/R: numbers s that are sums of two coprime squares, partial-fraction expansion of theta/R over the poles, and the series phi(n) = sum c_s e^{2n pi/s}/s^4",
+  "entries": [
+    {
+      "id": "p123-01",
+      "latex": "s = 2^lambda . 5^a . 13^b . 17^c ...,  lambda = 0 or 1",
+      "legibility": "partly",
+      "kind": "other",
+      "status": "NOT_CHECKED",
+      "note": "Reading: s = 2^lambda times a product of powers of primes of the form 4k+1. Characterisation of the sums of two coprime squares; classical, not checked beyond the list p123-02.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p123-02",
+      "latex": "The values of s not exceeding 200 are 1, 2, 5, 10, 13, 17, 25, 26, 29, 34, 37, 41, 50, 53, 58, 61, 65, 73, 74, 82, 85, 89, 97, 101, 106, 109, 113, 122, 125, 130, 137, 145, 146, 149, 157, 169, 170, 173, 178, 181, 185, 193, 194, 197.",
+      "legibility": "clear",
+      "kind": "numeric",
+      "status": "NOT_CHECKED",
+      "note": "Not a power-series identity. Checked by enumeration of u^2 + v^2 with gcd(u,v) = 1: the 44 values written are exactly the 44 such numbers up to 200 (none missing, none extra).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p123-03",
+      "latex": "p u - q v = 1;  u^2 + v^2 divides p v + q u + k_{u,v}",
+      "legibility": "clear",
+      "kind": "other",
+      "status": "NOT_CHECKED",
+      "note": "Definitions of p, q and of the integer k_{u,v} (mod u^2+v^2) for coprime positive u, v; used in p123-04.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p123-04",
+      "latex": "theta / { 1 - 504( 1^5 x/(1-x) + 2^5 x^2/(1-x^2) + 3^5 x^3/(1-x^3) + .. ) } = 1/(1 - x e^{2 pi}) + sum_{u,v} 1/(u+iv)^8 . 1/(1 - x e^{2 pi (1 + i k_{u,v})/(u^2+v^2)})",
+      "legibility": "partly",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Reading: sum over all pairs of coprime positive integers (u,v), both orders; the term 1/(1 - x e^{2 pi}) is the pair (1,0). Partial-fraction (pole) expansion, not a power-series identity in the exact arithmetic of qcheck. The line is written twice: the first version (beginning with a struck 'e^{2n pi}') is struck through and repeated below. Numerical check (mpmath, 500 digits) of the coefficient of x^n, theta p_n = e^{2n pi} + sum_{u,v} e^{2n pi (1 + i k_{u,v})/(u^2+v^2)}/(u+iv)^8, p_n the exact coefficients of 1/R: at n = 30, 45, 59, after including all pairs with u^2+v^2 <= s for each of s = 1, 2, 5, ..., 61 the remainder is of the size of the first omitted term (ratio between 0.04 and 3.8 in absolute value), sixteen successive terms. This supports the formula with k defined as in p123-03.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p123-05",
+      "latex": "where theta = (1/2){ 1 + 480( 1^7/(e^{2 pi} - 1) + 2^7/(e^{4 pi} - 1) + 3^7/(e^{6 pi} - 1) + ) }",
+      "legibility": "partly",
+      "kind": "numeric",
+      "status": "NOT_CHECKED",
+      "note": "Reading: theta = (1/2)(1 + 480 sum_{k>=1} k^7/(e^{2k pi} - 1)). Definition of a constant: theta = 1.0596227992532788... (= C/2 of page 124).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p123-06",
+      "latex": "sum_{0}^{infinity} phi(n) x^n = theta / { 1 - 504( 1^5 x/(1-x) + 2^5 x^2/(1-x^2) + .. ) }",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "NOT_CHECKED",
+      "note": "Reading: phi(n) = theta p_n with sum p_n x^n = 1/R(x). Definition of phi(n) (involves the transcendental constant theta), nothing to check exactly.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p123-07",
+      "latex": "phi(n) = (c_1/1^4) e^{2n pi} + (c_2/2^4) e^{n pi} + (c_5/5^4) e^{2n pi/5} + (c_10/10^4) e^{n pi/5} + ..",
+      "legibility": "partly",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Asymptotic statement, not a power-series identity. The last exponent is overwritten (2n pi/10 corrected to n pi/5). Numerical check: see p124-02 (same series).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p123-08",
+      "latex": "c_1 = 1,  c_2 = (-1)^n,  c_5 = 2 cos(4n pi/5 + 8 tan^-1 2), = c_{[?]}",
+      "legibility": "partly",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Not power-series identities. A short illegible word or symbol follows c_5 ('= c' with an unclear suffix). Numerically c_2 and c_5 agree (to 100+ digits, n = 0..12) with the coefficients produced by p123-04.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p123-09",
+      "latex": "c_13 = 2 cos(10n pi/13 + 8 tan^-1 [2/3?])",
+      "legibility": "partly",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "The suffix (13 written over 18 or 10) and the argument of tan^-1 are overwritten. Since tan^-1 5 = pi/4 + tan^-1(2/3), 8 tan^-1(2/3) is the same angle mod 2 pi as the 8 tan^-1 5 of page 124; numerically 2/3 agrees with p123-04 (n = 0..29, 100+ digits) and 3/2 does not. The glyph itself stays uncertain.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p123-10",
+      "latex": "c_17 = 2 cos(8n pi/17 + 8 tan^-1 4)",
+      "legibility": "clear",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Not a power-series identity. Numerically equal (n = 0..36, 100+ digits) to the coefficient produced by p123-04 for u^2+v^2 = 17.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p123-11",
+      "latex": "[margin, sideways] { (535)^{n+1} - (-31)^{n+1} } / 566 < phi(n) < { [55?]2 (535 1/2)^n + 21 (-24)^[n?] } / [5?]73",
+      "legibility": "partly",
+      "kind": "numeric",
+      "status": "NOT_CHECKED",
+      "note": "Inequality for the coefficients, written sideways in the left margin; in the right member the first digits of numerator and denominator and the exponent of (-24) are faint. Reading 552 and 573 (552 + 21 = 573 makes the right member 1 at n = 0). Numerical check for n = 0..59: the left bound holds both for p_n (coefficients of 1/R; it equals 1, 504, 270601 against 1, 504, 270648) and for theta p_n; the right bound as read holds for p_n at every n <= 59 (ratio about 1.02) but fails for phi(n) = theta p_n at every n <= 59. So either phi(n) means p_n in the margin or the right member is misread.",
+      "second_reader": "agree"
+    }
+  ]
+}

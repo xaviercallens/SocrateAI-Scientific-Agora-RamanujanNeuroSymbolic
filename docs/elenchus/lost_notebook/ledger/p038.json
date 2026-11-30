@@ -1,0 +1,176 @@
+{
+ "page": 38,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-074.jpg",
+ "topic": "psi(x) = 1 + ax + a^2x^3 + ... and its 3-dissection; the two series of p036-03/04 with a parameter a; a three-series identity equal to (x^2;x^2)^3/(x^6;x^6) over sum a^n x^(n^2); two transformations; Rogers-Ramanujan type series with (1-x^4)(1-x^8)... denominators",
+ "entries": [
+  {
+   "id": "p038-01",
+   "latex": "psi(x) = 1 + ax + a^2x^3 + a^3x^6 + a^4x^10 + ...",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Definition, nothing to check. The signs before ax and a^3x^6 are retouched and the a^3x^6 term is under a blot; all signs + is the reading under which entries 03-05 agree (they were computed with all signs +).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-02",
+   "latex": "(i) psi(x) + w psi(xw) + w^2 psi(xw^2) = 0   (w a cube root of unity)",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Not checked as a series identity: both sides of the sieved statement are the zero series (a vacuous check). It holds because n(n+1)/2 is never = 2 mod 3.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-03",
+   "latex": "(ii) psi(x) + w^2 psi(xw) + w psi(xw^2) = 3ax psi(x^9)",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked in sieved form (the left side with the cube roots of unity is exactly 3 times the part of psi with exponents = 1 mod 3). With psi(x^9) taken literally (a unchanged) the identity is false for general a; with a^3 it agrees to 60 terms. Checked at a = 2 and a = -2/3 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-03b",
+   "latex": "Same identity as p038-03 at a second value of the parameter(s) (or the other sign): (ii) psi(x) + w^2 psi(xw) + w psi(xw^2) = 3ax psi(x^9)",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p038-03; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-04",
+   "latex": "1/(1+ax) - a^2x^2/((1+ax)(1+ax^4)) + a^4x^7/((1+ax)(1+ax^4)(1+ax^7)) - ... = (1/2)(1 - a^2x^3 + a^3x^6 - a^5x^15 + ...) + (1/2){psi(x) - 3ax psi(x^9)}",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The exponent 7 in the third numerator is written over another figure. Checked at a = 2 and a = -2/3 (ids -NN and -NNb). For a = 1 this is p036-04, since psi(x) - 3x psi(x^9) = phi(-x)/(x^3;x^6)_inf.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-04b",
+   "latex": "Same identity as p038-04 at a second value of the parameter(s) (or the other sign): 1/(1+ax) - a^2x^2/((1+ax)(1+ax^4)) + a^4x^7/((1+ax)(1+ax^4)(1+ax^7)) - ... = (1/2)(1 - a^2x^3 + a^3x^6 - a^5x^15 + ...) + (1/2){psi(x) - 3ax psi(x^9)}",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p038-04; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-05",
+   "latex": "ax/(1+ax^2) - a^3x^5/((1+ax^2)(1+ax^5)) + a^5x^12/((1+ax^2)(1+ax^5)(1+ax^8)) - ... = (1/2)(1 - a^2x^3 + a^3x^6 - a^5x^15 + ...) - (1/2){psi(x) - 3ax psi(x^9)}",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Checked at a = 2 and a = -2/3 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-05b",
+   "latex": "Same identity as p038-05 at a second value of the parameter(s) (or the other sign): ax/(1+ax^2) - a^3x^5/((1+ax^2)(1+ax^5)) + a^5x^12/((1+ax^2)(1+ax^5)(1+ax^8)) - ... = (1/2)(1 - a^2x^3 + a^3x^6 - a^5x^15 + ...) - (1/2){psi(x) - 3ax psi(x^9)}",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p038-05; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-06",
+   "latex": "1 - a {x/((1+ax)(1+x^5/a)) + x^13/((1+ax)(1+x^5/a)(1+ax^7)(1+x^11/a)) + x^37/(...) + ...} - (1/a){x/((1+x/a)(1+ax^5)) + x^13/((1+x/a)(1+ax^5)...) + ...} - {x^2/((1+ax^3)(1+x^3/a)) + x^14/((1+ax^3)(1+x^3/a)(1+ax^9)(1+x^9/a)) + ...} = {(1-x^2)(1-x^4)(1-x^6)...}^3/((1-x^6)(1-x^12)(1-x^18)...) . 1/(1 + x(a+1/a) + x^4(a^2+1/a^2) + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Several small exponents (x^5/a, x^7, x^11, x^9) are cramped; all were read by the base-x^6 pattern and the identity agrees to 60 terms. Checked at a = 2 and a = -2/3 (ids -NN and -NNb). A two-variable relation of the type Ramanujan uses for third-order mock theta functions (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-06b",
+   "latex": "Same identity as p038-06 at a second value of the parameter(s) (or the other sign): 1 - a {x/((1+ax)(1+x^5/a)) + x^13/((1+ax)(1+x^5/a)(1+ax^7)(1+x^11/a)) + x^37/(...) + ...} - (1/a){x/((1+x/a)(1+ax^5)) + x^13/((1+x/a)(1+ax^5)...) + ...} - {x^2/((1+ax^3)(1+x^3/a)) + x^14/((1+ax^3)(1+x^3/a)(1+ax^9)(1+x^9/a)) + ...} = {(1-x^2)(1-x^4)(1-x^6)...}^3/((1-x^6)(1-x^12)(1-x^18)...) . 1/(1 + x(a+1/a) + x^4(a^2+1/a^2) + ...)",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p038-06; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-07",
+   "latex": "[ 1 - ax/(1+ax^2) + a^2x^2/((1+ax^2)(1+ax^4)) - ... = 1 - ax/(1+ax) + a^2x^3/((1+ax)(1+ax^2)) - a^3x^6/((1+ax)(1+ax^2)(1+ax^3)) + ... ]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Same as p036-05. The last denominator is blotted. Checked at a = 2 and a = -2/3 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-07b",
+   "latex": "Same identity as p038-07 at a second value of the parameter(s) (or the other sign): [ 1 - ax/(1+ax^2) + a^2x^2/((1+ax^2)(1+ax^4)) - ... = 1 - ax/(1+ax) + a^2x^3/((1+ax)(1+ax^2)) - a^3x^6/((1+ax)(1+ax^2)(1+ax^3)) + ... ]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p038-07; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-08",
+   "latex": "1/(1+ax) + ax^2/((1-x^2)(1+ax^3)) + a^2x^6/((1-x^2)(1-x^4)(1+ax^5)) + ... = (1+ax^2)(1+ax^4)(1+ax^6)... {1 - ax/(1+ax) + a^2x^3/((1+ax)(1+ax^2)) - a^3x^6/((1+ax)(1+ax^2)(1+ax^3)) + ...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The right ends of the first and second lines are cut by the page edge and a blot. Checked at a = 2 and a = -2/3 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-08b",
+   "latex": "Same identity as p038-08 at a second value of the parameter(s) (or the other sign): 1/(1+ax) + ax^2/((1-x^2)(1+ax^3)) + a^2x^6/((1-x^2)(1-x^4)(1+ax^5)) + ... = (1+ax^2)(1+ax^4)(1+ax^6)... {1 - ax/(1+ax) + a^2x^3/((1+ax)(1+ax^2)) - a^3x^6/((1+ax)(1+ax^2)(1+ax^3)) + ...}",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p038-08; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-09",
+   "latex": "(1 + x + x^9 + ...)/(1 - x^4 - x^16 + ...) = 1 + x/(1-x^4) + x^4/((1-x^4)(1-x^8)) + ... = (1 - x^2 - x^3 + ...)/(1 - x - x^3 + ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Blotted line. In the first denominator only '1 - x^[.] [.] x^16 +' can be made out, and in the last quotient the exponents are smudged. Candidates were fixed by computing the series: multiplied by f(-x^4,-x^16) it gives 1 + x + x^9 + x^12 + ... = f(x,x^9) (the written numerator), and multiplied by f(-x,-x^3) it gives f(-x^2,-x^3); (x^4;x^4)_inf as first denominator was tried and fails. Both equalities agree to 60 terms (ids p038-09 and p038-09b). Rogers-Ramanujan type identity of Rogers, modulus 20 (identification from memory, not checked against the literature). Second reader: on an enlarged crop the last quotient reads (1 - x^2 - x^3 + ...)/(1 - x - x^3 + ...) and the first denominator 1 - x^4 - x^16 + ..., consistent with the reading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-09b",
+   "latex": "Same identity as p038-09 at a second value of the parameter(s) (or the other sign): (1 + x + x^9 + ...)/(1 - x^4 - x^16 + ...) = 1 + x/(1-x^4) + x^4/((1-x^4)(1-x^8)) + ... = (1 - x^2 - x^3 + ...)/(1 - x - x^3 + ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p038-09; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p038-10",
+   "latex": "(1 + [unfinished])/(1 [unfinished]) = 1 + x^3/(1-x^4) + x^8/((1-x^4)(1-x^8)) + ... = (1 - x - x^4[?] + ...)/(1 - x - x^3[?] + ...)",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The left quotient is only begun ('1 +' over '1'); the right quotient is blotted and cut by the page edge. Checked: the series equals f(-x,-x^4)/f(-x,-x^3) to 60 terms. The unfinished left quotient would be f(x^3,x^7)/f(-x^8,-x^12) by analogy with entry 09 (computed, agrees to 60 terms, extra check p038-10x; an inference, not on the page). Below this line there is only show-through. Second reader: the visible part of the right quotient, (1 - x - x^. ...)/(1 - x - ...), is consistent with f(-x,-x^4)/f(-x,-x^3); the third exponent of the numerator is not legible.",
+   "second_reader": "agree"
+  }
+ ],
+ "second_reader_done": true
+}

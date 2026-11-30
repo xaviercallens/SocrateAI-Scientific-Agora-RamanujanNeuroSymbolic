@@ -1,0 +1,127 @@
+{
+ "page": 34,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-070.jpg",
+ "topic": "A two-variable series summed as a partial theta series in a; then quotients of theta functions (phi(-x^3)/phi(-x), phi(-x^2)/phi(-x), phi(x)/phi(-x), ...) expanded as q-series with (1-x)(1-x^3)(1-x^5)... denominators",
+ "entries": [
+  {
+   "id": "p034-01",
+   "latex": "1/(1/sqrt(a) + sqrt(a)) {(1/sqrt(a) + sqrt(a)) - x^2 (a^(3/2) + a^(-3/2)) + x^6 (a^(5/2) + a^(-5/2)) - ...} = 1/(1-x) - x(1+ax)(1+x/a)/((1-x^2)(1-x^3)) + x^3(1+ax)(1+ax^2)(1+x/a)(1+x^2/a)/((1-x^3)(1-x^4)(1-x^5)) - ...",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The end of the second numerator is under an ink blot and the stamp; read by the pattern. Checked at a = 2 and a = -3/2 (ids -NN and -NNb).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-01b",
+   "latex": "Same identity as p034-01 at a second value of the parameter(s) (or the other sign): 1/(1/sqrt(a) + sqrt(a)) {(1/sqrt(a) + sqrt(a)) - x^2 (a^(3/2) + a^(-3/2)) + x^6 (a^(5/2) + a^(-5/2)) - ...} = 1/(1-x) - x(1+ax)(1+x/a)/((1-x^2)(1-x^3)) + x^3(1+ax)(1+ax^2)(1+x/a)(1+x^2/a)/((1-x^3)(1-x^4)(1-x^5)) - ...",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second check of p034-01; see that entry.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-02",
+   "latex": "e.g. 1/(1-x) - x(1-x^3)/((1-x)(1-x^2)(1-x^3)) + x^3(1-x^3)(1-x^6)/((1-x)(1-x^2)(1-x^3)(1-x^4)(1-x^5)) - ... = 1 - x^6 + x^12 - x^30 + ...",
+   "legibility": "clear",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Case a = -(cube root of unity) of entry 01.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-03",
+   "latex": "1/((1+x)(1+x^2)) - x^4(1-x^10)/((1+x)(1+x^2)...(1+x^6)) + x^12(1-x^14[?])(1-x^18)/((1+x)(1+x^2)...(1+x^10)) - ... = 1 - x + x^7 - x^10 + x^22 - ...",
+   "legibility": "partly",
+   "kind": "partial_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The first exponent in the third numerator is overwritten (it can be read 14 or 16). With (1-x^16)(1-x^18) the series departs from the stated right side at x^26; with (1-x^14)(1-x^18), general factor (x^(4n+6);x^4)_n, it agrees to 60 terms. The computation decided it. Second reader: the overwritten exponent was re-read on an enlarged crop; 14 over an earlier figure is possible in the ink and 16 is not excluded, so the choice of 14 rests on the computation, as the first reader says.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-04",
+   "latex": "(1 - 2x^3 + 2x^12 - 2x^27 + ...)/(1 - 2x + 2x^4 - 2x^9 + ...) = 1 + 2x/(1-x) . 1/(1-x) + 2x^4(1+x)/((1-x)(1-x^2)) . 1/((1-x)(1-x^3)) + 2x^9(1+x)(1+x^2)/((1-x)(1-x^2)(1-x^3)) . 1/((1-x)(1-x^3)(1-x^5)) + ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Denominators crowded and mixed with show-through.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-05",
+   "latex": "(1 - 2x^2 + 2x^8 - 2x^18 + ...)/(1 - 2x + 2x^4 - 2x^9 + ...) = 1 + 2x/(1-x) + 2x^3(1+x)/((1-x)(1-x^2)) + 2x^6(1+x)(1+x^2)/((1-x)(1-x^2)(1-x^3)) + ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The denominators are scrawled: (1-x)(1-x^3)(1-x^5), i.e. (x;x^2)_n, was tried first and fails at x^5; (x;x)_n agrees to 60 terms and fits the ink. The computation decided it. Special case of Lebesgue's identity (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-06",
+   "latex": "(1 - 2x^4 + 2x^16 - 2x^36 + ...)/(1 - 2x + 2x^4 - 2x^9 + ...) = 1 + 2x/(1-x) . 1/(1-x) + 2x^3(1+x^2)/((1-x)(1-x^2)) . 1/((1-x)(1-x^3)) + 2x^6(1+x^2)(1+x^4)/((1-x)(1-x^2)(1-x^3)) . 1/((1-x)(1-x^3)(1-x^5)) + ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Third term partly lost in show-through at the right edge; read by the pattern.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-07",
+   "latex": "(1 + 2x^3 + 2x^12 + 2x^27 + ...)/(1 - 2x^2 + 2x^8 - 2x^18 + ...) = 1 + 2x^2/((1-x)(1-x^2)) + 2x^6(1+x^2)/((1-x)(1-x^2)(1-x^3)(1-x^4)) + 2x^12(1+x^2)(1+x^4)/((1-x)(1-x^2)...(1-x^6)) + ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The second and fourth terms are badly mixed with show-through; exponents 2, 6, 12 and the denominators (x;x)_{2n} are the reading that agrees.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-08",
+   "latex": "(1 + 2x + 2x^4 + 2x^9 + ...)/(1 - 2x + 2x^4 - 2x^9 + ...) = 1 + 4x/(1-x)^2 + 4x^3(1+x)^2/((1-x)^2(1-x^2)(1-x^3)) + 4x^6(1+x)^2(1+x^2)^2/((1-x)(1-x^2)(1-x^3)) . 1/((1-x)(1-x^3)(1-x^5)) + ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The denominator of the third term is cut by the page edge.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-09",
+   "latex": "(1 - 2x^3 + 2x^12 - ...)/(1 - 2x + 2x^4 - ...) = 1/(1-x) + x(1+x)/(1-x) . 1/((1-x)(1-x^3)) + x^4(1+x)(1+x^2)/((1-x)(1-x^2)) . 1/((1-x)(1-x^3)(1-x^5)) + ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Heavily mixed with show-through; a second form of entry 04.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-10",
+   "latex": "(1 - x - x^5 + x^8 + ...)/(1 - 2x + 2x^4 - ...) = 1/(1-x) + x^2 (1+x)/(1-x) . 1/((1-x)(1-x^3)) + x^6(1+x)(1+x^2)/((1-x)(1-x^2)) . 1/((1-x)(1-x^3)(1-x^5)) + ...",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Heavily mixed with show-through and ink blots in the third term.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p034-11",
+   "latex": "+ [...] (a further line, lost in the show-through)",
+   "legibility": "illegible",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "A last line beginning with '+' continues entry 10 (or starts a further entry); only show-through from the other side can be made out. Not transcribed, not checked. Second reader: agreed, the marks under the last '+' are mirror-image show-through.",
+   "second_reader": "agree"
+  }
+ ],
+ "second_reader_done": true
+}

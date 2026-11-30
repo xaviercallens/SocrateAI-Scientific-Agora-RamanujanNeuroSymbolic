@@ -1,0 +1,34 @@
+{
+ "page": 105,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-141.jpg",
+ "topic": "First sheet of a letter to Hardy from Matlock House: splitting the asymptotic series for p_n (coefficients of 1/E6) into odd and even suffixes.",
+ "entries": [
+  {
+   "id": "p105-01",
+   "latex": "(1)  Matlock House, Monday.  Dear Mr Hardy, Will my letters be forwarded to you during the lon[g vacation?] if I write to you to the Trinity [College?]?  I considered another problem connected with [it?]. Suppose that  Sum p_n x^n = 1/(1 - 504(1^5 x/(1-x) + 2^5 x^2/(1-x^2) + ...))",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Letter heading, prose and definition of p_n (same function as page 104, whose table is checked in p104-01). No identity on this line.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p105-02",
+   "latex": "and that  p_n = T_1(n) + T_2(n) + T_5(n) + T_10(n) + ......  where the T's are the terms in the asymptotic expansion. Now T_1(n) + T_2(n) + T_[5](n) + ... is an integer for integral values of n.",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Not a power-series identity. T_mu(n) = (2/C) c_mu(n) e^{2n pi/mu}/mu^4 by page 102 (i); the first three terms are checked numerically in p102-03 and p104-02. 'the terms' is written over a crossed-out word.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p105-03",
+   "latex": "The questi[on] arises: if we separate the o[dd and the] even suffixes and [form?] the two separate series  T_1(n) + T_5(n) + T_13(n) + ...,  and  [T]_2(n) + T_10(n) + T_26(n) + ...  what is the nat[ure] of the values of each of these series? I did not succeed in solving this problem but at any rate I have arrived at the following result which fo[llow]s from the identities I wrote to you in my [previous?] letter.",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "A question, not a statement; the result is on page 106. Several words faded. Nothing to compute.",
+   "second_reader": "agree"
+  }
+ ]
+}

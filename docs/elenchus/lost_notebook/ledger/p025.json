@@ -1,0 +1,87 @@
+{
+ "page": 25,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-061.jpg",
+ "topic": "Eight q-series identities: sums q^n/(q^{n+1};q)_n and partial-theta-like sums with (q;q^2)_n against sums q^{2n^2}/(q;q^2)_n; sums over (q;q)_n (q;q^2)_n as quotients by phi(-q); a relation between sum q^{n(n+1)/2}/(q^2;q^2)_n and two alternating sums",
+ "entries": [
+  {
+   "id": "p025-01",
+   "latex": "1 + q/(1-q^2) + q^2/((1-q^3)(1-q^4)) + q^3/((1-q^4)(1-q^5)(1-q^6)) + ... + 1 - q(1-q) + q^4(1-q)(1-q^3) - ... = 2{1 + q^2/(1-q) + q^8/((1-q)(1-q^3)) + q^18/((1-q)(1-q^3)(1-q^5)) + ...}   [Reading: sum_{n>=0} q^n/(q^{n+1};q)_n + sum_{n>=0} (-1)^n q^{n^2} (q;q^2)_n = 2 sum_{n>=0} q^{2n^2}/(q;q^2)_n]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Read as written. The second sum on the left is the non-terminating alternating sum taken formally (its terms have increasing order n^2). Both sides start 2 + 2q^2 + 2q^3 + ...",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p025-02",
+   "latex": "[ q/(1-q) + q^3/((1-q^2)(1-q^3)) + ... = q/(1-q^2) + q^2/((1-q^3)(1-q^4)) + ... ]   [Reading: sum_{n>=1} q^{2n-1}/(q^n;q)_n = sum_{n>=1} q^n/(q^{n+1};q)_n]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Written in square brackets as a side remark to the first identity. Only two terms are written on each side; the general terms are inferred from them and from p025-01.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p025-03",
+   "latex": "1/(1-q) + q/((1-q^2)(1-q^3)) + q^2/((1-q^3)(1-q^4)(1-q^5)) + ... + 1 - q^3(1-q) + q^8(1-q)(1-q^3) - ... = 2{1/(1-q) + q^4/((1-q)(1-q^3)) + q^12/((1-q)(1-q^3)(1-q^5)) + ...}   [Reading: sum_{n>=0} q^n/(q^{n+1};q)_{n+1} + sum_{n>=0} (-1)^n q^{n(n+2)} (q;q^2)_n = 2 sum_{n>=0} q^{2n(n+1)}/(q;q^2)_{n+1}]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Read as written; companion of p025-01.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p025-04",
+   "latex": "1 - q/(1+q)^2 + q^3/((1+q)^2(1+q^2)^2) - q^6/((1+q)^2(1+q^2)^2(1+q^3)^2) + ... = 1 - q/(1+q^2) - q^3/((1+q^2)(1+q^4)) + q^6/((1+q^2)(1+q^4)(1+q^6)) + ... + 2{q^2/((1+q)(1+q^3)) - q^8/((1+q)(1+q^3)(1+q^5)(1+q^7)) + ...}   [Reading: sum_{n>=0} (-1)^n q^{n(n+1)/2}/(-q;q)_n^2 = sum_{n>=0} (-1)^{n(n+1)/2} q^{n(n+1)/2}/(-q^2;q^2)_n + 2 sum_{n>=1} (-1)^{n+1} q^{2n^2}/(-q;q^2)_{2n}]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Sign pattern of the first sum on the right is + - - + (+ ...) as written, read as (-1)^{n(n+1)/2}. The left side resembles a mock-theta-type sum with squared denominators (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p025-05",
+   "latex": "1 + q/((1-q)(1-q)) + q^2/((1-q)(1-q^2)(1-q)(1-q^3)) + ... = [1 - q(1-q) + q^4(1-q)(1-q^3) - ...] / [1 - 2q + 2q^4 - 2q^9 + ...]   [Reading: sum_{n>=0} q^n/((q;q)_n (q;q^2)_n) = [sum_{n>=0} (-1)^n q^{n^2} (q;q^2)_n] / phi(-q)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Read as written.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p025-06",
+   "latex": "q/(1-q) + q^2/((1-q)(1-q)(1-q^3)) + q^3/((1-q)(1-q^2)(1-q)(1-q^3)(1-q^5)) + ... = [q - q^4(1-q) + q^9(1-q)(1-q^3) - ...] / [1 - 2q + 2q^4 - 2q^9 + ...]   [Reading: sum_{n>=1} q^n/((q;q)_{n-1} (q;q^2)_n) = [sum_{n>=1} (-1)^{n-1} q^{n^2} (q;q^2)_{n-1}] / phi(-q)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Read as written; a continuation '+ ...' is written above the end of the left side.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p025-07",
+   "latex": "q/(1-q) + q^3/((1-q)(1-q)(1-q^3)) + q^5/((1-q)(1-q^2)(1-q)(1-q^3)(1-q^5)) + ... = [q(1-q) - q^4(1-q)(1-q^3) + ...] / [1 - 2q + 2q^4 - ...]   [Reading: sum_{n>=1} q^{2n-1}/((q;q)_{n-1} (q;q^2)_n) = [sum_{n>=1} (-1)^{n-1} q^{n^2} (q;q^2)_n] / phi(-q)]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Read as written.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p025-08",
+   "latex": "(1 - 2q + 2q^4 - ...){1 + q/(1-q^2) + q^3/((1-q^2)(1-q^4)) + ...} = 1 - q/(1+q^2) - q^3/((1+q^2)(1+q^4)) + q^6/((1+q^2)(1+q^4)(1+q^6)) + ... - 2{q^2/((1+q)(1+q^3)) - q^8/((1+q)(1+q^3)(1+q^5)(1+q^7)) + ...}   [Reading: phi(-q) sum_{n>=0} q^{n(n+1)/2}/(q^2;q^2)_n = sum_{n>=0} (-1)^{n(n+1)/2} q^{n(n+1)/2}/(-q^2;q^2)_n - 2 sum_{n>=1} (-1)^{n+1} q^{2n^2}/(-q;q^2)_{2n}]",
+   "legibility": "clear",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Same two sums as on the right of p025-04, with the opposite sign in front of the second. Combined with p025-04 this expresses both sums through the left sides.",
+   "second_reader": "agree"
+  }
+ ]
+}

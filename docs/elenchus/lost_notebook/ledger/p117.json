@@ -1,0 +1,81 @@
+{
+  "page": 117,
+  "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-153.jpg",
+  "topic": "Same letter, sheet (2): identities (7), (8) for the eighth powers of the theta functions, the asymptotic series for the coefficients a_n of Q/R, and b_n (coefficients of 1/phi) as -3 times the even-suffix terms",
+  "entries": [
+    {
+      "id": "p117-01",
+      "latex": "(7) 15(1 - 2x + 2x^4 - 2x^9 + ..)^8 = -{ 1 + 240( 1^3 x/(1-x) + 2^3 x^2/(1-x^2) + .. ) } + 16{ 1 + 240( 1^3 x^2/(1-x^2) + 2^3 x^4/(1-x^4) + .. ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Reading: 15 (sum_n (-1)^n x^(n^2))^8 = -Q(x) + 16 Q(x^2). A struck-out false start precedes the 15.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p117-02",
+      "latex": "(8) 240 x (1 + x + x^3 + x^6 + ..)^8 = 1 + 240( 1^3 x/(1-x) + 2^3 x^2/(1-x^2) + .. ) - { 1 + 240( 1^3 x^2/(1-x^2) + 2^3 x^4/(1-x^4) + .. ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Reading: 240 x (sum_{n>=0} x^(n(n+1)/2))^8 = Q(x) - Q(x^2). The exponent 4 of the last x^4 is overwritten.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p117-03",
+      "latex": "sum a_n x^n = { 1 + 240( 1^3 x/(1-x) + 2^3 x^2/(1-x^2) + .. ) } / { 1 - 504( 1^5 x/(1-x) + 2^5 x^2/(1-x^2) + .. ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "NOT_CHECKED",
+      "note": "Reading: sum a_n x^n = Q(x)/R(x). Definition of a_n, nothing to check. a_0.. = 1, 744, 393768, 210962976, 112966533672, ...",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p117-04",
+      "latex": "a_n = (2/C){ e^{2n pi} - ((-1)^n/2^2) e^{n pi} + (2 cos(4n pi/5 + 4 tan^-1 2)/5^2) e^{2n pi/5} + ... }",
+      "legibility": "clear",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Asymptotic statement, not a power-series identity. Numerical check (mpmath, 120 digits) with C of p117-06 and the exact a_n: relative error of the three written terms is 8e-5 at n=1, 3e-15 at n=5, 2e-27 at n=10, 5e-52 at n=20, each time of the size of the first omitted term (suffix 10). The sign '-' of the second term and the angle 4 tan^-1 2 are confirmed by this. The loop under the third term brings the factor e^{2n pi/5} to it.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p117-05",
+      "latex": "= (2/C) sum 1/(a+ib)^4 . e^{-2 i n pi (c+id)/(a+ib)}, where ad - bc = 1",
+      "legibility": "partly",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Asymptotic statement, not a power-series identity. The summation range is not stated on the page (one term for each admissible pair (a,b), with c, d chosen so that ad - bc = 1). The exponent is cramped: 'e^{-2 i n pi (c+id)/(a+ib)}' with c+id written above a+ib. For (a,b) = (1,0), (1,1), (2,1) and its conjugate this reproduces the three terms of p117-04. Numerical check (mpmath, 500 digits) of the general statement, taking one term for each ordered pair of coprime positive integers (u,v) plus (1,0), with the pole e^{-2 pi (1 + i k_{u,v})/(u^2+v^2)} of page 123 (p123-03) and weight (u+iv)^-4: at n = 30 and n = 59 the remainder of a_n after all terms of modulus <= s, for each s = 1, 2, 5, ..., 61, is of the size of the first omitted term (ratio between 0.16 and 4.3 in absolute value), sixteen successive terms.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p117-06",
+      "latex": "C = 1 + 240( 1^3/(e^{2 pi} - 1) + 2^3/(e^{4 pi} - 1) + .. )",
+      "legibility": "clear",
+      "kind": "numeric",
+      "status": "NOT_CHECKED",
+      "note": "Reading: C = 1 + 240 sum_{k>=1} k^3/(e^{2k pi} - 1) = Q(e^{-2 pi}). Definition of a constant. Value 1.4557628922687093...",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p117-07",
+      "latex": "a_n = T_1 + T_2 + T_5 + T_10 + T_13 + ..",
+      "legibility": "clear",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Asymptotic statement, not a power-series identity. It names the terms of p117-04/05 by their suffix (the modulus a^2+b^2 = 1, 2, 5, 10, 13, ...).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p117-08",
+      "latex": "If sum b_n x^n = 1/{ 1 + 24( x/(1-x) + 3x^3/(1-x^3) + 5x^5/(1-x^5) + .. ) } then b_n = -3(T_2 + T_10 + T_26 + ..)",
+      "legibility": "clear",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Reading: sum b_n x^n = 1/phi(x), phi of page 116. Asymptotic statement, not a power-series identity. b_0.. = 1, -24, 552, -12768, 295464, ... Numerical check (mpmath): b_n/(-3 T_2(n)) = 1.0065 at n=1, 1.00043 at n=2, 1 - 8e-8 at n=5, 1 - 3e-13 at n=10, with T_2(n) = -(2/C)((-1)^n/4) e^{n pi} taken from p117-04. In the exact identities (5), (6) of page 116 this statement together with a_n = sum of all T is equivalent to sum of odd-suffix T = a_n + b_n/3, which is how the relations of page 118 are checked exactly.",
+      "second_reader": "agree"
+    }
+  ]
+}

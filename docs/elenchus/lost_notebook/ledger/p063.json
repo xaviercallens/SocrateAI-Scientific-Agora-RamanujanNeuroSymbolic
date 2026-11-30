@@ -1,0 +1,35 @@
+{
+ "page": 63,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-099.jpg",
+ "topic": "Written sideways (the page turned a quarter turn): the quotient (1 - 2q^11 - q^22 + 2q^33 + ...)/(1 - q - q^10 + q^13 + q^31 - ...) expanded as far as q^100, with the additions used to compute the coefficients.",
+ "entries": [
+  {
+   "id": "p063-01",
+   "latex": "18 16 15 14^2 13^3 12^4 11^6 10^8      [above the numerator, faint small figures: 1 . . 2 . . 2 . .]",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "A row of numbers with exponents at the head of the page (the 10 is partly blotted), and faint figures over the numerator. Meaning not established (possibly a count of terms); not checked. Second reader (agree): the raised figures 1, (0), 1, 1, 2, 3, 4, 6, 8 against 18, (17), 16, ..., 10 were compared with p(k) - p(k-1) = 1, 0, 1, 1, 2, 2, 4, 4, 7 (which fits the similar row of page 64, see p064-01): no match here from 13^3 on. Not explained.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p063-02",
+   "latex": "( 1 - 2q^11 - q^22 + 2q^33 + q^44 + 2q^55 - 2q^66 ... - 2q^88[?] - 2q^99 + ) / ( 1 - q - q^10 + q^13 + q^31 - q^36 - q^63 + q^70 + q^106 )  [=]  1 + q + q^2 + q^3 + q^4 + q^5 + q^6 + q^7 + q^8 + q^9 + 2q^10 + q^11 + 2q^12 + 2q^13 + 2q^14 + 2q^15 + 2q^16 + 2q^17 + 2q^18 + 2q^19 + 3q^20 + 3q^21 + 3q^22 + 3q^23 + 4q^24 + 4q^25 + 4q^26 + 4q^27 + 4q^28 + 4q^29 + 5q^30 + 5q^31 + 5q^32 + 6q^33 + 6q^34 + 6q^35 + 7q^36 + 7q^37 + 7q^38 + 7q^39 + 8q^40 + 8q^41 + 9q^42 + 9q^43 + 10q^44 + 10q^45 + 11q^46 + 11q^47 + 12q^48 + 12q^49 + 13q^50 + 13q^51 + 14q^52 + 14q^53 + 15q^54 + 16q^55 + 17q^56 + 17q^57 + 18q^58 + 18q^59 + 20q^60 + 20q^61 + 21q^62 + 22q^63 + 23q^64 + 24q^65 + 25q^66 + 26q^67 + 27q^68 + 28q^69 + 30q^70 + 30q^71 + 32q^72 + 33q^73 + 34q^74 + 35q^75 + 37q^76 + 38q^77 + 40q^78 + 41q^79 + 43q^80 + 44q^81 + 46q^82 + 47q^83 + 50q^84 + 51q^85 + 53q^86 + 55q^87 + 57q^88 + 59q^89 + 62q^90 + 63q^91 + 66q^92 + 68q^93 + 71q^94 + 72q^95 + 76q^96 + 78q^97 + 81q^98 + 83q^99 + 87[?]q^100   [Reading: (q^11;q^11)_inf^2 / sum_{n in Z} (-1)^n q^{n(11n+9)/2} = sum c_n q^n  with the written coefficients]",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "No '=' is written: the series stands directly under the quotient. The validator compares the first 60 coefficients (all agree). Run separately at precision 104, every coefficient up to q^100 agrees with (q^11;q^11)_inf^2/sum (-1)^n q^{n(11n+9)/2}; the coefficients at the ends of the lines (q^60, q^67, q^74, q^80, q^85, q^89, q^93, q^96, q^99) are cramped and were read with the computed values in view, and the first digit of the last coefficient (87) is uncertain in the ink. In the numerator the '2' of 2q^11 is retouched and the terms between -2q^66 and -2q^99 are compressed (the q^77 coefficient is 0). The quotient equals (q^11;q^11)_inf/((q;q^11)_inf (q^10;q^11)_inf), one of the components that occur in the 11-dissection of the crank generating function at an eleventh root of unity (identification from memory, not checked against the literature). Second reader (agree): recomputed at precision 104, no difference from the written list up to q^100; the last coefficient is inked '8.7' with a faint first digit.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p063-03",
+   "latex": "[additions written between and under the lines] 11+7-6-2+1 (struck) ; 11+7-6-2+2 ; 12+7-7-2+2 (struck) ; 12+8-7-2+2 ; 13+8-7-3+2 (struck) ; 14+10-8-3+2 (struck) ; 15+10-9-4+2+2 ; 13+9-7-3+2 ; 14+9-8-3+2 (struck) ; 16+11-9-4+3 (struck) ; 17+11-10-4+3 ; 17+12-10-4+3 ; 25+17-15-7+5+1 ; 18+12-11-4+3 ; 18+13-11-4+4 ; 20+13-12-5+4 ; 20+14-12-5+4 ; 21+14-13-5+4+1 ; 22+15-13-6+4+1 ; 23+16-14-6+4+1 ; 24+17-14-6+5+1",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Arithmetic used to obtain the coefficients; not a power series identity, so not in the validator. Explained by computation: each sum is the recurrence c_n = c_{n-1} + c_{n-10} - c_{n-13} - c_{n-31} + c_{n-36} (+ c_{n-63}) given by the denominator, plus the numerator coefficient when 11 | n. With the coefficients of p063-02 every row matches one n: 11+7-6-2+1 = c_47, 11+7-6-2+2 = c_48, 12+7-7-2+2 = c_49, 12+8-7-2+2 = c_50, 13+8-7-3+2 = c_51, 13+9-7-3+2 = c_52, 14+9-8-3+2 = c_53, 14+10-8-3+2 = c_54, 15+10-9-4+2 (+2 from the numerator term 2q^55) = c_55 = 16, 16+11-9-4+3 = c_56, 17+11-10-4+3 = c_57, 17+12-10-4+3 = c_58, 18+12-11-4+3 = c_59, 18+13-11-4+4 = c_60, 20+13-12-5+4 = c_61, 20+14-12-5+4 = c_62, 21+14-13-5+4+1 = c_63, 22+15-13-6+4+1 = c_64, 23+16-14-6+4+1 = c_65, 24+17-14-6+5+1 = 27 = c_66 + 2 (numerator term -2q^66), 25+17-15-7+5+1 = c_67. The struck rows are simply those already used.",
+   "second_reader": "agree"
+  }
+ ]
+}

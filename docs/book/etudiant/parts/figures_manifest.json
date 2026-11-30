@@ -1,0 +1,205 @@
+{
+ "note": "Figure files exist in fr/figures/ and en/figures/ (same names); photo files in images/. Chapters for F17-F21 and F12 assume the new edition; align when the text is final.",
+ "items": [
+  {
+   "name": "f10_partition_growth",
+   "kind": "figure",
+   "file": "figures/f10_partition_growth.svg",
+   "caption_fr": "Croissance de p(n) pour n jusqu'à 300 : p(n) exact, terme de tête de Hardy–Ramanujan et somme de Rademacher à 1, 2 et 5 termes ; en bas, l'erreur relative.",
+   "caption_en": "Growth of p(n) up to n = 300: exact p(n), the Hardy–Ramanujan leading term and the Rademacher sum with 1, 2 and 5 terms; below, the relative error.",
+   "suggested_chapter": "4"
+  },
+  {
+   "name": "f11_tau_deligne",
+   "kind": "figure",
+   "file": "figures/f11_tau_deligne.svg",
+   "caption_fr": "Les valeurs de tau(n)/n^(11/2) pour n ≤ 1000 (premiers en rouge) restent entre -2 et 2 pour les premiers (théorème de Deligne) ; à droite, l'histogramme de tau(p)/(2p^(11/2)) pour les 669 premiers ≤ 5000 et la loi de Sato–Tate.",
+   "caption_en": "Values of tau(n)/n^(11/2) for n ≤ 1000 (primes in red) stay between -2 and 2 at primes (Deligne's theorem); right, histogram of tau(p)/(2p^(11/2)) for the 669 primes ≤ 5000 and the Sato–Tate law.",
+   "suggested_chapter": "6"
+  },
+  {
+   "name": "f12_pi_series",
+   "kind": "figure",
+   "file": "figures/f12_pi_series.svg",
+   "caption_fr": "Combien de décimales exactes de pi chaque série donne en fonction du nombre de termes : Leibniz, Machin, Ramanujan (8 décimales par terme) et Chudnovsky (14 par terme).",
+   "caption_en": "Correct decimals of pi against the number of terms for Leibniz, Machin, Ramanujan (8 decimals per term) and Chudnovsky (14 per term).",
+   "suggested_chapter": "6"
+  },
+  {
+   "name": "f13_hawking_real",
+   "kind": "figure",
+   "file": "figures/f13_hawking_real.svg",
+   "caption_fr": "Température de Hawking et durée d'évaporation en fonction de la masse, avec des objets réels : Cérès, Lune, Terre, Soleil, GW150914, Sgr A* et M87*. Tous les trous noirs astrophysiques sont plus froids que le fond cosmologique à 2,7255 K.",
+   "caption_en": "Hawking temperature and evaporation time against mass, with real objects: Ceres, Moon, Earth, Sun, GW150914, Sgr A* and M87*. Every astrophysical black hole is colder than the 2.7255 K cosmic microwave background.",
+   "suggested_chapter": "5"
+  },
+  {
+   "name": "f14_entropy_real",
+   "kind": "figure",
+   "file": "figures/f14_entropy_real.svg",
+   "caption_fr": "Entropie de Bekenstein–Hawking de ces mêmes objets, comparée à l'entropie thermodynamique du Soleil (ordre de grandeur) et à celle des photons du fond cosmologique (calculée).",
+   "caption_en": "Bekenstein–Hawking entropy of the same objects, compared with the Sun's thermodynamic entropy (order of magnitude) and with the entropy of the CMB photons (computed).",
+   "suggested_chapter": "5"
+  },
+  {
+   "name": "f15_planck_cmb",
+   "kind": "figure",
+   "file": "figures/f15_planck_cmb.svg",
+   "caption_fr": "Le spectre de Planck à 2,7255 K et l'intégrale de Stefan–Boltzmann pi^4/15 = Gamma(4) zeta(4), aire ombrée sous x^3/(e^x - 1).",
+   "caption_en": "The Planck spectrum at 2.7255 K and the Stefan–Boltzmann integral pi^4/15 = Gamma(4) zeta(4), the shaded area under x^3/(e^x - 1).",
+   "suggested_chapter": "3"
+  },
+  {
+   "name": "f16_casimir_curve",
+   "kind": "figure",
+   "file": "figures/f16_casimir_curve.svg",
+   "caption_fr": "La pression de Casimir entre deux plaques idéales, -pi^2 hbar c/(240 d^4), de 0,1 à 10 micromètres (courbe théorique seule).",
+   "caption_en": "The Casimir pressure between ideal plates, -pi^2 hbar c/(240 d^4), from 0.1 to 10 micrometres (theoretical curve only).",
+   "suggested_chapter": "3"
+  },
+  {
+   "name": "f17_crank_equidistribution",
+   "kind": "figure",
+   "file": "figures/f17_crank_equidistribution.svg",
+   "caption_fr": "Le crank répartit les partitions de 5k+4 et de 11k+6 en classes de même taille ; le rang le fait pour 5k+4 mais pas pour 11k+6 (effectifs exacts, n ≤ 99).",
+   "caption_en": "The crank splits the partitions of 5k+4 and of 11k+6 into classes of equal size; the rank does so for 5k+4 but not for 11k+6 (exact counts, n ≤ 99).",
+   "suggested_chapter": "4"
+  },
+  {
+   "name": "f18_mock_theta_growth",
+   "kind": "figure",
+   "file": "figures/f18_mock_theta_growth.svg",
+   "caption_fr": "Les coefficients de la fonction thêta fausse f(q) : signes alternés et croissance comparée à l'asymptotique de la dernière lettre (accord numérique).",
+   "caption_en": "The coefficients of the mock theta function f(q): alternating signs and growth compared with the last-letter asymptotics (numerical agreement).",
+   "suggested_chapter": "8"
+  },
+  {
+   "name": "f19_rr_partitions",
+   "kind": "figure",
+   "file": "figures/f19_rr_partitions.svg",
+   "caption_fr": "Deux dénombrements exacts et indépendants (parties à écart au moins 2 ; parties congrues à 1 ou 4 modulo 5) coïncident pour n de 1 à 100 ; à droite, le cas n = 10.",
+   "caption_en": "Two exact, independent counts (parts differing by at least 2; parts congruent to 1 or 4 mod 5) coincide for n = 1 to 100; right, the case n = 10.",
+   "suggested_chapter": "7"
+  },
+  {
+   "name": "f20_residues_heatmap",
+   "kind": "figure",
+   "file": "figures/f20_residues_heatmap.svg",
+   "caption_fr": "p(n) modulo 5, 7 et 11 pour n de 0 à 240 ; les colonnes n = 5k+4, 7k+5 et 11k+6 (triangles) sont toujours à 0 : congruences de Ramanujan.",
+   "caption_en": "p(n) modulo 5, 7 and 11 for n = 0 to 240; the columns n = 5k+4, 7k+5 and 11k+6 (triangles) are always 0: Ramanujan's congruences.",
+   "suggested_chapter": "4"
+  },
+  {
+   "name": "f21_concept_map",
+   "kind": "figure",
+   "file": "figures/f21_concept_map.svg",
+   "caption_fr": "Carte du fil du livre, d'Euler à Cardy et aux fonctions thêta fausses, avec les chapitres concernés.",
+   "caption_en": "Map of the book's thread, from Euler to Cardy and mock theta functions, with the chapters concerned.",
+   "suggested_chapter": "10"
+  },
+  {
+   "name": "f22_notebook_ledger",
+   "kind": "figure",
+   "file": "figures/f22_notebook_ledger.svg",
+   "caption_fr": "Le registre des 133 pages du Carnet perdu : entrées vérifiées, en désaccord ou non vérifiées, par page et par type d'énoncé.",
+   "caption_en": "The ledger of the 133 pages of the Lost Notebook: verified, mismatching and unchecked entries, per page and by kind of statement.",
+   "suggested_chapter": "9"
+  },
+  {
+   "name": "f23_manuscript_pages",
+   "kind": "figure",
+   "file": "figures/f23_manuscript_pages.svg",
+   "caption_fr": "Deux extraits de manuscrits, avec des annotations tracées par programme : un signe réécrit (Carnet perdu, p. 13) et un chiffre ambigu (lettres, p. 75).",
+   "caption_en": "Two manuscript excerpts with annotations drawn by code: a rewritten sign (Lost Notebook, p. 13) and an ambiguous digit (letters, p. 75).",
+   "suggested_chapter": "9"
+  },
+  {
+   "name": "img01_ramanujan_1913",
+   "kind": "photo",
+   "file": "images/img01_ramanujan_1913.jpg",
+   "caption_fr": "Srinivasa Ramanujan (portrait avant 1920)",
+   "caption_en": "Srinivasa Ramanujan (portrait taken before 1920)",
+   "suggested_chapter": "1"
+  },
+  {
+   "name": "img03_trinity_great_court",
+   "kind": "photo",
+   "file": "images/img03_trinity_great_court.jpg",
+   "caption_fr": "Great Court, Trinity College, Cambridge",
+   "caption_en": "Great Court, Trinity College, Cambridge",
+   "suggested_chapter": "1"
+  },
+  {
+   "name": "img04_wren_library",
+   "kind": "photo",
+   "file": "images/img04_wren_library.jpg",
+   "caption_fr": "La bibliothèque Wren, Trinity College (photographie vers 1870)",
+   "caption_en": "The Wren Library, Trinity College (photograph, about 1870)",
+   "suggested_chapter": "1"
+  },
+  {
+   "name": "img05_sarangapani_kumbakonam",
+   "kind": "photo",
+   "file": "images/img05_sarangapani_kumbakonam.jpg",
+   "caption_fr": "Le gopuram du temple Sarangapani à Kumbakonam",
+   "caption_en": "The gopuram of the Sarangapani temple in Kumbakonam",
+   "suggested_chapter": "1"
+  },
+  {
+   "name": "img06_namakkal_anjaneyar",
+   "kind": "photo",
+   "file": "images/img06_namakkal_anjaneyar.jpg",
+   "caption_fr": "Le temple d'Anjaneyar à Namakkal, près de la déesse Namagiri",
+   "caption_en": "The Anjaneyar temple in Namakkal, near the goddess Namagiri",
+   "suggested_chapter": "prelude"
+  },
+  {
+   "name": "img07_ramanujan_house_kumbakonam",
+   "kind": "photo",
+   "file": "images/img07_ramanujan_house_kumbakonam.jpg",
+   "caption_fr": "La maison de Ramanujan, rue Sarangapani, Kumbakonam",
+   "caption_en": "Ramanujan's house in Sarangapani Street, Kumbakonam",
+   "suggested_chapter": "1"
+  },
+  {
+   "name": "img08_m87_eht_2019",
+   "kind": "photo",
+   "file": "images/img08_m87_eht_2019.jpg",
+   "caption_fr": "M87* : première image d'un trou noir (Event Horizon Telescope, 2019)",
+   "caption_en": "M87*: the first image of a black hole (Event Horizon Telescope, 2019)",
+   "suggested_chapter": "5"
+  },
+  {
+   "name": "img09_sgra_eht_2022",
+   "kind": "photo",
+   "file": "images/img09_sgra_eht_2022.jpg",
+   "caption_fr": "Sagittarius A*, le trou noir au centre de notre galaxie (Event Horizon Telescope, 2022)",
+   "caption_en": "Sagittarius A*, the black hole at the centre of our galaxy (Event Horizon Telescope, 2022)",
+   "suggested_chapter": "5"
+  },
+  {
+   "name": "img10_gw150914_strain",
+   "kind": "photo",
+   "file": "images/img10_gw150914_strain.jpg",
+   "caption_fr": "Le signal de GW150914 dans les deux détecteurs LIGO et la prédiction de la relativité générale",
+   "caption_en": "The GW150914 signal in the two LIGO detectors and the general-relativity prediction",
+   "suggested_chapter": "5"
+  },
+  {
+   "name": "img11_planck_cmb",
+   "kind": "photo",
+   "file": "images/img11_planck_cmb.jpg",
+   "caption_fr": "Le fond diffus cosmologique vu par Planck (anisotropies de température, environ 1 pour 100 000)",
+   "caption_en": "The cosmic microwave background seen by Planck (temperature anisotropies, about 1 part in 100,000)",
+   "suggested_chapter": "3"
+  },
+  {
+   "name": "img12_whirlpool_m51_hubble",
+   "kind": "photo",
+   "file": "images/img12_whirlpool_m51_hubble.jpg",
+   "caption_fr": "La galaxie du Tourbillon (M51) vue par le télescope spatial Hubble",
+   "caption_en": "The Whirlpool Galaxy (M51) seen by the Hubble Space Telescope",
+   "suggested_chapter": "epilogue"
+  }
+ ]
+}

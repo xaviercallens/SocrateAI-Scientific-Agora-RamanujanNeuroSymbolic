@@ -17,7 +17,8 @@ Stated: items (1), (2), (3), (4), (5), (6), (7).
 
 Proved (none of these proves a candidate):
 * `ono75Theta_spec`: the definition of theta in item (2) satisfies the letter's equation;
-* `ono75_item2_case_one`, `_two`, `_three`: item (2) at x = 1, 2, 3 only;
+* `ono75_item2_case_one`, `_two`, `_three`, `_four`, `_five`, `_six`: item (2) at
+  x = 1, ..., 6 only (finitely many special cases; the statement for all x stays OPEN);
 * `ono75CF_ge`, `ono75CF_pos`, `ono75CF_zero_bounds`: the truncations of the continued
   fraction of item (6) are positive and lie in [2a, 2a + 1/a].
 
@@ -263,7 +264,9 @@ def ono75Item2At (x : ℕ) : Prop :=
     2/21 is the limit of k as x -> infinity, so neither is attained for x >= 1.
     Layer-0 check (mpmath): k(1) = 0.14810, k(2) = 0.12693, k(10) = 0.10236,
     k(100) = 0.095963, k(1000) = 0.0953106, and 2/21 = 0.0952381; the bounds hold at
-    x = 1..6, 10, 100, 1000. Proved below for x = 1, 2, 3 only. -/
+    x = 1..6, 10, 100, 1000. Proved below for x = 1, 2, 3, 4, 5, 6 only (exact value of
+    theta(x) in terms of e, then the 9-decimal Mathlib bounds on e; an exact-rational check
+    shows these bounds leave a margin of at least 9.3e-6 at x = 6). -/
 def ono75_item2_theta_bounds : Prop :=
   ∀ x : ℕ, 1 ≤ x → ono75Item2At x
 
@@ -286,6 +289,33 @@ theorem ono75Theta_three : ono75Theta 3 = Real.exp 1 ^ 3 / 9 - 17 / 9 := by
     rw [← Real.exp_nat_mul]; simp
   unfold ono75Theta
   rw [e3]
+  norm_num [Finset.sum_range_succ, Nat.factorial]
+  ring
+
+/-- theta(4) = 3e^4/64 - 71/32 (exact). -/
+theorem ono75Theta_four : ono75Theta 4 = 3 * Real.exp 1 ^ 4 / 64 - 71 / 32 := by
+  have e4 : Real.exp ((4 : ℕ) : ℝ) = Real.exp 1 ^ 4 := by
+    rw [← Real.exp_nat_mul]; simp
+  unfold ono75Theta
+  rw [e4]
+  norm_num [Finset.sum_range_succ, Nat.factorial]
+  ring
+
+/-- theta(5) = 12e^5/625 - 1569/625 (exact). -/
+theorem ono75Theta_five : ono75Theta 5 = 12 * Real.exp 1 ^ 5 / 625 - 1569 / 625 := by
+  have e5 : Real.exp ((5 : ℕ) : ℝ) = Real.exp 1 ^ 5 := by
+    rw [← Real.exp_nat_mul]; simp
+  unfold ono75Theta
+  rw [e5]
+  norm_num [Finset.sum_range_succ, Nat.factorial]
+  ring
+
+/-- theta(6) = 5e^6/648 - 899/324 (exact). -/
+theorem ono75Theta_six : ono75Theta 6 = 5 * Real.exp 1 ^ 6 / 648 - 899 / 324 := by
+  have e6 : Real.exp ((6 : ℕ) : ℝ) = Real.exp 1 ^ 6 := by
+    rw [← Real.exp_nat_mul]; simp
+  unfold ono75Theta
+  rw [e6]
   norm_num [Finset.sum_range_succ, Nat.factorial]
   ring
 
@@ -315,6 +345,36 @@ theorem ono75_item2_case_three : ono75Item2At 3 := by
     pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos 1).le (by norm_num)
   unfold ono75Item2At
   rw [ono75Theta_three]
+  constructor <;> norm_num at hlo hhi ⊢ <;> linarith
+
+/-- SPECIAL CASE x = 4 of item (2) (proved). It does not prove `ono75_item2_theta_bounds`. -/
+theorem ono75_item2_case_four : ono75Item2At 4 := by
+  have hlo : (2.7182818283 : ℝ) ^ 4 < Real.exp 1 ^ 4 :=
+    pow_lt_pow_left₀ Real.exp_one_gt_d9 (by norm_num) (by norm_num)
+  have hhi : Real.exp 1 ^ 4 < (2.7182818286 : ℝ) ^ 4 :=
+    pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos 1).le (by norm_num)
+  unfold ono75Item2At
+  rw [ono75Theta_four]
+  constructor <;> norm_num at hlo hhi ⊢ <;> linarith
+
+/-- SPECIAL CASE x = 5 of item (2) (proved). It does not prove `ono75_item2_theta_bounds`. -/
+theorem ono75_item2_case_five : ono75Item2At 5 := by
+  have hlo : (2.7182818283 : ℝ) ^ 5 < Real.exp 1 ^ 5 :=
+    pow_lt_pow_left₀ Real.exp_one_gt_d9 (by norm_num) (by norm_num)
+  have hhi : Real.exp 1 ^ 5 < (2.7182818286 : ℝ) ^ 5 :=
+    pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos 1).le (by norm_num)
+  unfold ono75Item2At
+  rw [ono75Theta_five]
+  constructor <;> norm_num at hlo hhi ⊢ <;> linarith
+
+/-- SPECIAL CASE x = 6 of item (2) (proved). It does not prove `ono75_item2_theta_bounds`. -/
+theorem ono75_item2_case_six : ono75Item2At 6 := by
+  have hlo : (2.7182818283 : ℝ) ^ 6 < Real.exp 1 ^ 6 :=
+    pow_lt_pow_left₀ Real.exp_one_gt_d9 (by norm_num) (by norm_num)
+  have hhi : Real.exp 1 ^ 6 < (2.7182818286 : ℝ) ^ 6 :=
+    pow_lt_pow_left₀ Real.exp_one_lt_d9 (Real.exp_pos 1).le (by norm_num)
+  unfold ono75Item2At
+  rw [ono75Theta_six]
   constructor <;> norm_num at hlo hhi ⊢ <;> linarith
 
 /-- Item (3), candidate (OPEN):

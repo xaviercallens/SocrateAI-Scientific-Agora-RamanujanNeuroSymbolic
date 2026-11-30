@@ -9,7 +9,7 @@
    "legibility": "clear",
    "kind": "mock_theta",
    "status": "VERIFIED_TO_N",
-   "note": "phi as on page 20 (with -1); without the -1 the two sides differ at q^0: the computation fixed the convention. Tenth-order type series on the left: identification from memory, not checked against the literature. Second reader: transcription and check unchanged (agree with the ink); only the identification in the note is corrected: the left side is the FIFTH-order phi_0(-q) (phi_0(q) = sum q^(n^2)(-q;q^2)_n), not a tenth-order series. From memory, not checked against the literature.",
+   "note": "phi as on page 20 (with -1); without the -1 the two sides differ at q^0: the computation fixed the convention. Identification (note corrected 2026-11-30; an earlier wording 'tenth-order type series' was wrong): the left side is the FIFTH order mock theta function phi_0 at -q, phi_0(q) = sum q^(n^2)(-q;q^2)_n, the definition used in the source cited in IDENTIFICATIONS.md section 4 ([HickersonMortenson2014], (4.12)); the tenth order functions are other series (phi = sum q^(n(n+1)/2)/(q;q^2)_(n+1), psi, X, chi, see page 9). Layer-0 check with qcheck: the left side as transcribed equals phi_0(-q) from that definition to 60 coefficients, and agrees with none of the four tenth order series (or their values at -q) beyond 5 coefficients. Second reader: transcription and check unchanged (agree with the ink); the identification as phi_0(-q) is the second reader's.",
    "agree_terms": 60,
    "second_reader": "corrected"
   },
@@ -19,7 +19,7 @@
    "legibility": "clear",
    "kind": "mock_theta",
    "status": "VERIFIED_TO_N",
-   "note": "psi as on page 20 (with -1). Second reader: transcription and check unchanged; identification added: the left side is -phi_1(-q), phi_1(q) = sum q^((n+1)^2)(-q;q^2)_n, fifth order. From memory, not checked against the literature.",
+   "note": "psi as on page 20 (with -1). Identification (note corrected 2026-11-30): the left side is -phi_1(-q), with the FIFTH order mock theta function phi_1(q) = sum q^((n+1)^2)(-q;q^2)_n as defined in the source cited in IDENTIFICATIONS.md section 4 ([HickersonMortenson2014], (4.17)); it is not a tenth order series. Layer-0 check with qcheck: the left side as transcribed equals -phi_1(-q) from that definition to 60 coefficients (and +phi_1(-q) fails at the first coefficient). Second reader: transcription and check unchanged; the identification as -phi_1(-q) is the second reader's.",
    "agree_terms": 60,
    "second_reader": "corrected"
   },

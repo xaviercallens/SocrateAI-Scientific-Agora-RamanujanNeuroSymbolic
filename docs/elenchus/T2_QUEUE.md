@@ -1070,7 +1070,7 @@ whether each is a slip in the letter, ideally against the published edition):
 | 70/71 | III (3) | divisor sum with the (1/2) d(n) term, as an equality | residual 0.35, 1.5, 7.8, 68 at n = 1, 1e2, 1e4, 1e6: an approximation, not an equality |
 | 73 | (7) | sinh in all three denominators | differs by 2.3e-10; with cosh((2k+1) pi) - cosh(pi) it agrees to 40 digits |
 | 73 | (8) | (pi/8) coth^2(5 pi/2) - 4689/11890 | equal in magnitude to 40 digits, opposite in sign |
-| 75 | (7) | nearest integer | false from n = 20 (already refuted in Lean) |
+| 75 | (7) | nearest integer | first numerical failure at n = 20; refuted in Lean with the witness n = 36 |
 
 Lean, page 75 (`Candidates/RamanujanOno75.lean`): candidates `ono75_item2_theta_bounds`,
 `ono75_item3_fifth_power_series`, `ono75_item4_lambert_square_three_terms` (weaker than the letter:

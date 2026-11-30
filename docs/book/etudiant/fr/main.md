@@ -51,6 +51,9 @@ Pour qu'un hommage soit digne de lui, il doit être exact. Chaque affirmation de
 | **[Conjecture]** | Idée heuristique, conjecturale ou débattue. |
 | **[Faux]** | Affirmation fausse telle qu'elle est écrite — y compris quand elle est de Ramanujan. |
 | **[Calculé]** | Nombre calculé pour ce livre, en entiers exacts ou à précision indiquée, par un script de ce dépôt. Un calcul fini est un indice, jamais une preuve. |
+| **[Interprétation]** | Lecture ou schéma proposé par l'auteur, étiqueté comme tel ; ce n'est ni un résultat ni une preuve. |
+| **[Établi]**, **[Plausible]**, **[Spéculation]** | Dans l'interlude sur le cerveau : résultat de la littérature scientifique avec ses limites ; raison de s'y attendre sans plus ; piste attrayante fondée sur une analogie. |
+| **[Ouvert]** | Dans le dernier interlude : question précise dont la réponse n'est pas établie dans ce dépôt. |
 
 Les références entre crochets, comme [HardyRamanujan1918], renvoient à `dualscale/refs/bib/dualscale.bib`.
 
@@ -65,6 +68,8 @@ Une règle de lecture : **une étiquette [Lean ✓] porte sur l'énoncé mathém
 ![De la lettre au théorème](figures/pipeline.svg)
 
 *Figure 2 — Le chemin que suit chaque formule de ce livre. La plupart des formules des lettres s'arrêtent encore à l'avant-dernière case : énoncées, testées, pas encore démontrées ici.*
+
+**Une chasse au trésor.** Après le chapitre 11, trois interludes changent de ton sans changer de règles : *La chasse au trésor du carnet perdu* raconte ce que l'expédition a trouvé, et ce qu'elle n'a pas trouvé ; *Comment un cerveau humain peut-il voir de telles formules ?* rassemble ce que les sciences du cerveau disent, et ne disent pas, de l'intuition mathématique ; le dernier regarde les coins encore blancs de la carte et ce qu'un enfant peut y faire. Ce sont des interludes, non des chapitres : le livre garde ses onze chapitres, et le lecteur pressé peut les sauter sans perdre le fil. Ils sont plus libres de ton, jamais de contenu : chaque affirmation y porte son étiquette, les lectures des manuscrits sont celles d'agents d'IA, et rien n'y dit que les neurosciences expliquent Ramanujan.
 
 Des encadrés « **Pour Alexis** » expliquent l'idée du chapitre à un lecteur de onze ans. Les étudiants plus âgés ont le droit de les lire aussi ; c'est souvent là qu'on voit si l'on a compris.
 
@@ -863,13 +868,674 @@ Classés du plus accessible au plus ambitieux. Chacun est un vrai problème ouve
 
 ---
 
+## Interlude — La chasse au trésor du carnet perdu
+
+> *Une carte sans légende, un coffre parfois vide, quelques pièces qui se révèlent fausses : c'est ainsi que l'on lit un carnet qu'un mort a laissé dans une bibliothèque.*
+
+Toute histoire de trésor commence par une carte. La nôtre commence par une liasse de feuilles volantes dans une bibliothèque de Cambridge, et elle se termine — elle ne se termine pas tout à fait — par un registre de 1514 lignes, une poignée de théorèmes vérifiés par une machine, et la liste des endroits où nous n'avons rien trouvé. Cet interlude raconte l'expédition comme elle s'est déroulée : ce que nous avons emporté, ce que nous avons déterré, ce qui s'est révélé être du plomb doré. Il est écrit comme un récit d'aventures, mais chaque affirmation y porte une étiquette, et les étiquettes sont les règles du jeu (elles sont expliquées dans l'Avant-propos : **[Lean ✓]**, **[Théorème]**, **[Physique]**, **[Conjecture]**, **[Faux]**, **[Calculé]**).
+
+Un avertissement, avant de quitter le port. Les pages ont été *lues* par des agents d'IA, deux lecteurs par page, et **aucun humain n'a lu ces transcriptions**. Quand nous écrivons « la page dit », il faut entendre « nos lecteurs ont vu ». Une carte au trésor recopiée par un copiste nerveux reste une carte, mais on ne parie pas sa vie sur un chiffre.
+
+> **Pour Alexis.** Un chasseur de trésors ne dit jamais « je l'ai trouvé » avant d'avoir creusé. Et quand le coffre est ouvert, il ne dit pas « c'est de l'or » avant d'avoir mordu la pièce. Ce chapitre a une règle : on creuse, puis on mord, et on écrit lequel des deux on a fait.
+
+### 1. La carte
+
+**Les feuilles.** Au printemps 1976, le mathématicien américain George Andrews, en visite à Cambridge, trouva dans la Wren Library de Trinity College une liasse de pages de la main de Ramanujan, au milieu des papiers de G. N. Watson. Elle était arrivée à Cambridge à partir des papiers de Robert Rankin, qui avait rassemblé des fragments de Ramanujan ; le détail du cheminement de la liasse varie légèrement selon les récits (l'article de Wikipédia sur le carnet et la présentation par Springer des volumes d'Andrews et Berndt s'accordent sur l'essentiel ; l'un des deux parle de 138 pages). On l'appelle le *carnet perdu*, bien que ce ne soit pas un carnet mais des feuilles volantes, écrites durant la dernière année de sa vie, après son retour en Inde (récit usuel, que nous n'avons pas confronté à une source primaire). La plupart de leur contenu concerne les $q$-séries et les *fonctions thêta factices* (*mock theta functions*). Les feuilles ont été publiées en fac-similé par Narosa en 1988 (*The Lost Notebook and Other Unpublished Papers*), et Andrews et Berndt leur ont depuis consacré un commentaire en plusieurs volumes.
+
+**Ce que nous avons relu.** Nous avons travaillé sur le fac-similé de Narosa, qui compte, dans notre numérotation, **133 pages**, parmi lesquelles des lettres, des feuilles volantes et quelques pages imprimées (les pages 91, 92 et 133 sont imprimées, non manuscrites). À côté, **huit pages de lettres** que Ramanujan envoya à Hardy. Chaque page a été lue par un lecteur IA, puis relue sur l'image par un second, et chaque énoncé testable a reçu un calcul exact.
+
+*(Voir la figure 31 plus haut.)*
+
+**La forme du territoire.** La carte est un registre, une ligne par énoncé, avec un statut :
+
+- **vérifié jusqu'à $N$** : les deux membres, tels que lus, développés en arithmétique rationnelle exacte, coïncident sur leurs 60 premiers coefficients ;
+- **désaccord** : ils diffèrent quelque part. Soit la lecture est fausse, soit la page l'est ;
+- **non vérifié** : l'énoncé n'est pas une identité de séries (une table, une définition, une intégrale, un griffonnage) ou n'a pas pu être lu assez bien.
+
+En chiffres : **1514 lignes — 812 vérifiées, 35 désaccords, 667 non vérifiées.** Dans 1413 lignes le second lecteur était d'accord avec le premier ; 68 ont été corrigées, 23 ajoutées, 10 contestées. Ces comptes viennent du résumé du registre généré par nos scripts (`LEDGER_SUMMARY`). Et première règle des chasseurs de trésors : *60 coefficients qui coïncident soutiennent une lecture et ne prouvent rien.* Deux séries différentes peuvent coïncider sur 60 termes.
+
+*(Voir la figure 32 plus haut.)*
+
+### 2. La besace : quatre outils et quatre moteurs
+
+Une expédition vit ou meurt de son équipement. La nôtre avait quatre outils.
+
+1. **Le registre en arithmétique exacte.** Chaque série est développée avec des entiers et des fractions, jamais avec des nombres flottants. Une identité vérifiée n'est pas « numériquement proche » : elle est égale, coefficient par coefficient, jusqu'à l'ordre testé.
+2. **Lean.** Quand un énoncé est fini et précis, nous demandons à un assistant de preuve de le confirmer. Le noyau de Lean est un douanier incorruptible : il ne lit pas l'encre, il lit l'énoncé que nous avons tapé, et il est d'accord ou non. **[Lean ✓]** s'attache toujours à l'énoncé exact, jamais à ce qu'il suggère.
+3. **Le second lecteur.** Chaque désaccord a été relu sur l'image par un second lecteur IA, qui a parfois corrigé le premier (68 fois) et parfois l'a contesté (10 fois).
+4. **La littérature.** Chaque fois que possible, un résultat a été comparé à la source publiée qui l'énonce. Dans le vocabulaire de nos fichiers : *apparié* (nous avons lu la formule dans la source et comparé), *attribué* (nous avons trouvé une source sur le sujet exact mais n'avons pas comparé la formule), *de mémoire seulement*.
+
+Et la carte vient avec une légende : *quatre moteurs* qui expliquent, à eux seuls, la plupart des pages (c'est le chapitre unificateur de `MATHEMATICS`).
+
+- **Le produit triple de Jacobi** — une série thêta égale un produit. C'est le moteur derrière $\varphi$, $\psi$, $f(a,b)$ et le théorème des nombres pentagonaux.
+- **Le produit quintuple** — une seconde formule de produit, de degré cinq, qui alimente les identités de niveau 5.
+- **La transformation de Heine et les paires de Bailey** — elles échangent une série à paramètre contre une autre ; c'est là que sont placées les familles de « transformations à deux et trois paramètres » des pages 1 à 16 et 30 à 42 (par attribution : aucune entrée n'a été dérivée ici de ces outils).
+- **La transformation modulaire — et ce qui échoue.** Un quotient d'êta se transforme joliment sous $\tau\mapsto -1/\tau$. Une fonction thêta factice, non : elle est presque modulaire, et l'écart est précisément ce qui la rend intéressante.
+
+*(Voir la figure 33 plus haut.)*
+
+### 3. Les trésors : dix coffres
+
+Nous avons ouvert les coffres dans l'ordre des pages. Pour chacun : l'indice sur la page, la clé (comment nous avons vérifié), ce qu'il y avait dedans, et, s'il y en a un, le piège.
+
+#### Coffre 1 — La page du crank (page 58)
+
+**L'indice.** La page 58 développe le produit $\prod_{k\ge1}\frac{1-q^k}{(1-xq^k)(1-q^k/x)}$ jusqu'à $q^{21}$. Le coefficient de chaque $q^n$ est un polynôme symétrique en $x$, et Ramanujan l'écrit comme un *produit de petits facteurs* en les quantités $a_k = x^k+x^{-k}$. Personne n'avait encore défini le *crank* d'une partition : cela viendra en 1988 (Andrews et Garvan, *Bulletin of the AMS*), après une idée de Dyson en 1944 (*Eureka*). La page contient la série génératrice d'un objet qui n'existait pas encore.
+
+**La clé.** En Lean, un polynôme symétrique est une liste d'entiers, et le produit suit la règle $a_ia_j = a_{i+j}+a_{|i-j|}$.
+
+**Dedans.** Les théorèmes `crank_1`, …, `crank_21` disent que le coefficient calculé à partir de la définition égale le produit écrit sur la page. Deux recoupements ancrent la définition : en $x=1$ les coefficients sont les nombres $p(n)$ (`crank_at_one`), et ils satisfont la récurrence de la dérivée logarithmique (`crank_logDeriv`, pour $n\le21$). **[Lean ✓]** (énoncés finis).
+
+**Le piège.** Pour $n=21$, la page, telle qu'encrée, est fausse : `crank_21_inked_false`. Sur un agrandissement, le cinquième facteur est encré $(a_5+a_4+a_2+a_1+1)$, sans $a_3$. Avec $a_3$ rétabli, l'identité est exacte. Un lapsus de plume, ou une ligne serrée contre le bord inférieur de la page ? Les deux sont possibles ; le théorème Lean dit seulement que la ligne telle qu'encrée n'est pas le coefficient (les termes constants valent 44 et 48). **[Faux]** pour la ligne telle qu'encrée.
+
+> **Pour Alexis.** Imagine qu'une carte au trésor contienne une erreur d'un caillou : « dix pas depuis le chêne » aurait dû être « onze ». La carte reste merveilleuse. Le trésor est toujours là, un pas plus loin. Et la machine peut dire exactement quel pas était faux.
+
+*(Voir la figure 15 plus haut.)*
+
+#### Coffre 2 — Les tables de la page 61 : les nombres barrés
+
+**L'indice.** La page 61 contient neuf listes d'entiers $n$ : les valeurs pour lesquelles le coefficient $\lambda_n$ de la série du crank vaut $0$, $1$, $-1$, … modulo un petit polynôme. Ramanujan les a écrites sans commentaire. Ce sont des brouillons de neuf des dix tables étudiées par Berndt, Chan, Chan et Liaw (2005).
+
+**La clé.** Nous avons calculé $\lambda_n$ exactement jusqu'à $n=320$ et comparé (l'étude publiée allait jusqu'à $n=500$). Les listes de la page portent les conditions modulo $a_2$ et modulo $a_1-1$.
+
+**Dedans.** Les effectifs des listes coïncident avec les effectifs publiés (47, 27, 27, etc.), avec trois exceptions qui font tout l'intérêt. D'abord, dans la liste des $n$ tels que $\lambda_n=-1$, **le nombre 214 manque** (190 est suivi directement de 222), et l'étude publiée note la même omission. **[Calculé]**
+
+**Le cadeau.** Dans deux des listes, Ramanujan avait écrit des nombres puis les avait barrés : 115, 123, 139, 155 dans l'une, 17 et 23 dans l'autre. Le calcul complet montre que **les nombres barrés étaient corrects** : ils appartiennent aux listes. Ramanujan a écrit un énoncé vrai, a douté, et l'a rayé. Nous ne savons pas pourquoi. **[Calculé]** (une constatation sur l'encre, non sur sa pensée).
+
+#### Coffre 3 — La table de la fraction continue : deux cases fausses sur deux cents
+
+**L'indice.** La page 49 tabule les coefficients $u_n$ et $v_n$, pour $n=1$ à $100$, de la fraction continue de Rogers–Ramanujan et de son inverse. Ce sont des nombres qui croissent en alternant de signe, et la table en compte deux cents.
+
+**La clé.** Les coefficients sont ceux de produits infinis ; en Lean, `rrU_table` et `rrV_table` les donnent tous pour $n\le100$ (la troncature du produit est démontrée exacte).
+
+**Dedans.** Toutes les cases sont correctes sauf deux. L'encre porte $u_{98}=-59$ là où le coefficient exact est $-58$ (une boucle fermée à hampe droite : pas un chiffre surchargé, disent nos lecteurs), et $v_{94}=-123$ là où le coefficient est $-137$. Les théorèmes `rrU_inked_iff` et `rrV_inked_iff` disent que $u_{98}$ et $v_{94}$ sont les *seules* cases de la table où la valeur encrée diffère de la vraie. Ces deux cases corrigées, les 60 coefficients testés coïncident. **[Lean ✓]** (fini ; portant sur la lecture des cases).
+
+**Le piège.** Un lecteur qui voudrait croire que Ramanujan ne se trompait jamais serait tenté de « relire » 59 comme 58. Notre second lecteur a refusé : l'encre ne le permet pas. Une lecture choisie parce qu'elle fait coïncider le calcul n'est pas une preuve pour le glyphe.
+
+> **Pour Alexis.** Deux erreurs sur deux cents nombres, calculés au crayon, sans calculatrice. Si tu faisais deux erreurs sur deux cents multiplications, ton professeur serait stupéfait.
+
+#### Coffre 4 — Les deux identités qui ont donné son nom à la fraction
+
+**L'indice.** La fraction continue des pages 46 à 50 est construite à partir des deux fonctions de Rogers–Ramanujan
+$$G(q)=\sum_{n\ge0}\frac{q^{n^2}}{(q;q)_n},\qquad H(q)=\sum_{n\ge0}\frac{q^{n^2+n}}{(q;q)_n}.$$
+Leur quotient, avec le facteur $q^{1/5}$, est la fraction continue. Les identités $G(q)=1/(q,q^4;q^5)_\infty$ et $H(q)=1/(q^2,q^3;q^5)_\infty$ sont la clé de voûte : les entrées $B$ et $C$ de la page 20 deviennent $f(-q^5)G$ et $f(-q^5)H$.
+
+**La clé.** Une preuve. L'Annexe G démontre la première identité à la main ; le dépôt démontre les deux en Lean.
+
+**Dedans.** **[Lean ✓]** `rogers_ramanujan_one` et `rogers_ramanujan_two`, dans l'anneau des séries formelles sur $\mathbb Z$, sans `sorry`, sans axiome ajouté (fichier `Elenchus/LostNotebook/RogersRamanujan.lean`, environ 1700 lignes, Mathlib seul). La route est l'autre route classique, par une identité finie entre polynômes (le théorème $q$-binomial `qb_thm`, l'identité de Schur sous la forme d'Andrews `L0_eq_Fa`, `L1_eq_Fa`, un produit triple de Jacobi fini `jtp_fin`), puis un passage à la limite coefficient par coefficient. Le même fichier dénombre : le nombre de partitions de $N$ en parts $\equiv\pm1\pmod5$ égale $\sum_k$ (partitions de $N-k^2$ en parts $\le k$) (`card_mod5_eq_sum_card_le`).
+
+**Ce que le coffre ne contient pas.** La forme combinatoire « parts différant d'au moins 2 » n'est pas démontrée en Lean ; la forme analytique pour $|q|<1$ non plus. Et les trois modules de cette édition ne sont pas importés par le fichier principal de la bibliothèque, si bien que l'intégration continue ne les compile pas. Ils ont été compilés à la main.
+
+*(Voir la figure 27 plus haut.)*
+
+#### Coffre 5 — Les fonctions thêta factices d'ordre 5 (pages 19 à 23)
+
+**L'indice.** La page 19 énonce des relations comme
+$$\sum_{n\ge0}\frac{q^{n^2}}{(-q;q)_n}=\frac{\sum_{m\in\mathbb Z}(-1)^mq^{5m^2}}{(q,q^4;q^5)_\infty}-2\Phi(q^2),\qquad \Phi(q)=-1+\sum_{n\ge0}\frac{q^{5n^2}}{(q;q^5)_{n+1}(q^4;q^5)_n}.$$
+Elles relient une série « factice » à un quotient de fonctions thêta et à une seconde série $\Phi$ de la même famille.
+
+**La clé.** Développement exact à 60 termes (**[Calculé]**) ; comparaison avec l'équation (0.1) de l'article de Hickerson et Mortenson de 2014, où le même énoncé figure ; et, en Lean, égalité des 60 premiers coefficients (`p019_05_mod_q60`, `p019_06_mod_q60`, `p019_03_mod_q60`, `p019_04_mod_q60`, `p060_03_id_mod_q60`).
+
+**Dedans.** La page énonce ce qui est devenu les *conjectures des fonctions thêta factices*, démontrées par Hickerson (*Inventiones Mathematicae*, 1988), et par une autre méthode par Folsom (2008). Les énoncés avaient aussi été montrés équivalents entre eux par Andrews et Garvan (1989). **[Théorème]** (publié). En Lean, seulement les 60 premiers coefficients : **[Lean ✓]** *(60 termes, pas l'identité)*.
+
+**Le piège.** Dans cette famille, le symbole $\phi$ désigne *des fonctions différentes selon les pages* : $\phi_6$ page 13, $\phi_{10}$ page 9, $1+\Phi$ page 18, $\Phi$ page 20 (les indices et les majuscules sont de nous, non de la page). Un lecteur qui l'oublie démontre des théorèmes faux avec des symboles vrais.
+
+#### Coffre 6 — La dernière lettre : ordre 3, ordre 7 et la loi de croissance
+
+**L'indice.** Dans la dernière lettre, Ramanujan définit des fonctions comme $f(q)=1+\frac{q}{(1+q)^2}+\frac{q^4}{(1+q)^2(1+q^2)^2}+\cdots$ et affirme que le coefficient de $q^n$ dans $f(q)$ est, à une exponentielle plus petite près,
+$$(-1)^{n-1}\frac{e^{\pi\sqrt{n/6-1/144}}}{2\sqrt{n-1/24}}.$$
+Il ajoute des relations comme $2\phi(-q)-f(q)=f(q)+4\psi(-q)=$ un quotient de fonctions thêta.
+
+**La clé.** Développement exact des deux membres des relations à 60 termes (`p130-08`, `p130-09`) ; coefficients exacts comparés à la formule (`p130-02`) ; en Lean, `mock3_f_plus_4psi_neg_eq_eta_16`, `mock3_2phi_neg_minus_f_eq_eta_16`, `mock5_chi0_eq_2F0_sub_phi0_neg_16`, `mock6_phi_psi_rho_sigma_exact_16`, `mock7_F0_F1_F2_exact_16` (16 premiers coefficients).
+
+**Dedans.** Les deux membres des relations coïncident à 60 termes. Les coefficients et la formule : $-18520$ contre $-18532{,}89$ pour $n=100$, et $-2660008$ contre $-2660175{,}04$ pour $n=200$ **[Calculé]**. Une formule exacte précise, de type Rademacher, a été démontrée par Bringmann et Ono (*Inventiones*, 2006), après que Zwegers (thèse, Utrecht, 2002) a montré ce que sont ces fonctions : des morceaux de formes modulaires non holomorphes, « complétées » par une correction. **[Théorème]** (publié).
+
+*(Voir la figure 28 plus haut.)*
+
+> **Pour Alexis.** Dans sa dernière lettre, Ramanujan disait avoir trouvé une nouvelle sorte de fonctions, et il en donnait des exemples sans preuve de ce qu'elles étaient. Personne n'a su dire précisément ce qu'elles sont avant la thèse de Zwegers en 2002 : un indice peut attendre plus de quatre-vingts ans sa clé.
+
+#### Coffre 7 — Les coefficients de $1/E_6$ (page 104)
+
+**L'indice.** Avec $E_6=1-504\sum\sigma_5(n)q^n$, Ramanujan étudie $\sum p_nq^n=1/E_6$ et, page 104, tabule treize valeurs, de $p_0=1$, $p_1=504$, $p_2=270648$ jusqu'à
+$$p_{12}=524663917940510191509934144603104.$$
+
+**La clé.** Une récurrence, $p_n=504\sum_{k=1}^n\sigma_5(k)p_{n-k}$, et une évaluation exacte.
+
+**Dedans.** **[Lean ✓]** `e6InvCoeff_recurrence`, `e6InvCoeff_table`, `e6InvCoeff_twelve` (énoncés finis). Les treize valeurs telles que lues sont les coefficients exacts ; deux groupes de chiffres pâles ont été lus avec les valeurs calculées sous les yeux, ce qui affaiblit la preuve sur l'encre à cet endroit, non le théorème Lean sur les nombres. En dessous, il additionne six termes d'une série d'exponentielles et obtient $p_{12}$ exactement : un test numérique de six termes, non une vérification de la série. Qu'une telle série soit exacte pour les coefficients de $1/E_6$ est un théorème publié (Hardy et Ramanujan, *Proc. London Math. Soc.*, 1918 ; les formules du carnet perdu de cette famille sont traitées par Berndt, Bialek et Yee, 2002), que nos fichiers citent sans l'avoir ouvert.
+
+#### Coffre 8 — La lettre sur les puissances quatrièmes : une identité et un nombre
+
+**L'indice.** Les pages 93 à 96 proposent de remplacer $1+2x+2x^{16}+2x^{81}+\cdots$ (sommes de puissances quatrièmes) par une série bâtie sur la forme $\mu^2+\mu\nu+\nu^2$. La ligne clé est
+$$\mu^4+\nu^4+(\mu+\nu)^4=2\bigl(\mu^2+\mu\nu+\nu^2\bigr)^2.$$
+Teste-la en $\mu=\nu=1$ : $1+1+16=18=2\cdot9$.
+
+**La clé.** L'identité est démontrée dans tout anneau commutatif, et une recherche finie est remplacée par un argument.
+
+**Dedans.** **[Lean ✓]** `fourth_powers_identity` ; et `seventyNine_not_sum_18_fourth_powers` : 79 n'est pas somme de 18 puissances quatrièmes d'entiers naturels (et `seventyEight_not_sum_le_17_fourth_powers` : 78 n'est pas somme de 17). Comme $79=4\cdot2^4+15\cdot1^4$ est somme de 19, c'est un petit coin serré du problème de Waring. La réduction aux valeurs 0, 1, 2 est démontrée, non supposée.
+
+**Le piège.** La page énonce ensuite des termes asymptotiques $T_1,\dots,T_{12}$. Les termes $T_2$ à $T_6$ passent un test numérique ; $T_{12}$, tel que lu, non (la page porte $(13/48)^{s/2}$ et $\tan^{-1}(2/3)$ là où le calcul donne $(5/24)^{s/2}$ et $\tan^{-1}(1/3)$). Lapsus, mauvaise lecture, ou ligne barrée ? Question ouverte.
+
+#### Coffre 9 — Les tables de résidus (pages 87 à 89) et les congruences
+
+**L'indice.** Trois pages d'une table à cinq colonnes : $p(n)$ modulo 2, 3, 5, 7, 11, pour $n$ jusqu'à 200, avec des décomptes. Dans les colonnes de 5, 7 et 11, les entrées en $n=5k+4$, $7k+5$, $11k+6$ valent toujours 0 : les congruences de Ramanujan.
+
+**La clé.** Chaque case lisible de la transcription a été comparée à la valeur exacte de $p(n)$ ; Lean la vérifie.
+
+**Dedans.** **[Lean ✓]** `page87_cells`, `page88_cells`, `page89_cells`, `lostNotebook_partition_residues_card` : les 506 cases lisibles sont des résidus vrais. Aussi `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250` : les trois congruences jusqu'à l'indice 250. Pour tout $n$ : `ramanujan_mod5_of_euler_jacobi`, **conditionnel** à deux hypothèses (la forme produit de la série des partitions et l'identité du cube de Jacobi) non démontrées en Lean. La preuve inconditionnelle est classique et donnée à la main dans l'Annexe G.3.
+
+**Ce qui n'est pas dans le coffre.** La page 89 n'a que 27 cases lisibles sur 250 ; la colonne de la page 88 a d'abord été transcrite avec la table calculée sous les yeux. Lean vérifie que chaque résidu listé *est* le vrai, non que le manuscrit le *montre*.
+
+*(Voir la figure 14 plus haut.)*
+
+#### Coffre 10 — Les fausses pièces : les lettres
+
+**L'indice.** Les huit pages de lettres contiennent des identités et des énoncés asymptotiques.
+
+**La clé.** Évaluation numérique à haute précision (30 à 50 chiffres), puis, quand c'est possible, un énoncé en Lean.
+
+**Dedans.** Les items marqués « illisibles » dans la première édition étaient lisibles : les erreurs étaient les nôtres (un signe factoriel lu comme un chiffre, un 2 lu comme un 3). Page 75, item (4), le coefficient dominant est $2$ et non $3$, donc la formule de Ramanujan est correcte. L'item (2) se lit $\theta=\tfrac13+\tfrac4{135(x+k)}$ avec $k$ compris entre $\tfrac8{45}$ et $\tfrac2{21}$ : pour chaque entier $x$ de 1 à 1000, le $k(x)$ calculé est strictement entre les deux, et Lean démontre les six premiers cas (`ono75_item2_case_one` à `ono75_item2_case_six`). **[Lean ✓]** (cas particuliers)
+
+**Les fausses pièces.** Quatre items sont lisibles et faux tels qu'écrits : page 73 item (7) (un $\sinh$ là où un $\cosh$ donne l'égalité à 40 chiffres) ; page 73 item (8) (le membre de droite a le mauvais signe : `ramanujan73_item8_literal_false`) ; page 70/71 item III (3) (une approximation écrite comme une égalité) ; page 75 item (7) (un entier le plus proche : `ono75_item7_nearest_integer_literal_false`). **[Faux]** tels qu'écrits, et consignés tels qu'écrits : personne ne doit les corriger en silence. C'est tout le sens de la chasse.
+
+### 4. Ce que dit la carte entière
+
+Quand tous les indices sont posés côte à côte, une forme apparaît. C'est le travail du chapitre unificateur : **chaque famille présente dans le registre est placée dans un seul cadre avec une seule notation**, et les familles se rangent sous les quatre moteurs de la section 2 — fonctions thêta et quotients d'êta ; identités de Rogers–Ramanujan et leur fraction continue ; fonctions thêta partielles et fausses ; fonctions thêta factices par ordre (3, 5, 6, 7, 10) ; rang et crank ; séries d'Eisenstein et coefficients de $1/E_4$, $1/E_6$ ; séries de Lambert ; asymptotiques et méthode du cercle. Un script de 40 tests de cohérence, chacun combinant des énoncés d'au moins deux pages, donne 40 PASS et 0 FAIL (et 4 contrôles négatifs, tous rejetés). **[Calculé]** Ces tests soutiennent aussi, indépendamment, quatre des lapsus ($u_{98}$, $v_{94}$, le $a_3$ de la page 58, les dénominateurs de la page 53). Le mot « complet » n'a ici qu'un sens : chaque famille est placée. Il ne signifie pas que quoi que ce soit soit démontré.
+
+Ce qui est venu ensuite en mathématiques (c'est **[Théorème]**, publié) :
+
+- *Fonctions thêta factices.* Zwegers a montré, en 2002, qu'elles deviennent des formes modulaires analytiques réelles de poids $1/2$ une fois ajoutée une complétion non holomorphe ; Zagier (2009) leur a donné un nom, les *formes de Maass harmoniques* ; Bringmann et Ono ont utilisé la théorie pour des formules exactes.
+- *Rang et crank.* Dyson demandait en 1944 une statistique qui expliquerait la congruence modulo 11 comme le rang explique celles modulo 5 et 7 ; Andrews et Garvan l'ont trouvée en 1988. Les tables des pages 58 à 61 concernent la série génératrice de cette statistique, écrites des décennies plus tôt. Ramanujan lui attachait-il un sens combinatoire ? Les pages ne le disent pas. **[Conjecture]**
+- *Hardy–Ramanujan–Rademacher.* La série du carnet perdu pour les coefficients de $1/E_6$ est de la même famille que la formule exacte pour $p(n)$.
+
+Ce que cela signifie pour la physique (énoncé à son vrai niveau ; c'est **[Physique]**, classe « mathématiques que les physiciens utilisent », non des découvertes sur la nature) :
+
+- **Compter des états.** La formule de Cardy pour le nombre d'états d'une théorie conforme bidimensionnelle a, à charge centrale $c=1$, exactement l'exposant de la formule de Hardy–Ramanujan pour $p(n)$. En Lean, c'est de l'algèbre : `cardy_c1_eq_hardy_ramanujan`. **[Lean ✓]** C'est un énoncé sur un exposant, pas sur les trous noirs.
+- **Trous noirs quantiques.** Dans certaines théories des cordes à supersymétrie $N=4$, les dégénérescences indexées des trous noirs quart-BPS sont des coefficients de Fourier de formes de Jacobi factices : c'est le résultat de Dabholkar, Murthy et Zagier (2012). **[Physique]** (dérivé dans la théorie des cordes, mathématiquement contrôlé). **Ce ne sont pas les séries de Ramanujan** : pour un indice premier, elles sont construites à partir des nombres de classes de Hurwitz–Kronecker. Les fonctions mêmes de Ramanujan apparaissent dans une famille voisine de poids 1, qui n'est pas le décompte des trous noirs : là, $\mathcal Q_{30}$ et $\mathcal Q_{42}$ sont dites « essentiellement égales » aux fonctions d'ordre 5 et d'ordre 7 de la lettre à Hardy. La correspondance avec nos lectures du registre n'a pas été calculée. **[Interprétation]**
+- **Moonshine.** En 2010, Eguchi, Ooguri et Tachikawa ont observé que les coefficients du genre elliptique d'une surface K3 sont des dimensions de représentations du groupe de Mathieu $M_{24}$ ; Gannon a démontré que ce sont des caractères de véritables $M_{24}$-modules (prépublication arXiv, 2012). Cette fonction n'est pas sur les pages de Ramanujan. Dans l'extension *ombrale*, certaines de ses fonctions (ordre 3, ordre 10) sont *proposées* comme apparaissant pour d'autres éléments du groupe. **[Conjecture]** (la preuve d'existence ultérieure n'est pas dans notre bibliographie).
+- **Hexagones durs.** Baxter a résolu en 1980 un gaz sur réseau avec les fonctions de Rogers–Ramanujan ; l'activité critique est $(11+5\sqrt5)/2$. **[Physique]** (solution exacte).
+
+**Ce que nous ne disons pas.** Que Ramanujan ait anticipé quoi que ce soit en physique : les pages ne contiennent que des mathématiques ; il étudiait les $q$-séries pour elles-mêmes. Que les états des trous noirs astrophysiques aient été comptés : ils ne l'ont pas été. Que la théorie des cordes soit confirmée expérimentalement : elle ne l'est pas. Ni que les théorèmes Lean disent quoi que ce soit des hypothèses physiques qui donnent un sens à leurs équations : ils certifient de l'arithmétique et de l'algèbre.
+
+### 5. Le registre de l'expédition
+
+**Ce que nous avons trouvé.**
+
+| | |
+|---|---|
+| Pages relues | 133 sur 133, et 8 pages de lettres |
+| Lignes du registre | 1514 : 812 vérifiées jusqu'à $N$, 35 désaccords, 667 non vérifiées |
+| Sur les 35 désaccords | 26 jugés lapsus de la page elle-même, 9 laissés ouverts |
+| Second lecteur (1514 lignes) | 1413 d'accord, 68 corrigées, 23 ajoutées, 10 contestées |
+| Par type d'énoncé ($q$-séries) | 497 vérifiées, 20 désaccords, 102 non vérifiées |
+| Suites comparées à l'OEIS | 29 correspondances sur 76 recherches |
+| Lean | crank jusqu'à $n=21$ ; les 200 cases de $u_n,v_n$ ; $1/E_6$ jusqu'à $n=12$ ; $79$ et $78$ ; 506 résidus ; Rogers–Ramanujan (séries formelles) |
+
+**Ce que nous n'avons pas trouvé.**
+
+- Un lecteur humain de nos transcriptions : aucun.
+- Une identité du carnet perdu démontrée en Lean sous sa forme complète, telle qu'écrite sur sa page.
+- La congruence $p(5n+4)\equiv0\pmod5$ de façon inconditionnelle en Lean ; les congruences modulo 7 et 11 pour tout $n$.
+- Les tables des pages 65 à 68, 72, 73, 83, 84 et 86 : entiers avec multiplicités, griffonnages. Probablement du brouillon sur le crank, non testé.
+- Une relation d'ordre sept dans les pages 1 à 88 : si la série inachevée de la page 19 allait vers les fonctions d'ordre sept de la lettre, comme la page 20 va vers l'ordre cinq, les pages ne le montrent pas.
+- Une preuve que les 667 lignes non vérifiées sont justes ou fausses.
+- Quoi que ce soit de nouveau. Un lapsus « dont nous ne savons pas qu'il ait été noté » signifie seulement que nous n'avons pas pu ouvrir les commentaires (la plupart des volumes d'Andrews et Berndt n'étaient pas accessibles).
+
+> **Pour Alexis.** Dans une chasse au trésor, la liste « ce que nous n'avons pas trouvé » compte autant que la liste « ce que nous avons trouvé ». Elle dit aux prochains explorateurs où creuser. Peut-être seras-tu l'un d'eux.
+
+### 6. Exercices pour l'explorateur
+
+1. **(Page 58, à la main.)** Développe $\prod_{k\ge1}\frac{1-q^k}{(1-xq^k)(1-q^k/x)}$ jusqu'à $q^3$ et écris chaque coefficient dans les $a_k=x^k+x^{-k}$, avec $a_ia_j=a_{i+j}+a_{|i-j|}$. Vérifie qu'en $x=1$ tu trouves $p(1),p(2),p(3)=1,2,3$.
+2. **(Les nombres barrés.)** Par ordinateur, calcule $\lambda_n$ pour $n\le 320$ et liste les $n$ tels que $\lambda_n\equiv-1\pmod{a_2}$ (prends $a_2=x^2+x^{-2}$ et réduis). Trouve celui qui manque à la page 61 entre 190 et 222.
+3. **(Deux cases.)** Calcule $u_{98}$ avec un programme et tranche entre $-58$ et $-59$. Pourquoi ne peux-tu pas « corriger » la page en choisissant la lecture qui convient ?
+4. **(Puissances quatrièmes.)** Démontre $\mu^4+\nu^4+(\mu+\nu)^4=2(\mu^2+\mu\nu+\nu^2)^2$ en développant. Puis montre *à la main* que 79 demande au moins 19 puissances quatrièmes : pourquoi seuls $0,1,2$ peuvent apparaître, et combien de quatre faut-il ?
+5. **(Les tables de résidus.)** Reconstruis les premières lignes de la table des pages 87–89 avec la récurrence pentagonale $p(n)=p(n-1)+p(n-2)-p(n-5)-\cdots$ (Exercice G.5.3), et vérifie les colonnes nulles en $5k+4$, $7k+5$, $11k+6$.
+6. **(Deux visages du même symbole.)** Aux pages 9, 13, 18, 20 et 130, la lettre $\phi$ désigne des fonctions différentes. Écris pour chaque page les quatre premiers termes de la série nommée $\phi$, et montre que deux quelconques d'entre elles sont différentes.
+7. **(Une loi de croissance.)** Pour $f(q)$ de la dernière lettre, calcule les 50 premiers coefficients et compare $|a_n|$ à $\frac{e^{\pi\sqrt{n/6-1/144}}}{2\sqrt{n-1/24}}$. Quelle est l'erreur relative en $n=50$ ?
+8. **(Pour les braves, ouvert.)** La page 19 s'arrête au milieu d'une série $F(q^{1/7})$. Peux-tu l'achever ? Mène-t-elle aux fonctions d'ordre sept ? C'est une question sur le manuscrit, non un théorème connu. **[Conjecture]**
+
+> **Pour Alexis.** Une carte n'est pas faite pour être admirée. Elle est faite pour qu'on marche dessus. Prends l'exercice qui te paraît le plus facile et fais-le au crayon. Si tu y trouves une erreur, c'est ainsi que commencent les vraies chasses au trésor.
+
+---
+
+## Interlude — Comment un cerveau humain peut-il voir de telles formules ?
+
+> *Avant de creuser, le chasseur de trésors pose une autre question que le mathématicien. Le mathématicien demande : « La formule est-elle vraie ? » Le chasseur demande : « Qui a dessiné cette carte, et comment savait-il où regarder ? »*
+
+Tout au long de ce livre, nous avons suivi une piste de formules laissées par Ramanujan : sur une ardoise, dans des carnets, dans des lettres, sur les feuilles volantes que nous avons appelées le Carnet perdu. Nous les avons vérifiées, en Lean quand nous le pouvions, en nombres exacts quand nous ne le pouvions pas ; nous avons vu que la plupart sont vraies, quelques-unes fausses, et que quelques-unes sont encore des coffres fermés. Une dernière question demeure, celle que pose d'abord un enfant : *comment savait-il où creuser ?*
+
+Cet intermède n'y répond pas. Personne ne le peut. Il rassemble ce que les sciences du cerveau et de l'esprit disent réellement de l'intuition mathématique en général, dit sans détour ce qui est solide et ce qui est conjecture, puis dessine une carte, clairement étiquetée comme hypothèse, de la façon dont une proposition à la Ramanujan pourrait naître. Une carte n'est pas le territoire. Chaque énoncé porte une étiquette.
+
+### Les étiquettes de cet intermède
+
+| Étiquette | Sens |
+|---|---|
+| **[Établi]** | Rapporté par une étude évaluée par les pairs ou par une mesure standard, et vérifié dans la source publiée pour ce livre. Vrai pour les personnes étudiées, en moyenne, dans les conditions de l'étude. |
+| **[Plausible]** | Compatible avec plusieurs études, mais contesté, indirect, ou fondé sur de petits échantillons. Raisonnable à croire, imprudent d'en dépendre. |
+| **[Spéculation]** | Une supposition qui s'accorde avec les faits et que personne n'a testée. Elle est là parce qu'une chasse au trésor a besoin d'hypothèses, jamais parce qu'elle serait connue. |
+| **[Interprétation]** | La synthèse personnelle de l'auteur, mise en récit. C'est une hypothèse, pas un résultat ; nous disons ce qui pourrait la tester. |
+
+Ces étiquettes s'ajoutent à celles du livre ([Lean ✓], [Théorème], [Physique], [Conjecture], [Faux], [Calculé]). Trois règles valent pour tout l'intermède. Premièrement, **aucune étude de neurosciences n'a jamais examiné le cerveau de Ramanujan**, et aucune ne le peut : il est mort en 1920. Deuxièmement, nous ne posons **aucun diagnostic médical ou psychologique sur personne, vivant ou mort**. Troisièmement, les lectures des manuscrits qui fondent les chapitres précédents ont été faites par des agents d'IA, et un accord numérique fini est un indice, pas une preuve.
+
+---
+
+### 1. L'indice du premier coffre : ce que Ramanujan a dit de lui-même
+
+Commençons là où commence le chasseur, par les témoignages, en prenant garde à celui qui parle.
+
+**Ce qui est documenté.** Ramanujan est né en 1887 dans le sud de l'Inde. Vers quinze ans, il emprunta à la bibliothèque d'un collège un gros recueil de G. S. Carr, le *Synopsis of Elementary Results in Pure and Applied Mathematics*, publié en 1886. Bruce Berndt, qui a passé des décennies à éditer les carnets, le décrit comme un livre de formules aux démonstrations très brèves et sommaires, environ 4 865 formules au total, et note qu'il ne contient rien sur les fonctions d'une variable complexe ni sur les fonctions elliptiques. Les travaux ultérieurs de Ramanujan sur les fonctions elliptiques et modulaires sont pourtant profonds. [Établi, d'après la préface de Berndt aux *Ramanujan's Notebooks, Part I* et les biographies usuelles.] Relisons cela en chasseur de trésors : sa première carte était une *liste de résultats*, non un cours de démonstrations. Il a appris les mathématiques comme on apprend une côte : en la longeant à pied.
+
+**Ce que lui et d'autres ont rapporté.** La tradition biographique, dont *The Man Who Knew Infinity* (1991) de Robert Kanigel est la source moderne principale, rapporte que Ramanujan attribuait ses intuitions à sa déesse familiale Namagiri ; que sa mère avait rêvé de la déesse ; et qu'il a décrit un rêve où une main écrivait des intégrales elliptiques sur un écran rouge, qu'il notait au réveil. Le papier coûtant cher, on pense qu'il travaillait beaucoup sur une ardoise et ne recopiait que les résultats dans ses carnets. Berndt pensait que Ramanujan pouvait démontrer la plupart de ses résultats mais n'en consignait pas les preuves. [Établi : il a tenu de tels propos et les biographes les rapportent ; que Ramanujan pût prouver la plupart de ses résultats est un jugement de Berndt, non une mesure.] Nous lisons ces récits par des sources secondaires, sans avoir le texte de Kanigel sous les yeux pour la formulation exacte ; nous n'en citons donc aucune phrase.
+
+**Ce que Hardy a rapporté.** G. H. Hardy, qui l'a fait venir à Cambridge en 1914, a écrit à propos de la première lettre que les formules « m'ont complètement vaincu ; je n'avais jamais rien vu qui leur ressemble le moins du monde », et qu'elles « doivent être vraies, car, si elles ne l'étaient pas, personne n'aurait l'imagination de les inventer » (tel que cité par Kanigel ; traduction de l'anglais par nous). Sur sa formation, Hardy a écrit : « Les limites de son savoir étaient aussi stupéfiantes que sa profondeur. » Et Hardy était clair : l'intuition n'est pas l'infaillibilité. En théorie analytique des nombres, disait-il, une grande partie de ce que Ramanujan imaginait était faux. [Établi comme jugements rapportés de Hardy ; le livre de Hardy *Ramanujan: Twelve Lectures* (1940) discute longuement les endroits où Ramanujan s'est égaré.]
+
+**Ce que cela montre et ne montre pas.** Le récit qu'un homme fait de l'origine d'une idée renseigne sur *ce qu'il a ressenti*, filtré par sa culture et sa foi. La dévotion de Ramanujan était sincère ; il disait, rapporte-t-on, qu'une équation n'avait pour lui aucun sens si elle n'exprimait pas une pensée de Dieu. C'est un indice sur l'*expérience* de la découverte, et des humains de bien des domaines décrivent des résultats qui arrivent tout faits, sans prévenir, « de nulle part ». Mais l'introspection est un mauvais instrument pour trouver des causes. Nous ne concluons ni que la déesse a écrit les formules, ni qu'elle ne l'a pas fait ; nous notons seulement que la science ne peut pas toucher à cette question. [Établi comme témoignage ; toute lecture causale sort de la science.]
+
+Mettons donc le témoignage de côté et posons une question plus petite, à laquelle on peut répondre : que sait la science de la façon dont *n'importe quel* cerveau humain parvient à voir un motif mathématique ?
+
+---
+
+### 2. Le terrain : ce qu'est le cerveau et ce qu'il coûte
+
+La figure 34 donne les dimensions du cartographe.
+
+![Le budget du cerveau](figures/f30_brain_budget.svg)
+
+*Figure 34 — Le cerveau en chiffres : part du poids du corps et de la dépense d'énergie (Raichle et Gusnard, 2002), et nombres de cellules d'Azevedo et collègues (2009).*
+
+**Il est petit et coûteux.** Chez l'adulte moyen, le cerveau représente environ 2 % du poids du corps mais consomme environ 20 % de l'oxygène et des calories du corps, un taux remarquablement constant quelle que soit l'activité (Raichle et Gusnard, 2002, *PNAS*). [Établi.] Si un corps au repos dépense environ 100 watts, cela fait environ 20 watts, la puissance d'une petite ampoule ; ce dernier pas est notre propre arithmétique, pas une mesure que nous citons. [Calculé, informel.] Le nombre importe moins que la morale : un cerveau ne peut pas se permettre de stocker le monde. Il doit le *comprimer*.
+
+**Il a beaucoup de pièces.** Azevedo et ses collègues (2009, *Journal of Comparative Neurology*) ont compté directement les cellules de cerveaux d'hommes adultes, par une méthode appelée fractionneur isotrope, et trouvé en moyenne environ 86 milliards de neurones et environ 85 milliards de cellules non neuronales. L'ancien chiffre des manuels, 100 milliards de neurones et dix fois plus de cellules gliales, n'avait jamais été compté directement. Environ 19 % des neurones sont dans le cortex cérébral, qui représente environ 82 % de la masse du cerveau. [Établi ; l'échantillon était petit, et la conclusion de l'étude elle-même est que le cerveau humain ressemble à un cerveau de primate agrandi, non à quelque chose d'exceptionnel dans sa composition.] Il n'y a donc pas de nombre magique de cellules à chercher.
+
+**Ce que cela nous apprend.** Rien sur Ramanujan, qui pouvait avoir, pour autant que nous le sachions, n'importe quel cerveau dans l'éventail humain ordinaire. Cela donne l'échelle du problème : des dizaines de milliards de neurones, avec le budget d'une ampoule, produisent des mathématiques. Quoi qu'elle soit, l'intuition est faite de composants bon marché, lents et bruités, que le temps et l'exercice ont appris à deviner très bien.
+
+---
+
+### 3. La première clé : un sens du nombre avec lequel nous naissons tous
+
+Ici la science devient solide.
+
+**Les bébés et le nombre.** Montrez à un nourrisson de six mois une suite de tableaux de 8 points, puis un nouveau tableau. S'il compte 16 points, le bébé le remarque ; s'il en compte 12, non (Xu et Spelke, 2000, *Cognition*, avec taille et densité contrôlées). [Établi.] Le nourrisson ne compte pas ; il perçoit la quantité *approximativement*, et sa sensibilité dépend du **rapport** des deux quantités : 1:2 oui, 2:3 non.
+
+**La loi de Weber.** La même loi de rapport gouverne les adultes. Les psychologues appellent cela le *système numérique approximatif* (SNA) et décrivent sa finesse par une *fraction de Weber* $w$ : plus $w$ est petite, plus la discrimination est fine. Dans un modèle où la représentation interne de chaque quantité est une courbe en cloche bruitée, la probabilité de répondre juste en comparant $n$ et $r\,n$ objets est
+
+$$P = 1 - \tfrac12\,\mathrm{erfc}\!\left(\frac{r-1}{\sqrt{2}\,w\,\sqrt{1+r^2}}\right).$$
+
+Halberda et Feigenson (2008, *Developmental Psychology*) ont estimé $w$ selon l'âge par l'ajustement de ce modèle : environ 0,525 à trois ans, 0,383 à quatre, 0,229 à cinq, 0,179 à six, et 0,108 chez l'adulte (valeurs citées de mémoire : nous n'avons pas pu les relire dans l'article pendant la relecture ; des sources secondaires confirment seulement la tendance, d'un discernement d'environ 3:4 à trois ans à environ 5:6 à six ans). [Établi pour la tendance ; les décimales exactes sont à vérifier dans l'article avant d'en dépendre ; l'article note lui-même que la dispersion individuelle à chaque âge restait à déterminer.] La figure 35 trace les courbes qui en résultent ; nous les avons calculées pour ce livre à partir de ces nombres. [Calculé.]
+
+![Le sens du nombre suit une loi de rapport](figures/f31_number_sense.svg)
+
+*Figure 35 — Le sens du nombre suit une loi de rapport : courbes calculées à partir des acuités $w$ rapportées par Halberda et Feigenson (2008) de trois à six ans et chez l'adulte.*
+
+Deux faits de plus. La précision continue de s'améliorer à l'âge adulte et culmine vers 30 ans dans un échantillon de plus de 10 000 personnes testées en ligne, puis décline (Halberda et al., 2012, *PNAS*). Et les différences entre individus sont grandes à tout âge. [Établi.]
+
+**Cela compte-t-il pour les mathématiques ?** Dans une étude célèbre, Halberda, Mazzocco et Feigenson (2008, *Nature*) ont trouvé que la finesse du sens du nombre d'adolescents de 14 ans était corrélée à leurs notes de mathématiques des années précédentes. [Établi comme corrélation.] Prudence : des travaux ultérieurs ont mis en doute la force et la généralité de ce lien (une étude de Inglis et collègues, 2011, l'a trouvé chez les enfants mais pas chez les adultes), et une corrélation ne dit pas que le sens du nombre *cause* le talent mathématique. [Plausible que les deux soient liés ; le sens de la causalité est ouvert.]
+
+**Où il habite.** La neuroscience du nombre désigne une région autour du **sillon intrapariétal**, un pli du lobe pariétal, au-dessus et en arrière de l'oreille. Dehaene, Piazza, Pinel et Cohen (2003, *Cognitive Neuropsychology*) proposent trois circuits pariétaux pour le nombre : un système intrapariétal bilatéral pour la quantité, un système du gyrus angulaire gauche lié au nombre verbal, et un système pariétal supérieur postérieur pour l'attention. Ils soutiennent que le segment horizontal du sillon intrapariétal est le meilleur candidat à une région numérique spécifique d'un domaine, car il répond dès que l'on manipule des nombres, quelle que soit la notation. [Établi comme synthèse de données d'imagerie et de lésions ; le modèle des « trois circuits » est une théorie, [Plausible].]
+
+**Et la surprise des experts.** Si les mathématiques avancées reposaient sur le langage, on s'attendrait à les trouver dans les régions du langage. Amalric et Dehaene (2016, *PNAS*) ont examiné par imagerie des mathématiciens professionnels et des témoins non mathématiciens de niveau académique comparable pendant qu'ils jugeaient la vérité d'énoncés d'analyse, d'algèbre, de topologie et de géométrie. Chez les mathématiciens, les régions mobilisées se situaient en dehors des aires classiques du langage et recoupaient les circuits qui répondent aux nombres et à l'espace chez tout le monde ; les auteurs concluent que l'expertise mathématique de haut niveau et le sens élémentaire du nombre partagent des racines communes dans un circuit non linguistique. [Établi comme résultat de cette étude.] La réserve honnête, que les auteurs discutent eux-mêmes : les mêmes régions frontopariétales servent à beaucoup d'autres choses, comme l'attention, la mémoire de travail et l'effort ; l'étude ne prouve donc pas que le sens du nombre *produit* les mathématiques avancées. [Plausible comme interprétation.]
+
+Pour le chasseur, voici la première vraie clé : le sens qui permet à un bébé de distinguer un tas de huit d'un tas de seize et celui qui permet à un mathématicien de juger une formule sont, de façon mesurable, voisins. Pour le cerveau, une formule n'est peut-être pas une phrase. C'est peut-être une *forme* dont on sent qu'elle est équilibrée ou bancale.
+
+---
+
+### 4. La deuxième clé : l'expertise est une bibliothèque de blocs
+
+Un maître d'échecs à qui l'on montre quelques secondes une position de vraie partie peut replacer la plupart des pièces ; un novice en replace un tiers. Les chiffres classiques, de Chase et Simon (1973) tels que résumés par Simon et Chase dans *American Scientist*, sont environ 93 % contre environ 33 % pour une position d'environ 25 pièces. Sur des échiquiers où les pièces sont placées au hasard, tout le monde, maître comme novice, ne retient que trois ou quatre pièces. [Établi pour l'étude classique, qui portait sur très peu de joueurs ; des travaux ultérieurs (Gobet et Simon, 1996) ont trouvé que les bons joueurs gardent un certain avantage même sur les positions au hasard : l'effet est réel mais moins net que décrit d'abord. Les chiffres ci-dessus viennent du résumé secondaire, pas de l'article original.] L'explication, la théorie des *blocs* (« chunking »), est que les experts ne retiennent pas plus de choses mais de plus grandes choses : des motifs familiers, estimés à des dizaines de milliers, reconnus d'un coup d'œil. [Plausible ; le célèbre nombre de 50 000 blocs est une estimation, non un décompte.]
+
+![L'expertise comme blocs, et les limites de la pratique](figures/f33_expertise_chunks.svg)
+
+*Figure 36 — À gauche : rappel de positions d'échecs par des experts et des novices (Chase et Simon, d'après un résumé secondaire). À droite : part de la variance de la performance expliquée par la pratique délibérée, selon le domaine (Macnamara, Hambrick et Oswald, 2014).*
+
+L'expertise, est-ce seulement de la pratique ? Le panneau de droite de la figure 36 apporte une réponse qui dégrise. Macnamara, Hambrick et Oswald (2014, *Psychological Science*) ont rassemblé de nombreuses études et trouvé que la quantité de *pratique délibérée* expliquait environ 12 % de la variation des performances au total : 26 % dans les jeux, 21 % en musique, 18 % en sport, mais environ 4 % en éducation et moins de 1 % dans les professions. La pratique est importante, concluent les auteurs, mais pas autant qu'on l'a soutenu ; l'âge de début, la mémoire de travail et d'autres facteurs comptent aussi. [Établi comme méta-analyse ; les tailles d'effet sont débattues, par exemple dans des réanalyses des études sur la musique.]
+
+Ce qu'on peut en tirer est modeste. [Plausible] : un mathématicien qui a examiné des milliers de séries, de produits et de fractions a une grande bibliothèque de formes reconnaissables, et voit « la même chose encore » là où un novice voit un fourré de symboles. [Établi] : les experts des jeux se rappellent mieux les vraies positions. [Spéculation] : la bibliothèque de Ramanujan était exceptionnellement grande ou bien rangée ; nous ne le savons pas, et le talent n'est pas qu'une affaire d'heures.
+
+---
+
+### 5. La troisième clé : dormir dessus, et l'esprit qui vagabonde
+
+Les mathématiciens racontent depuis toujours la solution qui arrive après une promenade ou au réveil. Le laboratoire en a étudié une version apprivoisée.
+
+**Sommeil et intuition soudaine.** Dans l'article de *Nature* « Sleep inspires insight » (Wagner, Gais, Haider, Verleger et Born, 2004), des volontaires s'entraînaient à une tâche de suites de nombres qui cachait une règle de raccourci. Après huit heures de sommeil ou d'éveil, ils étaient retestés. Dans le groupe qui avait dormi, 13 sur 22 (59,1 %) ont découvert la règle cachée ; dans un groupe resté éveillé, seulement 5 sur 22 (22,7 %) (effectifs cités de mémoire ; ce que nous avons confirmé en ligne, c'est que plus de deux fois plus de participants ont trouvé la règle après le sommeil qu'après l'éveil). Le sommeil n'apportait aucun avantage sans entraînement initial, et un ralentissement des temps de réaction au cours du sommeil précédait la découverte. [Établi comme résultat d'une étude à petits groupes ; il faut les réplications que la littérature a en partie données et en partie mises en doute, ce que nous n'avons pas passé en revue.]
+
+**Le sommeil paradoxal.** Cai, Mednick, Harrison, Kanady et Mednick (2009, *PNAS*) ont utilisé des siestes et un test d'associations de mots éloignés. Une sieste contenant du sommeil paradoxal (REM) a amélioré de près de 40 % par rapport au matin la performance sur les problèmes dont les éléments avaient été amorcés plus tôt ; le repos calme et le sommeil non-REM, non. Les auteurs suggèrent que le REM aide à intégrer des informations non associées. [Établi pour cette expérience ; l'échantillon était petit et le mécanisme est une hypothèse, [Spéculation].]
+
+![Dormir dessus](figures/f32_insight_timeline.svg)
+
+*Figure 37 — Dormir dessus : part des participants ayant trouvé la règle cachée après le sommeil et après l'éveil (Wagner et collègues, 2004 : 13 sur 22 contre 5 sur 22). Un effet de laboratoire, non un modèle de la recherche en mathématiques.*
+
+**L'esprit qui vagabonde.** En 2001, Raichle et ses collègues ont décrit un « mode par défaut » du fonctionnement cérébral : un ensemble de régions plus actives au repos que pendant des tâches externes exigeantes. Christoff et ses collègues (2016, *Nature Reviews Neuroscience*) ont construit un cadre qui traite la divagation de l'esprit comme un membre d'une famille de pensées spontanées, qui comprend aussi le rêve et la pensée créative : des pensées qui surgissent quand les contraintes automatiques et délibérées sont faibles. [Établi que ces réseaux existent et sont étudiés ; [Plausible] que la pensée spontanée contribue aux sauts créatifs ; le rôle exact du réseau par défaut dans la créativité n'est pas tranché.]
+
+Ce sont des tâches de laboratoire faites avec des étudiants ; aucune n'est de la recherche mathématique. Elles soutiennent seulement ceci : le cerveau continue de travailler sur un problème quand nous n'y travaillons pas, et le sommeil peut l'aider à trouver une structure cachée. Si Ramanujan s'est réveillé avec une formule, c'est un *genre* de chose que les cerveaux sont connus pour faire. Cela ne dit pas *à quelle fréquence, avec quelle réussite, ni par quel mécanisme* chez lui. [Plausible.]
+
+---
+
+### 6. Une théorie à tenir d'une main légère : le cerveau comme machine à deviner
+
+Une vaste famille de théories, présentée dans une synthèse très lue par Andy Clark (2013, *Behavioral and Brain Sciences*), dit que le cerveau est une machine à prédire : il construit une hiérarchie de modèles qui prédisent les signaux entrants, et apprend en minimisant l'*erreur de prédiction*. Dans cette vision, l'« intuition » est ce que ressent, de l'intérieur, un modèle prédictif bien entraîné : une prédiction qui arrive avant la preuve, parce que le modèle est déjà façonné par des milliers de cas antérieurs. [Plausible comme théorie, avec un débat ouvert sur ce qu'elle explique et sur sa réfutabilité. Ce n'est **pas** un fait établi sur les mathématiciens.]
+
+Pourquoi est-elle tentante pour notre récit ? Parce qu'elle explique quelque chose que nous connaissons tous : une bonne intuition vient *d'abord* et *vite*, et l'étape lente et coûteuse est la vérification. Le pipeline de ce livre, de la lettre au noyau de Lean, a exactement cette forme : intuition, puis essai numérique, puis énoncé, puis preuve.
+
+---
+
+### 7. Les prodiges : un mot de prudence
+
+Certaines personnes calculent de façon stupéfiante, ou nomment le jour de la semaine de n'importe quelle date, ou dessinent une ville de mémoire. L'aperçu de Darold Treffert (2009, *Philosophical Transactions of the Royal Society B*) décrit le syndrome savant comme rare, souvent lié à des conditions du spectre de l'autisme ou à d'autres conditions développementales ou acquises, et les talents prodigieux comme étroitement liés à la mémoire (un point que nous n'avons vu que par une citation secondaire). Allan Snyder et John Mitchell (1999, *Proceedings of the Royal Society B*) ont proposé que la machinerie du calcul entier ultrarapide pourrait être présente en chacun, sans être facilement accessible. [Établi comme synthèses publiées et hypothèse publiée ; la proposition de Snyder et Mitchell est [Spéculation] ; d'autres chercheurs attribuent les talents calendaires et de calcul surtout à une pratique intense et à un intérêt particulier.]
+
+Nous nous arrêtons là, volontairement. Ramanujan est parfois comparé à ces cas dans la presse populaire. Rien ne le place dans une catégorie clinique, et nous ne proposons **aucun diagnostic, posthume ou autre**. Ses capacités documentées incluent ce que les savants ne montrent d'ordinaire pas : des mathématiques nouvelles, profondes, originales, avec des résultats que la génération de Hardy a mis des décennies à apprécier. La comparaison explique peu et risque beaucoup.
+
+---
+
+### 8. La carte : comment une proposition à la Ramanujan pourrait-elle naître ? [Interprétation]
+
+Dessinons maintenant la carte. Tout ce qui suit est la *synthèse* de l'auteur, une hypothèse assemblée avec les pièces ci-dessus et le dossier biographique. C'est [Interprétation] de bout en bout. Chaque étape repose sur des éléments documentés, étiquetés séparément ; c'est l'*assemblage* qui n'est pas documenté.
+
+**Étape 1. Une vaste exposition à des exemples.** Il est parti du *Synopsis* de Carr, un catalogue de résultats [Établi], et les biographes le décrivent calculant prodigieusement (nous n'avons pas vérifié les passages) [Plausible]. Côté cognition, on apprend des motifs à partir d'exemples ; les blocs demandent des milliers de cas. [Plausible.]
+
+**Étape 2. Compression en motifs.** Un cerveau qui a rencontré beaucoup de partitions, de fractions continues et de séries en $q$ peut les comprimer en quelques formes reconnaissables. C'est l'histoire des blocs de la section 4, appliquée aux formules. [Spéculation appliquée à lui.]
+
+**Étape 3. Analogie.** Une forme vue dans un domaine, disons une fraction continue, est essayée dans un autre, disons une série en $q$. Les identités de Rogers–Ramanujan, les fonctions thêta simulées (mock theta) et les congruences de partitions vivent toutes à de tels points de rencontre. [Plausible comme mécanisme général de la découverte mathématique ; Spéculation sur sa pensée.]
+
+**Étape 4. Vérification numérique à la main.** Un candidat est testé sur de nombreux chiffres. S'il concorde, la confiance monte ; sinon, on l'abandonne ou on le répare. L'habileté de calcul qu'on lui prête rend cette étape crédible pour lui. [Plausible.] C'est exactement l'étape que notre dépôt mécanise, en arithmétique exacte, avant tout énoncé Lean.
+
+**Étape 5. Conjecture.** Le motif est consigné sous forme de formule. [Établi : les carnets et les lettres contiennent des formules sans preuve ou presque.]
+
+**Étape 6. Le pas manquant : la preuve.** Ici, d'après Hardy et d'après le dossier moderne, la chaîne se casse de façon intéressante. Parfois la formule est juste (les identités de Rogers–Ramanujan, que nous avons démontrées en Lean dans un chapitre précédent), parfois elle est fausse (les points que nous marquons [Faux]), parfois elle est juste pour des raisons qu'il n'a pas données. L'intuition produit des *candidats* ; seule la preuve transforme des candidats en théorèmes. [Établi comme caractéristique du dossier.]
+
+**Où l'hypothèse pourrait échouer.** Il se peut que le processus de Ramanujan n'ait pas eu ces étapes ; les étapes 1 à 5 pourraient être une rationalisation après coup, comme le sont si souvent les récits introspectifs. Il se peut que son imagerie mentale ou son sens de la « beauté » ait fait l'essentiel du travail, ce qui n'est pas dans le modèle. Il se peut que des facteurs génétiques ou développementaux rares aient joué un rôle qu'aucun modèle de cerveaux moyens ne capte. Nous ne savons pas.
+
+**Quelles expériences pourraient tester des morceaux.** Attention : aucune ne teste l'histoire de *Ramanujan*. Elles testent si *les morceaux sont justes pour des humains vivants et pour des machines*.
+
+1. *Jugements de plausibilité par des mathématiciens experts.* Montrer à des mathématiciens des identités vraies et fausses de forme semblable, en expositions brèves chronométrées, et mesurer si la justesse dépasse le hasard, comment elle dépend de l'expérience, et si elle est corrélée à la rapidité de la première impression. Si le jugement rapide des experts bat le hasard sur des identités nouvelles, l'« intuition comme connaissance de motifs comprimée » gagne du soutien ; sinon, elle en perd. [Spéculation comme proposition ; à notre connaissance non faite sous cette forme exacte, et nous n'avons pas cherché de façon exhaustive.]
+2. *Imagerie pendant des jugements de formules*, prolongeant Amalric et Dehaene (2016) : les régions du nombre et de l'espace répondent-elles *davantage* aux formules vraies qu'à des formules fausses semblables ? [Spéculation.]
+3. *Les machines comme modèles de la fabrication de conjectures.* Deux études publiées montrent que des machines peuvent engendrer des conjectures que des mathématiciens examinent ensuite. Davies et ses collègues (2021, *Nature*) ont utilisé l'apprentissage automatique pour trouver des motifs entre objets mathématiques et des techniques d'attribution pour suggérer des conjectures en théorie des nœuds et en théorie des représentations ; des critiques comme Ernest Davis ont soutenu que l'expression « guider l'intuition » exagère ce qu'a fait le réseau. [Établi comme travail publié ; sa portée est débattue.] Raayoni et ses collègues (2021, *Nature*) ont construit la « Ramanujan Machine », des algorithmes qui cherchent des formules pour des constantes fondamentales, en particulier des fractions continues, et rapporté des dizaines de formules connues et de nouvelles conjectures, dont certaines ont été prouvées depuis et d'autres restent ouvertes. [Établi comme travail publié.] Cela ne montre pas comment Ramanujan faisait. Cela montre que des *parties* de la boucle (chercher des motifs, vérifier numériquement, énoncer une conjecture) peuvent être faites par des algorithmes, ce que prédirait une hypothèse comme la nôtre si la boucle relève largement de la recherche et de la compression. [Plausible.]
+4. *Lean comme juge.* Dans ce dépôt, des énoncés de formules de Ramanujan sont testés sur de nombreux chiffres puis formalisés en Lean 4. Ce pipeline ne dit pas comment Ramanujan a trouvé ses formules, mais il mesure quelle fraction de ses intuitions survit : une *grandeur sur son intuition* que les carnets permettent d'étudier, avec la réserve que les manuscrits ont été lus par des agents d'IA et qu'un accord fini est un indice, pas une preuve. [Calculé et Lean ✓ dans les chapitres concernés.]
+
+---
+
+### 9. Ce que nous ne pouvons pas savoir
+
+Une chasse au trésor ne vaut que si la carte est honnête sur ses blancs. Nous ne pouvons pas savoir :
+
+- **Comment était son cerveau.** Il n'existe aucune image et aucun moyen d'en obtenir. [Inconnaissable.]
+- **S'il était un cas atypique ordinaire ou inhabituel.** Le génie est une étiquette, pas une mesure.
+- **Quelle part de ses résultats est venue par les rêves, par le calcul ou par la pensée lente.** Il ne reste que ses propres récits.
+- **Si l'on peut mettre une cause sur le sentiment qu'une formule « doit être vraie ».** La remarque de Hardy sur l'imagination est un témoignage d'émerveillement, non une théorie.
+- **Si un diagnostic apporterait quoi que ce soit.** Non, et ce n'est pas à nous de le faire.
+
+Ce que nous *pouvons* dire est plus petit et, nous semble-t-il, beau : les dons de Ramanujan étaient des dons *humains*. Les ingrédients que la science sait nommer (un sens du nombre, une bibliothèque de motifs, un appétit d'exemples, le sommeil, la pensée spontanée) sont partagés par tous les cerveaux. Ce qui est exceptionnel, c'est leur *combinaison et leur intensité*, chez une personne à qui l'on a donné un livre de formules, une ardoise, et une raison de continuer.
+
+---
+
+### 10. Coffres encore fermés : ce qu'il reste à trouver
+
+Chacune de ces pistes est une proposition de recherche, non un résultat.
+
+- **Étudier ce que ressentent les experts quand une formule « a l'air juste ».** Des expériences soignées sur la vitesse et la justesse des premières impressions de mathématiciens devant des identités, en contrôlant la difficulté de la notation. [Spéculation, testable.]
+- **Comparer carnets et recherches automatiques.** Combien des formules des carnets une recherche de type Ramanujan Machine aurait-elle pu trouver, et lesquelles sont hors de sa portée ? [Spéculation, testable avec des formules publiées.]
+- **Compression et preuve.** Les formules que Ramanujan a trouvées *sans* preuve ont-elles des preuves formelles anormalement courtes ? Un corpus d'énoncés Lean, comme celui que construit ce livre, pourrait répondre, sous réserve que la longueur d'une preuve Lean dépend de la bibliothèque. [Spéculation, testable.]
+- **Enseigner tôt la chasse aux motifs.** Puisque le sens du nombre est présent dès la petite enfance et s'améliore pendant des décennies, et puisque les jeux et la musique montrent de plus grands effets de la pratique que les professions, on peut tester si une activité numérique *ludique* améliore la finesse du sens du nombre approximatif et, plus tard, l'aisance symbolique. Des essais existent et leurs résultats sont mitigés ; nous ne les avons pas passés en revue, donc nous n'affirmons rien. [Spéculation comme piste de recherche.]
+
+---
+
+> **Pour Alexis.** Voici un secret sur lequel les scientifiques s'accordent : tu es né avec un sens du nombre. À six mois, les bébés des expériences savaient distinguer un tas de huit d'un tas de seize sans compter, et il y a de bonnes raisons de penser que tu en étais un aussi. Ton cerveau est bon, dès maintenant, pour trois choses dont les mathématiciens ont besoin.
+>
+> **La curiosité.** Ton cerveau adore les surprises : il est fait pour remarquer quand le monde fait quelque chose qu'il n'attendait pas. Le métier de mathématicien, c'est de sentir ce petit choc (« attends, pourquoi ceci est-il égal à cela ? ») et de ne pas détourner les yeux.
+>
+> **Le jeu.** La meilleure façon de se faire une bibliothèque de motifs, c'est de jouer avec des exemples : dessine les partitions de 6 sur une feuille, essaie le même jeu avec 7, avec 8, et regarde les formes se répéter. Personne n'a demandé à Ramanujan d'aimer les nombres ; il a emprunté un livre et n'a plus pu s'arrêter.
+>
+> **La chasse aux motifs.** Cherche ce qui reste pareil quand le reste change. Puis fais comme Hardy : demande-toi « est-ce *toujours* vrai ? » et « comment convaincrais-je un ami très têtu ? ». Dans ce livre, l'ami têtu est un ordinateur ; l'ami têtu peut aussi être toi.
+>
+> Dormir aide. Pas parce que le sommeil serait magique, mais parce qu'un cerveau fatigué ne sait plus comparer ni comprimer. Et souviens-toi que la pratique n'est *pas* tout : tu as le droit d'être différent, comme le dit la dédicace de ce livre. Chasse le trésor à ta manière. La carte sera la tienne.
+>
+> Une dernière chose, honnête : personne ne sait comment Ramanujan faisait. Quand l'indice manque sur la carte, la chasse n'est pas finie. Elle est à toi.
+
+---
+
+### Résumé de l'intermède
+
+| Question | Réponse en une ligne | Étiquette |
+|---|---|---|
+| Existe-t-il un sens cérébral du nombre ? | Oui : bébés et adultes comparent les quantités par leur rapport ; la finesse change avec l'âge. | [Établi] |
+| Les mathématiques avancées utilisent-elles les régions du langage ? | Dans une étude de 2016 sur des mathématiciens professionnels, surtout non ; elles recrutent les circuits du nombre et de l'espace. | [Établi] |
+| Les experts voient-ils de plus grands motifs ? | Aux échecs, oui (blocs) ; les chiffres exacts et le rôle de la pratique sont débattus. | [Établi] / [Plausible] |
+| Le sommeil aide-t-il l'intuition soudaine ? | Dans deux études de laboratoire, oui, sur de petits échantillons. | [Établi] / [Plausible] |
+| L'intuition est-elle un modèle prédictif ? | Une théorie de premier plan ; non prouvée pour les mathématiques. | [Plausible] |
+| Comment Ramanujan faisait-il ? | On l'ignore. La carte en six étapes est une hypothèse. | [Interprétation] / [Spéculation] |
+| Était-il un « savant » ou avait-il une condition ? | Aucune preuve ; nous ne posons aucun diagnostic. | — |
+
+---
+
+## Interlude — Où sont peut-être les prochains trésors, et comment un enfant peut servir de boussole
+
+Toute carte au trésor finit par un coin resté blanc. Dans l'annexe F, nous avons dessiné ce que contiennent les cartes du cahier perdu : 133 pages, 812 énoncés vérifiés sur 60 coefficients, 35 désaccords, 667 énoncés qui ne sont pas des identités de séries formelles. Ici, nous dessinons le coin qui reste blanc. Le chapitre a deux moitiés. La première s'adresse aux étudiants munis d'un ordinateur portable et d'un peu d'entêtement : une échelle de directions concrètes, du premier barreau (un après-midi suffit) au dernier (une carrière, peut-être). La seconde s'adresse à un jeune voyageur : comment un garçon de onze ans comme Alexis peut apprendre les mathématiques d'une façon que Ramanujan aurait reconnue, et comment l'orienter sans jamais l'orienter trop fort.
+
+Trois étiquettes, nouvelles dans ce chapitre, disent l'honnêteté de chaque direction.
+
+| Étiquette | Sens |
+|---|---|
+| **[Ouvert]** | Une question précise dont la réponse n'est pas établie dans ce dépôt ; elle peut être connue dans la littérature, et nous disons quand nous ne le savons pas. |
+| **[Plausible]** | Il existe une raison, donnée dans le texte, d'attendre un résultat positif ; rien de plus. |
+| **[Spéculation]** | Une direction séduisante mais fondée sur une analogie ; elle peut ne mener nulle part. |
+
+Les étiquettes habituelles ([Lean ✓], [Théorème], [Calculé], ...) gardent leur sens. Deux rappels avant de partir. Les lectures des manuscrits ont été faites par des agents d'IA, et aucun humain ne les a relues ; un accord fini est un indice, pas une preuve. Et rien de ce qui suit ne dit que Ramanujan ait anticipé la physique : la théorie des cordes, citée ici ou là, n'a aucune confirmation expérimentale.
+
+### Première moitié — Ce qu'il reste à trouver
+
+**Le piège qui accompagne chaque barreau.** L'étudiant qui calcule une coïncidence sur 1000 chiffres ressent quelque chose qui ressemble à de la certitude. Ce n'est pas une preuve. Voici l'avertissement le plus net que nous connaissions, et il vient du cahier lui-même : l'expression en fraction continue de la page 48 s'accorde avec la vérité sur dix coefficients ($1,-1,2,-6,21,-79,311,-1266,5289,-22553,97760$), puis s'en écarte au onzième ($97760$ contre $97763$) (ligne `p048-06` du registre). Une lecture peut s'accorder sur dix termes et rester fausse. Chaque direction ci-dessous se termine par la même règle : **l'accord fait naître une conjecture, la preuve la clôt, et Lean n'est une preuve que pour l'énoncé exact qu'on lui a donné.**
+
+#### Barreau 1 — Le corollaire sur les partitions à différences au moins 2 · [Ouvert] pour Lean · niveau : master
+
+*La question.* Démontrer en Lean que le nombre de partitions de $N$ en parts différant d'au moins $2$ est égal au nombre de partitions de $N$ en parts $\equiv\pm1 \pmod 5$.
+
+*Pourquoi c'est plausible.* C'est un théorème classique (Rogers–Ramanujan ; l'annexe G.1 en donne la preuve à la main et l'exemple $N=10$, six partitions de chaque côté). Ce qui existe en Lean, c'est la version en séries formelles, `rogers_ramanujan_one` et `rogers_ramanujan_two`, et l'identité de dénombrement `card_mod5_eq_sum_card_le`, qui compte les partitions en parts $\equiv\pm1$ comme une somme, sur $k$, de partitions de $N-k^2$ en parts $\le k$. Le travail analytique est donc fait. Il manque une bijection : à une partition $a_1>\dots>a_k$ à écarts $\ge2$, on associe la partition de $N-k^2$ en parts $\le k$ obtenue en retranchant $2(k-i)+1$ à $a_i$. Il faut trier et tenir la comptabilité des multi-ensembles, pas inventer de mathématiques nouvelles.
+
+*Outils.* Lean 4, `Nat.Partition` de Mathlib, le script de dénombrement exact de l'annexe G.
+
+*Succès.* Un théorème sans `sorry` et sans axiome ajouté, dont un lecteur sceptique lit l'énoncé en une ligne, puis `#print axioms` n'affichant que `propext`, `Classical.choice`, `Quot.sound`.
+
+*Fausse alerte.* Une preuve d'un énoncé subtilement plus facile : une mauvaise borne sur $k$, ou « parts $\ge 1$ » là où la seconde identité demande « parts $\ge 2$ ». Testez l'énoncé Lean sur $N=10$ avant de lui faire confiance.
+
+#### Barreau 2 — $p(5n+4)\equiv 0 \pmod 5$ pour tout $n$, sans hypothèse · [Ouvert] pour Lean · niveau : licence à master
+
+*La question.* Supprimer les deux hypothèses de `ramanujan_mod5_of_euler_jacobi` : la forme produit de la série génératrice, et l'identité du cube de Jacobi $(q)_\infty^3=\sum_{k\ge0}(-1)^k(2k+1)q^{k(k+1)/2}$.
+
+*Pourquoi c'est plausible.* La déduction est déjà formelle : dans $\mathbb Z/5$, $(q)^5_\infty\equiv(q^5;q^5)_\infty$, et le reste est un argument d'arithmétique sur $24N=20+u^2+3v^2$ (annexe G.3). Le livre dit où sont les pièces : la forme produit est dans Mathlib (`Nat.Partition.hasProd_genFun`), de même que le théorème pentagonal d'Euler pour $\prod(1-X^k)$. Il faut les assembler. Le cube de Jacobi n'est pas dans Mathlib ; une voie consiste à le tirer d'un produit triple de Jacobi, et le dépôt possède déjà `jtp_fin` au module 5, qui est un indice et non un raccourci.
+
+*Succès.* Un théorème `p(5n+4) ≡ 0 [MOD 5]` pour tout `n`, avec un `#print axioms` propre.
+
+*Fausse alerte.* Redémontrer l'énoncé fini avec une borne plus grande. `ramanujan_mod5_upto250` est déjà un énoncé fini, et une borne plus grande n'ajoute rien mathématiquement : elle ralentit seulement le noyau. Un contrôle [Calculé] jusqu'à n'importe quelle borne est un indice, jamais le théorème.
+
+#### Barreau 3 — Modulo 7 et modulo 11, pour tout $n$ · [Ouvert] pour Lean · niveau : master
+
+*La question.* Démontrer $7\mid p(7n+5)$ et $11\mid p(11n+6)$ pour tout $n$.
+
+*Pourquoi c'est plausible.* Ce sont des théorèmes classiques ; le dépôt a des énoncés Lean jusqu'à l'indice $250$ (`ramanujan_mod7_upto250`, `ramanujan_mod11_upto250`) et du matériel à la main seulement pour $5$ (l'exercice G.5.2 demande le cas $7$). La preuve modulo $7$ est plus difficile que celle modulo $5$, car il faut combiner le cube de Jacobi avec une identité supplémentaire ; modulo $11$ l'est davantage encore. *Nous citons de mémoire l'existence de preuves classiques et leur forme ; le lecteur doit les vérifier dans la littérature avant de s'y appuyer.*
+
+*Outils.* La même machinerie qu'au barreau 2 ; le registre Lean des $p(n)$ modulo $m$ comme banc d'essai.
+
+*Succès.* Le même.
+
+*Fausse alerte.* Croire que le motif « $p(\ell n+r)\equiv0$ » vaut pour tout nombre premier $\ell$. Pour $13$, $17$, $19$ et $23$, aucun résidu $r$ ne donne $\ell\mid p(\ell n+r)$ sur les quarante premières valeurs de $n$ ([Calculé] pour ce livre, entiers exacts). C'est un contrôle fini : il réfute l'idée pour ces premiers-là et ne dit rien des autres ; que $5$, $7$, $11$ soient les seuls premiers à avoir une congruence de cette forme simple est un théorème que nous citons de mémoire. Un portable le montre en une minute, et c'est justement pour cela qu'on le garde ouvert.
+
+#### Barreau 4 — Les pages non lues et les neuf désaccords ouverts · [Ouvert] · niveau : licence à recherche
+
+*La question.* Le registre liste 35 désaccords. `IDENTIFICATIONS.md` en juge 26 comme des lapsus de la page et en laisse 9 comme lectures non tranchées ; parmi eux `p017-04` (identités de type troisième ordre à exposants fractionnaires), `p018-05` et `p018-06` (lignes de brouillon sur la dissection d'ordre cinq), `p060-01`, et `p044-14`, une fraction continue qui se développe en $1-x+x^3-x^6+x^8-x^9-\cdots$ et s'écarte de la série des nombres triangulaires en $x^8$. Lesquels sont des lapsus de la page, lesquels des erreurs de lecture de l'encre, et lesquels, s'il en est, des énoncés vrais que nous n'avons pas encore écrits correctement ?
+
+Et aussi : parmi les 667 énoncés « non vérifiés », beaucoup sont de la prose, des tableaux ou des asymptotiques ; certains ne le sont pas. Les tableaux des pages 65 à 68, 72, 73, 83, 84 et 86 ne sont pas identifiés ; les séries exponentielles des pages 97 à 101 et 132 (nombre de termes nécessaires pour obtenir l'entier le plus proche) ne sont pas vérifiées ; et `MATHEMATICS.md` note que la plupart des volumes d'Andrews–Berndt n'ont pas été ouverts : « attribué », dans le registre, veut dire attribué de mémoire.
+
+*Pourquoi c'est plausible.* Un désaccord n'a que trois explications : Ramanujan s'est trompé, la transcription est fausse, ou l'énoncé est vrai sous une forme que personne n'a trouvée. L'expérience du domaine dit que les deux premières dominent. Le décompte du registre le dit aussi : 26 sur 35.
+
+*Outils.* Le registre (`python3 tools/lost_notebook/validate_ledger.py p017 p018`), une personne ayant accès au fac-similé publié, et les volumes d'Andrews–Berndt. Un lecteur humain est exactement ce qui manque au registre.
+
+*Succès.* Un désaccord reclassé avec une raison, une page non lue transformée en énoncé vérifié, ou une source connue citée qui règle déjà le cas.
+
+*Fausse alerte.* La classique, signalée sur chaque ligne : **une lecture choisie parce qu'elle fait s'accorder le calcul n'est pas une preuve en faveur de cette lecture.** Le registre les liste (`p009-05` à `-11`, `p013-05`, `p020-14`, ...). L'étudiant qui « corrige » un exposant jusqu'à ce que la série colle a mesuré sa propre habileté, pas celle de Ramanujan.
+
+#### Barreau 5 — Fonctions thêta simulées d'ordre 5 et 7, et modularité simulée · [Plausible] · niveau : master à recherche
+
+*La question.* La dernière lettre, de 1920, énumère des fonctions thêta simulées (« mock theta ») d'ordres 3, 5 et 7 ; la page 19 du cahier commence un $F(q^{1/7})$ laissé inachevé. Existe-t-il une relation d'ordre 7 qui joue pour $F(q^{1/7})$ le rôle que la page 20 joue pour l'ordre 5 ? Le registre ne contient aucune relation d'ordre sept, et `MATHEMATICS.md` le consigne comme une **[Conjecture]** sur le manuscrit, non comme une affirmation mathématique.
+
+*Pourquoi c'est plausible.* En 2002, Sander Zwegers, dans sa thèse d'Utrecht dirigée par Don Zagier, a montré que les fonctions thêta simulées de Ramanujan sont les parties holomorphes de formes modulaires réelles-analytiques de poids $1/2$ (confirmé en ligne). En 2010, Kathrin Bringmann et Ken Ono, dans les *Annals of Mathematics*, ont montré que la fonction génératrice du rang de Dyson, spécialisée en des racines de l'unité, est la partie holomorphe d'une forme de Maass faible (confirmé en ligne). C'est un cadre dans lequel des énoncés du genre de ceux du cahier peuvent se comprendre et se démontrer, et une page inachevée est une question que ce cadre peut trancher.
+
+*Outils.* L'arithmétique exacte des $q$-séries (le `qcheck.py` du registre), les résultats d'ordre 5 en Lean (`p019_05_mod_q60`, ...) comme modèle, et la littérature sur les complétions de Zwegers.
+
+*Succès.* Une relation d'ordre sept, démontrée dans la littérature ou à la main, qui correspond au développement inachevé ; ou un énoncé précis disant qu'aucune relation de la forme attendue n'existe.
+
+*Fausse alerte.* Une coïncidence sur les soixante premiers coefficients de deux séries de même croissance. Les coefficients des fonctions thêta simulées varient lentement, et des suites à variation lente s'accordent plus souvent qu'on ne le croit. Comparez toujours avec un témoin, comme le livre l'a fait pour le crank modulo $5$ avec `neg_ctrl_crank_nonuniform_mod5_p3`.
+
+#### Barreau 6 — Moonshine de Mathieu, trous noirs quantiques, formules exactes de type Rademacher · [Spéculation] pour tout résultat nouveau ; les faits alentour relèvent de la littérature · niveau : recherche
+
+*La question.* Les formes modulaires simulées de Ramanujan sont proches parentes de deux objets de la théorie moderne. D'abord, en 2010, Tohru Eguchi, Hirosi Ooguri et Yuji Tachikawa ont observé que le genre elliptique d'une surface K3 se décompose en dimensions de représentations irréductibles du groupe de Mathieu $M_{24}$, et ont écrit que la raison en est un mystère (confirmé en ligne : *Experimental Mathematics*, 2011). Ensuite, en 2012, Atish Dabholkar, Sameer Murthy et Don Zagier, dans « Quantum black holes, wall crossing and mock modular forms » (arXiv 1208.4074), ont montré que les fonctions génératrices des dégénérescences de certains trous noirs quantiques sont modulaires simulées, et ont cité les fonctions thêta simulées de Ramanujan parmi la classe qu'ils couvrent (confirmé en ligne). Existe-t-il, pour de telles fonctions, une formule exacte de type Rademacher, une série convergente pour les coefficients, comme pour $p(n)$ ?
+
+*Pourquoi c'est une spéculation.* Parce que tout pas au-delà de « ce sont des parents » est un programme de recherche, pas un lemme. L'histoire de la fonction de partition au chapitre 5 est un dénombrement d'états pour un cas modèle ; celle de Dabholkar–Murthy–Zagier est un dénombrement pour des trous noirs supersymétriques précis à l'intérieur de la théorie des cordes, qu'aucune expérience ne confirme. **Nous ne disons pas que Ramanujan ait anticipé quoi que ce soit de cela.** Il comptait des entiers.
+
+*Outils.* La lecture d'abord : les trois articles ci-dessus, l'exposé de Zagier sur les formes modulaires simulées, le chapitre 8 de ce livre. Le calcul ensuite.
+
+*Succès.* Pour un étudiant : reproduire un tableau numérique de l'article et comprendre pourquoi les coefficients croissent ainsi (l'encadré du chapitre 8). Pour un chercheur : ce que le domaine saura utiliser.
+
+*Fausse alerte.* Croire qu'un mot de physique, « entropie », « trou noir », dans un titre donne à un énoncé mathématique un sens physique. Un théorème Lean sur $\ln p(n)$ ne dit rien de la nature.
+
+#### Barreau 7 — Une Machine de Ramanujan, avec sa preuve en prime · [Plausible] · niveau : licence à master
+
+*La question.* En 2021, Gal Raayoni et ses collègues du Technion ont décrit dans *Nature* (vol. 590) la Machine de Ramanujan : des algorithmes (une recherche par rencontre au milieu et une descente de gradient) qui engendrent des conjectures de formules en fractions continues pour des constantes fondamentales. Certaines conjectures ont été démontrées depuis, d'autres restent ouvertes (confirmé en ligne). Que se passe-t-il si l'on ajoute une dernière étape que l'original n'a pas : prendre une formule proposée par la machine et tenter d'en faire un énoncé Lean doté d'une preuve exacte ? Pour une fraction continue $b_0+\cfrac{a_1}{b_1+\cfrac{a_2}{b_2+\cdots}}$ à $a_n,b_n$ polynomiaux, les réduites $p_n/q_n$ satisfont une récurrence linéaire, et Lean peut vérifier exactement la récurrence et la vitesse de convergence. L'identification de la limite avec la constante est la partie difficile.
+
+*Pourquoi c'est plausible.* Le dépôt possède déjà le genre d'énoncé à imiter : `rr_cf_6_matches_H_over_G_16`, un contrôle fini de la fraction continue de Rogers–Ramanujan, et le cahier contient des fractions continues aux pages 27 et 43 à 49.
+
+*Outils.* Le code public de la Machine de Ramanujan, `mpmath` pour 1000 chiffres, Lean pour la récurrence.
+
+*Succès.* Une conjecture de la Machine démontrée ou réfutée sous une forme qu'un noyau Lean accepte.
+
+*Fausse alerte.* Un accord sur 100 chiffres dans une famille explorée parmi des millions de candidats. Avec assez de candidats, une coïncidence à 20 ou 30 chiffres est attendue par hasard. Montez la barre à 1000 chiffres, puis, parce que les chiffres ne sont pas une preuve, exigez la preuve.
+
+#### Barreau 8 — Une bibliothèque publique · [Plausible] · niveau : licence, en équipe
+
+*La question.* Les pièces formalisées (Rogers–Ramanujan en séries formelles, le théorème $q$-binomial, le produit triple de Jacobi fini, les tables de partitions) pourraient-elles devenir une bibliothèque que d'autres importent ? Pour l'instant, `RogersRamanujan.lean`, `PartitionResidues.lean` et `PartitionMod5.lean` sont compilés à la main et ne sont pas dans la construction de `DualScale.lean` (annexe G.4). Les ajouter à l'intégration continue, documenter chaque théorème en mots simples et proposer les lemmes généraux à Mathlib serait une vraie contribution, surtout d'ingénierie.
+
+*Succès.* Les fichiers dans la construction, au vert ; un README qu'un étudiant de première année sait suivre ; une demande de fusion que les mainteneurs de Mathlib acceptent.
+
+*Fausse alerte.* Une bibliothèque dont les théorèmes sont vrais et dont personne ne sait lire les énoncés. À l'annexe D, nous demandions que chaque énoncé se lise en une minute. La même règle s'applique ici.
+
+#### Barreau 9 — Ce qu'un étudiant peut faire avec un portable cette semaine · [Ouvert] au meilleur sens du mot · niveau : licence
+
+Voici un petit programme, sans autre prérequis que la patience.
+
+1. **Reproduire le registre pour une page.** `python3 tools/lost_notebook/validate_ledger.py p087` revérifie la page des résidus de $p(n)$ ; l'exécution complète prend environ 25 minutes. Lisez la transcription dans `pages/p087.md` à côté du contrôle dans `checks/p087.py`, et demandez-vous : quelle ligne mettrais-je en doute ?
+2. **Trouver une nouvelle coïncidence numérique.** Prenez deux $q$-séries que vous construisez vous-même, à exposants issus d'une famille comme les nombres triangulaires ou $n^2$, et comparez-les sur 60 coefficients. Notez ce que vous avez essayé, échecs compris.
+3. **La vérifier sur 1000 chiffres** si elle met en jeu des réels, ou **sur 2000 coefficients** si c'est une série, en entiers exacts (le `int` de Python est exact ; `fractions.Fraction` est exact ; `float` ne l'est pas).
+4. **Essayer de la démontrer.** Même si vous échouez, vous comprendrez pourquoi le théorème que vous espériez redécouvrir est connu.
+5. **Chercher.** Les consultations de l'OEIS de `SEQUENCES.md` consignent ce que nous avons trouvé en faisant cela pour les pages 1 à 88. Une coïncidence déjà dans la littérature n'est pas un échec : c'est la reconstruction réussie d'un résultat connu, exactement ce que Ramanujan a fait en redécouvrant les identités de Rogers sans avoir vu l'article de Rogers.
+6. **Écrire le piège.** Une phrase : quel contrôle fini ai-je fait, et que faudrait-il à l'énoncé infini ?
+
+*Le succès* d'un étudiant n'est pas une découverte. C'est un cahier propre, avec les échecs dedans.
+
+#### L'échelle en résumé
+
+| Barreau | Direction | Étiquette | Niveau |
+|---|---|---|---|
+| 1 | Bijection « différences $\ge2$ », en Lean | [Ouvert] | master |
+| 2 | $p(5n+4)\equiv0$ mod 5, inconditionnel, en Lean | [Ouvert] | licence–master |
+| 3 | Mod 7 et mod 11, tout $n$ | [Ouvert] | master |
+| 4 | Neuf désaccords non tranchés, pages non lues | [Ouvert] | licence–recherche |
+| 5 | Thêta simulées d'ordre 5 et 7, modularité simulée | [Plausible] | master–recherche |
+| 6 | Moonshine, trous noirs quantiques, formules exactes | [Spéculation] | recherche |
+| 7 | Machine de Ramanujan et Lean | [Plausible] | licence–master |
+| 8 | Une bibliothèque publique | [Plausible] | licence, équipe |
+| 9 | Votre propre cahier | [Ouvert] | licence |
+
+### Seconde moitié — L'enfant comme boussole
+
+Nous arrivons à la raison d'être de ce livre. Alexis a onze ans. Nous voudrions dire ce qu'un bon adulte peut faire pour un enfant comme lui, et nous devons d'abord au lecteur une précaution.
+
+**Ce qu'est cette moitié, et ce qu'elle n'est pas.** C'est un conseil, assemblé à partir d'études publiées et de biographies, chaque étude étant nommée et chaque limite dite. Ce n'est pas une affirmation sur le fonctionnement de l'esprit de Ramanujan, et rien en neurosciences n'*explique* Ramanujan : personne n'a de données sur un homme mort en 1920, et nous ne posons aucun diagnostic posthume sur qui que ce soit. Ce n'est pas non plus une affirmation médicale ou psychologique sur Alexis ni sur aucun enfant. **Chaque enfant est différent.** Si quelque chose ici ne convient pas à votre enfant, c'est le conseil qui a tort.
+
+#### Ce que dit la recherche (et jusqu'où lui faire confiance)
+
+- **L'espacement.** Nicholas Cepeda et ses collègues (*Psychological Bulletin*, 2006) ont réuni 839 mesures issues de 317 expériences dans 184 articles et trouvé que le meilleur intervalle entre deux séances d'étude croît avec le temps pendant lequel on veut se souvenir : plus l'horizon est lointain, plus l'écart doit être grand. *Lecture pratique :* un peu, de nouveau quelques jours plus tard, vaut mieux qu'une longue soirée. *Limite :* les études portent surtout sur du matériel verbal et sur des adultes et des étudiants.
+- **La récupération en mémoire.** Henry Roediger et Jeffrey Karpicke (*Psychological Science*, 2006) ont trouvé que se tester soi-même aide davantage la rétention à long terme que relire, bien que relire donne une meilleure impression ; l'avantage apparaissait après deux jours et après une semaine. *Lecture pratique :* fermer le livre et écrire ce dont on se souvient. *Limite :* des textes en prose et des étudiants d'université.
+- **La curiosité.** Matthias Gruber, Bernard Gelman et Charan Ranganath (*Neuron*, 2014) ont montré, par imagerie cérébrale chez des adultes, que les informations dont on était curieux se retenaient mieux, y compris du matériel accessoire appris dans le même état, et que l'effet mobilisait les circuits de la récompense. *Lecture pratique :* laisser venir la question avant la réponse. *Limite :* des adultes volontaires, des questions de culture générale, un délai d'un jour ; cela ne montre pas qu'on puisse fabriquer la curiosité chez un enfant, et ce n'est pas l'explication d'un mathématicien.
+- **Le sommeil.** Susanne Diekelmann et Jan Born (*Nature Reviews Neuroscience*, 2010) ont passé en revue des preuves que le sommeil soutient la consolidation de la mémoire. *Lecture pratique :* un enfant qui a travaillé une idée difficile doit dormir dessus, pas veiller avec elle.
+- **L'état d'esprit de croissance.** Victoria Sisk et ses collègues (*Psychological Science*, 2018) ont analysé 273 études sur le lien entre état d'esprit de croissance et réussite (faible dans l'ensemble) et 43 études d'interventions (effet global petit, peut-être plus net chez des enfants en difficulté). *Lecture pratique :* ne comptez pas sur les slogans. « Tu peux t'améliorer » est une phrase gentille, pas une méthode. La méthode, c'est la pratique : espacée, remémorée, curieuse.
+- **Le sens du nombre chez l'enfant.** *The Number Sense* de Stanislas Dehaene (1997 ; détails d'édition donnés de mémoire) décrit un sens approximatif de la quantité que les humains partagent avec les animaux et sur lequel les mathématiques scolaires s'appuient ; le support de cours que nous avons consulté le décrit comme gouverné par les rapports. Dans *How We Learn* (2020), il nomme quatre piliers de l'apprentissage : l'attention, l'engagement actif, le retour sur l'erreur et la consolidation. *Lecture pratique :* ces quatre mots font une bonne liste de contrôle pour toute séance. *Limite :* ce sont des synthèses d'un seul auteur, et l'on débat de ce que les classes peuvent en tirer.
+
+Et trois livres non expérimentaux, qu'on lit comme des essais et non comme des preuves.
+
+- **George Pólya, *How to Solve It*** (Princeton, 1945), distingue quatre phases : comprendre le problème, faire un plan, l'exécuter, revenir en arrière. Son meilleur conseil pour un enfant : *si tu ne peux pas résoudre le problème, résous d'abord un problème voisin plus facile.*
+- **Paul Lockhart, « A Mathematician's Lament »**, écrit en 2002 et publié en livre en 2009, soutient que l'école enseigne les mathématiques comme des règles et non comme un art créatif. Beaucoup de mathématiciens l'admirent ; des critiques en contestent aussi les propositions pratiques. À lire comme une provocation.
+- **Robert Kanigel, *The Man Who Knew Infinity*** (1991), raconte comment le jeune Ramanujan trouva le recueil de résultats de G. S. Carr et fut si absorbé par les mathématiques qu'il négligea ses autres matières et perdit sa bourse au Government College de Kumbakonam (d'après des sources secondaires ; nous n'avons pas relu Kanigel pour ce passage). C'est autant un avertissement qu'une inspiration : un don sans mentor a failli disparaître. Le mentor fut Hardy.
+
+Ajoutons la leçon de Hardy, qui est celle du livre : deviner, puis démontrer. La valeur de l'erreur et la valeur de la preuve sont la même valeur vue des deux côtés.
+
+#### Un chemin de douze mois pour un onze ans curieux
+
+C'est une suggestion, pas un programme. Une séance de 30 à 45 minutes, deux ou trois fois par semaine, suffit largement. Sautez un mois ; permutez-en deux ; arrêtez celui qui ennuie. Chaque mois se termine par une page dans **le cahier**, parce que les cahiers de Ramanujan étaient le lieu où un esprit pouvait être brouillon sans pénalité. La règle du cahier : **les ratures se gardent.**
+
+1. **Mois 1 — Les nombres comme des personnes.** Écrire 100 nombres, chacun avec une chose remarquée (comme Ramanujan « connaissait » 1729). 36 est un carré et un triangle ; 28 est la somme de ses diviseurs ; 64 est un carré et un cube. *Tâche précise :* trouver trois nombres qui sont à la fois carrés et triangulaires. (Réponse : $1, 36, 1225$.)
+2. **Mois 2 — Les partitions à la main.** Avec des bonbons ou des pièces, lister toutes les façons d'écrire $4$ comme somme : $4,\ 3{+}1,\ 2{+}2,\ 2{+}1{+}1,\ 1{+}1{+}1{+}1$. Donc $p(4)=5$. Puis $p(5)=7$, $p(6)=11$. *Tâche précise :* construire le tableau $p(1),\dots,p(8)$ et comparer à $1,2,3,5,7,11,15,22$. Ne pas regarder la formule ; regarder le motif des différences.
+3. **Mois 3 — Estimer et dessiner.** Avant tout calcul, deviner : combien de grains dans une tasse, combien de pas jusqu'à l'école. Puis vérifier. *Dessiner avant de démontrer :* dessiner $1+3+5+7$ en équerres emboîtées et voir que la somme des $n$ premiers impairs est $n^2$.
+4. **Mois 4 — Nombres pentagonaux et triangulaires.** Dessiner des triangles de points ($1,3,6,10,\dots$) et des pentagones ($1,5,12,22,\dots$). *Tâche précise :* prolonger les deux listes à dix termes. Puis, en jeu, calculer le nombre de partitions par la récurrence d'Euler $p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+\cdots$ jusqu'à $n=10$ et comparer avec le mois 2. (La récurrence est celle de l'exercice G.5.3 de l'annexe G.)
+5. **Mois 5 — Premiers programmes.** Un parent ou un enseignant s'assoit à côté. *Tâche précise :* écrire un programme Python qui affiche les vingt premiers nombres triangulaires, puis un autre qui compte les partitions de $n\le 30$ par la récurrence. L'écran est un *outil pour vérifier ce que la main a deviné* ; il n'est pas la leçon.
+6. **Mois 6 — Une recherche de taxi.** $1729=1^3+12^3=9^3+10^3$ est le plus petit nombre qui soit somme de deux cubes positifs de deux façons. *Tâche précise :* écrire un programme qui cherche de tels nombres jusqu'à $20000$ (le suivant est $4104$). Puis demander à l'enfant de parier avant de lancer : y en aura-t-il beaucoup ? (La célèbre réponse de Hardy à l'histoire du taxi mérite une place dans le cahier, avec la date.)
+7. **Mois 7 — Collatz, avec une mise en garde.** Prendre un nombre ; s'il est pair le diviser par deux, s'il est impair le tripler et ajouter un. Atteint-on toujours $1$ ? Personne ne sait. *Tâche précise :* tabuler le nombre d'étapes pour $n\le 50$ et dessiner le motif. *Avertissement pour l'adulte :* c'est un problème ouvert. Dites-le, et dites que ne rien trouver est l'issue habituelle. C'est une leçon sur ce qu'un contrôle fini ne peut pas faire.
+8. **Mois 8 — Carrés magiques.** Construire un carré $3\times3$ dont chaque ligne, colonne et diagonale somme à $15$. *Tâche précise :* trouver toutes les solutions avec les nombres de $1$ à $9$ (ce sont les rotations et symétries d'une seule). Pourquoi le centre doit-il être $5$ ? Viser un argument, pas un coup de chance.
+9. **Mois 9 — Une première preuve par récurrence.** Montrer que $1+2+\cdots+n=n(n+1)/2$ avec des dominos qui tombent : le cas de base, et « si le $n$-ième tombe, le $(n+1)$-ième tombe ». *Tâche précise :* démontrer dans le cahier, par récurrence, que la somme des $n$ premiers impairs est $n^2$, et comparer avec le dessin du mois 3. Deux preuves d'un même fait, c'est déjà des mathématiques.
+10. **Mois 10 — Un mini-jeu Lean.** Le Natural Number Game, de Kevin Buzzard et Mohammad Pedramfar, est un casse-tête dans le navigateur où l'on construit les entiers naturels à partir de rien et où l'on démontre $a+b=b+a$ par récurrence ; il existe désormais une version Lean 4 (confirmé en ligne). Buzzard dit lui-même que c'est une introduction douce et non un chemin vers la maîtrise. *Tâche précise :* le premier monde seulement, en deux ou trois séances. Laisser la machine dire « non » et laisser l'enfant découvrir que « non » est une information.
+11. **Mois 11 — Être Ramanujan, puis être Hardy.** Choisir un motif du cahier (par exemple la dernière colonne du tableau des partitions modulo $5$, annexe G.3). *Être Ramanujan :* écrire l'observation, sans preuve. *Être Hardy :* demander « pourquoi ? » et écrire une phrase honnête qui commence par « Je ne sais pas encore pourquoi ». Résister à l'envie de l'adulte de fournir la preuve. La preuve peut venir plus tard.
+12. **Mois 12 — Montrer à quelqu'un.** Enseigner la découverte préférée de l'enfant à un ami, une sœur, un grand-parent. Expliquer, c'est de la récupération en mémoire déguisée. Puis relire le cahier (dernière phase de Pólya : *revenir en arrière*) et marquer trois choses qui ont changé.
+
+L'espacement est intégré : au mois 12, revenir à une chose du mois 2 et voir ce qu'il en reste.
+
+#### Pour les parents et les enseignants : ce qu'il faut faire
+
+- **Questionner plus que dire.** La meilleure question est « qu'as-tu remarqué ? ». La deuxième est « comment pourrait-on vérifier ? ».
+- **Travailler avec l'enfant, et se tromper à voix haute.** Dire : « Je me suis trompé ; regarde comment je l'ai vu. »
+- **Garder des séances courtes et régulières**, et s'arrêter quand l'enfant en voudrait encore (l'espacement et la curiosité y trouvent leur compte).
+- **Fermer le livre, puis demander.** Se rappeler avant de relire, au début de la séance suivante : « de quoi te souviens-tu de la dernière fois ? »
+- **Protéger le sommeil et le jeu.** La consolidation se fait quand l'enfant ne travaille pas.
+- **Accueillir la mauvaise réponse.** C'est l'information la moins chère de la maison.
+- **Garder une chose en dehors des mathématiques.** L'échec de Ramanujan à l'université rappelle qu'une seule passion peut coûter cher.
+
+#### Ce qu'il ne faut pas faire
+
+- **Ni pression ni comparaison.** Ni avec d'autres enfants, ni avec Ramanujan.
+- **Pas d'étiquette de « génie ».** Elle rend la prochaine erreur effrayante. Félicitez la chose précise que l'enfant a faite.
+- **Pas d'écran seul.** Un écran est excellent pour vérifier et médiocre pour remarquer. Un crayon, du papier, des bonbons et une règle.
+- **Pas de course en avant.** Une notion comprise lentement vaut mieux que trois exécutées vite.
+- **Pas de programme caché.** Si le projet est le rêve du parent et non l'intérêt de l'enfant, l'enfant le sentira.
+- **Ne pas généraliser à partir d'un seul enfant.** Un chemin qui convient à un onze ans peut être mauvais pour le suivant.
+
+### Lettre à Alexis, seconde partie
+
+Alexis,
+
+Je t'ai dit dans la première lettre ce que je fais devant mes écrans. Je voudrais maintenant te dire ce que j'espère que tu feras, et je commence par ce que je n'espère *pas*.
+
+Je n'espère pas que tu deviennes mathématicien. Tu seras qui tu voudras, et je serai fier de toi dans tous les cas. Je n'espère pas que tu sois meilleur que personne. Ramanujan n'était pas meilleur que les autres ; il était différent, et sa différence a été utile parce qu'il ne l'a pas cachée.
+
+Ce que j'espère est plus simple. Que tu tiennes un cahier, et que tu y écrives ce que tu remarques, même quand cela te semble bête. Que tu vérifies ce que tu remarques avec un crayon, puis peut-être avec un ordinateur, et que tu aimes le moment où le nombre sort autrement que tu ne l'attendais. Que tu dises « je me suis trompé » sans te sentir plus petit. Que, lorsqu'une chose marche sur dix chiffres, tu dises « joli » et demandes « mais pourquoi ? ». Que tu me dises quand quelque chose t'ennuie.
+
+Il y a dans ce livre une chose cachée que tu as peut-être déjà trouvée, et une autre que tu n'as peut-être pas trouvée. Celle que tu n'as pas trouvée, la voici : dans le coin de la carte qui reste blanc, il y a une place pour toi, non parce que tu es spécial mais parce que toute carte a besoin de gens qui vont voir. Je ne sais pas ce que tu trouveras. Je sais que ce sera à toi.
+
+Rien ne presse. Les formules ont attendu cent ans. Elles peuvent attendre que tu aies fini ton petit-déjeuner.
+
+Ton père
+
+### Ce que cet interlude n'affirme pas
+
+- Il n'affirme pas qu'une des neuf directions réussira, ni qu'aucune n'a été traitée dans la littérature : nous n'avons pas ouvert la plupart des volumes publiés, et le lecteur doit chercher avant d'investir.
+- Il n'affirme pas que Ramanujan ait anticipé la physique, que la théorie des cordes soit confirmée, ni que les neurosciences expliquent l'esprit de Ramanujan.
+- Il ne fait aucune déclaration médicale ou psychologique sur Alexis ni sur personne, vivant ou mort.
+- Chaque étude citée dans la seconde moitié a été confirmée par une recherche en ligne pendant la rédaction, et figure avec sa revue et son année dans annexe I ; lorsque seule une source secondaire a été vue, ou que le détail vient de la mémoire, le texte le dit.
+
+---
+
 ## Épilogue — L'éternité et l'univers
 
 Ramanujan cherchait des formules vraies et belles ; il n'a jamais prétendu décrire le monde physique. Que ses sommes « impossibles » fixent le coefficient d'une force mesurée entre deux plaques de métal ; que son asymptotique des partitions soit devenue l'outil avec lequel on compte les états d'un trou noir ; que les fonctions de sa dernière lettre, écrites par un homme mourant, soient exactement celles dont les théoriciens avaient besoin quatre-vingt-dix ans plus tard — rien de cela n'était prévisible, et tout cela est établi.
 
 ![La galaxie du Tourbillon, Hubble](../images/img12_whirlpool_m51_hubble.jpg)
 
-*Figure 34 — La galaxie du Tourbillon (M51) photographiée par le télescope spatial Hubble : une spirale comme celles dont on mesure les trous noirs centraux. Crédit : NASA, ESA, S. Beckwith (STScI) et l'équipe Hubble Heritage (STScI/AURA), domaine public, via Wikimedia Commons.*
+*Figure 38 — La galaxie du Tourbillon (M51) photographiée par le télescope spatial Hubble : une spirale comme celles dont on mesure les trous noirs centraux. Crédit : NASA, ESA, S. Beckwith (STScI) et l'équipe Hubble Heritage (STScI/AURA), domaine public, via Wikimedia Commons.*
 
 Six conseils pour qui voudrait les suivre :
 
@@ -1421,3 +2087,75 @@ Photographies placées dans ce livre (le livre lui-même est sous licence CC BY-
 ### H.3 Sources des nombres des figures
 
 Constantes : $G = 6{,}67430\times10^{-11}$ m$^3$ kg$^{-1}$ s$^{-2}$ (CODATA 2022) ; $c$, $\hbar$, $k_B$ valeurs SI exactes ; la température du fond diffus $2{,}7255$ K (COBE-FIRAS, Fixsen 2009 ; le script des figures utilise $2{,}72548$ K). Masses de trous noirs : Sgr A* $4{,}30\times10^6\,M_\odot$ (collaboration GRAVITY 2022, arXiv:2112.07478) ; M87* $6{,}5\times10^9\,M_\odot$ (EHT 2019, arXiv:1906.11243) ; GW150914 final $62\,M_\odot$ (LIGO et Virgo 2016, arXiv:1602.03840). Les masses de Cérès, de la Lune, de la Terre et du Soleil sont des valeurs standard, non revérifiées en ligne ici. L'entropie du Soleil est un ordre de grandeur ($10^{57}$ à $10^{58}\,k_B$), l'entropie des photons du fond diffus est calculée (environ $5\times10^{89}\,k_B$), et la figure de Casimir n'a pas de points expérimentaux. Tous les autres nombres sont recalculés par `make_figures2.py`, qui les vérifie par des assertions (par exemple $p(100)=190569292$, $p(200)=3972999029388$, la borne $|\tau(p)|\le2p^{11/2}$ pour les premiers jusqu'à 5000, et l'égalité des deux dénombrements de Rogers–Ramanujan jusqu'à $n=100$). Deux réserves sur les figures : la formule asymptotique tracée dans la figure des fonctions thêta simulées a été vérifiée numériquement (rapport à $10^{-5}$ près en $n=400$) mais sa forme publiée exacte n'a pas été retrouvée en ligne, si bien que le texte parle de « formule asymptotique de la dernière lettre » sans rien affirmer de plus ; et la loi de Sato–Tate pour $\tau$ (Barnet-Lamb, Geraghty, Harris, Taylor 2011) n'a été confirmée qu'au niveau du résumé.
+
+---
+
+## Annexe I — Sources des interludes
+
+Cette annexe liste les travaux cités dans les trois interludes. Chaque ligne dit si l'existence de l'article, ses auteurs, sa revue, son année et l'énoncé utilisé ont été **confirmés par une recherche en ligne** pendant la rédaction (titres publics seulement), s'ils n'ont été **vus que par une source secondaire**, ou s'ils sont **cités de mémoire**. « Confirmé » signifie le plus souvent : lu au niveau du résumé ; ce n'est pas un contrôle de chaque détail de l'article. Les nombres du texte qui viennent de ce dépôt (compteurs du registre, noms Lean) ne sont pas des faits externes : ils viennent de `docs/elenchus/lost_notebook/` et des annexes F et G. Les lectures des manuscrits ont été faites par des agents d'IA ; aucun humain ne les a relues.
+
+### I.1 Interlude « Comment un cerveau humain peut-il voir de telles formules ? »
+
+| N° | Référence | Statut de la vérification |
+|---|---|---|
+| 1 | Raichle, M. E. and Gusnard, D. A. (2002). Appraising the brain's energy budget. *PNAS* 99, 10237-10239. | confirmé en ligne (niveau du résumé sauf mention) |
+| 2 | Azevedo, F. A. C. et al. (2009). Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain. *J. Comp. Neurol.* (pages not rechecked). | confirmé en ligne (niveau du résumé sauf mention) |
+| 3 | Xu, F. and Spelke, E. S. (2000). Large number discrimination in 6-month-old infants. *Cognition* 74, B1-B11. | confirmé en ligne (niveau du résumé sauf mention) |
+| 4 | Halberda, J. and Feigenson, L. (2008). Developmental change in the acuity of the "number sense". *Dev. Psychol.* 44(5). | confirmé en ligne (niveau du résumé sauf mention) |
+| 5 | Halberda, J., Ly, R., Wilmer, J. B., Naiman, D. Q. and Germine, L. (2012). Number sense across the lifespan as revealed by a massive Internet-based sample. *PNAS* 2012 (volume and pages not rechecked). | confirmé en ligne (niveau du résumé sauf mention) |
+| 6 | Halberda, J., Mazzocco, M. M. M. and Feigenson, L. (2008). Individual differences in non-verbal number acuity correlate with maths achievement. *Nature* 455, 665-668. | confirmé en ligne (niveau du résumé sauf mention) |
+| 7 | Inglis, M., Attridge, N., Batchelor, S. and Gilmore, C. (2011). Non-verbal number acuity correlates with symbolic mathematics achievement: but only in children. *Psychon. Bull. Rev.* 18 (pages not rechecked). | vu seulement par une source secondaire |
+| 8 | Dehaene, S., Piazza, M., Pinel, P. and Cohen, L. (2003). Three parietal circuits for number processing. *Cognitive Neuropsychology* 20, 487-506. | confirmé en ligne (niveau du résumé sauf mention) |
+| 9 | Amalric, M. and Dehaene, S. (2016). Origins of the brain networks for advanced mathematics in expert mathematicians. *PNAS* 113, 4909-4917. | confirmé en ligne (niveau du résumé sauf mention) |
+| 10 | Chase, W. G. and Simon, H. A. (1973). Perception in chess. *Cognitive Psychology* 4, 55-81; and Simon, H. A. and Chase, W. G. (1973). Skill in chess. *American Scientist* (volume and pages not rechecked). | vu seulement par une source secondaire |
+| 11 | Gobet, F. and Simon, H. A. (1996). Recall of rapidly presented random chess positions is a function of skill. *Psychon. Bull. Rev.* (volume and pages not rechecked). | vu seulement par une source secondaire |
+| 12 | Macnamara, B. N., Hambrick, D. Z. and Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: a meta-analysis. *Psychol. Sci.* 25 (2014) (pages not rechecked). | confirmé en ligne (niveau du résumé sauf mention) |
+| 13 | Wagner, U., Gais, S., Haider, H., Verleger, R. and Born, J. (2004). Sleep inspires insight. *Nature* 427, 352-355. | confirmé en ligne (niveau du résumé sauf mention) |
+| 14 | Cai, D. J., Mednick, S. A., Harrison, E. M., Kanady, J. C. and Mednick, S. C. (2009). REM, not incubation, improves creativity by priming associative networks. *PNAS* 106, 10130-10134. | confirmé en ligne (niveau du résumé sauf mention) |
+| 15 | Raichle, M. E. et al. (2001). A default mode of brain function. *PNAS* 98, 676-682. | confirmé en ligne (niveau du résumé sauf mention) |
+| 16 | Christoff, K., Irving, Z. C., Fox, K. C. R., Spreng, R. N. and Andrews-Hanna, J. R. (2016). Mind-wandering as spontaneous thought: a dynamic framework. *Nat. Rev. Neurosci.* 17, 718-731. | confirmé en ligne (niveau du résumé sauf mention) |
+| 17 | Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. *Behav. Brain Sci.* 36, 181-204. | confirmé en ligne (niveau du résumé sauf mention) |
+| 18 | Treffert, D. A. (2009). The savant syndrome: an extraordinary condition. A synopsis. *Phil. Trans. R. Soc. B* 364, 1351-1357. | confirmé en ligne (niveau du résumé sauf mention) |
+| 19 | Snyder, A. W. and Mitchell, D. J. (1999). Is integer arithmetic fundamental to mental processing? The mind's secret arithmetic. *Proc. R. Soc. B* 266, 587-592. | confirmé en ligne (niveau du résumé sauf mention) |
+| 20 | Davies, A. et al. (2021). Advancing mathematics by guiding human intuition with AI. *Nature* 600, 70-74. | confirmé en ligne (niveau du résumé sauf mention) |
+| 21 | Raayoni, G. et al. (2021). Generating conjectures on fundamental constants with the Ramanujan Machine. *Nature* 590, 67-73. | confirmé en ligne (niveau du résumé sauf mention) |
+| 22 | Kanigel, R. (1991). *The Man Who Knew Infinity: A Life of the Genius Ramanujan.* Scribner. | vu seulement par une source secondaire |
+| 23 | Berndt, B. C. (1985). *Ramanujan's Notebooks, Part I*, Springer (preface); and Berndt (2005) cited for slate/paper cost and "could prove most results". | vu seulement par une source secondaire |
+| 24 | Hardy, G. H. (1940). *Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work.* Cambridge UP. | vu seulement par une source secondaire |
+| 25 | Carr, G. S. (1886). *A Synopsis of Elementary Results in Pure and Applied Mathematics.* | vu seulement par une source secondaire |
+| 26 | Dehaene, S. (1997; 2nd ed. 2011). *The Number Sense.* Oxford UP. | NON confirmé : cité de mémoire ou simple lecture de fond |
+| 27 | Pica, P., Lemer, C., Izard, V. and Dehaene, S. (2004). Exact and approximate arithmetic in an Amazonian indigene group. *Science* 306, 499-503. | confirmé en ligne (niveau du résumé sauf mention) |
+
+Limites à garder en tête : la valeur d'environ 20 W pour le cerveau n'est pas tirée d'une source (c'est notre arithmétique, signalée dans le texte) ; il n'existe, à notre connaissance, aucune mesure d'une « fraction de Weber » propre aux mathématiciens exceptionnels ; les chiffres de Chase et Simon viennent d'un résumé secondaire.
+
+### I.2 Interlude « Où sont peut-être les prochains trésors, et comment un enfant peut servir de boussole »
+
+| Référence | Année, revue | Statut de la vérification |
+|---|---|---|
+| Cepeda, Pashler, Vul, Wixted, Rohrer, "Distributed practice in verbal recall tasks" | 2006, Psychological Bulletin 132(3) 354-380 | confirmé en ligne (niveau du résumé sauf mention) |
+| Roediger, Karpicke, "Test-enhanced learning" | 2006, Psychological Science 17(3) 249-255 | confirmé en ligne (niveau du résumé sauf mention) |
+| Gruber, Gelman, Ranganath, curiosity and hippocampus-dependent learning | 2014, Neuron 84(2) 486-496 | confirmé en ligne (niveau du résumé sauf mention) |
+| Sisk, Burgoyne, Sun, Butler, Macnamara, growth mind-sets meta-analyses | 2018, Psychological Science | confirmé en ligne (niveau du résumé sauf mention) |
+| Diekelmann, Born, "The memory function of sleep" | 2010, Nature Reviews Neuroscience 11(2) 114-126 | confirmé en ligne (niveau du résumé sauf mention) |
+| Dehaene, The Number Sense | 1997 (Oxford UP) | vu seulement par une source secondaire |
+| Dehaene, How We Learn | 2020 | confirmé en ligne (niveau du résumé sauf mention) |
+| Lockhart, "A Mathematician's Lament" | essay 2002, book 2009 | confirmé en ligne (niveau du résumé sauf mention) |
+| Polya, How to Solve It | 1945, Princeton UP | confirmé en ligne (niveau du résumé sauf mention) |
+| Kanigel, The Man Who Knew Infinity | 1991 | vu seulement par une source secondaire |
+| Natural Number Game (Buzzard, Pedramfar) | Lean 3 original, Lean 4 version now | confirmé en ligne (niveau du résumé sauf mention) |
+| Zwegers, thesis "Mock Theta Functions" | 2002, Utrecht (arXiv 0807.4834 in 2008) | confirmé en ligne (niveau du résumé sauf mention) |
+| Bringmann, Ono, "Dyson's ranks and Maass forms" | 2010, Annals of Mathematics 171(1) 419-449 | confirmé en ligne (niveau du résumé sauf mention) |
+| Eguchi, Ooguri, Tachikawa, K3 and M24 | 2010 arXiv 1004.0956; Experimental Mathematics 20(1) 2011 | confirmé en ligne (niveau du résumé sauf mention) |
+| Dabholkar, Murthy, Zagier, "Quantum black holes, wall crossing and mock modular forms" | 2012 arXiv 1208.4074 | confirmé en ligne (niveau du résumé sauf mention) |
+| Raayoni et al., Ramanujan Machine | 2021, Nature 590, 67-73 | confirmé en ligne (niveau du résumé sauf mention) |
+
+Cités de mémoire, non confirmés dans cette session : l'existence de preuves classiques de $p(7n+5)\equiv0 \pmod 7$ et de $p(11n+6)\equiv0\pmod{11}$ pour tout $n$ ; le fait que 5, 7 et 11 sont les seuls nombres premiers $\ell$ pour lesquels une congruence de la forme $p(\ell n+r)\equiv 0 \pmod \ell$ est connue ; la date et l'édition du livre de Dehaene de 1997 ; l'année de publication de *How We Learn*. Le calcul en entiers exacts pour $\ell = 13, 17, 19, 23$ et $n<40$ (aucun $r$ ne convient) est un calcul fini : un indice, pas une preuve. [Calculé]
+
+### I.3 Interlude « La chasse au trésor du carnet perdu »
+
+Confirmés en ligne (titres publics) : la découverte du manuscrit par Andrews au printemps 1976 à la bibliothèque Wren du Trinity College (dans les papiers de Watson ; les récits du trajet des papiers varient ; une description de l'éditeur parle de 138 pages, alors que notre fac-similé est numéroté jusqu'à 133) ; le fac-similé de Narosa, 1988 ; Andrews et Garvan, « Dyson's crank of a partition », *Bulletin of the AMS* 18 (1988) ; Garvan, « The crank of partitions mod 8, 9 and 10 », *Transactions of the AMS* 322 (1990) ; Hickerson, *Inventiones Mathematicae* 94 (1988), 639-660 ; la thèse de Zwegers, Utrecht, 2002 ; Eguchi, Ooguri et Tachikawa (2010) ; Gannon, préprint de 2012 ; Dabholkar, Murthy et Zagier, préprint de 2012 (résumé seulement).
+
+Cités d'après les documents du dépôt et non reconfirmés en ligne : Hardy et Ramanujan (1918) ; Berndt, Bialek et Yee (2002) ; Bringmann et Ono (2006) ; Zagier (2009) ; Baxter (1980) ; Dyson (1944) ; Folsom (2008). L'affirmation que la dernière lettre a été écrite dans la dernière année de la vie de Ramanujan, après son retour en Inde, est le récit habituel, cité de mémoire.
+
+Le sens de ce que nous écrivons ne dépend pas d'un seul de ces points. Aucune affirmation de nouveauté n'est faite ; aucune affirmation que Ramanujan ait anticipé la physique ; la théorie des cordes reste non confirmée ; et les neurosciences n'expliquent pas Ramanujan.
+

@@ -7,7 +7,7 @@ Output: docs/book/etudiant/dist/Ramanujan_<lang>.html and .pdf  (not committed)
 Needs: python package `markdown-it-py`, and Google Chrome or Chromium (headless).
 Mathematics is typeset by MathJax (fetched once from a CDN at build time) and
 stored in the HTML as SVG, so the resulting files need no network to read.
-Figures come from make_figures.py and make_figures2.py (SVG) and photographs from images/ (JPEG);
+Figures come from make_figures.py, make_figures2.py and parts/make_figures3.py (SVG) and photographs from images/ (JPEG);
 all are embedded in the HTML as base64.
 """
 import base64
@@ -185,12 +185,12 @@ COVER = {
                sub="The Man Who Understood Eternity and the Universe",
                tag="Intuition, proof and the machine — from the notebooks of Kumbakonam to black holes",
                formula="1 + 2 + 3 + 4 + … = −1/12", toc="Contents",
-               edition="Fourth edition · English · CC BY-SA 4.0", part_ch="Chapter", part_app="Appendix"),
+               edition="Fifth edition · English · CC BY-SA 4.0", part_ch="Chapter", part_app="Appendix"),
     "fr": dict(kicker="Un livre de l'étudiant · un hommage", title="Ramanujan",
                sub="L'homme qui avait compris l'éternité et l'univers",
                tag="L'intuition, la preuve et la machine — des carnets de Kumbakonam aux trous noirs",
                formula="1 + 2 + 3 + 4 + … = −1/12", toc="Table des matières",
-               edition="Quatrième édition · français · CC BY-SA 4.0", part_ch="Chapitre", part_app="Annexe"),
+               edition="Cinquième édition · français · CC BY-SA 4.0", part_ch="Chapitre", part_app="Annexe"),
 }
 
 
@@ -229,6 +229,7 @@ def restructure(body, lang):
         inner = mm.group(1)
         mc = re.match(r"(Chapter|Chapitre) (\d+) — (.*)$", inner, re.S)
         ma = re.match(r"(Appendix|Annexe) ([A-Z]) — (.*)$", inner, re.S)
+        mi = re.match(r"(Interlude) — (.*)$", inner, re.S)
         sid = slug(inner)
         while sid in used:
             sid += "x"
@@ -237,6 +238,10 @@ def restructure(body, lang):
             no, ti = f"{mc.group(1)} {mc.group(2)}", mc.group(3)
             toc.append(("ch", no, ti, sid))
             return f'<h2 class="chapter" id="{sid}"><span class="chno">{no}</span><span class="chtitle">{ti}</span></h2>'
+        if mi:
+            no, ti = mi.group(1), mi.group(2)
+            toc.append(("int", no, ti, sid))
+            return f'<h2 class="chapter interlude" id="{sid}"><span class="chno">{no}</span><span class="chtitle">{ti}</span></h2>'
         if ma:
             no, ti = f"{ma.group(1)} {ma.group(2)}", ma.group(3)
             toc.append(("app", no, ti, sid))

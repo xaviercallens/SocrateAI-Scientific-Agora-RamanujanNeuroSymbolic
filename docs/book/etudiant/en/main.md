@@ -51,6 +51,9 @@ For a tribute to be worthy of him, it must be exact. Every statement in this boo
 | **[Conjecture]** | Heuristic, conjectural or debated idea. |
 | **[False]** | Statement that is false as written — including when it is Ramanujan's. |
 | **[Computed]** | Number computed for this book, in exact integers or with stated precision, by a script of this repository. A finite computation is evidence, never a proof. |
+| **[Interpretation]** | A reading or sketch proposed by the author, labelled as such; neither a result nor a proof. |
+| **[Established]**, **[Plausible]**, **[Speculation]** | In the interlude on the brain: a result of the scientific literature with its limits; a reason to expect it and no more; an attractive direction resting on analogy. |
+| **[Open]** | In the last interlude: a precise question whose answer is not established in this repository. |
 
 References in square brackets, such as [HardyRamanujan1918], point to `dualscale/refs/bib/dualscale.bib`.
 
@@ -65,6 +68,8 @@ One reading rule: **a [Lean ✓] tag applies to the exact mathematical statement
 ![From the letter to the theorem](figures/pipeline.svg)
 
 *Figure 2 — The path followed by every formula in this book. Most of the formulas in the letters still stop at the second-to-last box: stated, tested, not yet proved here.*
+
+**A treasure hunt.** After Chapter 11, three interludes change the tone without changing the rules: *The Treasure Hunt of the Lost Notebook* tells what the expedition found, and what it did not find; *How can a human brain see such formulas?* gathers what the sciences of the brain do and do not say about mathematical intuition; the last looks at the corners of the map that are still blank and at what a child can do there. They are interludes, not chapters: the book keeps its eleven chapters, and a reader in a hurry may skip them without losing the thread. They are freer in tone, never in content: every statement carries its tag, the readings of the manuscripts are those of AI agents, and nothing there says that neuroscience explains Ramanujan.
 
 Boxes titled "**For Alexis.**" explain the idea of the chapter to an eleven-year-old reader. Older students are allowed to read them too; that is often where one sees whether one has understood.
 
@@ -863,13 +868,675 @@ Ranked from the most accessible to the most ambitious. Each is a genuine open pr
 
 ---
 
+## Interlude — The Treasure Hunt of the Lost Notebook
+
+> *A map with no legend, a chest that is sometimes empty, a few coins that turn out to be false: this is how one reads a notebook that a dead man left in a library.*
+
+Every treasure story begins with a map. Ours begins with a pile of loose sheets in a library in Cambridge, and it ends — it does not quite end — with a ledger of 1514 rows, a handful of theorems checked by a machine, and a list of the places where we found nothing. This interlude tells the expedition as it happened: what we carried, what we dug up, what turned out to be gilded lead. It is written like an adventure story, but every claim in it carries a tag, and the tags are the rules of the game (they are explained in the Foreword: **[Lean ✓]**, **[Theorem]**, **[Physics]**, **[Conjecture]**, **[False]**, **[Computed]**).
+
+One warning, before we leave the harbour. The pages were *read* by AI agents, two readers per page, and **no human has read these transcriptions**. Where we say "the page says", we mean "our readers saw". A treasure map copied by a nervous copyist is still a map, but one should not bet one's life on a digit.
+
+> **For Alexis.** A treasure hunter never says "I found it" before digging. And when the chest is open he does not say "it is gold" before biting the coin. This chapter has a rule: we dig, then we bite, and we write down which one we did.
+
+### 1. The map
+
+**The sheets.** In the spring of 1976, the American mathematician George Andrews, visiting Cambridge, found in the Wren Library of Trinity College a bundle of pages in Ramanujan's handwriting, among the papers of G. N. Watson. It had been sent to Cambridge from the papers of Robert Rankin, who had gathered Ramanujan's fragments; the details of how the bundle passed from hand to hand vary slightly between accounts (the Wikipedia article on the notebook and the Springer description of the Andrews–Berndt volumes agree on the essentials; one of them speaks of 138 pages). It is called the *lost notebook*, although it is not a notebook but loose sheets, written in the last year of his life, after his return to India (the standard account, which we did not check against a primary source). Most of what is on them concerns $q$-series and *mock theta functions*. The sheets were published in facsimile by Narosa in 1988 (*The Lost Notebook and Other Unpublished Papers*), and Andrews and Berndt have since devoted a multi-volume commentary to them.
+
+**What we re-read.** We worked from the Narosa facsimile, which in our numbering has **133 pages**, among which letters, loose sheets and a few printed pages (pages 91, 92 and 133 are printed, not handwritten). Alongside them, **eight letter pages** that Ramanujan sent to Hardy. Every page was read by one AI reader, then re-read against the image by a second one, and every statement that could be tested received an exact computation.
+
+*(See Figure 31 above.)*
+
+**The shape of the territory.** The map is a ledger, one row per statement, with a status:
+
+- **verified to $N$**: the two sides, as read, expanded in exact rational arithmetic, agree on their first 60 coefficients;
+- **mismatch**: they differ somewhere. Either the reading is wrong or the page is;
+- **not checked**: the statement is not a power series identity (a table, a definition, an integral, a scribble) or could not be read well enough.
+
+In figures: **1514 rows — 812 verified, 35 mismatches, 667 not checked.** In 1413 rows the second reader agreed with the first; 68 were corrected, 23 added, 10 disputed. These counts come from the ledger summary generated by our scripts (`LEDGER_SUMMARY`). And the first rule of treasure hunters: *60 matching coefficients support a reading and prove nothing.* Two different series can agree on 60 terms.
+
+*(See Figure 32 above.)*
+
+### 2. The satchel: four tools and four engines
+
+An expedition lives or dies by its equipment. Ours had four tools.
+
+1. **The exact-arithmetic ledger.** Every series is expanded with integers and fractions, never with floating-point numbers. A checked identity is not "numerically close": it is equal, coefficient by coefficient, up to the order tested.
+2. **Lean.** Where a statement is finite and precise, we ask a proof assistant to confirm it. The Lean kernel is an incorruptible customs officer: it does not read the ink, it reads the statement we typed, and it agrees or it does not. **[Lean ✓]** always attaches to the exact statement, never to what the statement suggests.
+3. **The second reader.** Every mismatch was re-read against the image by a second AI reader, who sometimes corrected the first (68 times) and sometimes disputed it (10 times).
+4. **The literature.** Whenever possible, a result was compared with the published source that states it. In the vocabulary of our files: *matched* (we read the formula in the source and compared), *attributed* (we found a source on the very topic but did not compare the formula), *from memory only*.
+
+And the map comes with a legend: *four engines* that explain, on their own, most of the pages (this is the unifying chapter of `MATHEMATICS`).
+
+- **The Jacobi triple product** — a theta series equals a product. It is the engine behind $\varphi$, $\psi$, $f(a,b)$ and the pentagonal number theorem.
+- **The quintuple product** — a second product formula, of degree five, which feeds the identities of level 5.
+- **Heine's transformation and Bailey pairs** — they exchange a series with a parameter for another series; this is where the families of "two- and three-parameter transformations" of pages 1 to 16 and 30 to 42 are placed (by attribution: no entry was derived from these tools here).
+- **Modular transformation — and what fails.** An eta quotient transforms nicely under $\tau\mapsto -1/\tau$. A mock theta function does not: it is almost modular, and the failure is precisely what makes it interesting.
+
+*(See Figure 33 above.)*
+
+### 3. The treasures: ten chests
+
+We opened the chests in the order of the pages. For each: the clue on the page, the key (how we checked it), what was inside, and, when there is one, the trap.
+
+#### Chest 1 — The crank page (page 58)
+
+**The clue.** Page 58 expands the product $\prod_{k\ge1}\frac{1-q^k}{(1-xq^k)(1-q^k/x)}$ up to $q^{21}$. The coefficient of each $q^n$ is a symmetric polynomial in $x$, and Ramanujan writes it as a *product of small factors* in the quantities $a_k = x^k+x^{-k}$. Nobody had yet defined the *crank* of a partition: that came in 1988 (Andrews and Garvan, *Bulletin of the AMS*), after an idea of Dyson in 1944 (*Eureka*). The page contains the generating function of an object that did not exist yet.
+
+**The key.** In Lean, a symmetric polynomial is a list of integers, and the product follows the rule $a_ia_j = a_{i+j}+a_{|i-j|}$.
+
+**Inside.** The theorems `crank_1`, …, `crank_21` say that the coefficient computed from the definition equals the product on the page. Two cross-checks anchor the definition: at $x=1$ the coefficients are the numbers $p(n)$ (`crank_at_one`), and they satisfy the recurrence of the logarithmic derivative (`crank_logDeriv`, for $n\le21$). **[Lean ✓]** (finite statements).
+
+**The trap.** For $n=21$ the page, as inked, is false: `crank_21_inked_false`. On an enlarged crop, the fifth factor is inked $(a_5+a_4+a_2+a_1+1)$, with no $a_3$. With the $a_3$ restored, the identity is exact. A slip of the pen, or a cramped line against the bottom edge of the page? Both are possible; the Lean theorem says only that the line as inked is not the coefficient (the constant terms are 44 and 48). **[False]** for the line as inked.
+
+> **For Alexis.** Imagine that a treasure map has a mistake of one stone: "ten steps from the oak" should have been "eleven". The map is still marvellous. The treasure is still there, one step further. And the machine can say exactly which step was wrong.
+
+*(See Figure 15 above.)*
+
+#### Chest 2 — The tables of page 61: the numbers that were struck out
+
+**The clue.** Page 61 contains nine lists of integers $n$: the values for which the coefficient $\lambda_n$ of the crank series is $0$, $1$, $-1$, … modulo a small polynomial. Ramanujan wrote them without comment. They are rough drafts of nine of the ten tables studied by Berndt, Chan, Chan and Liaw (2005).
+
+**The key.** We computed $\lambda_n$ exactly up to $n=320$ and compared (the published study went to $n=500$). The page's lists carry the conditions modulo $a_2$ and modulo $a_1-1$.
+
+**Inside.** The counts of the lists agree with the published ones (47, 27, 22 and so on), with three exceptions that are the whole interest. First, in the list of the $n$ with $\lambda_n=-1$, **the number 214 is missing** (190 is followed directly by 222), and the published study records the same omission. **[Computed]**
+
+**The gift.** In two of the lists Ramanujan had written numbers, then crossed them out: 115, 123, 139, 155 in one, 17 and 23 in the other. The complete computation shows that **the crossed-out numbers were correct**: they belong in the lists. Ramanujan wrote a true statement, doubted, and struck it out. We do not know why. **[Computed]** (a finding about the ink, not about his mind).
+
+#### Chest 3 — The table of the continued fraction: two wrong cells in two hundred
+
+**The clue.** Page 49 tabulates the coefficients $u_n$ and $v_n$, for $n=1$ to $100$, of the Rogers–Ramanujan continued fraction and of its reciprocal. These are numbers that grow and alternate in sign, and there are two hundred numbers in the table.
+
+**The key.** The coefficients are those of infinite products; in Lean, `rrU_table` and `rrV_table` give all of them for $n\le100$ (the truncation of the product is proved exact).
+
+**Inside.** Every cell is correct except two. The ink has $u_{98}=-59$ where the exact coefficient is $-58$ (a closed loop with a straight descender: not an overwritten digit, our readers say), and $v_{94}=-123$ where the coefficient is $-137$. The theorems `rrU_inked_iff` and `rrV_inked_iff` say that $u_{98}$ and $v_{94}$ are the *only* cells of the table where the inked value differs from the true one. With those two corrected, all 60 coefficients tested agree. **[Lean ✓]** (finite; on the reading of the cells).
+
+**The trap.** A reader who wants to believe that Ramanujan was never wrong would be tempted to "re-read" 59 as 58. Our second reader refused: the ink does not allow it. A reading chosen because it makes the computation agree is not evidence for the glyph.
+
+> **For Alexis.** Two mistakes in two hundred numbers, computed with a pencil and no calculator. If you made two mistakes in two hundred multiplications, your teacher would be amazed.
+
+#### Chest 4 — The two identities that give their name to the fraction
+
+**The clue.** The continued fraction of pages 46 to 50 is built from the two Rogers–Ramanujan functions
+$$G(q)=\sum_{n\ge0}\frac{q^{n^2}}{(q;q)_n},\qquad H(q)=\sum_{n\ge0}\frac{q^{n^2+n}}{(q;q)_n}.$$
+Their quotient, with the factor $q^{1/5}$, is the continued fraction. The identities $G(q)=1/(q,q^4;q^5)_\infty$ and $H(q)=1/(q^2,q^3;q^5)_\infty$ are the keystone: the entries $B$ and $C$ of page 20 become $f(-q^5)G$ and $f(-q^5)H$.
+
+**The key.** A proof. Appendix G proves the first identity by hand; the repository proves both in Lean.
+
+**Inside.** **[Lean ✓]** `rogers_ramanujan_one` and `rogers_ramanujan_two`, in the ring of formal power series over $\mathbb Z$, with no `sorry`, no added axiom (file `Elenchus/LostNotebook/RogersRamanujan.lean`, about 1700 lines, Mathlib only). The route is the other classical one, through a finite identity between polynomials (the $q$-binomial theorem `qb_thm`, Schur's identity in Andrews's form `L0_eq_Fa`, `L1_eq_Fa`, a finite Jacobi triple product `jtp_fin`), then a limit coefficient by coefficient. The same file counts: the number of partitions of $N$ into parts $\equiv\pm1\pmod5$ equals $\sum_k$ (partitions of $N-k^2$ into parts $\le k$) (`card_mod5_eq_sum_card_le`).
+
+**What the chest does not contain.** The combinatorial form "parts differing by at least 2" is not proved in Lean; neither is the analytic form for $|q|<1$. And the three modules of this edition are not imported by the main file of the library, so the continuous integration does not compile them. They were compiled by hand.
+
+*(See Figure 27 above.)*
+
+#### Chest 5 — The fifth-order mock theta functions (pages 19 to 23)
+
+**The clue.** Page 19 states relations such as
+$$\sum_{n\ge0}\frac{q^{n^2}}{(-q;q)_n}=\frac{\sum_{m\in\mathbb Z}(-1)^mq^{5m^2}}{(q,q^4;q^5)_\infty}-2\Phi(q^2),\qquad \Phi(q)=-1+\sum_{n\ge0}\frac{q^{5n^2}}{(q;q^5)_{n+1}(q^4;q^5)_n}.$$
+They link a "mock" series to a theta quotient and to a second series $\Phi$ of the same family.
+
+**The key.** Exact expansion to 60 terms (**[Computed]**); comparison with equation (0.1) of Hickerson and Mortenson's 2014 paper, where the same statement appears; and in Lean, equality of the first 60 coefficients (`p019_05_mod_q60`, `p019_06_mod_q60`, `p019_03_mod_q60`, `p019_04_mod_q60`, `p060_03_id_mod_q60`).
+
+**Inside.** The page states what later became known as the *mock theta conjectures*, proved by Hickerson (*Inventiones Mathematicae*, 1988), and by another method by Folsom (2008). The statements were also shown equivalent to one another by Andrews and Garvan (1989). **[Theorem]** (published). In Lean, only the first 60 coefficients: **[Lean ✓]** *(60 terms, not the identity)*.
+
+**The trap.** In this family the symbol $\phi$ names *different functions on different pages*: $\phi_6$ on page 13, $\phi_{10}$ on page 9, $1+\Phi$ on page 18, $\Phi$ on page 20 (the subscripts and the capitals are ours, not the page's). A reader who forgets this proves false theorems with true symbols.
+
+#### Chest 6 — The last letter: order 3, order 7 and the growth law
+
+**The clue.** In the last letter, Ramanujan defines functions such as $f(q)=1+\frac{q}{(1+q)^2}+\frac{q^4}{(1+q)^2(1+q^2)^2}+\cdots$ and states that the coefficient of $q^n$ in $f(q)$ is, up to a smaller exponential,
+$$(-1)^{n-1}\frac{e^{\pi\sqrt{n/6-1/144}}}{2\sqrt{n-1/24}}.$$
+He adds relations such as $2\phi(-q)-f(q)=f(q)+4\psi(-q)=$ a theta quotient.
+
+**The key.** Exact expansion of both sides of the relations to 60 terms (`p130-08`, `p130-09`); exact coefficients against the formula (`p130-02`); in Lean, `mock3_f_plus_4psi_neg_eq_eta_16`, `mock3_2phi_neg_minus_f_eq_eta_16`, `mock5_chi0_eq_2F0_sub_phi0_neg_16`, `mock6_phi_psi_rho_sigma_exact_16`, `mock7_F0_F1_F2_exact_16` (first 16 coefficients).
+
+**Inside.** The two sides of the relations agree to 60 terms. The coefficients and the formula: $-18520$ against $-18532.89$ at $n=100$, and $-2660008$ against $-2660175.04$ at $n=200$ **[Computed]**. A sharp exact formula, of Rademacher type, was proved by Bringmann and Ono (*Inventiones*, 2006), after Zwegers (doctoral thesis, Utrecht, 2002) had shown what these functions are: pieces of non-holomorphic modular forms, "completed" by a correction. **[Theorem]** (published).
+
+*(See Figure 28 above.)*
+
+> **For Alexis.** In his last letter Ramanujan said he had found a new kind of function, and he gave examples without a proof of what they were. Nobody could say precisely what they are before the thesis of Zwegers in 2002: a clue can wait more than eighty years for its key.
+
+#### Chest 7 — The coefficients of $1/E_6$ (page 104)
+
+**The clue.** With $E_6=1-504\sum\sigma_5(n)q^n$, Ramanujan studies $\sum p_nq^n=1/E_6$ and, on page 104, tabulates thirteen values, from $p_0=1$, $p_1=504$, $p_2=270648$ up to
+$$p_{12}=524663917940510191509934144603104.$$
+
+**The key.** A recurrence, $p_n=504\sum_{k=1}^n\sigma_5(k)p_{n-k}$, and exact evaluation.
+
+**Inside.** **[Lean ✓]** `e6InvCoeff_recurrence`, `e6InvCoeff_table`, `e6InvCoeff_twelve` (finite statements). The thirteen values as read are the exact coefficients; two faint digit groups were read with the computed values in hand, which weakens the evidence about the ink there, not the Lean theorem about the numbers. Below, he adds six terms of a series of exponentials and obtains $p_{12}$ exactly: a numerical test of six terms, not a check of the series. Such series are of the circle-method type of Hardy and Ramanujan (*Proc. London Math. Soc.*, 1918); that the lost-notebook formulas for the coefficients of $1/E_6$ are exact is treated by Berndt, Bialek and Yee (2002), which our files cite but did not open, so we do not assert it here.
+
+#### Chest 8 — The letter on fourth powers: an identity and a number
+
+**The clue.** Pages 93 to 96 propose to replace $1+2x+2x^{16}+2x^{81}+\cdots$ (sums of fourth powers) by a series built on the form $\mu^2+\mu\nu+\nu^2$. The key line is
+$$\mu^4+\nu^4+(\mu+\nu)^4=2\bigl(\mu^2+\mu\nu+\nu^2\bigr)^2.$$
+Test it at $\mu=\nu=1$: $1+1+16=18=2\cdot9$.
+
+**The key.** The identity is proved in any commutative ring, and a finite search is replaced by an argument.
+
+**Inside.** **[Lean ✓]** `fourth_powers_identity`; and `seventyNine_not_sum_18_fourth_powers`: 79 is not a sum of 18 fourth powers of natural numbers (and `seventyEight_not_sum_le_17_fourth_powers`: 78 is not one of 17). Since $79=4\cdot2^4+15\cdot1^4$ is a sum of 19, this is a small tight corner of Waring's problem. The reduction to the values 0, 1, 2 is proved, not assumed.
+
+**The trap.** The page then states asymptotic terms $T_1,\dots,T_{12}$. The terms $T_2$ to $T_6$ pass a numerical test; $T_{12}$, as read, does not (the page has $(13/48)^{s/2}$ and $\tan^{-1}(2/3)$ where the computation gives $(5/24)^{s/2}$ and $\tan^{-1}(1/3)$). Slip, misreading, or a struck line? Open.
+
+#### Chest 9 — The residue tables (pages 87 to 89) and the congruences
+
+**The clue.** Three pages of a five-column table: $p(n)$ modulo 2, 3, 5, 7, 11, for $n$ up to 200, with tallies. In the columns for 5, 7 and 11, the entries at $n=5k+4$, $7k+5$, $11k+6$ are always 0: Ramanujan's congruences.
+
+**The key.** Every legible cell of the transcription was compared with the exact value of $p(n)$; Lean checks it.
+
+**Inside.** **[Lean ✓]** `page87_cells`, `page88_cells`, `page89_cells`, `lostNotebook_partition_residues_card`: the 506 legible cells are true residues. Also `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250`: the three congruences up to index 250. For all $n$: `ramanujan_mod5_of_euler_jacobi`, **conditional** on two hypotheses (the product form of the partition series and Jacobi's cube identity) not proved in Lean. The unconditional proof is classical and given by hand in Appendix G.3.
+
+**What is not in the chest.** Page 89 has only 27 legible cells out of 250; the column of page 88 was first transcribed with the computed table in view. Lean checks that each listed residue *is* the true one, not that the manuscript *shows* it.
+
+*(See Figure 14 above.)*
+
+#### Chest 10 — The false coins: the letters
+
+**The clue.** The eight letter pages hold identities and asymptotic statements .
+
+**The key.** High-precision numerical evaluation (30 to 50 digits), then, when possible, a statement in Lean.
+
+**Inside.** The items marked "illegible" in the first edition were legible: the errors were ours (a factorial sign read as a digit, a 2 read as a 3). On page 75, item (4), the leading coefficient is $2$, not $3$, so Ramanujan's formula is correct. Item (2) reads $\theta=\tfrac13+\tfrac4{135(x+k)}$ with $k$ between $\tfrac8{45}$ and $\tfrac2{21}$: for each integer $x$ from 1 to 1000 the computed $k(x)$ lies strictly between them, and Lean proves the six first cases (`ono75_item2_case_one` to `ono75_item2_case_six`). **[Lean ✓]** (special cases)
+
+**The false coins.** Four items are legible and false as written: page 73 item (7) (a $\sinh$ where a $\cosh$ gives equality to 40 digits); page 73 item (8) (the right side has the wrong sign: `ramanujan73_item8_literal_false`); page 70/71 item III (3) (an approximation written as an equality); page 75 item (7) (a nearest integer: `ono75_item7_nearest_integer_literal_false`). **[False]** as written, and recorded as written: nobody should correct them silently. That is the whole point of the hunt.
+
+### 4. What the whole map says
+
+When all the clues are laid side by side, a shape appears. That is the work of the unifying chapter: **every family present in the ledger is placed in one framework with one notation**, and the families land under the four engines of section 2 — theta functions and eta quotients; the Rogers–Ramanujan identities and their continued fraction; partial and false theta functions; mock theta functions by order (3, 5, 6, 7, 10); rank and crank; Eisenstein series and the coefficients of $1/E_4$, $1/E_6$; Lambert series; asymptotics and the circle method. A script of 40 coherence tests, each combining statements from at least two pages, gives 40 PASS and 0 FAIL (and 4 negative controls, all rejected). **[Computed]** Those tests also support four of the slips independently ($u_{98}$, $v_{94}$, the $a_3$ of page 58, the denominators of page 53). The word "complete" has exactly one meaning here: every family is placed. It does not mean that anything is proved.
+
+What came next in mathematics (this is **[Theorem]**, published):
+
+- *Mock theta functions.* Zwegers showed, in 2002, that they become real-analytic modular forms of weight $1/2$ after the addition of a non-holomorphic completion; Zagier (2009) named the resulting objects *mock modular forms* (their completions are harmonic Maass forms, a notion due to Bruinier and Funke, quoted from memory); Bringmann and Ono used the theory for exact formulas.
+- *Rank and crank.* Dyson asked in 1944 for a statistic that would explain the congruence modulo 11 as the rank explains those modulo 5 and 7; Andrews and Garvan found it in 1988. The tables of pages 58 to 61 concern the generating function of this statistic, written decades earlier. Whether Ramanujan attached a combinatorial meaning to it, the pages do not say. **[Conjecture]**
+- *Hardy–Ramanujan–Rademacher.* The series of the lost notebook for the coefficients of $1/E_6$ is of the same family as the exact formula for $p(n)$.
+
+What this means for physics (stated at its true level; this is **[Physics]**, class "mathematics that physicists use", not discoveries about nature):
+
+- **Counting states.** The Cardy formula for the number of states of a two-dimensional conformal field theory has, at central charge $c=1$, exactly the exponent of the Hardy–Ramanujan formula for $p(n)$. In Lean, that is algebra: `cardy_c1_eq_hardy_ramanujan`. **[Lean ✓]** It is a statement about an exponent, not about black holes.
+- **Quantum black holes.** In certain string theories with $N=4$ supersymmetry, the indexed degeneracies of quarter-BPS black holes are Fourier coefficients of mock Jacobi forms: this is the result of Dabholkar, Murthy and Zagier (2012). **[Physics]** (derived within string theory, mathematically controlled). **These are not Ramanujan's series**: for prime index, they are built from Hurwitz–Kronecker class numbers. Ramanujan's own functions appear in a closely related family of weight 1, which is not the black-hole count: there, $\mathcal Q_{30}$ and $\mathcal Q_{42}$ are said to be "essentially equal" to the order-5 and order-7 functions of the letter to Hardy. The match with our ledger readings was not computed. **[Interpretation]**
+- **Moonshine.** In 2010, Eguchi, Ooguri and Tachikawa observed that the coefficients of the elliptic genus of a K3 surface are dimensions of representations of the Mathieu group $M_{24}$; Gannon proved that they are characters of genuine $M_{24}$-modules (arXiv preprint 2012). This function is not on Ramanujan's pages. In the *umbral* extension, some of his functions (order 3, order 10) are *proposed* to appear for other group elements. **[Conjecture]** (the later existence proof is not in our bibliography).
+- **Hard hexagons.** Baxter solved in 1980 a lattice gas using the Rogers–Ramanujan functions; the critical activity is $(11+5\sqrt5)/2$. **[Physics]** (exact solution).
+
+**What we do not say.** That Ramanujan anticipated anything in physics: the pages contain mathematics only; he studied $q$-series for themselves. That astrophysical black holes have had their states counted: they have not. That string theory is experimentally confirmed: it is not. And that the Lean theorems say anything about the physical assumptions that give their equations meaning: they certify arithmetic and algebra.
+
+### 5. The ledger of the expedition
+
+**What we found.**
+
+| | |
+|---|---|
+| Pages re-read | 133 of 133, and 8 letter pages |
+| Ledger rows | 1514: 812 verified to $N$, 35 mismatches, 667 not checked |
+| Of the 35 mismatches | 26 judged slips on the page itself, 9 left open |
+| Second reader (1514 rows) | 1413 agree, 68 corrected, 23 added, 10 disputed |
+| By kind of statement ($q$-series) | 497 verified, 20 mismatches, 102 not checked |
+| Sequences compared with the OEIS | 29 matches among 76 lookups |
+| Lean | crank to $n=21$; the 200 cells of $u_n,v_n$; $1/E_6$ to $n=12$; $79$ and $78$; 506 residues; Rogers–Ramanujan (formal series) |
+
+**What we did not find.**
+
+- A human reader of our transcriptions: none.
+- Any identity of the lost notebook proved in Lean in its full form, as written on its page.
+- The congruence $p(5n+4)\equiv0\pmod5$ unconditionally in Lean; the congruences modulo 7 and 11 for all $n$.
+- The tables of pages 65 to 68, 72, 73, 83, 84 and 86: integers with multiplicities, scribbles. They are probably crank scratch, untested.
+- A relation of the seventh order in pages 1 to 88: whether the unfinished series of page 19 was heading toward the seventh-order functions of the letter, as page 20 heads toward the fifth, the pages do not show.
+- Any proof that the 667 unchecked rows are right or wrong.
+- Anything new. A slip that "is not known to us to have been noted" means only that we could not open the commentaries (most of the Andrews–Berndt volumes were not accessible).
+
+> **For Alexis.** In a treasure hunt, the list "what we did not find" is as important as the list "what we found". It tells the next explorers where to dig. Perhaps you will be one of them.
+
+### 6. Exercises for the explorer
+
+1. **(Page 58, by hand.)** Expand $\prod_{k\ge1}\frac{1-q^k}{(1-xq^k)(1-q^k/x)}$ up to $q^3$ and write each coefficient in the $a_k=x^k+x^{-k}$, using $a_ia_j=a_{i+j}+a_{|i-j|}$. Check that at $x=1$ you find $p(1),p(2),p(3)=1,2,3$.
+2. **(The struck numbers.)** By computer, compute $\lambda_n$ for $n\le 320$ and list the $n$ with $\lambda_n\equiv-1\pmod{a_2}$ (take $a_2=x^2+x^{-2}$ and reduce). Find the one that is missing from page 61 between 190 and 222.
+3. **(Two cells.)** Compute $u_{98}$ with a program and decide between $-58$ and $-59$. Why can't you "correct" the page by choosing the reading that fits?
+4. **(Fourth powers.)** Prove $\mu^4+\nu^4+(\mu+\nu)^4=2(\mu^2+\mu\nu+\nu^2)^2$ by expanding. Then show that 79 needs at least 19 fourth powers *by hand*: why only $0,1,2$ may appear, and how many fours are needed?
+5. **(The residue tables.)** Rebuild the first rows of the table of pages 87–89 with the pentagonal recurrence $p(n)=p(n-1)+p(n-2)-p(n-5)-\cdots$ (Exercise G.5.3), and check the zero columns at $5k+4$, $7k+5$, $11k+6$.
+6. **(Two faces of the same symbol.)** On pages 9, 13, 18, 20 and 130 the letter $\phi$ names different functions. Write for each page the first four terms of the series named by $\phi$, and show that no two are equal.
+7. **(A growth law.)** For $f(q)$ of the last letter, compute the first 50 coefficients and compare $|a_n|$ with $\frac{e^{\pi\sqrt{n/6-1/144}}}{2\sqrt{n-1/24}}$. What is the relative error at $n=50$?
+8. **(For the brave, open.)** Page 19 stops in the middle of a series $F(q^{1/7})$. Can you finish it? Does it lead to the seventh-order functions? This is a question about the manuscript, not a known theorem. **[Conjecture]**
+
+> **For Alexis.** A map is not made to be admired. It is made to walk on. Take the exercise that looks easiest and do it with a pencil. If you find a mistake in it, that is how real treasure hunts start.
+
+---
+
+## Interlude — How can a human brain see such formulas?
+
+> *A treasure hunter, before digging, asks a different question from the one a mathematician asks. The mathematician asks: "Is the formula true?" The hunter asks: "Who drew this map, and how did he know where to look?"*
+
+Throughout this book we have followed a trail of formulas that Ramanujan left, some on a slate, some in notebooks, some in letters, some on the loose pages we have called the Lost Notebook. We have checked them, in Lean when we could, in exact numbers when we could not, and we have seen that most are true, a few are false, and a handful are still locked chests. A last question remains, the one a child asks first: *how did he know where to dig?*
+
+This interlude does not answer it. Nobody can. What it does is gather what the sciences of the brain and mind actually say about mathematical intuition in general, say plainly what is solid and what is a guess, and then draw one clearly labelled map, a hypothesis, of how a Ramanujan-like proposal might arise. A map is not the territory. Every statement carries a tag.
+
+### The tags of this interlude
+
+| Tag | Meaning |
+|---|---|
+| **[Established]** | Reported in a peer-reviewed study or a standard measurement, and checked against the published source for this book. It holds for the people studied, on average, under the conditions of the study. |
+| **[Plausible]** | Consistent with several studies, but contested, indirect, or based on small samples. Reasonable to believe, not safe to rely on. |
+| **[Speculation]** | A guess that fits the facts and that nobody has tested. Included because treasure hunts need hypotheses, never because it is known. |
+| **[Interpretation]** | The author's own synthesis of the above into a story. It is a hypothesis, not a result, and we say what could test it. |
+
+These tags come in addition to the tags of the book ([Lean ✓], [Theorem], [Physics], [Conjecture], [False], [Computed]). Three rules hold for the whole interlude. First, **no neuroscience study ever examined Ramanujan's brain**, and none can: he died in 1920. Second, we make **no medical or psychological diagnosis of anyone, living or dead**. Third, the readings of the manuscripts behind the earlier chapters were made by AI agents, and a finite numerical agreement is evidence, not proof.
+
+---
+
+### 1. The clue in the first chest: what Ramanujan said about himself
+
+Let us start where a hunter starts, with the testimony, and be careful about who is speaking.
+
+**What is documented.** Ramanujan was born in 1887 in southern India. At about fifteen he borrowed from a college library a thick compendium by G. S. Carr, the *Synopsis of Elementary Results in Pure and Applied Mathematics*, published in 1886. Bruce Berndt, who spent decades editing the notebooks, describes it as a book of formulas with very short, sketchy proofs, about 4,865 formulas in some counts (other sources, and Berndt himself, speak of about six thousand theorems, so we take the figure as an order of magnitude), and notes that it contains nothing on functions of a complex variable or on elliptic functions. Ramanujan's later work on elliptic and modular functions is nevertheless profound. [Established, from Berndt's preface to *Ramanujan's Notebooks, Part I* and from standard biographies.] Read that again as a treasure hunter would: his first map was a *list of results*, not a course of proofs. He learned mathematics the way one learns a coastline, by walking along it.
+
+**What he and others reported.** The biographical tradition, with Robert Kanigel's *The Man Who Knew Infinity* (1991) as its main modern source, reports that Ramanujan credited his family goddess Namagiri for his insights; that his mother dreamed of the goddess; and that he described a dream in which a hand wrote elliptic integrals on a red screen, which he wrote down on waking. Paper being expensive, he is thought to have done much of his work on a slate and to have copied only the results into his notebooks. Berndt believed that Ramanujan could prove most of his results but did not record the proofs. [Established that he said such things and that biographers report them; the claim that he could prove most results is Berndt's judgment, not a measurement.] We read these accounts through secondary sources, not from original manuscripts, and we did not have Kanigel's text in front of us for exact wording, so we quote no sentence of it.
+
+**What Hardy reported.** G. H. Hardy, who brought him to Cambridge in 1914, wrote of the first letter that the formulas "defeated me completely; I had never seen anything in the least like them before", and that they "must be true, because, if they were not true, no one would have the imagination to invent them" (as quoted by Kanigel). On his training, Hardy wrote: "The limitations of his knowledge were as startling as its profundity." And Hardy was clear that intuition was not infallibility: in analytic number theory, he said, much of what Ramanujan imagined was wrong. [Established as Hardy's reported judgments; Hardy's later book *Ramanujan: Twelve Lectures* (1940) discusses at length where Ramanujan went astray.]
+
+**What this does and does not tell us.** A man's account of where an idea came from is data about *how it felt*, filtered through his culture and his faith. Ramanujan's devotion was sincere; his own reported attitude was that an equation had no meaning unless it expressed a thought of God. That is a clue about the *experience* of discovery, and humans in many fields describe results arriving whole, unbidden, "from nowhere". But introspection is a poor instrument for finding causes. We do not conclude that the goddess wrote the formulas, nor that she did not; we note only that this is a question science cannot touch. [Established as testimony; any causal reading is outside science.]
+
+So we now put the testimony aside and ask a smaller, answerable question: what does science know about how *any* human brain comes to see a mathematical pattern?
+
+---
+
+### 2. The terrain: what the brain is and what it costs
+
+Figure 34 gives the dimensions of the map-maker.
+
+![The brain's budget](figures/f30_brain_budget.svg)
+
+*Figure 34 — The brain in numbers: share of body weight and of energy use (Raichle and Gusnard, 2002), and the cell counts of Azevedo and colleagues (2009).*
+
+**It is small and costly.** In an average adult, the brain is about 2% of body weight but uses about 20% of the oxygen and calories consumed by the body, a rate that stays remarkably constant whatever one is doing (Raichle and Gusnard, 2002, *PNAS*). [Established.] If a resting body spends about 100 watts, that is about 20 watts, the power of a dim bulb; this last step is our own arithmetic, not a measurement we cite. [Computed, informal.] The point is not the number but the moral: a brain cannot afford to store the world. It must *compress* it.
+
+**It has many parts.** Azevedo and colleagues (2009, *Journal of Comparative Neurology*) counted the cells of adult male brains directly, with a method called the isotropic fractionator, and found on average about 86 billion neurons and about 85 billion non-neuronal cells. The old textbook figure of 100 billion neurons and ten times as many glia had never been counted directly. About 19% of the neurons are in the cerebral cortex, which accounts for about 82% of the brain's mass. [Established; the sample was small, and the study's own conclusion is that the human brain looks like a scaled-up primate brain, not something exceptional in its composition.] So there is no magic cell count to look for.
+
+**What this tells us.** Nothing about Ramanujan, who could have had any brain within the ordinary human range for all we know. It tells us the scale of the problem: tens of billions of neurons, running on a bulb's budget, produce mathematics. Whatever intuition is, it is made of cheap, slow, noisy components that have been taught, by time and practice, to guess very well.
+
+---
+
+### 3. The first key: a number sense we are all born with
+
+Here the science becomes solid.
+
+**Babies and number.** Show a six-month-old infant a stream of arrays of 8 dots, then a new array. If the new one has 16 dots, the baby notices; if it has 12, she does not (Xu and Spelke, 2000, *Cognition*, with size and density controlled). [Established.] The infant is not counting; she is sensing quantity *approximately*, and her sensitivity depends on the **ratio** of the two quantities: 1:2 yes, 2:3 no.
+
+**Weber's law.** The same ratio law governs adults. Psychologists call this the *approximate number system* (ANS), and describe its sharpness by a *Weber fraction* $w$: the smaller $w$, the finer the discrimination. In a model where the internal representation of each quantity is a noisy bell curve, the chance of answering correctly when comparing $n$ and $r\,n$ items is
+
+$$P = 1 - \tfrac12\,\mathrm{erfc}\!\left(\frac{r-1}{\sqrt{2}\,w\,\sqrt{1+r^2}}\right).$$
+
+Halberda and Feigenson (2008, *Developmental Psychology*) estimated $w$ for children aged three to six and for adults and found that acuity improves steadily with age; a later review summarises the change as going from discriminating roughly a 3:4 ratio at age three to roughly a 5:6 ratio at age six. [Established for those samples and that model.] The decimal values of $w$ drawn in Figure 35 (about 0.525 at age three, 0.383 at four, 0.229 at five, 0.179 at six, 0.108 in adults) are **quoted from memory: we could not open the paper's tables in this session and could not confirm them**, so treat the curves as an illustration of the shape of the law, not as data. [Speculation as to the exact decimals; the trend is established.] Figure 35 draws the curves from those numbers. [Computed.]
+
+![The number sense follows a ratio law](figures/f31_number_sense.svg)
+
+*Figure 35 — The number sense follows a ratio law: illustrative curves computed from acuity values $w$ attributed to Halberda and Feigenson (2008) at ages three to six and in adults (decimals quoted from memory, not confirmed; the downward trend with age is established).*
+
+Two further facts. Precision keeps improving into adulthood and peaks around age 30 in a sample of more than 10,000 people online, then declines (Halberda et al., 2012, *PNAS*). And the differences between individuals are large at every age. [Established.]
+
+**Does it matter for mathematics?** In a famous study, Halberda, Mazzocco and Feigenson (2008, *Nature*) found that the acuity of 14-year-olds' number sense correlated with their school mathematics scores from earlier years. [Established as a correlation.] Be careful: later work questioned how strong and how general this link is (a 2011 study by Inglis and colleagues found it in children but not in adults), and a correlation does not say that the number sense *causes* mathematical talent. [Plausible that the two are related; causal direction is open.]
+
+**Where it lives.** The neuroscience of number points to a region around the **intraparietal sulcus**, a fold in the parietal lobe, above and behind the ear. Dehaene, Piazza, Pinel and Cohen (2003, *Cognitive Neuropsychology*) propose three parietal circuits for number: a bilateral intraparietal system for quantity, a left angular-gyrus system tied to verbal number, and a posterior superior parietal system for attention. They argue that the horizontal segment of the intraparietal sulcus is the best candidate for a domain-specific number region, because it responds whenever numbers are manipulated, whatever the notation. [Established as a review of imaging and lesion data; the "three circuits" model is a theory, [Plausible].]
+
+**And the surprise about experts.** If advanced mathematics were built on language, you would expect it to live in the brain's language regions. Amalric and Dehaene (2016, *PNAS*) scanned professional mathematicians and non-mathematician controls of similar academic level while they judged whether statements from analysis, algebra, topology and geometry were true. In the mathematicians, the regions engaged (in a small sample) lay outside the classical language areas, and overlapped with the circuits that respond to numbers and space in everyone; the authors conclude that high-level mathematical expertise and basic number sense share common roots in a non-linguistic circuit. [Established as a finding of that study.] The honest caution, which the authors themselves discuss: the same frontoparietal regions serve many things, such as attention, working memory and effort, so the study does not prove that number sense *produces* advanced mathematics. [Plausible as an interpretation.]
+
+For the hunter, this is the first real key: the sense that lets a baby tell a heap of eight from a heap of sixteen and the sense that lets a mathematician judge a formula are, in a measurable way, neighbours. A formula, to the brain, may not be a sentence. It may be a *shape* that one feels is balanced or lopsided.
+
+---
+
+### 4. The second key: expertise is a library of chunks
+
+A chess master shown a position from a real game for a few seconds can replace most of the pieces; a novice replaces a third. The classical numbers, from Chase and Simon (1973) as summarised by Simon and Chase in *American Scientist*, give novices about 33% (about eight pieces) of a game position of about 25 pieces; the master's figure, which we have seen quoted as about 93%, **could not be confirmed in this session and is quoted from memory**. On boards with pieces placed at random, everyone, master and novice, recalls only about three or four pieces. [Established for the classic study, which had very few players; later work (Gobet and Simon, 1996) found that strong players keep some advantage even on random positions, so the effect is real but less clean than first described. The novice figure and the poor recall on random boards were confirmed through secondary descriptions; none of the figures was checked in the original article.] The explanation, which is the theory of *chunking*, is that experts do not remember more things but bigger things: familiar patterns, estimated at tens of thousands, each recognised at a glance. [Plausible, with a famous number, 50,000 chunks, that is an estimate and not a count.]
+
+![Expertise as chunks, and the limits of practice](figures/f33_expertise_chunks.svg)
+
+*Figure 36 — Left: recall of chess positions by experts and novices (Chase and Simon, from a secondary summary). Right: variance in performance explained by deliberate practice, by domain (Macnamara, Hambrick and Oswald, 2014).*
+
+Does expertise just mean practice? The right-hand panel of Figure 36 is a sobering reply. Macnamara, Hambrick and Oswald (2014, *Psychological Science*) pooled many studies and found that the amount of *deliberate practice* explained about 12% of the variation in performance overall: 26% in games, 21% in music, 18% in sports, but about 4% in education and under 1% in professions. Practice is important, the authors conclude, but not as important as has been argued; starting age, working memory and other factors matter too. [Established as a meta-analysis; the effect sizes are debated, for example in re-analyses of the music studies.]
+
+What follows for us is modest. [Plausible]: a mathematician who has looked at thousands of series, products and fractions has a large library of recognisable shapes, and sees "the same thing again" where a novice sees a thicket of symbols. [Established] that experts in games recall real positions better. [Speculation] that Ramanujan's library was unusually large or unusually organised; we do not know, and talent is not just hours.
+
+---
+
+### 5. The third key: sleeping on it, and the wandering mind
+
+Mathematicians have always told stories of the solution that appears after a walk, or on waking. The laboratory has looked at a tame version of this.
+
+**Sleep and insight.** In the *Nature* paper "Sleep inspires insight" (Wagner, Gais, Haider, Verleger and Born, 2004), volunteers practised a task of number sequences that concealed a shortcut rule. After eight hours of sleep or of wakefulness, they were retested. In the sleep group, 13 of 22 (59.1%) discovered the hidden rule; in each of the two wake groups (nocturnal and daytime) only 5 of 22 (22.7%) did. Sleep gave no benefit if there had been no initial training, and a slowing of reaction times across sleep preceded the insight. [Established as a result of one study with small groups; it needs the replications that the literature has partly given and partly questioned, which we did not review.]
+
+**REM.** Cai, Mednick, Harrison, Kanady and Mednick (2009, *PNAS*) used naps and a test of remote word associations. A nap with REM sleep improved performance on problems whose elements had been primed earlier by almost 40% relative to the morning; quiet rest and non-REM sleep did not. The authors suggest REM helps integrate unassociated information. [Established for that experiment; the sample was small, and the mechanism is a hypothesis, [Speculation].]
+
+![Sleeping on it](figures/f32_insight_timeline.svg)
+
+*Figure 37 — Sleeping on it: the share of participants who found the hidden rule after sleep and after wakefulness (Wagner and colleagues, 2004: 13 of 22 against 5 of 22). A laboratory effect, not a model of research mathematics.*
+
+**The wandering mind.** In 2001 Raichle and colleagues described a "default mode" of brain function: a set of regions more active at rest than during demanding external tasks. Christoff and colleagues (2016, *Nature Reviews Neuroscience*) built a framework treating mind-wandering as one member of a family of spontaneous thoughts, which also includes dreaming and creative thinking, thoughts that arise when automatic and deliberate constraints are weak. [Established that such networks exist and are studied; [Plausible] that spontaneous thought contributes to creative leaps; the exact role of the default network in creativity is not settled.]
+
+These are laboratory tasks with students; none is research mathematics. What they support is only this: the brain keeps working on a problem when we are not working on it, and sleep may help it find a hidden structure. If Ramanujan woke with a formula, this is a *kind* of thing that brains are known to do. It does not tell us *how often, how well, or by what mechanism* in him. [Plausible.]
+
+---
+
+### 6. A theory to hold loosely: the brain as a guessing machine
+
+A broad family of theories, presented in a widely read review by Andy Clark (2013, *Behavioral and Brain Sciences*), says that the brain is a prediction machine: it builds a hierarchy of models that predict the incoming signals, and learns by minimising the *prediction error*. On this view, "intuition" is what a well-trained predictive model feels like from the inside: a prediction that arrives before the proof, because the model is already shaped by thousands of earlier cases. [Plausible as a theory, with open debate about how far it explains and about whether it can be falsified. It is **not** an established fact about mathematicians.]
+
+Why is it tempting for our story? Because it explains something we all know: a good guess comes *first* and is *fast*, and the slow, expensive step is the check. The pipeline of this book, from the letter to the Lean kernel, has exactly that shape: intuition, then numerical test, then statement, then proof.
+
+---
+
+### 7. The prodigies: a word of caution
+
+Some people calculate astonishingly, or can name the weekday of any date, or draw a city from memory. Darold Treffert's overview (2009, *Philosophical Transactions of the Royal Society B*) describes savant syndrome as rare, often linked to autism spectrum conditions or to other developmental or acquired conditions, and the prodigious talents as closely tied to memory (a point we only saw through a secondary citation). Allan Snyder and John Mitchell (1999, *Proceedings of the Royal Society B*) proposed that the machinery for lightning-fast integer arithmetic could be within everyone but not readily accessible. [Established as published reviews and a published hypothesis; the Snyder–Mitchell proposal is [Speculation]; other researchers attribute calendrical and calculating skills mainly to intense practice and special interest.]
+
+We stop here, deliberately. Ramanujan is sometimes compared to these cases in popular writing. There is no evidence that places him in a clinical category, and we offer **no diagnosis, posthumous or otherwise**. His documented abilities include something savants usually do not show: new, deep, original mathematics, including results that took Hardy's generation decades to appreciate. The comparison explains little and risks much.
+
+---
+
+### 8. The map: how might a Ramanujan-like proposal arise? [Interpretation]
+
+Now we draw the map. Everything in the next paragraphs is the author's *synthesis*, a hypothesis assembled from the pieces above and from the biographical record. It is [Interpretation] throughout. Each stage rests on documented elements, tagged separately; the *assembly* is not documented.
+
+**Stage 1. A vast exposure to examples.** He began from Carr's *Synopsis*, a catalogue of results [Established], and biographers describe him as calculating prodigiously (we did not check the passages) [Plausible]. On the cognitive side, patterns are learnt from examples; chunking requires thousands of cases. [Plausible.]
+
+**Stage 2. Compression into patterns.** A brain that has met many partitions, continued fractions and $q$-series may compress them into a few recognisable shapes. This is the chunking story of Section 4 applied to formulas. [Speculation as applied to him.]
+
+**Stage 3. Analogy.** A shape seen in one domain, say a continued fraction, is tried in another, say a $q$-series. The Rogers–Ramanujan identities, the mock theta functions and the partition congruences all live at such meeting points. [Plausible as a general mechanism of mathematical discovery; Speculation about his thinking.]
+
+**Stage 4. Numerical verification by hand.** A candidate is tested to many digits. If it matches, confidence rises; if not, it is dropped or repaired. His reported computational skill makes this stage credible for him. [Plausible.] This is exactly the stage that our repository mechanises, with exact arithmetic, before any Lean statement.
+
+**Stage 5. Conjecture.** The pattern is recorded as a formula. [Established: the notebooks and letters contain formulas with no or little proof.]
+
+**Stage 6. The missing step: proof.** Here, by Hardy's account and by the modern record, the chain breaks in an interesting way. Sometimes the formula is right (the Rogers–Ramanujan identities, which we proved in Lean in an earlier chapter), sometimes it is wrong (Items we mark [False]), sometimes it is right but for reasons he did not give. Intuition produces *candidates*; only proof turns candidates into theorems. [Established as a feature of the record.]
+
+**Where the hypothesis could fail.** It might be wrong that Ramanujan's process had these stages; stages 1 to 5 might be a rationalisation after the fact, as introspective accounts so often are. It might be that his mental imagery or his sense of "beauty" did most of the work, and that is not in the model. It might be that rare genetic or developmental factors played a role that no model of average brains captures. We do not know.
+
+**What experiments could test pieces of it.** Careful: none of these tests the story about *Ramanujan*. They test whether *the pieces are right for living humans and for machines*.
+
+1. *Judgments of plausibility by expert mathematicians.* Show mathematicians true and false identities of similar form, in short timed exposures, and measure whether accuracy exceeds chance, how it depends on experience, and whether it correlates with the speed of the first impression. If experts' fast judgment beats chance on novel identities, "intuition as compressed pattern knowledge" gains support; if not, it loses. [Speculation as a proposal; to our knowledge not done in exactly this form, and we have not searched exhaustively.]
+2. *Imaging during formula judgments*, extending Amalric and Dehaene (2016): do number and space regions respond *more* to formulas that are true than to similar false ones? [Speculation.]
+3. *Machines as models of conjecture-making.* Two published studies show that machines can generate conjectures that mathematicians then examine. Davies and colleagues (2021, *Nature*) used machine learning to find patterns between mathematical objects and used attribution techniques to suggest conjectures in knot theory and representation theory; a critic, Ernest Davis, argued in an arXiv preprint (2021) that the phrase "guiding intuition" overstates what the network did. [Established as a published work; its significance is debated.] Raayoni and colleagues (2021, *Nature*) built the "Ramanujan Machine", algorithms that search for formulas for fundamental constants, in particular continued fractions, and reported dozens of known formulas and new conjectures, some since proved and some still open. [Established as published work.] These do not show how Ramanujan did it. They show that *parts* of the loop (search for patterns, check numerically, state a conjecture) can be done by algorithms, which is what a hypothesis like ours would predict if the loop is largely a matter of search and compression. [Plausible.]
+4. *Lean as a judge.* In this repository, statements of Ramanujan's formulas are tested to many digits and then formalised in Lean 4. This pipeline cannot say how Ramanujan found his formulas, but it measures how many of the *statements we could read and test* survive: a crude quantity that bears on his intuition only loosely, because the sheets are a selection, the readings are by AI agents, many statements cannot be tested, and finite agreement is evidence, not proof. [Computed and Lean ✓ in the chapters concerned.]
+
+---
+
+### 9. What we cannot know
+
+A treasure hunt only works if the map is honest about its blank spaces. We cannot know:
+
+- **What his brain was like.** There is no scan and no way to obtain one. [Unknowable.]
+- **Whether he was a statistical outlier of an ordinary kind or of an unusual kind.** Genius is a label, not a measurement.
+- **What fraction of his results came by dreams, by calculation, or by slow thought.** Only his own reports remain.
+- **Whether any cause can be put on the feeling that a formula "must be true".** Hardy's remark about imagination is a testimony of awe, not a theory.
+- **Whether a diagnosis would add anything.** It would not, and it is not ours to make.
+
+What we *can* say is smaller and, we think, beautiful: Ramanujan's gifts were *human* gifts. The ingredients that science can name (a number sense, a library of patterns, an appetite for examples, sleep, spontaneous thought) are shared by every brain. What is exceptional is their *combination and intensity*, in a person who was given a book of formulas, a slate, and a reason to keep going.
+
+---
+
+### 10. Open chests: what remains to be found
+
+Every one of these is a proposal for research, not a result.
+
+- **Study what experts feel when a formula "looks right".** Careful experiments on speed and accuracy of mathematicians' first impressions of identities, controlled for the difficulty of the notation. [Speculation, testable.]
+- **Compare notebooks with machine searches.** How many of the formulas in the notebooks could a Ramanujan Machine-style search have found, and which ones lie beyond it? [Speculation, testable using published formulas.]
+- **Compression and proof.** Do formulas that Ramanujan found *without* proof turn out to have unusually short formal proofs? A corpus of Lean statements, such as the one this book builds, could answer, with the caveat that the length of a Lean proof depends on the library. [Speculation, testable.]
+- **Teach pattern-hunting early.** Since number sense is present in infancy and improves for decades, and since games and music show larger effects of practice than professions do, one can test whether *playful* numerical activity improves approximate number acuity and later symbolic skill. Some trial work exists, and the results are mixed; we did not review it, so we make no claim. [Speculation as a research direction.]
+
+---
+
+> **For Alexis.** Here is a secret that the scientists agree on: babies are born with a number sense. In a famous experiment, babies of six months could tell a heap of eight dots from a heap of sixteen without counting, and you were once one of those babies. Your brain is good, right now, at three things that mathematicians need.
+>
+> **Curiosity.** Your brain loves surprises: it is built to notice when the world does something it did not expect. A mathematician's job is to feel that tiny shock ("wait, why is that equal to that?") and not to look away.
+>
+> **Play.** The best way to build a library of patterns is to play with examples: draw the partitions of 6 on paper, try the same game with 7, with 8, and watch the shapes repeat. Nobody asked Ramanujan to love numbers; he borrowed a book and could not stop.
+>
+> **Pattern-hunting.** Look for the thing that stays the same while other things change. Then do what Hardy did: ask "is it *always* true?" and "how would I convince a very stubborn friend?" The stubborn friend is a computer in this book, and the stubborn friend can also be you.
+>
+> Sleep helps. Not because sleep is magic, but because a tired brain is a brain that cannot compare and compress. And remember that practice is *not* everything: you are allowed to be different, as the dedication of this book says. Hunt for treasure in your own way. The map will be yours.
+>
+> A last, honest thing: nobody knows how Ramanujan did it. When the clue is missing from the map, the hunt is not over. It is yours.
+
+---
+
+### Summary of the interlude
+
+| Question | Answer in one line | Tag |
+|---|---|---|
+| Is there a brain sense of number? | Yes: babies and adults compare quantities by ratio; acuity changes with age. | [Established] |
+| Does advanced mathematics use the language regions? | In a 2016 study of professional mathematicians, mostly no; it recruits number and space circuits. | [Established] |
+| Do experts see bigger patterns? | In chess, yes (chunking); the exact numbers and the role of practice are debated. | [Established] / [Plausible] |
+| Does sleep help insight? | In two laboratory studies, yes, with small samples. | [Established] / [Plausible] |
+| Is intuition a predictive model? | A leading theory; not proved for mathematics. | [Plausible] |
+| How did Ramanujan do it? | Unknown. The six-stage map is a hypothesis. | [Interpretation] / [Speculation] |
+| Was he a "savant" or did he have a condition? | No evidence; we make no diagnosis. | — |
+
+---
+
+## Interlude — Where the next treasures may lie, and how a child can be the compass
+
+Every treasure map ends with a blank corner. In Appendix F we drew what the maps of the lost notebook contain: 133 pages, 812 statements verified to 60 coefficients, 35 mismatches, 667 statements that are not power-series identities. Here we draw the corner that is still blank. The chapter has two halves. The first is for students with a laptop and some stubbornness: a ladder of concrete directions, from the first rung (which an afternoon can climb) to the last (which may take a career). The second is for a young traveller: how an eleven-year-old like Alexis can learn mathematics in a way that Ramanujan would have recognised, and how to steer him without ever steering too hard.
+
+Three tags, new in this chapter, mark the honesty of each direction.
+
+| Tag | Meaning |
+|---|---|
+| **[Open]** | A precise question whose answer is not established in this repository; it may be known in the literature, and we say when we do not know. |
+| **[Plausible]** | There is a reason, stated in the text, to expect a positive result; no more than that. |
+| **[Speculation]** | A direction that is attractive but rests on analogy; it may lead nowhere. |
+
+The usual tags ([Lean ✓], [Theorem], [Computed], ...) keep their meaning. Two reminders before we set off. The readings of the manuscripts were made by AI agents, and no human has read them; finite agreement is evidence, not proof. And nothing below says that Ramanujan anticipated physics: string theory, mentioned in places, has no experimental confirmation.
+
+### Half 1 — What can still be found
+
+**The trap that comes with every rung.** A student who computes a coincidence to 1000 digits feels something close to certainty. It is not a proof. Here is the sharpest warning we know, and it comes from the notebook itself: an expression on page 48 (an algebraic expression with square roots, tied to the continued fraction; its layout is ambiguous and the reading adopted is the one that fits) agrees with the exact coefficients for ten terms ($1,-1,2,-6,21,-79,311,-1266,5289,-22553,97760$) and then differs at the eleventh ($97760$ against $97763$) (ledger row `p048-06`). A reading can agree to ten terms and still be wrong. Every direction below ends on the same rule: **agreement raises a conjecture, a proof closes it, and Lean is a proof only for the exact statement it was given.**
+
+#### Rung 1 — The partition corollary with differences at least 2 · [Open] for Lean · difficulty: grad student
+
+*The question.* Prove in Lean that the number of partitions of $N$ into parts differing by at least $2$ equals the number of partitions of $N$ into parts $\equiv\pm1 \pmod 5$.
+
+*Why it is plausible.* It is a classical theorem (Rogers–Ramanujan; Appendix G.1 gives the proof by hand and the example $N=10$, six partitions on each side). What exists in Lean is the formal power-series version, `rogers_ramanujan_one` and `rogers_ramanujan_two`, and the counting identity `card_mod5_eq_sum_card_le`, which counts partitions into parts $\equiv\pm1$ as a sum over $k$ of partitions of $N-k^2$ into parts $\le k$. So the analytic work is done. What is missing is a bijection: a partition $a_1>\dots>a_k$ with gaps $\ge2$ is sent to a partition of $N-k^2$ into at most $k$ parts (parts $\le k$ after conjugation) obtained by subtracting $2(k-i)+1$ from $a_i$. This needs sorting and multiset bookkeeping, not new mathematics.
+
+*Tools.* Lean 4, Mathlib's `Nat.Partition`, the exact counting script of Appendix G.
+
+*Success.* A theorem with no `sorry` and no added axiom, whose statement a skeptical reader can read in one line, followed by `#print axioms` showing only `propext`, `Classical.choice`, `Quot.sound`.
+
+*False alarm.* A proof of a statement that is subtly easier, for example with the wrong bound on $k$, or with "parts $\ge 1$" where the second identity needs "parts $\ge 2$". Test the Lean statement on $N=10$ before trusting it.
+
+#### Rung 2 — $p(5n+4)\equiv 0 \pmod 5$ for every $n$, without hypotheses · [Open] for Lean · difficulty: student to grad
+
+*The question.* Remove the two hypotheses of `ramanujan_mod5_of_euler_jacobi`: the product form of the generating series, and Jacobi's cube identity $(q)_\infty^3=\sum_{k\ge0}(-1)^k(2k+1)q^{k(k+1)/2}$.
+
+*Why it is plausible.* The deduction is already formal: in $\mathbb Z/5$, $(q)^5_\infty\equiv(q^5;q^5)_\infty$ and the rest is an arithmetic argument about $24N=20+u^2+3v^2$ (Appendix G.3). The book says where the pieces are: the product form lives in Mathlib (`Nat.Partition.hasProd_genFun`), and so does Euler's pentagonal theorem for $\prod(1-X^k)$. They have to be assembled. Jacobi's cube is, to our knowledge, not in Mathlib (we did not search it exhaustively); one route is to derive it from a Jacobi triple product, and the repository already has `jtp_fin` at modulus 5, which is a hint rather than a shortcut.
+
+*Success.* A theorem `p(5n+4) ≡ 0 [MOD 5]` for every `n`, with `#print axioms` clean.
+
+*False alarm.* Proving only the finite statement again at a larger bound. `ramanujan_mod5_upto250` is already a finite statement, and a bigger bound adds nothing mathematically; it only makes the kernel slower. [Computed] checks up to any bound are evidence, never the theorem.
+
+#### Rung 3 — Modulo 7 and modulo 11, for all $n$ · [Open] for Lean · difficulty: grad
+
+*The question.* Prove $7\mid p(7n+5)$ and $11\mid p(11n+6)$ for every $n$.
+
+*Why it is plausible.* They are classical theorems; the repository has Lean statements up to index $250$ (`ramanujan_mod7_upto250`, `ramanujan_mod11_upto250`) and by-hand material only for $5$ (Exercise G.5.2 asks for the $7$ case). The modulo $7$ proof is harder than the modulo $5$ one because one needs a combination of Jacobi's cube with a further identity; modulo $11$ is harder still. *We are quoting from memory that classical proofs exist, and which ones; the reader should check them in the literature before depending on them.*
+
+*Tools.* The same machinery as Rung 2; the Lean ledger of $p(n)$ mod $m$ as a test bench.
+
+*Success.* The same.
+
+*False alarm.* Believing that the pattern "$p(\ell n+r)\equiv0$" extends to every prime $\ell$. It does not; for $13$, $17$, $19$ and $23$ no residue $r$ gives $\ell\mid p(\ell n+r)$ for the first forty values of $n$ ([Computed] for this book, exact integers). That is a finite check, so it refutes the guess for those primes and says nothing about primes in general; that $5$, $7$, $11$ are the only primes with a congruence of this simple shape is a theorem we quote from memory. A laptop shows the first part in a minute, which is exactly the point of keeping a laptop open.
+
+#### Rung 4 — The pages not yet read, and the nine open mismatches · [Open] · difficulty: student to research
+
+*The question.* The ledger lists 35 mismatches. `IDENTIFICATIONS.md` judges 26 to be slips on the page and leaves 9 as unsettled readings; among them are `p017-04` (third-order type identities at fractional exponents), `p018-05` and `p018-06` (scratch lines on the fifth-order dissection), `p060-01`, and `p044-14`, a continued fraction that expands as $1-x+x^3-x^6+x^8-x^9-\cdots$ and departs from the triangular-number series at $x^8$. Which are slips of the page, which are misreadings of the ink, and which, if any, are true statements we have not yet written correctly?
+
+Also: of the 667 "not checked" statements, many are prose, tables or asymptotics; some are not. The tables of pages 65 to 68, 72, 73, 83, 84 and 86 are unidentified; the exponential series on pages 97 to 101 and 132 (the number of terms needed to give the nearest integer) are not checked; and `MATHEMATICS.md` records that most of the Andrews–Berndt volumes were not opened, so "attributed" in the notebook ledger means attributed from memory.
+
+*Why it is plausible.* A mismatch has only three explanations: Ramanujan slipped, the transcription is wrong, or the statement is a true one in a form nobody has found. Past experience of the field says the first two dominate. The ledger's own count says the same: 26 of 35.
+
+*Tools.* The ledger (`python3 tools/lost_notebook/validate_ledger.py p017 p018`), a person with access to the published facsimile, and the Andrews–Berndt volumes. A human reader is exactly what the ledger lacks.
+
+*Success.* A mismatch reclassified with a reason, an unread page turned into a checked statement, or a known source cited that already settles the case.
+
+*False alarm.* The classic one, flagged on every row: **a reading chosen because it makes the computation agree is not evidence for that reading.** The ledger lists those (`p009-05` to `-11`, `p013-05`, `p020-14`, ...). A student who "fixes" an exponent until the series matches has measured their own cleverness, not Ramanujan's.
+
+#### Rung 5 — Mock theta functions of order 5 and 7, and mock modularity · [Plausible] · difficulty: grad to research
+
+*The question.* The last letter of 1920 lists mock theta functions of orders 3, 5 and 7; page 19 of the notebook starts an $F(q^{1/7})$ that is left unfinished. Is there a relation at order 7 that plays for $F(q^{1/7})$ the role that page 20 plays for order 5? The ledger holds no seventh-order relation, and `MATHEMATICS.md` records this as a **[Conjecture]** about the manuscript, not a mathematical claim.
+
+*Why it is plausible.* In 2002, Sander Zwegers, in his Utrecht thesis supervised by Don Zagier, showed that Ramanujan's mock theta functions are the holomorphic parts of real-analytic modular forms of weight $1/2$ (confirmed online). In 2010, Kathrin Bringmann and Ken Ono, in the *Annals of Mathematics*, showed that Dyson's rank generating function specialised at roots of unity is the holomorphic part of a weak Maass form (confirmed online). That is a framework in which statements of the notebook's kind can be understood and proved, and an unfinished page is a question the framework can answer.
+
+*Tools.* Exact $q$-series arithmetic (the ledger's `qcheck.py`), the order-5 results of Lean (`p019_05_mod_q60`, ...) as a model, and the literature on Zwegers completions.
+
+*Success.* A seventh-order relation, proved in the literature or by hand, that matches the unfinished expansion; or a precise statement that no such relation of the expected shape exists.
+
+*False alarm.* A coincidence in the first sixty coefficients of two series with a common growth rate. Series with a common growth rate and structured coefficients can agree for a long stretch without being equal. Always compare with a control, as the book did for the crank at modulus $5$ with `neg_ctrl_crank_nonuniform_mod5_p3`.
+
+#### Rung 6 — Mathieu moonshine, quantum black holes, and exact formulas of Rademacher type · [Speculation] for any new result; the surrounding facts are literature · difficulty: research
+
+*The question.* The mock modular forms of Ramanujan are close relatives of two things in modern theory. First, in 2010 Tohru Eguchi, Hirosi Ooguri and Yuji Tachikawa observed that the elliptic genus of a K3 surface decomposes into dimensions of irreducible representations of the Mathieu group $M_{24}$, and they wrote that the reason is a mystery (confirmed online: *Experimental Mathematics* 2011). Second, in 2012 Atish Dabholkar, Sameer Murthy and Don Zagier, in "Quantum black holes, wall crossing and mock modular forms" (arXiv 1208.4074), showed that generating functions of the degeneracies of certain quantum black holes are mock modular, and noted that the family of mock modular forms they study includes many known ones (confirmed at abstract level; the black-hole series themselves are not Ramanujan's, as Section 4 of the first interlude says). Is there, for such functions, an exact formula of Rademacher type, a convergent series for the coefficients, as there is for $p(n)$?
+
+*Why it is speculative.* Because every step beyond "these are relatives" is a research programme, not a lemma. The partition-function story of Chapter 5 is a count of states for a toy case; the Dabholkar–Murthy–Zagier story is a count for specific supersymmetric black holes inside string theory, which is unconfirmed by experiment. **We do not claim that Ramanujan anticipated any of it.** He was counting integers.
+
+*Tools.* Reading, first: the three papers above, Zagier's survey on mock modular forms, Chapter 8 of this book. Computation second.
+
+*Success.* For a student: reproducing a numerical table from the paper and understanding why the coefficients grow as they do (Chapter 8's explainer). For a researcher: whatever the field can use.
+
+*False alarm.* Pretending that a physical word, "entropy", "black hole", in a title gives a mathematical statement a physical meaning. A Lean theorem about $\ln p(n)$ says nothing about nature.
+
+#### Rung 7 — A Ramanujan Machine, with a proof attached · [Plausible] · difficulty: student to grad
+
+*The question.* In 2021 Gal Raayoni and colleagues at the Technion, in *Nature* (vol. 590), described the Ramanujan Machine: algorithms (a meet-in-the-middle search and a gradient-descent search) that generate conjectured continued-fraction formulas for fundamental constants. Some conjectures were later proved, some remain open (confirmed online). What happens if we add a final stage that the original does not have: take a formula the machine proposes, and try to turn it into a Lean statement with an exact proof? For a continued fraction $b_0+\cfrac{a_1}{b_1+\cfrac{a_2}{b_2+\cdots}}$ with polynomial $a_n,b_n$, the convergents $p_n/q_n$ satisfy a linear recurrence, and Lean can check the recurrence and the rate of convergence exactly. The limit's identification with the constant is the hard part.
+
+*Why it is plausible.* The repository already has the kind of statement to imitate: `rr_cf_6_matches_H_over_G_16`, a finite check of the Rogers–Ramanujan continued fraction, and the whole notebook has continued fractions on pages 27, 43 to 49.
+
+*Tools.* The public code of the Ramanujan Machine, `mpmath` for 1000 digits, Lean for the recurrence.
+
+*Success.* A conjecture of the Machine proved or refuted in a form that a Lean kernel accepts.
+
+*False alarm.* A match of 100 digits on a family searched among millions of candidates. With enough candidates, a coincidence at 20 or 30 digits is expected by chance. Raise the bar to 1000 digits, and then, because digits are not proofs, ask for the proof.
+
+#### Rung 8 — A public library · [Plausible] · difficulty: student, team
+
+*The question.* Could the formalised pieces (Rogers–Ramanujan as formal series, the $q$-binomial theorem, the finite Jacobi triple product, the partition tables) become a library that others can import? Right now `RogersRamanujan.lean`, `PartitionResidues.lean` and `PartitionMod5.lean` are compiled by hand and are not in the build of `DualScale.lean` (Appendix G.4). Adding them to continuous integration, documenting each theorem in plain words, and proposing the general lemmas to Mathlib would be a real contribution and mostly engineering.
+
+*Success.* The files in the build, green; a README that a first-year student can follow; a pull request that Mathlib's maintainers accept.
+
+*False alarm.* A library whose theorems are true and whose statements nobody can read. In Appendix D, we asked that every statement be readable in a minute. The same rule applies here.
+
+#### Rung 9 — What a student can do with a laptop this week · [Open] in the best sense · difficulty: student
+
+Here is a short programme, with no prerequisite but patience.
+
+1. **Reproduce the ledger for one page.** `python3 tools/lost_notebook/validate_ledger.py p087` re-checks the page of residues of $p(n)$ (the README says a run over all pages takes about 25 minutes; a single page is much shorter). Read the transcription in `pages/p087.md` next to the check in `checks/p087.py`, and ask: which line would I doubt?
+2. **Find a new numerical coincidence.** Take any two $q$-series that you build yourself, with exponents from a family such as triangular numbers or $n^2$, and compare them to 60 coefficients. Write down what you tried, including the failures.
+3. **Check it to 1000 digits** if it involves real numbers, or **to 2000 coefficients** if it is a series, with exact integers (Python's `int` is exact; `fractions.Fraction` is exact; `float` is not).
+4. **Try to prove it.** Even if you fail, you will learn why the theorem you were hoping to rediscover is known.
+5. **Look it up.** The OEIS lookups in `SEQUENCES.md` record what we found when we did this for pages 1 to 88. A coincidence that is already in the literature is not a failure; it is a successful reconstruction of a known result, which is exactly what Ramanujan did when he rediscovered Rogers' identities without having seen Rogers' paper.
+6. **Write down the trap.** One sentence: what finite check did I make, and what would the infinite statement need?
+
+*Success* for a student is not a discovery. It is a clean notebook, with the failures in it.
+
+#### A summary ladder
+
+| Rung | Direction | Tag | Level |
+|---|---|---|---|
+| 1 | Differences $\ge2$ bijection, in Lean | [Open] | grad |
+| 2 | $p(5n+4)\equiv0$ mod 5, unconditional, in Lean | [Open] | student–grad |
+| 3 | Mod 7 and mod 11, all $n$ | [Open] | grad |
+| 4 | Nine unsettled mismatches, unread pages | [Open] | student–research |
+| 5 | Order 5 and 7 mock theta, mock modularity | [Plausible] | grad–research |
+| 6 | Moonshine, quantum black holes, exact formulas | [Speculation] | research |
+| 7 | Ramanujan Machine plus Lean | [Plausible] | student–grad |
+| 8 | A public library | [Plausible] | student, team |
+| 9 | Your own notebook | [Open] | student |
+
+### Half 2 — The child as compass
+
+We now turn to the reason this book exists. Alexis is eleven. We would like to say what a good adult can do for a child like him, and we owe the reader a precaution first.
+
+**What this half is, and is not.** It is advice, assembled from published studies and from the biographies, with each study named and each limit stated. It is not a claim about how Ramanujan's mind worked, and nothing in neuroscience *explains* Ramanujan; no one has data on a man who died in 1920, and we make no posthumous diagnosis of anyone. It is not a medical or psychological claim about Alexis or about any child. **Every child is different.** If something here does not suit your child, it is the advice that is wrong.
+
+#### What the research says (and how far to trust it)
+
+- **Spacing.** Nicholas Cepeda and colleagues (*Psychological Bulletin*, 2006) pooled 839 assessments from 317 experiments in 184 articles and found that the best gap between study sessions grows with the time one wants to remember: a longer horizon calls for a longer gap. *Practical reading:* a little, again after a few days, beats one long evening. *Limit:* the studies are mostly of verbal material and mostly of adults and students.
+- **Retrieval practice.** Henry Roediger and Jeffrey Karpicke (*Psychological Science*, 2006) found that testing oneself helps long-term retention more than re-reading, although re-reading feels better; the advantage showed up after two days and after a week. *Practical reading:* close the book and write what you remember. *Limit:* experiments used prose passages and university students.
+- **Curiosity.** Matthias Gruber, Bernard Gelman and Charan Ranganath (*Neuron*, 2014) showed with brain imaging in adults that information people were curious about was remembered better, including incidental material learned in the same state, and that the effect involved the reward circuitry. *Practical reading:* let the question come before the answer. *Limit:* adult volunteers, trivia questions, a one-day delay; it does not show that curiosity can be manufactured in a child, and it is not an explanation of a mathematician.
+- **Sleep.** Susanne Diekelmann and Jan Born (*Nature Reviews Neuroscience*, 2010) reviewed evidence that sleep supports the consolidation of memory. *Practical reading:* a child who has been working at a hard idea should sleep on it, not stay up with it.
+- **Mindset.** Victoria Sisk and colleagues (*Psychological Science*, 2018) analysed 273 studies on the link between growth mindset and achievement (weak overall) and 43 studies of interventions (small overall effect, perhaps larger for children at risk). *Practical reading:* do not rely on slogans. A sentence such as "you can get better at this" is kind; it is not a method. The method is the practice, spaced, retrieved and curious.
+- **A child's number sense.** Stanislas Dehaene's *The Number Sense* (1997; edition details from memory) describes an approximate sense of quantity that humans share with animals and that school mathematics builds on; the lecture material we checked describes it as ratio-governed. In *How We Learn* (2020) he names four pillars of learning: attention, active engagement, error feedback and consolidation. *Practical reading:* these four words are a good checklist for any session. *Limit:* these are syntheses by one author, and reasonable people debate how much classrooms can use them.
+
+And three non-experimental books, which one reads as essays and not as evidence.
+
+- **George Pólya, *How to Solve It*** (Princeton, 1945), has four phases: understand the problem, make a plan, carry it out, look back. Its best advice for a child: *if you cannot solve the problem, solve an easier related one first.*
+- **Paul Lockhart, "A Mathematician's Lament"**, written in 2002 and published in 2009 as a book, argues that school teaches mathematics as rules and not as a creative art. Many mathematicians admire it; reviewers also criticise the practical side of its proposals. Read it as a provocation.
+- **Robert Kanigel, *The Man Who Knew Infinity*** (1991), tells how the young Ramanujan found G. S. Carr's compendium of results and became so absorbed in mathematics that he neglected his other subjects and lost his scholarship at the Government College in Kumbakonam (as reported by secondary sources; we did not reread Kanigel for this passage). It is a warning as much as an inspiration: a gift without a mentor nearly vanished. The mentor was Hardy.
+
+Add Hardy's lesson, which is the book's lesson: guess, then prove. The value of being wrong and the value of proof are the same value seen from two sides.
+
+#### A twelve-month path for a curious eleven-year-old
+
+This is a suggestion, not a syllabus. One session of 30 to 45 minutes, two or three times a week, is plenty. Skip a month; swap two; stop one that bores. Every month ends with one page in **the notebook**, because Ramanujan's notebooks were the place where a mind could be messy without penalty. The rule of the notebook: **crossings-out are kept.**
+
+1. **Month 1 — Numbers as people.** Write 100 numbers, each with one thing you notice (the way Ramanujan "knew" 1729). 36 is a square and a triangle; 28 is the sum of its divisors; 64 is a square and a cube. *Exact task:* find three numbers that are both squares and triangular numbers. (Answer: $1, 36, 1225$.)
+2. **Month 2 — Partitions by hand.** With sweets or coins, list all ways to write $4$ as a sum: $4,\ 3{+}1,\ 2{+}2,\ 2{+}1{+}1,\ 1{+}1{+}1{+}1$. So $p(4)=5$. Then $p(5)=7$, $p(6)=11$. *Exact task:* build the table $p(1),\dots,p(8)$, and check against $1,2,3,5,7,11,15,22$. Do not look at the formula yet; look at the pattern of the differences.
+3. **Month 3 — Estimation and drawing.** Before any calculation, guess: how many grains in a cup, how many steps to school. Then check. *Drawing before proving:* draw $1+3+5+7$ as nested L-shapes and see that the sum of the first $n$ odd numbers is $n^2$.
+4. **Month 4 — Pentagonal and triangular numbers.** Draw triangles of dots ($1,3,6,10,\dots$) and pentagons ($1,5,12,22,\dots$). *Exact task:* continue both lists to ten terms. Then, as a game, compute the number of partitions with Euler's recurrence $p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+\cdots$ for $n$ up to $10$, and compare with Month 2. (The recurrence is the one in Appendix G, Exercise G.5.3.)
+5. **Month 5 — First programs.** A parent or teacher sits beside the child. *Exact task:* write a Python program that prints the first twenty triangular numbers, then one that counts partitions of $n\le 30$ by the recurrence. The screen is a *tool for checking what the hand has guessed*; it is not the lesson.
+6. **Month 6 — A taxicab search.** $1729=1^3+12^3=9^3+10^3$ is the smallest number that is a sum of two positive cubes in two ways. *Exact task:* write a program that searches for such numbers up to $20000$ (the next is $4104$). Then ask the child to guess before running: will there be many? (Hardy's famous reply to the taxi story belongs in the notebook, with the date.)
+7. **Month 7 — Collatz, with a warning.** Take a number; if even halve it, if odd triple and add one. Does it always reach $1$? Nobody knows. *Exact task:* tabulate the number of steps for $n\le 50$ and draw the pattern. *Warning for the adult:* this is an open problem. Say so, and say that finding nothing is the usual outcome. It is a lesson about what a finite check cannot do.
+8. **Month 8 — Magic squares.** Build a $3\times3$ square with every row, column and diagonal summing to $15$. *Exact task:* find all the solutions with $1$ to $9$ (they are rotations and reflections of one). Why must the centre be $5$? Aim for an argument, not a lucky guess.
+9. **Month 9 — A first proof by induction.** Show that $1+2+\cdots+n=n(n+1)/2$ using dominoes falling: the base case, and "if $n$ falls then $n+1$ falls". *Exact task:* prove, in the notebook, that the sum of the first $n$ odd numbers is $n^2$ by induction, and compare with the drawing of Month 3. Two proofs of one fact is already mathematics.
+10. **Month 10 — A mini-Lean game.** The Natural Number Game, by Kevin Buzzard and Mohammad Pedramfar, is a browser puzzle in which the natural numbers are built from scratch and one proves $a+b=b+a$ by induction; there is now a Lean 4 version (confirmed online). Buzzard himself says it is a gentle introduction, not a path to fluency. *Exact task:* the first world only, in two or three sittings. Let the machine say "no" and let the child discover that "no" is information.
+11. **Month 11 — Be Ramanujan, then be Hardy.** Choose one pattern from the notebook (for instance the last column of the partition table mod $5$, Appendix G.3). *Be Ramanujan:* write down the observation, with no proof. *Be Hardy:* ask "why?" and write one honest sentence that begins "I do not know yet why". Resist the adult's urge to supply the proof. The proof can come later.
+12. **Month 12 — Show someone.** Teach the child's favourite discovery to a friend, a sister, a grandparent. Explaining is retrieval practice in disguise. Then look back through the notebook (Pólya's last phase: *look back*) and mark three things that changed.
+
+Spacing is built in: return in month 12 to something from month 2 and see what remains.
+
+#### For parents and teachers: what to do
+
+- **Ask more than tell.** The best question is "what did you notice?" The second best is "how could we check?"
+- **Do the work with the child, and make your own mistakes aloud.** Say "I got that wrong; look how I found out."
+- **Keep the sessions short and regular**, and stop while the child still wants more (spacing and curiosity both favour this).
+- **Close the book, then ask.** Retrieval before re-reading, at the start of the next session: "what do you remember of last time?"
+- **Protect sleep and playtime.** Consolidation happens when the child is not working.
+- **Welcome the wrong answer.** It is the cheapest information in the house.
+- **Keep one thing outside mathematics.** Ramanujan's failure at college is a reminder that a single obsession can cost something.
+
+#### What not to do
+
+- **No pressure and no comparison.** Not with other children, not with Ramanujan.
+- **No "genius" label.** It makes the next mistake frightening. Praise the specific thing the child did.
+- **No screens only.** A screen is excellent for checking and poor for noticing. Pencil, paper, sweets, and a ruler.
+- **No race ahead.** A concept that is understood slowly is better than three that are performed quickly.
+- **No hidden curriculum.** If the project is the parent's dream and not the child's interest, the child will feel it.
+- **No carrying on against the child's wishes.** If a session brings tears, boredom or dread more than once or twice, stop, change the activity, or take a break of weeks. The path is there to serve the child, not the reverse.
+- **Do not generalise from one child.** A path that suits one eleven-year-old can be wrong for the next.
+
+### Letter to Alexis, part two
+
+Alexis,
+
+I told you in the first letter what I do in front of my screens. Now I would like to tell you what I hope you will do, and I will start by saying what I do *not* hope.
+
+I do not hope that you will become a mathematician. You will be whoever you want to be, and I will be proud of you in all those cases. I do not hope that you will be better than anyone. Ramanujan was not better than other people; he was different, and his difference was useful because he did not hide it.
+
+What I hope is simpler. That you will keep a notebook, and write in it what you notice, even when it seems silly. That you will check what you notice with a pencil, and then perhaps with a computer, and that you will like the moment when the number comes out the way you did not expect. That you will say "I was wrong" without feeling smaller. That when something works to ten digits, you will say "nice" and ask "but why?" That you will tell me when something is boring.
+
+There is a hidden thing in this book that you may have found already, and another that you may not. The one you did not find is this: in the corner of the map that is still blank, there is a place for you, not because you are special but because every map needs people who go and look. I do not know what you will find. I know it will be yours.
+
+You do not have to hurry. The formulas have waited a hundred years. They can wait for you to finish your breakfast.
+
+Your father
+
+### What this interlude does not claim
+
+- It does not claim that any of the nine directions will succeed, or that none has been done in the literature: we did not open most of the published volumes, and the reader should look before investing.
+- It does not claim that Ramanujan anticipated physics, that string theory is confirmed, or that neuroscience explains Ramanujan's mind.
+- It does not make a medical or psychological statement about Alexis or about anyone, living or dead.
+- Every study cited in Half 2 was confirmed by a web search in the course of writing, and is listed with its journal and year in Appendix I; where only a secondary source was seen, or the detail comes from memory, the text says so.
+
+---
+
 ## Epilogue — Eternity and the universe
 
 Ramanujan sought formulas that were true and beautiful; he never claimed to describe the physical world. That his "impossible" sums fix the coefficient of a force measured between two metal plates; that his asymptotics of partitions became the tool with which the states of a black hole are counted; that the functions of his last letter, written by a dying man, are exactly those the theorists needed ninety years later — none of this was foreseeable. The Casimir force is a measurement; the counts of black-hole states are theoretical results inside string theory, which has no experimental confirmation; the mathematics is established.
 
 ![The Whirlpool Galaxy, Hubble](../images/img12_whirlpool_m51_hubble.jpg)
 
-*Figure 34 — The Whirlpool Galaxy (M51) photographed by the Hubble Space Telescope: a spiral of the kind whose central black holes are measured. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), public domain, via Wikimedia Commons.*
+*Figure 38 — The Whirlpool Galaxy (M51) photographed by the Hubble Space Telescope: a spiral of the kind whose central black holes are measured. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), public domain, via Wikimedia Commons.*
 
 Six pieces of advice for anyone who would like to follow them:
 
@@ -1421,3 +2088,75 @@ Photographs placed in this book (the book itself is CC BY-SA 4.0). Each image ke
 ### H.3 Sources of the numbers in the figures
 
 Constants: $G = 6.67430\times10^{-11}$ m$^3$ kg$^{-1}$ s$^{-2}$ (CODATA 2022); $c$, $\hbar$, $k_B$ exact SI values; the CMB temperature $2.7255$ K (Fixsen 2009, COBE-FIRAS re-analysis, $2.72548\pm0.00057$ K; the figure script uses $2.72548$ K; the earlier Fixsen and Mather 2002 value is $2.725\pm0.001$ K, quoted from memory and not re-checked online). Masses of black holes: Sgr A* $4.30\times10^6\,M_\odot$ (GRAVITY collaboration 2022, arXiv:2112.07478); M87* $6.5\times10^9\,M_\odot$ (EHT 2019, arXiv:1906.11243); GW150914 final $62\,M_\odot$ (LIGO and Virgo 2016, arXiv:1602.03840). The masses of Ceres, the Moon, the Earth and the Sun are standard values, not re-checked online here. The entropy of the Sun is an order of magnitude ($10^{57}$ to $10^{58}\,k_B$), the entropy of the CMB photons is computed (about $5\times10^{89}\,k_B$), and the Casimir figure has no experimental points. All other numbers are recomputed by `make_figures2.py`, which asserts them (for instance $p(100)=190569292$, $p(200)=3972999029388$, the bound $|\tau(p)|\le2p^{11/2}$ for the primes up to 5000, and the equality of the two Rogers–Ramanujan counts up to $n=100$). Two caveats on the figures: the asymptotic formula drawn in the mock-theta figure was checked numerically (ratio within $10^{-5}$ at $n=400$) but its exact published form was not found online, so the text calls it "asymptotic formula of the last letter" and does not claim more; and the Sato–Tate law for $\tau$ (Barnet-Lamb, Geraghty, Harris, Taylor 2011) was confirmed at the level of the abstract only.
+
+---
+
+## Appendix I — Sources for the interludes
+
+This appendix lists the works cited in the three interludes. Each line says whether the existence of the paper, its authors, journal, year and the statement used were **confirmed by an online search** while writing (public titles only), were **seen only through a secondary source**, or are **quoted from memory**. "Confirmed" most often means: read at the level of the abstract; it is not a check of every detail of the paper. The numbers in the text that come from this repository (ledger counts, Lean names) are not external facts: they come from `docs/elenchus/lost_notebook/` and from Appendices F and G. The readings of the manuscripts were made by AI agents; no human has read them.
+
+### I.1 Interlude "How can a human brain see such formulas?"
+
+| No. | Reference | Status of the check |
+|---|---|---|
+| 1 | Raichle, M. E. and Gusnard, D. A. (2002). Appraising the brain's energy budget. *PNAS* 99, 10237-10239. | confirmed online (abstract level unless noted) |
+| 2 | Azevedo, F. A. C. et al. (2009). Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain. *J. Comp. Neurol.* (pages not rechecked). | confirmed online (abstract level unless noted) |
+| 3 | Xu, F. and Spelke, E. S. (2000). Large number discrimination in 6-month-old infants. *Cognition* 74, B1-B11. | confirmed online (abstract level unless noted) |
+| 4 | Halberda, J. and Feigenson, L. (2008). Developmental change in the acuity of the "number sense". *Dev. Psychol.* 44(5). | confirmed online (abstract level unless noted) |
+| 5 | Halberda, J., Ly, R., Wilmer, J. B., Naiman, D. Q. and Germine, L. (2012). Number sense across the lifespan as revealed by a massive Internet-based sample. *PNAS* 2012 (volume and pages not rechecked). | confirmed online (abstract level unless noted) |
+| 6 | Halberda, J., Mazzocco, M. M. M. and Feigenson, L. (2008). Individual differences in non-verbal number acuity correlate with maths achievement. *Nature* 455, 665-668. | confirmed online (abstract level unless noted) |
+| 7 | Inglis, M., Attridge, N., Batchelor, S. and Gilmore, C. (2011). Non-verbal number acuity correlates with symbolic mathematics achievement: but only in children. *Psychon. Bull. Rev.* 18 (pages not rechecked). | seen through a secondary source only |
+| 8 | Dehaene, S., Piazza, M., Pinel, P. and Cohen, L. (2003). Three parietal circuits for number processing. *Cognitive Neuropsychology* 20, 487-506. | confirmed online (abstract level unless noted) |
+| 9 | Amalric, M. and Dehaene, S. (2016). Origins of the brain networks for advanced mathematics in expert mathematicians. *PNAS* 113, 4909-4917. | confirmed online (abstract level unless noted) |
+| 10 | Chase, W. G. and Simon, H. A. (1973). Perception in chess. *Cognitive Psychology* 4, 55-81; and Simon, H. A. and Chase, W. G. (1973). Skill in chess. *American Scientist* (volume and pages not rechecked). | seen through a secondary source only |
+| 11 | Gobet, F. and Simon, H. A. (1996). Recall of rapidly presented random chess positions is a function of skill. *Psychon. Bull. Rev.* (volume and pages not rechecked). | seen through a secondary source only |
+| 12 | Macnamara, B. N., Hambrick, D. Z. and Oswald, F. L. (2014). Deliberate practice and performance in music, games, sports, education, and professions: a meta-analysis. *Psychol. Sci.* 25 (2014) (pages not rechecked). | confirmed online (abstract level unless noted) |
+| 13 | Wagner, U., Gais, S., Haider, H., Verleger, R. and Born, J. (2004). Sleep inspires insight. *Nature* 427, 352-355. | confirmed online (abstract level unless noted) |
+| 14 | Cai, D. J., Mednick, S. A., Harrison, E. M., Kanady, J. C. and Mednick, S. C. (2009). REM, not incubation, improves creativity by priming associative networks. *PNAS* 106, 10130-10134. | confirmed online (abstract level unless noted) |
+| 15 | Raichle, M. E. et al. (2001). A default mode of brain function. *PNAS* 98, 676-682. | confirmed online (abstract level unless noted) |
+| 16 | Christoff, K., Irving, Z. C., Fox, K. C. R., Spreng, R. N. and Andrews-Hanna, J. R. (2016). Mind-wandering as spontaneous thought: a dynamic framework. *Nat. Rev. Neurosci.* 17, 718-731. | confirmed online (abstract level unless noted) |
+| 17 | Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. *Behav. Brain Sci.* 36, 181-204. | confirmed online (abstract level unless noted) |
+| 18 | Treffert, D. A. (2009). The savant syndrome: an extraordinary condition. A synopsis. *Phil. Trans. R. Soc. B* 364, 1351-1357. | confirmed online (abstract level unless noted) |
+| 19 | Snyder, A. W. and Mitchell, D. J. (1999). Is integer arithmetic fundamental to mental processing? The mind's secret arithmetic. *Proc. R. Soc. B* 266, 587-592. | confirmed online (abstract level unless noted) |
+| 20 | Davies, A. et al. (2021). Advancing mathematics by guiding human intuition with AI. *Nature* 600, 70-74. | confirmed online (abstract level unless noted) |
+| 21 | Raayoni, G. et al. (2021). Generating conjectures on fundamental constants with the Ramanujan Machine. *Nature* 590, 67-73. | confirmed online (abstract level unless noted) |
+| 22 | Kanigel, R. (1991). *The Man Who Knew Infinity: A Life of the Genius Ramanujan.* Scribner. | seen through a secondary source only |
+| 23 | Berndt, B. C. (1985). *Ramanujan's Notebooks, Part I*, Springer (preface); and Berndt (2005) cited for slate/paper cost and "could prove most results". | seen through a secondary source only |
+| 24 | Hardy, G. H. (1940). *Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work.* Cambridge UP. | seen through a secondary source only |
+| 25 | Carr, G. S. (1886). *A Synopsis of Elementary Results in Pure and Applied Mathematics.* | seen through a secondary source only |
+| 26 | Dehaene, S. (1997; 2nd ed. 2011). *The Number Sense.* Oxford UP. | NOT confirmed: quoted from memory or background only |
+| 27 | Pica, P., Lemer, C., Izard, V. and Dehaene, S. (2004). Exact and approximate arithmetic in an Amazonian indigene group. *Science* 306, 499-503. | confirmed online (abstract level unless noted) |
+
+Limits to keep in mind: the value of about 20 W for the brain is not taken from a source (it is our own arithmetic, flagged in the text); to our knowledge there is no measurement of a "Weber fraction" specific to exceptional mathematicians; the figures of Chase and Simon come from a secondary summary and the master's recall figure was not confirmed; the decimal Weber fractions of Halberda and Feigenson (2008) used in Figure 35 are quoted from memory (only the trend with age was confirmed).
+
+### I.2 Interlude "Where the next treasures may lie, and how a child can be the compass"
+
+| Reference | Year, venue | Status of the check |
+|---|---|---|
+| Cepeda, Pashler, Vul, Wixted, Rohrer, "Distributed practice in verbal recall tasks" | 2006, Psychological Bulletin 132(3) 354-380 | confirmed online (abstract level unless noted) |
+| Roediger, Karpicke, "Test-enhanced learning" | 2006, Psychological Science 17(3) 249-255 | confirmed online (abstract level unless noted) |
+| Gruber, Gelman, Ranganath, curiosity and hippocampus-dependent learning | 2014, Neuron 84(2) 486-496 | confirmed online (abstract level unless noted) |
+| Sisk, Burgoyne, Sun, Butler, Macnamara, growth mind-sets meta-analyses | 2018, Psychological Science | confirmed online (abstract level unless noted) |
+| Diekelmann, Born, "The memory function of sleep" | 2010, Nature Reviews Neuroscience 11(2) 114-126 | confirmed online (abstract level unless noted) |
+| Dehaene, The Number Sense | 1997 (Oxford UP) | seen through a secondary source only |
+| Dehaene, How We Learn | 2020 | confirmed online (abstract level unless noted) |
+| Lockhart, "A Mathematician's Lament" | essay 2002, book 2009 | confirmed online (abstract level unless noted) |
+| Polya, How to Solve It | 1945, Princeton UP | confirmed online (abstract level unless noted) |
+| Kanigel, The Man Who Knew Infinity | 1991 | seen through a secondary source only |
+| Natural Number Game (Buzzard, Pedramfar) | Lean 3 original, Lean 4 version now | confirmed online (abstract level unless noted) |
+| Zwegers, thesis "Mock Theta Functions" | 2002, Utrecht (arXiv 0807.4834 in 2008) | confirmed online (abstract level unless noted) |
+| Bringmann, Ono, "Dyson's ranks and Maass forms" | 2010, Annals of Mathematics 171(1) 419-449 | confirmed online (abstract level unless noted) |
+| Eguchi, Ooguri, Tachikawa, K3 and M24 | 2010 arXiv 1004.0956; Experimental Mathematics 20(1) 2011 | confirmed online (abstract level unless noted) |
+| Dabholkar, Murthy, Zagier, "Quantum black holes, wall crossing and mock modular forms" | 2012 arXiv 1208.4074 | confirmed online (abstract level unless noted) |
+| Raayoni et al., Ramanujan Machine | 2021, Nature 590, 67-73 | confirmed online (abstract level unless noted) |
+
+Quoted from memory, not confirmed in this session: the existence of classical proofs of $p(7n+5)\equiv0 \pmod 7$ and $p(11n+6)\equiv0\pmod{11}$ for all $n$; the fact that 5, 7 and 11 are the only primes $\ell$ for which a congruence of the form $p(\ell n+r)\equiv 0 \pmod \ell$ is known; the date and edition of Dehaene's 1997 book; the publication year of *How We Learn*. The exact-integer computation for $\ell = 13, 17, 19, 23$ and $n<40$ (no $r$ works) is a finite computation: evidence, not proof. [Computed]
+
+### I.3 Interlude "The Treasure Hunt of the Lost Notebook"
+
+Confirmed online (public titles): the finding of the manuscript by Andrews in spring 1976 in the Wren Library of Trinity College (among Watson's papers; accounts of the route of the papers vary; a publisher's description speaks of 138 pages, while our facsimile is numbered up to 133); the Narosa facsimile of 1988; Andrews and Garvan, "Dyson's crank of a partition", *Bulletin of the AMS* 18 (1988); Garvan, "The crank of partitions mod 8, 9 and 10", *Transactions of the AMS* 322 (1990); Hickerson, *Inventiones Mathematicae* 94 (1988), 639-660; Zwegers's thesis, Utrecht, 2002; Eguchi, Ooguri and Tachikawa (2010); Gannon, preprint of 2012; Dabholkar, Murthy and Zagier, preprint of 2012 (abstract only).
+
+Quoted from the repository's own documents and not re-confirmed online: Hardy and Ramanujan (1918); Berndt, Bialek and Yee (2002); Bringmann and Ono (2006); Zagier (2009); Baxter (1980); Dyson (1944); Folsom (2008). The statement that the last letter was written in the last year of Ramanujan's life, after his return to India, is the usual account, quoted from memory.
+
+The sense of what we write does not hang on any single one of these points. No claim of novelty is made; no claim that Ramanujan anticipated physics; string theory remains unconfirmed; and neuroscience does not explain Ramanujan.
+

@@ -31,6 +31,10 @@ Un tribut honnête doit donc trois choses. À Namagiri, le respect dû à l'intu
 > *à Ramanujan, qui les écoutait ;*
 > *à Hardy, qui demandait pourquoi.*
 
+![Temple d'Anjaneyar, Namakkal](../images/img06_namakkal_anjaneyar.jpg)
+
+*Figure 1 — Le temple d'Anjaneyar à Namakkal, la ville de la déesse Namagiri (c'est le sanctuaire d'Anjaneyar, pas celui de Namagiri). Crédit : LakshanaRamasamy, CC0, via Wikimedia Commons.*
+
 ---
 
 ## Avant-propos : comment lire ce livre
@@ -46,6 +50,7 @@ Pour qu'un hommage soit digne de lui, il doit être exact. Chaque affirmation de
 | **[Physique]** | Résultat de physique établi (calcul standard ou mesure), avec ses hypothèses. |
 | **[Conjecture]** | Idée heuristique, conjecturale ou débattue. |
 | **[Faux]** | Affirmation fausse telle qu'elle est écrite — y compris quand elle est de Ramanujan. |
+| **[Calculé]** | Nombre calculé pour ce livre, en entiers exacts ou à précision indiquée, par un script de ce dépôt. Un calcul fini est un indice, jamais une preuve. |
 
 Les références entre crochets, comme [HardyRamanujan1918], renvoient à `dualscale/refs/bib/dualscale.bib`.
 
@@ -59,7 +64,7 @@ Une règle de lecture : **une étiquette [Lean ✓] porte sur l'énoncé mathém
 
 ![De la lettre au théorème](figures/pipeline.svg)
 
-*Figure 1 — Le chemin que suit chaque formule de ce livre. La plupart des formules des lettres s'arrêtent encore à l'avant-dernière case : énoncées, testées, pas encore démontrées ici.*
+*Figure 2 — Le chemin que suit chaque formule de ce livre. La plupart des formules des lettres s'arrêtent encore à l'avant-dernière case : énoncées, testées, pas encore démontrées ici.*
 
 Des encadrés « **Pour Alexis** » expliquent l'idée du chapitre à un lecteur de onze ans. Les étudiants plus âgés ont le droit de les lire aussi ; c'est souvent là qu'on voit si l'on a compris.
 
@@ -69,7 +74,23 @@ Des encadrés « **Pour Alexis** » expliquent l'idée du chapitre à un lecteur
 
 Srinivasa Ramanujan naît le 22 décembre 1887 à Erode, dans le sud de l'Inde, et grandit à Kumbakonam. Presque autodidacte, il remplit des carnets de formules sans démonstrations. Le 16 janvier 1913, employé au port de Madras, il écrit à G. H. Hardy, à Cambridge, une lettre de plusieurs pages de formules. Hardy dira de certaines d'entre elles qu'elles devaient être vraies, car personne n'aurait eu l'imagination de les inventer fausses [Hardy1940].
 
+![Srinivasa Ramanujan](../images/img01_ramanujan_1913.jpg)
+
+*Figure 3 — Srinivasa Ramanujan (portrait pris avant 1920). Crédit : Photographe inconnu, domaine public (Oberwolfach Photo Collection), via Wikimedia Commons.*
+
+![La maison de Ramanujan à Kumbakonam](../images/img07_ramanujan_house_kumbakonam.jpg)
+
+*Figure 4 — La maison de Ramanujan, rue Sarangapani, à Kumbakonam (aujourd'hui un lieu de mémoire). Crédit : Adiswini, domaine public, via Wikimedia Commons.*
+
+![Le temple Sarangapani, Kumbakonam](../images/img05_sarangapani_kumbakonam.jpg)
+
+*Figure 5 — Le gopuram du temple Sarangapani à Kumbakonam, la ville de l'enfance de Ramanujan. Crédit : VasuVR, CC BY 4.0, via Wikimedia Commons.*
+
 Ramanujan arrive à Cambridge en 1914. En cinq ans, avec Hardy, il transforme la théorie des partitions et crée la « méthode du cercle ». Il est élu à la Royal Society en 1918. Malade, il rentre en Inde en 1919 et meurt le 26 avril 1920, à trente-deux ans. Sa dernière lettre à Hardy, datée du 12 janvier 1920, introduit les « fonctions thêta simulées » (*mock theta functions*), dont le sens ne sera compris qu'en 2002. Les feuillets de sa dernière année, le « carnet perdu », sont retrouvés par George Andrews en 1976 dans une bibliothèque de Trinity College [AndrewsBerndt]. Pour la biographie, voir [Kanigel1991].
+
+![Great Court, Trinity College, Cambridge](../images/img03_trinity_great_court.jpg)
+
+*Figure 6 — La Great Court de Trinity College, Cambridge, où Ramanujan a travaillé avec Hardy. Crédit : Cmglee, CC BY-SA 3.0, via Wikimedia Commons.*
 
 On lui attribue la phrase : « Une équation n'a pour moi aucun sens si elle n'exprime pas une pensée de Dieu. » Il disait recevoir ses formules de la déesse Namagiri. Quelle que soit la source, le fait mesurable est celui-ci : l'immense majorité de ses formules sont justes, quelques-unes sont fausses, et les unes comme les autres ont fait avancer les mathématiques.
 
@@ -87,7 +108,7 @@ $$1729 = 1^3 + 12^3 = 9^3 + 10^3.$$
 
 ![Sommes de deux cubes](figures/taxicab_1729.svg)
 
-*Figure 2 — Toutes les sommes $a^3 + b^3$ pour $1 \le a \le b \le 12$. Un seul nombre apparaît deux fois : 1729. Démonstration humaine : annexe E.1.*
+*Figure 7 — Toutes les sommes $a^3 + b^3$ pour $1 \le a \le b \le 12$. Un seul nombre apparaît deux fois : 1729. Démonstration humaine : annexe E.1.*
 
 > **Pour Alexis.** Ramanujan connaissait les nombres comme toi tu connais tes amis : chacun avait son caractère. Pour lui, 1729 n'était pas « un numéro de taxi », c'était « celui qui est deux fois une somme de deux cubes ». Ton père, lui, fait le travail de Hardy, mais avec un ordinateur : il prend les formules de Ramanujan une par une et demande à une machine très têtue de vérifier chaque pas. La machine ne croit personne, même pas Ramanujan. C'est pour cela qu'on peut lui faire confiance.
 
@@ -133,7 +154,7 @@ Quand l'amortissement disparaît ($\varepsilon \to 0$), la somme explose comme $
 
 ![La somme adoucie](figures/zeta_regularisation.svg)
 
-*Figure 3 — La courbe est calculée exactement. Elle arrive en $-1/12$ quand $\varepsilon \to 0$. Le terme suivant, $\varepsilon^2/240$, est $\zeta(-3)/2$ : le $1/120$ de la deuxième formule de la lettre est déjà là.*
+*Figure 8 — La courbe est calculée exactement. Elle arrive en $-1/12$ quand $\varepsilon \to 0$. Le terme suivant, $\varepsilon^2/240$, est $\zeta(-3)/2$ : le $1/120$ de la deuxième formule de la lettre est déjà là.*
 
 > **Pour Alexis.** Imagine un tas de sable infini. On ne peut pas le peser. Mais si on enlève toujours la même montagne « évidente », il reste chaque fois la même petite poignée, et cette poignée pèse $-1/12$. Ce n'est pas que $1+2+3+\cdots$ « fasse » $-1/12$ : c'est que l'infini, bien rangé, laisse une trace, et que Ramanujan a su la lire.
 
@@ -149,12 +170,40 @@ Quand l'amortissement disparaît ($\varepsilon \to 0$), la somme explose comme $
 
 ### 3.1 L'énergie du vide et l'effet Casimir
 
-En théorie quantique, chaque mode de vibration de fréquence $\omega$ possède une énergie de point zéro $\hbar\omega/2$. Entre deux plaques conductrices parallèles distantes de $a$, les modes permis sont discrets, et la somme de leurs énergies diverge. Une fois régularisée, la partie qui dépend de $a$ est finie :
+En théorie quantique, chaque mode de vibration de fréquence $\omega$ possède une énergie de point zéro $\hbar\omega/2$. Entre deux plaques conductrices parallèles distantes de $d$, les modes permis sont discrets, et la somme de leurs énergies diverge. Une fois régularisée, la partie qui dépend de $d$ est finie :
 
-$$\frac{E}{A} = -\frac{\hbar c\,\pi^2}{6 a^3}\,\zeta(-3) = -\frac{\pi^2 \hbar c}{720\, a^3}.$$
+$$\frac{E}{A} = -\frac{\hbar c\,\pi^2}{6 d^3}\,\zeta(-3) = -\frac{\pi^2 \hbar c}{720\, d^3}.$$
 
 **[Lean ✓]** pour le nombre : $-(\pi^2/6)\,\zeta(-3) = -\pi^2/720$ (`casimir_coefficient`).
-**[Physique]** pour le reste : la force attractive entre les plaques, prédite par [Casimir1948], a été mesurée en laboratoire. Le « $1/120$ » de la lettre de 1913 est donc dans un résultat expérimental. La validité de la régularisation se justifie physiquement par le fait que seule la *différence* d'énergie entre deux configurations est observable.
+**[Physique]** pour le reste : la force attractive entre les plaques, prédite par [Casimir1948], a été mesurée en laboratoire. Le nombre $\zeta(-3) = 1/120$ de la lettre de 1913 figure donc dans la formule des plaques idéales, dont la force a été mesurée, avec des corrections de conductivité, de rugosité et de température. La validité de la régularisation se justifie physiquement par le fait que seule la *différence* d'énergie entre deux configurations est observable.
+
+### Pour comprendre — Le vide peut-il pousser deux plaques l'une contre l'autre ?
+
+**La question.** S'il n'y a rien entre deux plaques de métal, pourquoi s'attirent-elles ?
+
+La théorie quantique donne à chaque mode du champ électromagnétique une énergie de point zéro $\hbar\omega/2$, même dans le noir et le froid. Entre deux plaques conductrices parallèles distantes de $d$ (comme à la section 3.1), seuls certains modes « tiennent » ; à l'extérieur, tous tiennent. L'énergie des modes qui tiennent diffère de celle des modes qui ne tiennent pas, et cette *différence* dépend de $d$. Après régularisation, elle vaut par unité de surface $E/A = -\pi^2\hbar c/(720\,d^3)$, d'où une pression attractive
+
+$$P(d) = \frac{\pi^2 \hbar c}{240\, d^4}.$$
+
+Voici les nombres, calculés avec les valeurs SI exactes de $\hbar$ et $c$ :
+
+| distance $d$ | pression |
+|---|---|
+| 1 µm | 0,0013 Pa |
+| 100 nm | 13 Pa |
+| 10 nm | $1{,}3\times10^{5}$ Pa, soit environ 1,3 atmosphère |
+
+Divisez la distance par deux : la pression est multipliée par 16. C'est pourquoi l'effet est invisible à l'échelle de la main et décisif à celle des pièces d'une nanomachine.
+
+Les mesures sont réelles. En 1997, Lamoreaux a utilisé un pendule de torsion pour des distances de 0,6 à 6 µm et trouvé un accord avec la prédiction d'environ 5 %. En 1998, Mohideen et Roy ont utilisé un microscope à force atomique entre une sphère métallisée et une plaque, de 0,1 à 0,9 µm, avec une précision statistique d'environ 1 % à la plus petite distance [Physique]. Il faut se méfier du mot « accord » : les plaques réelles ne sont pas des conducteurs parfaits, elles sont rugueuses et pas à température nulle, et la théorie à laquelle on compare inclut ces corrections. La géométrie sphère-plan n'est pas non plus celle de deux plans parallèles.
+
+![Pression de Casimir de deux plaques idéales](figures/f16_casimir_curve.svg)
+
+*Figure 9 — Pression de Casimir de deux plaques parallèles idéales, $\pi^2\hbar c/(240\,d^4)$, pour des écarts de 0,1 à 10 µm en axes logarithmiques : une droite de pente $-4$. La courbe est la formule ; aucun point mesuré n'est tracé.*
+
+Le lien avec Ramanujan est le nombre $\zeta(-3) = 1/120$ de la lettre de 1913, qui transforme $-\pi^2\hbar c/(6d^3)\,\zeta(-3)$ en $-\pi^2\hbar c/(720\,d^3)$.
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Lean ✓]** le nombre : $-(\pi^2/6)\zeta(-3) = -\pi^2/720$ (`casimir_coefficient`), et $\zeta(-3)=1/120$ (`ramanujan67_zeta_cube_sum_proof`). **[Physique]** la force existe et a été mesurée, avec les corrections ci-dessus. Non établi : que cela prouve que l'énergie de point zéro du vide « est réelle » au sens d'une énergie qui pèse. La même force se déduit de charges fluctuantes dans les plaques (théorie de Lifshitz), sans passer par une somme divergente d'énergies de point zéro, et les physiciens ne tirent pas tous la même conclusion sur le vide. Le nombre $1/120$ est donc dans la formule idéale, pas dans une grandeur mesurée.
 
 ### 3.2 Le 1/24 d'une corde vibrante
 
@@ -168,7 +217,7 @@ Ce $1/24$ est partout. C'est l'exposant de la fonction $\eta$ de Dedekind, $\eta
 
 ![Modes d'une corde](figures/string_modes.svg)
 
-*Figure 4 — Une corde ne vibre que par modes entiers. Chaque mode $n$ garde, même au repos, une énergie $\tfrac{n}{2}\hbar\omega_1$. Leur somme est « $\tfrac12(1 + 2 + 3 + \cdots)$ » : la série de la lettre de 1913.*
+*Figure 10 — Une corde ne vibre que par modes entiers. Chaque mode $n$ garde, même au repos, une énergie $\tfrac{n}{2}\hbar\omega_1$. Leur somme est « $\tfrac12(1 + 2 + 3 + \cdots)$ » : la série de la lettre de 1913.*
 
 ### 3.3 Pourquoi 26, pourquoi 10
 
@@ -195,6 +244,20 @@ Il faut dire clairement ce qui est démontré. La machine certifie : *si* la con
 >
 > **Exercice 3.3.** Dans le secteur de Ramond, les fermions ont des modes entiers. Montrer que la contribution du fermion annule celle du boson, donc $a = 0$.
 
+### Pour comprendre — Pourquoi 26 et 10, et que prouve-t-on ?
+
+**La question.** Pourquoi la théorie des cordes demande-t-elle 26 dimensions, ou 10, et le calcul du chapitre 3 montre-t-il que l'espace en a autant ?
+
+L'argument a trois temps. D'abord, une corde bosonique fermée dans $D$ dimensions a, dans la jauge usuelle, $D-2$ directions de vibration indépendantes. Ensuite, l'énergie de point zéro de ces $D-2$ directions vaut $(D-2)\cdot\tfrac12\zeta(-1) = -(D-2)/24$, et la constante $a$ qui entre dans la formule de masse est son opposée, $a=(D-2)/24$. Vient enfin l'exigence physique. Le premier niveau excité contient des vibrations à $D-2$ polarisations possibles. Une particule d'une théorie invariante de Lorentz qui a $D-2$ polarisations doit être de masse nulle, comme le photon ; la formule de masse ne l'annule que si $a = 1$. Si $a \neq 1$, la théorie ne respecte pas la symétrie de Lorentz, c'est-à-dire qu'elle ne décrit pas un espace-temps. D'où $(D-2)/24 = 1$ et $D = 26$. Avec des fermions en plus (la supercorde), la constante devient $(D-2)/16$ et l'exigence est $1/2$, d'où $D = 10$.
+
+Ce qui est net, c'est l'arithmétique, deux lignes, que Lean vérifie. Ce qui porte la physique, c'est le choix de l'équation $a = 1$ et le sens donné à $\zeta(-1)$.
+
+Ce que le résultat ne dit pas est tout aussi instructif. Dans l'approche de Polyakov, on peut formuler des cordes en moins de 26 dimensions en ajoutant un champ supplémentaire (le champ de Liouville), qui compense la « charge centrale » manquante. Le nombre 26 est donc la dimension de la formulation cohérente la plus simple, pas une observable. Quant au 10 de la supercorde, les six dimensions en trop sont censées être enroulées si petit qu'on ne les voit pas ; aucune expérience ne les a détectées. Et aucune expérience n'a confirmé la théorie des cordes : la formule de $D$ est un résultat à l'intérieur d'un cadre, pas une mesure de l'univers ; que ce cadre décrive la nature reste une **[Conjecture]**.
+
+En une phrase : la compensation qui fixe $D$ est la même somme $1+2+3+\cdots$ que dans la première lettre, interprétée par $\zeta(-1) = -1/12$. C'est pourquoi cette explication est placée à côté de la lettre de Ramanujan, et pourquoi ce n'est pas un argument pour dire que Ramanujan connaissait la théorie des cordes.
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Lean ✓]** $\tfrac12\zeta(-1) = -\tfrac1{24}$ (`zero_point_boson`) ; $\zeta(-1,\tfrac12)=\tfrac1{24}$ (`hurwitz_half_neg_one`) ; $a = 1 \iff D = 26$ (`bosonic_critical_dimension`) ; $a=\tfrac12 \iff D=10$ (`superstring_critical_dimension`). **[Physique]** les conditions de cohérence [Lovelace1971 ; Polchinski1998], non formalisées. **[Conjecture]** que la nature soit décrite par une théorie des cordes. Rien ici ne montre que l'espace-temps ait 10 ou 26 dimensions.
+
 ---
 
 ## Chapitre 4 — Les partitions : compter l'infini
@@ -205,7 +268,7 @@ $$\sum_{n \ge 0} p(n)\, q^n = \prod_{k \ge 1} \frac{1}{1 - q^k}.$$
 
 ![Les onze partitions de 6](figures/partitions_6.svg)
 
-*Figure 5 — Chaque partition se dessine en rangées de carrés (diagramme de Ferrers). Pour 6, il y en a onze.*
+*Figure 11 — Chaque partition se dessine en rangées de carrés (diagramme de Ferrers). Pour 6, il y en a onze.*
 
 > **Pour Alexis.** Prends six bonbons et range-les en tas, du plus gros au plus petit. Combien de rangements différents ? Onze — compte-les sur le dessin. Avec 100 bonbons, il y en a plus de 190 millions, et avec 200, presque quatre mille milliards. Personne ne peut les compter un par un. Ramanujan et Hardy ont trouvé une formule qui donne la réponse sans compter. C'est cela, « compter l'infini ».
 
@@ -213,11 +276,11 @@ $$\sum_{n \ge 0} p(n)\, q^n = \prod_{k \ge 1} \frac{1}{1 - q^k}.$$
 
 $$p(n) \sim \frac{1}{4n\sqrt3}\, \exp\!\left(\pi\sqrt{\frac{2n}{3}}\right).$$
 
-C'est la naissance de la méthode du cercle. Rademacher [Rademacher1937] en a fait une formule *exacte*, série convergente dont la somme est l'entier $p(n)$. Pour $n = 200$, huit termes de la série asymptotique de Hardy et Ramanujan suffisaient déjà à retrouver, à moins d'une unité, la valeur $p(200) = 3\,972\,999\,029\,388$ calculée à la main par MacMahon [HardyRamanujan1918].
+C'est la naissance de la méthode du cercle. Rademacher [Rademacher1937] en a fait une formule *exacte*, série convergente dont la somme est l'entier $p(n)$. Pour $n = 200$, cinq termes de la série de Rademacher donnent déjà la valeur $p(200) = 3\,972\,999\,029\,388$ à $0{,}14$ près (calculé pour ce livre ; le tableau est dans l'encadré explicatif à la fin de ce chapitre), valeur que MacMahon avait calculée à la main [HardyRamanujan1918].
 
 ![p(n) et la formule de Hardy–Ramanujan](figures/partitions_asymptotic.svg)
 
-*Figure 6 — À gauche, $p(n)$ exact (calculé par récurrence) et la formule de 1918 : à cette échelle, on ne les distingue pas. À droite, leur rapport, qui tend vers 1. Une démonstration élémentaire de la borne $\ln p(n) \le \pi\sqrt{2n/3}$ est donnée en annexe E.4 ; le $\pi$ y vient de $\zeta(2) = \pi^2/6$.*
+*Figure 12 — À gauche, $p(n)$ exact (calculé par récurrence) et la formule de 1918 : à cette échelle, on ne les distingue pas. À droite, leur rapport, qui tend vers 1. Une démonstration élémentaire de la borne $\ln p(n) \le \pi\sqrt{2n/3}$ est donnée en annexe E.4 ; le $\pi$ y vient de $\zeta(2) = \pi^2/6$.*
 
 **[Théorème]** Les congruences de Ramanujan : pour tout $n$,
 
@@ -233,6 +296,61 @@ Dans ce dépôt, cette identité est vérifiée sur des préfixes finis de coeff
 >
 > **Exercice 4.2.** Évaluer la formule de Hardy–Ramanujan pour $n = 100$ et comparer à $p(100) = 190\,569\,292$. Quelle est l'erreur relative ?
 
+### Pour comprendre — Que vaut p(300), et que valait la formule de 1918 ?
+
+**La question.** La formule de Hardy et Ramanujan est une approximation. De combien se trompe-t-elle, et par quoi a-t-elle été remplacée ?
+
+Le comptage exact est possible mais lourd. Par la récurrence d'Euler, on trouve $p(100) = 190\,569\,292$ et, en entiers exacts,
+
+$$p(300) = 9\,253\,082\,936\,723\,602,$$
+
+un nombre de 16 chiffres. La suite est saisissante : $p(1000)$ a 32 chiffres, environ $2{,}4\times10^{31}$, et $p(n)$ dépasse $10^{80}$, l'ordre de grandeur que l'on cite d'ordinaire pour le nombre d'atomes de l'univers observable, dès que $n = 5768$ (calculé ici).
+
+La formule de 1918, $\dfrac{1}{4n\sqrt3}\,e^{\pi\sqrt{2n/3}}$, surestime toujours, et l'excès diminue lentement :
+
+| $n$ | formule / exact |
+|---|---|
+| 100 | 1,0457 |
+| 200 | 1,0320 |
+| 300 | 1,0260 |
+| 1000 | 1,0142 |
+
+L'erreur relative est de l'ordre de $1/(\pi\sqrt{2n/3})$, qui tend vers 0, mais comme l'inverse d'une racine de $n$. L'amélioration décisive est la série exacte de Rademacher : son premier terme corrige déjà l'essentiel de cette erreur, et chaque terme suivant la réduit encore :
+
+| $n$ | erreur à 1 terme | 2 termes | 3 termes | 5 termes |
+|---|---|---|---|---|
+| 100 | $-347$ | $+1{,}65$ | $-0{,}94$ | $+0{,}06$ |
+| 200 | $-36\,202$ | $+80{,}9$ | $-6{,}7$ | $-0{,}14$ |
+| 300 | $-1{,}4\times10^{6}$ | $-1409$ | $-31{,}9$ | $+0{,}018$ |
+
+Dès que l'erreur est inférieure à $1/2$, l'arrondi à l'entier le plus proche donne exactement $p(n)$ : cinq termes suffisent pour $n = 100$, 200 et 300.
+
+![p(n) à grande échelle et précision des formules](figures/f10_partition_growth.svg)
+
+*Figure 13 — Croissance de $p(n)$ pour $n \le 300$ : les valeurs exactes, le terme de tête de Hardy–Ramanujan et la somme de Rademacher à 1, 2 et 5 termes ; en bas, l'erreur relative.*
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Théorème]** la formule asymptotique [HardyRamanujan1918] et la série exacte [Rademacher1937]. Tous les nombres des tableaux ont été calculés pour ce livre, en entiers exacts pour $p(n)$ et en arithmétique à 40 chiffres pour la série ; un tableau est un indice, pas une preuve. En Lean, seul l'exposant est relié aux partitions (`cardy_c1_eq_hardy_ramanujan`, une identité algébrique) ; aucune loi asymptotique de $p(n)$ n'y est démontrée. La borne élémentaire $\ln p(n)\le\pi\sqrt{2n/3}$ est démontrée sur papier à l'annexe E.4.
+
+### Pour comprendre — Des congruences que l'on voit, et le crank
+
+**La question.** Pourquoi $p(5n+4)$ est-il toujours un multiple de 5, et quelle structure cachée l'explique ?
+
+Les premières valeurs sont $p(4)=5$, $p(9)=30$, $p(14)=135$, $p(19)=490$, $p(24)=1575$, $p(29)=4565$. Par calcul exact, pour tous les $n\le 999$ tels que $n \equiv 4 \pmod 5$ (200 valeurs), $p(n)$ est divisible par 5. Il en va de même pour $p(7n+5)$ modulo 7 (143 valeurs) et $p(11n+6)$ modulo 11 (91 valeurs). En dehors de ces classes, la proportion de multiples est de 17,7 %, 14,1 % et 11,8 % respectivement, à comparer à $1/5$, $1/7$ et $1/11$ (20 %, 14,3 %, 9,1 %) : des restes à peu près répartis, sans la structure des classes de Ramanujan. La figure 14 montre les restes modulo 5, 7 et 11 sous forme de grille, par lignes de la longueur du module : la colonne de chaque classe $n \equiv 4 \pmod 5$, $n\equiv5\pmod 7$, $n\equiv6\pmod{11}$ est entièrement nulle.
+
+![p(n) modulo 5, 7 et 11](figures/f20_residues_heatmap.svg)
+
+*Figure 14 — $p(n)$ modulo 5, 7 et 11 pour $n = 0$ à $240$. Les colonnes $n = 5k+4$, $7k+5$ et $11k+6$ (repérées par des triangles) sont toujours à 0 : les congruences de Ramanujan.*
+
+Une congruence appelle une explication de la forme « les $p(5n+4)$ partitions se répartissent en cinq groupes égaux ». En 1944, Dyson a proposé une statistique, le *rang* (plus grande part moins nombre de parts), qui le fait modulo 5 et 7 mais échoue modulo 11. Il a conjecturé qu'une seconde statistique devait exister. Andrews et Garvan l'ont trouvée en 1988 : le *crank*. Pour une partition de plus grande part $\ell$, ayant $\omega$ parts égales à 1 et $\mu$ parts supérieures à $\omega$, le crank vaut $\ell$ si $\omega = 0$, et $\mu - \omega$ sinon. Pour les 30 partitions de 9, il prend des valeurs de $-9$ à $9$, et les restes modulo 5 se répartissent en $6,6,6,6,6$. Nous avons vérifié la même répartition égale pour $n = 4, 9, 14, 19$ (effectifs $1, 6, 27, 98$ par classe).
+
+![Classes du crank et du rang](figures/f17_crank_equidistribution.svg)
+
+*Figure 15 — Le crank répartit les partitions de $5k+4$ et de $11k+6$ en classes de même taille ; le rang de Dyson le fait pour $5k+4$ mais pas pour $11k+6$ (effectifs exacts, $n \le 99$).*
+
+Dans le carnet perdu, les pages 58 et 59 écrivent des coefficients de la série génératrice du crank ; Lean a vérifié un nombre fini de ces coefficients (`crank_at_one` : en $x = 1$, ce sont les $p(n)$, pour $n\le21$). Nous ne prétendons pas que Ramanujan connaissait la définition combinatoire.
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Théorème]** les trois congruences (Ramanujan) et la répartition par le crank (Andrews et Garvan, 1988). **[Lean ✓]** seulement des énoncés finis sur les coefficients du crank (`crank_at_one`, `crank_logDeriv`). Aussi **[Lean ✓]**, en fini : $5\mid p(5n+4)$, $7\mid p(7n+5)$ et $11\mid p(11n+6)$ pour tout $n$ dont l'indice est au plus 250 (`ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250`), et un théorème *conditionnel* pour tout $n$, `ramanujan_mod5_of_euler_jacobi`, qui prend pour hypothèses la forme produit de la série des partitions et l'identité du cube de Jacobi (ni l'une ni l'autre n'est démontrée en Lean). La congruence pour tout $n$ sans hypothèse est démontrée à la main en annexe G.3, pas en Lean. Calculer 1000 valeurs ne prouve rien pour $n = 1001$.
+
 ---
 
 ## Chapitre 5 — Les trous noirs : l'entropie comme problème de comptage
@@ -244,6 +362,56 @@ Dans ce dépôt, cette identité est vérifiée sur des préfixes finis de coeff
 $$S_{BH} = \frac{k_B c^3 A}{4 G \hbar}.$$
 
 Or, depuis Boltzmann, une entropie compte des états : $S = k_B \ln \Omega$. Quels sont les $\Omega$ micro-états d'un trou noir ? Pour un trou noir de masse solaire, $S/k_B \approx 10^{77}$. Répondre, c'est compter.
+
+### Pour comprendre — Un trou noir en chiffres : 3 km, 9 mm
+
+**La question.** Quelle taille faudrait-il donner au Soleil, ou à la Terre, pour en faire un trou noir ?
+
+Pour une masse $M$, le rayon de Schwarzschild est $r_s = 2GM/c^2$, proportionnel à $M$ : environ 2,95 km par masse solaire. Avec le CODATA 2022 pour $G$ :
+
+| objet | masse | $r_s$ | densité moyenne dans $r_s$ |
+|---|---|---|---|
+| Lune | $7{,}34\times10^{22}$ kg | 0,109 mm | |
+| Terre | $5{,}97\times10^{24}$ kg | 8,87 mm | |
+| Soleil | $1{,}989\times10^{30}$ kg | 2,95 km | $1{,}8\times10^{19}$ kg/m$^3$ |
+| Sgr A* | $4{,}30\times10^{6}\,M_\odot$ | $1{,}27\times10^{10}$ m, 18 rayons solaires | |
+| M87* | $6{,}5\times10^{9}\,M_\odot$ | $1{,}92\times10^{13}$ m, 128 UA | 0,44 kg/m$^3$ |
+
+Pour les supermassifs, les masses sont $6{,}5\times10^{9}\,M_\odot$ pour M87* (Event Horizon Telescope, 2019) et $4{,}30\times10^{6}\,M_\odot$ pour Sgr A* (collaboration GRAVITY, 2022 ; l'article EHT de 2022 retient $4{,}0\times10^{6}$). La ligne des densités est la leçon. Comprimer le Soleil dans 3 km exige $1{,}8\times10^{19}$ kg/m$^3$, environ quatre-vingts fois la densité nucléaire. La masse de M87*, répartie dans son propre horizon, a une densité inférieure à celle de l'air (0,44 kg/m$^3$ contre 1,2). Un trou noir n'est pas de la « matière très dense » ; c'est une région où la vitesse de libération atteint $c$, et sa taille croît avec sa masse. L'horizon de M87* vaut quatre fois le rayon de l'orbite de Neptune.
+
+Deux contresens à éviter. Le Soleil, la Terre et la Lune ne sont pas des trous noirs : ces rayons disent ce qu'ils *seraient* si toute leur masse y était contenue. Et une compression quelconque ne suffit pas : une étoile qui s'effondre ne devient un trou noir qu'au-delà de quelques masses solaires ; les objets plus légers s'arrêtent à l'état de naine blanche ou d'étoile à neutrons.
+
+Notons aussi ce dont la formule n'a pas besoin : rien de quantique. $r_s$ est le résultat de relativité générale de 1916, bien avant qu'on rêve d'entropie.
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Physique]** la formule du rayon et les masses (orbites d'étoiles pour Sgr A*, dynamique du gaz et imagerie pour M87*, avec des incertitudes d'environ dix pour cent). Lean ne contient aucun énoncé sur $r_s$. Le tableau est calculé pour ce livre. Pour la formation des trous noirs à partir d'étoiles, seul l'ordre de grandeur « quelques masses solaires » est donné ici, sans preuve.
+
+### Pour comprendre — Combien d'états un trou noir cache-t-il ?
+
+**La question.** Que veut dire qu'un trou noir a une entropie, et quelle est sa taille pour des objets réels ?
+
+La définition de Boltzmann est $S = k_B\ln\Omega$, où $\Omega$ est le nombre d'états microscopiques compatibles avec ce que l'on voit. Bekenstein et Hawking ont montré que l'entropie d'un trou noir est l'aire de son horizon en unités de Planck :
+
+$$\frac{S}{k_B} = \frac{A}{4\,\ell_P^2}, \qquad \ell_P^2 = \frac{\hbar G}{c^3} = 2{,}612\times10^{-70}\ \text{m}^2 \quad(\ell_P = 1{,}616\times10^{-35}\ \text{m}).$$
+
+Pour un trou noir de Schwarzschild, $A = 16\pi G^2M^2/c^4$, donc $S\propto M^2$ : doubler la masse multiplie l'entropie par quatre.
+
+| objet (supposé trou noir) | $S/k_B$ |
+|---|---|
+| Lune | $1{,}4\times10^{62}$ |
+| Terre | $9{,}5\times10^{65}$ |
+| Soleil | $1{,}05\times10^{77}$ |
+| Sgr A* ($4{,}30\times10^6\,M_\odot$) | $1{,}9\times10^{90}$ |
+| M87* ($6{,}5\times10^9\,M_\odot$) | $4{,}4\times10^{96}$ |
+
+Pour le Soleil, $\Omega = e^{1{,}05\times10^{77}}$ : écrit en décimal, ce nombre a environ $4{,}6\times10^{76}$ chiffres, ce qui représente $1{,}5\times10^{77}$ bits. À titre de comparaison, le Soleil ordinaire a une entropie de l'ordre de $10^{57}$ à $10^{58}\,k_B$ : environ un à dix $k_B$ par nucléon, pour $1{,}2\times10^{57}$ nucléons (un ordre de grandeur, pas une valeur précise). Le trou noir de même masse en aurait de $10^{19}$ à $10^{20}$ fois plus.
+
+![Entropie de trous noirs de masses réelles](figures/f14_entropy_real.svg)
+
+*Figure 16 — Entropie de Bekenstein–Hawking $S/k_B$ de trous noirs de ces masses (axes logarithmiques : une droite de pente 2), comparée à l'entropie thermodynamique du Soleil (un ordre de grandeur, pas une valeur mesurée) et à celle des photons du fond diffus cosmologique (calculée). La figure utilise $4{,}30\times10^{6}\,M_\odot$ pour Sgr A*.*
+
+Deux choses sont étranges. L'entropie croît avec la *surface*, non avec le volume, ce qu'on attendrait de la matière ordinaire. Et la question « quels sont ces $\Omega$ états ? » n'a de réponse que dans des cas particuliers : Strominger et Vafa ont compté les états de certains trous noirs extrémaux de la théorie des cordes et retrouvé la loi de l'aire (section 5.3). Pour les trous noirs du ciel, personne ne sait compter.
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Physique]** la loi de l'aire [Bekenstein1973 ; Hawking1975], comme résultat semi-classique. **[Lean ✓]** $S = 4\pi GM^2$ *en supposant* la loi de l'aire, et $dS/dM = 8\pi GM$ (`schwarzschild_entropy`, `schwarzschild_first_law`). Le tableau est calculé pour ce livre. Non établi : un comptage microscopique pour les trous noirs astrophysiques ; les trous noirs de Kerr ont une formule d'aire différente de celle utilisée ici.
 
 ### 5.2 La formule de Cardy est la formule de Hardy–Ramanujan
 
@@ -257,9 +425,21 @@ $$2\pi\sqrt{\frac{n}{6}} = \pi\sqrt{\frac{2n}{3}}.$$
 
 **[Lean ✓]** `cardy_c1_eq_hardy_ramanujan`. La formule de Cardy au cas $c = 1$ *est* l'exposant de Hardy–Ramanujan de 1918. Pour 24 bosons, $c = 24$, on obtient $4\pi\sqrt n$ (**[Lean ✓]** `cardy_c24`) : c'est la croissance du nombre d'états de la corde bosonique, la « température de Hagedorn ».
 
+### Pour comprendre — Pourquoi la même formule compte les partitions et les états des trous noirs
+
+**La question.** Pourquoi la fonction qui compte les partitions apparaît-elle dans l'entropie des cordes et des trous noirs ?
+
+Prenons un boson libre en deux dimensions. Ses états au niveau $n$ sont en bijection avec les partitions de $n$ : une partition dit combien de quanta de chaque énergie. Donc $p(n)$ compte des états, et la charge centrale vaut $c = 1$. La formule de Cardy dit que, pour *toute* théorie conforme de charge centrale $c$, $\ln\Omega(n)\sim 2\pi\sqrt{cn/6}$. Pour $c=1$ : $2\pi\sqrt{n/6}=\pi\sqrt{2n/3}$, l'exposant de Hardy et Ramanujan.
+
+D'où cela vient-il ? La fonction génératrice $\sum\Omega(n)\,e^{-nt}$ est un objet modulaire : son comportement quand $t\to0$ (haute température) se déduit de son comportement à l'autre bout, où seul le vide compte, et elle croît comme $e^{\pi^2c/(6t)}$. Heuristiquement, un terme est plus petit que la somme : $\Omega(n)\,e^{-nt}\lesssim e^{\pi^2c/(6t)}$, donc $\ln\Omega(n)\le nt+\pi^2c/(6t)$ ; le meilleur $t$ est $\pi\sqrt{c/(6n)}$ et donne $2\pi\sqrt{cn/6}$. C'est exactement la démonstration de l'annexe E.4 avec $c=1$ : cette preuve est la formule de Cardy en miniature. Seul l'exposant est prédit : pour $n=100$, il vaut $25{,}65$, alors que $\ln p(100) = 19{,}07$. La différence est le préfacteur, $\ln(4\cdot100\sqrt3)=6{,}54$, que la formule néglige (voir la figure 13).
+
+La même recette donne d'autres comptages : $c=24$ donne $4\pi\sqrt n$ (les états de 24 bosons transverses, le facteur $1/\eta^{24}$ du chapitre 6) ; $c_{\text{eff}} = 2/5$ donne $2\pi\sqrt{n/15}$ (le modèle de Lee–Yang du chapitre 7). Un trou noir entre en jeu quand ses micro-états sont décrits par une telle théorie, ce que la théorie des cordes propose pour certains trous noirs extrémaux chargés.
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Lean ✓]** l'algèbre : `cardy_c1_eq_hardy_ramanujan`, `cardy_c24`, `cardy_lee_yang`, `cardy_strominger_vafa`. **[Théorème]** la formule de Cardy pour les théories unitaires à vide unique [Cardy1986], à $c$ fixé et $n$ grand. Non établi : que les états d'un trou noir astrophysique forment une telle théorie. Dans ce dépôt, la formule de Cardy est une définition (section 5.5), et rien ici n'est un théorème micro-macro.
+
 ### 5.3 Strominger–Vafa : le premier comptage réussi
 
-**[Physique]** En 1996, Strominger et Vafa [StromingerVafa1996] considèrent en théorie des cordes un trou noir extrémal supersymétrique à cinq dimensions, de charges $Q_1$, $Q_5$, $n$. Ses micro-états sont décrits par une théorie conforme de charge centrale $c = 6 Q_1 Q_5$. La formule de Cardy donne $\ln \Omega = 2\pi\sqrt{Q_1 Q_5 n}$, exactement l'entropie de Bekenstein–Hawking calculée à partir de l'aire. Pour la première fois, l'entropie d'un trou noir était obtenue en comptant.
+**[Physique]** En 1996, Strominger et Vafa [StromingerVafa1996] ont dénombré les états d'une classe de trous noirs extrémaux en théorie des cordes. Dans la formulation usuelle de ce comptage (une reformulation ultérieure, et non les charges de l'article de 1996), il s'agit d'un trou noir extrémal supersymétrique à cinq dimensions, de charges $Q_1$, $Q_5$, $n$. Ses micro-états sont décrits par une théorie conforme de charge centrale $c = 6 Q_1 Q_5$. La formule de Cardy donne $\ln \Omega = 2\pi\sqrt{Q_1 Q_5 n}$, exactement l'entropie de Bekenstein–Hawking calculée à partir de l'aire. Pour la première fois, l'entropie d'un trou noir était obtenue en comptant.
 
 L'outil du comptage est celui de 1918 : l'asymptotique des coefficients d'une forme modulaire par la méthode du cercle.
 
@@ -282,9 +462,78 @@ $$\int_0^\infty \frac{x^3}{e^x - 1}\,dx = \Gamma(4)\,\zeta(4) = \frac{\pi^4}{15}
 
 ![Température de Hawking](figures/hawking_temperature.svg)
 
-*Figure 7 — $T_H = \hbar c^3 / (8\pi G M k_B)$. Un trou noir n'est plus chaud que le ciel que s'il est plus léger qu'environ 60 % de la Lune.*
+*Figure 17 — $T_H = \hbar c^3 / (8\pi G M k_B)$. Un trou noir n'est plus chaud que le ciel que s'il est plus léger qu'environ 60 % de la Lune.*
 
 > **Pour Alexis.** Un trou noir a une température, comme une tasse de chocolat. Et qui dit température dit « petits morceaux qui bougent » : il faut donc que le trou noir soit fait de quelque chose que l'on peut compter. Combien de façons de le fabriquer ? Pour certains trous noirs très spéciaux, les physiciens ont réussi ce comptage, avec une formule de la même famille que celle des tas de bonbons du chapitre 4. Ramanujan comptait des partitions ; sans le savoir, il préparait l'outil pour compter l'intérieur des trous noirs.
+
+### Pour comprendre — Le ciel à 2,7 K et le nombre $\zeta(4)$
+
+**La question.** Qu'est-ce que le fond diffus cosmologique, et d'où vient $\pi^4/15$ ?
+
+L'univers est rempli d'un rayonnement qui est presque exactement celui d'un corps noir à la température $T = 2{,}7255$ K, à environ $\pm0{,}0006$ K près (COBE-FIRAS ; réanalyse de Fixsen, 2009). La mesure de 1996 de son spectre s'écarte d'une courbe de Planck parfaite de moins de 50 parties par million du maximum de brillance (en moyenne quadratique) [Physique]. Par unité de fréquence, le spectre culmine vers 160 GHz (vers 1,06 mm si on le trace par unité de longueur d'onde).
+
+D'où vient le $\zeta(4)$ ? La loi de Planck donne à chaque mode une énergie $x/(e^x-1)$ (en unités de $k_BT$), avec $x = h\nu/k_BT$, et le nombre de modes croît comme $x^2$. L'énergie totale est proportionnelle à $\int_0^\infty x^3/(e^x-1)\,dx$. On développe $1/(e^x-1)=\sum_{n\ge1}e^{-nx}$ et on intègre terme à terme : $\int x^3e^{-nx}dx = 6/n^4$. L'intégrale vaut donc $6\,\zeta(4) = 6\cdot\pi^4/90=\pi^4/15$. On en tire la constante de Stefan–Boltzmann $\sigma = 2\pi^5k_B^4/(15h^3c^2) = 5{,}6704\times10^{-8}$ W m$^{-2}$ K$^{-4}$, et la densité d'énergie $aT^4 = 4{,}17\times10^{-14}$ J/m$^3$ (0,26 eV par cm$^3$). Une intégrale voisine, avec $\zeta(3)$, compte les photons : 411 par cm$^3$.
+
+![Le spectre de Planck à 2,7255 K](figures/f15_planck_cmb.svg)
+
+*Figure 18 — Le spectre de Planck à 2,7255 K, avec son maximum près de 160 GHz ; l'aire ombrée sous $x^3/(e^x-1)$ est l'intégrale de Stefan–Boltzmann $\pi^4/15 = \Gamma(4)\zeta(4)$. La courbe est la formule.*
+
+![Le fond diffus cosmologique vu par Planck](../images/img11_planck_cmb.jpg)
+
+*Figure 19 — Le ciel en micro-ondes, carte du satellite Planck : les couleurs montrent des écarts de température d'environ une part sur 100 000 autour de 2,7255 K. Ces minuscules irrégularités comptent pour la cosmologie ; c'est la valeur moyenne qui compte ici. Crédit : ESA et la collaboration Planck, CC BY 4.0, via Wikimedia Commons.*
+
+C'est la même fonction $\zeta$ que pour le vide ($\zeta(-3)$) et le point zéro des cordes ($\zeta(-1)$). C'est aussi le rayonnement avec lequel un trou noir doit rivaliser (explication suivante).
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Lean ✓]** le nombre $\Gamma(4)\zeta(4)=\pi^4/15$ (`stefan_boltzmann_constant`). **[Théorème]** l'égalité avec l'intégrale et l'intégration terme à terme ci-dessus, non formalisées. **[Physique]** la température et le spectre, mesurés. Lean ne sait rien de la valeur 2,7255 K, et la cosmologie qui entoure le fond diffus n'est pas traitée ici.
+
+### Pour comprendre — Les trous noirs réels sont-ils plus chauds ou plus froids que le ciel ?
+
+**La question.** Un trou noir du ciel s'évapore-t-il aujourd'hui ?
+
+La température de Hawking est $T_H = \hbar c^3/(8\pi G M k_B)$. Calculée pour des masses réelles :
+
+| trou noir | $T_H$ | plus froid que 2,7255 K ? | temps d'évaporation (isolé) |
+|---|---|---|---|
+| masse de la Lune | 1,67 K | oui | $1{,}0\times10^{45}$ ans |
+| masse de la Terre | 0,0205 K | oui | $5{,}7\times10^{50}$ ans |
+| 1 masse solaire | $6{,}2\times10^{-8}$ K | oui | $2{,}1\times10^{67}$ ans |
+| reste de GW150914 (62 $M_\odot$) | $1{,}0\times10^{-9}$ K | oui | $5\times10^{72}$ ans |
+| Sgr A* | $1{,}4\times10^{-14}$ K | oui | $1{,}7\times10^{87}$ ans |
+| M87* | $9{,}5\times10^{-18}$ K | oui | $6\times10^{96}$ ans |
+
+Tous sont plus froids que le ciel : seul un trou noir plus léger que $4{,}5\times10^{22}$ kg (61 % de la masse de la Lune) est plus chaud que 2,7255 K. L'univers a 13,8 milliards d'années, soit environ $1{,}4\times10^{10}$ ans : c'est négligeable à ces échelles.
+
+Une comparaison de puissances est plus parlante. Un trou noir d'une masse solaire rayonne $9{,}0\times10^{-29}$ W par rayonnement de Hawking. Le ciel, à 2,7255 K, apporte $\sigma T^4 = 3{,}1\times10^{-6}$ W/m$^2$, et l'horizon (aire $1{,}1\times10^{8}$ m$^2$) absorbe au moins 340 W. L'absorption l'emporte sur l'émission d'un facteur d'environ $4\times10^{30}$. Sa masse *augmente* donc, très lentement. Il ne commencera à perdre de la masse que lorsque le ciel sera refroidi à sa propre température, 62 nanokelvins, soit un facteur $4{,}4\times10^{7}$ de moins qu'aujourd'hui, si l'expansion se poursuit.
+
+![Température de Hawking de trous noirs de masses réelles](figures/f13_hawking_real.svg)
+
+*Figure 20 — Température de Hawking et durée d'évaporation en fonction de la masse, avec le reste de GW150914, Sgr A* et M87*, et des trous noirs de la masse de Cérès, de la Lune, de la Terre et du Soleil (hypothétiques : ces corps ne sont pas des trous noirs). La droite horizontale est le ciel à 2,7255 K. Un trou noir de la masse de Cérès serait plus chaud que le ciel ; tous les trous noirs astrophysiques sont plus froids. Masses : Sgr A* $4{,}30\times10^{6}\,M_\odot$ (GRAVITY 2022), M87* $6{,}5\times10^{9}\,M_\odot$ (EHT 2019), reste de GW150914 $62\,M_\odot$.*
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Lean ✓]** seulement la dérivée $\mathrm{d}(4\pi G M^2)/\mathrm{d}M = 8\pi GM$ (`schwarzschild_first_law`) ; que $T_H = (\mathrm{d}S/\mathrm{d}M)^{-1} = 1/(8\pi GM)$ en unités naturelles soit la température est la première loi de la thermodynamique des trous noirs, **[Physique]**, non formalisée, et la loi de l'aire est prise comme hypothèse. **[Physique]** le calcul de Hawking [Hawking1975] : semi-classique, pas une observation. Le rayonnement de Hawking d'un trou noir astrophysique n'a jamais été observé, et sa température est très inférieure à tout ce qu'on pourrait mesurer. Le tableau est calculé pour ce livre ; les temps d'évaporation supposent un trou noir isolé dans un univers vide et froid.
+
+### Pour comprendre — Ce que montrent les télescopes et les détecteurs
+
+**La question.** Que nous disent les images de M87* et de Sgr A* et le signal GW150914 sur les trous noirs, et que ne disent-ils pas ?
+
+**Les images.** L'Event Horizon Telescope relie des antennes radio réparties sur la Terre en un seul instrument ; sa résolution est de l'ordre de 20 microsecondes d'arc. L'image de M87* (observations de 2017, publiée le 10 avril 2019) montre un anneau lumineux de diamètre $42\pm3$ µas ; celle de Sgr A* (publiée le 12 mai 2022), un anneau de diamètre $51{,}8\pm2{,}3$ µas. Prédiction pour un trou noir sans rotation : l'« ombre » sombre a un diamètre $2\sqrt{27}\,GM/c^2 \approx 5{,}2\,GM/c^2$, soit environ $2{,}6\,r_s$. Avec $6{,}5\times10^9\,M_\odot$ à 16,8 mégaparsecs, on calcule 40 µas ; avec $4{,}0\times10^6\,M_\odot$ à environ 8 kiloparsecs, environ 50 µas. L'accord est de l'ordre de dix pour cent.
+
+![M87*, Event Horizon Telescope](../images/img08_m87_eht_2019.jpg)
+
+*Figure 21 — M87* : l'ombre du trou noir de 6,5 milliards de masses solaires, image de l'Event Horizon Telescope (2019). Les fausses couleurs codent la luminosité. Crédit : Collaboration EHT, CC BY 4.0, via ESO / Wikimedia Commons.*
+
+![Sgr A*, Event Horizon Telescope](../images/img09_sgra_eht_2022.jpg)
+
+*Figure 22 — Sagittarius A*, le trou noir au centre de la Voie lactée (Event Horizon Telescope, 2022). Crédit : Collaboration EHT, CC BY 4.0, via ESO / Wikimedia Commons.*
+
+Ce sont des *reconstructions* à partir de données éparses, pas des photographies. Elles ne montrent pas l'horizon lui-même, ne testent pas le rayonnement de Hawking, et ne disent rien de l'entropie ni des micro-états.
+
+**Les ondes.** Le 14 septembre 2015, les deux détecteurs LIGO ont enregistré GW150914 : deux trous noirs d'environ 36 et 29 masses solaires ont fusionné en un seul d'environ 62 masses solaires, de spin environ 0,67, en rayonnant environ 3 masses solaires d'énergie (Abbott et al., 2016 ; 410 Mpc). Le théorème de l'aire de Hawking dit que l'aire totale des horizons ne peut pas diminuer dans les processus classiques. Avec les valeurs centrales et en négligeant les spins initiaux, l'aire, exprimée en entropie $S/k_B$, passe de $2{,}2\times10^{80}$ à $3{,}5\times10^{80}$ : un facteur d'environ 1,57. Isi et ses collaborateurs (2021) ont estimé l'aire avant la fusion à partir de la spirale et après la fusion à partir de la phase d'amortissement (*ringdown*), et trouvé que les données sont en accord avec le théorème à environ 95 % de crédibilité, soit à peu près deux écarts-types, pour cet événement unique.
+
+![GW150914](../images/img10_gw150914_strain.jpg)
+
+*Figure 23 — Le signal de GW150914 (septembre 2015) dans les détecteurs de Hanford et de Livingston, comparé à la prédiction de la relativité générale. Les légendes de l'original sont en anglais. Crédit : Caltech/MIT/LIGO Laboratory, CC0, via Wikimedia Commons.*
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Physique]** la détection, les masses et les tailles d'anneau, avec leurs incertitudes. Un test statistique du théorème de l'aire à environ 2σ sur un seul événement est un indice, pas une preuve ; c'est un test d'un théorème *classique*. Rien ici ne sonde les états quantiques d'un trou noir. Nos aires sont une illustration calculée à partir des valeurs centrales.
 
 ### 5.5 Ce que cela ne dit pas
 
@@ -324,13 +573,49 @@ $$1^2 + 2^2 + 3^2 + \cdots + 24^2 = 70^2.$$
 
 ![Les boulets de canon](figures/cannonball_24.svg)
 
-*Figure 8 — La pyramide de 24 étages contient $1 + 4 + 9 + \cdots + 576 = 4900$ boulets, exactement de quoi faire un carré de côté 70. Démonstration humaine : annexe E.5.*
+*Figure 24 — La pyramide de 24 étages contient $1 + 4 + 9 + \cdots + 576 = 4900$ boulets, exactement de quoi faire un carré de côté 70. Démonstration humaine : annexe E.5.*
 
 > **Exercice 6.0 — le code secret.** Numérotons les lettres : A = 1, B = 2, …, Z = 26. Trouver un prénom de six lettres tel que : les cubes de ses deux premières lettres aient pour somme le numéro du taxi de Hardy ; sa quatrième lettre soit le nombre de directions dans lesquelles vibre une corde bosonique ; et la somme de ses six lettres soit le côté du carré des boulets de canon. La réponse n'est pas dans l'annexe. Elle est au début du livre.
 >
 > **Exercice 6.1.** Développer $q\prod(1-q^n)^{24}$ jusqu'à $q^3$ et retrouver $\tau(2) = -24$, $\tau(3) = 252$.
 >
 > **Exercice 6.2.** Vérifier $\tau(6) = \tau(2)\tau(3)$ sachant que $\tau(6) = -6048$.
+
+### Pour comprendre — $\tau(p)$ reste-t-il dans la borne de Deligne ?
+
+**La question.** Ramanujan a conjecturé $|\tau(p)|\le 2p^{11/2}$ en 1916 ; Deligne l'a démontré en 1974. Quelle marge y a-t-il ?
+
+Développons $\Delta = q\prod(1-q^n)^{24}$ : $\tau(1..6)=1,-24,252,-1472,4830,-6048$, et l'on a bien $\tau(6) = \tau(2)\tau(3)$. Nous avons calculé exactement $\tau(n)$ jusqu'à $n=3000$ (entiers de 20 chiffres au plus) et, pour les 430 nombres premiers $p\le3000$, le rapport $|\tau(p)|/(2p^{11/2})$.
+
+Résultat : tous les rapports sont inférieurs à 1. Le plus grand est 0,959, pour $p = 103$. La moyenne des carrés des rapports est 0,238, proche de $1/4$. C'est ce que prédit la loi de Sato–Tate : en écrivant le rapport $\cos\theta$, l'angle $\theta$ se répartit avec une densité proportionnelle à $\sin^2\theta$, et la moyenne de $\cos^2\theta$ pour cette loi est $1/4$. Cette loi est un théorème pour des formes comme $\Delta$ (Barnet-Lamb, Geraghty, Harris et Taylor, 2011).
+
+![La fonction tau de Ramanujan et la borne de Deligne](figures/f11_tau_deligne.svg)
+
+*Figure 25 — À gauche : $\tau(n)/n^{11/2}$ pour $n \le 1000$ (premiers en rouge) ; aux nombres premiers, les valeurs restent entre $-2$ et $2$ (théorème de Deligne). À droite : histogramme de $\tau(p)/(2p^{11/2})$ pour les 669 premiers jusqu'à 5000, avec la densité de Sato–Tate. Les nombres cités dans le texte portent sur les 430 premiers jusqu'à 3000.*
+
+Une autre relation relie $\tau$ aux nombres de Bernoulli. Ramanujan a trouvé $\tau(n)\equiv\sigma_{11}(n)\pmod{691}$, où $\sigma_{11}(n)=\sum_{d\mid n}d^{11}$. Nous l'avons vérifiée pour $n<300$. La raison est que 691 est le numérateur de $B_{12}=-691/2730$ : les chapitres 2 et 6 se rejoignent ici.
+
+Enfin, un lien avec la physique : $1/\Delta$ compte les états de la corde bosonique (chapitre 6), donc la croissance des coefficients de $1/\Delta$ est la formule de Cardy avec $c=24$.
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Théorème]** la multiplicativité (Mordell, 1917), la borne de Deligne [Deligne1974], la congruence modulo 691 et la loi de Sato–Tate. **[Lean ✓]** seulement le poids de $\Delta$, calculé à partir de ses exposants (`ramanujan_delta_weight`) ; rien de ce qui précède n'est démontré en Lean. L'échantillon de 430 nombres premiers est un indice, pas une preuve. On ignore aussi si $\tau(n)\neq0$ pour tout $n$ (question de Lehmer).
+
+### Pour comprendre — Pourquoi la série de Ramanujan pour $\pi$ est si rapide
+
+**La question.** Combien de chiffres de $\pi$ chaque terme d'une série donne-t-il ?
+
+Comparons. La série de Leibniz $\pi = 4(1 - 1/3 + 1/5 - \cdots)$ est, après 1000 termes, fausse de $10^{-3}$ : trois chiffres pour mille termes. La série de Ramanujan (1914),
+
+$$\frac1\pi=\frac{2\sqrt2}{9801}\sum_{k\ge0}\frac{(4k)!\,(1103+26390k)}{(k!)^4\,396^{4k}},$$
+
+donne, avec 1, 2, 3, 4 termes, des erreurs de $7{,}6\times10^{-8}$, $6{,}4\times10^{-16}$, $5{,}7\times10^{-24}$, $5{,}2\times10^{-32}$ : huit chiffres par terme.
+
+D'où vient ce 8 ? Le nombre $396^4 = 24\,591\,257\,856$ est presque exactement $e^{\pi\sqrt{58}} = 24\,591\,257\,752$, et le facteur $(4k)!/(k!)^4$ croît comme $256^k$ : $\log_{10}(396^4/256)=7{,}98$. La série de 1988 des frères Chudnovsky donne $\log_{10}(640320^3/1728)=14{,}18$ chiffres par terme, avec une quasi-coïncidence analogue ($e^{\pi\sqrt{163}}=262\,537\,412\,640\,768\,743{,}99\ldots$ contre $640320^3+744$). Un seul terme donne 14 chiffres (erreur $5{,}9\times10^{-14}$). Ces séries viennent d'équations modulaires : ce sont donc $\eta$ et les formes modulaires du chapitre 6 qui les rendent rapides. En pratique, pour obtenir mille chiffres il faut environ 125 termes de la série de Ramanujan, environ 71 de celle de Chudnovsky, et environ $10^{1000}$ de celle de Leibniz, nombre qu'aucun ordinateur n'atteindra jamais.
+
+![Décimales de pi selon le nombre de termes](figures/f12_pi_series.svg)
+
+*Figure 26 — Décimales exactes de $\pi$ selon le nombre de termes : Leibniz, Machin, Ramanujan (environ 8 par terme) et Chudnovsky (environ 14 par terme).*
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Théorème]** la série est exacte (démontrée par les frères Borwein en 1987), et des séries de type Chudnovsky servent aux calculs record de décimales de $\pi$. Lean ne vérifie rien de cela ; le tableau d'erreurs est un calcul en arithmétique à 50 chiffres, qui est un indice pour les valeurs listées, pas une preuve pour tout $k$. Cette explication ne prétend pas que Ramanujan savait pourquoi : il a donné 17 séries sans démonstration.
 
 ---
 
@@ -350,11 +635,27 @@ $$\cfrac{1}{1 + \cfrac{e^{-2\pi}}{1 + \cfrac{e^{-4\pi}}{1 + \cdots}}} = \left(\s
 
 C'est une de ces formules dont Hardy disait qu'elles « devaient être vraies ». Dans ce dépôt, cette valeur et sa compagne en $e^{-\pi}$ sont énoncées en Lean et vérifiées numériquement à 50 chiffres ; elles ne sont pas encore démontrées formellement.
 
+**[Lean ✓]** Les deux identités, comme identités de séries formelles à coefficients entiers, sont démontrées dans ce dépôt (`rogers_ramanujan_one`, `rogers_ramanujan_two` ; le chemin et ses limites sont dans l'annexe G.4 ; une preuve à la main est dans l'annexe G.2). C'est l'identité elle-même, pas l'accord numérique ; l'énoncé pour un nombre $q$ avec $|q|<1$ et la valeur de la fraction continue ci-dessous ne sont pas couverts.
+
 **Le lien physique.** **[Physique]** En 1980, Baxter résout exactement le modèle des « hexagones durs », un gaz sur réseau triangulaire où deux particules ne peuvent être voisines [Baxter1980]. Les identités de Rogers–Ramanujan apparaissent dans la solution. Les deux sommes sont aussi les caractères de la théorie conforme minimale de Lee–Yang, de charge effective $2/5$ — ce qui relie ce chapitre à la formule de Cardy : elle prédit une croissance en $2\pi\sqrt{n/15}$ (**[Lean ✓]** `cardy_lee_yang`, algèbre).
 
 > **Exercice 7.1.** Vérifier la première identité jusqu'à l'ordre $q^6$.
 >
 > **Exercice 7.2.** Calculer numériquement les quatre premiers convergents de la fraction en $e^{-2\pi}$ et comparer au membre de droite ($\approx 0{,}998136$).
+
+### Pour comprendre — Rogers–Ramanujan en chiffres, et le gaz d'hexagones durs
+
+**La question.** Deux expressions très différentes sont égales : que dit cela, et quel rapport avec un gaz de particules ?
+
+La première identité se lit comme un énoncé sur les partitions. À gauche, les partitions en parts qui diffèrent d'au moins 2 ; à droite, les partitions en parts $\equiv\pm1\pmod 5$. Pour $n=4$ : $\{4,\ 3+1\}$ d'un côté, $\{4,\ 1+1+1+1\}$ de l'autre, deux de chaque côté. Nous avons calculé exactement les deux dénombrements : ils coïncident pour tout $n\le100$ (pour $n=100$, les deux valent 74 040). Numériquement, pour $q=0{,}5$, la somme $\sum q^{n^2}/(q;q)_n$ et le produit $\prod(1-q^{5n+1})^{-1}(1-q^{5n+4})^{-1}$ valent tous deux 2,172668750849663656, à 20 chiffres ; pour $q=0{,}9$, tous deux valent 437,6694353760989.
+
+![Dénombrements de Rogers–Ramanujan](figures/f19_rr_partitions.svg)
+
+*Figure 27 — Deux dénombrements exacts et indépendants (partitions à parties d'écart au moins 2 ; partitions à parties congrues à 1 ou 4 modulo 5) coïncident pour $n = 1$ à $100$ ; à droite, le cas $n = 10$. Un indice fini, pas le théorème.*
+
+Passons à la physique. Un *gaz d'hexagones durs* place des particules sur les sites d'un réseau triangulaire de sorte que deux particules ne soient jamais voisines. En 1980, Baxter a résolu ce modèle exactement, au sens du physicien ; les fonctions de Rogers–Ramanujan apparaissent dans la solution, et la valeur critique de l'activité (le réglage du nombre de particules) est $z_c=(11+5\sqrt5)/2=11{,}0902\ldots=\left(\tfrac{1+\sqrt5}{2}\right)^5$, la puissance cinquième du nombre d'or, égalité que nous avons vérifiée à 50 chiffres. Les nombres $z_c$ et $-1/z_c$ sont les racines de $z^2-11z-1=0$. Le point critique appartient à la classe d'universalité du modèle de Potts à trois états, de charge centrale $4/5$ [Physique] ; les sommes de Rogers–Ramanujan sont les caractères d'un autre modèle minimal, celui de Lee–Yang, de charge effective $2/5$, qui décrit la singularité à activité négative.
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Théorème]** les identités de Rogers–Ramanujan (Rogers 1894, Ramanujan, Schur 1917). **[Lean ✓]** $\mathrm{Cardy}(c=2/5)=2\pi\sqrt{n/15}$ (`cardy_lee_yang`), pure algèbre. **[Lean ✓]** les deux identités, comme identités de séries formelles à coefficients entiers (`rogers_ramanujan_one`, `rogers_ramanujan_two` ; annexe G.4) ; une preuve à la main est dans l'annexe G. Pas en Lean : la forme à écarts au moins égaux à 2 (seule la forme `card_mod5_eq_sum_card_le` l'est), et l'énoncé pour un nombre $|q|<1$. **[Physique]** la solution de Baxter, exacte au sens du physicien, non formalisée. L'accord jusqu'à $n=100$ et pour deux valeurs de $q$ est un indice, pas la preuve ; la preuve est le théorème ci-dessus. Nous ne prétendons pas que le modèle des hexagones durs décrive une expérience particulière.
 
 ---
 
@@ -375,6 +676,28 @@ sans définition précise. Près des racines de l'unité, elles se comportent co
 Dans ce dépôt, des fonctions thêta simulées classiques sont définies comme séries formelles et leurs premiers coefficients sont calculés exactement ; aucune propriété modulaire n'est formalisée.
 
 > **Exercice 8.1.** Calculer les coefficients de $f(q)$ jusqu'à $q^5$. (Réponse : $1 + q - 2q^2 + 3q^3 - 3q^4 + 3q^5$.)
+
+### Pour comprendre — À quelle vitesse croissent les coefficients d'une fonction thêta simulée ?
+
+**La question.** La fonction $f(q)$ de Ramanujan a des coefficients de signes alternés : jusqu'à quelle taille montent-ils ?
+
+$$f(q)=\sum_{n\ge0}\frac{q^{n^2}}{(1+q)^2\cdots(1+q^n)^2}=1+q-2q^2+3q^3-3q^4+3q^5-5q^6+7q^7-6q^8+6q^9-10q^{10}+12q^{11}-\cdots$$
+
+Calculés exactement : le coefficient de $q^{50}$ est $-614$, celui de $q^{100}$ est $-18\,520$, celui de $q^{199}$ est $2\,548\,877$ ; le signe est $(-1)^{n-1}$. Comparons à la formule asymptotique de Dragonette et Andrews,
+
+$$(-1)^{n-1}\,\frac{e^{\pi\sqrt{n/6-1/144}}}{2\sqrt{n-1/24}} :$$
+
+le rapport de la valeur exacte à la formule est 0,9993 pour $n=100$ et 1,00016 pour $n=199$.
+
+L'exposant $\pi\sqrt{n/6}$ est la *moitié* de l'exposant $\pi\sqrt{2n/3}=2\pi\sqrt{n/6}$ des partitions, donc $|a(n)|$ se comporte à peu près comme $\sqrt{p(n)}$ : $p(100)\approx1{,}9\times10^{8}$ et $\sqrt{p(100)}\approx1{,}4\times10^{4}$, contre $|a(100)|=1{,}85\times10^{4}$.
+
+![Croissance des coefficients de f(q)](figures/f18_mock_theta_growth.svg)
+
+*Figure 28 — Les coefficients de la fonction thêta simulée $f(q)$ : signes alternés et croissance comparée à l'asymptotique de la dernière lettre (accord numérique, qui est un indice et non une preuve).*
+
+*Simulée* (« mock ») veut dire ceci. Une forme modulaire se transforme exactement sous les symétries du demi-plan de Poincaré. $f(q)$ le fait presque, près des racines de l'unité, mais pas exactement. En 2002, Zwegers a montré qu'en lui ajoutant une correction construite sur une intégrale (l'« ombre »), on la rend modulaire. En théorie des cordes, Dabholkar, Murthy et Zagier ont montré en 2012 que les dégénérescences de certains trous noirs en quatre dimensions, de supersymétrie $N=4$, sont des coefficients de formes modulaires simulées. C'est un résultat *à l'intérieur* de la théorie des cordes, qui n'a pas de confirmation expérimentale.
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Théorème]** l'asymptotique (Dragonette, Andrews), la théorie de Zwegers [Zwegers2002] et [BringmannOno2006], et [DMZ2012]. **[Lean ✓]** seulement des tables finies de coefficients, par exemple les relations d'ordre cinq de la page 19 jusqu'à 60 termes (`p019_05_mod_q60`), ni une identité ni l'asymptotique. Le rapport numérique est un indice, pas une preuve. Rien ici ne suggère que Ramanujan ait anticipé les trous noirs.
 
 ---
 
@@ -399,7 +722,7 @@ Nous avons soumis des pages des lettres de Ramanujan à Hardy à un audit en tro
 
 ![L'échec de la règle de l'entier le plus proche](figures/item7_refutation.svg)
 
-*Figure 9 — Écart entre l'expression de Ramanujan et le vrai coefficient. Tant que le point reste dans la bande, « l'entier le plus proche » est le bon. À partir de $n = 20$, les points sortent. Le cas $n = 36$ est démontré en Lean ; la démonstration humaine est en annexe E.8.*
+*Figure 29 — Écart entre l'expression de Ramanujan et le vrai coefficient. Tant que le point reste dans la bande, « l'entier le plus proche » est le bon. À partir de $n = 20$, les points sortent. Le cas $n = 36$ est démontré en Lean ; la démonstration humaine est en annexe E.8.*
 
 > **Pour Alexis.** Même Ramanujan s'est trompé, et ce n'est pas grave du tout. Sa formule marchait pour les dix-neuf premiers nombres, alors il l'a écrite comme si elle marchait toujours. La machine de ton père a trouvé l'endroit exact où elle casse. Et le plus beau : la même idée, corrigée, a donné à Hardy et Ramanujan une formule bien meilleure. Une erreur qu'on regarde en face devient une découverte.
 
@@ -409,6 +732,32 @@ Nous avons soumis des pages des lettres de Ramanujan à Hardy à un audit en tro
 2. *Un signe « = » de Ramanujan n'est pas toujours une égalité.* Plusieurs de ses formules sont des équivalents asymptotiques. Formaliser, c'est d'abord décider ce que la phrase veut dire.
 
 **État d'ensemble.** Le dépôt n'est pas « certifié » : la plupart des énoncés tirés des lettres restent sans preuve formelle, et certaines lectures de pages peu lisibles demandent un œil humain. Le détail est dans `docs/elenchus/AUDIT_2026-11-29.md`.
+
+### Pour comprendre — Comment lire une page du carnet perdu, et le registre
+
+**La question.** Que disent exactement les tableaux du livre et les théorèmes Lean au sujet d'une page que Ramanujan a écrite en 1919-1920 ?
+
+Le carnet perdu a été retrouvé en 1976 par George Andrews, parmi des papiers de la bibliothèque du Trinity College, à Cambridge. Le fac-similé de Narosa compte 133 pages, utilisées ici.
+
+![La bibliothèque Wren, Trinity College](../images/img04_wren_library.jpg)
+
+*Figure 30 — La bibliothèque Wren de Trinity College, Cambridge (photographie vers 1870). Le carnet perdu a été retrouvé en 1976 parmi des papiers de la bibliothèque de Trinity College. Crédit : Photographe pour William Winfield, domaine public, via Wikimedia Commons.*
+
+Voici la chaîne ; la figure 31 montre deux extraits de manuscrits annotés par programme. (1) La photographie est lue par deux lecteurs IA indépendants, qui transcrivent chaque énoncé. (2) Chaque énoncé devient une entrée du *registre*, avec un identifiant comme `p049-05`. (3) S'il s'agit d'une identité de séries formelles, on développe les deux côtés en arithmétique rationnelle exacte et l'on compare les 60 premiers coefficients. (4) Pour certains, Lean énonce et démontre le fait fini.
+
+![Deux extraits de manuscrits annotés](figures/f23_manuscript_pages.svg)
+
+*Figure 31 — Deux extraits de manuscrits, avec des annotations tracées par programme : un signe réécrit (Carnet perdu, p. 13) et un chiffre ambigu (lettres, p. 75). Les images sont reproduites avec l'autorisation de l'auteur (annexe H) ; les lectures qui fondent les annotations ont été faites par des agents IA.*
+
+Le registre contient 1514 entrées : 812 vérifiées, 35 désaccords (26 jugés être des lapsus de la page, 9 lectures laissées ouvertes) et 667 énoncés qui ne sont pas des identités de séries (tables, asymptotiques, prose).
+
+![Le registre en chiffres](figures/f22_notebook_ledger.svg)
+
+*Figure 32 — Le registre des 133 pages du Carnet perdu : entrées vérifiées, en désaccord ou non vérifiées, par page et par type d'énoncé (1514 entrées en tout).*
+
+« Concorde à 60 termes » signifie exactement : deux séries ont les mêmes 60 premiers coefficients. Cela appuie une lecture ; cela ne prouve rien. Exemples de ce que consigne le registre : à la page 49, deux cases, $u_{98}$ et $v_{94}$, diffèrent des valeurs calculées ; à la page 58, la ligne de $n=21$ telle qu'encrée est fausse (`crank_21_inked_false`).
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Lean ✓]** des faits finis seulement, entre autres `crank_at_one`, `rrU_table`, `e6InvCoeff_twelve`. Aussi **[Lean ✓]** : les 506 cases lisibles de la transcription des tables de restes des pages 87–89 (`lostNotebook_partition_residues_card` ; annexe G.4) : chaque reste de $p(n)$ listé est le bon. C'est un énoncé sur les nombres, pas sur ce que montre le manuscrit. Les lectures ont été faites par des agents IA et aucun humain n'a relu ces transcriptions. Trois niveaux doivent rester séparés : lecture, vérité, preuve. Nous ne revendiquons aucune nouveauté : nous ne savons pas si les lapsus que nous signalons ont déjà été notés, ce qui veut seulement dire que nous n'avons pas pu lire les volumes de référence.
 
 ---
 
@@ -440,7 +789,7 @@ Nous avons soumis des pages des lettres de Ramanujan à Hardy à un audit en tro
 | Série de Bauer (p. 73) | `ramanujan73_item3_hypergeometric` | `Elenchus/Candidates/RamanujanOno73.lean` | énoncé, non démontré |
 | Densité $3/\pi^2$ (p. 70) | `ono70_item2a_density` | `Elenchus/Candidates/RamanujanOno70.lean` | énoncé, non démontré |
 | Constante de Landau–Ramanujan (p. 70) | `ono70_item4_two_squares` | idem | énoncé, non démontré |
-| $p_0,\dots,p_{12}$ de $1/E_6$, $p_{12} = 524663917940510191509934144603104$ (carnet perdu, p. 104) | `e6InvCoeff_table`, `e6InvCoeff_twelve` | `Elenchus/LostNotebook/FourthPowersAndE6.lean` | [Lean ✓] (fini) |
+| coefficients $[q^n]\,(1/E_6)$ pour $n = 0,\dots,12$, avec $[q^{12}]\,(1/E_6) = 524663917940510191509934144603104$ (carnet perdu, p. 104) | `e6InvCoeff_table`, `e6InvCoeff_twelve` | `Elenchus/LostNotebook/FourthPowersAndE6.lean` | [Lean ✓] (fini) |
 | $\mu^4 + \nu^4 + (\mu+\nu)^4 = 2(\mu^2+\mu\nu+\nu^2)^2$ (p. 94) | `fourth_powers_identity` | idem | [Lean ✓] |
 | 79 n'est pas somme de 18 puissances quatrièmes | `seventyNine_not_sum_18_fourth_powers` | idem | [Lean ✓] |
 | Coefficients du crank $\lambda_1,\dots,\lambda_{21}$ tels qu'écrits p. 58 ; la ligne $n=21$ telle qu'encrée est **fausse** | `crank_1`, …, `crank_21`, `crank_21_inked_false` | `Elenchus/LostNotebook/CrankCoefficients.lean` | [Lean ✓] (fini) |
@@ -448,8 +797,53 @@ Nous avons soumis des pages des lettres de Ramanujan à Hardy à un audit en tro
 | Relations thêta simulées d'ordre 5 de la p. 19, 60 premiers coefficients | `p019_05_mod_q60`, `p019_06_mod_q60`, … | `Elenchus/LostNotebook/MockThetaOrder5.lean` | [Lean ✓] (60 termes, pas l'identité) |
 | Page 75 (2), cas $x = 1,\dots,6$ | `ono75_item2_case_one`, …, `ono75_item2_case_six` | `Elenchus/Candidates/RamanujanOno75.lean` | [Lean ✓] (cas particuliers) |
 | Page 73 (8), lecture littérale : **fausse** | `ramanujan73_item8_literal_false` | `Elenchus/Candidates/RamanujanOno73.lean` | [Lean ✓] (réfutation) |
+| Identités de Rogers–Ramanujan comme séries formelles sur $\mathbb Z$ (somme = limite de produits finis) | `rogers_ramanujan_one`, `rogers_ramanujan_two` | `Elenchus/LostNotebook/RogersRamanujan.lean` | [Lean ✓] (séries formelles ; hors de `DualScale.lean`) |
+| Théorème $q$-binomial ; identité polynomiale de Schur–Andrews ; produit triple de Jacobi fini au module 5 | `qb_thm`, `L0_eq_Fa`, `L1_eq_Fa`, `jtp_fin` | idem | [Lean ✓] |
+| Nombre de partitions en parties $\equiv\pm1 \pmod 5$ comme somme sur $k$ de partitions de $N-k^2$ en parties $\le k$ | `coeff_RR1prod`, `card_mod5_eq_sum_card_le` | idem | [Lean ✓] (pas la forme « écarts $\ge 2$ ») |
+| Tables de restes de $p(n)$, pages 87–89 : les 506 cases lisibles de la transcription | `page87_cells`, `page88_cells`, `page89_cells`, `lostNotebook_partition_residues_card` | `Elenchus/LostNotebook/PartitionResidues.lean` | [Lean ✓] (fini ; ne dit rien du manuscrit lui-même) |
+| $5\mid p(5n+4)$, $7\mid p(7n+5)$, $11\mid p(11n+6)$ pour les indices jusqu'à 250 | `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250` | idem | [Lean ✓] (fini) |
+| $5\mid p(5n+4)$ pour tout $n$, *sous* les identités d'Euler et du cube de Jacobi | `ramanujan_mod5_of_euler_jacobi` (avec `frob5`, `five_dvd_of_pent_tri`) | `Elenchus/LostNotebook/PartitionMod5.lean` | [Lean ✓] (conditionnel : deux hypothèses non démontrées en Lean) |
 
 Pour vérifier soi-même, depuis `dualscale/lean` : `lake build DualScale.Physics.RamanujanBridge`, puis `#print axioms` sur le théorème choisi. On doit lire seulement `propext`, `Classical.choice`, `Quot.sound`.
+
+Les trois modules `RogersRamanujan`, `PartitionResidues` et `PartitionMod5` (les six dernières lignes des tableaux Lean de ce chapitre et de l'annexe F) ne sont pas importés par `DualScale.lean` : compiler chacun avec `lake env lean DualScale/Elenchus/LostNotebook/<fichier>.lean` (de une à six minutes).
+
+### Pour comprendre — Un fil à travers tout le livre
+
+**La question.** Y a-t-il ici une histoire, ou onze ? Il y en a une, et elle tient sur une carte.
+
+![La carte des concepts du livre](figures/f21_concept_map.svg)
+
+*Figure 33 — Le fil du livre, d'Euler à Cardy et aux fonctions thêta simulées, avec les chapitres concernés. Les flèches pleines sont des énoncés étiquetés du livre ; les flèches pointillées sont des interprétations.*
+
+Lisez la carte de gauche à droite. Compter des objets avec une variable $q$ donne les nombres de partitions (chapitre 4) et, par inversion, la fonction $\eta$ (chapitre 6). Le même $\eta$ porte le nombre 24 et l'exposant $1/24$, qui est la valeur de point zéro $\tfrac12\zeta(-1)$ du chapitre 3, où les nombres de Bernoulli du chapitre 2 donnent les valeurs de $\zeta$. L'invariance modulaire de $\eta$ produit ensuite la croissance du nombre d'états, la formule de Cardy (chapitre 5), et avec elle l'exposant de Hardy–Ramanujan. Les sommes de Rogers–Ramanujan (chapitre 7) et les fonctions thêta simulées (chapitre 8) sont deux autres familles de séries en $q$ qui rencontrent la même physique. Le chapitre 9 est le banc d'essai de toute la chaîne.
+
+**Où apparaît chaque objet.**
+
+| Objet | Chapitres | Théorèmes Lean qui existent | Sens physique |
+|---|---|---|---|
+| $\eta$ | 3.2, 5, 6, 8 | `ramanujan_delta_weight`, `ramanujan_delta_cEff`, `partition_cEff` (arithmétique sur les exposants, pas la modularité) | $1/\eta$ : états d'un boson ; $1/\eta^{24}$ : la corde bosonique ; $q^{1/24}$ : énergie de point zéro |
+| $\theta$ | 9, E.8, ann. F | `ono75_item7_nearest_integer_literal_false` (coefficients de $1/\theta$) ; aucun théorème sur la modularité de $\theta$ | $\sum q^{n^2}$ est la trace du noyau de la chaleur sur un cercle |
+| partitions | 4, 5.2, 7, E.4, ann. F | `cardy_c1_eq_hardy_ramanujan`, `crank_at_one`, `rrU_table`, `rogers_ramanujan_one`, `ramanujan_mod5_upto250`, `ramanujan_mod5_of_euler_jacobi` (conditionnel) | états d'un boson au niveau $n$ ; entropie |
+| $\zeta$ | 2, 3, 5.4, 9 | `zeta_neg_one`, `zeta_neg_three`, `ramanujan67_zeta_natural_sum_proof`, `ramanujan67_zeta_cube_sum_proof`, `hurwitz_half_neg_one`, `ono70_hasSum_zeta_eight`, `stefan_boltzmann_constant` | $\zeta(-3)$ : Casimir ; $\zeta(-1)$ : cordes ; $\zeta(4)$ : rayonnement thermique ; $\zeta(2)$ : le $\pi$ de Hardy–Ramanujan |
+| Bernoulli | 2, 3.2, ann. A, explication sur $\tau$ | aucun par son nom ; utilisés dans les preuves `ramanujan67_*` par la formule de Mathlib | les coefficients derrière les énergies du vide |
+| formes modulaires | 6, 8, 10 | `ramanujan_delta_weight` (comptabilité du poids seulement), `e6InvCoeff_twelve` (coefficients de $1/E_6$, pas la modularité) | invariance de la fonction de partition des cordes ; formule de Cardy ; modularité simulée des trous noirs |
+
+**Dictionnaire des notations.** Symboles dont le sens change d'un chapitre à l'autre ; la colonne de droite donne la convention utilisée dans les explications.
+
+| Symbole | Sens dans le livre | Convention dans les explications |
+|---|---|---|
+| $q$ | nome $e^{2\pi i\tau}$ et variable formelle (chap. 4, 6, 7, 8) ; fréquence de gène $q=1-p$ (chap. 1, E.9) | $q$ est la variable des séries ; la fréquence de gène seulement au chap. 1 |
+| $x$ | variable de l'intégrale de Planck (5.4) ; variable de la série $1/(1-2x+2x^4-\cdots)$ (9, E.8) ; seconde variable du crank, entier de la page 75 (F) ; variable des pages 26 à 57 du carnet | $x$ est une variable muette, toujours définie là où elle sert |
+| $\varphi$, $\psi$ | non utilisés aux chapitres 1 à 11 ; dans le carnet, $\varphi(q)=\sum q^{n^2}$, fonctions thêta simulées $\phi_3,\phi_0,\dots$, et plus de dix autres sens (le dictionnaire de `MATHEMATICS.md` les liste) | jamais sans précision |
+| $E_k$ | séries d'Eisenstein $E_4,E_6$ (chap. 10, F) ; énergie $E$ (3.1, E.7) | $E_k$ seulement avec un indice |
+| $p(n)$ | nombre de partitions (chap. 4) ; fréquence de gène $p$ (chap. 1) ; nombre premier $p$ dans $\tau(p)$ (chap. 6) ; $p_n$ coefficient de $1/E_6$ (chap. 10, F.2) | $p(n)$ est le nombre de partitions ; les coefficients de $1/E_6$ s'écrivent $[q^n]\,1/E_6$ |
+| $c$ | charge centrale (5.2, glossaire) ; vitesse de la lumière (3.1, 5.4) ; coefficient $c_n$ (E.8) | charge centrale $c$ ou $c_{\text{eff}}$ ; vitesse de la lumière seulement dans $\hbar c$ |
+| $D$ | dimension de l'espace-temps (3.3, D.4) ; la fonction $D$ de la page 20 du carnet | $D$ est une dimension |
+| $a$ | constante d'ordre normal (3.3) ; $a_k=x^k+x^{-k}$ (F.3) ; $a^3+b^3$ (1, E.1) ; paramètre de Hurwitz | la distance entre plaques est $d$ (3.1) ; $a$ est la constante d'ordre normal |
+| $\tau$ | variable modulaire complexe (chap. 6) ; fonction $\tau(n)$ de Ramanujan | $\tau$ sans argument est la variable ; $\tau(n)$ est la fonction |
+
+**Ce qui est établi / ce qui ne l'est pas.** **[Lean ✓]** les théorèmes nommés dans le premier tableau existent et se compilent dans les modules cités au chapitre 10 ; ils sont finis ou algébriques. La carte est une *organisation* du livre, pas un théorème : les flèches en tirets sont des interprétations. Rien n'y suggère que Ramanujan ait voulu ou prévu les lectures physiques.
 
 ---
 
@@ -459,18 +853,23 @@ Classés du plus accessible au plus ambitieux. Chacun est un vrai problème ouve
 
 1. **Démontrer la densité $3/\pi^2$** (`ono70_item2a_density`). Il faut la densité $6/\pi^2$ des entiers sans facteur carré et le fait que $\sum_{n \le N}\mu(n) = o(N)$, équivalent au théorème des nombres premiers.
 2. **Démontrer la série de Bauer** comme limite de sommes partielles.
-3. **Formaliser $p(5n+4) \equiv 0 \pmod 5$ pour tout $n$**, par l'identité du chapitre 4.
-4. **Formaliser la borne supérieure de Hardy–Ramanujan** : $\ln p(n) \le \pi\sqrt{2n/3}$. Preuve élémentaire d'Erdős par la série génératrice.
-5. **Un vrai pont micro-macro.** Définir l'entropie microscopique $\ln p(n)$ et démontrer $\ln p(n) \sim \pi\sqrt{2n/3}$ : ce serait la formule de Cardy pour $c = 1$, démontrée et non plus définie.
-6. **La valeur $R(e^{-2\pi})$** en Lean : demande la transformation modulaire de $\eta$.
-7. **Lier les sommes de Dedekind à la formule de Rademacher** : le multiplicateur de la série exacte de $p(n)$.
-8. **Relier ces résultats aux autres bibliothèques Lean publiques du même auteur** : valeurs de $\zeta$ aux entiers pairs et intégrale de Bose (physique des fluides quantiques), invariance $SL_2(\mathbb Z)$ de réseaux de charges, arithmétique des quotients d'êta. Un paquet commun « Casimir – point zéro – Stefan–Boltzmann » en serait le premier fruit.
+3. **Terminer $p(5n+4) \equiv 0 \pmod 5$ pour tout $n$** en Lean : assembler `hEuler` à partir des deux théorèmes de produits de Mathlib, et démontrer l'identité du cube de Jacobi (`hJacobi`), afin de supprimer les deux hypothèses de `ramanujan_mod5_of_euler_jacobi`. La preuve à la main est en annexe G.3.
+4. **Rogers–Ramanujan, la forme combinatoire.** Démontrer en Lean que les partitions en parties d'écart au moins $2$ et les partitions en parties $\equiv\pm1 \pmod 5$ sont équipotentes, par la bijection de codage des écarts (l'étape manquante après `card_mod5_eq_sum_card_le`) ; puis l'énoncé analytique pour $|q|<1$.
+5. **Formaliser la borne supérieure de Hardy–Ramanujan** : $\ln p(n) \le \pi\sqrt{2n/3}$. Preuve élémentaire d'Erdős par la série génératrice.
+6. **Un vrai pont micro-macro.** Définir l'entropie microscopique $\ln p(n)$ et démontrer $\ln p(n) \sim \pi\sqrt{2n/3}$ : ce serait la formule de Cardy pour $c = 1$, démontrée et non plus définie.
+7. **La valeur $R(e^{-2\pi})$** en Lean : demande la transformation modulaire de $\eta$.
+8. **Lier les sommes de Dedekind à la formule de Rademacher** : le multiplicateur de la série exacte de $p(n)$.
+9. **Relier ces résultats aux autres bibliothèques Lean publiques du même auteur** : valeurs de $\zeta$ aux entiers pairs et intégrale de Bose (physique des fluides quantiques), invariance $SL_2(\mathbb Z)$ de réseaux de charges, arithmétique des quotients d'êta. Un paquet commun « Casimir – point zéro – Stefan–Boltzmann » en serait le premier fruit.
 
 ---
 
 ## Épilogue — L'éternité et l'univers
 
 Ramanujan cherchait des formules vraies et belles ; il n'a jamais prétendu décrire le monde physique. Que ses sommes « impossibles » fixent le coefficient d'une force mesurée entre deux plaques de métal ; que son asymptotique des partitions soit devenue l'outil avec lequel on compte les états d'un trou noir ; que les fonctions de sa dernière lettre, écrites par un homme mourant, soient exactement celles dont les théoriciens avaient besoin quatre-vingt-dix ans plus tard — rien de cela n'était prévisible, et tout cela est établi.
+
+![La galaxie du Tourbillon, Hubble](../images/img12_whirlpool_m51_hubble.jpg)
+
+*Figure 34 — La galaxie du Tourbillon (M51) photographiée par le télescope spatial Hubble : une spirale comme celles dont on mesure les trous noirs centraux. Crédit : NASA, ESA, S. Beckwith (STScI) et l'équipe Hubble Heritage (STScI/AURA), domaine public, via Wikimedia Commons.*
 
 Six conseils pour qui voudrait les suivre :
 
@@ -535,7 +934,7 @@ Ton père
 
 ## Annexe C — Références
 
-[AndrewsBerndt], [Baxter1980], [Bekenstein1973], [BringmannOno2006], [Cardy1986], [Casimir1948], [CDH2014], [ConwaySloane1988], [Deligne1974], [DMZ2012], [EOT2011], [GHSS2009], [Hardy1908], [Hardy1940], [HardyApology1940], [HardyRamanujan1918], [Hawking1975], [Kanigel1991], [Lovelace1971], [OnoTrebatLeder2016], [Polchinski1998], [Rademacher1937], [Ramanujan1916], [StromingerVafa1996], [Watson1918], [Zwegers2002] — entrées complètes dans `dualscale/refs/bib/dualscale.bib`.
+[AndrewsBerndt], [Baxter1980], [Bekenstein1973], [BringmannOno2006], [Cardy1986], [Casimir1948], [CDH2014], [ConwaySloane1988], [Deligne1974], [DMZ2012], [EOT2011], [GHSS2009], [Hardy1908], [Hardy1940], [HardyApology1940], [HardyRamanujan1918], [Hawking1975], [Kanigel1991], [Lovelace1971], [OnoTrebatLeder2016], [Polchinski1998], [Rademacher1937], [Ramanujan1916], [StromingerVafa1996], [Watson1918], [Zwegers2002], et, citées dans l'annexe G, [AtkinSwinnertonDyer1954], [AndrewsGarvan1988], [Dyson1944], [Garvan1988] et [Narosa1988] — entrées complètes dans `dualscale/refs/bib/dualscale.bib`.
 
 ---
 
@@ -649,7 +1048,7 @@ Chaque démonstration commence par l'idée, puis donne la preuve, puis dit ce qu
 
 *Idée.* Il n'y a que peu de cubes en dessous de 1729 : ceux de 1 à 12. Il suffit de regarder toutes leurs sommes.
 
-*Preuve.* Si $a^3 + b^3 < 1729$ avec $1 \le a \le b$, alors $b \le 11$, car $12^3 + 1 = 1729$. Les 66 sommes $a^3 + b^3$ avec $1 \le a \le b \le 11$ sont deux à deux distinctes (figure 2 : aucune valeur ne se répète sous la ligne $b = 12$). Donc aucun entier inférieur à 1729 n'a deux écritures. Et $1729 = 1^3 + 12^3 = 9^3 + 10^3$ en a deux. $\blacksquare$
+*Preuve.* Si $a^3 + b^3 < 1729$ avec $1 \le a \le b$, alors $b \le 11$, car $12^3 + 1 = 1729$. Les 66 sommes $a^3 + b^3$ avec $1 \le a \le b \le 11$ sont deux à deux distinctes (figure 7 : aucune valeur ne se répète sous la ligne $b = 12$). Donc aucun entier inférieur à 1729 n'a deux écritures. Et $1729 = 1^3 + 12^3 = 9^3 + 10^3$ en a deux. $\blacksquare$
 
 *En Lean.* `taxicab_minimal` suit exactement ce plan : borne $b, d < 12$, puis énumération finie par `decide` (`taxicab_small`). C'est une preuve « par épuisement des cas », parfaitement rigoureuse, que la machine fait sans se lasser.
 
@@ -773,7 +1172,7 @@ Chacun de ces résultats est un théorème de ce dépôt. L'étiquette porte sur
 
 | Résultat | Nom Lean | Fichier (`dualscale/lean/DualScale/`) | Statut |
 |---|---|---|---|
-| $p_0,\dots,p_{12}$ de $1/E_6$, $p_{12} = 524663917940510191509934144603104$ (carnet perdu, p. 104) | `e6InvCoeff_table`, `e6InvCoeff_twelve` | `Elenchus/LostNotebook/FourthPowersAndE6.lean` | [Lean ✓] (fini) |
+| coefficients $[q^n]\,(1/E_6)$ pour $n = 0,\dots,12$, avec $[q^{12}]\,(1/E_6) = 524663917940510191509934144603104$ (carnet perdu, p. 104) | `e6InvCoeff_table`, `e6InvCoeff_twelve` | `Elenchus/LostNotebook/FourthPowersAndE6.lean` | [Lean ✓] (fini) |
 | $\mu^4 + \nu^4 + (\mu+\nu)^4 = 2(\mu^2+\mu\nu+\nu^2)^2$ (p. 94) | `fourth_powers_identity` | idem | [Lean ✓] |
 | 79 n'est pas somme de 18 puissances quatrièmes | `seventyNine_not_sum_18_fourth_powers` | idem | [Lean ✓] |
 | Coefficients du crank $\lambda_1,\dots,\lambda_{21}$ tels qu'écrits p. 58 ; la ligne $n=21$ telle qu'encrée est **fausse** | `crank_1`, …, `crank_21`, `crank_21_inked_false` | `Elenchus/LostNotebook/CrankCoefficients.lean` | [Lean ✓] (fini) |
@@ -781,6 +1180,12 @@ Chacun de ces résultats est un théorème de ce dépôt. L'étiquette porte sur
 | Relations thêta simulées d'ordre 5 de la p. 19, 60 premiers coefficients | `p019_05_mod_q60`, `p019_06_mod_q60`, … | `Elenchus/LostNotebook/MockThetaOrder5.lean` | [Lean ✓] (60 termes, pas l'identité) |
 | Page 75 (2), cas $x = 1,\dots,6$ | `ono75_item2_case_one`, …, `ono75_item2_case_six` | `Elenchus/Candidates/RamanujanOno75.lean` | [Lean ✓] (cas particuliers) |
 | Page 73 (8), lecture littérale : **fausse** | `ramanujan73_item8_literal_false` | `Elenchus/Candidates/RamanujanOno73.lean` | [Lean ✓] (réfutation) |
+| Identités de Rogers–Ramanujan comme séries formelles sur $\mathbb Z$ (somme = limite de produits finis) | `rogers_ramanujan_one`, `rogers_ramanujan_two` | `Elenchus/LostNotebook/RogersRamanujan.lean` | [Lean ✓] (séries formelles ; hors de `DualScale.lean`) |
+| Théorème $q$-binomial ; identité polynomiale de Schur–Andrews ; produit triple de Jacobi fini au module 5 | `qb_thm`, `L0_eq_Fa`, `L1_eq_Fa`, `jtp_fin` | idem | [Lean ✓] |
+| Nombre de partitions en parties $\equiv\pm1 \pmod 5$ comme somme sur $k$ de partitions de $N-k^2$ en parties $\le k$ | `coeff_RR1prod`, `card_mod5_eq_sum_card_le` | idem | [Lean ✓] (pas la forme « écarts $\ge 2$ ») |
+| Tables de restes de $p(n)$, pages 87–89 : les 506 cases lisibles de la transcription | `page87_cells`, `page88_cells`, `page89_cells`, `lostNotebook_partition_residues_card` | `Elenchus/LostNotebook/PartitionResidues.lean` | [Lean ✓] (fini ; ne dit rien du manuscrit lui-même) |
+| $5\mid p(5n+4)$, $7\mid p(7n+5)$, $11\mid p(11n+6)$ pour les indices jusqu'à 250 | `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250` | idem | [Lean ✓] (fini) |
+| $5\mid p(5n+4)$ pour tout $n$, *sous* les identités d'Euler et du cube de Jacobi | `ramanujan_mod5_of_euler_jacobi` (avec `frob5`, `five_dvd_of_pent_tri`) | `Elenchus/LostNotebook/PartitionMod5.lean` | [Lean ✓] (conditionnel : deux hypothèses non démontrées en Lean) |
 
 Pour vérifier : depuis `dualscale/lean`, `lake env lean DualScale/Elenchus/LostNotebook/<fichier>.lean`, puis `#print axioms` sur un théorème. On ne doit lire que `propext`, `Classical.choice`, `Quot.sound`. Les évaluations par le noyau sont longues (des minutes) pour les plus grands tableaux.
 
@@ -792,11 +1197,227 @@ Pour vérifier : depuis `dualscale/lean`, `lake env lean DualScale/Elenchus/Lost
 
 ### F.4 Ce qui n'est pas prouvé
 
-- Une identité du Carnet perdu **en entier**. Seuls des énoncés finis (60 coefficients, $n \le 21$, $n \le 100$) et des cas particuliers sont en Lean.
-- Le théorème de Rogers–Ramanujan lui-même, et l'égalité de la fraction continue de la page avec le produit dont les coefficients sont tabulés.
-- La page 75 item (2) pour tout $x$ ; les items (3), (4), (6) de la même page sont énoncés comme candidats, non prouvés.
-- La congruence $p(5n+4) \equiv 0 \pmod 5$ pour tout $n$. C'est un théorème de Ramanujan, avec une preuve classique ; il n'est **pas** formalisé ici.
+- Toute identité du Carnet perdu **en entier**, telle qu'écrite sur sa page. Seuls des énoncés finis (60 coefficients, $n \le 21$, $n \le 100$, cases de restes) et des cas particuliers sont en Lean. Les identités de Rogers–Ramanujan, qui ne sont pas propres au carnet, sont maintenant démontrées en Lean comme séries formelles (annexe G.4) ; l'égalité de la fraction continue de la page avec le produit dont les coefficients sont tabulés ne l'est pas, ni la forme analytique, ni la forme combinatoire à écarts au moins égaux à 2.
+- La page 75, point (2), pour tout $x$ ; les points (3), (4), (6) de la même page sont énoncés comme candidats, non démontrés.
+- La congruence $p(5n+4) \equiv 0 \pmod 5$ **pour tout $n$, sans hypothèse**. C'est le théorème de Ramanujan, avec une preuve classique (donnée à la main en annexe G.3). En Lean, il y a les énoncés finis jusqu'à l'indice $250$ (et de même pour $7n+5$ et $11n+6$) et un théorème conditionnel, `ramanujan_mod5_of_euler_jacobi`, dont les deux hypothèses (la forme produit de la série des partitions, l'identité du cube de Jacobi) ne sont pas démontrées en Lean.
+- Les tables de restes des pages 87 à 89 au-delà des 506 cases lisibles de la transcription ; et la fidélité de la transcription elle-même, qu'aucun humain n'a vérifiée. Lean vérifie que chaque reste listé est le bon, pas que le manuscrit le montre.
 
 ### F.5 Pourquoi cela compte pour le fil du livre
 
 Le chapitre 9 disait que les lettres contiennent des erreurs à côté de vérités stupéfiantes. La relecture rend cette affirmation vérifiable page par page : la plupart des identités tiennent jusqu'au dernier coefficient qu'on sait calculer ; quelques-unes non, et on sait exactement où. C'est le couple intuition et preuve de ce livre, appliqué à tout un carnet : Namagiri propose, l'arithmétique des entiers juge, et la personne décide de ce que cela signifie.
+
+---
+
+## Annexe G — Rogers–Ramanujan et la congruence de Ramanujan, démontrées à la main
+
+Le chapitre 7 a énoncé les identités de Rogers–Ramanujan et le chapitre 4 a montré le tableau des $p(n)$. Cette annexe démontre les deux, de zéro. Niveau : deuxième ou troisième année d'université. Tout se fait avec des séries formelles, donc sans autre analyse que celle d'un premier cours sur les séries. Chaque identité affichée ci-dessous a aussi été recalculée en entiers exacts par `parts/appendix_G_checks.py` (« vérifié à l'ordre 40 ») ; une telle vérification est un indice, jamais une preuve. Les preuves sont dans le texte.
+
+Étiquettes utilisées : **[Théorème]** (théorème classique, démontré à la main dans cette annexe ou seulement cité : le texte le précise à chaque fois), **[Lean ✓]** (comme dans le reste du livre), **[Calculé]** (vérification finie en entiers exacts).
+
+### G.1 Les deux identités
+
+**Notation, fixée une fois pour toutes.** Pour une variable de série $q$ et un entier $n \ge 0$,
+
+$$(a;q)_n = \prod_{k=0}^{n-1} (1 - a q^k), \qquad (a;q)_\infty = \prod_{k \ge 0} (1 - a q^k), \qquad (q)_n := (q;q)_n .$$
+
+Le produit d'Euler dit que la série génératrice des nombres de partitions est $\sum_{n \ge 0} p(n) q^n = 1/(q)_\infty$ : en développant $\prod_k (1 - q^k)^{-1} = \prod_k (1 + q^k + q^{2k} + \cdots)$, choisir $q^{km}$ dans le $k$-ième facteur signifie « la part $k$ est utilisée $m$ fois ».
+
+**[Théorème]** (Rogers–Ramanujan). Dans l'anneau $\mathbb Z[[q]]$ des séries formelles,
+
+$$\sum_{n \ge 0} \frac{q^{n^2}}{(q)_n} = \frac{1}{(q;q^5)_\infty\, (q^4;q^5)_\infty}, \qquad \sum_{n \ge 0} \frac{q^{n^2+n}}{(q)_n} = \frac{1}{(q^2;q^5)_\infty\, (q^3;q^5)_\infty}. \tag{RR}$$
+
+**Ce que cela dit sur les entiers.** Les seconds membres sont les séries génératrices des partitions en parts congrues à $\pm 1$ (respectivement $\pm 2$) modulo $5$. Les premiers membres comptent les partitions à *différences au moins $2$*. En effet, prenons une partition à exactement $n$ parts $\lambda_1 < \lambda_2 < \cdots < \lambda_n$ avec $\lambda_{k+1} - \lambda_k \ge 2$, $\lambda_1 \ge 1$. Posons $\mu_k = \lambda_k - (2k-1)$. Alors $\mu_1 \ge 0$ et $\mu_{k+1} - \mu_k = \lambda_{k+1} - \lambda_k - 2 \ge 0$, donc $0 \le \mu_1 \le \cdots \le \mu_n$ est une partition à au plus $n$ parts, et $|\lambda| = n^2 + |\mu|$ car $1 + 3 + \cdots + (2n-1) = n^2$. L'application est réversible, et les partitions à au plus $n$ parts sont comptées par $1/(q)_n$ (conjuguer : parts de taille au plus $n$). Donc $q^{n^2}/(q)_n$ compte les partitions à $n$ parts et différences $\ge 2$, et la première somme les compte toutes. Exiger en plus que toutes les parts soient $\ge 2$ remplace $\lambda_k$ par $\lambda_k - 1$ et donne la seconde somme (le facteur $q^{n}$). Ainsi (RR) dit :
+
+> le nombre de partitions de $N$ en parts différant d'au moins $2$ égale le nombre de partitions de $N$ en parts $\equiv \pm 1 \pmod 5$ ; et le nombre de celles dont toutes les parts sont $\ge 2$ égale le nombre de partitions en parts $\equiv \pm 2 \pmod 5$.
+
+**Exemple, $N = 10$.** Différences $\ge 2$ : $10$ ; $9+1$ ; $8+2$ ; $7+3$ ; $6+4$ ; $6+3+1$ — six partitions. Parts dans $\{1,4,6,9\}$ : $9+1$ ; $6+4$ ; $6+1+1+1+1$ ; $4+4+1+1$ ; $4+1^6$ ; $1^{10}$ — six partitions. Les deux listes n'ont en commun que $9+1$ et $6+4$, et pourtant elles ont la même longueur. **[Calculé]** La même égalité vaut pour tout $N \le 30$ par énumération exhaustive, et pour $N = 15$ les deux nombres valent $14$ (exercice G.5.1).
+
+**Un peu d'histoire.** Les identités furent démontrées pour la première fois par Leonard James Rogers en 1894, dans un article resté presque inaperçu. Srinivasa Ramanujan, à Madras et sans accès à cet article, les avait trouvées vers 1913, à partir d'expériences numériques, et les énonça sans preuve dans sa correspondance avec G. H. Hardy ; Hardy et ses collègues ne purent les démontrer. Percy MacMahon publia la forme combinatoire (différences $\ge 2$) dans son traité *Combinatory Analysis* vers 1916. En 1917, Issai Schur les redécouvrit et les démontra indépendamment, et la même année Ramanujan retrouva le vieil article de Rogers ; les deux hommes correspondirent, Rogers simplifia sa preuve, et leurs résultats parurent en 1919 (Rogers, puis Ramanujan, dans les *Proceedings of the Cambridge Philosophical Society*). Ces dates suivent les exposés usuels (*The Theory of Partitions* d'Andrews ; la biographie de Rogers dans les archives MacTutor) ; certaines sources datent la découverte de Rogers de 1893 et le livre de MacMahon de 1916 ou 1917, et nous ne tranchons pas. Le fichier bibliographique de ce dépôt ne contient pas ces articles classiques, nous les nommons donc en toutes lettres ; pour le matériau du Carnet perdu voir [AndrewsBerndt], pour l'apparition physique des identités (le modèle des hexagones durs) voir [Baxter1980], et pour le récit de Ramanujan sur ses méthodes voir [Hardy1940]. Les lectures des manuscrits de Ramanujan faites dans ce dépôt l'ont été par des agents d'IA ; rien dans cette annexe n'en dépend.
+
+### G.2 Une preuve complète de la première identité
+
+**Plan, l'intuition d'abord.** Nous ne démontrons pas directement que la somme égale le produit. Nous démontrons deux faits plus simples.
+
+1. La somme $G(x) = \sum_n x^n q^{n^2}/(q)_n$ (avec une variable supplémentaire $x$ qui compte le nombre de parts) satisfait une *équation fonctionnelle* qui la détermine entièrement. Une seconde série, d'aspect différent, $A(x)$, construite avec des termes de type $q$-binomial, satisfait la même équation ; donc $A = G$.
+2. Poser $x = 1$ dans $A$ donne $\frac{1}{(q)_\infty}$ fois une *série thêta* $\sum_{j \in \mathbb Z} (-1)^j q^{j(5j+1)/2}$, que le produit triple de Jacobi transforme en produit. Diviser par $(q)_\infty$ laisse exactement le second membre de (RR).
+
+La preuve est celle d'Andrews par équations fonctionnelles, spécialisée au plus petit cas ; toutes les étapes sont écrites.
+
+**Cadre.** Toutes les identités sont dans des anneaux de séries formelles. $\mathbb Z[[x,q]]$ est l'anneau des séries à deux variables. Un produit $\prod_k (1 - x^a q^{b_k})$ avec $b_k \to \infty$ y a un sens, et une série de terme constant $1$ (par exemple $(x;q)_\infty = (1-x)(xq;q)_\infty$) est inversible. La substitution $\sigma : x \mapsto xq$ est un endomorphisme d'anneau. $\mathbb Z[x][[q]] \subset \mathbb Z[[x,q]]$ est le sous-anneau des séries dont le coefficient de chaque $q^d$ est un polynôme en $x$ ; sur lui, l'évaluation $x = 1$ est un morphisme d'anneaux vers $\mathbb Z[[q]]$. Une somme $\sum_n u_n$ converge quand l'ordre de $u_n$ tend vers l'infini ; c'est la seule convergence utilisée (stabilisation coefficient par coefficient : chaque coefficient reçoit des contributions d'un nombre fini de $n$).
+
+**Lemme 1 (Euler).** Dans $\mathbb Z[t][[Q]]$ : $\displaystyle\prod_{k \ge 0} (1 + tQ^k) = \sum_{m \ge 0} \frac{Q^{m(m-1)/2}}{(Q)_m}\, t^m$.
+
+*Preuve.* Posons $F(t) = \prod_{k \ge 0}(1 + tQ^k) = \sum e_m t^m$. Alors $F(t) = (1+t)F(tQ)$. En comparant les coefficients de $t^m$ : $e_m = Q^m e_m + Q^{m-1} e_{m-1}$, soit $(1 - Q^m) e_m = Q^{m-1} e_{m-1}$ avec $e_0 = 1$. Comme $1 - Q^m$ n'est pas un diviseur de zéro, cela détermine $e_m = Q^{(m-1)+(m-2)+\cdots+0}/(Q)_m = Q^{m(m-1)/2}/(Q)_m$. $\blacksquare$
+
+**Lemme 2 (rectangles de Durfee).** Pour tout entier $k \ge 0$ : $\displaystyle\sum_{n \ge 0} \frac{Q^{n(n+k)}}{(Q)_n (Q)_{n+k}} = \frac{1}{(Q)_\infty}$.
+
+*Preuve.* Soit $\lambda$ une partition quelconque et soit $n \ge 0$ le plus grand entier tel que $\lambda$ ait au moins $n$ parts et $\lambda_n \ge n + k$ (parts en ordre décroissant ; $n = 0$ convient toujours). Dessinons le diagramme de Young : les $n$ premières lignes ont chacune au moins $n+k$ cases, donc le diagramme contient un rectangle $n \times (n+k)$, de poids $n(n+k)$. Ce qui est à droite est une partition à au plus $n$ parts (les $n$ nombres $\lambda_i - (n+k)$), comptée par $1/(Q)_n$. Ce qui est en dessous est formé des parts $\lambda_{n+1} \ge \lambda_{n+2} \ge \cdots$, et par maximalité de $n$ on a $\lambda_{n+1} \le n + k$ : c'est une partition en parts de taille au plus $n+k$, comptée par $1/(Q)_{n+k}$. Réciproquement, à partir de $n$ et de deux telles partitions on reconstruit $\lambda$, et le $\lambda$ reconstruit a le même $n$ (sa $n$-ième part est $\ge n+k$ et sa $(n+1)$-ième est $\le n+k < n+1+k$). Les partitions de tout entier correspondent donc bijectivement aux triplets, et la somme compte chaque partition exactement une fois. $\blacksquare$
+
+**Proposition 3 (produit triple de Jacobi).** Dans $\mathbb Z[w, w^{-1}][[Q]]$ :
+
+$$(w;Q)_\infty\,(Q/w;Q)_\infty\,(Q;Q)_\infty = \sum_{k \in \mathbb Z} (-1)^k Q^{k(k-1)/2} w^k. \tag{JTP}$$
+
+*Preuve.* Le lemme 1 avec $t = -w$ donne $(w;Q)_\infty = \sum_{m \ge 0} (-1)^m Q^{m(m-1)/2} w^m/(Q)_m$, et avec $t = -Q/w$ il donne $(Q/w;Q)_\infty = \sum_{n \ge 0} (-1)^n Q^{n(n+1)/2} w^{-n}/(Q)_n$. On multiplie ; la double somme converge car l'ordre en $Q$ du terme $(m,n)$ est au moins $m(m-1)/2 + n(n+1)/2$. Le coefficient de $w^k$ avec $k \ge 0$ provient des couples $m = n + k$ ; le signe est $(-1)^{m+n} = (-1)^k$ et l'exposant de $Q$ est $\frac{(n+k)(n+k-1)}{2} + \frac{n(n+1)}{2} = n(n+k) + \frac{k(k-1)}{2}$. Le coefficient vaut donc
+
+$$(-1)^k Q^{k(k-1)/2} \sum_{n \ge 0} \frac{Q^{n(n+k)}}{(Q)_{n+k}(Q)_n} = \frac{(-1)^k Q^{k(k-1)/2}}{(Q)_\infty}$$
+
+par le lemme 2. Pour $k = -l < 0$ on prend $n = m + l$ : le même calcul donne $(-1)^l Q^{l(l+1)/2}/(Q)_\infty$, qui vaut $(-1)^k Q^{k(k-1)/2}/(Q)_\infty$ pour $k = -l$. Multiplier par $(Q)_\infty$ donne (JTP). $\blacksquare$
+
+*Substitution.* Nous utiliserons (JTP) avec $Q = q^5$ et $w = q^3$ (puis d'autres valeurs). C'est légitime : tout monôme $w^a Q^b$ présent dans l'un ou l'autre membre vérifie $a \ge -b$ (le seul facteur à exposant négatif de $w$ est $Q/w$), donc, pour $w = q^s$ avec $1\le s\le 4$, l'exposant $5b + sa \ge (5-s)\,b \ge b$ et pour chaque puissance de $q$ un nombre fini de monômes seulement contribue. **[Calculé]** les quatre instances utilisées dans cette annexe ont été vérifiées à l'ordre 40.
+
+**Proposition 4 (l'équation fonctionnelle).** Soit $G(x) = \sum_{n \ge 0} \frac{x^n q^{n^2}}{(q)_n}$. Alors $G(x) = G(xq) + xq\, G(xq^2)$, et $G$ est la seule série $\sum a_n(q) x^n$ avec $a_0 = 1$ qui la vérifie.
+
+*Preuve.* Le coefficient de $x^n$ à droite est $q^n \frac{q^{n^2}}{(q)_n} + q \cdot q^{2(n-1)} \frac{q^{(n-1)^2}}{(q)_{n-1}} = \frac{q^{n^2}}{(q)_n}\,(q^n + 1 - q^n)$. Unicité : l'équation s'écrit $(1 - q^n) a_n = q^{2n-1} a_{n-1}$ et $1 - q^n$ n'est pas un diviseur de zéro dans $\mathbb Z[[q]]$, donc $a_n$ est déterminé par $a_{n-1}$. $\blacksquare$
+
+**Proposition 5 (la seconde série).** Pour $n \ge 0$ posons
+
+$$P_n = \frac{(-1)^n x^{2n} q^{n(5n+1)/2}}{(q)_n\,(xq^{n+1};q)_\infty}, \qquad A = \sum_{n \ge 0} P_n\,(1 - x^2 q^{4n+2}), \qquad B = \sum_{n \ge 0} P_n\,(q^n - x q^{3n+1}).$$
+
+Alors $A = \sigma A + xq\,\sigma^2 A$ et $B = \sigma A$. Par conséquent $A = G$, et $B = \sigma G$, c'est-à-dire $B(x) = G(xq)$.
+
+*Preuve.* Toutes les sommes convergent, car $P_n$ est d'ordre au moins $2n$ en $x$, et elles sont dans $\mathbb Z[x][[q]]$. Pour les comparer, introduisons, pour $n \ge 0$ et $i \in \{0,1,2\}$,
+
+$$c_n = \frac{(-1)^n x^{2n} q^{n(5n+1)/2}}{(q)_n\,(xq^n;q)_\infty} = \frac{P_n}{1 - xq^n}, \qquad H_i = \sum_{n \ge 0} c_n \bigl(q^{-in} - x^i q^{in}\bigr).$$
+
+(Ces séries vivent dans $\mathbb Z[[x,q]]$ : le facteur $1/(1-x)$ apparaît pour $n = 0$. L'exposant $n(5n+1)/2 - in$ est $\ge 0$, donc il n'y a pas de puissances négatives.) Notons que $H_0 = 0$.
+
+*Étape 1 : différences.* Pour $i = 1, 2$ on vérifie l'identité algébrique
+$$\bigl(q^{-in} - x^i q^{in}\bigr) - \bigl(q^{-(i-1)n} - x^{i-1} q^{(i-1)n}\bigr) = q^{-in}(1 - q^n) + x^{i-1} q^{(i-1)n} (1 - xq^n).$$
+On multiplie par $c_n$ et on somme. La seconde partie donne $\sum_n x^{i-1} q^{(i-1)n} P_n$. Dans la première partie le terme $n = 0$ s'annule ; pour $n \ge 1$ on utilise $(1-q^n)/(q)_n = 1/(q)_{n-1}$ et on écrit $n = m+1$ : le terme vaut $-x^2 q^{(5-i)m + 3 - i} P_m$ (l'exposant vient de $\tfrac{(m+1)(5m+6)}{2} - \tfrac{m(5m+1)}{2} - i(m+1) = 5m + 3 - i(m+1)$). Donc
+$$H_i - H_{i-1} = \sum_{m \ge 0} P_m \bigl(x^{i-1} q^{(i-1)m} - x^2 q^{(5-i)m+3-i}\bigr).$$
+Pour $i = 1$ c'est $A$, donc $H_1 = A$. Pour $i = 2$ c'est $xB$, donc $H_2 - H_1 = xB$.
+
+*Étape 2 : substitution.* Comme $\sigma(c_n) = q^{2n} P_n$ (le facteur $(xq^n;q)_\infty$ devient $(xq^{n+1};q)_\infty$ et $x^{2n}$ gagne $q^{2n}$),
+$$\sigma H_1 = \sum_n q^{2n} P_n (q^{-n} - xq^{n+1}) = B, \qquad \sigma H_2 = \sum_n q^{2n} P_n (q^{-2n} - x^2 q^{2n+2}) = A.$$
+
+*Étape 3 : conclusion.* D'après l'étape 1, $H_2 = H_1 + xB = A + xB$, et d'après l'étape 2, $B = \sigma H_1 = \sigma A$. On applique $\sigma$ à $H_2 = A + xB$ et on utilise $\sigma H_2 = A$ : $A = \sigma A + xq\,\sigma B = \sigma A + xq\,\sigma^2 A$. C'est l'équation de la proposition 4. En $x = 0$ seul $P_0 = 1/(xq;q)_\infty$ survit, donc $a_0 = 1$. Par l'unicité de la proposition 4, $A = G$, et $B = \sigma A = \sigma G$. $\blacksquare$
+
+*En mots :* tout le travail est l'identité de l'étape 1, qui est simplement « ajouter et retrancher », plus un décalage de l'indice de sommation. **[Calculé]** $A = G$ et $B = \sigma G$ ont été vérifiées comme séries en $x$ et $q$ jusqu'à $x^{10}$ et $q^{40}$, ainsi que les identités intermédiaires $H_1 = A$, $\sigma H_2 = A$, $H_2 - H_1 = xB$.
+
+**Théorème 6 (première identité de Rogers–Ramanujan).** $\displaystyle\sum_{n \ge 0} \frac{q^{n^2}}{(q)_n} = \frac{1}{(q;q^5)_\infty (q^4;q^5)_\infty}$.
+
+*Preuve.* $A$ et $G$ sont dans $\mathbb Z[x][[q]]$ et égales ; on peut donc évaluer en $x = 1$ :
+$$\sum_{n} \frac{q^{n^2}}{(q)_n} = \sum_{n \ge 0} \frac{(-1)^n q^{n(5n+1)/2}(1 - q^{4n+2})}{(q)_n\,(q^{n+1};q)_\infty} = \frac{1}{(q)_\infty} \sum_{n \ge 0} (-1)^n q^{n(5n+1)/2}\bigl(1 - q^{4n+2}\bigr),$$
+car $(q)_n (q^{n+1};q)_\infty = (q)_\infty$. Dans la seconde moitié de la somme posons $j = -(n+1)$ : alors $j(5j+1)/2 = n(5n+1)/2 + 4n + 2$ et $(-1)^j = -(-1)^n$. La somme sur $n \ge 0$ égale donc la somme sur tous les $j \in \mathbb Z$ :
+$$(q)_\infty \sum_{n} \frac{q^{n^2}}{(q)_n} = \sum_{j \in \mathbb Z} (-1)^j q^{j(5j+1)/2}.$$
+Alors (JTP) avec $Q = q^5$, $w = q^3$ (on a $5 \cdot j(j-1)/2 + 3j = j(5j+1)/2$) transforme le second membre en $(q^3;q^5)_\infty (q^2;q^5)_\infty (q^5;q^5)_\infty$. Enfin $(q)_\infty = \prod_{r=1}^{5} (q^r;q^5)_\infty$, donc
+$$\sum_n \frac{q^{n^2}}{(q)_n} = \frac{(q^2;q^5)_\infty (q^3;q^5)_\infty (q^5;q^5)_\infty}{(q;q^5)_\infty (q^2;q^5)_\infty (q^3;q^5)_\infty (q^4;q^5)_\infty (q^5;q^5)_\infty} = \frac{1}{(q;q^5)_\infty (q^4;q^5)_\infty}. \qquad \blacksquare$$
+
+**La seconde identité, par le même argument.** D'après la proposition 5, $\sum_n q^{n^2+n}/(q)_n = G(q) = B(1)$ (évaluer $\sigma G$ en $x=1$). Exactement comme ci-dessus,
+$$B(1) = \frac{1}{(q)_\infty}\sum_{n \ge 0} (-1)^n q^{n(5n+3)/2}\bigl(1 - q^{2n+1}\bigr) = \frac{1}{(q)_\infty} \sum_{j \in \mathbb Z} (-1)^j q^{j(5j+3)/2}$$
+(avec $j = -(n+1)$ : $j(5j+3)/2 = n(5n+3)/2 + 2n + 1$). Alors (JTP) avec $Q = q^5$, $w = q^4$ donne le produit $(q^4;q^5)_\infty (q;q^5)_\infty (q^5;q^5)_\infty$, et le quotient est $1/((q^2;q^5)_\infty (q^3;q^5)_\infty)$. $\blacksquare$
+
+**[Calculé]** Les deux formules $(q)_\infty \sum q^{n^2}/(q)_n = \sum_j (-1)^j q^{j(5j+1)/2}$ et $(q)_\infty \sum q^{n^2+n}/(q)_n = \sum_j (-1)^j q^{j(5j+3)/2}$ concordent à l'ordre 40, de même que les deux produits de (RR). *Remarque (non utilisée dans la preuve ci-dessus).* Les mêmes sommes sont la limite d'une identité entre polynômes, $\sum_n q^{n^2}\binom{N-n}{n}_q = \sum_j (-1)^j q^{j(5j+1)/2} \binom{N}{\lfloor (N-5j)/2 \rfloor}_q$ (Schur, Andrews) ; nous ne l'avons vérifiée par le calcul que pour $N \le 12$. Elle est démontrée en Lean (`L0_eq_Fa`, section G.4), par une voie différente de G.2 ; aucune preuve à la main n'en est donnée ici.
+
+### G.3 La congruence de Ramanujan $p(5n+4) \equiv 0 \pmod 5$
+
+**Intuition.** Modulo $5$, la puissance cinquième de $(q)_\infty$ s'effondre en une série en $q^5$. On écrit $1/(q)_\infty$ comme « $(q)_\infty^4$ sur une série en $q^5$ », et l'on montre que $q\,(q)_\infty^4$ a des coefficients divisibles par $5$ à toutes les positions $5m$. Seules deux séries classiques sont nécessaires.
+
+**Conséquences de (JTP).** **[Théorème]** (Théorème des nombres pentagonaux d'Euler.) Avec $Q = q^3$, $w = q$ dans (JTP) : $\sum_{j \in \mathbb Z} (-1)^j q^{j(3j-1)/2} = (q;q^3)_\infty (q^2;q^3)_\infty (q^3;q^3)_\infty = (q)_\infty$. **[Théorème]** (Cube de Jacobi.) $(q)_\infty^3 = \sum_{k \ge 0} (-1)^k (2k+1) q^{k(k+1)/2}$. *Preuve.* Dans (JTP), appariez le terme $j$ au terme $1 - j$ ($j \ge 1$) : $(-1)^j Q^{j(j-1)/2} (w^j - w^{1-j})$, de sorte que le membre de gauche de (JTP) égale $\sum_{j \ge 1} (-1)^j Q^{j(j-1)/2}(w^j - w^{1-j}) = (1-w)(wQ;Q)_\infty (Q/w;Q)_\infty (Q;Q)_\infty$. Comme $w^j - w^{1-j} = -(1-w)\,w^{1-j}(1 + w + \cdots + w^{2j-2})$ et que $\mathbb Z[w,w^{-1}]$ est intègre, on peut simplifier par $1 - w$ coefficient par coefficient en $Q$ ; puis on pose $w = 1$. Le second membre devient $(Q;Q)_\infty^3$ et le premier $\sum_{j \ge 1} (-1)^{j+1} (2j-1) Q^{j(j-1)/2}$ ; on pose $j = k+1$. $\blacksquare$ **[Calculé]** les deux ont été vérifiées à l'ordre 150.
+
+**Lemme 7 (l'étape de Frobenius).** $(q)_\infty^5 \equiv (q^5;q^5)_\infty \pmod 5$ dans $\mathbb Z[[q]]$.
+
+*Preuve.* Pour un nombre premier $p$, $\binom{p}{r}$ est divisible par $p$ pour $0 < r < p$, donc $(1 - q^k)^5 \equiv 1 - q^{5k} \pmod 5$ pour tout $k$ ; on multiplie sur $k$ (stabilisation coefficient par coefficient, encore). $\blacksquare$ De plus, si $f \equiv g \pmod 5$ et que les deux ont un terme constant $1$, alors $1/f \equiv 1/g$.
+
+**Théorème 8.** $p(5n+4) \equiv 0 \pmod 5$ pour tout $n \ge 0$.
+
+*Preuve.* On a $\sum_{n} p(n) q^{n+1} = \dfrac{q}{(q)_\infty} = \dfrac{q\,(q)_\infty^4}{(q)_\infty^5} \equiv q\,(q)_\infty^4 \cdot \dfrac{1}{(q^5;q^5)_\infty} \pmod 5$ par le lemme 7. Écrivons $q\,(q)_\infty^4 = \sum_N b_N q^N$. *Affirmation : $b_N \equiv 0 \pmod 5$ dès que $5 \mid N$.* Admettons-la : $1/(q^5;q^5)_\infty$ ne contient que des puissances de $q^5$, donc le coefficient de $q^{5m}$ dans le produit est $\sum_s b_{5(m-s)}\,p_{5}(s)$ (avec des entiers $p_5(s)$), qui est $\equiv 0$. Le coefficient de $q^{5m}$ à gauche est $p(5m-1)$. Donc $p(5m-1) \equiv 0 \pmod 5$ pour tout $m \ge 1$, c'est-à-dire $p(5n+4) \equiv 0$.
+
+*Preuve de l'affirmation.* Par Euler et Jacobi, $q\,(q)_\infty^4 = q\,(q)_\infty \cdot (q)_\infty^3 = \sum_{j \in \mathbb Z}\sum_{k \ge 0} (-1)^{j+k} (2k+1)\, q^{N(j,k)}$ avec $N(j,k) = 1 + \frac{j(3j-1)}{2} + \frac{k(k+1)}{2}$. Multiplions par $24$ et complétons les carrés :
+$$24\,N(j,k) = 24 + 12 j(3j-1) + 12 k(k+1) = 20 + (6j-1)^2 + 3(2k+1)^2.$$
+Si $5 \mid N(j,k)$ alors $u^2 + 3v^2 \equiv 0 \pmod 5$ avec $u = 6j-1$, $v = 2k+1$, soit $u^2 \equiv 2 v^2$. Les carrés modulo $5$ sont $0, 1, 4$ et $2$ n'en fait pas partie ; si $v \not\equiv 0$, alors $2v^2 \in \{2, 3\}$ n'est pas un carré, et $u^2$ ne peut lui être égal ; donc $v \equiv 0$, c'est-à-dire $5 \mid 2k+1$. Ainsi tout terme qui contribue à $b_N$ avec $5 \mid N$ a un facteur $2k+1$ divisible par $5$, et $b_N \equiv 0$. $\blacksquare$
+
+**[Calculé]** L'identité $24N = 20 + u^2 + 3v^2$ et l'implication « $5 \mid N \Rightarrow 5 \mid v$ » ont été vérifiées pour $|j| \le 50$, $k < 60$ ; les coefficients de $q\,(q)_\infty^4$ en $q^{5m}$, $m \le 30$, sont divisibles par $5$ ; les premiers coefficients de $(q)_\infty^4$ sont $1, -4, 2, 8, -5, -4, -10, 8, 9, 0, 14$.
+
+**La même congruence sur le vrai tableau.** Rangeons $n = 0, 1, 2, \dots$ par lignes de cinq et réduisons $p(n)$ modulo $5$ : la dernière colonne ($n \equiv 4$) est entièrement nulle, alors que les autres colonnes ne le sont pas. Les cases de cette colonne :
+
+| $n$ | $4$ | $9$ | $14$ | $19$ | $24$ | $29$ |
+|---|---|---|---|---|---|---|
+| $p(n)$ | $5$ | $30$ | $135$ | $490$ | $1575$ | $4565$ |
+| $p(n)/5$ | $1$ | $6$ | $27$ | $98$ | $315$ | $913$ |
+
+**[Calculé]** Ces valeurs, et $5 \mid p(n)$ pour tout $n \equiv 4 \pmod 5$ jusqu'à $119$, ont été recalculées en entiers exacts à partir du produit $1/(q)_\infty$ et de la récurrence pentagonale $p(n) = p(n-1) + p(n-2) - p(n-5) - p(n-7) + \cdots$ (exercice G.5.3). Cet accord fini illustre le théorème ; le théorème, c'est ce que démontre le théorème 8.
+
+**Autres nombres premiers et le crank.** **[Théorème]** (cité) Ramanujan a aussi observé $p(7n+5) \equiv 0 \pmod 7$ (par exemple $p(5) = 7$, $p(12) = 77$) et $p(11n+6) \equiv 0 \pmod{11}$ ($p(6) = 11$, $p(17) = 297$) ; nous ne les démontrons pas ici, sauf que l'exercice G.5.2 demande le cas modulo $7$. En 1944, Freeman Dyson [Dyson1944] a défini le *rang* d'une partition (plus grande part moins nombre de parts) et conjecturé qu'il répartit les partitions de $5n+4$ et de $7n+5$ en classes de même taille modulo $5$ et $7$ ; ce fut démontré par Atkin et Swinnerton-Dyer [AtkinSwinnertonDyer1954]. Le rang ne fonctionne pas modulo $11$, et Dyson demandait une autre statistique, le *crank*, trouvé par Andrews et Garvan [AndrewsGarvan1988] (après le crank vectoriel de [Garvan1988]) : si une partition n'a aucune part égale à $1$, c'est sa plus grande part ; sinon c'est $\mu - \omega$, où $\omega$ est le nombre de $1$ et $\mu$ le nombre de parts supérieures à $\omega$. Il répartit les partitions de $5n+4$, $7n+5$, $11n+6$ en classes égales modulo $5$, $7$, $11$. **[Calculé]** nous ne l'avons vérifié que par énumération sur les cases $n = 4, 9, 14$ (mod $5$), $5, 12$ (mod $7$), $6, 17$ (mod $11$) ; le théorème général est cité, non démontré ici.
+
+### G.4 Ce que Lean a vérifié, et ce qui n'est pas affirmé
+
+**Ce que Lean a vérifié.**
+
+**[Lean ✓]** Les deux identités de Rogers–Ramanujan sont démontrées en Lean 4, sans `sorry`, sans axiome ajouté et sans `native_decide`, dans le fichier `Elenchus/LostNotebook/RogersRamanujan.lean` (environ 1700 lignes, Mathlib seul). Les théorèmes `rogers_ramanujan_one` et `rogers_ramanujan_two` sont des énoncés dans l'anneau $\mathbb Z[[X]]$ des séries formelles muni de sa topologie produit : la famille $X^{n^2}\big/\big((1-X)\cdots(1-X^n)\big)$ (resp. $X^{n^2+n}\big/\big((1-X)\cdots(1-X^n)\big)$) est sommable, et sa somme est la limite des produits finis $\prod_{k<N}\big((1-X^{5k+1})(1-X^{5k+4})\big)^{-1}$ (resp. avec les restes $2$ et $3$). `rogers_ramanujan_one_tsum` et `rogers_ramanujan_two_tsum` disent la même chose avec la notation $\sum'$. Ce sont les identités (RR) de G.1, comme identités de séries formelles ; les hypothèses sont explicites et l'énoncé n'est pas vide (les facteurs $1/(1-X^m)$ sont démontrés être les inverses de $1-X^m$).
+
+**La preuve en Lean n'est pas la preuve de G.2.** G.2 est la preuve d'Andrews par équations fonctionnelles. Le fichier Lean suit l'autre voie classique, par une identité *finie* entre polynômes, et passe à la limite une seule fois, coefficient par coefficient (congruences modulo $X^N$, aucune analyse). La chaîne, avec les noms des théorèmes :
+
+1. Les coefficients binomiaux gaussiens $\binom nk_b$ avec leurs deux règles de Pascal, et le théorème $q$-binomial `qb_thm`, $\prod_{m<N}(u+b^m)=\sum_k b^{\binom{N-k}{2}}\binom Nk_b\,u^k$, dans un anneau commutatif quelconque.
+2. L'identité finie de Schur sous la forme d'Andrews, `L0_eq_Fa` et `L1_eq_Fa` : pour tout $M$, $\sum_k b^{k^2}\binom{M-k}{k}_b = \sum_{j\in\mathbb Z}(-1)^j b^{j(5j+1)/2}\binom{M}{\lfloor (M-5j)/2\rfloor}_b$, et la compagne avec $k^2+k$ et $j(5j+3)/2$. Les deux membres vérifient la même récurrence $X_{M+2}=X_{M+1}+b^{M+1}X_M$ et les mêmes valeurs initiales.
+3. Un produit triple de Jacobi fini au module 5, `jtp_fin`, déduit de `qb_thm` ; puis sa limite `Ainf_mul_Binf5`, la série $\sum_j(-1)^jq^{j(5j+1)/2}=P_3P_2P_5$ (et la compagne avec $5j+3$), où $P_s=\prod_k(1-q^{5k+s})$, et `Pinf1_eq`, $(q;q)_\infty=P_1P_2P_3P_4P_5$.
+4. La limite de l'étape 2, qui donne `Sinf0_eq_RR1prod` et `Sinf1_eq_RR2prod`, puis les deux théorèmes.
+
+Lean démontre donc, par une autre voie, une forme du produit triple de Jacobi (au module 5 seulement) et l'identité polynomiale de Schur–Andrews que G.2 ne mentionne que dans une remarque.
+
+**[Lean ✓]** Le côté dénombrement. Dans `Nat.Partition` de Mathlib : `coeff_RR1prod` dit que le coefficient de $q^N$ dans le produit est le nombre de partitions de $N$ en parties congrues à $1$ ou $4$ modulo $5$ (`coeff_RR2prod` : $2$ ou $3$) ; `coeff_qInvPoch` que le coefficient de $q^m$ dans $1/(q)_k$ est le nombre de partitions de $m$ en parties au plus égales à $k$ ; et `card_mod5_eq_sum_card_le` (et `card_mod5_eq_sum_card_le_two`) les combinent en
+$$\#\{\text{partitions de }N\text{ en parties}\equiv\pm1\bmod5\}=\sum_{k\le N,\ k^2\le N}\#\{\text{partitions de }N-k^2\text{ en parties}\le k\}.$$
+C'est la forme « somme sur $k$ » du membre de gauche de (RR) ; ce n'est *pas* l'énoncé à écarts au moins égaux à $2$ (voir plus bas).
+
+**[Lean ✓]** La congruence de Ramanujan et les tables de restes du carnet perdu (fichiers `PartitionResidues.lean` et `PartitionMod5.lean`, dans le même dossier). (a) `partitionCount_eq_card` : un comptage calculable par le noyau, `partitionCount n`, égale `Fintype.card (Nat.Partition n)` pour tout $n$. (b) `partRow_250` : la table de $p(0),\dots,p(250)$ est évaluée par le noyau. On en tire `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250` et `ramanujan_mod11_upto250`, qui énoncent $5\mid p(5n+4)$, $7\mid p(7n+5)$ et $11\mid p(11n+6)$ pour tout $n$ dont l'indice est au plus $250$. (c) `page87_cells`, `page88_cells`, `page89_cells` et `page87_extra_cells` énoncent que chaque case lisible de la transcription des pages 87 à 89 du carnet (506 cases en tout, $n\le160$, modules $2,3,5,7,11$ et, dans un bloc supplémentaire, $13,17,19,23$) est un reste exact de $p(n)$ ; `lostNotebook_partition_residues_card` le répète avec `Fintype.card (Nat.Partition n)`. Quelques cases laissées hors des listes (par exemple $p(34)\bmod5$, `partitionCount_34_mod_5`) ont leur vraie valeur démontrée ; on n'affirme rien de ce que montre le manuscrit à cet endroit. (d) Pour tout $n$ : `ramanujan_mod5_of_euler_jacobi` énonce $5\mid p(5n+4)$ *sous deux hypothèses*, `hEuler` (la série des partitions fois la série d'Euler vaut $1$) et `hJacobi` (la série d'Euler au cube est la série de Jacobi $\sum(-1)^m(2m+1)X^{m(m+1)/2}$) ; la preuve en Lean suit G.3, avec `frob5` (l'étape de Frobenius du lemme 7) et `five_dvd_of_pent_tri` (la congruence $u^2\equiv2v^2$ de l'affirmation). Les deux hypothèses sont des théorèmes démontrés à la main en G.2 et G.3, mais ils ne sont *pas* démontrés en Lean ici.
+
+**Ce qui n'est pas affirmé.**
+
+- **Rogers–Ramanujan en Lean est un théorème sur les séries formelles.** L'énoncé combinatoire classique (autant de partitions en parties d'écart au moins $2$ que de partitions en parties $\equiv\pm1\bmod5$) n'est *pas* démontré en Lean : seule en est démontrée la forme voisine `card_mod5_eq_sum_card_le`. L'étape manquante est la bijection par codage des écarts de G.1 (parties $a_1>\cdots>a_k$ d'écarts $\ge2$ contre partitions de $N-k^2$ en parties $\le k$), qui demande un travail de tri et de multi-ensembles. L'énoncé analytique pour $|q|<1$ n'est pas démontré non plus.
+- **$p(5n+4)\equiv0\pmod5$ pour tout $n$ n'est pas inconditionnel en Lean.** Lean a les énoncés finis jusqu'à l'indice $250$ et le théorème conditionnel `ramanujan_mod5_of_euler_jacobi`. Pour assembler `hEuler`, les morceaux sont dans Mathlib (la forme produit de la série des partitions, `Nat.Partition.hasProd_genFun`, et le théorème pentagonal d'Euler pour $\prod(1-X^k)$) mais n'ont pas été réunis ; `hJacobi` (l'identité du cube de Jacobi) n'est pas dans Mathlib et n'est pas démontrée ici. Les congruences modulo $7$ et $11$ pour tout $n$ ne sont pas traitées.
+- **Les tables de restes.** Les 506 cases sont celles *lisibles dans une transcription faite par des IA* des pages 87 à 89 ; personne n'a vérifié que la transcription est fidèle. Lean vérifie les nombres $p(n)\bmod m$, pas ce que montre le manuscrit. Les décomptes de la page 87 qui étaient lisibles (vingt, en deux blocs) sont vérifiés comme effectifs exacts, et rien de plus pour cette page.
+- **Les modules ne sont pas dans la compilation.** `RogersRamanujan.lean`, `PartitionResidues.lean` et `PartitionMod5.lean` ne sont pas importés par `DualScale.lean` : l'intégration continue ne les compile donc pas. Ils ont été compilés à la main avec `lake env lean`, ce qui prend de une à six minutes chacun (le premier a été recompilé pour cette édition, sans avertissement).
+
+- Les preuves de G.2 et G.3 sont des preuves humaines, écrites et contrôlées à la main et par calcul exact ; les calculs exacts sont des vérifications finies et ne prouvent rien sur les séries infinies. Ce que couvrent les fichiers Lean est énoncé dans le paragraphe ci-dessus et nulle part ailleurs ; tout ce qui n'y figure pas n'est pas formalisé.
+- Aucune nouveauté n'est revendiquée : le théorème 6 et sa preuve sont classiques (Rogers, Ramanujan, Schur, et la preuve par équations fonctionnelles d'Andrews) ; le théorème 8 est de Ramanujan, et la preuve est la preuve classique par les identités pentagonale et du cube. Seule la présentation est nôtre.
+- La preuve du produit triple de Jacobi de la proposition 3 par Euler et les rectangles de Durfee est un argument standard ; les congruences modulo $7$ et $11$ pour tout $n$, le théorème de Dyson sur le rang et le théorème du crank sont cités ou laissés en exercice, non démontrés ici. L'identité polynomiale de Schur–Andrews n'a pas de preuve à la main dans cette annexe : sa preuve est celle de Lean (`L0_eq_Fa`, `L1_eq_Fa`).
+- Les dates historiques suivent des exposés secondaires usuels ; certaines (1893 contre 1894 pour Rogers, 1916 contre 1917 pour MacMahon) diffèrent selon les sources.
+- Rien ici ne dit que Ramanujan ait anticipé quoi que ce soit en physique. Que les sommes de Rogers–Ramanujan apparaissent dans le modèle des hexagones durs [Baxter1980] et comme caractères en théorie conforme des champs est un fait de mathématiques qu'on a trouvé utile plus tard ; la théorie des cordes, évoquée ailleurs dans le livre, n'a aucune confirmation expérimentale.
+
+### G.5 Exercices
+
+**Exercice G.5.1 (une bijection qui n'en est pas une).** Pour $N = 15$, listez toutes les partitions en parts différant d'au moins $2$ et toutes les partitions en parts congrues à $\pm 1$ modulo $5$ (parts $1, 4, 6, 9, 11, 14$), et vérifiez que chaque liste a $14$ éléments. Cherchez ensuite une règle qui envoie une liste sur l'autre ; pourquoi est-il difficile de l'écrire comme une formule simple ?
+*Indication.* Triez la première liste par nombre de parts $n$ ; le nombre de partitions à $n$ parts est le coefficient de $q^{15-n^2}$ dans $1/(q)_n$, donc $n \le 3$. La seconde liste peut se trier par nombre de parts égales à $1$.
+
+**Exercice G.5.2 (le cas de $7$).** (a) Montrez $(q)_\infty^7 \equiv (q^7;q^7)_\infty \pmod 7$. (b) Montrez que $\sum_n p(n) q^{n+2} \equiv q^2 (q)_\infty^6 / (q^7;q^7)_\infty \pmod 7$ et que $q^2(q)_\infty^6 = q^2\,((q)_\infty^3)^2$ est de la forme $\sum \pm (2k+1)(2l+1)\, q^{2 + k(k+1)/2 + l(l+1)/2}$. (c) Montrez que si $7 \mid 2 + \frac{k(k+1)}{2} + \frac{l(l+1)}{2}$ alors $7 \mid (2k+1)$ et $7 \mid (2l+1)$, et concluez $p(7n+5) \equiv 0 \pmod 7$.
+*Indication.* Multipliez l'exposant par $8$ : $8\bigl(2 + \tfrac{k(k+1)}{2} + \tfrac{l(l+1)}{2}\bigr) = 14 + (2k+1)^2 + (2l+1)^2$, il faut donc $a^2 + b^2 \equiv 0 \pmod 7$ ; or $-1$ n'est pas un carré modulo $7$ (carrés : $0, 1, 2, 4$). **[Calculé]** les coefficients de $q^{7m}$ dans $q^2(q)_\infty^6$ sont même divisibles par $49$ pour $m \le 20$ ; voyez-vous pourquoi, d'après votre preuve ?
+
+**Exercice G.5.3 (calculer $p(n)$ à la main).** Multipliez $(q)_\infty \cdot \sum p(n) q^n = 1$ et utilisez le théorème des nombres pentagonaux pour démontrer $p(n) = p(n-1) + p(n-2) - p(n-5) - p(n-7) + p(n-12) + p(n-15) - \cdots$. Calculez $p(0), \dots, 14$ à la main, vérifiez $p(9) = 30$ et $p(14) = 135$, et vérifiez qu'ils sont divisibles par $5$. Pourquoi cette récurrence n'explique-t-elle pas à elle seule la divisibilité ?
+*Indication.* Les exposants sont $k(3k \mp 1)/2$ avec les signes $(-1)^{k+1}$. Pour la dernière question : la récurrence mélange tous les restes ; la preuve du théorème 8 travaille sur la série modulo $5$ et non sur ses valeurs une à une.
+
+---
+
+## Annexe H — Crédits des images
+
+Photographies placées dans ce livre (le livre lui-même est sous licence CC BY-SA 4.0). Chaque image garde sa propre licence ; les lignes de crédit sous les figures et le tableau ci-dessous doivent accompagner l'image. Tous les fichiers viennent de Wikimedia Commons (qui héberge les originaux ou les copies de publications de l'ESO, de LIGO, de NOIRLab et de la NASA), consultés le 30 novembre 2026, redimensionnés de sorte que le plus grand côté fasse au plus 1600 px et réencodés en JPEG ; la licence a été lue sur la page de chaque fichier. Les figures tracées par programme (SVG) sont produites par les scripts `make_figures.py` et `make_figures2.py` de ce dépôt et portent la licence du livre.
+
+### H.1 Tableau des crédits
+
+| Image | Sujet | Auteur ou crédit | Licence | Source (page du fichier sur Wikimedia Commons) |
+|---|---|---|---|---|
+| `img01_ramanujan_1913.jpg` | Portrait de Ramanujan (avant 1920) | Photographer unknown (Oberwolfach Photo Collection) | Public domain | https://commons.wikimedia.org/wiki/File:Srinivasa_Ramanujan_-_OPC_-_1.jpg |
+| `img03_trinity_great_court.jpg` | Great Court, Trinity College, Cambridge | Cmglee | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Trinity_College_Great_Court.jpg |
+| `img04_wren_library.jpg` | Bibliothèque Wren, Trinity College (vers 1870) | Photographs for William Winfield; uploaded by Kimberlyblaker | Public domain | https://commons.wikimedia.org/wiki/File:Wren_Library,_Trinity_College,_Cambridge_University.jpg |
+| `img05_sarangapani_kumbakonam.jpg` | Gopuram du temple Sarangapani, Kumbakonam | VasuVR | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:TK26-98-KMU-Sarangapani_temple_gopuram_Kumbakonam.jpg |
+| `img06_namakkal_anjaneyar.jpg` | Temple d'Anjaneyar, Namakkal | LakshanaRamasamy | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Namakkal_Anjaneyar_temple.jpg |
+| `img07_ramanujan_house_kumbakonam.jpg` | Maison de Ramanujan, Kumbakonam | Adiswini | Public domain (author's release) | https://commons.wikimedia.org/wiki/File:Ramanujanhome.jpg |
+| `img08_m87_eht_2019.jpg` | M87*, Event Horizon Telescope (2019) | EHT Collaboration (ESO release eso1907a) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg |
+| `img09_sgra_eht_2022.jpg` | Sgr A*, Event Horizon Telescope (2022) | EHT Collaboration (ESO release eso2208) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:EHT_Sagittarius_A_black_hole.tif |
+| `img10_gw150914_strain.jpg` | Signal de GW150914 dans les deux détecteurs LIGO | Caltech/MIT/LIGO Laboratory | CC0 1.0 | https://commons.wikimedia.org/wiki/File:GW150914_Strain-diagrams.png |
+| `img11_planck_cmb.jpg` | Fond diffus cosmologique, carte SMICA de Planck | ESA and the Planck Collaboration | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Cosmic_Microwave_Background_(Planck-CMB-SMICA).jpg |
+| `img12_whirlpool_m51_hubble.jpg` | Galaxie du Tourbillon (M51), Hubble | NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA) | Public domain (NASA/ESA release) | https://commons.wikimedia.org/wiki/File:Messier51_sRGB.jpg |
+
+### H.2 Remarques sur les images
+
+- **Hardy.** Aucun portrait de G. H. Hardy n'est utilisé : les deux candidats trouvés sur Wikimedia Commons avaient des licences peu claires (l'un étiqueté seulement domaine public dans l'Union européenne sans auteur nommé, l'autre avec une source Getty), ils ont donc été écartés. Un portrait documenté et daté pourra être ajouté plus tard.
+- **Ramanujan.** Le portrait est daté seulement « avant 1920 » sur sa page de fichier ; le livre ne donne pas d'année.
+- **Namakkal.** La photographie montre le temple d'Anjaneyar (le sanctuaire de Hanuman) à Namakkal, pas le sanctuaire de Namagiri ; on y voit des fidèles de dos. Elle ne représente que la ville.
+- **Carte de Planck.** La copie de Commons indique CC BY 4.0 ; les cartes de Planck sont parfois citées sous une autre licence (CC BY-SA 3.0 IGO), et c'est la licence de la copie de Commons qui est retenue ici.
+- **Hubble.** L'image de la galaxie du Tourbillon porte un co-crédit de l'ESA ; la ligne de crédit est conservée en entier.
+- **Great Court de Trinity.** CC BY-SA 3.0 ; elle n'est compatible avec la licence CC BY-SA 4.0 du livre que comme illustration sous licence séparée : garder sa propre ligne de licence.
+- **GW150914.** Les légendes de la figure d'origine sont en anglais dans les deux éditions.
+- **Pages de manuscrits (figure à deux extraits, chapitre 9).** Les extraits viennent de reproductions du Carnet perdu (édition Narosa 1988, page 13) et du volume des lettres (page 75), conservées dans les dossiers d'entrée du dépôt. Ils sont reproduits avec l'autorisation explicite de l'auteur du dépôt ; ils ne sont *pas* sous licence libre et ne doivent pas être redistribués séparément du livre sans vérifier les droits des éditeurs et des archives d'origine. Les annotations sont tracées par programme ; les lectures qui les fondent ont été faites par des agents IA.
+
+### H.3 Sources des nombres des figures
+
+Constantes : $G = 6{,}67430\times10^{-11}$ m$^3$ kg$^{-1}$ s$^{-2}$ (CODATA 2022) ; $c$, $\hbar$, $k_B$ valeurs SI exactes ; la température du fond diffus $2{,}7255$ K (COBE-FIRAS, Fixsen 2009 ; le script des figures utilise $2{,}72548$ K). Masses de trous noirs : Sgr A* $4{,}30\times10^6\,M_\odot$ (collaboration GRAVITY 2022, arXiv:2112.07478) ; M87* $6{,}5\times10^9\,M_\odot$ (EHT 2019, arXiv:1906.11243) ; GW150914 final $62\,M_\odot$ (LIGO et Virgo 2016, arXiv:1602.03840). Les masses de Cérès, de la Lune, de la Terre et du Soleil sont des valeurs standard, non revérifiées en ligne ici. L'entropie du Soleil est un ordre de grandeur ($10^{57}$ à $10^{58}\,k_B$), l'entropie des photons du fond diffus est calculée (environ $5\times10^{89}\,k_B$), et la figure de Casimir n'a pas de points expérimentaux. Tous les autres nombres sont recalculés par `make_figures2.py`, qui les vérifie par des assertions (par exemple $p(100)=190569292$, $p(200)=3972999029388$, la borne $|\tau(p)|\le2p^{11/2}$ pour les premiers jusqu'à 5000, et l'égalité des deux dénombrements de Rogers–Ramanujan jusqu'à $n=100$). Deux réserves sur les figures : la formule asymptotique tracée dans la figure des fonctions thêta simulées a été vérifiée numériquement (rapport à $10^{-5}$ près en $n=400$) mais sa forme publiée exacte n'a pas été retrouvée en ligne, si bien que le texte parle de « formule asymptotique de la dernière lettre » sans rien affirmer de plus ; et la loi de Sato–Tate pour $\tau$ (Barnet-Lamb, Geraghty, Harris, Taylor 2011) n'a été confirmée qu'au niveau du résumé.

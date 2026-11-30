@@ -22,3 +22,10 @@ python3 docs/book/etudiant/build_book.py     # writes dist/Ramanujan_{fr,en}.{ht
 `build_book.py` needs `markdown-it-py` and headless Chrome or Chromium. MathJax is
 fetched from a CDN once, at build time; the HTML and PDF it writes are
 self-contained. `dist/` is not committed; built books are attached to releases.
+
+## Edition 4 additions
+
+- `make_figures2.py` — 14 extra figures (f10–f23) from real, exactly computed or sourced data; `python3 make_figures2.py [substring]` rebuilds some.
+- `images/` + `IMAGE_CREDITS.md` — public-domain / CC0 / CC BY / CC BY-SA photographs with credits (the manuscript crops in f23 are used by the author's authorisation, not under an open licence).
+- `parts/` — source fragments (Appendix G proofs, explainers, figure manifest) and `appendix_G_checks.py`, which recomputes every number of Appendix G with exact integers.
+- `build_book.py` now produces a cover, contents page, chapter openers, running headers and page numbers.

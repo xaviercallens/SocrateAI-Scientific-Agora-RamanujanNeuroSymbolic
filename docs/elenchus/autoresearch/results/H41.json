@@ -1,0 +1,61 @@
+{
+ "id": "H41",
+ "status": "known",
+ "score": 4,
+ "subscores": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "evidence": "0 exceptions for k=3..100 (n<=1100) and k=101..600 (n<=240); exceptions exactly {1,5} for k=2 and odd n<=25 for k=1 (matches DeSalvo-Pak). E3 N0 V0 F1 (proof needs Rademacher/asymptotics, not in Mathlib).",
+ "controls": {
+  "total": 5,
+  "refuted_as_intended": 5,
+  "note": "5 refuted of 5"
+ },
+ "novelty_search": "WebSearch 2026-11-30 'log-concavity of k-colored partition function all n k>=3': found the three references above.",
+ "lean_plan": null,
+ "run": {
+  "id": "H41",
+  "ok": true,
+  "range": "k<=100,n<=1100; k<=600,n<=240",
+  "cases": 229400,
+  "controls_failed": 5,
+  "controls_total": 5,
+  "seconds": 29.8,
+  "detail": {
+   "exceptions_by_k": {
+    "1": [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11,
+     13,
+     15,
+     17,
+     19,
+     21,
+     23,
+     25
+    ],
+    "2": [
+     1,
+     5
+    ]
+   },
+   "independent_method_agrees": true,
+   "control_violation_counts": {
+    "reversed_inequality_k24": 1099,
+    "strengthen_by_(1+1/n)_k24": 1099,
+    "k2_all_n_logconcave": 2,
+    "k1_all_n_logconcave": 13,
+    "decreasing_claim_a(n+1)<=a(n)": 1100
+   }
+  }
+ },
+ "iterations": 2,
+ "round": "3 (log_round3_C.tsv)"
+}

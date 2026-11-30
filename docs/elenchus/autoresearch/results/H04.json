@@ -1,0 +1,47 @@
+{
+ "id": "H04",
+ "status": "false",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 0
+ },
+ "evidence": "Claim 'no zero at n>=150' is FALSE: counterexamples exact, e.g. (m,a,b)=(11,1,5) zeros at 160,171,182,193,204 (and more; h04.py), largest zero over m=11 pair family 226, over m=13 371 (h04.py: 11 of 58 pairs fail; none for m=5,7). Follow-up observations (new statements, counted, not under this claim): (S1) finite zero sets in every case: all 478-pair scan, m<=23 to window 2500: max zero grows with m: 23,60,226,371,825,1150,2036 for m=5,7,11,13,17,19,23, always the pair (1,(m-1)/2), all below the window end (m=23 margin 464, so finiteness for m=23 is only 'no zero found to 2500'). (S2) rule 'late zero iff b=+-a/2' was TESTED OUT OF SAMPLE on m=17,19,23,29 (threshold 300) and FAILS: 1, 9, 22, 51 late-zero pairs with b != +-a/2; for m=11,13 the 'iff' also fails (b=+-a/2 pairs without late zeros at threshold 300). S2 discarded. Statements examined in total: 58 (original) + 478 pair-scans + 2 rules.",
+ "controls": "Composite moduli controls (7/7 have zeros past 150).",
+ "novelty_search": "Web search (standard), 2026-11-30, mathematics queries only; no source opened beyond result snippets. Absence of a hit is not novelty. Query: vanishing coefficients theta quotients Alladi Gordon Andrews Bressoud. Found vanishing-coefficient literature (Andrews-Bressoud 1979, Alladi-Gordon 1994, McLaughlin 2019, Chern-Tang, Du-Tang) concerning progressions n=r mod k; no source on finiteness thresholds growing with m. Not claimed new.",
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h04.py",
+  "experiments/round1/h04_r1.py"
+ ],
+ "round": 1,
+ "date": "2026-11-30",
+ "round2": {
+  "date": "2026-11-30",
+  "status": "original false (unchanged); corrected structure KNOWN in part (quintuple product), closed-form Z(m) and rule R observed, finiteness UNPROVEN",
+  "score": 6,
+  "subscores": "E3 N1 V1 F1 (applies to the corrected statements S6-S8, not to the false original)",
+  "statements_counted": "round 2 adds 3 new statements: S6 identity (known), S7 rule R, S8 Z(m); plus composite-moduli prediction S9 and non-family scan (descriptive). Total for id now 58+478+2 (round 1) +4.",
+  "computation": "h04_r2_deep.py (59 s): for a=+-2b mod m, f*(q^m;q^m)=q^b*sum_n (-1)^n[q^(m n(3n+1)/2+3nb)+q^(m n(3n+1)/2-(3n+1)b)] verified to q^2499 for all 16 family pairs m=5,7,11,13 (product algorithm vs lacunary series); third algorithm (log-derivative recurrence) agrees with product algorithm on 3 pairs to n<1000. Zero sets from c(n)=sum eps p((n-E)/m) for all b, all 18 primes 5..71: rule R (zero iff n < first exponent of its class mod m, plus n=E1+m when E2=E1+m and eps2=-eps1) matches with 0 mismatches. Largest zero = (m^3+2m+3)/6 at (a,b)=(1,(m-1)/2) for all 18 primes (fitted on m<=31). Hold-out h04_r2_holdout.py (11 s): primes 73,79,83,89,97,101,103, b=(m-1)/2,1,3: formula and rule R exact, 0 mismatches. h04_r2_nonfamily.py (60 s): pairs not a=+-2b, m<=19, N=3000: all zero sets finite inside window, last zero <= 432 (m=19), far below Z(m).",
+  "falsification": "(1) five perturbations of the identity (drop sign, shift exponent, wrong b, multiply by (q;q) instead of (q^m;q^m)) all differ from the lacunary series, unperturbed equal. (2) Composite moduli m=6,8,9,10,12,14,15 (27 pairs): prediction 'zero set infinite iff some residue class mod m contains no exponent' made before the run; 27/27 agree, 14 infinite and 13 finite. (3) Out-of-sample primes 73..103 for Z(m) and R. (4) Rule R and the earlier 'b=+-a/2 iff late zeros' (round 1, false) are distinct: R concerns pairs a=+-2b only. Caveat: R was formulated after looking at m=11,13 class data; hold-out is m>=17 (and 73..103).",
+  "hand_proof": "Proved (given the quintuple product identity, Watson 1929/Cooper survey): f*(q^m;q^m)=q^b Q(-q^b) lacunary (algebra in deep/H04.md). Consequence c(n)=sum eps p((n-E)/m): every zero of a class below its first exponent is trivial, so zero set contains the trivial set; for prime m>=5 every class is hit (3nb+b covers all residues) hence trivial zeros are finite. OBSTACLE: showing no further zeros for large n. Partial sums of signs in a class are periodic with period 8 and NOT of constant sign, so a monotonicity (Abel summation) argument does not close it; needs the Rademacher/circle-method asymptotics at the dominant cusp.",
+  "novelty_search": {
+   "date": "2026-11-30",
+   "sources": [
+    "web search (standard) quintuple product + (q,q^4;q^5)/(q^2,q^3;q^5): Filomat paper states (q^5;q^5)R(q)=quintuple lacunary series; Huber-McLaughlin-Ye JCTA 2026 dissection of quintuple product; Daniels-Huber-McLaughlin-Ye arXiv 2606.06701 vanishing coefficients in products of quintuple products (p=1 mod 4); OEIS fetched by initial terms: m=5 (1,2) -> A007325 and A226556; m=11 (1,5) first 24 terms: no match",
+    "Cooper survey of the quintuple identity (title only)"
+   ],
+   "result": "The lacunary identity is classical (V=0 for it). Rule R and the closed form (m^3+2m+3)/6 were not found in the snippets; this is NOT a novelty claim: no source was opened in full, arXiv/MathOverflow/Scholar not queried directly, and a trivial-zeros plus first-exponent statement may well be implicit in the vanishing-coefficient literature. Needs a human expert."
+  },
+  "lean_plan_round2": "Scratch deep/H04_scratch.lean (dualscale/lean with flock; decide +kernel, no axiom, no sorry, compiles): honest partition numbers from 1/(x;x) on Int lists; for m=11,b=5 class 6 the first four exponents give: c_j=0 for j<19, c_19=-1, c_20=0, c_j!=0 for 21<=j<30; plus the trivial lemma p monotone => p(j-(E+d))<=p(j-E). Finite checks only. General route: (i) quintuple product identity as PowerSeries identity (Mathlib has jacobiTheta analytically but no q-product triple/quintuple identity; formalising it from scratch via functional equation or Cooper-style proof: 1-3 weeks); (ii) c(n) formula: PowerSeries division by (q^m;q^m), easy once (i) is available; (iii) trivial-zero finiteness for prime m: easy (Nat/ZMod, hours); (iv) no zeros for large n: needs asymptotics of partition-type sums, not in Mathlib (months). Realistic Lean target: (iii) plus conditional theorem 'if the class series has all later partial sums of constant sign then zero set = R', and the finite certificates for small m.",
+  "verdict": "Original claim stays FALSE. Round 2 explains why: for a=+-2b the quotient is (quintuple lacunary series)/(q^m;q^m), the long zero runs are trivial (empty residue classes of the numerator), the last zero is exactly (m^3+2m+3)/6 for (1,(m-1)/2), checked for 25 primes. Not a discovery: structure is a corollary of a classical identity; the closed form is an observed formula, unproved, novelty unconfirmed.",
+  "scripts_round2": [
+   "experiments/round2/h04_r2_deep.py",
+   "experiments/round2/h04_r2_holdout.py",
+   "experiments/round2/h04_r2_nonfamily.py"
+  ]
+ },
+ "review_correction": "ADVERSARIAL REVIEW 2026-11-30: Round-2 score 6 (N=1,V=1) applies only to the observed rule R and closed form Z(m)=(m^3+2m+3)/6, which were formulated after inspecting m=11,13 data (hold-out m>=17 and 73..103 reproduced by the reviewer: formula_ok true). Rule R is a direct consequence of the (classical) quintuple-product lacunary form, so N=1 is generous (N=0 for R; arguable for Z(m)); V=1 means only 'not found in snippets', no source opened in full. Finiteness of ALL zeros is unproven. Treat as 5-6, structure known."
+}

@@ -1,0 +1,18 @@
+{
+ "id": "H35",
+ "status": "false",
+ "score": 3,
+ "score_breakdown": "E2 N1 V0 F0",
+ "evidence": "Run 60000: l=7 zeros 7747 vs m/l=51429/7 (excess ratio 2800/51429), outside 4 sigma; l=5 at 2.9 sigma, l=13 near 3.8 sigma, l=2,3,11,17 within. Exploratory h35_disc.py (not a claim): classes by n mod l: l=13 class n=6 (=1/24) has 516/4615 zeros (11.2%) against about 7.7% in other classes; same excess in class 1/24 for 17 (224/3530 vs about 5.2%), 19 (160/3158 vs 4.5%), 23 (119/2609 vs 3.9%); l=7 other classes 14.1-16.0%. So the uniform heuristic fails: p(n) mod l has an extra zero mass on the class 24n=1 (mod l) for l>=13 and mild non-uniformity for l=7. A fresh hypothesis (excess zeros in class 24n=1 for l>=13 is a Hecke-type phenomenon) should get a new id in round 4.",
+ "controls": "6/6 ok (class zero, wrong expectation rejected)",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "note": "Only Ahlgren-Boylan/Radu searches (see H34); no search specific to zero-density tables. V=0 because the search was not done."
+ },
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h35.py",
+  "experiments/h35_disc.py"
+ ],
+ "round": 3
+}

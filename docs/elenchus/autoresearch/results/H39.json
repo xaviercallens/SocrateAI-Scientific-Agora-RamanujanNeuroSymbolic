@@ -1,0 +1,17 @@
+{
+ "id": "H39",
+ "status": "known",
+ "score": 4,
+ "score_breakdown": "E2 N0 V0 F2",
+ "evidence": "Q(n) parity equals pentagonal indicator for n<6000 (0 mismatches); 7830 progressions A<=60: criterion exact, 0 mismatches; 730 even progressions. Controls: 24B-1 and Q mod 3 refuted; 'modulus 12A' NOT refuted (equivalent criterion in this range, so 2/3 controls informative).",
+ "controls": "2/3 refuted",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "note": "Elementary corollary of Euler; Gordon-Ono; no search."
+ },
+ "lean_plan": "Conditional on Q(n) odd iff pentagonal (Euler's pentagonal theorem hypothesis, R1 explicit parameter), then ZMod (24A) square-class argument. F2.",
+ "scripts": [
+  "experiments/h39.py"
+ ],
+ "round": 3
+}

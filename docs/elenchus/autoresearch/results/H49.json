@@ -1,0 +1,20 @@
+{
+ "id": "H49",
+ "status": "known",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 3
+ },
+ "evidence": "Both methods agree for n<=400: no failure for the three ratios; Landau criterion true for all three. Controls fail as expected.",
+ "controls": "3/3 controls fail (n=5, n=4, n=6).",
+ "novelty_search": "Web search (standard), 2026-11-30, mathematics queries only; OEIS text search by initial terms where stated; no source opened beyond result summaries. Absence of a hit is not novelty. Not searched online (textbook: multinomial coefficient, Landau 1900, Chebyshev). Status known by textbook, V=0.",
+ "lean_plan": "Compiled in a scratch copy (not in repo): theorem four_pow_dvd (n) : (n.factorial)^4 ∣ (4*n).factorial via Nat.prod_factorial_dvd_factorial_sum (Finset.range 4) (fun _ => n); chud_dvd: (3*n)! * (n!)^3 ∣ (6*n)! via the n,n,n multinomial and Nat.factorial_mul_factorial_dvd_factorial_add. #print axioms: propext, Classical.choice, Quot.sound only. Scratch file: scratchpad r3d/h55.lean (kernel-checked 2026-11-30). Chebyshev ratio part not attempted (needs Legendre valuations).",
+ "scripts": [
+  "experiments/h49.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30"
+}

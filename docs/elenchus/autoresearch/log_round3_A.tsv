@@ -1,0 +1,13 @@
+id	iter	change	metric	kept|discarded
+H22	1	direct binomial sums M<700 + polynomial route M<45, 6 controls	0 fail, 6/6 controls refuted	kept
+H23	1	closed form for L0,L1 at q=-1 (post hoc, hold-out M 30..300, two routes)	0 mismatch/600, 6/6 controls refuted	kept
+H24	1	first-difference index vs RR products, M<=80	0 violations, 5/5 controls refuted	kept
+H25	1	independent gap-partition DP vs polynomials M<=34	0 mismatch, 5/5 controls refuted	kept
+H26	1	Euler-transform exponents of signed RR sums to q^419	no period<=100; G,H,G(-q) controls periodic	discarded (negative, evidence only)
+H27	1	cyclotomic factor prediction M<=60, d<=2M+2	0 mismatch, 6/6 controls refuted	kept
+H28	1	r2 monotone n<7000 + 6 control residue sets	0 violation but 3/6 controls also monotone (generic)	discarded
+H29	1	gb at q=-1 formula n<160 two routes	0 mismatch, 5/5 controls refuted	kept
+H30	1	unimodality of L0,L1, M<=60	FALSE: L0(q,11), L1(q,3)	kept as false result
+H27	2	extend to M<=120, d<=2M+2 (hold-out 31..120)	0 mismatch/238, 6/6 controls refuted	kept
+H26	2	fix positive control (G(-q) has period 20, not 10)	controls 3/3 behave	kept
+H27	3-deep	2026-11-30	keep	7	~160	5|d family proved in Lean (one direction); scan d,M<=2200 0 mismatch

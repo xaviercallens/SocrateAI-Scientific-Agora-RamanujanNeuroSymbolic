@@ -1,0 +1,16 @@
+id	iter	change	metric	kept|discarded
+H31	0	baseline N=900, l<=13, two methods	0 failures, controls 11/12	kept
+H31	1	fix control (k=l+2 invalid for l=2) to k=l+1,2l+1	controls 12/12	kept
+H32	0	n<150000 three methods	0 mismatches, 5/5	kept
+H33	0	n<12000 three methods	0 mismatches, controls 3/5 (two uninformative)	kept
+H33	1	replace uninformative controls	controls 5/5	kept
+H34	0	n<40000 A<=300	406350 APs, exactly the predicted ones, 7/7 controls (one invalid control removed)	kept
+H34	1	n<80000 A<=700	2.2M APs, 0 deviations, 6/6	kept
+H35	0	uniform zero density, n<60000	l=7 outside 4 sigma: false	discarded
+H35	1	exploratory by class (h35_disc)	excess zeros in class 24n=1 for l>=13	discarded (new id suggested)
+H36	0	classification table l<=37, fresh range	claim (ii) false: S_17={3,9,13,14}	kept (as table)
+H36	1	fix wrong-class control, drop post hoc claim	controls 2/2, periodicity 0 mismatches	kept
+H37	0	n<6000	0 mismatches, 6/6	kept
+H38	0	N=3000	k=5 zeros at 1560.., k=15 at 53: false	discarded
+H38	1	N=9000 + independent route + control fix	zeros confirmed, 9/9	discarded
+H39	0	Q(n) n<6000, A<=60	0 mismatches, controls 2/3	kept

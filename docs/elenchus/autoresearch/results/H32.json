@@ -1,0 +1,17 @@
+{
+ "id": "H32",
+ "status": "known",
+ "score": 6,
+ "score_breakdown": "E3 N0 V0 F3",
+ "evidence": "n<150000, 150000 cases, 3 methods agree, 0 mismatches; 85750 non-representable n; 5/5 perturbed controls refuted.",
+ "controls": "5/5 refuted",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "note": "Known classical (Legendre/Gauss). Standard recollection plus OEIS name check by memory; no new claim."
+ },
+ "lean_plan": "theorem: (exists a b : N, n = a*(a+1)/2 + b*(b+1)/2) <-> exists x y : N, 4*n+1 = x^2+y^2 (forward: x=a+b+1, y=|a-b|; backward: x,y have opposite parity since 4n+1 odd, set a=(x+y-1)/2, b=(x-y-1)/2 after ordering) ; then rewrite with Nat.eq_sq_add_sq_iff. Hours (F3).",
+ "scripts": [
+  "experiments/h32.py"
+ ],
+ "round": 3
+}

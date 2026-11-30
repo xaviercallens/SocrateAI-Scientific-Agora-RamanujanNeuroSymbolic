@@ -1,0 +1,31 @@
+{
+ "id": "H10",
+ "status": "known",
+ "score": 5,
+ "subscores": {
+  "E": 4,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "evidence": "Exact h_n (two independent methods agree for n<=50; y-independence checked) for n<3200: p | h_n for every n with ((1-8n)/p)=-1, for p in {3,5,7,11,23}, zero violations, fresh [1500,3200). Round-1 iteration: scan of ALL primes 3<=p<200 on the three Legendre classes (-1,0,+1): the full-divisibility set on class -1 is exactly {3,5,7,11,23} (no other prime below 200); class 0 is fully divisible only for p=3; class +1 never. Extra observation (post hoc, untested beyond p<200): the set equals the odd primes with (p+1) | 24. For p=3 the valuation on class -1 is >=2 (min 2 on 694+ cases). Finite check, not a proof.",
+ "controls": "10/10 controls refuted in baseline (mu coefficient 23, Legendre +1, p=13,17,19, small-range mod-23 pattern which fails at n=171); plus 190+ further primes refuted in the scan.",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": "web search (3 queries on Mathieu moonshine congruences, 2 on Miezaki-Waldherr); hits: Miezaki-Waldherr (Kokyuroku 1872, 2014; abstract only, Japanese PDF not readable) extend Sturm's theorem to mock theta functions and prove congruences for the Mathieu moonshine coefficients with moduli the odd primes dividing |M24|; Waldherr arXiv:1003.4433; Creutzig-Hoehn-Miezaki arXiv:1211.3703 (mod 2); Wang-Williams arXiv:2208.00574",
+  "result": "RESOLVED in round 2: known theorem (Miezaki 2012; Miezaki-Waldherr), see round2"
+ },
+ "lean_plan": "Finite decide on n<=300 only; general proof needs mock modularity mod p (shadow = eta^3 theta): outside Mathlib, F=1.",
+ "iterations": 3,
+ "round": "1 (log_round1_1.tsv)",
+ "round2": {
+  "date": "2026-11-30",
+  "verdict": "KNOWN: Miezaki, Proc. Japan Acad. 88 (2012) 28-30 and Miezaki-Waldherr (Sturm for mock theta); Theorem 3.1 of Miezaki, RIMS Kokyuroku 1872 (2014) lists exactly our residue classes (p=3 also class 0)",
+  "computation": "independent implementation experiments/h10_round2.py (Eisenstein formula for Z, pentagonal products, mod-m Kronecker); exact integer agreement with h10.py for all n<3200 (935-bit modulus); 0 violations of the 5-prime law for n<60000 (cases 20000,24000,25714,27273,28696)",
+  "falsification": "experiments/h10_round2_falsify.py n<20000: p^2, class 0, class +1, primes 13..37, shifted discriminants all refuted (thousands of violations); exceptions: p=3 holds mod 9 on class -1 and on class 0",
+  "proof_attempt": "p=3 sketch: F=eta^3 H has all non-constant coefficients divisible by 48 (observed), so H = -2/eta(3tau) mod 3; needs integrality lemma not proven. General p: Sturm-type argument of Miezaki-Waldherr; character-theory route (p+1|24 twining) is a tautology mod p, gives nothing.",
+  "literature": "Kokyuroku 1872 read via pdftotext; OEIS A169717/A212301 have no congruence comments; Waldherr arXiv:1003.4433, Creutzig-Hoehn-Miezaki 1211.3703, Gannon 1211.5531",
+  "lean_plan_round2": "Not feasible in general (no mock/mod-p modular forms or Sturm bound in Mathlib); finite check only; p=3 sub-case weeks; not recommended for the final 5. legendreSym needs [Fact p.Prime]; use legendreSym.eq_neg_one_iff.",
+  "doc": "docs/elenchus/autoresearch/deep/H10.md"
+ }
+}

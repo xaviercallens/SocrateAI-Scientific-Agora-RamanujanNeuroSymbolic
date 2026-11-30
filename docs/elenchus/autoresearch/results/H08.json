@@ -1,0 +1,21 @@
+{
+ "id": "H08",
+ "status": "known",
+ "score": 4,
+ "subscores": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "evidence": "Watson's identities W1, W2 (incl. bilateral Appell-Lerch form) verified exactly, series from defining sums, to q^4999 (20000 cases, 29 s). Finite agreement, not a proof; identities are Watson 1936 / Zwegers 2002.",
+ "controls": "9/9 perturbed statements refuted (phi(q) for phi(-q), sign flips, theta3 for theta4, 1/prod(1-q^n), coefficient 3 for 4, missing (-1)^n, f replaced by phi).",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": "Prior repository literature review row 10 (Watson 1936, Zwegers 2002, Andrews-Berndt Part II); no new web query this round (calibration, known by design)",
+  "result": "known"
+ },
+ "lean_plan": "Finite truncation by decide only (finite check). General proof needs Jacobi triple product / Heine transform in PowerSeries: F about 1.",
+ "iterations": 1,
+ "round": "1 (log_round1_1.tsv)"
+}

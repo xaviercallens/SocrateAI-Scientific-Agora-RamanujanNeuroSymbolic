@@ -1,0 +1,17 @@
+{
+ "id": "H38",
+ "status": "false",
+ "score": 4,
+ "score_breakdown": "E3 N1 V0 F0",
+ "evidence": "Counterexamples (exact, independently confirmed): k=5: a_5(n)=0 at n=1560,1802,1838,2318,2690,3174,3742,3925,4348,4710,4854,5002 (18 zeros below 9000); k=15: zeros at n=53,482,1340,2627,4343,6488. All other odd k in 7..31 (k=7,9,11,13,17,..31) have no zero for n<9000. Controls 9/9 (the Serre-lacunary k=26 control needs a 'has zeros' threshold, an earlier 'many zeros' threshold N/3 failed for 26 and was relaxed to >0: honest note). The k=5 zeros agree with the literature.",
+ "controls": "9/9 after threshold fix",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "note": "Web (2026-11-30): OEIS A000728 (no zero among listed terms), arXiv 1808.00431 (Heim-Neuhauser-Weisse): first eta^5 zeros 1560,1802,1838 identical to ours; eta^15 also asked. Known."
+ },
+ "lean_plan": "None (finite certificate: a_5(1560)=0 could be checked by norm_num/decide on exact coefficients, a finite fact, not a theorem). F0.",
+ "scripts": [
+  "experiments/h38.py"
+ ],
+ "round": 3
+}

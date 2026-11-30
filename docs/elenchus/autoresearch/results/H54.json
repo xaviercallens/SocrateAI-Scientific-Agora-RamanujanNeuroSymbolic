@@ -1,0 +1,20 @@
+{
+ "id": "H54",
+ "status": "false",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 1
+ },
+ "evidence": "FALSE. E4: the claim holds only at n=1 (|c-M| = 0.2512), fails from n=2 (|c-M| = 1.47) and the absolute error grows: log10|c-M| = 14.3 at n=20, 30.1 at n=40, 93.1 at n=120 (log10|M| = 283.6). E6 fails already at n=1 (|c-M| = 1.36). Reason (validated numerically): the next pole at Im tau = sqrt3/6 (E4), resp. 1/2 (E6) gives a relative error decaying like |q0/q1|^n; measured slope of log10 relative error per n = -1.57545 (E4, predicted -1.5755 = -2 pi sqrt3/(3 ln10)) and -1.36438 (E6, predicted -1.3643 = -pi/ln10). The relative error shrinks but the absolute error grows because |M| grows faster.",
+ "controls": "3/3 controls ok (sign patterns; residue correct to 64 digits at n=40 vs 1 percent perturbation giving 1e-2).",
+ "novelty_search": "Web search (standard), 2026-11-30, mathematics queries only; OEIS text search by initial terms where stated; no source opened beyond result summaries. Absence of a hit is not novelty. Queries: 'coefficients of reciprocal of Eisenstein series 1/E_4 asymptotic ... pole at rho'; OEIS by terms 1,-240,55440,-12793920,2952385680 (A001943) and 1,504,270648,144912096,77599626552 (A000706). Found the asymptotics (known); no nearest-integer claim found, consistent with it being false. The postcard reading (p. 132) is therefore not a nearest-integer statement of this form.",
+ "lean_plan": "The refuting inequality is finite and could be checked in Lean only with exact constants (e^(pi sqrt3) irrational): not realistic. The sign pattern (-1)^n c_4(n) > 0 up to a bound is a finite integer check (decide, n <= 20), F=1 for the asymptotic law (Heim-Neuhauser use modular theory).",
+ "scripts": [
+  "experiments/h54.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30"
+}

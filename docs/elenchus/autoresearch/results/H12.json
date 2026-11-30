@@ -1,0 +1,46 @@
+{
+ "id": "H12",
+ "status": "keep",
+ "score": 5,
+ "subscores": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "evidence": "omega coefficients exact to n<14000. The three claims (5|c(n): n=3 mod 8, (3n+2/5)=-1; 7|c(n): n=7 mod 8, (3n+2/7)=+1; 11|c(n): n=3 mod 8, (3n+2/11)=+1) hold with zero violations (700/750/795 cases; fresh >=1500: 626/669/710). Unbiased re-scan this round: for l in {3,5,7,11,13,17,19,23,29}, residue classes mod 8l with l | c(n) on all of n<6000, tested on [6000,14000): exactly 2 (l=5), 3 (l=7), 5 (l=11) classes, equal to the Legendre prediction with no extra class and no fresh failure; none for l=3,13,17,19,23,29. The mod 5 law is exactly Waldherr: classes 27 and 35 mod 40. Finite check, not a proof. No second independent computation of omega was done (E=2).",
+ "controls": "101 baseline controls refuted (other n mod 8 / sign combos for l=5,7,11 and all combos for l=3,13,17,19) plus the l=3,13,17,19,23,29 class scan.",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": "web searches 'congruences mock theta function omega(q) modulo 7 modulo 11'; Waldherr arXiv:1003.4433 (mod 5: a_omega(40n+27), a_omega(40n+35)); Andrews-Passary-Sellers-Yee (elementary mod 5); Chen-Chen-Garvan arXiv:2407.07107 (powers of 7: congruences on 3n+2 = 0 mod 7^alpha progressions, a different type, no Legendre-class statement seen in the text); nothing found for mod 11",
+  "result": "mod 5: KNOWN (Waldherr). mod 7 and 11 Legendre-class form: not found in searched sources, NOT a novelty claim."
+ },
+ "lean_plan": "Finite decide only; general proof needs Maass-form / mock modularity (Sturm-type bound for mock theta, Waldherr method): F=1.",
+ "iterations": 3,
+ "round": "1 (log_round1_1.tsv)",
+ "round2": {
+  "date": "2026-11-30",
+  "score": 6,
+  "subscores": {
+   "E": 3,
+   "N": 1,
+   "V": 1,
+   "F": 1
+  },
+  "status": "keep",
+  "computation": "independent Appell-Lerch + pentagonal recurrence (mod 15015, integers), cross-checked exactly vs defining sum n<800 and OEIS A053253 prefix; range n<600000, 211 s; zero violations (30000/32143/34090 cases); unbiased rescan train n<20000, fresh [20000,600000): exactly the Legendre classes (2/3/5 classes mod 40/56/88), none for l=3,13",
+  "falsification": "2752 perturbation statements (all a,b,eps,r mod 8) for l=5,7,11 on n<40000: survivors 4/6/10 all algebraically equivalent to the claim; complement and boundary (l|3n+2) classes divisible at rate ~1/l; no extra mod l^2 phenomenon",
+  "proof_attempt": "reformulated as theta^((l-1)/2) g = -eps g mod l for g=sum_{n=r mod 8} c(n)q^(3n+2); route is Waldherr (mock modularity + Sturm bound for l-twist); not completed for l=7,11; obstacle: certified Sturm-type bound, not in Mathlib",
+  "literature": "Waldherr 1003.4433 (mod 5, known), Garthwaite/Garthwaite-Penniston (existence of congruences), Andersen 1307.0169 (a(mn+t)=0 mod l forces l|m; omega case not read in detail), Chen-Chen-Garvan 2407.07107 (powers of 5,7, other type), p_omega mod 11 papers (different function, unread); OEIS A053253 no comments. Not found for mod 7/11 Legendre classes in searched sources; NOT a novelty claim; likely known or derivable",
+  "lean_plan": "scratch docs/elenchus/autoresearch/deep/H12_scratch.lean compiles (decide +kernel 5|c(27), 5|c(35), finite only). General proof F=1 (needs harmonic Maass forms/Sturm); not recommended as a Lean target except as a labelled finite check.",
+  "files": [
+   "experiments/h12_round2.py",
+   "experiments/h12_round2_falsify.py",
+   "deep/h12_round2_output.json",
+   "deep/h12_round2_falsify_output.json",
+   "deep/H12.md",
+   "deep/H12_scratch.lean"
+  ]
+ },
+ "review_correction": "ADVERSARIAL REVIEW 2026-11-30: V=1 and N=1 rest on 'not found in searched sources' for l=7,11; the mechanism is Waldherr's (mod 5) and the Legendre-class form is the natural extension, so likely known or derivable by experts (the round-2 agent says so). 600000-term check is evidence only; no Lean theorem beyond a finite scratch check."
+}

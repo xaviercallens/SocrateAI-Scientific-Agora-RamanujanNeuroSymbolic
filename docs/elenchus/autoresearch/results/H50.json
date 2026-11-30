@@ -1,0 +1,20 @@
+{
+ "id": "H50",
+ "status": "known",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 1
+ },
+ "evidence": "Digits of agreement 17, 32, 63, 124, 246, 262 at N=5,10,20,40,80,85 (about 3.07 digits per term), all >= 3N.",
+ "controls": "4/4 controls fail (0,5,0,1 digits at N=80).",
+ "novelty_search": "Web search (standard), 2026-11-30, mathematics queries only; OEIS text search by initial terms where stated; no source opened beyond result summaries. Absence of a hit is not novelty. Query: 'Apery continued fraction zeta(3) 6/zeta(3) 34n^3+51n^2+27n+5 -n^6'. Found the identical form in CRC encyclopedia and OEIS A006221; arXiv math/0608577 on principal solutions. KNOWN.",
+ "lean_plan": "General proof needs: the three-term recurrence for the convergents (Apery numbers, Zeilberger-type certificate: provable by `ring`-style recurrence check) plus convergence of the continued fraction (Pringsheim/Worpitzky style; Mathlib has no such theorem for this shape). F=1; only the recurrence part is feasible.",
+ "scripts": [
+  "experiments/h50.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30"
+}

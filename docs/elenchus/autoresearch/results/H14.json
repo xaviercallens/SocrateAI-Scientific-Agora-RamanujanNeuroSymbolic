@@ -1,0 +1,40 @@
+{
+ "id": "H14",
+ "status": "keep",
+ "score": 5,
+ "subscores": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "evidence": "c(D) of 2 phi_{0,1} exact for D<20000 (9998 values with D>0): claims (a) 5|D=>5|c, (b) D=1 mod 3=>3|c, (c) 3|D, D!=3m^2=>3|c and 3 does not divide c(3m^2), (d) D=0,3,4 mod 8=>8|c hold with zero violations (fresh D>=6000: 14000 more). Unbiased class scan (train D<6000, test D>=6000, moduli p,p^2 or 8,16,32 and 9,27): for p=7,11,13,17,19,23,29,31 NO class with p | c; p=5: exactly D=0 mod 5 (and refinements mod 25); p=2: sharper law, v_2(c)>=3 for D=0,4 mod 8, >=7 for D=3 mod 8, >=1 for D=7 mod 8, >=4 for D=8 mod 16, >=5 for D=12 mod 16, >=8 for D=28 mod 32 (minimum valuations over D<6000, all hold on [6000,20000)); p=3: v_3>=3 on D=1 mod 3. These valuation bounds are post hoc, fresh-tested only. No second independent computation (E=2). Finite check, not a proof.",
+ "controls": "11/11 baseline controls refuted (p=7,11,13; other classes mod 5,3,8; 16 for 8; no 3m^2 exclusion) plus the 8-prime class scan.",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": "web search 'K3 elliptic genus weak Jacobi form phi_{0,1} Fourier coefficients c(D) divisibility congruences modulo 8 modulo 3 modulo 5'; hits (arXiv:1008.3778 Mathieu Moonshine in the elliptic genus of K3; arXiv:1006.0221; arXiv:1810.09392 graded rings of integral Jacobi forms) state structure but no such congruences",
+  "result": "Not found in searched sources, NOT a novelty claim; likely derivable from Eisenstein / theta-decomposition congruences by an expert."
+ },
+ "lean_plan": "General statement: PowerSeries mod p computation with phi_{0,1} = theta quotients; (b),(d) may follow from an E4,E6,phi_{-2,1} mod 3 / mod 8 identity (a few days, F=1-2); finite decide for D<=300 first.",
+ "iterations": 2,
+ "round": "1 (log_round1_1.tsv)",
+ "round2": {
+  "date": "2026-11-30",
+  "status": "keep",
+  "score": 5,
+  "subscores": {
+   "E": 3,
+   "N": 0,
+   "V": 1,
+   "F": 1
+  },
+  "computation": "independent algorithm B (Eisenstein/Cohen plus-space route, experiments/h14_r2_algo2.py) to D<12000; agrees with algorithm A on all D<6000; claims a-d: zero violations, fresh D>=6000: 600/1000/981/2250 cases; exact heat identity 6LX=-E2X-5E4Y checked to q^7, mod-5 form for 2501 D.",
+  "falsification": "11/12 perturbations fail as required; '5|D=>10|c' passes only because all c(D) are even (invalid control, not evidence).",
+  "proof_attempt": "(a) proved by hand: L^4 X = X mod 5 from L X = -E2 X mod 5, theta E2=(E2^2-E4)/12, E4=1 mod 5 (g_4=1 over F_5[E2]); depends on the fitted-then-standard heat identity and Ramanujan's identity, not re-proved. (b)-(d): obstacle, needs 3-adic/2-adic refinement (X=Y mod 3 follows).",
+  "literature": "Richter 2009 (Proc AMS 137); Dewar-Richter arXiv:0910.0787 (b=0 criterion L^{p-1}phi=phi mod p); OEIS A212301/A169717 are the A_n, not c(D); OEIS term search of c(D) not possible with available tool, absence NOT established. Not a novelty claim; (a) is an instance of known theory.",
+  "lean_plan": "formal PowerSeries over LaurentPolynomial Int; Mathlib lacks Jacobi forms and Ramanujan derivative identities; (a) about 2-4 weeks; F=1; no repo Lean file added.",
+  "doc": "deep/H14.md",
+  "verdict": "keep; (a) hand-proved modulo standard facts; (b)-(d) finite evidence only; likely known to experts"
+ },
+ "review_correction": "ADVERSARIAL REVIEW 2026-11-30: N corrected 1 -> 0 and round-2 score 6 -> 5: deep/H14.md itself says (a) is 'a short corollary' of the Dewar-Richter criterion plus the Eichler-Zagier heat relation, which is rubric N=0 (corollary of known results). (b)-(d) remain finite evidence (D < 12000), unproved. V=1 means only 'not found in the sources searched' (OEIS term search not available; no source read in full), NOT novelty. The heat identity was fitted to q^7 and is not proved here (Lean hypothesis hheat)."
+}

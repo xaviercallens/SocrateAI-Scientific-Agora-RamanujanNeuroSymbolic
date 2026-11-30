@@ -1,0 +1,15 @@
+{
+ "id": "H16",
+ "status": "known",
+ "score": 4,
+ "evidence": "gcd_n(a_k(n)-sigma_{k-1}(n)) equals numerator of |B_k/2k| for k=12,16,18,20,22,26, n<1600 (gcd over all n, including n divisible by the prime). The gcd already equals the numerator at n=3 (so equality over all n follows rigorously from the classical divisibility theorem plus the exact values at n<=3). Also with primes n only; control 2a-sigma and sigma_{k-3} give gcd 1 (6/6 each). Sub-scores E3 N0 V0 F1.",
+ "controls": "sigma_{k-3} and 2a_k-sigma_{k-1}: gcd 1 in all 6 weights",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": [
+   "web search: Swinnerton-Dyer congruences tau exceptional primes Eisenstein numerator B_k/2k weights 16..26"
+  ],
+  "result": "Known: Swinnerton-Dyer 1973 (LNM 350); table 691,3617,43867,283*617,131*593,657931 confirmed in a 2021 paper citing Swinnerton-Dyer. Congruence is stated for n coprime to l in sources; our data show all n."
+ },
+ "lean_plan": "Finite: decide/norm_num for gcd(a(2)-sigma(2),a(3)-sigma(3)) = numerator (upper bound on modulus). General congruence needs modular forms of level 1 beyond Mathlib basics (F=1); not scheduled."
+}

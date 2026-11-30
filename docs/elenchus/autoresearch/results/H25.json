@@ -1,0 +1,20 @@
+{
+ "id": "H25",
+ "status": "known",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "evidence": "Exact equality of full polynomials for 34 values of M, two independent computations, 5/5 controls refuted.",
+ "controls": "5/5 refuted.",
+ "novelty_search": "Web search 2026-11-30 (Schur polynomial version RR): Andrews' polynomial identity and Schur's e_n=sum q^{r^2}[n-r-1,r] appear; the combinatorial reading is textbook. Known.",
+ "lean_plan": "def of GapPartitions M as Finset of strictly decreasing lists with gaps>=2; bijection with Durfee-type decomposition (k parts, subtract staircase 2(k-i)+... ), then count = q-binomial by gb_pas2. Needs a Gaussian binomial = partitions in a box lemma (not in Mathlib?).",
+ "scripts": [
+  "experiments/h25.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30"
+}

@@ -1,0 +1,22 @@
+id	iter	change	metric	kept|discarded
+H48	1	first run; independent check I wrote (tau = sigma_11 mod 2 for ALL n) was wrong for even n (tau(2) even, sigma_11(2) odd)	claim ok, own check failed	discarded
+H48	2	fix check: odd n only, plus Hecke table; 4 controls	ok, 0 claim counterexamples, controls 4/4	kept
+H48	final	status known, score 5, novelty search done	Exact for n<12000: tau(n) odd for exactly the 55 odd squares below 12000, no other n. Independent: Hecke table	kept
+H49	1	first run: controls listed with Landau test on unbalanced products gave 'true' vacuously (floor criterion only valid for balanced products)	controls 3/3 not failing in the Landau column	discarded
+H49	2	replace by balanced control (n!(5n)!)/((2n)!)^3 and flag unbalanced ones	controls 3/3 fail, main ok	kept
+H49	final	status known, score 6, novelty search done	Both methods agree for n<=400: no failure for the three ratios; Landau criterion true for all three. Controls 	kept
+H50	1	first run with threshold 1.4N and N up to 160	ok, but N>=90 exceeds the zeta(3) enclosure (digits reported 1e9)	discarded
+H50	2	threshold 3N, N <= 85 so all digit counts are inside the enclosure	ok; controls 4/4 fail	kept
+H50	final	status known, score 5, novelty search done	Digits of agreement 17, 32, 63, 124, 246, 262 at N=5,10,20,40,80,85 (about 3.07 digits per term), all >= 3N.	kept
+H51	1	first run with controls counted as failing if digits < 20	1 of 5 controls (C 545140135, 21 digits) not counted as failing	discarded
+H51	2	threshold changed to the claimed bound itself (8*20-1, 14*10-2): a control fails iff it breaks the claim	5/5 controls fail; main ok	kept
+H51	final	status known, score 5, novelty search done	Ramanujan: 7, 15, 39, 79, 159, 319, 359 digits at N=1,2,5,10,20,40,45. Chudnovsky: 13, 27, 70, 141, 283, 396 a	kept
+H52	1	single run, all three parts and 5 controls	ok in 3 s	kept
+H52	final	status known, score 5, novelty search done	k=3: 1729 with pairs (1,12),(9,10); 150 two-way numbers below 1e7. k=4: 635318657 with (59,158),(133,134); 3 b	kept
+H53	1	single run	false confirmed, valuation table matches literature	kept
+H53	final	status false, score 4, novelty search done	FALSE as stated: first counterexamples n=3,5,7,11,13,15; 2819 of 6000 odd n<12000 violate it. tau(3)-sigma_11(	kept
+H54	1	single design; first version used 400-bit intervals	57 undecided rows at n large (|M| ~ 1e283 exceeds 400 bits); first failing n unaffected	discarded
+H54	2	1500-bit intervals; add next-pole slope check and 1-percent residue control	0 undecided; false confirmed; slope matches theory	kept
+H54	final	status false, score 5, novelty search done	FALSE. E4: the claim holds only at n=1 (|c-M| = 0.2512), fails from n=2 (|c-M| = 1.47) and the absolute error 	kept
+H55	1	single run	ok; 5/5 controls non-zero	kept
+H55	final	status known, score 6, novelty search done	Both identities expand to 0 over Z[a,b]; 0 failures on 3721 grid points; 5/5 controls non-zero. Because it is 	kept

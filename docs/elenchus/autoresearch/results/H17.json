@@ -1,0 +1,15 @@
+{
+ "id": "H17",
+ "status": "known",
+ "score": 4,
+ "evidence": "Core claims (signs and ratio to exp(2pi)/-exp(pi sqrt3) within 1e-9, certified, 30<=n<700 for k=4,6,8,10,14) hold. Iteration: the 'generalisation' example E_12 (sign pattern -,-,+,+) was a finite coincidence: with exact integer recurrence to n<1400 the pattern deviates first at n=164 (then every even n up to 182 at least). mpmath 60-digit root of E_12 on the arc |tau|=1: theta=1.31673705403804347386..., Re tau=cos(theta)=0.25133499..., not 1/4 (drift explains the break); E_4,E_8,E_10 zero found at rho (cos=1/2). New exact data for k>=16 (n<600): k=18,22,26 (zero at i, k=2 mod 4) all positive; k=16,20,24 irregular (no period <=12). So the k=2 mod 4 claim extends to 600 terms; the rationality 'iff' remains untested (period-4 example refuted as evidence). Sub-scores E3 N0 V0 F1.",
+ "controls": "5/5 original controls ok; E_12 period-4 pattern is NOT persistent (counterexample of the generalisation's example, n=164)",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": [
+   "web search: coefficients of 1/E_4 sign alternating asymptotic Hardy Ramanujan Berndt Bialek Yee Bringmann Kane"
+  ],
+  "result": "Known: sign alternation of 1/E_4 (Ramanujan, 1913 letter, AKN97 per Heim-Neuhauser), asymptotic ~ (-1)^n 3/E_6(rho) e^{pi n sqrt3}; Heim-Neuhauser, arXiv:2101.07309, treat all reciprocals of Eisenstein series. The Bringmann-Kane reference cited in H17.md was not confirmed by this search (unverified)."
+ },
+ "lean_plan": "Finite sign check by decide to small n only; the all-n sign statement needs circle-method error bounds (F=1). Not scheduled."
+}

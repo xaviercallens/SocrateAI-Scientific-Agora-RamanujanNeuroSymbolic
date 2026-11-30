@@ -1,0 +1,24 @@
+H15	0	baseline run of h15.py (ledger rows)	11/53 mock_theta rows periodic; controls 7/7	kept
+H15	1	restrict to 13 defining mock series built from sums (100 terms, M<=24)	0/13 periodic; controls 6/6	kept
+H15	2	add E4,E6 as non-eta modular controls	non-periodic: test one-directional	kept
+H15	3	close: classify 11 periodic rows as RHS-product relations	explained; status false	kept
+H16	0	baseline N=400	6/6 equal, controls 6/6	kept
+H16	1	N=1600	6/6 equal; gcd reaches numerator at n=3	kept
+H16	2	primes-only gcd and 2a-sigma control	equal; control gcd 1	kept
+H17	0	baseline n<700	all sign+ratio claims hold; controls 5/5	kept
+H17	1	mpmath zero of E_k on arc, E12 exact to n<1400	E12 period-4 breaks at n=164; Re tau=0.25133	kept
+H17	2	exact signs k=16..26 n<600	k=2mod4 all positive; k=0mod4 irregular	kept
+H18	0	baseline k=4 to 1e6, k=3 to 1e5	(i)-(iv) true, (v) false	kept
+H18	1	numpy BFS to 1e7, list violators of (v)	violators 1008,1248; max S17 13792 unchanged	kept
+H18	2	explain violators: 16*63,16*78 (g4(16m)<=g4(m))	corrected statement matches DHL/A046049	kept
+H19	0	baseline box A30 B150 lam12	Zagier six; controls 6/6	kept
+H19	1	widen A60 B400 lam30, lam<=0	only Zagier six + degenerate; lam<=0 none	kept
+H19	2	degenerate (2,1,lam) scan to 800	integral iff lam=m^2+m+1	kept
+H19	3	cubic Apery-type family a,b<=60 |c|<=1000	6 non-degenerate sporadic primitives = known cubic list	kept
+H20	0	baseline	95 hits; 1 perturbed survivor	kept
+H20	1	rank test rational-ratio minimal solution deg<=2	85/95 explained	kept
+H20	2	degree<=6 on unexplained 10	9 more explained, survivor not	kept
+H20	3	degree 7..12 on survivor	explained at deg 7; all 95 explained	kept
+H21	0	baseline l<=31, b<=35	no survivor; controls 2/2	kept
+H21	1	primes to 61, b<=2l	no survivor; all fail at n<=4	kept
+H21	2	l=23 shape and 29 control	23 holds, 29 fails	kept

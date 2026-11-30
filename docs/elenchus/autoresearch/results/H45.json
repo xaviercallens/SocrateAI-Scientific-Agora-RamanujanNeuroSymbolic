@@ -1,0 +1,81 @@
+{
+ "id": "H45",
+ "status": "keep",
+ "score": 9,
+ "subscores": {
+  "E": 3,
+  "N": 1,
+  "V": 2,
+  "F": 3
+ },
+ "evidence": "Round 2: exact to n<=12000 (algorithm A), proof identities D1,D2 reproduce F1-F0 and F2-F1 exactly to 12000 (algorithm B), brute-force multiset count n<=60 (C). PROVED by hand and in Lean (H45.lean): a0<=a1<=a2, a1>=1, a2>=1, for all n. The equality sets and the zeros of a0 follow from a hand numerical-semigroup argument (not in Lean). The result is a three-line corollary of the definitions, so mathematically trivial.",
+ "controls": {
+  "total": 7,
+  "refuted_as_intended": 7,
+  "note": "7 refuted of 7"
+ },
+ "novelty_search": "Round 2 (2026-11-30): three WebSearch queries (general, identity form, arXiv-restricted) plus OEIS search page (A053275 F0, A053276 F1, A053277 F2, no comment on ordering). No source stating a0<=a1<=a2 found in snippets; Andrews 1986 and Hickerson 1988 full texts were not read. Treat as 'not found, probably folklore', not a novelty claim.",
+ "lean_plan": "DONE in dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean: ordering, a1_pos, a2_pos for all m (PowerSeries over Q, explicit P k = sum q^(kj)); axioms propext, Classical.choice, Quot.sound only. NOT in Lean: exact equality sets {0,1,3,5,7,11}, {0,1,3,4,7,9,13} and zeros {2,6} of a0 (hand proof in deep/H45.md).",
+ "run": {
+  "id": "H45",
+  "ok": true,
+  "range": "n<=6000 (probe n<=2500, fresh 3500)",
+  "cases": 18003,
+  "controls_failed": 7,
+  "controls_total": 7,
+  "seconds": 12.6,
+  "detail": {
+   "order_violations_a0>a1": [],
+   "order_violations_a1>a2": [],
+   "equal_a0_a1": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    11
+   ],
+   "equal_a1_a2": [
+    0,
+    1,
+    3,
+    4,
+    7,
+    9,
+    13
+   ],
+   "nonpositive_n": [
+    [
+     2,
+     6
+    ],
+    [],
+    []
+   ],
+   "independent_method_agrees_n<=450": true,
+   "control_counts": {
+    "reversed_a0>=a1": 5995,
+    "strict_a0<a1_all_n": 6,
+    "strict_a1<a2_all_n": 7,
+    "a1(n)<=a2(n-1)": 2,
+    "a0>0_all_n": 2,
+    "a1(n)<=a0(n+1)": 5995,
+    "a2(n)<=a0(n)+7": 5976
+   }
+  }
+ },
+ "iterations": 1,
+ "round": "3 (log_round3_C.tsv)",
+ "round2": {
+  "script": "experiments/h45_deep.py",
+  "N": 12000,
+  "seconds": 185.9,
+  "identity_D1_holds": true,
+  "identity_D2_holds": true,
+  "brute_force_n<=60": true,
+  "perturbations_refuted": 6,
+  "perturbations_total": 6,
+  "proof": "T1(n)=(1+q^n)T0(n) for n>=1; T1(n+1)=q^(n+1)T2(n); (1-q^(n+1))T2(n)=q^(n(n+1))/(q^(n+2);q)_n",
+  "verdict": "PROVED (elementary), known-status unconfirmed, trivial"
+ }
+}

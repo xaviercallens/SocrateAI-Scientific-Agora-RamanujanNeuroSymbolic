@@ -1,0 +1,17 @@
+{
+ "id": "H34",
+ "status": "known",
+ "score": 4,
+ "score_breakdown": "E2 N1 V0 F1",
+ "evidence": "Run 1: n<40000, A<=300, 406350 progressions; run 2: n<80000, A<=700, 2208150 progressions (21 s). Found 9870 (l=5), 5050 (7), 2016 (11) zero progressions, exactly the predicted ones (l|A, 24B=1 mod l); none for 2,3,13,17,19,23. 6/6 controls. Note: for l=13 Atkin's congruence needs A=11^3*13=17303, outside the scanned A; for A not a multiple of l an AP cannot be a subprogression of the Ramanujan class unless l|A, consistent.",
+ "controls": "6/6 ok",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "note": "Web search (WebSearch, 2026-11-30): 'Ahlgren Boylan arithmetic properties of the partition function Ramanujan congruences only 5 7 11' and 'Radu proof of Subbarao's conjecture partition function parity arithmetic progression'. Result: Ahlgren-Boylan (A=l), Ahlgren-Beckwith-Raum (arXiv 2006.07645, modulus lQ^r), Radu (parity). Known."
+ },
+ "lean_plan": "Only finite checks (decide on p mod l for a range) are realistic; the general statement is research-level (Ahlgren-Boylan). F1.",
+ "scripts": [
+  "experiments/h34.py"
+ ],
+ "round": 3
+}

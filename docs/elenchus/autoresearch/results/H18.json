@@ -1,0 +1,16 @@
+{
+ "id": "H18",
+ "status": "false",
+ "score": 4,
+ "evidence": "Parts (i)-(iv) known and reproduced; max g4=19 and S19={79,...,559} and max S17=13792 re-verified to n<=10^7 (numpy layer BFS, exact ints). Part (v) FALSE: n with g4>=18 and n not 14,15 mod 16 are exactly 1008 and 1248 (both = 0 mod 16, = 16*63 and 16*78; g4(16m)<=g4(m)). Full g4>=18 set (31 elements, n<=10^7): residues 14:7, 15:22, 0:2; g4>=17 residues {0:21,13:7,14:22,15:46}. Corrected statement (new, counted): S18 = {n=14,15 mod 16 in the list} union {1008,1248}. Sub-scores E3 N0 V0 F1.",
+ "controls": "5/5 perturbed statements fail (as in h18.py)",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": [
+   "web search: numbers requiring 18 fourth powers 1008 1248 Deshouillers Hennecart Landreau",
+   "OEIS A046049 page via search result"
+  ],
+  "result": "Known: OEIS A046049 lists 18-biquadrate numbers incl. 1008 and 1248; Deshouillers-Hennecart-Landreau (2000): 31 numbers not B17, largest 1248, 7 not B18, 13792 largest needing 17. So the corrected list is in the literature; (v) is simply false."
+ },
+ "lean_plan": "decide/norm_num on finite ranges (n<=14000 for g4 values), labelled finite check only; general g4<=16 for n>13792 is a published deep theorem, not feasible."
+}

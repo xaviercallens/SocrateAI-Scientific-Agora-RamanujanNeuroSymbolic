@@ -1,0 +1,20 @@
+{
+ "id": "H55",
+ "status": "known",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 3
+ },
+ "evidence": "Both identities expand to 0 over Z[a,b]; 0 failures on 3721 grid points; 5/5 controls non-zero. Because it is a symbolic expansion, this is a proof of a polynomial identity, not a finite check of a statement over N.",
+ "controls": "5/5 perturbed identities are non-zero.",
+ "novelty_search": "Web search (standard), 2026-11-30, mathematics queries only; OEIS text search by initial terms where stated; no source opened beyond result summaries. Absence of a hit is not novelty. Query: the Ramanujan identity written out. Found as eq. (1.4) in arXiv 2309.00427, MathWorld Ramanujan's sum identity, Hirschhorn's papers. KNOWN.",
+ "lean_plan": "Compiled in a scratch copy (not in repo, scratchpad r3d/h55.lean, 2026-11-30): theorem ramanujan_cubic (a b : Z) : ... := by ring and theorem euler_two_cubes (a b : Z) : ... := by ring; #print axioms: propext, Quot.sound only. No sorry, no native_decide. These are real statements (non-vacuous: polynomial identities in two free variables). Not yet moved into the repo file tree.",
+ "scripts": [
+  "experiments/h55.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30"
+}

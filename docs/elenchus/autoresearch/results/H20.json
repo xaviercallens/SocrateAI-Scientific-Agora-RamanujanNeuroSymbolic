@@ -1,0 +1,15 @@
+{
+ "id": "H20",
+ "status": "false",
+ "score": 4,
+ "evidence": "Second clause false as stated: perturbing the hit (b=n+1, a=-n) to a=-(n+7) gives another detected rational limit -7637/204 (convergent n=160 within 1e-270 of it). That is a genuine member, not an accident. Iteration: mechanism test on all 95 rational/sqrt hits: exact rank test for a rational-function ratio y_n/y_{n-1} (y_n=p_n-L q_n, 80+ exact equations vs <=16 unknowns): 85 of 95 explained at degree<=2; 8 more at degree 4 (linear-a family d2=0 and (1,4,3,4,0)); (2,2,2,2,0) is trivial (all convergents equal 2, y_n=0); the survivor (1,1,0,1,7) needs degree 7 (rank test positive at 7..12). So all 95 hits carry a hypergeometric-type (rational-ratio) minimal solution, no unexplained limit in the box. Sub-scores E3 N0 V0 F1.",
+ "controls": "1/100 perturbed-hit control failed (explained above); sqrt(m)+1e-9 false positives 0/5",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": [
+   "web search: Ramanujan Machine conjectures polynomial continued fractions rational limits proofs hypergeometric explanation"
+  ],
+  "result": "Known: Raayoni et al. 2021; Yamamoto arXiv:2403.09729 proves 38 conjectures via second-order difference equations (differential equation / Petkovsek), Dougherty-Bliss-Zeilberger automated proofs. Note Ramanujan Machine conjectures have deg b = 2 deg a; our box with deg a<=2, deg b=1 is mostly outside that shape."
+ },
+ "lean_plan": null
+}

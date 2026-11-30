@@ -1,0 +1,20 @@
+{
+ "id": "H28",
+ "status": "discard",
+ "score": 4,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 1,
+  "F": 1
+ },
+ "evidence": "No violation for 1<=n<7000 (r2 has only 7 plateaus there), but 3 of 6 controls are also monotone for n>=30 (3,4 mod 7; 2,3 mod 6; 2,3 mod 7), so the property is generic, not tied to RR; 3 controls (2,5 mod 7; 4,5 mod 9; 3,5 mod 8) have late decreases. Finite check.",
+ "controls": "3/6 refuted; others pass, so N=0.",
+ "novelty_search": "Web 2026-11-30: no source found stating monotonicity for r2; found only p_k(n) monotonicity (Bessenrodt-Pak style). Not a claim of novelty.",
+ "lean_plan": "Hard: needs an injection between partition sets or asymptotics; not feasible short-term (F=1).",
+ "scripts": [
+  "experiments/h28.py"
+ ],
+ "round": 3,
+ "date": "2026-11-30"
+}

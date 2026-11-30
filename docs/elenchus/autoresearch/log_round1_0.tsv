@@ -1,0 +1,28 @@
+id	iter	change	metric	kept|discarded
+H01	1	extend range to N=70000 (5^5,7^5,11^3)	36154 cases, 0 fail	kept
+H01	2	sharpness: min valuation = claim	13/13 sharp	kept
+H01	3	independent recurrence sigma-based to n<4000	agrees	kept
+H01	4	adversarial l=13..23	4/4 fail as expected	kept
+H02	1	extend RR/GG to q^1999, AG3 to q^1499	all true	kept
+H02	2	add AG k=4 (mod 9) and k=5 (mod 11)	9/9 + 5/5 true	kept
+H02	3	adversarial: wrong i' product, +1 perturbation	all fail	kept
+H03	1	extend zero scan to n<14000	zero sets unchanged	kept
+H03	2	sign function of n mod 5 for all nonzero coefficients	0 deviations to 14000	kept
+H03	3	|u_n| monotone per class n>=150	no violation, min|u|=649	kept
+H03	4	lit check	matches Andrews/Hirschhorn exceptions	kept
+H04	1	rerun original: 11/58 pairs have zeros >=150, max 371	FALSE	kept (as record)
+H04	2	rule: late zero iff b=+-a/2, scan m=5..29	fails out of sample (m=17..29: 83 off-rule pairs)	discarded
+H04	3	window 2500 largest zero per pair, m<=23	finite everywhere to 2500; max 23,60,226,371,825,1150,2036	kept
+H04	4	lit check	vanishing coefficient theory, not matching finiteness claim	kept
+H05	1	extend to n<16000	same zeros	kept
+H05	2	independent sum side G=A*H to q^1500	True	kept
+H05	3	sign/monotonic structure mod 8	constant signs, no decrease	kept
+H05	4	lit check	progression known; iff/zero at 4 unlocated	kept
+H06	1	extend to l<=47, k=jl-3, j<=4	4307 cases 0 fail	kept
+H06	2	test all other classes mod l; prediction 623	623 exactly	kept
+H06	3	check Jacobi eta^3 to q^3000, Frobenius binomials	True	kept
+H06	4	valuation >=2 occurrences	2/55, sporadic	kept
+H07	1	extend primes to 1.5e6 via mod 2^64 recurrence	28570 primes, 0 counterexamples	kept
+H07	2	sharpen to pbar(n)=8 sigma(n) mod 128 for all n=7 mod 8	187500 cases 0 fail; controls fail	kept
+H07	3	mechanism: a5=0 mod 4, a6 even, reduction identity	2500/2500	kept
+H07	4	lit check: Mahlburg/Cui-Gu mechanism known; statement not found	V=1	kept

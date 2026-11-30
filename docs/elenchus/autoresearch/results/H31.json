@@ -1,0 +1,17 @@
+{
+ "id": "H31",
+ "status": "known",
+ "score": 6,
+ "score_breakdown": "E3 N0 V0 F3",
+ "evidence": "l in {2,3,5,7,11,13}, n<900, two independent methods, 10800 cases, 0 failures; 12/12 perturbed controls (k=l+1, 2l+1) refuted. First control draft used k=l+2 which is 0 mod 2 for l=2 and was not refuted (my error), replaced.",
+ "controls": "12/12 refuted",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "note": "Not searched beyond recalling textbook Frobenius; V=0 because the claim is a one-line corollary of (a+b)^l=a^l+b^l mod l."
+ },
+ "lean_plan": "Theorem: for prime p, f in (ZMod p)[X] finite product prod_{m in range M}(1-X^m)^p = prod(1-X^(p m)) via Polynomial.expand and ZMod.expand_card; corollary on coefficients with Polynomial.coeff_expand. Days not needed: a few hours (F3).",
+ "scripts": [
+  "experiments/h31.py"
+ ],
+ "round": 3
+}

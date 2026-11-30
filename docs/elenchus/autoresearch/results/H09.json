@@ -1,0 +1,21 @@
+{
+ "id": "H09",
+ "status": "known",
+ "score": 3,
+ "subscores": {
+  "E": 2,
+  "N": 1,
+  "V": 0,
+  "F": 0
+ },
+ "evidence": "Sign laws verified exactly for n<12000 (pattern read off n<1500, fresh [1500,12000) incl. [6000,12000) new this round): rho (+,-,-) mod 3 zeros {2,4,8,11,20}; phi (+,+,-,-) mod 4 zeros {2,8,10,26}; chi period 6 with the same 21 listed zeros (no further zero up to 12000); nu (-1)^n never 0. Coefficients up to 29 digits. Extra calibration: f alternates in sign (n>=1000 range) with no zeros, psi >= 0 (not part of the claim). Finite verification only.",
+ "controls": "10/10 perturbed statements refuted (baseline run).",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": "web search 'sign pattern coefficients mock theta functions phi chi third order zeros'; hit: Ghosh Dastidar, Sign Laws and Mock Theta Functions, arXiv:2606.31606 (proves rho; states phi and chi laws as numerical conjectures, same phi zero set); arXiv:2606.27902; OEIS A053252 (chi), A053255 (rho)",
+  "result": "known as a published conjecture (phi, chi) / theorem (rho). Our contribution: verification to n<12000 and no further chi zeros; not claimed new."
+ },
+ "lean_plan": "Only finite sign checks by decide (n<=300); general statement needs circle-method asymptotics: F=0.",
+ "iterations": 2,
+ "round": "1 (log_round1_1.tsv)"
+}

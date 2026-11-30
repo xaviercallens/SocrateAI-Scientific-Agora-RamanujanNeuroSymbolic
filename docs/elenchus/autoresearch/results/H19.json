@@ -1,0 +1,15 @@
+{
+ "id": "H19",
+ "status": "known",
+ "score": 4,
+ "evidence": "Original box reproduced. Widened box A<=60, |B|<=400 (B!=0), 1<=lam<=30: 65 hits, all integral to u_150; non-degenerate primitive classes are exactly Zagier's six ((3,3,1)=(9,27,3)/3,(3,2,1)=(12,32,4)/4, plus (7,-8,2),(10,9,3),(11,-1,3),(17,72,6)); lam<=0 box: none. Degenerate A=2,B=1 family: integral to 150 iff lam=m^2+m+1 for lam in [-60,800] (28 values 1,3,7,...,757), with polynomial solutions u_n=sum_k C(m,k)C(m+k,k)C(n,k) (checked for m=1,2 by hand/recurrence). Cubic Apery-type family (n+1)^3u=(2n+1)(a n^2+a n+b)u_n-c n^3 u_{n-1}, a,b<=60, |c|<=1000: 76 hits to u_150; non-degenerate primitive: (3,1,-3),(3,1,1),(5,2,16),(7,3,81),(11,5,125),(17,5,1) (= the Almkvist-Zudilin/Zagier 'cubic' sporadic cases up to scaling; sign convention of c as coded), others in degenerate a^2=c families. Sub-scores E3 N0 V0 F1.",
+ "controls": "6/6 shifted-parameter controls break integrality",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": [
+   "web search: Zagier Integral solutions of Apery-like recurrence equations sporadic cases; Almkvist Zudilin cubic"
+  ],
+  "result": "Known: Zagier (4 hypergeometric, 4 Legendrian, 6 sporadic), Almkvist-Zudilin cubic analogue; Gorodetsky 2021 counts 15 sporadic Apery-like solutions in total. The exact labelling of (7,-8,2) and (11,5,-125) was not confirmed by search; the degenerate lam=m^2+m+1 observation was not searched in OEIS (likely a Legendre-type known family)."
+ },
+ "lean_plan": "Finite decide over the box only; completeness of Zagier's list is open in the literature, not a Lean target."
+}

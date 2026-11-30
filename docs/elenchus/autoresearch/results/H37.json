@@ -1,0 +1,17 @@
+{
+ "id": "H37",
+ "status": "known",
+ "score": 4,
+ "score_breakdown": "E3 N0 V0 F1",
+ "evidence": "n<6000, 0 mismatches for t4 and t2 and the parity law; 6/6 controls refuted.",
+ "controls": "6/6 refuted",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "note": "Textbook (Legendre; Berndt). Not searched online this round; V=0."
+ },
+ "lean_plan": "Parity corollary follows from t4=sigma(2n+1) which needs Jacobi four-square-type theory (absent from Mathlib); only the elementary parity of sigma is easy. F1.",
+ "scripts": [
+  "experiments/h37.py"
+ ],
+ "round": 3
+}

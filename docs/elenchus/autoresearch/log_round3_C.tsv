@@ -1,0 +1,9 @@
+id	iter	change	metric	status
+H40	3	final run of experiments/h40.py (n<=900, k<=48)	110823 cases, controls 5/5, 7.4 s	known score 6
+H41	2	final run of experiments/h41.py (k<=100,n<=1100; k<=600,n<=240)	229400 cases, controls 5/5, 29.8 s	known score 4
+H42	2	final run of experiments/h42.py (n<=5000, m<=72)	362442 cases, controls 7/7, 29.2 s	keep score 6
+H43	1	final run of experiments/h43.py (n<=900)	48 cases, controls 5/5, 0.1 s	false score 4
+H44	2	final run of experiments/h44.py (n<=320)	963 cases, controls 6/6, 1.6 s	known score 4
+H45	1	final run of experiments/h45.py (n<=6000 (probe n<=2500, fresh 3500))	18003 cases, controls 7/7, 12.6 s	keep score 6
+H46	1	final run of experiments/h46.py (n<=1200)	3603 cases, controls 15/15, 3.2 s	known score 6
+H47	2	final run of experiments/h47.py (k=2..60, m<=700)	41359 cases, controls 6/6, 13.4 s	known score 5

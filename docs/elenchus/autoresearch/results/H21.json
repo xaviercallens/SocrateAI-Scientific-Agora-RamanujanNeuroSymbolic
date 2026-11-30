@@ -1,0 +1,36 @@
+{
+ "id": "H21",
+ "status": "false",
+ "score": 5,
+ "evidence": "Hypothesis (a congruence tau(n)=n^a sigma_b(n) mod l for some l in 11..31) is false: no (a,b) survives n<1500. Iteration extended to all primes l in 11..61 (b in 0..2l, a in 0..l-1, 253..7503 pairs per prime, 41k pairs total): no survivor, and every pair already fails at some n<=4 (using tau(2)=-24, tau(3)=252, tau(4)=-1472), so the refutation is a 3-value kernel-checkable witness. Positive controls l=2,3,5,7,691 found; perturbed tau breaks l=7. The l=23 'other shape' verified: tau(n)=0 mod 23 for all n<1500 with n a quadratic non-residue mod 23; same shape at l=29 control fails. Sub-scores E3 N0 V0 F2.",
+ "controls": "2/2 original controls ok; shape control at 29 correctly fails",
+ "novelty_search": {
+  "date": "2026-11-30",
+  "sources": [
+   "web search: Swinnerton-Dyer exceptional primes tau 2,3,5,7,23,691"
+  ],
+  "result": "Known: exceptional primes of Delta are 2,3,5,7,23,691 (Swinnerton-Dyer; OEIS A262339 lists them). No novelty."
+ },
+ "lean_plan": "Statement: for each listed l, no (a,b) in range satisfies the congruence at n=1,2,3,4; proof by norm_num/decide from tau(1..4) given as explicit definitions via a Jacobi-cube q-expansion (ground values need a short computation of the q-series, T1 task).",
+ "round2": {
+  "date": "2026-11-30",
+  "status": "false (control confirmed); the refutation of every pair is now pair-free",
+  "score": 5,
+  "subscores": "E3 N0 V0 F2 (unchanged; rubric not altered)",
+  "computation": "tau computed by two independent exact algorithms (Jacobi cube; 756 tau = 65 s11 + 691 s5 - 691*252 sum s5 s5) to n<4000, identical, plus Hecke checks tau(p^2)=tau(p)^2-p^11. Scan of all pairs (a<l,b<2l) for the 21 primes 11..97: 0 survivors, longest agreeing prefix 3 (so every pair fails at n<=4). Positive controls 2,3,5,7,691 found; 6 perturbations (tau+[n=1 mod 7], index shift, sign flip, wrong modulus, 691 with b=9, 691 with tau+[n=2]) all break; l=23 shape tau(n)=0 for non-residue n verified to 4000 (1912 cases).",
+  "new_pair_free_refutation": "[Reviewer caveat: not claimed new; this is the standard Hecke-multiplicativity argument (tau(p^2)=tau(p)^2-p^11), recorded as a method, and 'new' here only means 'added in round 2 of this loop'.] If tau(n)=n^a sigma_b(n) mod odd prime l for all n, then for p!=l Hecke tau(p^2)=tau(p)^2-p^11 forces p^(2a+b)=p^11 and D_p=tau(p)^2-4p^11=(p^a-p^(a+b))^2 is a square mod l. One prime p with Legendre(D_p/l)=-1 refutes all (a,b). Scanned all 428 odd primes 5<=l<=3000 with p<4000: witnesses exist for every l except 5, 7, 691 (the reducible cases); max least witness p=29; l=11..31 have witnesses p=2,2,5,2,2,2,3. This is an exact finite computation, not a proof for l>3000.",
+  "hand_proof": "Necessary condition derived above is rigorous. Full theorem (no reducible mod-l Delta for l not in {2,3,5,7,691}, l>=11 here) is Swinnerton-Dyer 1973 / Serre; needs mod-l modular forms (Katz filtration, Eisenstein congruences), not reproduced. Obstacle for an elementary proof: infinitely many l; Chebotarev-type or filtration argument needed.",
+  "novelty_search": {
+   "date": "2026-11-30",
+   "sources": [
+    "web search: exceptional primes tau Swinnerton-Dyer Serre reducible",
+    "OEIS A262339 (2,3,5,7,23,691)",
+    "round 1 search"
+   ],
+   "result": "Known classically (Swinnerton-Dyer 1973, Serre; Ono Web of Modularity). The D_p squareness test is the standard reducibility criterion (Serre-Swinnerton-Dyer types); not claimed new. V=0."
+  },
+  "lean_plan_round2": "Verified in a scratch file (dualscale/lean, decide +kernel, no native_decide, axioms: propext only): tau defined by honest truncated product q*prod(1-q^n)^24 on Int lists, tauT 1..4 = 1,-24,252,-1472, and for l=11 and 13 the Prop forall a<l, forall b<2l, not(Cong at n=2,3,4) by decide +kernel (about 30 s each pair of l). Remaining: l=17..31 (same pattern), plus list-product vs PowerSeries bridge (optional). General all-l statement is NOT feasible (needs mod-l modular forms; F=1 for that). Effort: 1-2 hours for the finite files; weeks+ for general. Labelled finite check; not a proof of Swinnerton-Dyer.",
+  "verdict": "false/known control; kept as a method-honesty control; Lean: finite part only."
+ },
+ "review_correction": "ADVERSARIAL REVIEW 2026-11-30: Lean file proves the finite 3-value witness (n=2,3,4) for l in {11,13,17,19,23,29,31} and all a,b in N; tau is defined by a truncated product (stabilisation not proved in Lean, stated in the docstring). Known result (Swinnerton-Dyer); control only."
+}

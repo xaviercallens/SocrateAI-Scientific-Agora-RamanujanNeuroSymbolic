@@ -354,7 +354,7 @@ Une congruence appelle une explication de la forme « les $p(5n+4)$ partitions s
 
 Dans le carnet perdu, les pages 58 et 59 écrivent des coefficients de la série génératrice du crank ; Lean a vérifié un nombre fini de ces coefficients (`crank_at_one` : en $x = 1$, ce sont les $p(n)$, pour $n\le21$). Nous ne prétendons pas que Ramanujan connaissait la définition combinatoire.
 
-**Ce qui est établi / ce qui ne l'est pas.** **[Théorème]** les trois congruences (Ramanujan) et la répartition par le crank (Andrews et Garvan, 1988). **[Lean ✓]** seulement des énoncés finis sur les coefficients du crank (`crank_at_one`, `crank_logDeriv`). Aussi **[Lean ✓]**, en fini : $5\mid p(5n+4)$, $7\mid p(7n+5)$ et $11\mid p(11n+6)$ pour tout $n$ dont l'indice est au plus 250 (`ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250`), et un théorème *conditionnel* pour tout $n$, `ramanujan_mod5_of_euler_jacobi`, qui prend pour hypothèses la forme produit de la série des partitions et l'identité du cube de Jacobi (ni l'une ni l'autre n'est démontrée en Lean). La congruence pour tout $n$ sans hypothèse est démontrée à la main en annexe G.3, pas en Lean. Calculer 1000 valeurs ne prouve rien pour $n = 1001$.
+**Ce qui est établi / ce qui ne l'est pas.** **[Théorème]** les trois congruences (Ramanujan) et la répartition par le crank (Andrews et Garvan, 1988). **[Lean ✓]** seulement des énoncés finis sur les coefficients du crank (`crank_at_one`, `crank_logDeriv`). Aussi **[Lean ✓]**, en fini : $5\mid p(5n+4)$, $7\mid p(7n+5)$ et $11\mid p(11n+6)$ pour tout $n$ dont l'indice est au plus 250 (`ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250`). Pour tout $n$, et sans aucune hypothèse, **[Lean ✓]** : $5\mid p(5n+4)$ et $7\mid p(7n+5)$ (`ramanujan_mod5`, `ramanujan_mod7`, annexe J), appuyés sur l'identité du cube de Jacobi (`jacobi_cube`) et le produit d'Euler (`euler_partSeries_mul`). Un ancien théorème, `ramanujan_mod5_of_euler_jacobi`, supposait ces deux identités ; il est conservé comme historique. Modulo $11$ n'est **pas** démontré en Lean pour tout $n$, seulement jusqu'à l'indice 250. Les preuves à la main sont aux annexes G.3 et J. Calculer 1000 valeurs ne prouve rien pour $n = 1001$.
 
 ---
 
@@ -807,7 +807,8 @@ Le registre contient 1514 entrées : 812 vérifiées, 35 désaccords (26 jugés 
 | Nombre de partitions en parties $\equiv\pm1 \pmod 5$ comme somme sur $k$ de partitions de $N-k^2$ en parties $\le k$ | `coeff_RR1prod`, `card_mod5_eq_sum_card_le` | idem | [Lean ✓] (pas la forme « écarts $\ge 2$ ») |
 | Tables de restes de $p(n)$, pages 87–89 : les 506 cases lisibles de la transcription | `page87_cells`, `page88_cells`, `page89_cells`, `lostNotebook_partition_residues_card` | `Elenchus/LostNotebook/PartitionResidues.lean` | [Lean ✓] (fini ; ne dit rien du manuscrit lui-même) |
 | $5\mid p(5n+4)$, $7\mid p(7n+5)$, $11\mid p(11n+6)$ pour les indices jusqu'à 250 | `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250` | idem | [Lean ✓] (fini) |
-| $5\mid p(5n+4)$ pour tout $n$, *sous* les identités d'Euler et du cube de Jacobi | `ramanujan_mod5_of_euler_jacobi` (avec `frob5`, `five_dvd_of_pent_tri`) | `Elenchus/LostNotebook/PartitionMod5.lean` | [Lean ✓] (conditionnel : deux hypothèses non démontrées en Lean) |
+| $5\mid p(5n+4)$ et $7\mid p(7n+5)$ pour tout $n$, sans hypothèse | `ramanujan_mod5`, `ramanujan_mod7` (avec `jacobi_cube`, `euler_partSeries_mul`) | `Elenchus/Autoresearch/RamanujanCongruences.lean`, `JacobiCube.lean` | [Lean ✓] (annexe J) |
+| $5\mid p(5n+4)$ pour tout $n$, *sous* les identités d'Euler et du cube de Jacobi (ancien, dépassé) | `ramanujan_mod5_of_euler_jacobi` (avec `frob5`, `five_dvd_of_pent_tri`) | `Elenchus/LostNotebook/PartitionMod5.lean` | [Lean ✓] (conditionnel ; conservé comme historique) |
 
 Pour vérifier soi-même, depuis `dualscale/lean` : `lake build DualScale.Physics.RamanujanBridge`, puis `#print axioms` sur le théorème choisi. On doit lire seulement `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -829,7 +830,7 @@ Lisez la carte de gauche à droite. Compter des objets avec une variable $q$ don
 |---|---|---|---|
 | $\eta$ | 3.2, 5, 6, 8 | `ramanujan_delta_weight`, `ramanujan_delta_cEff`, `partition_cEff` (arithmétique sur les exposants, pas la modularité) | $1/\eta$ : états d'un boson ; $1/\eta^{24}$ : la corde bosonique ; $q^{1/24}$ : énergie de point zéro |
 | $\theta$ | 9, E.8, ann. F | `ono75_item7_nearest_integer_literal_false` (coefficients de $1/\theta$) ; aucun théorème sur la modularité de $\theta$ | $\sum q^{n^2}$ est la trace du noyau de la chaleur sur un cercle |
-| partitions | 4, 5.2, 7, E.4, ann. F | `cardy_c1_eq_hardy_ramanujan`, `crank_at_one`, `rrU_table`, `rogers_ramanujan_one`, `ramanujan_mod5_upto250`, `ramanujan_mod5_of_euler_jacobi` (conditionnel) | états d'un boson au niveau $n$ ; entropie |
+| partitions | 4, 5.2, 7, E.4, ann. F | `cardy_c1_eq_hardy_ramanujan`, `crank_at_one`, `rrU_table`, `rogers_ramanujan_one`, `ramanujan_mod5_upto250`, `ramanujan_mod5`, `ramanujan_mod7` (tout $n$, ann. J) | états d'un boson au niveau $n$ ; entropie |
 | $\zeta$ | 2, 3, 5.4, 9 | `zeta_neg_one`, `zeta_neg_three`, `ramanujan67_zeta_natural_sum_proof`, `ramanujan67_zeta_cube_sum_proof`, `hurwitz_half_neg_one`, `ono70_hasSum_zeta_eight`, `stefan_boltzmann_constant` | $\zeta(-3)$ : Casimir ; $\zeta(-1)$ : cordes ; $\zeta(4)$ : rayonnement thermique ; $\zeta(2)$ : le $\pi$ de Hardy–Ramanujan |
 | Bernoulli | 2, 3.2, ann. A, explication sur $\tau$ | aucun par son nom ; utilisés dans les preuves `ramanujan67_*` par la formule de Mathlib | les coefficients derrière les énergies du vide |
 | formes modulaires | 6, 8, 10 | `ramanujan_delta_weight` (comptabilité du poids seulement), `e6InvCoeff_twelve` (coefficients de $1/E_6$, pas la modularité) | invariance de la fonction de partition des cordes ; formule de Cardy ; modularité simulée des trous noirs |
@@ -858,7 +859,7 @@ Classés du plus accessible au plus ambitieux. Chacun est un vrai problème ouve
 
 1. **Démontrer la densité $3/\pi^2$** (`ono70_item2a_density`). Il faut la densité $6/\pi^2$ des entiers sans facteur carré et le fait que $\sum_{n \le N}\mu(n) = o(N)$, équivalent au théorème des nombres premiers.
 2. **Démontrer la série de Bauer** comme limite de sommes partielles.
-3. **Terminer $p(5n+4) \equiv 0 \pmod 5$ pour tout $n$** en Lean : assembler `hEuler` à partir des deux théorèmes de produits de Mathlib, et démontrer l'identité du cube de Jacobi (`hJacobi`), afin de supprimer les deux hypothèses de `ramanujan_mod5_of_euler_jacobi`. La preuve à la main est en annexe G.3.
+3. **Modulo $11$ pour tout $n$** en Lean. Les congruences modulo $5$ et $7$ sont maintenant démontrées pour tout $n$ (annexe J) ; modulo $11$ ne l'est pas : il n'existe que l'énoncé fini jusqu'à l'indice $250$. Le matériel à la main des annexes G.3 et J ne s'étend pas à $11$.
 4. **Rogers–Ramanujan, la forme combinatoire.** Démontrer en Lean que les partitions en parties d'écart au moins $2$ et les partitions en parties $\equiv\pm1 \pmod 5$ sont équipotentes, par la bijection de codage des écarts (l'étape manquante après `card_mod5_eq_sum_card_le`) ; puis l'énoncé analytique pour $|q|<1$.
 5. **Formaliser la borne supérieure de Hardy–Ramanujan** : $\ln p(n) \le \pi\sqrt{2n/3}$. Preuve élémentaire d'Erdős par la série génératrice.
 6. **Un vrai pont micro-macro.** Définir l'entropie microscopique $\ln p(n)$ et démontrer $\ln p(n) \sim \pi\sqrt{2n/3}$ : ce serait la formule de Cardy pour $c = 1$, démontrée et non plus définie.
@@ -1021,7 +1022,7 @@ Teste-la en $\mu=\nu=1$ : $1+1+16=18=2\cdot9$.
 
 **La clé.** Chaque case lisible de la transcription a été comparée à la valeur exacte de $p(n)$ ; Lean la vérifie.
 
-**Dedans.** **[Lean ✓]** `page87_cells`, `page88_cells`, `page89_cells`, `lostNotebook_partition_residues_card` : les 506 cases lisibles sont des résidus vrais. Aussi `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250` : les trois congruences jusqu'à l'indice 250. Pour tout $n$ : `ramanujan_mod5_of_euler_jacobi`, **conditionnel** à deux hypothèses (la forme produit de la série des partitions et l'identité du cube de Jacobi) non démontrées en Lean. La preuve inconditionnelle est classique et donnée à la main dans l'Annexe G.3.
+**Dedans.** **[Lean ✓]** `page87_cells`, `page88_cells`, `page89_cells`, `lostNotebook_partition_residues_card` : les 506 cases lisibles sont des résidus vrais. Aussi `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250` : les trois congruences jusqu'à l'indice 250. Pour tout $n$, sans hypothèse : `ramanujan_mod5` et `ramanujan_mod7` (annexe J) ; l'ancien théorème conditionnel `ramanujan_mod5_of_euler_jacobi` est conservé comme historique. Modulo $11$ reste fini (indice au plus 250). Preuves à la main : annexes G.3 et J.
 
 **Ce qui n'est pas dans le coffre.** La page 89 n'a que 27 cases lisibles sur 250 ; la colonne de la page 88 a d'abord été transcrite avec la table calculée sous les yeux. Lean vérifie que chaque résidu listé *est* le vrai, non que le manuscrit le *montre*.
 
@@ -1068,13 +1069,13 @@ Ce que cela signifie pour la physique (énoncé à son vrai niveau ; c'est **[Ph
 | Second lecteur (1514 lignes) | 1413 d'accord, 68 corrigées, 23 ajoutées, 10 contestées |
 | Par type d'énoncé ($q$-séries) | 497 vérifiées, 20 désaccords, 102 non vérifiées |
 | Suites comparées à l'OEIS | 29 correspondances sur 76 recherches |
-| Lean | crank jusqu'à $n=21$ ; les 200 cases de $u_n,v_n$ ; $1/E_6$ jusqu'à $n=12$ ; $79$ et $78$ ; 506 résidus ; Rogers–Ramanujan (séries formelles) |
+| Lean | crank jusqu'à $n=21$ ; les 200 cases de $u_n,v_n$ ; $1/E_6$ jusqu'à $n=12$ ; $79$ et $78$ ; 506 résidus ; Rogers–Ramanujan (séries formelles) ; $5\mid p(5n+4)$ et $7\mid p(7n+5)$ pour tout $n$ (annexe J) |
 
 **Ce que nous n'avons pas trouvé.**
 
 - Un lecteur humain de nos transcriptions : aucun.
 - Une identité du carnet perdu démontrée en Lean sous sa forme complète, telle qu'écrite sur sa page.
-- La congruence $p(5n+4)\equiv0\pmod5$ de façon inconditionnelle en Lean ; les congruences modulo 7 et 11 pour tout $n$.
+- La congruence modulo 11 pour tout $n$ en Lean. (Modulo 5 et modulo 7 pour tout $n$ sont maintenant démontrés en Lean, sans hypothèse : annexe J.)
 - Les tables des pages 65 à 68, 72, 73, 83, 84 et 86 : entiers avec multiplicités, griffonnages. Probablement du brouillon sur le crank, non testé.
 - Une relation d'ordre sept dans les pages 1 à 88 : si la série inachevée de la page 19 allait vers les fonctions d'ordre sept de la lettre, comme la page 20 va vers l'ordre cinq, les pages ne le montrent pas.
 - Une preuve que les 667 lignes non vérifiées sont justes ou fausses.
@@ -1336,7 +1337,9 @@ Les étiquettes habituelles ([Lean ✓], [Théorème], [Calculé], ...) gardent 
 
 *Fausse alerte.* Une preuve d'un énoncé subtilement plus facile : une mauvaise borne sur $k$, ou « parts $\ge 1$ » là où la seconde identité demande « parts $\ge 2$ ». Testez l'énoncé Lean sur $N=10$ avant de lui faire confiance.
 
-#### Barreau 2 — $p(5n+4)\equiv 0 \pmod 5$ pour tout $n$, sans hypothèse · [Ouvert] pour Lean · niveau : licence à master
+#### Barreau 2 — $p(5n+4)\equiv 0 \pmod 5$ pour tout $n$, sans hypothèse · [Lean ✓] (fait, annexe J) · niveau : licence à master
+
+*Statut.* **Fait** (annexe de cette édition) : `ramanujan_mod5` démontre $5\mid p(5n+4)$ pour tout $n$ sans hypothèse, avec `jacobi_cube` et `euler_partSeries_mul` ; voir l'annexe J. Le texte ci-dessous est conservé tel qu'il était écrit avant la preuve.
 
 *La question.* Supprimer les deux hypothèses de `ramanujan_mod5_of_euler_jacobi` : la forme produit de la série génératrice, et l'identité du cube de Jacobi $(q)_\infty^3=\sum_{k\ge0}(-1)^k(2k+1)q^{k(k+1)/2}$.
 
@@ -1346,7 +1349,9 @@ Les étiquettes habituelles ([Lean ✓], [Théorème], [Calculé], ...) gardent 
 
 *Fausse alerte.* Redémontrer l'énoncé fini avec une borne plus grande. `ramanujan_mod5_upto250` est déjà un énoncé fini, et une borne plus grande n'ajoute rien mathématiquement : elle ralentit seulement le noyau. Un contrôle [Calculé] jusqu'à n'importe quelle borne est un indice, jamais le théorème.
 
-#### Barreau 3 — Modulo 7 et modulo 11, pour tout $n$ · [Ouvert] pour Lean · niveau : master
+#### Barreau 3 — Modulo 7 et modulo 11, pour tout $n$ · [Ouvert] pour Lean (modulo 11 seulement ; modulo 7 fait) · niveau : master
+
+*Statut.* Modulo $7$ est **fait** (`ramanujan_mod7`, annexe J.4). Modulo $11$ reste ouvert en Lean au-delà de l'indice $250$. Le texte ci-dessous est conservé tel qu'écrit avant la preuve.
 
 *La question.* Démontrer $7\mid p(7n+5)$ et $11\mid p(11n+6)$ pour tout $n$.
 
@@ -1434,8 +1439,8 @@ Voici un petit programme, sans autre prérequis que la patience.
 | Barreau | Direction | Étiquette | Niveau |
 |---|---|---|---|
 | 1 | Bijection « différences $\ge2$ », en Lean | [Ouvert] | master |
-| 2 | $p(5n+4)\equiv0$ mod 5, inconditionnel, en Lean | [Ouvert] | licence–master |
-| 3 | Mod 7 et mod 11, tout $n$ | [Ouvert] | master |
+| 2 | $p(5n+4)\equiv0$ mod 5, inconditionnel, en Lean (fait, ann. J) | [Lean ✓] | licence–master |
+| 3 | Mod 7 (fait, ann. J) et mod 11, tout $n$ | [Ouvert] pour 11 | master |
 | 4 | Neuf désaccords non tranchés, pages non lues | [Ouvert] | licence–recherche |
 | 5 | Thêta simulées d'ordre 5 et 7, modularité simulée | [Plausible] | master–recherche |
 | 6 | Moonshine, trous noirs quantiques, formules exactes | [Spéculation] | recherche |
@@ -1851,7 +1856,8 @@ Chacun de ces résultats est un théorème de ce dépôt. L'étiquette porte sur
 | Nombre de partitions en parties $\equiv\pm1 \pmod 5$ comme somme sur $k$ de partitions de $N-k^2$ en parties $\le k$ | `coeff_RR1prod`, `card_mod5_eq_sum_card_le` | idem | [Lean ✓] (pas la forme « écarts $\ge 2$ ») |
 | Tables de restes de $p(n)$, pages 87–89 : les 506 cases lisibles de la transcription | `page87_cells`, `page88_cells`, `page89_cells`, `lostNotebook_partition_residues_card` | `Elenchus/LostNotebook/PartitionResidues.lean` | [Lean ✓] (fini ; ne dit rien du manuscrit lui-même) |
 | $5\mid p(5n+4)$, $7\mid p(7n+5)$, $11\mid p(11n+6)$ pour les indices jusqu'à 250 | `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250`, `ramanujan_mod11_upto250` | idem | [Lean ✓] (fini) |
-| $5\mid p(5n+4)$ pour tout $n$, *sous* les identités d'Euler et du cube de Jacobi | `ramanujan_mod5_of_euler_jacobi` (avec `frob5`, `five_dvd_of_pent_tri`) | `Elenchus/LostNotebook/PartitionMod5.lean` | [Lean ✓] (conditionnel : deux hypothèses non démontrées en Lean) |
+| $5\mid p(5n+4)$ et $7\mid p(7n+5)$ pour tout $n$, sans hypothèse | `ramanujan_mod5`, `ramanujan_mod7` (avec `jacobi_cube`, `euler_partSeries_mul`) | `Elenchus/Autoresearch/RamanujanCongruences.lean`, `JacobiCube.lean` | [Lean ✓] (annexe J) |
+| $5\mid p(5n+4)$ pour tout $n$, *sous* les identités d'Euler et du cube de Jacobi (ancien, dépassé) | `ramanujan_mod5_of_euler_jacobi` (avec `frob5`, `five_dvd_of_pent_tri`) | `Elenchus/LostNotebook/PartitionMod5.lean` | [Lean ✓] (conditionnel ; conservé comme historique) |
 
 Pour vérifier : depuis `dualscale/lean`, `lake env lean DualScale/Elenchus/LostNotebook/<fichier>.lean`, puis `#print axioms` sur un théorème. On ne doit lire que `propext`, `Classical.choice`, `Quot.sound`. Les évaluations par le noyau sont longues (des minutes) pour les plus grands tableaux.
 
@@ -1865,7 +1871,7 @@ Pour vérifier : depuis `dualscale/lean`, `lake env lean DualScale/Elenchus/Lost
 
 - Toute identité du Carnet perdu **en entier**, telle qu'écrite sur sa page. Seuls des énoncés finis (60 coefficients, $n \le 21$, $n \le 100$, cases de restes) et des cas particuliers sont en Lean. Les identités de Rogers–Ramanujan, qui ne sont pas propres au carnet, sont maintenant démontrées en Lean comme séries formelles (annexe G.4) ; l'égalité de la fraction continue de la page avec le produit dont les coefficients sont tabulés ne l'est pas, ni la forme analytique, ni la forme combinatoire à écarts au moins égaux à 2.
 - La page 75, point (2), pour tout $x$ ; les points (3), (4), (6) de la même page sont énoncés comme candidats, non démontrés.
-- La congruence $p(5n+4) \equiv 0 \pmod 5$ **pour tout $n$, sans hypothèse**. C'est le théorème de Ramanujan, avec une preuve classique (donnée à la main en annexe G.3). En Lean, il y a les énoncés finis jusqu'à l'indice $250$ (et de même pour $7n+5$ et $11n+6$) et un théorème conditionnel, `ramanujan_mod5_of_euler_jacobi`, dont les deux hypothèses (la forme produit de la série des partitions, l'identité du cube de Jacobi) ne sont pas démontrées en Lean.
+- La congruence $p(5n+4) \equiv 0 \pmod 5$ et $p(7n+5)\equiv0 \pmod 7$ pour tout $n$ étaient ouvertes en Lean quand cette annexe a été écrite (seulement des énoncés finis jusqu'à l'indice $250$ et le théorème conditionnel `ramanujan_mod5_of_euler_jacobi`). Elles sont maintenant démontrées sans hypothèse (`ramanujan_mod5`, `ramanujan_mod7`) : voir l'annexe J. **Modulo 11 pour tout $n$ n'est toujours pas démontré en Lean** ; seul existe l'énoncé fini jusqu'à l'indice $250$.
 - Les tables de restes des pages 87 à 89 au-delà des 506 cases lisibles de la transcription ; et la fidélité de la transcription elle-même, qu'aucun humain n'a vérifiée. Lean vérifie que chaque reste listé est le bon, pas que le manuscrit le montre.
 
 ### F.5 Pourquoi cela compte pour le fil du livre
@@ -2004,7 +2010,7 @@ Si $5 \mid N(j,k)$ alors $u^2 + 3v^2 \equiv 0 \pmod 5$ avec $u = 6j-1$, $v = 2k+
 
 **[Calculé]** Ces valeurs, et $5 \mid p(n)$ pour tout $n \equiv 4 \pmod 5$ jusqu'à $119$, ont été recalculées en entiers exacts à partir du produit $1/(q)_\infty$ et de la récurrence pentagonale $p(n) = p(n-1) + p(n-2) - p(n-5) - p(n-7) + \cdots$ (exercice G.5.3). Cet accord fini illustre le théorème ; le théorème, c'est ce que démontre le théorème 8.
 
-**Autres nombres premiers et le crank.** **[Théorème]** (cité) Ramanujan a aussi observé $p(7n+5) \equiv 0 \pmod 7$ (par exemple $p(5) = 7$, $p(12) = 77$) et $p(11n+6) \equiv 0 \pmod{11}$ ($p(6) = 11$, $p(17) = 297$) ; nous ne les démontrons pas ici, sauf que l'exercice G.5.2 demande le cas modulo $7$. En 1944, Freeman Dyson [Dyson1944] a défini le *rang* d'une partition (plus grande part moins nombre de parts) et conjecturé qu'il répartit les partitions de $5n+4$ et de $7n+5$ en classes de même taille modulo $5$ et $7$ ; ce fut démontré par Atkin et Swinnerton-Dyer [AtkinSwinnertonDyer1954]. Le rang ne fonctionne pas modulo $11$, et Dyson demandait une autre statistique, le *crank*, trouvé par Andrews et Garvan [AndrewsGarvan1988] (après le crank vectoriel de [Garvan1988]) : si une partition n'a aucune part égale à $1$, c'est sa plus grande part ; sinon c'est $\mu - \omega$, où $\omega$ est le nombre de $1$ et $\mu$ le nombre de parts supérieures à $\omega$. Il répartit les partitions de $5n+4$, $7n+5$, $11n+6$ en classes égales modulo $5$, $7$, $11$. **[Calculé]** nous ne l'avons vérifié que par énumération sur les cases $n = 4, 9, 14$ (mod $5$), $5, 12$ (mod $7$), $6, 17$ (mod $11$) ; le théorème général est cité, non démontré ici.
+**Autres nombres premiers et le crank.** **[Théorème]** (cité) Ramanujan a aussi observé $p(7n+5) \equiv 0 \pmod 7$ (par exemple $p(5) = 7$, $p(12) = 77$) et $p(11n+6) \equiv 0 \pmod{11}$ ($p(6) = 11$, $p(17) = 297$) ; nous ne les démontrons pas ici, sauf que l'exercice G.5.2 demande le cas modulo $7$ ; l'annexe J démontre le cas modulo $7$ à la main et en Lean. En 1944, Freeman Dyson [Dyson1944] a défini le *rang* d'une partition (plus grande part moins nombre de parts) et conjecturé qu'il répartit les partitions de $5n+4$ et de $7n+5$ en classes de même taille modulo $5$ et $7$ ; ce fut démontré par Atkin et Swinnerton-Dyer [AtkinSwinnertonDyer1954]. Le rang ne fonctionne pas modulo $11$, et Dyson demandait une autre statistique, le *crank*, trouvé par Andrews et Garvan [AndrewsGarvan1988] (après le crank vectoriel de [Garvan1988]) : si une partition n'a aucune part égale à $1$, c'est sa plus grande part ; sinon c'est $\mu - \omega$, où $\omega$ est le nombre de $1$ et $\mu$ le nombre de parts supérieures à $\omega$. Il répartit les partitions de $5n+4$, $7n+5$, $11n+6$ en classes égales modulo $5$, $7$, $11$. **[Calculé]** nous ne l'avons vérifié que par énumération sur les cases $n = 4, 9, 14$ (mod $5$), $5, 12$ (mod $7$), $6, 17$ (mod $11$) ; le théorème général est cité, non démontré ici.
 
 ### G.4 Ce que Lean a vérifié, et ce qui n'est pas affirmé
 
@@ -2025,18 +2031,18 @@ Lean démontre donc, par une autre voie, une forme du produit triple de Jacobi (
 $$\#\{\text{partitions de }N\text{ en parties}\equiv\pm1\bmod5\}=\sum_{k\le N,\ k^2\le N}\#\{\text{partitions de }N-k^2\text{ en parties}\le k\}.$$
 C'est la forme « somme sur $k$ » du membre de gauche de (RR) ; ce n'est *pas* l'énoncé à écarts au moins égaux à $2$ (voir plus bas).
 
-**[Lean ✓]** La congruence de Ramanujan et les tables de restes du carnet perdu (fichiers `PartitionResidues.lean` et `PartitionMod5.lean`, dans le même dossier). (a) `partitionCount_eq_card` : un comptage calculable par le noyau, `partitionCount n`, égale `Fintype.card (Nat.Partition n)` pour tout $n$. (b) `partRow_250` : la table de $p(0),\dots,p(250)$ est évaluée par le noyau. On en tire `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250` et `ramanujan_mod11_upto250`, qui énoncent $5\mid p(5n+4)$, $7\mid p(7n+5)$ et $11\mid p(11n+6)$ pour tout $n$ dont l'indice est au plus $250$. (c) `page87_cells`, `page88_cells`, `page89_cells` et `page87_extra_cells` énoncent que chaque case lisible de la transcription des pages 87 à 89 du carnet (506 cases en tout, $n\le160$, modules $2,3,5,7,11$ et, dans un bloc supplémentaire, $13,17,19,23$) est un reste exact de $p(n)$ ; `lostNotebook_partition_residues_card` le répète avec `Fintype.card (Nat.Partition n)`. Quelques cases laissées hors des listes (par exemple $p(34)\bmod5$, `partitionCount_34_mod_5`) ont leur vraie valeur démontrée ; on n'affirme rien de ce que montre le manuscrit à cet endroit. (d) Pour tout $n$ : `ramanujan_mod5_of_euler_jacobi` énonce $5\mid p(5n+4)$ *sous deux hypothèses*, `hEuler` (la série des partitions fois la série d'Euler vaut $1$) et `hJacobi` (la série d'Euler au cube est la série de Jacobi $\sum(-1)^m(2m+1)X^{m(m+1)/2}$) ; la preuve en Lean suit G.3, avec `frob5` (l'étape de Frobenius du lemme 7) et `five_dvd_of_pent_tri` (la congruence $u^2\equiv2v^2$ de l'affirmation). Les deux hypothèses sont des théorèmes démontrés à la main en G.2 et G.3, mais ils ne sont *pas* démontrés en Lean ici.
+**[Lean ✓]** La congruence de Ramanujan et les tables de restes du carnet perdu (fichiers `PartitionResidues.lean` et `PartitionMod5.lean`, dans le même dossier). (a) `partitionCount_eq_card` : un comptage calculable par le noyau, `partitionCount n`, égale `Fintype.card (Nat.Partition n)` pour tout $n$. (b) `partRow_250` : la table de $p(0),\dots,p(250)$ est évaluée par le noyau. On en tire `ramanujan_mod5_upto250`, `ramanujan_mod7_upto250` et `ramanujan_mod11_upto250`, qui énoncent $5\mid p(5n+4)$, $7\mid p(7n+5)$ et $11\mid p(11n+6)$ pour tout $n$ dont l'indice est au plus $250$. (c) `page87_cells`, `page88_cells`, `page89_cells` et `page87_extra_cells` énoncent que chaque case lisible de la transcription des pages 87 à 89 du carnet (506 cases en tout, $n\le160$, modules $2,3,5,7,11$ et, dans un bloc supplémentaire, $13,17,19,23$) est un reste exact de $p(n)$ ; `lostNotebook_partition_residues_card` le répète avec `Fintype.card (Nat.Partition n)`. Quelques cases laissées hors des listes (par exemple $p(34)\bmod5$, `partitionCount_34_mod_5`) ont leur vraie valeur démontrée ; on n'affirme rien de ce que montre le manuscrit à cet endroit. (d) Pour tout $n$ : `ramanujan_mod5_of_euler_jacobi` énonce $5\mid p(5n+4)$ *sous deux hypothèses*, `hEuler` (la série des partitions fois la série d'Euler vaut $1$) et `hJacobi` (la série d'Euler au cube est la série de Jacobi $\sum(-1)^m(2m+1)X^{m(m+1)/2}$) ; la preuve suit G.3, avec `frob5` et `five_dvd_of_pent_tri`. *C'est la version antérieure, conditionnelle.* Les deux hypothèses ont depuis été démontrées en Lean (`euler_partSeries_mul`, `jacobi_cube`) et les congruences modulo $5$ et $7$ valent maintenant pour tout $n$ sans hypothèse (`ramanujan_mod5`, `ramanujan_mod7`) : voir l'annexe J.
 
 **Ce qui n'est pas affirmé.**
 
 - **Rogers–Ramanujan en Lean est un théorème sur les séries formelles.** L'énoncé combinatoire classique (autant de partitions en parties d'écart au moins $2$ que de partitions en parties $\equiv\pm1\bmod5$) n'est *pas* démontré en Lean : seule en est démontrée la forme voisine `card_mod5_eq_sum_card_le`. L'étape manquante est la bijection par codage des écarts de G.1 (parties $a_1>\cdots>a_k$ d'écarts $\ge2$ contre partitions de $N-k^2$ en parties $\le k$), qui demande un travail de tri et de multi-ensembles. L'énoncé analytique pour $|q|<1$ n'est pas démontré non plus.
-- **$p(5n+4)\equiv0\pmod5$ pour tout $n$ n'est pas inconditionnel en Lean.** Lean a les énoncés finis jusqu'à l'indice $250$ et le théorème conditionnel `ramanujan_mod5_of_euler_jacobi`. Pour assembler `hEuler`, les morceaux sont dans Mathlib (la forme produit de la série des partitions, `Nat.Partition.hasProd_genFun`, et le théorème pentagonal d'Euler pour $\prod(1-X^k)$) mais n'ont pas été réunis ; `hJacobi` (l'identité du cube de Jacobi) n'est pas dans Mathlib et n'est pas démontrée ici. Les congruences modulo $7$ et $11$ pour tout $n$ ne sont pas traitées.
+- **Modulo 11 pour tout $n$ n'est pas démontré en Lean.** Les congruences modulo $5$ et $7$ pour tout $n$ sont inconditionnelles en Lean (annexe J) ; le fichier de cette annexe n'a que les énoncés finis jusqu'à l'indice $250$ et l'ancien théorème conditionnel `ramanujan_mod5_of_euler_jacobi`. Modulo $11$ n'a que l'énoncé fini `ramanujan_mod11_upto250`.
 - **Les tables de restes.** Les 506 cases sont celles *lisibles dans une transcription faite par des IA* des pages 87 à 89 ; personne n'a vérifié que la transcription est fidèle. Lean vérifie les nombres $p(n)\bmod m$, pas ce que montre le manuscrit. Les décomptes de la page 87 qui étaient lisibles (vingt, en deux blocs) sont vérifiés comme effectifs exacts, et rien de plus pour cette page.
 - **Les modules ne sont pas dans la compilation.** `RogersRamanujan.lean`, `PartitionResidues.lean` et `PartitionMod5.lean` ne sont pas importés par `DualScale.lean` : l'intégration continue ne les compile donc pas. Ils ont été compilés à la main avec `lake env lean`, ce qui prend de une à six minutes chacun (le premier a été recompilé pour cette édition, sans avertissement).
 
 - Les preuves de G.2 et G.3 sont des preuves humaines, écrites et contrôlées à la main et par calcul exact ; les calculs exacts sont des vérifications finies et ne prouvent rien sur les séries infinies. Ce que couvrent les fichiers Lean est énoncé dans le paragraphe ci-dessus et nulle part ailleurs ; tout ce qui n'y figure pas n'est pas formalisé.
 - Aucune nouveauté n'est revendiquée : le théorème 6 et sa preuve sont classiques (Rogers, Ramanujan, Schur, et la preuve par équations fonctionnelles d'Andrews) ; le théorème 8 est de Ramanujan, et la preuve est la preuve classique par les identités pentagonale et du cube. Seule la présentation est nôtre.
-- La preuve du produit triple de Jacobi de la proposition 3 par Euler et les rectangles de Durfee est un argument standard ; les congruences modulo $7$ et $11$ pour tout $n$, le théorème de Dyson sur le rang et le théorème du crank sont cités ou laissés en exercice, non démontrés ici. L'identité polynomiale de Schur–Andrews n'a pas de preuve à la main dans cette annexe : sa preuve est celle de Lean (`L0_eq_Fa`, `L1_eq_Fa`).
+- La preuve du produit triple de Jacobi de la proposition 3 par Euler et les rectangles de Durfee est un argument standard ; la congruence modulo $11$ pour tout $n$ (modulo $7$ est démontré en Lean à l'annexe J), le théorème de Dyson sur le rang et le théorème du crank sont cités ou laissés en exercice, non démontrés ici. L'identité polynomiale de Schur–Andrews n'a pas de preuve à la main dans cette annexe : sa preuve est celle de Lean (`L0_eq_Fa`, `L1_eq_Fa`).
 - Les dates historiques suivent des exposés secondaires usuels ; certaines (1893 contre 1894 pour Rogers, 1916 contre 1917 pour MacMahon) diffèrent selon les sources.
 - Rien ici ne dit que Ramanujan ait anticipé quoi que ce soit en physique. Que les sommes de Rogers–Ramanujan apparaissent dans le modèle des hexagones durs [Baxter1980] et comme caractères en théorie conforme des champs est un fait de mathématiques qu'on a trouvé utile plus tard ; la théorie des cordes, évoquée ailleurs dans le livre, n'a aucune confirmation expérimentale.
 
@@ -2159,3 +2165,91 @@ Cités d'après les documents du dépôt et non reconfirmés en ligne : Hardy et
 
 Le sens de ce que nous écrivons ne dépend pas d'un seul de ces points. Aucune affirmation de nouveauté n'est faite ; aucune affirmation que Ramanujan ait anticipé la physique ; la théorie des cordes reste non confirmée ; et les neurosciences n'expliquent pas Ramanujan.
 
+## Annexe J — Des preuves Lean aux corollaires : ce que l'on peut maintenant énoncer pour tout $n$
+
+L'annexe G a démontré à la main la congruence de Ramanujan $p(5n+4)\equiv 0 \pmod 5$, et un fichier Lean antérieur l'avait démontrée *sous conditions* : il supposait deux identités classiques. Ces deux hypothèses ont maintenant été supprimées. Cette annexe énonce exactement ce que la machine a vérifié, esquisse la preuve humaine de chaque morceau, et dit sans détour ce que la machine **n'a pas** vérifié. Rien ici n'est une mathématique nouvelle : chaque énoncé est classique (Euler, Jacobi, Ramanujan 1919, Kiming–Olsson 1992). La nouveauté est que, dans ce projet, ce sont des théorèmes de Lean 4 avec Mathlib, valables pour tout $n$ et pas seulement pour les valeurs calculées. Niveau : deuxième ou troisième année d'université.
+
+Étiquettes : **[Lean]** (compilé, vérifié par le noyau), **[Main]** (esquisse de preuve humaine), **[Calculé]** (vérification finie en entiers exacts, un indice seulement).
+
+### J.1 Ce que la machine a vérifié
+
+Notations. $E(q)=\prod_{m\ge1}(1-q^m)=\sum_{k\in\mathbb Z}(-1)^k q^{k(3k-1)/2}$ (théorème des nombres pentagonaux d'Euler), $P(q)=\sum p(n)q^n$, et $J(q)=\sum_{m\ge0}(-1)^m(2m+1)q^{m(m+1)/2}$. En Lean, $p(n)$ est `Fintype.card (Nat.Partition n)`, $E$ est la série `PowerSeries.pentagonalSeries ℤ` de Mathlib, et toutes les identités vivent dans l'anneau des séries formelles $\mathbb Z[[q]]$.
+
+| Nom Lean | En mots |
+|---|---|
+| `jacobi_cube` | $E^3 = J$ dans $\mathbb Z[[q]]$. Aucune hypothèse. |
+| `jacobi_cube_tprod` | la même chose avec $E$ écrit comme produit infini $\prod_{n}(1-q^{n+1})$ |
+| `coeff_jacobi_cube` | le coefficient de $q^N$ dans $E^3$ vaut $\sum (-1)^m(2m+1)$ sur les $m$ tels que $m(m+1)/2=N$ |
+| `euler_partSeries_mul` | $P\cdot E = 1$ dans $\mathbb Z[[q]]$ (produit d'Euler des partitions) |
+| `ramanujan_mod5` | pour tout $n$, $5 \mid p(5n+4)$ |
+| `ramanujan_mod7` | pour tout $n$, $7 \mid p(7n+5)$ |
+| `jacobi_cube_zmod` | l'identité de Jacobi sur $\mathbb Z/\ell$, pour tout $\ell$ |
+| `H06_euler_unconditional` | pour $\ell$ premier, $j$ avec $j\ell\ge3$, et $b$ avec $8b+1\equiv0 \pmod\ell$ : le coefficient de $q^{\ell n+b}$ dans $E^{-(j\ell-3)}$, calculé dans $\mathbb Z/\ell$, est $0$, pour tout $n$ |
+
+**Les hypothèses.** Aucun de ces théorèmes n'a d'hypothèse autre que ses variables explicites ($n$, $\ell$, $j$, $b$ et la primalité de $\ell$). Le compilateur indique que chacun ne dépend que des trois axiomes logiques standard de Lean (`propext`, `Classical.choice`, `Quot.sound`) : pas d'axiome supplémentaire, pas de `sorry`, pas de `native_decide`.
+
+Le dernier théorème est la famille « $\eta^{-k}$ avec $k\equiv-3 \pmod\ell$ » de Kiming et Olsson (1992) pour $j=1$. Pour $\ell=5$, $j=1$ il dit : le nombre de bipartitions de $5n+3$ est divisible par $5$ (exercice 3).
+
+### J.2 L'identité du cube de Jacobi
+
+**[Théorème]** (Jacobi). $\displaystyle\prod_{m\ge1}(1-q^m)^3=\sum_{m\ge0}(-1)^m(2m+1)\,q^{m(m+1)/2}.$
+
+*Esquisse de la preuve humaine (celle que suit le fichier Lean).* On part d'une version finie du produit triple de Jacobi : pour $N\ge1$ et une indéterminée $z$, l'identité polynomiale
+$$\prod_{i=0}^{2N-1}\bigl(q^i-z\bigr)\;\;\text{est une somme signée de termes}\;\;z^k\,q^{\,\cdot}\,\binom{2N}{k}_q$$
+(l'identité finie du $q$-binôme / produit triple déjà présente dans nos fichiers Rogers–Ramanujan, appliquée avec $b=q$, $z=1+y$, $u=-zq^N$ dans un anneau de polynômes sur $\mathbb Z[[q]]$ ; on donne sa forme, pas son écriture exacte). Le facteur $i=0$ est $1-z$, donc en posant $z=1+y$ tout le membre de gauche est divisible par $y$. En comparant les coefficients de $y^0$ et de $y^1$ on obtient deux relations. La seconde est, après changement d'indice $j=k-N$,
+$$\sum_{j=-N}^{N}(-1)^j\,j\,q^{j(j+1)/2}\binom{2N}{N+j}_q=(q)_N\,(q)_{N-1}.$$
+C'est une identité finie, une égalité exacte de polynômes, sans analyse. Faisons ensuite tendre $N\to\infty$ au sens $q$-adique : $\binom{2N}{N+j}_q\to 1/(q)_\infty$ coefficient par coefficient ; après appariement de $j$ avec $-1-j$, le membre de gauche devient $\frac{1}{(q)_\infty}\sum_m(-1)^m(2m+1)q^{m(m+1)/2}$, tandis que le membre de droite tend vers $(q)_\infty^2$. En multipliant par $(q)_\infty$ on obtient $E^3=J$. La version Lean fait le passage à la limite par les congruences « égal modulo $q^{M}$ pour tout $M$ » déjà construites pour la preuve de Rogers–Ramanujan (annexe G) ; l'identité finie a d'abord été vérifiée pour $N=1,\dots,5$ en calcul formel, puis démontrée pour tout $N$.
+
+**[Calculé]** $E^3=1-3q+5q^3-7q^6+9q^{10}-\cdots$ (exercice 1).
+
+### J.3 $p(5n+4)\equiv0 \pmod 5$
+
+**[Théorème]** (Ramanujan, 1919). $5\mid p(5n+4)$ pour tout $n\ge0$.
+
+*Esquisse de preuve.* On travaille dans $\mathbb F_5[[q]]$.
+1. *Frobenius.* En caractéristique $5$, $(a+b)^5=a^5+b^5$, donc $f(q)^5=f(q^5)$ pour toute série $f$ à coefficients dans $\mathbb F_5$. En Lean : `frob5`, démontré en tronquant $f$ et avec `ZMod.expand_card` de Mathlib.
+2. *Réduction.* Comme $P\,E=1$, on a $P\,E(q^5)=P\,E^5=E^4$ dans $\mathbb F_5[[q]]$.
+3. *Cœur arithmétique.* $E^4=E\cdot E^3=E\cdot J$. Un terme de $E\cdot J$ à l'exposant $5n+4$ associe un nombre pentagonal $a=k(3k-1)/2$ et un nombre triangulaire $b=m(m+1)/2$, avec $a+b=5n+4$. Alors $(6k-1)^2+3(2m+1)^2=24(a+b)+4\equiv 24\cdot4+4=100\equiv0 \pmod 5$. Comme $2$ n'est pas un carré modulo $5$ (les seuls carrés sont $0,1,4$), cela force $5\mid 2m+1$, donc $5$ divise le coefficient $(-1)^m(2m+1)$. Le coefficient de $q^{5n+4}$ dans $E^4$ est donc nul dans $\mathbb F_5$.
+4. *Récurrence.* Écrivons $E(q^5)=\sum e_tq^{5t}$. Le coefficient de $q^{5n+4}$ dans $P\,E(q^5)=E^4$ donne $p(5n+4)+\sum_{t\ge1}e_t\,p(5(n-t)+4)\equiv0$. Une récurrence forte sur $n$ conclut.
+
+En Lean, les étapes 3 et 4 étaient déjà démontrées ; il manquait $P\,E=1$ (`euler_partSeries_mul`, obtenu à partir de la formule produit de Mathlib pour les partitions restreintes et de son théorème pentagonal) et $E^3=J$ (`jacobi_cube`).
+
+### J.4 $p(7n+5)\equiv0 \pmod 7$
+
+**[Théorème]** (Ramanujan, 1919). $7\mid p(7n+5)$ pour tout $n\ge0$.
+
+*Esquisse de preuve.* Même cadre avec $\ell=7$ : dans $\mathbb F_7[[q]]$, $P\,E(q^7)=P\,E^7=E^6$, et par Jacobi $E^6=J\cdot J$. Un coefficient de $q^{7n+5}$ dans $J^2$ est une somme de produits $c_a c_b$ avec $a+b=7n+5$, $a=m(m+1)/2$, $b=m'(m'+1)/2$, où $c_a=(-1)^m(2m+1)$. Le calcul clé :
+$$(2m+1)^2+(2m'+1)^2=4m(m+1)+4m'(m'+1)+2=8(a+b)+2=8(7n+5)+2=7(8n+6).$$
+Donc $x^2+y^2\equiv0 \pmod 7$ avec $x=2m+1$, $y=2m'+1$. Comme $-1$ n'est pas un carré modulo $7$ (les carrés sont $0,1,2,4$, et $-1\equiv6$), on a $x\equiv y\equiv0 \pmod 7$. Ainsi $7\mid c_ac_b$, chaque coefficient de $J^2$ en $7n+5$ est $\equiv 0$, et la récurrence forte de J.3 conclut. En Lean, le fait « non-résidu » est `∀ x y : ZMod 7, x^2 + y^2 = 0 → x = 0`, démontré par `decide` (49 cas).
+
+La même méthode ne s'étend pas à $11$ : $E^{10}$ n'est pas un produit de deux cubes de Jacobi, donc l'argument des deux nombres triangulaires n'a pas d'analogue. Nous n'avons pas cherché s'il existe un argument élémentaire voisin.
+
+### J.5 Pourquoi l'énoncé pour tout $n$, et ce qu'il apporte
+
+Le fichier Lean conditionnel démontrait : « si $PE=1$ et $E^3=J$, alors $5\mid p(5n+4)$ ». Maintenant les deux hypothèses sont des théorèmes, et la conclusion tient seule. Pour $\ell=7$ et la famille générale en $\ell$, il n'existait aucun énoncé Lean auparavant. L'énoncé vaut pour **tout** $n$ ; une table calculée ne peut dire que « pour $n<10^6$ ».
+
+**Pourquoi une preuve pour tout $n$ est d'une autre nature.** Une table de $p(n)$ jusqu'à $n=10^6$ peut être prolongée, mais ne couvre jamais $n=10^6+1$. La preuve Lean travaille dans l'anneau des séries formelles, où une identité comme $E^3=J$ signifie l'égalité de *tous* les coefficients à la fois, et où la congruence est déduite par une récurrence que le noyau vérifie ligne par ligne. Le prix à payer est qu'il faut un énoncé précis : chaque définition (ce qu'est « une partition », ce qu'est la série $E$) doit être celle que l'on veut. C'est pourquoi le tableau de J.6 sépare « le théorème est vrai » de « le théorème dit ce que nous voulons ». La seconde partie est une tâche de lecture humaine, qui n'a pas encore été faite indépendamment.
+
+### J.6 Ce que Lean vérifie, et ce qu'il ne vérifie pas
+
+| Question | Réponse |
+|---|---|
+| Chaque théorème ci-dessus est-il vrai pour tout $n$, si le noyau de Lean et Mathlib sont corrects ? | Oui, vérifié par le noyau, trois axiomes standard seulement |
+| Les énoncés disent-ils ce que dit le livre ? | En partie une affaire humaine : les définitions de `partSeries`, `eulerSeries`, `jacobiCube` et les exposants n'ont été relues que par les auteurs des fichiers ; pas encore de relecture indépendante. Une définition mal tapée donnerait un théorème vrai mais hors sujet |
+| $p(n)$ en Lean est-il le nombre usuel de partitions ? | C'est `Fintype.card (Nat.Partition n)` (définition de Mathlib) ; le lien avec $P$ est le théorème `euler_partSeries_mul`, démontré |
+| Lean démontre-t-il que $p(5n+4)\equiv0$ est le *seul* motif de ce type ? | Non. Les résultats de type Ahlgren–Boylan (classification des congruences) ne sont pas formalisés |
+| Y a-t-il quelque chose de nouveau ? | Non. Tout est classique. La boucle qui a produit ces résultats n'a trouvé aucune mathématique nouvelle (voir `DISCOVERIES.md`) |
+| Les fichiers Lean démontrent-ils le cas $\ell=11$ ? | Non |
+| Un démonstrateur IA (JEPA-LeanLM, DeepSeek-Prover) a-t-il aidé ? | Non : le nouveau test a renvoyé des lemmes sans rapport ; chaque preuve a été écrite à la main et jugée par le noyau |
+| Le code est-il dans la compilation principale ? | Ces fichiers ne sont pas importés par le `DualScale.lean` de niveau supérieur ; chacun a été compilé seul |
+| Les expériences « $p(5n+4)$ divisible par 5 pour $n<10^4$ » comptent-elles comme preuves ? | Non : un accord fini est un indice, pas une preuve. Elles sont cohérentes avec les théorèmes, mais logiquement indépendantes d'eux |
+
+**Autres fichiers Lean de la même boucle.** La même recherche a aussi produit `H27.lean` (pour tout $d$ divisible par $5$ et tout $k$, le polynôme cyclotomique $\Phi_d$ divise les polynômes de Rogers–Ramanujan finis $L_0(kd+d-1)$ et $L_1(kd)$ : démontré ; la réciproque et les autres classes de $M$ ne le sont pas, et un spécialiste peut juger cette divisibilité folklorique), `H45.lean` (un ordre $a_0\le a_1\le a_2$ pour trois quantités thêta mock d'ordre 7 : démontré pour tout $n$, mais le fichier lui-même le qualifie de corollaire en trois lignes des définitions, donc mathématiquement trivial), et `H26.lean`/`H42.lean` (un squelette et quelques lemmes ; l'inégalité rang–crank de H42 n'est vérifiée que numériquement, avec 0 violation sur 362 442 cas, et n'est pas démontrée). Aucun n'est présenté comme mathématique nouvelle ; le statut est celui de `DISCOVERIES.md`.
+
+### J.7 Exercices
+
+**Exercice 1 (facile).** Développez $\prod(1-q^m)^3$ à l'ordre $q^{10}$ à la main (ou avec un logiciel de calcul formel) et comparez avec $1-3q+5q^3-7q^6+9q^{10}$. Expliquez pourquoi les exposants $0,1,3,6,10$ sont des nombres triangulaires et pourquoi eux seuls apparaissent.
+
+**Exercice 2.** Vérifiez avec le tableau des partitions que $p(4)=5$, $p(9)=30$, $p(14)=135$ sont divisibles par $5$ et que $p(5)=7$, $p(12)=77$, $p(19)=490$ sont divisibles par $7$. Expliquez ensuite pourquoi la preuve modulo 5 utilise la somme $(6k-1)^2+3(2m+1)^2$ (un nombre pentagonal contre un nombre triangulaire) alors que la preuve modulo 7 utilise $x^2+y^2$ (deux nombres triangulaires). Dites, en une phrase chacune, quelle propriété du modulo chaque preuve emploie ($2$ est un non-résidu modulo $5$ ; $-1$ est un non-résidu modulo $7$).
+
+**Exercice 3.** Spécialisez `H06_euler_unconditional` à $\ell=5$, $j=1$. Montrez qu'elle dit : si $1/E^2=\sum p_2(n)q^n$ compte les couples de partitions, alors $5\mid p_2(5n+3)$ (ici $8b+1=25$ donne $b=3$). Vérifiez avec $p_2(3)=10$, $p_2(8)=185$, $p_2(13)=1770$. Expliquez ensuite pourquoi le cas $\ell=3$, $j=1$ a $j\ell-3=0$ et donne un énoncé d'apparence vide mais néanmoins vrai.

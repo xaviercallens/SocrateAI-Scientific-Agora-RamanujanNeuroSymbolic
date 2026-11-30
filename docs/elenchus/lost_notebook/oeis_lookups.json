@@ -1,0 +1,1367 @@
+{
+ "p002-02": {
+  "anum": "A264136",
+  "name": "Expansion of f(-q) * phi(q) in powers of q where f() is a Ramanujan theta function and phi() is a 6th-order mock theta function.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,2,2,0,2,4,0,2,2,2,4,2,0,6,2",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p003-02": {
+  "anum": "A053270",
+  "name": "Coefficients of the '6th-order' mock theta function rho(q).",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,3,4,6,8,11,14,18,24,30,38,47,58,72,88",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p003-03": {
+  "anum": "A106507",
+  "name": "G.f.: Product_{k>0} (1-x^(2k-1))/(1-x^(2k)).",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,2,3,4,5,7,10,13,16,21,28,35,43,55",
+    "results": 5
+   }
+  ],
+  "near": [
+   {
+    "anum": "A006950",
+    "name": "G.f.: Product_{k>=1} (1 + x^(2*k - 1)) / (1 - x^(2*k)).",
+    "kind": "abs",
+    "agree_terms": 40,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A316720",
+    "name": "Expansion of Product_{k=1..8} (1+x^(2*k-1))/(1-x^(2*k)).",
+    "kind": "abs",
+    "agree_terms": 17,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A316721",
+    "name": "Expansion of Product_{k=1..9} (1+x^(2*k-1))/(1-x^(2*k)).",
+    "kind": "abs",
+    "agree_terms": 19,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A316722",
+    "name": "Expansion of Product_{k=1..10} (1+x^(2*k-1))/(1-x^(2*k)).",
+    "kind": "abs",
+    "agree_terms": 21,
+    "of": 40,
+    "variant": "as is"
+   }
+  ],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p004-01": {
+  "anum": "A213384",
+  "name": "Expansion of phi(-q)^3 in powers of q where phi() is a Ramanujan theta function.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,6,12,8,6,24,24,0,12,30,24,24,8,24,48,0",
+    "results": 2
+   }
+  ],
+  "near": [
+   {
+    "anum": "A005875",
+    "name": "Theta series of simple cubic lattice; also number of ways of writing a nonnegative integer n as a sum of 3 squares (zero being allowed).",
+    "kind": "abs",
+    "agree_terms": 40,
+    "of": 40,
+    "variant": "as is"
+   }
+  ],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p004-05": {
+  "anum": "A260149",
+  "name": "Expansion of f(q) * phi(q) in powers of q where f() is a Ramanujan theta function and phi() is a 6th-order mock theta function.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,2,0,2,2,0,0,2,0,2,0,0,4,2,2",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p004-06v": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,2,0,0,1,2,2,1,0,2,0,0,2,2,2",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p004-07": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,1,2,2,0,2,2,0,0,1,2,2,0,2,2",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p006-01": {
+  "anum": "A261454",
+  "name": "Expansion of a(x^2) / f(-x) in powers of x where a() is a cubic AGM theta function and f() is a Ramanujan theta function.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,8,9,17,25,47,63,106,144,216,296,425,569,807,1064",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p006-06": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,3,6,10,17,28,43,66,100,146,212,305,430,602,835",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p007-01": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,4,7,12,21,34,54,85,130,195,290,424,612,877,1241",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p009-05": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,0,2,2,0,4,4,0,7,10,0,11,12,0,18",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p009-06": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,0,3,4,0,6,6,0,10,12,0,16,20,0,26",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p009-07": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,0,1,2,0,1,2,0,4,3,0,4,4,0,5",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p009-08": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,0,1,2,0,0,1,0,3,1,0,4,3,0,2",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p009-09": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,2,4,4,4,7,6,8,10,12,16,16,20,21,24",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p009-10": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,1,2,2,0,4,4,3,8,7,8,10,8,12,16",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p010-02": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,2,3,3,4,5,7,8,9,12,15,17,20",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p010-09": {
+  "anum": "A006330",
+  "name": "Number of corners, or planar partitions of n with only one row and one column.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,3,6,12,21,38,63,106,170,272,422,653,986,1482,2191",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS b-file from position 0; 40 terms"
+ },
+ "p013-09": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,2,3,1,2,4,6,5,5,7,9,8,8",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p013-10": {
+  "anum": "A267852",
+  "name": "Expansion of psi(x) * psi(x^9) * f(-x^3) / psi(x^3)^2 in powers of x where psi(), and f() are Ramanujan theta functions.",
+  "terms_compared": 39,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,0,2,3,0,2,4,0,5,5,0,9,8,0,12",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 1 against OEIS data line from position 0; 39 terms"
+ },
+ "p013-11": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,3,3,3,6,9,11,12,18,27,30,36,47,60,72,84",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p017-01": {
+  "anum": "A053274",
+  "name": "Coefficients of the '6th-order' mock theta function gamma(q).",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,0,2,2,1,3,2,0,3,4,1,5,3,1",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p017-03": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,0,0,1,1,1,1,1,1,0,1,2,1,1",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p017-07": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,0,0,1,1,0,2,1,0,1,2,0,3,1,1",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p017-09": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,0,0,1,0,1,0,0,0,0,0,1,0,1,0",
+    "results": 10
+   },
+   {
+    "variant": "decimated by 2 (series in q^2)",
+    "seq": "1,0,1,1,0,0,1,1,1,1,1,2,1,0,2,2",
+    "results": 0
+   }
+  ],
+  "near": [
+   {
+    "anum": "A069513",
+    "name": "Characteristic function of the prime powers p^k, k >= 1.",
+    "kind": "exact",
+    "agree_terms": 18,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A302777",
+    "name": "a(n) = 1 if n is of the form p^(2^k) where p is prime and k >= 0, otherwise 0.",
+    "kind": "exact",
+    "agree_terms": 18,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A294937",
+    "name": "Characteristic function for abundant numbers (A005101): a(n) = 1 if A001065(n) > n, 0 otherwise.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A382877",
+    "name": "Number of ways to permute the prime indices of n so that the run-sums are all equal.",
+    "kind": "exact",
+    "agree_terms": 18,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A336835",
+    "name": "Number of iterations of x -> A003961(x) needed before the result is deficient (sigma(x) < 2x), when starting from x=n.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A257000",
+    "name": "Characteristic function for A206074.",
+    "kind": "exact",
+    "agree_terms": 20,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A294936",
+    "name": "Characteristic function for nondeficient numbers (A023196): a(n) = 1 if A001065(n) >= n, 0 otherwise.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A083893",
+    "name": "Number of divisors of n with largest digit = 6 (base 10).",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A083916",
+    "name": "Number of divisors of n that are congruent to 6 modulo 10.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A174275",
+    "name": "a(n) = 2^(n-1) mod M(n) where M(n) = A014963(n) is the exponential of the Mangoldt function.",
+    "kind": "exact",
+    "agree_terms": 18,
+    "of": 40,
+    "variant": "as is"
+   }
+  ]
+ },
+ "p018-04": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,0,1,0,1,1,1,0,1,1,2,0,2,1,2",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p018-04b": {
+  "anum": "A259357",
+  "name": "Expansion of f(-x^5)^2 / f(-x, -x^4) in powers of x where f(,) is the Ramanujan general theta function.",
+  "terms_compared": 20,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,1,0,1,0,1,0,2,0,1,0,2,0,2,0",
+    "results": 2
+   },
+   {
+    "variant": "decimated by 2 (series in q^2)",
+    "seq": "1,1,1,1,2,1,2,2,3,3,3,3,5,5,5,6",
+    "results": 1
+   }
+  ],
+  "near": [
+   {
+    "anum": "A083889",
+    "name": "Number of divisors of n with largest digit = 2 (base 10).",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A053473",
+    "name": "a(n) is the cototient of n (A051953) iterated 5 times.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   }
+  ],
+  "how": "decimated by 2 (series in q^2); same signs; our terms from index 0 against OEIS data line from position 0; 20 terms"
+ },
+ "p018-04c": {
+  "anum": "A259358",
+  "name": "Expansion of f(-x^5)^2 / f(-x^2, -x^3) in powers of x where f(,) is the Ramanujan general theta function.",
+  "terms_compared": 20,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,0,0,1,0,1,0,1,0,0,0,2,0,1,0",
+    "results": 2
+   },
+   {
+    "variant": "decimated by 2 (series in q^2)",
+    "seq": "1,0,1,1,1,0,2,1,2,2,2,2,3,2,4,4",
+    "results": 1
+   }
+  ],
+  "near": [
+   {
+    "anum": "A070090",
+    "name": "Number of scalene integer triangles with perimeter n and prime side lengths.",
+    "kind": "exact",
+    "agree_terms": 22,
+    "of": 39,
+    "variant": "as is"
+   },
+   {
+    "anum": "A195470",
+    "name": "Number of numbers k with 0 <= k < n such that 2^k + 1 is multiple of n.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 39,
+    "variant": "as is"
+   }
+  ],
+  "how": "decimated by 2 (series in q^2); same signs; our terms from index 1 against OEIS data line from position 0; 20 terms"
+ },
+ "p018-04d": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,0,2,1,2,1,2,1,3,1,3,2,4,1",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p019-01": {
+  "anum": "A053258",
+  "name": "Coefficients of the '5th-order' mock theta function phi_0(q).",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,0,1,1,0,1,1,1,1,0,1,1,1,1",
+    "results": 10
+   }
+  ],
+  "near": [
+   {
+    "anum": "A212793",
+    "name": "Characteristic function of cubefree numbers, A004709.",
+    "kind": "alt",
+    "agree_terms": 17,
+    "of": 40,
+    "variant": "as is"
+   }
+  ],
+  "how": "as is; signs (-1)^n, i.e. q -> -q; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p019-03": {
+  "anum": "A053260",
+  "name": "Coefficients of the '5th-order' mock theta function psi_0(q).",
+  "terms_compared": 39,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,1,1,0,1,1,1,1,1,1,1,2,1,2,2",
+    "results": 2
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 1 against OEIS data line from position 1; 39 terms"
+ },
+ "p019-04": {
+  "anum": "A053261",
+  "name": "Coefficients of the '5th-order' mock theta function psi_1(q).",
+  "terms_compared": 39,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,1,1,2,1,1,2,2,2,2,2,2,3",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 1 against OEIS data line from position 0; 39 terms"
+ },
+ "p019-05": {
+  "anum": "A053256",
+  "name": "Coefficients of the '5th-order' mock theta function f_0(q).",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,0,0,1,1,0,1,2,1,1,2,2,2",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p019-06": {
+  "anum": "A053257",
+  "name": "Coefficients of the '5th-order' mock theta function f_1(q).",
+  "terms_compared": 39,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,1,1,1,1,2,2,1,1,2,2,2,2,2,3",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 1 against OEIS data line from position 0; 39 terms"
+ },
+ "p020-11": {
+  "anum": "A053262",
+  "name": "Coefficients of the 5th-order mock theta function chi_0(q).",
+  "terms_compared": 39,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,2,1,3,2,3,3,5,3,6,5,7,7,9,7",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 1 against OEIS data line from position 1; 39 terms"
+ },
+ "p020-12": {
+  "anum": "A053263",
+  "name": "Coefficients of the '5th-order' mock theta function chi_1(q).",
+  "terms_compared": 39,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,2,3,3,4,4,6,5,7,8,9,9,12,12,15",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 1 against OEIS data line from position 0; 39 terms"
+ },
+ "p020-13": {
+  "anum": "A053264",
+  "name": "Coefficients of the '5th-order' mock theta function F_0(q).",
+  "terms_compared": 38,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,1,1,2,2,2,3,3,3,4,4,4,5",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 2 against OEIS data line from position 2; 38 terms"
+ },
+ "p020-14": {
+  "anum": "A053265",
+  "name": "Coefficients of the '5th-order' mock theta function F_1(q).",
+  "terms_compared": 39,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,2,2,2,3,3,3,4,4,5,6,6,7",
+    "results": 4
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 1 against OEIS data line from position 0; 39 terms"
+ },
+ "p021-05": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,1,1,2,2,4,5,7,8,12,15,20,24,32,40",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p021-06": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,0,0,1,1,1,1,3,3,3,4,7,7,8,10",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p021-07": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,2,2,3,4,6,7,10,13,17,21,28,35,45,55",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p022-01": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,1,1,1,1,2,0,1,3,2,2,2,2,2,3",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p022-02": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,1,1,1,1,2,0,1,3,2,2,2,2,2,3",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p022-03": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,1,0,1,0,2,0,1,0,2,0,2,0,2,0",
+    "results": 2
+   },
+   {
+    "variant": "decimated by 2 (series in q^2)",
+    "seq": "1,1,1,2,1,2,2,2,3,3,4,4,5,5,6,7",
+    "results": 0
+   }
+  ],
+  "near": [
+   {
+    "anum": "A083889",
+    "name": "Number of divisors of n with largest digit = 2 (base 10).",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A053473",
+    "name": "a(n) is the cototient of n (A051953) iterated 5 times.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   }
+  ]
+ },
+ "p022-04": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,2,0,1,1,2,1,0,1,1,2,0,2",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p022-05": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,2,0,1,1,2,1,0,1,1,2,0,2",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p022-06": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,1,0,0,0,1,0,1,0,1,0,2,0,2,0",
+    "results": 0
+   },
+   {
+    "variant": "decimated by 2 (series in q^2)",
+    "seq": "1,1,0,1,1,1,2,2,1,2,3,2,3,3,4,5",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p023-07": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "3,3,3,3,3,6,6,6,6,9,9,12,12,15,15,18",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p023-08": {
+  "anum": "A279135",
+  "name": "Coefficients of the '5th-order' mock theta function Phi(q) with a(0)=1.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,1,2,2,2,2,3,3,4,4,5,5,6",
+    "results": 8
+   }
+  ],
+  "near": [
+   {
+    "anum": "A120186",
+    "name": "a(n) = ceiling( Sum_{i=1..n-1} a(i)/7 ), a(1) = 1.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A214131",
+    "name": "Partitions of n into parts congruent to +-4, +-6 (mod 13).",
+    "kind": "exact",
+    "agree_terms": 19,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A112217",
+    "name": "McKay-Thompson series of class 93A for the Monster group.",
+    "kind": "exact",
+    "agree_terms": 27,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A172033",
+    "name": "Number of partitions of n into distinct parts that are 1 or even, i.e., into distinct terms of A004277.",
+    "kind": "exact",
+    "agree_terms": 19,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A324918",
+    "name": "Partial sums of A324917.",
+    "kind": "exact",
+    "agree_terms": 17,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A026839",
+    "name": "a(n) = MAX{T(n,k) for k=1,2,...,n}, T given in A026836.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   },
+   {
+    "anum": "A094994",
+    "name": "a(n) = floor(9^n/8^n).",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 40,
+    "variant": "as is"
+   }
+  ],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p023-09": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "3,1,1,1,2,0,1,1,2,1,2,1,3,2,2,2",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p023-10": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "2,0,2,1,2,1,2,1,3,2,4,4,5,4,6,5",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p024-01": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,0,1,1,1,1,2,2,2,2,3,4,4,4,6",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p024-06": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,0,1,2,1,2,1,0,1,1,3,1,1,0,3",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p024-07": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,0,2,1,1,1,1,0,0,2,1,3,1,2,1",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p025-05": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,3,6,11,19,32,51,81,125,189,282,415,601,863,1225",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p026-06": {
+  "anum": "A261968",
+  "name": "Expansion of phi(q^5) / phi(q) in powers of q where phi() is a Ramanujan theta function.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,4,8,14,22,36,56,84,126,184,264,376,528,732,1008",
+    "results": 2
+   }
+  ],
+  "near": [
+   {
+    "anum": "A138526",
+    "name": "Expansion of phi(-q^5) / phi(-q) in powers of q where phi() is a Ramanujan theta function.",
+    "kind": "abs",
+    "agree_terms": 40,
+    "of": 40,
+    "variant": "as is"
+   }
+  ],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p031-02": {
+  "anum": "A053250",
+  "name": "Coefficients of the '3rd-order' mock theta function phi(q).",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,0,1,1,1,1,1,0,2,0,2,1,1,1,2",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; signs (-1)^n, i.e. q -> -q; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p031-03": {
+  "anum": "A132970",
+  "name": "Expansion of phi(-x) * chi(-x) in powers of x where phi(), chi() are Ramanujan theta functions.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,3,2,1,5,5,3,5,6,10,10,8,13,15,15,16",
+    "results": 2
+   }
+  ],
+  "near": [
+   {
+    "anum": "A132969",
+    "name": "Expansion of phi(q) * chi(q) in powers of q where phi(), chi() are Ramanujan theta functions.",
+    "kind": "abs",
+    "agree_terms": 40,
+    "of": 40,
+    "variant": "as is"
+   }
+  ],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p039-01": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,0,1,0,0,2,0,0,3,0,0,3,0,0,3",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p041-11": {
+  "anum": "A143065",
+  "name": "Expansion of quotient of a Ramanujan false theta series by the theta series of triangular numbers in powers of x.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,0,1,1,2,2,3,4,5,6,8,11,13,16,21",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p041-12": {
+  "anum": "A143063",
+  "name": "Expansion of the product of a false theta function and a Ramanujan theta function in powers of x.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,0,2,0,0,0,2,2,0,2,2,2,0,2,4",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p058-18-corr": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,1,1,2,2,4,4,7,8,12,13,20,21,28,31",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p060-03-id": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,3,3,3,3,6,6,6,6,9,9,12,12,15,15,18",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p060-05": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,2,1,2,3,4,3,3,4,6,6,0,0,0,0",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p060-08": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,2,2,2,2,3,3,4,4,5,5,6,6",
+    "results": 8
+   }
+  ],
+  "near": [
+   {
+    "anum": "A068980",
+    "name": "Number of partitions of n into nonzero tetrahedral numbers.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 39,
+    "variant": "as is"
+   },
+   {
+    "anum": "A053266",
+    "name": "Coefficients of the '5th-order' mock theta function Phi(q).",
+    "kind": "exact",
+    "agree_terms": 19,
+    "of": 39,
+    "variant": "as is"
+   },
+   {
+    "anum": "A280950",
+    "name": "Expansion of Product_{k>=0} 1/(1 - x^(3*k*(k+1)/2+1)).",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 39,
+    "variant": "as is"
+   },
+   {
+    "anum": "A214131",
+    "name": "Partitions of n into parts congruent to +-4, +-6 (mod 13).",
+    "kind": "exact",
+    "agree_terms": 18,
+    "of": 39,
+    "variant": "as is"
+   },
+   {
+    "anum": "A112217",
+    "name": "McKay-Thompson series of class 93A for the Monster group.",
+    "kind": "exact",
+    "agree_terms": 19,
+    "of": 39,
+    "variant": "as is"
+   },
+   {
+    "anum": "A172033",
+    "name": "Number of partitions of n into distinct parts that are 1 or even, i.e., into distinct terms of A004277.",
+    "kind": "exact",
+    "agree_terms": 18,
+    "of": 39,
+    "variant": "as is"
+   },
+   {
+    "anum": "A324918",
+    "name": "Partial sums of A324917.",
+    "kind": "exact",
+    "agree_terms": 16,
+    "of": 39,
+    "variant": "as is"
+   },
+   {
+    "anum": "A279135",
+    "name": "Coefficients of the '5th-order' mock theta function Phi(q) with a(0)=1.",
+    "kind": "exact",
+    "agree_terms": 19,
+    "of": 39,
+    "variant": "as is"
+   }
+  ]
+ },
+ "p060-09": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,2,1,3,2,3,3,5,3,6,0,0,0,0,0",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p060-13": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,2,1,2,1,2,1,3,0,0,0,0,0,0,0",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p061-15-id": {
+  "anum": "A002107",
+  "name": "Expansion of Product_{k>=1} (1 - x^k)^2.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,2,1,2,1,2,2,0,2,2,1,0,0,2,3,2",
+    "results": 3
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p071-18d": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,2,1,1,1,2,2,3,2,3,2,3,3,4,5",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p071-19b": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,1,1,2,1,2,2,2,2,3,3,3,3",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p071-20b": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "2,2,0,2,4,0,2,4,2,2,4,4,6,4,4,6",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p078-01": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,2,3,7,11,13,15,18,26,34,36,39,49,61,64",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p079-01b": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,0,0,0,1,0,1,1,1,1,2,1,2,0",
+    "results": 0
+   }
+  ],
+  "near": []
+ },
+ "p079-05b": {
+  "anum": "A259920",
+  "name": "Expansion of phi(-x^5) * f(-x^5) / f(-x, -x^4) in powers of x where phi() and f() are Ramanujan theta functions.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,1,1,1,2,0,1,1,2,1,2,1,3,2,2,2",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p079-07b": {
+  "anum": "A259551",
+  "name": "Expansion of f(x^2, x^3) * f(-x^4, -x^6) / f(-x^2) in powers of x where f(,) is the Ramanujan general theta function.",
+  "terms_compared": 40,
+  "queries": [
+   {
+    "variant": "as is",
+    "seq": "1,0,2,1,2,1,2,1,3,2,4,4,5,4,6,5",
+    "results": 1
+   }
+  ],
+  "near": [],
+  "how": "as is; same signs; our terms from index 0 against OEIS data line from position 0; 40 terms"
+ },
+ "p082-06b": {
+  "anum": null,
+  "name": null,
+  "terms_compared": 0,
+  "queries": [
+   {
+    "variant": "divided by 2",
+    "seq": "1,1,1,1,1,2,2,2,2,3,4,5,5,6,7,9",
+    "results": 0
+   }
+  ],
+  "near": []
+ }
+}

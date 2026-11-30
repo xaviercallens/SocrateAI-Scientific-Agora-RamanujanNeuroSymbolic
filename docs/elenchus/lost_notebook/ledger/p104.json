@@ -1,0 +1,26 @@
+{
+ "page": 104,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-140.jpg",
+ "topic": "Table of the coefficients p_0..p_12 of 1/E6 and the asymptotic series for p_12 summed term by term to the exact integer.",
+ "entries": [
+  {
+   "id": "p104-01",
+   "latex": "Sum_{0}^{infinity} p_n x^n = 1/(1 - 504(1^5 x/(1-x) + 2^5 x^2/(1-x^2) + ...));  p_0 = 1; p_1 = 504; p_2 = 270648; p_3 = 144912096; p_4 = 77599626552; p_5 = 41553943041744; p_6 = 22251789971649504; p_7 = 11915647845248387520; p_8 = 6380729991419236488504; p_9 = 3416827666558895485479576; p_10 = 1829682703808504464920468048; p_11 = 979779820147442370107345764512; p_12 = 524663917940510191509934144603104",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "All 13 tabulated values are correct. The check compares the polynomial with the 13 tabulated coefficients against the expansion of 1/E6 truncated after x^12 (the table stops there, so only these 13 coefficients are tested; the reported 60 is the full length of two polynomials of degree 12). Two digits are faint in the scan (last digit of p_2, digits '504' of p_6) and were read with the help of the computed values. Second reader (agree): every digit of the 13 rows compared with an enlarged crop of the table; the check compares the transcribed table with an independently computed expansion (not vacuous). Last digit of p_2 and '504' of p_6 are faint but compatible with the ink.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p104-02",
+   "latex": "524663917940510190119197271938395.329 + 1390736872662028.140 + 2680.418 + .130 - .014 - .003 = 524663917940510191509934144603104.000",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Not a power series. (a) The addition is exact as written (python Fraction). (b) mpmath (60 digits), with C and c_mu(n) of page 102: the mu=1 term (2/C)e^{24 pi} = ...938395.32805 (page: .329, a difference of 0.001), the mu=2 term (2/C)e^{12 pi}/2^4 = 1390736872662028.1398 (page .140), the mu=5 term (2/C) 2cos(48 pi/5 + 8 arctan 2) e^{24 pi/5}/5^4 = 2680.41827 (page .418). The three remaining terms (+.130, -.014, -.003; presumably mu = 10, 13, 17) were not recomputed because their c_mu(n) is not on these pages; p_12 minus the three computed terms is 0.1139, against .113 on the page. So the six-term sum reproduces p_12 to about 0.001. Numerical evidence only. Second reader (agree, with one addition): the last three terms are now recomputed. The general c_mu(n) is not on these pages; derived by the second reader from formula (I) of page 102 (poles of 1/E6 at (c+id)/(a+ib), a^2+b^2 = mu, ad-bc = 1): c_mu(n) = sum over a < b coprime of 2cos(2 pi n (ac+bd)/mu + 8 arctan(b/a)), which gives back c_1, c_2, c_5 of the page. mpmath, n = 12: mu=10 term +0.130036 (page +.130), mu=13 term -0.014335 (page -.014), mu=17 term -0.001902 (page -.003). So two of the six written values are off by one unit in the last place (.329 for .328, -.003 for -.002) and the two deviations cancel, which is why the written column adds up to exactly .000; the true six-term sum differs from p_12 by -8.3e-5 and the terms mu = 25, 26, 29 are +4.2e-5, +7.0e-5, -3.4e-5. Numerical evidence only, and the formula for c_mu is the second reader's derivation, not a reading.",
+   "second_reader": "agree"
+  }
+ ]
+}

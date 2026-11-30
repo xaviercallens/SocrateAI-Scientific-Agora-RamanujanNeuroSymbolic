@@ -1,0 +1,35 @@
+{
+ "page": 89,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-125.jpg",
+ "topic": "Continuation of the table of pages 87-88: p(n) mod 2, 3, 5, 7, 11 for n = 151..200; almost wholly obscured by blots and mirror-image show-through",
+ "entries": [
+  {
+   "id": "p089-01",
+   "latex": "Rows n = 151..160 of a five-column table (no heading on this page). Cells read from the image, - = not readable:\n151 | - - - - 6\n152 | - - - - 0\n153 | - - - - 0\n154 | 0 1 0 - 2\n155 | 1 1 - 6 1\n156 | 1 2 - 3 4\n157 | - - - - 3\n158 | 0 1 2 1 5\n159 | - - - - 7\n160 | 0 0 1 1 0",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The 20 cells listed were read from 2x crops BEFORE the residues were computed; all 20 equal p(n) mod (2,3,5,7,11) for the row label n (check: one series with the cell (n, column c) at exponent 5(n-151)+c). This identifies the page as the continuation of the table of pages 87-88. Caveats: 20 cells of 250; in row 158 a sixth stray '0' to the left of the five cells was taken as set-off from the facing page; in row 156 the third cell and in row 155 the third and fourth cells were not readable. Identification of the table by continuity with page 88 (other agent's transcription) and by this agreement. Reading: cell (n, m) = p(n) mod m, p(n) the number of partitions of n, m = 2, 3, 5, 7, 11. Second reader (corrected: cells added): on my own 2x crops, read before computing the residues, seven further cells are legible: the last cell of rows 151, 152, 153 (6, 0, 0), the first three cells of row 154 (0 1 0) and the fourth cell of row 155 (6). They were added to the transcription and to the check, which now compares 27 cells (of 250) with p(n) mod (2,3,5,7,11); all 27 agree. The check is not vacuous (cells typed from the image against a computed partition table), but it covers about a tenth of the table. Row 157 shows digit-like marks (7, 8) between the cells that I take for set-off; not used.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p089-02",
+   "latex": "Rows n = 161..200 (labels 161, 162, ..., 200 in the left margin, the last few crowded and blotted); cells not readable: each row is crossed by mirror-image set-off of another table and by ink blots.",
+   "legibility": "illegible",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Not transcribed cell by cell: after ten minutes on enlarged crops no row beyond 160 could be read independently of the expected residues, and filling the cells from the computed table would be fitting, not reading. For reference the computed rows are p(n) mod (2,3,5,7,11), e.g. n=161: 1 1 2 1 4; n=200: 0 0 3 4 4 (not a transcription). Second reader (agree): rows 161-200 cannot be read cell by cell. After the residues were computed I could recognise '2 6 - 0' at the end of row 162, '3' and '2' in the fourth column of rows 163 and 164, which fit p(n) mod (5,7,11) = 2 6 0, mod 7 = 3, 2; this was seen after the computation, so it is not counted as an independent reading and not put in the check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p089-03",
+   "latex": "To the right of rows 162..176, among the set-off: the numerals 197 [?], 198 [?], 199 [?] written upright, and scattered digits (… 3; … 0 0 - 3 …)",
+   "legibility": "illegible",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Upright (not mirrored) numerals at the right of the main column, possibly the labels of rows 197-199 re-written beside the crowded foot of the column, or set-off of a third sheet; undecided. No statement to check.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "page": 129,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-165.jpg",
+ "topic": "Third sheet of the last letter to Hardy: the consequence of the converse (two power series with matching limits at conjugate roots of unity), then the third order function f(q) and its behaviour at roots of unity.",
+ "entries": [
+  {
+   "id": "p129-01",
+   "latex": "of the original function. Also I have shown if it is necessarily so then it leads to the following assertion: - viz. it is possible to construct two power series in x namely sum_0^inf a_n x^n and sum_0^inf b_n x^n both of which have essential singularities on the unit circle, [struck: while sum a_n x^n exists inside the circle and is regular there and sum b_n x^n ...] are convergent when |x| < 1, and tend to finite limits at every point x = e^{2 i pi r/s} and that at the same time the limit of sum_0^inf a_n x^n at the point x = e^{2 i pi r/s} is equal to the limit of sum_0^inf b_n x^n at the point x = e^{-2 i pi r/s}.\nThis assertion seems to be untrue. Anyhow we shall go to the examples and see how far our assertions are true.",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose with inline formulas; not a checkable identity.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p129-02",
+   "latex": "I have proved that if\nf(q) = 1 + q/(1+q)^2 + q^4/((1+q)^2 (1+q^2)^2) + ...   [Reading: f(q) = sum_{n>=0} q^{n^2}/(-q;q)_n^2]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Definition. Third order mock theta function f(q) (identification from memory, not checked against the literature).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p129-03",
+   "latex": "then f(q) + (1-q)(1-q^3)(1-q^5)...(1 - 2q + 2q^4 - 2q^9 + ...) = O(1)\nat all the points q = -1, q^3 = -1, q^5 = -1, q^7 = -1, ...;",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Statement about radial limits at roots of unity, not a power series identity. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p129-04",
+   "latex": "and at the same time\nf(q) - (1-q)(1-q^3)(1-q^5)...(1 - 2q + 2q^4 - ...) = O(1)\nat all the points q^2 = -1, q^4 = -1, q^6 = -1, ...",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "As above. The sign between f(q) and the product was first written '+' and then overwritten to '-' (heavy stroke).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p129-05",
+   "latex": "Also obviously f(q) = O(1) at all the points q = 1, q^3 = 1, q^5 = 1, ...",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Not a power series identity. Not checked.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "page": 100,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-136.jpg",
+ "topic": "Sheet (4) of the same letter: the truncated series is not even bounded away from alpha_n when (2) terms are taken; statement (7) of the number of terms that does suffice.",
+ "entries": [
+  {
+   "id": "p100-01",
+   "latex": "2cos(2(n-s) pi/p + 8 tan^{-1} theta) > K,  and  2cos(2(n-t) pi/p + 8 tan^{-1} theta) < -K.",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Inequalities defining s and t; the second line is mostly faded (visible: 'and 2cos 2(n- ) pi ... ) < -K'), restored by symmetry with the first and with entry 02. Nothing to compute.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p100-02",
+   "latex": "The corresponding term in alpha_{n-s} is greater than  K C e^{2(n-s) pi/p}/p^4  and that in alpha_{n-t} is less than  -K C e^{2(n-t) pi/p}/p^4.",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "The exponents of p in the two denominators are faint; 4 by agreement with entry 04. Nothing to compute.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p100-03",
+   "latex": "Now we know that s and t (are not negative and) do not exceed p and  p ~ pi n/(2 log n) (1 - epsilon).",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "'are not negative and' is an insertion above the line. Same asymptotic as (6) of page 098. Nothing to compute.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p100-04",
+   "latex": "Hence  K C e^{2(n-s) pi/p}/p^4 = K C * 16 (log n)^4/(pi^4 n^4) * e^{4 log n/(1 - epsilon)} {1 + o(1)} = K C (16/pi^4) (log n)^4 n^{4 epsilon/(1 - epsilon) + o(1)}",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Asymptotic computation. By hand: with p = pi n(1-eps)/(2 log n), 2n pi/p = 4 log n/(1-eps) and 1/p^4 = 16 (log n)^4/(pi^4 n^4 (1-eps)^4), and n^{4/(1-eps)} n^{-4} = n^{4 eps/(1-eps)}; the constant (1-eps)^{-4} and the factor e^{-2s pi/p} are absorbed by Ramanujan in o(1) of the exponent. Not a machine check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p100-05",
+   "latex": "Precisely in the same way  -K C e^{2(n-t) pi/p}/p^4 = -K C (16/pi^4)(log n)^4 n^{4 epsilon/(1 - epsilon) + o(1)}.  The right hand sides surpass all limits as n -> infinity. Thus we see that the difference between alpha_n and the sum of [the] series for alpha_n to (2) terms is not even bo[unded?] as n -> infinity.",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "The left side of the displayed equation is almost entirely faded (restored from entry 04); the word after 'not even' is faded ('bounded' fits the traces). A minus sign before KC on the right is written over an earlier stroke. Nothing to compute.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p100-06",
+   "latex": "We shall now prove that, if epsilon is any positive number and if we take  (7)  [ n(1 + epsilon) / ((log n)^{3/2} sqrt((1 - 1/5^2)(1 - 1/13^2)(1 - 1/17^2)...)) ]  terms, then the neares[t integer?] to the sum of (7) terms will be alpha_n for all sufficiently [large values of n: continued on page 101].",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Statement of the theorem proved on page 101. 'nearest integer' is partly faded and a '(7)' is crossed out before 'the sum'. Nothing to compute. Second reader (agree): on the crop the numerator of (7) is 'n(1 + epsilon)' with no factor 3/4 in front, unlike the brackets of page 099 entry 02; this is what the ink shows and it is the form used in (9) of page 101 (3 lambda/(2 pi sqrt(log lambda)) = n(1+eps)/(log n)^{3/2}).",
+   "second_reader": "agree"
+  }
+ ]
+}

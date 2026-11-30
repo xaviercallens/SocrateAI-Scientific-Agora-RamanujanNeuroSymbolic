@@ -1,0 +1,76 @@
+{
+  "page": 116,
+  "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-152.jpg",
+  "topic": "Letter to Hardy from Matlock House, sheet 1: phi(x) = 1 + 24 sum_{k odd} k x^k/(1-x^k) and six identities (1)-(6) linking it to the Eisenstein series Q, R",
+  "entries": [
+    {
+      "id": "p116-01",
+      "latex": "phi(x) = 1 + 24( x/(1-x) + 3x^3/(1-x^3) + 5x^5/(1-x^5) + .. )",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "NOT_CHECKED",
+      "note": "Reading: phi(x) = 1 + 24 sum_{k odd, k>=1} k x^k/(1-x^k). Definition, nothing to check. (phi here is not the theta function phi of the earlier pages.) Its expansion begins 1 + 24x + 24x^2 + 96x^3 + 24x^4 + 144x^5 + ...; it is used in every check of this page.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p116-02",
+      "latex": "(1) phi(sqrt x) + phi(-sqrt x) = 2 phi(x)",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Checked after x -> x^2: phi(x) + phi(-x) = 2 phi(x^2).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p116-03",
+      "latex": "(2) phi(sqrt x) phi(-sqrt x) phi(x) = 1 - 504( 1^5 x/(1-x) + 2^5 x^2/(1-x^2) + .. )",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Reading: right side R(x). Checked after x -> x^2: phi(x) phi(-x) phi(x^2) = R(x^2).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p116-04",
+      "latex": "(3) 5{phi(x)}^2 = 1 + 240( 1^3 x/(1-x) + 2^3 x^2/(1-x^2) + .. ) + 4{ 1 + 240( 1^3 x^2/(1-x^2) + 2^3 x^4/(1-x^4) + .. ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Reading: 5 phi(x)^2 = Q(x) + 4 Q(x^2).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p116-05",
+      "latex": "(4) 7{phi(x)}^3 = -{ 1 - 504( 1^5 x/(1-x) + 2^5 x^2/(1-x^2) + .. ) } + 8{ 1 - 504( 1^5 x^2/(1-x^2) + 2^5 x^4/(1-x^4) + .. ) }",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Reading: 7 phi(x)^3 = -R(x) + 8 R(x^2). The 504 of the second brace is faint; the computation agrees with 504.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p116-06",
+      "latex": "(5) (2/3){ 1/phi(sqrt x) + 1/phi(-sqrt x) } - 1/(3 phi(x)) = { 1 + 240( 1^3 x/(1-x) + 2^3 x^2/(1-x^2) + .. ) } / { 1 - 504( 1^5 x/(1-x) + 2^5 x^2/(1-x^2) + .. ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Reading: right side Q(x)/R(x). Checked after x -> x^2: (2/3){1/phi(x) + 1/phi(-x)} - 1/(3 phi(x^2)) = Q(x^2)/R(x^2).",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p116-07",
+      "latex": "(6) (11/24){ 1/phi(sqrt x) + 1/phi(-sqrt x) } + 1/(12 phi(x)) = { 1 + 240( 1^3 x^2/(1-x^2) + 2^3 x^4/(1-x^4) + .. ) } / { 1 - 504( 1^5 x/(1-x) + 2^5 x^2/(1-x^2) + .. ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Reading: right side Q(x^2)/R(x). Checked after x -> x^2: (11/24){1/phi(x) + 1/phi(-x)} + 1/(12 phi(x^2)) = Q(x^4)/R(x^2).",
+      "second_reader": "agree"
+    }
+  ]
+}

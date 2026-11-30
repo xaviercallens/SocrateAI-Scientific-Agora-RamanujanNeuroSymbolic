@@ -1,0 +1,70 @@
+{
+ "page": 115,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-151.jpg",
+ "topic": "Enclosure, sheet (2): description of the numbers lambda, their first 20 values, and the coefficients c_1, c_3, c_7, c_13, c_19, c_21",
+ "entries": [
+  {
+   "id": "p115-01",
+   "latex": "3^(a_3) . 7^(a_7) . 13^(a_13) . 19^(a_19) ...  where a_3 = 0 or 1 and a_7, a_13, ... are zeros or positive integers, 7, 13, 19, ... being primes of the form 6k+1.",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Characterisation of the numbers a^2+ab+b^2 with (a,b) = 1; consistent with the enumeration of p115-02 (computed). 'zeros or positive integers' is faint.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p115-02",
+   "latex": "The first 20 values [struck: of lambda] are 1, 3, 7, 13, 19, 21, 31, 37, 39, 43, 49, 57, 61, 67, 73, 79, 91, 93, 97, 103.",
+   "legibility": "clear",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Integer list, not a power series identity. Exact enumeration (Python): the 20 smallest numbers a^2+ab+b^2 with a, b >= 0 coprime are exactly these 20 numbers, in this order. The words 'of lambda' are struck in the sentence.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p115-03",
+   "latex": "c_1 = 1 ,  c_3 = -1 ,  c_7 = 2 cos(2 n pi/7 + 6 tan^(-1) 3 sqrt3)",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Coefficients of formula (2) of page 114. Numerically consistent with the exact p_n (see p114-12): the remainders after lambda <= 3 and lambda <= 7 have the expected size for n = 30..59. Second reader (agree): computed directly from formula (1) of page 114: c_lambda(n) = (-1)^n lambda^3 e^(-n pi sqrt3/lambda) sum over a+omega b of norm lambda (mod units) of (a+omega b)^(-6) exp(-2 pi i n (c+omega d)/(a+omega b)). For n = 1, 2, 3, 5 this gives c_1 = 1, c_3 = -1 and c_7 exactly as written (12 digits).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p115-04",
+   "latex": "c_13 = 2 cos(6 n pi/13 + 6 tan^(-1) 2 sqrt3) ,",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Numerically consistent with the exact p_n (remainder after lambda <= 13 of the size of the lambda = 19 term, n = 30..59). Second reader (agree): computed directly from formula (1) of page 114 (see p115-03): c_13 as written is reproduced to 12 digits for n = 1, 2, 3, 5.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p115-05",
+   "latex": "c_19 = 2 cos(4 n pi/19 - 6 tan^(-1) 5 sqrt3)",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "A sign before '2 cos' is struck out. Numerical test against the exact p_n (n = 30..59, 200 digits): among all c = +-2 cos(2 k n pi/19 +- 6 tan^(-1) 5 sqrt3), k = 1..18, the best fit is k = 2 with the minus sign and no outer sign, i.e. the formula as written (remainder 0.31 of the term size, explained by the lambda = 21 term; the + sign gives 1.58). Second reader (agree): computed directly from formula (1) of page 114 (see p115-03): c_19 as written (minus sign inside, no outer sign) is reproduced to 12 digits for n = 1, 2, 3, 5.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p115-06",
+   "latex": "c_21 = - 2 cos(4 n pi/7 + 6 tan^(-1) 3 sqrt3)",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Numerical finding: as written (inner sign +, clearly inked) this does NOT fit the exact coefficients p_n. Testing all c = +-2 cos(2 k n pi/21 +- 6 tan^(-1) 3 sqrt3), k = 1..20, against p_n for n = 30..59 (with c_1 .. c_19 as on the page), the only fit is c_21 = -2 cos(4 n pi/7 - 6 tan^(-1) 3 sqrt3) (remainder 0.026 of the term size, the size of the lambda = 31 term); the written sign gives a remainder 0.84 of the term size. So the inner sign of the page appears to be a slip (- for +), or equivalently the first argument should be 10 n pi/7. Not a power series identity, hence not given the status MISMATCH; no second reader has seen it. Second reader (agree, the discrepancy stands): on a crop the inner '+' is clearly inked and the argument is underlined (a later mark, perhaps a query). Computed directly from formula (1) of page 114 (see p115-03), n = 1, 2, 3, 5: the sum over norm 21 gives -1.95785968237, 0.0375102881707, 1.94116603366, -1.54000064514, which is -2 cos(4 n pi/7 - 6 tan^(-1) 3 sqrt3) to 12 digits; the formula as written gives 1.58677520942, -1.54000064514, -0.901410445718, 0.0375102881707. So the written c_21 is inconsistent with the page's own formula (1): the inner sign should be minus. Numerical, not a formal power-series check, so the status stays NOT_CHECKED.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p115-07",
+   "latex": "If n is a negative integer the right-hand side of (2) is zero. If |q| >= 1, the right-hand side of (1) is zero. The proofs [...] are exactly similar to those for g_3.",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose. A few words after 'The proofs' are too faint to read (perhaps 'for these results'). 'zero' is underlined twice. Not checked.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+  "page": 119,
+  "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-155.jpg",
+  "topic": "Loose sheet restating the results of the letter of pages 116-118 with phi(x) now the reciprocal 1/(1+24(...)); coefficients p_n of 1/R and q_n of 1/(1+24(...))^2",
+  "entries": [
+    {
+      "id": "p119-01",
+      "latex": "sum lambda_n x^n = { 1 + 240( 1^3 x/(1-x) + .. ) } / { 1 - 504( 1^5 x/(1-x) + .. ) };  lambda_n = T_1 + T_2 + T_5 + T_10 + T_13 +",
+      "legibility": "clear",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Reading: sum lambda_n x^n = Q(x)/R(x) (the a_n of page 117). Asymptotic statement, not a power-series identity. Same as p117-03/07 with lambda_n for a_n; numerical check in p117-04.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p119-02",
+      "latex": "1/{ 1 + 24( x/(1-x) + 3x^3/(1-x^3) + . ) }  -->  -3(T_2 + T_10 + T_26 +)",
+      "legibility": "clear",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Asymptotic statement, not a power-series identity. Same as p117-08 (numerical check there). The arrow stands for 'has coefficients'.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p119-03",
+      "latex": "{ 1 + 240( 1^3 x^2/(1-x^2) + .. ) } / { 1 - 504( 1^5 x/(1-x) + ... ) } = (11/16)(T_1 + T_5 + T_13 + .) - (1/4)(T_2 + T_10 + T_26 + )",
+      "legibility": "clear",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "The 16 and the 4 of the two fractions are overwritten. Not itself a power-series identity. With the page-117 definitions a_n = (sum of all T), b_n = -3 (sum of even-suffix T), i.e. odd-suffix sum = a_n + b_n/3 and even-suffix sum = -b_n/3, the statement is equivalent to the exact identity Q(x^2)/R(x) = (11/16) Q(x)/R(x) + (5/16)/phi_116(x), phi_116 = 1 + 24(...), which is what the check verifies (60 coefficients). The asymptotic series themselves are not checked by this. Second reader (disputed): the page statement is about the asymptotic terms T, and the former check replaced the sums of T by the formal stand-ins a_n + b_n/3 and -b_n/3, i.e. it assumed p117-07/08 (themselves unverified) instead of testing the statement as written; status lowered from VERIFIED_TO_N to NOT_CHECKED. The exact generating-function relation that was actually computed is kept as the derived entry p118-06. Second reader's own numerical recomputation (mpmath, 60 digits, T_1, T_2, T_5 from p117-04, T_10 omitted): the relative error of the written combination at n = 3, 5, 10, 20 is 4e-10, 1e-15, 4e-28, 1e-52, each time of the size of the omitted T_10 term; this supports the written coefficients but is not a proof.",
+      "second_reader": "disputed"
+    },
+    {
+      "id": "p119-04",
+      "latex": "(1 - 2x + 2x^4 - 2x^9 + .)^8 / { 1 - 504( 1^5 x/(1-x) + .. ) } = (2/3)(T_1 + T_5 + .) - (1/3)(T_2 + T_10 [+ ..])",
+      "legibility": "clear",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Not itself a power-series identity. With the page-117 definitions a_n = (sum of all T), b_n = -3 (sum of even-suffix T), i.e. odd-suffix sum = a_n + b_n/3 and even-suffix sum = -b_n/3, the statement is equivalent to the exact identity (1-2x+2x^4-..)^8/R(x) = (2/3) Q(x)/R(x) + (1/3)/phi_116(x), which is what the check verifies (60 coefficients). The asymptotic series themselves are not checked by this. Second reader (disputed): the page statement is about the asymptotic terms T, and the former check replaced the sums of T by the formal stand-ins a_n + b_n/3 and -b_n/3, i.e. it assumed p117-07/08 (themselves unverified) instead of testing the statement as written; status lowered from VERIFIED_TO_N to NOT_CHECKED. The exact generating-function relation that was actually computed is kept as the derived entry p118-07. Second reader's own numerical recomputation (mpmath, 60 digits, T_1, T_2, T_5 from p117-04, T_10 omitted): the relative error of the written combination at n = 3, 5, 10, 20 is 3e-10, 1.5e-15, 6e-28, 2e-52, each time of the size of the omitted T_10 term; this supports the written coefficients but is not a proof.",
+      "second_reader": "disputed"
+    },
+    {
+      "id": "p119-05",
+      "latex": "x(1 + x + x^3 + ...)^8 / { 1 - 504( 1^5 x/(1-x) + . ) } = (1/768)(T_1 + T_5 + ..) + (1/192)(T_2 + T_[10] [..])",
+      "legibility": "partly",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "The end of the line is cut by the edge of the sheet. Not itself a power-series identity. With the page-117 definitions a_n = (sum of all T), b_n = -3 (sum of even-suffix T), i.e. odd-suffix sum = a_n + b_n/3 and even-suffix sum = -b_n/3, the statement is equivalent to the exact identity x(1+x+x^3+..)^8/R(x) = (1/768){Q(x)/R(x) - 1/phi_116(x)}, which is what the check verifies (60 coefficients). The asymptotic series themselves are not checked by this. Second reader (disputed): the page statement is about the asymptotic terms T, and the former check replaced the sums of T by the formal stand-ins a_n + b_n/3 and -b_n/3, i.e. it assumed p117-07/08 (themselves unverified) instead of testing the statement as written; status lowered from VERIFIED_TO_N to NOT_CHECKED. The exact generating-function relation that was actually computed is kept as the derived entry p118-08. Second reader's own numerical recomputation (mpmath, 60 digits, T_1, T_2, T_5 from p117-04, T_10 omitted): the relative error of the written combination at n = 3, 5, 10, 20 is 2e-9, 1e-14, 6e-27, 2e-51, each time of the size of the omitted T_10 term; this supports the written coefficients but is not a proof.",
+      "second_reader": "disputed"
+    },
+    {
+      "id": "p119-06",
+      "latex": "phi(x) = 1/{ 1 + 24( x/(1-x) + 3x^3/(1-x^3) + 5x^5/(1-x^5) + ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "NOT_CHECKED",
+      "note": "Reading: phi(x) = 1/(1 + 24 sum_{k odd} k x^k/(1-x^k)). Definition (reciprocal of the phi of page 116), nothing to check; used in p119-07 to p119-11.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p119-07",
+      "latex": "(2/3){ phi(sqrt x) + phi(-sqrt x) } - (1/3) phi(x) = { 1 + 240( 1^3 x/(1-x) + .. ) } / { 1 - 504( 1^5 x/(1-x) + . ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Checked after x -> x^2. Same as (5) of page 116.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p119-08",
+      "latex": "(11/24){ phi(sqrt x) + phi(-sqrt x) } + (1/12) phi(x) = { 1 + 240( 1^3 x^2/(1-x^2) + . ) } / { 1 - 504( 1^5 x/(1-x) .. ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Checked after x -> x^2. Same as (6) of page 116.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p119-09",
+      "latex": "5/{phi(x)}^2 = { 1 + 240( 1^3 x/(1-x) + .. ) } + 4{ 1 + 240( 1^3 x^2/(1-x^2) + . ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Same as (3) of page 116.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p119-10",
+      "latex": "7/{phi(x)}^3 = -{ 1 - 504( 1^5 x/(1-x) + . ) } + 8{ 1 - 504( 1^5 x^2/(1-x^2) .. ) }",
+      "legibility": "clear",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Same as (4) of page 116.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p119-11",
+      "latex": "phi(x) phi(-x) phi(x^2) = 1/{ 1 - 504( 1^5 x^2/(1-x^2) + 2^5 x^4/(1-x^4) .. ) }",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "VERIFIED_TO_N",
+      "agree_terms": 60,
+      "note": "Reading: right side 1/R(x^2). The exponents in the denominator are overwritten (x corrected to x^2, x^2 to x^4); with them the identity is (2) of page 116 after x -> x^2 and agrees.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p119-12",
+      "latex": "sum p_n x^n = 1/{ 1 - 504( 1^5 x/(1-x) .. ) };  p_n = T_1(n) + T_2(n) + T_5(n) + T_10(n)",
+      "legibility": "partly",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Reading: sum p_n x^n = 1/R(x); the T_mu(n) here are the terms of the series for p_n (page 124, (1)), not those of a_n. Asymptotic statement, not a power-series identity. The coefficient letter is overwritten (a struck letter, then p). Numerical check (mpmath) with T_mu(n) = (2/C) c_mu(n) e^{2n pi/mu}/mu^4, C and c_mu as on page 124: relative error of the four terms 2e-7 at n=1, 5e-10 at n=2, 6e-18 at n=5, 3e-30 at n=10.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p119-13",
+      "latex": "sum q_n x^n = 1/{ 1 + 24( x/(1-x) + 3x^3/(1-x^3) .. ) }^2  then  q_n = 18{ (n + 3/pi) T_2(n) + (n + 15/pi) T_10(n) + .. }",
+      "legibility": "clear",
+      "kind": "asymptotic",
+      "status": "NOT_CHECKED",
+      "note": "Asymptotic statement, not a power-series identity. q_0.. = 1, -48, 1680, -52032, 1508496, ... Numerical check (mpmath, 400 digits): with T_mu(n) the terms of p_n = coefficients of 1/R (p119-12), q_n/(18 (n + 3/pi) T_2(n)) - 1 = 3e-6 at n=3, -4e-14 at n=10, -5e-25 at n=20, and the remainder divided by 18 (n + 15/pi) T_10(n) is 1.00028 at n=10, 1.00001 at n=20, 1.000000006 at n=40. With the T of a_n (page 117) instead the ratio is the constant -1/(4 Q(e^{-2 pi})) = -0.1717, so the T here are those of p_n. Replacing 3/pi by 1/pi, 2/pi, 4/pi or 5/pi leaves an error of order 1/n, so the 3 is confirmed.",
+      "second_reader": "agree"
+    }
+  ]
+}

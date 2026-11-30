@@ -1,0 +1,34 @@
+{
+ "page": 109,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-145.jpg",
+ "topic": "Letter to Hardy, end: the product for {Gamma(1/4)}^24, remark on Gamma(1/6) and Gamma(1/3), signature",
+ "entries": [
+  {
+   "id": "p109-01",
+   "latex": "{Gamma(1/4)/(2 pi^(1/4))}^24 (1 - 1/3^12) {(1 - 1/(1+2i)^12)(1 - 1/(1-2i)^12)} x (1 - 1/7^12)(1 - 1/11^12) ... = 1650 ;",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Not a power series identity. Numerically (mpmath, 40 digits): with Z_1(s) = (1/2) sum over a odd, b even of (a+bi)^(-s) (the Euler product of the page, complex primes normalised with odd real part), {Gamma(1/4)/(2 pi^(1/4))}^(2s)/Z_1(s) = 1650.0 to 15 digits. This is the value 1/a_12 of the table on page 111, which the exact recurrence check there reproduces. The outer exponent is overwritten: 24 written over a struck number; 24 = 2s is the value consistent with the other lines and with the numerics. Second reader (agree): recomputed independently (mpmath, lattice sum over |a|,|b| <= 201): the stated integer is reproduced to 6 digits for s = 4 and to 12 or more digits for s >= 6; with pi^(3/4) in place of pi^(1/4) the value is far off.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p109-02",
+   "latex": "and so on. I am confident that I will certainly get similar results for the powers of Gamma(1/6)[?] and Gamma(1/6) is substantially Gamma(1/3) since Gamma(1/6) sqrt(pi/3) cuberoot(2) = {Gamma(1/3)}^2 .",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "The first Gamma argument in the prose is faint (1/3 or 1/6). The displayed relation is not a power series identity; numerically Gamma(1/6) sqrt(pi/3) 2^(1/3) = 7.17671167274209397... = Gamma(1/3)^2 to 39 digits (mpmath). It is the duplication formula combined with the reflection formula. Second reader (corrected): the first Gamma is now transcribed Gamma(1/6)[?] (was Gamma(1/3)[?]). On an enlarged crop its denominator is the same looped glyph as in the 'Gamma(1/6)' that follows and in the displayed Gamma(1/6), and differs from the open 3 of the Gamma(1/3) at the end of the line. The sense would also allow 1/3 (cf. page 107, where the same glyph is doubtful), hence the [?].",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p109-03",
+   "latex": "But I am not sure whether I'll succeed in dealing with the powers of Gamma(1/5)[?] or not. Could you tell me if any such results were known before? Yours ever S. Ramanujan",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose. The argument of the last Gamma is faint: a fraction 1/5 or 1/8; not decidable from the reproduction. Second reader (agree): re-read on an enlarged crop; the denominator is a closed two-loop glyph (5 or 8), unlike the 6 and 3 of the lines above. Still not decidable.",
+   "second_reader": "agree"
+  }
+ ]
+}

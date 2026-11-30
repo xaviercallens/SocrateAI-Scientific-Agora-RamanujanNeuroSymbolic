@@ -1,0 +1,146 @@
+{
+ "page": 130,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-166.jpg",
+ "topic": "Fourth sheet of the last letter to Hardy: asymptotics of f(q) and of its coefficients; the third order mock theta functions phi, psi, chi with their relations to f; the fifth order functions f, phi, psi, chi (first family).",
+ "entries": [
+  {
+   "id": "p130-01",
+   "latex": "And so f(q) is a Mock theta function. When q = -e^{-t} and t -> 0\nf(q) + sqrt(pi/t) e^{pi^2/(24t) - t/24} -> 4.",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Limit statement. mpmath: the left side is 3.3196 at t = 0.3 and 3.6917 at t = 0.1 (increasing towards 4; the approach is slow, of order t). Not a proof.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-02",
+   "latex": "The coefft. of q^n in f(q) is\n(-1)^{n-1} e^{pi sqrt(n/6 - 1/144)} / (2 sqrt(n - 1/24)) + O( e^{(pi/2) sqrt(n/6 - 1/144)} / sqrt(n - 1/24) )",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Asymptotic statement. Exact coefficients of f (qcheck, 202 terms) against the main term: n = 10: -10 / -9.07; n = 50: -614 / -611.84; n = 100: -18520 / -18532.89; n = 200: -2660008 / -2660175.04; the differences (0.9, 2.2, 12.9, 167) stay below the stated error size (2.4, 13.2, 60.9, 613).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-03",
+   "latex": "It is inconceivable that a single theta function could be found to cut out the singularities of f(q).",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-04",
+   "latex": "Mock theta-functions\nphi(q) = 1 + q/(1+q^2) + q^4/((1+q^2)(1+q^4)) + ...   [Reading: phi(q) = sum_{n>=0} q^{n^2}/(-q^2;q^2)_n]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Definition (third order phi; identification from memory). Used in p130-08.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-05",
+   "latex": "psi(q) = q/(1-q) + q^4/((1-q)(1-q^3)) + q^9/((1-q)(1-q^3)(1-q^5)) + ...   [Reading: psi(q) = sum_{n>=1} q^{n^2}/(q;q^2)_n]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Definition (third order psi). Used in p130-08.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-06",
+   "latex": "chi(q) = 1 + q/(1-q+q^2) + q^4/((1-q+q^2)(1-q^2+q^4)) + ...   [Reading: chi(q) = sum_{n>=0} q^{n^2}/prod_{k=1..n}(1 - q^k + q^{2k})]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Definition (third order chi). Used in p130-10. Above it 'These are' is struck out.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-07",
+   "latex": "These are [struck word] related to f(q) as shown below.",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose; the struck word may be 'substantially'.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-08",
+   "latex": "2 phi(-q) - f(q) = f(q) + 4 psi(-q)",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "First equality of the displayed chain, with f from page 129 (p129-02) and phi, psi from p130-04, p130-05. Agrees to 60 terms.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-09",
+   "latex": "= (1 - 2q + 2q^4 - 2q^9 + ...) / ((1+q)(1+q^2)(1+q^3)...)   [Reading: f(q) + 4 psi(-q) = (sum_{n in Z} (-1)^n q^{n^2}) / (-q;q)_inf]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Second equality: f(q) + 4 psi(-q) against theta_4-type series over (-q;q)_inf. Agrees to 60 terms. The first factor of the denominator is blotted; (1+q) is what the general term gives.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-10",
+   "latex": "[left margin, written vertically]  4 chi(q) - f(q) = [?] (1 - 2q^3 + 2q^12 - ...)^2 / ((1-q)(1-q^2)(1-q^3)...)   [Reading: 4 chi(q) - f(q) = 3 (sum_{n in Z} (-1)^n q^{3n^2})^2 / (q;q)_inf]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "Faint marginal relation. The numerical factor in front of the quotient is only a dot-like mark in the facsimile; the computation decides: with the factor 3 the identity agrees to 60 terms, with 1, 2 or 4 it fails at the constant term (the constant term of 4 chi - f is 3). Exponents 3 and 12 and the square are legible. Second reader (corrected): in a rotated enlargement the place of the numerical factor shows only two or three dots; no '3' can be read, so the transcription now has '[?]' and not '3[?]'. The factor 3 in the Reading is SUPPLIED by the computation (it is fixed by the constant term alone), not read from the ink; the remaining 59 coefficients are the evidence for the rest of the line (exponents 3, 12, the square, the product). The minus signs inside the denominator factors are also invisible in the facsimile. Status kept, with this caveat.",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p130-11",
+   "latex": "[corrected header] These are of the 3rd order.   Mock theta-functions (of 5th order)\nf(q) = 1 + q/(1+q) + q^4/((1+q)(1+q^2)) + q^9/((1+q)(1+q^2)(1+q^3)) + ...   [Reading: f(q) = sum_{n>=0} q^{n^2}/(-q;q)_n]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Definition (fifth order f_0; identification from memory). Used on page 131.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-12",
+   "latex": "phi(q) = 1 + q(1+q) + q^4 (1+q)(1+q^3) + q^9 (1+q)(1+q^3)(1+q^5) + ...   [Reading: phi(q) = sum_{n>=0} q^{n^2} (-q;q^2)_n]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Definition (fifth order phi_0). The exponent 3 in the second product was overwritten on the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-13",
+   "latex": "psi(q) = q + q^3 (1+q) + q^6 (1+q)(1+q^2) + q^10 (1+q)(1+q^2)(1+q^3) [clipped] + ...   [Reading: psi(q) = sum_{n>=0} q^{(n+1)(n+2)/2} (-q;q)_n]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Definition (fifth order psi_0). The last factors of both lines run off the right edge.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-14",
+   "latex": "chi(q) = 1 + q/(1-q^2) + q^2/((1-q^3)(1-q^4)) + q^3/((1-q^4)(1-q^5)(1-q^6)) + ...   [Reading: chi(q) = sum_{n>=0} q^n/(q^{n+1};q)_n]",
+   "legibility": "clear",
+   "kind": "mock_theta",
+   "status": "NOT_CHECKED",
+   "note": "Definition (fifth order chi_0); see p130-15 for the second form.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p130-15",
+   "latex": "= 1 + { q/(1-q) + q^3/((1-q^2)(1-q^3)) + q^5/((1-q^3)(1-q^4)(1-q^5)) + ... }   [Reading: sum_{n>=0} q^n/(q^{n+1};q)_n = 1 + sum_{n>=0} q^{2n+1}/(q^{n+1};q)_{n+1}]",
+   "legibility": "partly",
+   "kind": "mock_theta",
+   "status": "VERIFIED_TO_N",
+   "agree_terms": 60,
+   "note": "The two series for chi(q) (p130-14 and this line) agree to 60 terms. The last denominator is overwritten; (1-q^3)(1-q^4)(1-q^5) is the general term and the reading the computation supports.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "page": 112,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-148.jpg",
+ "topic": "Loose sheet: rough work on the sum over n of 1/((x+ni)^r (x-ni)^s) and its expansion in exponentials, leading to a formula with zeta(r+s) and Ramanujan's phi_{r,s}",
+ "entries": [
+  {
+   "id": "p112-01",
+   "latex": "[struck: (1/2) zeta(0) +] {alpha^s/(2^r |s-1)} (1^(s-1) e^(-alpha) + 2^(s-1) e^(-2 alpha) + ...) + (r/|1) . {alpha^(s-1)/(2^(r+1) |s-2)} (1^(s-2) e^(-alpha) + ...) + {alpha^r/(2^s |r-1)} (1^(r-1) e^(-alpha) + ...) + (s/|1)[?] . alpha^(r-1)/ ... [unfinished]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Unfinished working line (the general term is given under p112-04). The struck first term and the last coefficient are uncertain. A deleted fragment stands to the right: |r+lambda-1 /(|lambda |r-1 2^(r+lambda)) . x^(s-lambda-1)/|s-lambda-1 .",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p112-02",
+   "latex": "= 1 + (1/2)[?] . 1/(1 + 2i pi/alpha)^r (1 - ... [unfinished]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Unfinished; the coefficient before the fraction is overwritten (1/2 or 1). Presumably the n = +-1 terms of the sum of p112-04 after scaling by x^(r+s).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p112-03",
+   "latex": "alpha |r+s-2 / (|r-1 |s-1 2^(r+s-1))",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Isolated term at the right: the leading (non-exponential) term of the expansion, cf. p112-04 with alpha = 2 pi x. Below it, struck: alpha/2 + alpha/(e^alpha - 1).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p112-04",
+   "latex": "alpha = 2 pi x .   2 pi {|r+s-2 /(|r-1 |s-1)} . 1/(2x)^(r+s-1) + {(2 pi)^s/((2x)^r |s-1)} (1^(s-1) e^(-2 pi x) + ...) + (r/|1) . {(2 pi)^(s-1)/((2x)^(r+1) |s-2)} (1^(s-2) e^(-2 pi x) + ...) = 1/x^(r+s) + 1/((x+i)^r (x-i)^s) + 1/((x-i)^r (x+i)^s) + ...",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Not a power series identity in a nome (free parameters r, s, x). With the general term inferred below the identity holds numerically to 25 digits for (r,s) = (2,3), (4,2), (3,3) at x = 0.7 (mpmath); the terms actually written (the first two exponential terms of the r-family only) are a truncation and do not suffice by themselves.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p112-05",
+   "latex": "zeta(r+s) {1/x^(r+s) + 1/((x+i)^r (x-i)^s) + 1/((x-i)^r (x+i)^s) + 1/[(x+2i), (x-2i)] ... [(2x+i), (2x-i)] ...}",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Left-hand side of p112-06. The second line of the brace only lists the pairs x+2i, x-2i, 2x+i, 2x-i; it indicates the double sum over m >= 1, n in Z of 1/((mx+ni)^r (mx-ni)^s), which is what zeta(r+s) times the sum over coprime pairs gives.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p112-06",
+   "latex": "= 2 pi {|r+s-2 /(|r-1 |s-1)} . zeta(r+s-1)/(2x)^(r+s-1) + {(2 pi)^s/((2x)^r |s-1)} phi_{-r,s-1}(e^(-2 pi x)) + (r/|1) . {(2 pi)^(s-1)/((2x)^(r+1) |s-2)} phi_{-r-1,s-2}(e^(-2 pi x)) + r(r+1)/ ... + {(2 pi)^r/((2x)^s |r-1)} phi_{-s,r-1}(e^(-2 pi x)) + ...",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Not a power series identity in a nome. It is p112-04 with x replaced by mx and summed over m >= 1 (sum_m m^(-a) sum_k k^b e^(-2 pi k m x) = phi_{-a,b}(e^(-2 pi x))); p112-04 was verified numerically, this line was not separately computed. The terms after 'r(r+1)/' are left unfinished by the writer; the '2' of (2x)^r in the second term is overwritten.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "page": 122,
+  "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-158.jpg",
+  "topic": "Same letter, second sheet: theta-function method, Dirichlet series method (powers of eta), g_2, g_3 method; 47 cases of the conjecture proved",
+  "entries": [
+    {
+      "id": "p122-01",
+      "latex": "{ (1-x)(1-x^2)(1-x^3) .. }^n when n = 2, 4, 6, 8, 12, 24 [proved by Mordell]; analogous results conjectured for n = 10, 14, 16, 18, 20, 22, 28, 30, 32, 36, 48",
+      "legibility": "clear",
+      "kind": "other",
+      "status": "NOT_CHECKED",
+      "note": "Report on Euler products of the Dirichlet series attached to powers of (x;x)_inf; no identity is stated, nothing to check.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p122-02",
+      "latex": "divisibility of p(n) by 5, 5^2, 7, 7^2, 11, 13, 17, 19, 23, 29, 31 and 37",
+      "legibility": "clear",
+      "kind": "other",
+      "status": "NOT_CHECKED",
+      "note": "Claim about what the method yields, conditional on the conjectured results; not a checkable identity as stated.",
+      "second_reader": "agree"
+    },
+    {
+      "id": "p122-03",
+      "latex": "5^a 7^b 11^c when a = 0,1,2,3; b = 0,1,2,3; c = 0,1,2 amounting to 4x4x3 - 1 or 47 cases",
+      "legibility": "clear",
+      "kind": "numeric",
+      "status": "NOT_CHECKED",
+      "note": "Count only: 4 x 4 x 3 - 1 = 47 is correct arithmetic. The congruences themselves are not checked here.",
+      "second_reader": "agree"
+    }
+  ]
+}

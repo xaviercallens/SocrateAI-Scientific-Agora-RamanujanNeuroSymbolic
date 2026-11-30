@@ -1,0 +1,16 @@
+{
+ "page": 91,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-127.jpg",
+ "topic": "Printed part-title of the Narosa volume: 'Letters from Srinivasa Ramanujan to G.H. Hardy and some sheets from the Lost Notebook'",
+ "entries": [
+  {
+   "id": "p091-01",
+   "latex": "[printed title, no manuscript] Letters from Srinivasa Ramanujan to G.H. Hardy and some sheets from the Lost Notebook",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Printed part-title; no mathematical statement on the page.",
+   "second_reader": "agree"
+  }
+ ]
+}

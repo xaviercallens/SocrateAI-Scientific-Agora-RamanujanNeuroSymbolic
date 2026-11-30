@@ -1,0 +1,79 @@
+{
+ "page": 103,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-139.jpg",
+ "topic": "Continuation: the same for 1/E4 and E2/E4 with exponentials e^{n pi sqrt3/mu}, and the formula (II) for E2 at the images of omega.",
+ "entries": [
+  {
+   "id": "p103-01",
+   "latex": "Sum p_n x^n = 1/(1 + 240(1^3 x/(1-x) + 2^3 x^2/(1-x^2) + ...))",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definition of p_n for this page (reciprocal of E4); no identity to check. Third term of the Lambert series cut off by fading.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p103-02",
+   "latex": "C = 1 + 504(1^5/(e^{pi sqrt3} + 1) - 2^5/(e^{2 pi sqrt3} - 1) + 3^5/(e^{3 pi sqrt3} + 1) - ...)",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "Constant. mpmath: C = 2.88154110079094562... This is 1 - 504 sum k^5 q^k/(1-q^k) at q = -e^{-pi sqrt3}, i.e. E6 at omega; the alternating signs +1, -1, +1 in the denominators are as written and agree with that. Numerical value only.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p103-03",
+   "latex": "If n is 0 or a positive integer then  (i)  (1/3) C p_n = (-1)^n { c_1(n)/1^3 e^{n pi sqrt3} + c_3(n)/3^3 e^{n pi/sqrt3} + c_7(n)/7^3 e^{n pi sqrt3/7} + ... }",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Not a power-series identity. mpmath with the two terms whose c is given (c_1 = 1, c_3 = -1): relative error of (-1)^n (3/C)(e^{n pi sqrt3} - e^{n pi/sqrt3}/27) against p_n is -2.4e-10 (n=3), -1.8e-15 (n=6), -2.8e-27 (n=12), of the size e^{-6 n pi sqrt3/7}/7^3 of the first omitted term. Numerical evidence only. The exponent of the second exponential is faint (n pi/sqrt3 fits the ink and the numbers). Second reader (agree): recomputed independently, same relative errors (-2.4e-10, -1.8e-15, -2.8e-27).",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p103-04",
+   "latex": "(ii)  (1/3) C u_n = (-1)^n { c_1(n)/1^2 e^{n pi sqrt3} + [c_3(n)/3^2] e^{n pi/sqrt3} + c_7(n)/7^2 e^{n pi sqrt3/7} + ... }",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Second coefficient lost in the scan, restored by analogy with (i) and with (ii) for negative n. mpmath, two terms: relative error -4.5e-9 (n=3), -1.2e-14 (n=6), -2.0e-26 (n=12). Numerical evidence only.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p103-05",
+   "latex": "where c_1(n) = 1, c_3(n) = -1, ..., and  Sum u_n x^n = (pi/(2 sqrt3)) * (1 - 24(x/(1-x) + 2x^2/(1-x^2) + 3x^3/(1-x^3) + ...))/(1 + 240(1^3 x/(1-x) + 2^3 x^2/(1-x^2) + ...))",
+   "legibility": "partly",
+   "kind": "q_series",
+   "status": "NOT_CHECKED",
+   "note": "Definitions (transcendental factor; no identity to check). c_7(n) is not written out. A blot follows the closing bracket.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p103-06",
+   "latex": "If n is a negative integer then  (i)  0 = c_1(n)/1^3 e^{n pi sqrt3} + c_3(n)/3^3 e^{n pi/sqrt3} + c_7(n)/7^3 e^{n pi sqrt3/7} + ...",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Infinite series with slowly decaying terms and unspecified c_mu(n); not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p103-07",
+   "latex": "(ii)  0 = c_1(n)/1^2 e^{n pi sqrt3} + c_3(n)/3^2 e^{n pi/sqrt3} + c_7(n)/7^2 e^{n pi sqrt3/7} [+ ...]",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Same remark as entry 06; the last exponent is cut off by fading. Not checked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p103-08",
+   "latex": "These are proved using the formula: If ad - bc = 1, q = e^{i pi (c + omega d)/(a + omega b)}, omega = (-1 + i sqrt3)/2,  (II)  then  (pi/(2 sqrt3)){1 - 24(q^2/(1-q^2) + 2q^4/(1-q^4) + 3q^6/(1-q^6) + ...)} = a^2 - ab + b^2",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Not a formal power-series identity. mpmath (60 digits) at (a,b,c,d) = (1,0,0,1), (2,1,1,1), (3,2,4,3), (1,1,0,1): left side = 1, 3, 7, 1 = a^2 - ab + b^2 to full working precision. Numerical evidence; transformation law of E2 at tau = omega (identification from memory, not checked against the literature). A crossed-out '= a^2 + ...' ends the first line. Second reader (agree): recomputed at the same four points and at (1,-1,0,1), (2,-1,1,0): 3 and 7 to 12 digits.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "page": 121,
+  "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-157.jpg",
+  "topic": "Letter to Hardy from Fitzroy House, first sheet: on the Trinity fellowship, and four methods for the congruences of p(n)",
+  "entries": [
+    {
+      "id": "p121-01",
+      "latex": "sum p_[lambda?](n) x^n = 1/{ (1-x)(1-x^2)(1-x^3) .. }^[lambda?]",
+      "legibility": "partly",
+      "kind": "q_series",
+      "status": "NOT_CHECKED",
+      "note": "Reading: sum_{n>=0} p_lambda(n) x^n = (x;x)_inf^(-lambda); p(n) = p_1(n). Definition, nothing to check. The suffix of p and the outer exponent are small and read as lambda. Second reader (corrected): the two small glyphs (suffix of p, outer exponent) cannot be told apart from n or r in the ink; they are now marked [lambda?] in the transcription instead of being given as certain.",
+      "second_reader": "corrected"
+    },
+    {
+      "id": "p121-02",
+      "latex": "p(5n+4) == 0 mod 5,  p(7n+5) == 0 mod 7",
+      "legibility": "partly",
+      "kind": "numeric",
+      "status": "NOT_CHECKED",
+      "note": "Congruences, not power-series identities. The modulus of the second is blotted (reads like 8 or 7); 7 is the only reading that is true. Verified for all coefficients below x^60 (n <= 10 and n <= 7) from 1/(x;x)_inf; p(7n+5) == 0 mod 8 fails at once (p(5) = 7).",
+      "second_reader": "agree"
+    }
+  ]
+}

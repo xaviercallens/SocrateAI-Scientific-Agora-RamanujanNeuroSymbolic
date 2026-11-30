@@ -1,0 +1,106 @@
+{
+ "page": 94,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-130.jpg",
+ "topic": "Letter to Hardy on sums of fourth powers (facsimile printed sideways, two sheets per page; sheet order (1) p93 right, (2) p94 left, (3) p94 right, (4) p93 left, (5) p95, (6) p96). Sheet (2): the identity mu^4+nu^4+(mu+nu)^4 = 2(mu^2+mu nu+nu^2)^2 and its consequence; sheet (3): the asymptotic formula C^s n^(s/2-1)/Gamma(s/2) {T_1+T_2+...} with T_1..T_12 and C = pi sqrt(pi/3)",
+ "entries": [
+  {
+   "id": "p094-01",
+   "latex": "[sheet (2), left half] (2)\nall the coefficients after a certain point in the expansion of\n(1)   { 1 + 6 ( phi(x) - phi(x^4) + phi(x^16) - phi(x^25) + ... ) }^s\nare all greater than 0 by using the partition method.",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "A hypothesis, not an identity. The series in braces is the one verified in p093-06.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p094-02",
+   "latex": "Then since  mu^4 + nu^4 + (mu+nu)^4 = 2 (mu^2 + mu nu + nu^2)^2",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Polynomial identity, not a q-series: expanding by hand both sides are 2mu^4 + 4mu^3 nu + 6mu^2 nu^2 + 4mu nu^3 + 2nu^4, so it is true.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p094-03",
+   "latex": "it follows that all even numbers can be expressed as the sum of 3s fourth powers after a certain point. Since any odd number is the sum of a fourth power and an even number it follows that all odd numbers can be expressed as the sum of 3s+1 fourth powers after a certain point onwards.",
+   "legibility": "clear",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Prose deduction (conditional on the hypothesis of sheet (2)). Faint x's and +'s between the lines are set-off.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p094-04",
+   "latex": "Now the asymptotic value of the coefficient of x^n in (1) according to the partition method is\n[sheet (3), right half] (3)\n(2).   C^s n^{s/2 - 1} / Gamma(s/2)  { T_1 + T_2 + T_3 + T_4 + ... }\nwhere T's are the terms arising out of the partition method; e.g.",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Asymptotic statement (circle method); not a power-series identity. The exponent of n is read (1/2)s - 1.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p094-05",
+   "latex": "T_1 = 1 ;   T_2 = (-1)^{n+s} (1/2)^s ;",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Struck words around the exponents. Numerical check (mpmath, f(x) = 1+6 sum chi(n) phi(x^(n^2)) evaluated at x = -e^(-t), t = 1e-5): f(-e^-t)/f(e^-t) = -0.494, expected -1/2; consistent with (-1)^n (-1/2)^s. Second reader (agree): recomputed independently (mpmath, exact Gauss sums summed against chi(d)/d with the digamma function): the ratio of the leading singular term at x = e^(2 pi i h/k) to that at x = 1 is -1/2 for k = 2, as on the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p094-06",
+   "latex": "T_3 = 2 cos( pi s/2 - 2 pi n/3 ) . (1/3)^{s/2}",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Numerical check as above at x = e^(2 pi i/3 - t): ratio has modulus 0.5768 (expected 3^(-1/2) = 0.5774) and argument 1.569 (expected pi/2). Consistent. Second reader (agree): recomputed independently (mpmath, exact Gauss sums summed against chi(d)/d with the digamma function): the ratio of the leading singular term at x = e^(2 pi i h/k) to that at x = 1 is i/sqrt(3) for k = 3, h = 1: modulus^2 1/3, angle pi/2, as on the page. The exponent of (1/3) lies under a struck word.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p094-07",
+   "latex": "T_4 = 2 cos( s tan^{-1} 3 - pi n/2 ) . (5/8)^{s/2}",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Numerical check at x = e^(2 pi i/4 - t): modulus 0.7886 (expected (5/8)^(1/2) = 0.7906), argument 1.244 (expected tan^-1 3 = 1.2490); exact value of the ratio (1+3i)/4. Consistent. The denominator 8 is blotted. Second reader (agree): recomputed independently (mpmath, exact Gauss sums summed against chi(d)/d with the digamma function): the ratio of the leading singular term at x = e^(2 pi i h/k) to that at x = 1 is (1+3i)/4 for k = 4, h = 1: modulus^2 5/8, angle tan^-1 3, as on the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p094-08",
+   "latex": "T_6 = 2 cos( pi s/2 - pi n/3 ) . (1/12)^{s/2}",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Numerical check at x = e^(2 pi i/6 - t): modulus 0.2857 (expected 12^(-1/2) = 0.2887), argument 1.567 (expected pi/2). Consistent. Second reader (agree): recomputed independently (mpmath, exact Gauss sums summed against chi(d)/d with the digamma function): the ratio of the leading singular term at x = e^(2 pi i h/k) to that at x = 1 is i/sqrt(12) for k = 6, h = 1: modulus^2 1/12, angle pi/2, as on the page.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p094-09",
+   "latex": "T_12 = { 2 cos( s tan^{-1}(2 [?]/3) - pi n/6 [?] ) + (-1)^s . 2 cos( s tan^{-1}(2/3) - 5 pi n/6 ) } (13/48)^{s/2}",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "The second argument of the first cosine is struck through and rewritten (read pi n/6 from the pattern); '2/3' and '13/48' were re-read on a 3x crop and are what the ink shows (13 = 2^2+3^2, 48 = 4*12, so the two are mutually consistent). NUMERICALLY THIS TERM DOES NOT MATCH: at x = e^(2 pi i/12 - t), t = 1e-5, f(x)/f(e^-t) has modulus 0.4561 and argument 0.3248, and at x = e^(2 pi i 5/12 - t) modulus 0.4542, argument 0.326 - pi; an exact evaluation (Gauss sums mod 12 and mod 3, by hand) gives the ratio (3+i)/(4 sqrt 3), i.e. modulus (5/24)^(1/2) = 0.4564 and angle tan^-1(1/3) = 0.3218, against (13/48)^(1/2) = 0.5204 and tan^-1(2/3) = 0.5880 on the page. So either the page has a slip here (3+2i for 3+i) or my reading of the struck line is wrong; the (-1)^s and the 5 pi n/6 are confirmed. Status stays NOT_CHECKED because this is an asymptotic term, not a power-series identity. Second reader (corrected: one glyph demoted to [?]; the discrepancy stands): on 6x and 8x crops the second cosine has tan^-1 2/3 clearly and the last factor reads (13/48) (the 3 heavy, perhaps overwritten); the numerator of the fraction after the first tan^-1 is a tiny overwritten glyph that I cannot tell between 1 and 2, so it is now marked [?]. Independent computation (as for T_2..T_6): for k = 12 the ratios are (3+i)/(4 sqrt 3) for h = 1, its negative for h = 5, and the conjugates for h = 11, 7: modulus^2 = 10/48 = 5/24 and angle tan^-1(1/3), and the factor (-1)^s between the two cosines is right. So the first reader's finding is confirmed: the page's tan^-1(2/3) and 13/48 belong to 3+2i, the true value is 3+i; as inked the T_12 term is numerically wrong (a slip on the page, or a misread 10/48 and 1/3 that the ink of the second cosine does not support).",
+   "second_reader": "corrected"
+  },
+  {
+   "id": "p094-10",
+   "latex": "The constant C = 3 sqrt(pi) ( 1 - 1/2 + 1/4 - 1/5 + ... ) = pi sqrt( pi/3 ).",
+   "legibility": "partly",
+   "kind": "numeric",
+   "status": "NOT_CHECKED",
+   "note": "mpmath: 1 - 1/2 + 1/4 - 1/5 + ... = 0.6045998 = pi/(3 sqrt 3), and 3 sqrt(pi) * that = 3.2148757 = pi sqrt(pi/3) to 40 digits. Also f(e^-t) sqrt(t) = 3.1885 at t = 1e-5 (tends to C slowly). A numerical value, not a q-series identity. Second reader (agree): L(1, chi_-3) = pi/(3 sqrt 3) recomputed; the series 1 - 1/2 + 1/4 - 1/5 is as inked.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p094-11",
+   "latex": "If the asymptotic value of the coefficient of x^n in (1 + 2x + 2x^4 + 2x^9 + ...)^s be\npi^{s/2} n^{s/2 - 1} / Gamma(s/2)  { t_1 + t_2 + t_3 + ... }   [continues on sheet (4), page 93]",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Several words struck and rewritten ('expansion' struck, 'value' written above). The classical singular-series form for sums of s squares (from memory); asymptotic, no exact check.",
+   "second_reader": "agree"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "page": 96,
+ "image": "input/LostNotebook_Narosa_1988/images/lost_nb_p-132.jpg",
+ "topic": "Letter to Hardy on sums of fourth powers (facsimile printed sideways, two sheets per page; sheet order (1) p93 right, (2) p94 left, (3) p94 right, (4) p93 left, (5) p95, (6) p96). Sheet (6): number of representations by 3 fourth powers exceeds 2^((1/2-eps) log N/log log N) infinitely often; a_1+...+a_n ~ Cn/sqrt(log n) for sums of two squares; question for s-th powers; signature",
+ "entries": [
+  {
+   "id": "p096-01",
+   "latex": "[sheet (6)] (6)\nFrom the formula  mu^4 + nu^4 + (mu+nu)^4 = 2 (mu^2 + mu nu + nu^2)^2",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "Same polynomial identity as p094-02 (true by expansion); the right side is at the paper's edge and partly lost.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p096-02",
+   "latex": "it is quite easy to prove that the number of ways in which a number N can be expressed as the sum of 3 fourth powers is greater than\n2^{ (1/2 - epsilon) log N / log log N }\nfor an infinity of values of N.",
+   "legibility": "clear",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "Asymptotic lower bound for infinitely many N; no exact check possible.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p096-03",
+   "latex": "If a_lambda = 1,  lambda = mu^2 + nu^2\nand a_lambda = 0,  lambda != mu^2 + nu^2\nthen  a_1 + a_2 + ... + a_n ~ C n / sqrt(log n)\nwhere C is a constant. [circled, added:] it is known that",
+   "legibility": "partly",
+   "kind": "asymptotic",
+   "status": "NOT_CHECKED",
+   "note": "The Landau-Ramanujan asymptotic for the number of sums of two squares (identification from memory, not checked against the literature). The exponents 2 on mu, nu are faint. Asymptotic, no exact check.",
+   "second_reader": "agree"
+  },
+  {
+   "id": "p096-04",
+   "latex": "Could you tell me if there are results like this to other powers that is to say if a_lambda = 1,  lambda = mu^s + nu^s\nand a_lambda = 0,  lambda != mu^s + nu^s\nthen is the order of a_1 + a_2 + ... + a_n known?\nEver yours\nS. Ramanujan",
+   "legibility": "partly",
+   "kind": "other",
+   "status": "NOT_CHECKED",
+   "note": "A question and the signature; nothing to check.",
+   "second_reader": "agree"
+  }
+ ]
+}

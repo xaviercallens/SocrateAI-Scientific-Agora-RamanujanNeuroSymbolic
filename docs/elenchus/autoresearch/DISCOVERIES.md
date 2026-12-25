@@ -53,3 +53,29 @@ Not searched: zbMATH, MathSciNet, MathOverflow, Andrews–Berndt volumes, Lean Z
 - H04: finiteness of all zeros; H12: mod 7 and 11 literature check; H11 inconclusive; H07 and H14 still conditional on identities (H07: Gauss and four-square; H14: heat and derivative identities). Jacobi's cube no longer blocks H48 or H06, so H48 can now be formalised.
 - p(11n+6) ≡ 0 mod 11 is not covered; needs a different argument.
 - Human review of definitions (τ, θ₄, L_c) and of all scores; a specialist question on H27.
+
+## (iv) Addendum 2026-12-25: τ congruences, the 691 congruence, weight-12 rigidity, H27 family `d = M`
+
+Written by an AI agent session. No human review. **No new mathematics**: every statement below is classical (Ramanujan 1916, Carlitz, Pan 2006). The value is the kernel check. Each file was compiled with `flock ... lake env lean <file>` from `dualscale/lean`: 0 errors, 0 warnings. `#print axioms` (scratch copies) on the theorems named below: `propext, Classical.choice, Quot.sound` only. `dualscale/ci/audit_lean.py`: passed on 102 files. `tools/mathesis-gate/mathesis_gate.py --report-only --skip-footprints` on `Elenchus/Autoresearch`: hygiene and vacuity pass (footprints not run).
+
+| File | Lean name | statement | source |
+|---|---|---|---|
+| `TauCongruences.lean` | `tau_odd_iff`, `tau_mod3`, `tau_mod5`, `tau_mod7`, `tau_mod23` | τ(n) odd iff n is an odd square; 3 ∣ τ(3n); 5 ∣ τ(5n); 7 ∣ τ(n) for n ≡ 0,3,5,6 mod 7; 23 ∣ τ(n) for n a non-residue mod 23 | Ramanujan 1916 |
+| `Tau691.lean` | `tau_sigma_691_iff_theta`, `theta_coeff_two` | 691-congruence ⇔ integrality of E₁₂ + (24h − 65520/691)Δ; its q² coefficient is 196560 − 576h | classical |
+| `Tau691Unconditional.lean` | `qExpansion_discriminant` | the analytic q-expansion of Mathlib's Δ is the formal series X·∏(1−Xⁿ)²⁴ | bridge analytic/formal |
+| | `deltaIdentity`, `e12Identity` | 1728Δ = E₄³ − E₆², 691E₁₂ = 441E₄³ + 250E₆² as formal power series | classical; Mathlib's dimension formula and Sturm bound |
+| | `ramanujan_tau_691` | 691 ∣ τ(n) − σ₁₁(n) for all n, no hypothesis | Ramanujan 1916 |
+| `Tau691Corollaries.lean` | `weight12_qExpansion`, `isNiemeierTheta_of_modularForm` | a level-one weight-12 form with a₀ = 1 is E₁₂ + (a₁ − 65520/691)Δ; with integer coefficients and a₁ = 24h it has the Niemeier shape | classical |
+| | `tau_formula` | 756τ(n) = 65σ₁₁(n) + 691σ₅(n) − 691·252·Σσ₅(i)σ₅(n−i), n ≥ 1 | Ramanujan |
+| | `e8Identity`, `sigma_seven_convolution` | E₄² = E₈; σ₇(n) = σ₃(n) + 120Σσ₃(i)σ₃(n−i), n ≥ 1 | classical |
+| `TauStabilisation.lean` | `H21_tau_eq`, `tau_three`, `tau_four` | the truncated-product τ of `H21.lean` equals the infinite-product τ; τ(3) = 252, τ(4) = −1472 | closes the "stabilisation NOT proved" remark of H21 |
+| `H27Carlitz.lean` | `cyclotomic_dvd_L0_self_iff` | for M > 0: Φ_M ∣ L0(X, M) ⇔ M ≡ ±2 mod 5 | Carlitz; Lemma 1.1 of Cigler arXiv:1604.07977 |
+| | `cyclotomic_dvd_L0_of_H27` | the "if" direction of H27 for L0 (both families) | Carlitz; Pan 2006 (via Cigler) |
+
+Still not proved:
+
+- The full congruences τ(n) ≡ nσ₃(n) mod 7, τ(n) ≡ nσ₁(n) mod 5, τ(n) ≡ n²σ₁(n) mod 3 (only the vanishing cases are). They need Ramanujan's derivative identities for E₂, which Mathlib does not have as q-expansion statements.
+- Anything about lattices. `isNiemeierTheta_of_modularForm` reduces the Niemeier statement to one input, that the theta series of an even unimodular lattice of rank 24 is a level-one modular form of weight 12; no lattice is defined.
+- The converse of H27 (no other cyclotomic factors) for d ≠ M, and the L1 family Φ_{M+1} ∣ L1(M).
+
+**H27 literature update (2026-12-25).** Read: J. Cigler, *Some divisibility properties of q-Fibonacci numbers*, arXiv:1604.07977 (via alphaXiv; statements below are from reading notes, equation numbers to be rechecked against the PDF before any citation). With F_{n+1}(q) = L0(q, n): Lemma 1.1 (attributed to Carlitz) is "Φ_n ∣ F_{n+1} iff n ≡ ±2 mod 5"; equation (1.7) (attributed to H. Pan, Discrete Math. 306 (2006) 2118–2127) is F_{5n} ≡ 0 mod Φ_{5n}; Theorem 2.1 gives divisibility of F_{5^k m} by [5^k]_{q^m}; Corollary 1.2 evaluates F_{kn+ℓ} at a primitive k-th root of unity through ordinary Fibonacci numbers and the values F_ℓ(ζ_k), G_ℓ(ζ_k), ℓ < k. Consequence for H27: **both divisibility families of H27 are in the literature** (the d = M family exactly; the 5 ∣ d family at least for d = M+1, and for d ∣ M+1 by the periodicity argument of `H27.lean` or Theorem 2.1), contrary to the earlier note that the 5 ∣ d family "was not found". Corollary 1.2 is the natural tool for the converse; it was not formalised and no proof of the converse was derived from it here. What was not found in this source: the completeness statement (the list of d is exhaustive for every M). Pan's paper itself was not read. Not searched: zbMATH, MathSciNet. The completeness statement remains evidence only (`experiments/h27_round2.py`).

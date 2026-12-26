@@ -308,3 +308,27 @@ Each finding was confirmed by the producer with one command before anything was 
 ### (ix.4) Still not proved
 
 Unchanged from (viii.3).
+
+## (x) Round 6 (H77–H82), 2026-12-26 (night)
+
+Written by an AI agent. No human review. Nothing here is a novelty claim. The statements H77 to H80 were frozen before the first computation; H81 and H82 are repaired statements, each written to a new file before its first run. The numbers of this section are generated from `results/H77.json` to `results/H82.json`; the runs are in `log_round6.tsv`. Evidence is exact: Python integers and rational or fixed-point interval arithmetic with outward rounding (`experiments/round6_lib.py`).
+
+| id | statement in short | status | score | what the run showed |
+|---|---|---|---|---|
+| H77 | F = −ζ(s)ζ(s−11)/L(Δ, s) is positive and strictly increasing on (9, 12), so for each of the 19 Coxeter numbers h ≥ 4 of the 24 lattices Z_h has exactly one zero in (9, 12). | `false` | 4 (E3 N1 V0 F0) | False as written, by the count only: the list has 16 distinct values h ≥ 4 (21 lattices), not 19. The analytic claims (a), (b), (c) are certified by interval arithmetic: ζ′/ζ(−1) = 1.98505, ζ′/ζ(−1/2) = 1.73583, |correction| ≤ 0.0275 on [9, 12]. Run: 147 cases, controls false 3/3, 5.3 s. |
+| H78 | For h = 0, 2, 3 (Leech, A₁²⁴, A₂¹²), Z_h < 0 on [6, 12), hence no zero in the real interval (0, 12). | `keep` | 7 (E3 N1 V1 F2) | The three sub-claims are certified on their whole intervals: L(Δ, s) ≥ 0.565 on [6, 12]; on [7, 9] the ζ term is ≤ 0.986 and the L term ≤ −16.68; ζ(s−11) ≤ 0 on [6, 7] and [9, 12). The last two steps (sign of Z_h, functional equation) are logic, not computation. First run, no fix. Run: 222 cases, controls false 3/3, 3.5 s. |
+| H79 | The coprime table of the coefficients of η⁴⁶ has rank 7 on the doubled window a, b ≤ 200. | `false` | 4 (E3 N1 V0 F0) | False: the rank is 8 over ℚ, modulo two large primes and on the transposed table. The H66 window still gives 7. Run: 837 cases, controls false 4/4, 7.2 s. |
+| H80 | The zeta function of A₂¹² has no zero with Re s ≥ 12.001 and |Im s| ≤ 1000, and none with Re s ≥ 12.2 at any height. | `keep` | 5 (E2 N1 V1 F1) | Certified at the second iteration (first run inconclusive: 1999 of 2000 boxes, the box at the pole failed by design). Floating-point exploration, not evidence: no event on Re s = 12.001 up to height 10⁵. Run: 2197 cases, controls false 3/3, 23.7 s. |
+| H81 | H77 with the count corrected: the 16 distinct Coxeter numbers h ≥ 4 (new id, same computation). | `keep` | 7 (E3 N1 V1 F2) | Certified by interval arithmetic for the 16 values; not an independent test of H77 (same script, same run design). Run: 147 cases, controls false 3/3, 5.2 s. |
+| H82 | H79 repaired (new id, fresh window): rank 8 on the tripled window a, b ≤ 300. | `keep` | 4 (E3 N1 V0 F0) | True on the window: rank 8 again (45 × 38 table). A finite window gives only rank ≥ 8 for the infinite table. Run: 1710 cases, controls false 3/3, 51.0 s. |
+
+Counts over the 6 ids: `false`: 2 (H77, H79); `keep`: 4 (H78, H80, H81, H82). Of the four frozen statements, 2 are false as written and 2 are kept. H80 needed two iterations; both are in the log.
+
+### What is not proved
+
+- No hypothesis of this round (H77 to H82) is in Lean. The certificates are interval computations by a library written in this round and read by nobody else; their analytic inputs (Euler–Maclaurin with Lehmer's remainder bound, the functional equation of ζ, the Mellin representation of L(Δ, s), Hecke's bound |τ(n)| ≤ (6/5)n⁶ for the tails, the Euler product bound) are taken as known.
+- H77 and H81: the uniqueness of the zero is certified on (9, 12) only; the list of 24 Coxeter numbers is taken from the literature. H81 is the same computation as H77 with the count corrected, so it is not an independent confirmation.
+- H78: the passage from [6, 12) to (0, 12) uses the functional equation of Z_h, taken as known; real s ≤ 0 and s > 12 are not part of the statement.
+- H79 and H82: the rank of the infinite table of η⁴⁶ is not determined. The finite ranks are 7 (a, b ≤ 100), 8 (≤ 200), 8 (≤ 300), which gives rank ≥ 8 only.
+- H80: nothing for 12 < Re s < 12.001, nothing above height 1000 for Re s < 12.2, and no zero of the zeta function of A₂¹² with Re s > 12 is exhibited. The scan to height 10⁵ is double-precision exploration (tier X); a line scan can miss a zero. A by-product of the scan, a floating-point candidate zero near 11.957647 + 7563.665439 i, has Re s < 12, is outside the statement, and is not certified.
+- H61 of round 5, full statement: `dualscale/lean/DualScale/Elenchus/Autoresearch/H61Full.lean` (written in the same session, after the six runs above) compiles with `lake env lean` (exit code 0, no warning, standard axioms only on its 62 theorems). It proves, in S⟦x⟧⟦u⟧ for any commutative ring S: the functional equation for the infinite sums, the existence and uniqueness of the root D(u) = 1 + O(u), and D(u)·D(−u/D(u)) = 1 (`H61_full`, `H61_rogersRamanujan`). It does not prove: Euler's expansion linking the double series to the form of `hypotheses/H61.md`; the relations between the coefficients y_k; the closed forms of y₁ and y₃; the link with the zeros. The file was compiled by its producer only: it is in no ledger, in no workflow, not in `Round5Audit.lean`, and no other model or person has read it.

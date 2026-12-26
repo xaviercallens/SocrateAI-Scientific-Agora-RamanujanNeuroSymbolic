@@ -1,0 +1,149 @@
+{
+ "id": "H82",
+ "status": "keep",
+ "status_note": "True on the tested window: the rank of the 45 x 38 table (a, b <= 300, m <= 90000) is 8 over Q, modulo two large primes and on the transposed table. This is a finite window: a rank on a finite table is a lower bound for the infinite table, not its value.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "exact integers, three independent rank computations plus the transposed table, calibrations (doubled window 8, n = 24 rank 1), 3 controls false, on a window not used before the statement was written",
+  "N": "a finite rank computation",
+  "V": "the value 8 is the heuristic count already written in H66; nothing new",
+  "F": "a rank on a finite window; no general statement to formalise"
+ },
+ "statement": "With c_46(m), the alternation rule and the row and column sets A, B defined exactly as in `H66.md`, but with the two lists of alternate primes continued by the same rule up to 293 (a, b <= 300) and the coefficients computed for m up to 9 * 10^4, the rank over Q of the table c_46(ab) is exactly 8.",
+ "what_is_and_is_not_shown": "Rank 8 on the tripled window, by fraction-free elimination over Q, mod 2^61-1, mod 2^89-1 and on the transposed table. Calibration: doubled window 8 (as in H79), n = 24 rank 1, n = 44 rank 4. NOT shown: that the infinite table has rank 8 (only rank >= 8 follows); any identification of the 8 components with Hecke eigenforms.",
+ "evidence": "One run of experiments/h82.py: ok = True, range 'n = 46, a, b <= 300 (45 x 38), m <= 90000', 1710 cases, 51.0 s. True on the tested window: the rank of the 45 x 38 table (a, b <= 300, m <= 90000) is 8 over Q, modulo two large primes and on the transposed table. This is a finite window: a rank on a finite table is a lower bound for the infinite table, not its value.",
+ "controls": "3 of 3 perturbed statements are false, as required. 'rank <= 7' is false (8); 'rank 8 for n = 44' is false (4); a pseudo-random matrix with the same zero pattern has rank 35, not <= 8.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None. First run, 51.0 s.",
+ "run": {
+  "cases": 1710,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H82",
+  "ok": true,
+  "range": "n = 46, a, b <= 300 (45 x 38), m <= 90000",
+  "seconds": 51.0
+ },
+ "run_detail": {
+  "P1 (to 293)": [
+   5,
+   11,
+   17,
+   23,
+   31,
+   41,
+   47,
+   59,
+   67,
+   73,
+   83,
+   97,
+   103,
+   109,
+   127,
+   137,
+   149,
+   157,
+   167,
+   179,
+   191,
+   197,
+   211,
+   227,
+   233,
+   241,
+   257,
+   269,
+   277,
+   283
+  ],
+  "P2 (to 293)": [
+   7,
+   13,
+   19,
+   29,
+   37,
+   43,
+   53,
+   61,
+   71,
+   79,
+   89,
+   101,
+   107,
+   113,
+   131,
+   139,
+   151,
+   163,
+   173,
+   181,
+   193,
+   199,
+   223,
+   229,
+   239,
+   251,
+   263,
+   271,
+   281,
+   293
+  ],
+  "calibration: rank n = 24 on the tripled window": [
+   1,
+   1,
+   1
+  ],
+  "calibration: rank n = 46 on the doubled window": [
+   8,
+   8,
+   8
+  ],
+  "calibration_ok": true,
+  "coefficients computed for m up to": 90000,
+  "controls_hold(should be false)": {
+   "rank 8 for n = 44 on the tripled window": false,
+   "rank <= 7 for n = 46 on the tripled window": false,
+   "rank <= 8 for a pseudo-random matrix with the zero pattern of n = 46 (tripled window)": false
+  },
+  "largest index used": 86435,
+  "matrix_shape": [
+   45,
+   38
+  ],
+  "measured": 8,
+  "predicted": 8,
+  "rank n = 44 on the tripled window": [
+   4,
+   4,
+   4
+  ],
+  "rank n = 46, tripled window [over Q, mod 2^61-1, mod 2^89-1]": [
+   8,
+   8,
+   8
+  ],
+  "rank n = 46, tripled window, transposed elimination": 8,
+  "rank of the pseudo-random matrix with the same zero pattern": 35,
+  "statements_tried": 4,
+  "the alternation rule reproduces the H66 lists up to 97 and the H79 lists up to 199": [
+   true,
+   true
+  ]
+ },
+ "statements_tried": 4,
+ "novelty_search": "No separate search; see H79 (web search of 2026-12-26, nothing found on the decomposition of eta^46 in the snippets read). Not a claim of novelty.",
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h82.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 6,
+ "date": "2026-12-26"
+}

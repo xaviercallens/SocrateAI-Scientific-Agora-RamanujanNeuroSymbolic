@@ -1,0 +1,291 @@
+{
+ "id": "H77",
+ "status": "false",
+ "status_note": "FALSE as written, by its count only: the statement names 'the 19 Coxeter numbers h >= 4 of the Niemeier lattices'; there are 16 distinct Coxeter numbers h >= 4 (19 distinct in all, 21 lattices with h >= 4). The mathematical sub-claims are all certified by rational interval arithmetic: (a) zeta'/zeta >= 3/2 on (-2, 1), (b) |zeta'/zeta - L'/L| <= 1/20 on [9, 12], (c) F > 0 and strictly increasing on (9, 12), and uniqueness of the zero of Z_h in (9, 12) for each of the 16 values h >= 4 (the argument holds for every real h > 2730/691). The repaired statement is H81.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "interval enclosures on whole intervals (147 leaves), 3 controls refuted by certified counterexamples, independent second computations at 6 points by different methods (functional equation; Mellin integral)",
+  "N": "a short deduction from classical facts, but not an obvious corollary",
+  "V": "false as written (count); see H81",
+  "F": "as written the statement is false; the formalisable statement is H81"
+ },
+ "statement": "Let F(s) = -zeta(s) zeta(s-11) / L(Delta, s) for real s in (9, 12); then (a) zeta'(u)/zeta(u) >= 3/2 for every real u in (-2, 1), (b) |zeta'(s)/zeta(s) - L'(Delta, s)/L(Delta, s)| <= 1/20 for every real s in [9, 12], hence (c) F is positive and strictly increasing on (9, 12), and for each of the 19 Coxeter numbers h >= 4 of the Niemeier lattices the function Z_h(s) = (65520/691) zeta(s) zeta(s-11) + (24h - 65520/691) L(Delta, s) has exactly one zero in (9, 12).",
+ "what_is_and_is_not_shown": "Certified on whole intervals, with integer-endpoint interval arithmetic and outward rounding: (a) on (-2, 1): on [-2, -31/16] zeta' < 0 and zeta' - (3/2) zeta <= 0, with zeta(-2) = 0 exactly; on [-31/16, 1) h = (u-1) zeta > 0 and h'/h + 1/(1-u) >= 3/2 (99 leaves; smallest certified leaf bound 1.685; the minimum of zeta'/zeta is near u = -3/8, about 1.7276). (b) on [9, 12] (48 leaves; largest enclosure of |difference| 0.0275, at s = 9). (c) L(Delta, s) >= 0.9608 on [9, 12], so F > 0 and F'/F >= 29/20. Uniqueness then follows by logic (F is an increasing bijection (9,12) -> (0, oo)); that last step is an argument in the docstring of h77.py, not a computation. Analytic inputs not proved here: the Euler-Maclaurin formula for zeta with Lehmer's bound of the periodic Bernoulli functions, Hecke's bound |tau(n)| <= (6/5) n^6 (proved in Lean in the trust base), the integral test, Machin's formula, Taylor remainders of exp and log, the functional equations of zeta and of L(Delta, s) (for the independent checks only). NOT shown: anything in Lean; nothing was formalised. The statement as written is false because 19 is not the number of Coxeter numbers h >= 4.",
+ "evidence": "One run of experiments/h77.py: ok = False, range 'u in (-2, 1); s in [9, 12]; Coxeter numbers h >= 4', 147 cases, 5.3 s. FALSE as written, by its count only: the statement names 'the 19 Coxeter numbers h >= 4 of the Niemeier lattices'; there are 16 distinct Coxeter numbers h >= 4 (19 distinct in all, 21 lattices with h >= 4). The mathematical sub-claims are all certified by rational interval arithmetic: (a) zeta'/zeta >= 3/2 on (-2, 1), (b) |zeta'/zeta - L'/L| <= 1/20 on [9, 12], (c) F > 0 and strictly increasing on (9, 12), and uniqueness of the zero of Z_h in (9, 12) for each of the 16 values h >= 4 (the argument holds for every real h > 2730/691). The repaired statement is H81.",
+ "controls": "3 of 3 perturbed statements are false, as required. (a) with 2: zeta'/zeta(0) = log(2 pi) = 1.8379 < 2. (b) with 1/1000: the difference at s = 9 is in [-0.02578, -0.02568]. (c) with zeta(s-10): F is negative at s = 23/2 (about -2.633).",
+ "counterexample": "The count: the statement says 19 Coxeter numbers h >= 4; the list of the 24 Niemeier lattices gives 16 distinct values {4,5,6,7,8,9,10,12,13,14,16,18,22,25,30,46}. No counterexample to (a), (b) or (c).",
+ "bug_fixes_after_first_run": "none after the first run. Before the run one line was simplified (the argument tau[:13] of mellin_Lambda replaced by tau); the library self-test and one check of the Mellin routine on L(Delta, 8), a value already published by H71, were run before the experiment.",
+ "run": {
+  "cases": 147,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H77",
+  "ok": false,
+  "range": "u in (-2, 1); s in [9, 12]; Coxeter numbers h >= 4",
+  "seconds": 5.3
+ },
+ "run_detail": {
+  "(a) [-2, -31/16]: zeta' < 0 and zeta' - (3/2) zeta <= 0 [ok, leaves, smallest width, failing interval]": [
+   true,
+   4,
+   0.015625,
+   null
+  ],
+  "(a) [-31/16, 1): h > 0 and h'/h + 1/(1-u) >= 3/2 [ok, leaves, smallest width, failing interval]": [
+   true,
+   95,
+   0.015625,
+   null
+  ],
+  "(a) certified: zeta'/zeta >= 3/2 on (-2, 1)": true,
+  "(a) smallest certified lower bound over the leaves of [-31/16, 1) (display)": 1.6850262388452535,
+  "(a) smallest grid value (display)": [
+   1.7275567473744788,
+   "-3/8"
+  ],
+  "(a) zeta'/zeta at u = k/8 (display; lower ends of point enclosures)": {
+   "-1": 1.985054,
+   "-1/2": 1.735826,
+   "-1/4": 1.739747,
+   "-1/8": 1.774891,
+   "-11/8": 2.58481,
+   "-13/8": 3.674988,
+   "-15/8": 9.050844,
+   "-3/2": 2.994257,
+   "-3/4": 1.81253,
+   "-3/8": 1.727557,
+   "-5/4": 2.313335,
+   "-5/8": 1.763849,
+   "-7/4": 5.027106,
+   "-7/8": 1.884565,
+   "-9/8": 2.122842,
+   "0": 1.837877,
+   "1/2": 2.686092,
+   "1/4": 2.088393,
+   "1/8": 1.937324,
+   "3/4": 4.627582,
+   "3/8": 2.319088,
+   "5/8": 3.322361,
+   "7/8": 8.601497
+  },
+  "(a) zeta(-2) = 0 exactly from Euler-Maclaurin": true,
+  "(b) Hecke bound checked for n <= NL": [
+   true,
+   300
+  ],
+  "(b) [ok, leaves, smallest width, failing interval]": [
+   true,
+   48,
+   0.0625,
+   null
+  ],
+  "(b) certified: |zeta'/zeta - L'/L| <= 1/20 on [9, 12]": true,
+  "(b) largest |zeta'/zeta - L'/L| over the leaf enclosures (display)": 0.027506036939898164,
+  "(c) L(Delta, s) > 0 on [9, 12]; smallest lower bound (display)": 0.9608974884923354,
+  "(c) certified: F > 0 and strictly increasing on (9, 12), F'/F >= 29/20": true,
+  "(c) thresholds (691 h - 2730)/2730 > 0 for the h >= 4 and < 0 for h = 0, 2, 3": true,
+  "constants (display)": {
+   "gamma": [
+    0.5772156492713226,
+    0.577215690951014
+   ],
+   "log(2 pi)": 1.8378770664093456,
+   "pi": 3.141592653589793,
+   "zeta'(2)": [
+    -0.937548513484598,
+    -0.9375479952282484
+   ],
+   "zeta'(3/2)": [
+    -3.9322561290438487,
+    -3.9322233495859735
+   ],
+   "zeta(3/2)": [
+    2.6123733728794285,
+    2.6123773249854993
+   ]
+  },
+  "control enclosures (display)": {
+   "F with zeta(s-10) at 23/2": [
+    -2.6333100182870646,
+    -2.6333100182769758
+   ],
+   "zeta'/zeta - L'/L at 9": [
+    -0.025774415218203707,
+    -0.02568810500337245
+   ],
+   "zeta'/zeta(0)": [
+    1.8378770664093456,
+    1.8378770664093456
+   ]
+  },
+  "controls_hold(should be false)": {
+   "(a) with 2 in place of 3/2 [refuted at u = 0 when the enclosure is below 2]": false,
+   "(b) with 1/1000 in place of 1/20 [refuted at s = 9 when the enclosure is above 1/1000]": false,
+   "(c) for F built with zeta(s-10): positive on (9, 12) [refuted at s = 23/2 when the enclosure is negative]": false
+  },
+  "independent computations agree": [
+   true,
+   true
+  ],
+  "independent: L and L'/L at 9, 10, 11": {
+   "10": {
+    "L Dirichlet": [
+     0.9798090734305182,
+     0.9798091030601478
+    ],
+    "L Mellin": [
+     0.9798090882512205,
+     0.9798090882512205
+    ],
+    "L'/L Dirichlet": [
+     0.013171875259742933,
+     0.013172058221697532
+    ],
+    "L'/L Mellin": [
+     0.013158117264972322,
+     0.013185469372208993
+    ],
+    "enclosures overlap": true,
+    "zeta'/zeta - L'/L, second method": [
+     -0.013881817705455718,
+     -0.013854448016422969
+    ],
+    "|difference| <= 1/20 by the second method": true
+   },
+   "11": {
+    "L Dirichlet": [
+     0.9894329130632808,
+     0.9894329131373549
+    ],
+    "L Mellin": [
+     0.9894329131003377,
+     0.9894329131003377
+    ],
+    "L'/L Dirichlet": [
+     0.006994843193998127,
+     0.0069948436402528
+    ],
+    "L'/L Mellin": [
+     0.006945833982100797,
+     0.007042283706170322
+    ],
+    "enclosures overlap": true,
+    "zeta'/zeta - L'/L, second method": [
+     -0.007387160808313357,
+     -0.007290654026400684
+    ],
+    "|difference| <= 1/20 by the second method": true
+   },
+   "9": {
+    "L Dirichlet": [
+     0.9621197912665558,
+     0.9621331245998892
+    ],
+    "L Mellin": [
+     0.9621264596944259,
+     0.9621264596944259
+    ],
+    "L'/L Dirichlet": [
+     0.024274960924626582,
+     0.024361271139385212
+    ],
+    "L'/L Mellin": [
+     0.024310700323708963,
+     0.024325389504790258
+    ],
+    "enclosures overlap": true,
+    "zeta'/zeta - L'/L, second method": [
+     -0.025738535874525778,
+     -0.02572384165239127
+    ],
+    "|difference| <= 1/20 by the second method": true
+   }
+  },
+  "independent: zeta'/zeta at -1, -1/2, 0": {
+   "-1": {
+    "Euler-Maclaurin N=1": [
+     1.9845238095238096,
+     1.9857142857142858
+    ],
+    "Euler-Maclaurin N=8": [
+     1.9850537244054112,
+     1.9850537244054112
+    ],
+    "functional equation": [
+     1.9850535512688299,
+     1.985053908010602
+    ],
+    "three enclosures overlap": true
+   },
+   "-1/2": {
+    "Euler-Maclaurin N=1": [
+     1.734831041799874,
+     1.7366818899317193
+    ],
+    "Euler-Maclaurin N=8": [
+     1.7358261214241402,
+     1.7358261214241404
+    ],
+    "functional equation": [
+     1.7358186939083677,
+     1.7358335605280053
+    ],
+    "three enclosures overlap": true
+   },
+   "0": {
+    "Euler-Maclaurin N=1": [
+     1.8373015873015872,
+     1.8384920634920634
+    ],
+    "Euler-Maclaurin N=8": [
+     1.8378770664093456,
+     1.8378770664093456
+    ],
+    "functional equation": [
+     1.8378770664093456,
+     1.8378770664093456
+    ],
+    "three enclosures overlap": true
+   }
+  },
+  "number named in the statement": 19,
+  "number of Niemeier lattices with h >= 4": 21,
+  "number of distinct Coxeter numbers h >= 4": 16,
+  "statements_tried": 7,
+  "the number named in the statement is the number of distinct Coxeter numbers h >= 4": false,
+  "uniqueness of the zero of Z_h in (9, 12) follows for each of these h": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   12,
+   13,
+   14,
+   16,
+   18,
+   22,
+   25,
+   30,
+   46
+  ]
+ },
+ "statements_tried": 7,
+ "novelty_search": "Web search of 2026-12-26, mathematics-only query: 'real zeros Epstein zeta function even unimodular lattice dimension 24 Leech lattice zeros off critical line zeta(s)zeta(s-11) Ramanujan L-function linear combination'. Read as titles and snippets only. Found: Sarnak-Strombergsson on minima of Epstein zeta functions (the formula r_L(m) = (65520/691)(sigma_11(m) + c_L tau(m))), Davenport-Heilbronn and Voronin on zeros off the critical line for class number > 1, Lee on the number of such zeros; nothing on real zeros of the 24 lattices. 'Not found in snippets' is not a claim of novelty.",
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h77.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 6,
+ "date": "2026-12-26"
+}

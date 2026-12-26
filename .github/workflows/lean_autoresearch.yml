@@ -1,0 +1,110 @@
+name: lean-autoresearch
+
+# Compiles the three Lean files of autoresearch round 5 that are in the package dualscale/lean
+# (Lean v4.34.0-rc2, Mathlib at the commit of lake-manifest.json): H61.lean, H65.lean, H76.lean.
+# DualScale.lean does not import them, so `lake build DualScale` does not compile them, and no other
+# workflow does: dualscale_ci.yml builds the library on manual dispatch only, and lean_niemeier.yml
+# builds another package (the one that holds H62 and H71).
+#
+# After the build: the axioms of their theorems and lemmas against the committed ledger
+# ROUND5_AXIOMS.txt, then a kernel replay of the three modules with leanchecker. The replay does
+# not replay Mathlib (no --fresh).
+
+on:
+  pull_request:
+    paths:
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H61.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H65.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H76.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round5Audit.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ROUND5_AXIOMS.txt'
+      - 'dualscale/lean/lean-toolchain'
+      - 'dualscale/lean/lake-manifest.json'
+      - 'dualscale/lean/lakefile.lean'
+      - 'dualscale/ci/round5_audit.py'
+      - 'dualscale/lean-niemeier/check_axioms.py'
+      - '.github/workflows/lean_autoresearch.yml'
+  push:
+    branches: [ main ]
+    paths:
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H61.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H65.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H76.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round5Audit.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ROUND5_AXIOMS.txt'
+      - 'dualscale/lean/lean-toolchain'
+      - 'dualscale/lean/lake-manifest.json'
+      - 'dualscale/lean/lakefile.lean'
+      - 'dualscale/ci/round5_audit.py'
+      - 'dualscale/lean-niemeier/check_axioms.py'
+      - '.github/workflows/lean_autoresearch.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-autoresearch-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: H61, H65, H76 (build, axiom ledger, kernel replay)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: dualscale/lean
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Fails when a theorem was added to one of the three files and the audit file was not written again.
+      - name: The audit file names every theorem and lemma of the three sources
+        working-directory: ${{ github.workspace }}
+        run: python3 dualscale/ci/round5_audit.py --check
+
+      - name: Free disk space (Mathlib's build is about 7 GB)
+        working-directory: /
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan (the toolchain comes from lean-toolchain)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the dependencies and Mathlib's build cache
+        run: |
+          lake --version
+          lake exe cache get
+
+      # One module per call: the three files import Mathlib only, not one another.
+      - name: Build H61, H65, H76
+        run: |
+          for f in H61 H65 H76; do
+            lake build "DualScale.Elenchus.Autoresearch.$f" || exit 1
+          done 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: The build log mentions no sorry
+        run: |
+          if grep -n -i "sorry" "$RUNNER_TEMP/build.log"; then
+            echo "The build log mentions sorry."
+            exit 1
+          fi
+
+      # check_axioms.py is the script of the other package: it takes any output of `#print axioms`
+      # and any ledger, and refuses every line that is not part of an entry.
+      - name: Axioms of the theorems, against ROUND5_AXIOMS.txt
+        run: |
+          lake lean DualScale/Elenchus/Autoresearch/Round5Audit.lean > "$RUNNER_TEMP/audit.out"
+          python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit.out" DualScale/Elenchus/Autoresearch/ROUND5_AXIOMS.txt
+
+      - name: Kernel replay of the three modules (leanchecker, imports not replayed)
+        run: |
+          for f in H61 H65 H76; do
+            lake env leanchecker -v "DualScale.Elenchus.Autoresearch.$f"
+          done

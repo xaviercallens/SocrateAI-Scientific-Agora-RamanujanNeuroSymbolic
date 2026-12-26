@@ -1,0 +1,20 @@
+# First local run of the steps of the workflow lean-autoresearch, 26 December 2026, on the files of commit 2e10d37
+# plus the new files of the working tree. The three modules had not been built by Lake before: this run compiled them.
+# Produced by the first version of lean_autoresearch_local_run.sh: the same build, audit and replay commands,
+# without the checker and control steps (their output, from the second run, is in lean_autoresearch_local_run.txt).
+# Times in seconds, on the author's workstation; each build time includes Lake's check of the Mathlib build.
+build H61 rc=0 243s
+build H65 rc=0 277s
+build H76 rc=0 37s
+audit rc=0 17s stdout=76 lines stderr=0 lines
+replay H61 rc=0 24s
+replay H65 rc=0 62s
+replay H76 rc=0 24s
+END
+# last lines of the three builds:
+✔ [3032/3032] Built DualScale.Elenchus.Autoresearch.H61 (160s)
+Build completed successfully (3032 jobs).
+✔ [3032/3032] Built DualScale.Elenchus.Autoresearch.H65 (265s)
+Build completed successfully (3032 jobs).
+✔ [3032/3032] Built DualScale.Elenchus.Autoresearch.H76 (28s)
+Build completed successfully (3032 jobs).

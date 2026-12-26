@@ -298,3 +298,31 @@ target, fits on 40 and compares the other 120. What that run touched:
 
 Agreement on 160 coefficients is not a proof. The line "frustration index exactly 0" printed by the engine is a
 reading of the elementary factor; no L-function was evaluated and no zero was computed.
+
+---
+
+## Second addendum, 2026-12-26, after two pasted analyses (the statements above were not changed)
+
+Two texts by another AI system were checked against this file. The numbers are in `REVIEW_2.md` (generated);
+only what concerns the wording of the candidates is said here.
+
+- **I08, correction.** The sentence "|a/η²|² + 2|c/(3η²)|²" has a wrong normalisation. The matrix read from (i) and
+  (ii) preserves |a|² + 2|c|², not |a|² + 2|c/3|²: the invariant combination is |a/η²|² + 2|c/η²|². Identities (i)
+  and (ii) are not affected. Proved in Lean for the matrix only (`cubicMThird_not_preserves_one_two`,
+  `cubicM_preserves_one_two`); that this matrix is the modular S matrix is still taken from memory.
+- **I10.** The ratio test on the three coefficients of the ledger has one exact match, the character of modulus 8
+  with χ(−1) = −1, and no factor exp(∓11t/60) is needed. The guess "conductor dividing 120" was too wide, not wrong.
+  One equation was tested; c₃ is predicted in `FILTERS_RUN.md` and not yet computed from the q-series.
+- **I03.** The two elementary factors at s_k = 3 + 2πik/ln 2 are 0 and 3/4 (Lean). A double-precision run finds
+  a zero with Re s > 3 next to each s_k for k = 1, …, 20. That is exploration: no zero is certified, and the
+  decomposition itself is still an agreement on 160 coefficients.
+- **I04, I05.** Positive on a grid of 1999 values of p in double precision. No proof.
+- **I09.** Part (a) and S² = 1 are proved in Lean. Parts (b) and (c) are untouched.
+
+No candidate changes status: all ten are still `INTUITION_OPEN`.
+
+- **Added after round 7 of the autoresearch loop (same day).** I03, I04, I05 were frozen as H83, H84, H85 and
+  certified by interval arithmetic (see `REVIEW_2.md`, section 7, for the exact scope and what is taken as known).
+  **I10 is killed in its stated form**: the only character that fits c₀, c₁, c₂ predicts −921/2 for the next
+  coefficient, and H87 finds −873/2 consistent at twelve points and −921/2 not. The sentence on I10 above ("one
+  exact match") stays true of three coefficients and should not be read as support.

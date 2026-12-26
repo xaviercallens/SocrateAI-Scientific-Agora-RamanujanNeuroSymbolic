@@ -1,0 +1,358 @@
+{
+ "I08": {
+  "CONTROL identity (i) with 3 in place of 2": {
+   "form_preserved": false,
+   "form_that_is_preserved": null,
+   "involution": false,
+   "passes": false
+  },
+  "as written in I08: a/eta^2, c/(3 eta^2), form |.|^2 + 2|.|^2": {
+   "form_preserved": false,
+   "form_that_is_preserved": [
+    "1",
+    "18"
+   ],
+   "involution": true,
+   "passes": false
+  },
+  "without the 3: a/eta^2, c/eta^2, form |.|^2 + 2|.|^2": {
+   "form_preserved": true,
+   "form_that_is_preserved": [
+    "1",
+    "2"
+   ],
+   "involution": true,
+   "passes": true
+  }
+ },
+ "I10": {
+  "characters": 45,
+  "controls": {
+   "L(0, chi_-4) = 1/2, L(-2, chi_-4) = -1/2, L(0, chi_-3) = 1/3, L(-2, chi_-3) = -2/9, zeta(-1) = -1/12": true,
+   "MUST FAIL, and does: some character of modulus 7 matches a variant": true,
+   "a tail planted from chi_-4 (lambda 5/7, kappa -3/2) is matched by chi_-4 and by nothing else": true,
+   "every even character is rejected (L(-2, chi) = 0)": true
+  },
+  "odd_characters": 21,
+  "prediction": {
+   "character": "(-8|.) mod 8",
+   "kappa": "1",
+   "lambda": "-1",
+   "terms": [
+    {
+     "L(-2k)": "1",
+     "coefficient_of_t^k_in_the_tail": "1",
+     "k": 0
+    },
+    {
+     "L(-2k)": "-3",
+     "coefficient_of_t^k_in_the_tail": "-3",
+     "k": 1
+    },
+    {
+     "L(-2k)": "57",
+     "coefficient_of_t^k_in_the_tail": "57/2",
+     "k": 2
+    },
+    {
+     "L(-2k)": "-2763",
+     "coefficient_of_t^k_in_the_tail": "-921/2",
+     "k": 3
+    },
+    {
+     "L(-2k)": "250737",
+     "coefficient_of_t^k_in_the_tail": "83579/8",
+     "k": 4
+    },
+    {
+     "L(-2k)": "-36581523",
+     "coefficient_of_t^k_in_the_tail": "-12193841/40",
+     "k": 5
+    }
+   ]
+  },
+  "ratios_of_the_odd_characters": [
+   {
+    "character": "(-15|.) mod 30",
+    "ratio": "0"
+   },
+   {
+    "character": "(-20|.) mod 60",
+    "ratio": "0"
+   },
+   {
+    "character": "(-24|.) mod 120",
+    "ratio": "0"
+   },
+   {
+    "character": "(-4|.) mod 20",
+    "ratio": "0"
+   },
+   {
+    "character": "(-4|.) mod 60",
+    "ratio": "0"
+   },
+   {
+    "character": "(-8|.) mod 120",
+    "ratio": "0"
+   },
+   {
+    "character": "(-8|.) mod 24",
+    "ratio": "0"
+   },
+   {
+    "character": "(-3|.) mod 3",
+    "ratio": "9/2"
+   },
+   {
+    "character": "(-4|.) mod 4",
+    "ratio": "5"
+   },
+   {
+    "character": "(-3|.) mod 6",
+    "ratio": "153/25"
+   },
+   {
+    "character": "(-40|.) mod 40",
+    "ratio": "39521/6241"
+   },
+   {
+    "character": "(-8|.) mod 8",
+    "ratio": "19/3"
+   },
+   {
+    "character": "(-120|.) mod 120",
+    "ratio": "2783401/403225"
+   },
+   {
+    "character": "(-24|.) mod 24",
+    "ratio": "3985/529"
+   },
+   {
+    "character": "(-15|.) mod 15",
+    "ratio": "31/4"
+   },
+   {
+    "character": "(-20|.) mod 20",
+    "ratio": "587/75"
+   },
+   {
+    "character": "(-4|.) mod 12",
+    "ratio": "41/5"
+   },
+   {
+    "character": "(-3|.) mod 15",
+    "ratio": "2817/338"
+   },
+   {
+    "character": "(-40|.) mod 120",
+    "ratio": "1620361/156025"
+   },
+   {
+    "character": "(-3|.) mod 30",
+    "ratio": "47889/4225"
+   },
+   {
+    "character": "(-8|.) mod 40",
+    "ratio": "5947/507"
+   }
+  ],
+  "variants": {
+   "tail as in the ledger": {
+    "c": [
+     "1",
+     "3",
+     "57/2"
+    ],
+    "characters_with_that_ratio": [
+     "(-8|.) mod 8"
+    ],
+    "ratio": "19/3"
+   },
+   "tail times exp(+11t/60)": {
+    "c": [
+     "1",
+     "169/60",
+     "201361/7200"
+    ],
+    "characters_with_that_ratio": [],
+    "ratio": "201361/28561"
+   },
+   "tail times exp(-11t/60)": {
+    "c": [
+     "1",
+     "191/60",
+     "209281/7200"
+    ],
+    "characters_with_that_ratio": [],
+    "ratio": "209281/36481"
+   }
+  }
+ },
+ "controls_ok": true,
+ "targets": [
+  {
+   "candidate": "I03",
+   "class": "sum of several products of L-functions",
+   "description": "Z^6, alternating charges",
+   "key": "Z6_alt",
+   "order": [
+    0,
+    -2,
+    0
+   ],
+   "products": [
+    "L(s,chi4) zeta(s-2)",
+    "zeta(s) L(s-2,chi4)"
+   ]
+  },
+  {
+   "candidate": "I02 (companion)",
+   "class": "one product of L-functions",
+   "description": "triangular lattice, no charge",
+   "key": "A2",
+   "order": [
+    1,
+    -1,
+    0
+   ],
+   "products": [
+    "zeta(s) L(s,chi3)"
+   ]
+  },
+  {
+   "candidate": "I02",
+   "class": "one product of L-functions",
+   "description": "triangular lattice, three charges 1, w, w^2",
+   "key": "A2_z3",
+   "order": [
+    1,
+    -1,
+    0
+   ],
+   "products": [
+    "zeta(s) L(s,chi3)"
+   ]
+  },
+  {
+   "candidate": "I02 (companion)",
+   "class": "one product of L-functions",
+   "description": "two copies of the triangular lattice",
+   "key": "A2xA2",
+   "order": [
+    1,
+    -1,
+    0
+   ],
+   "products": [
+    "zeta(s) zeta(s-1)"
+   ]
+  },
+  {
+   "candidate": "I01",
+   "class": "one product of L-functions",
+   "description": "Z^2, alternating charges",
+   "key": "Z2_alt",
+   "order": [
+    1,
+    -1,
+    0
+   ],
+   "products": [
+    "zeta(s) L(s,chi4)"
+   ]
+  },
+  {
+   "candidate": "I01",
+   "class": "one product of L-functions",
+   "description": "Z^4, alternating charges",
+   "key": "Z4_alt",
+   "order": [
+    1,
+    -1,
+    0
+   ],
+   "products": [
+    "zeta(s) zeta(s-1)"
+   ]
+  },
+  {
+   "candidate": "I01 (companion)",
+   "class": "one product of L-functions",
+   "description": "Z^8, no charge",
+   "key": "Z8",
+   "order": [
+    1,
+    -1,
+    0
+   ],
+   "products": [
+    "zeta(s) zeta(s-3)"
+   ]
+  },
+  {
+   "candidate": "I01",
+   "class": "one product of L-functions",
+   "description": "Z^8, alternating charges (also E8 charged by D8)",
+   "key": "Z8_alt",
+   "order": [
+    1,
+    -1,
+    0
+   ],
+   "products": [
+    "zeta(s) zeta(s-3)"
+   ]
+  },
+  {
+   "candidate": "I01 (companion)",
+   "class": "one product of L-functions",
+   "description": "(Z + 1/2)^8, the other half of E8 by |v|^2/2",
+   "key": "Z8_half",
+   "order": [
+    1,
+    -1,
+    0
+   ],
+   "products": [
+    "zeta(s) zeta(s-3)"
+   ]
+  },
+  {
+   "candidate": "I08 (i)",
+   "class": "no Dirichlet series read",
+   "description": "a(q) from its sublattice of index 3 and the hole translate",
+   "key": "A2_cosets",
+   "order": [
+    2,
+    0,
+    0
+   ],
+   "products": []
+  },
+  {
+   "candidate": "I02, I08 (ii)",
+   "class": "no Dirichlet series read",
+   "description": "b(q) in a dictionary with several exact answers",
+   "key": "A2_z3_redundant",
+   "order": [
+    2,
+    0,
+    0
+   ],
+   "products": []
+  },
+  {
+   "candidate": "none",
+   "class": "no exact fit",
+   "description": "Z^3, alternating charges (rock salt)",
+   "key": "NaCl",
+   "order": [
+    3,
+    0,
+    0
+   ],
+   "products": []
+  }
+ ]
+}

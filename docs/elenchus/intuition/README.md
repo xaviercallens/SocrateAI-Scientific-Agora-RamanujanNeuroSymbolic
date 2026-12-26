@@ -8,12 +8,19 @@ Written 2026-12-26 by an AI agent. No human review. Nothing here is a result.
 | [CANDIDATES.md](CANDIDATES.md) | ten statements I01 to I10 taken from entries of the lost notebook, frozen before any run, **not tested** except where `ENGINE_RUN.md` says so |
 | [ENGINE_RUN.md](ENGINE_RUN.md), `engine_run.json` | generated: the first run of the new mode on lattice targets and controls |
 | `review_runs/` | the script and the output behind finding 1 of the review |
+| [FILTERS_RUN.md](FILTERS_RUN.md), `filters_run.json` | generated: three exact filters (product class of the targets, symmetry filter on I08, ratio test on I10) |
+| [REVIEW_2.md](REVIEW_2.md), `review_2/` | generated: two pasted analyses of I01 to I10 checked claim by claim; pre-registration, exploration script and its output for I03, I04, I05 |
+| [REVIEW_3.md](REVIEW_3.md), `review_3/` | a pasted Lean specification compiled as given (it fails) and read part by part; what was kept is in `ThreeTierChecks.lean` |
 
 Reproduce:
 
 ```bash
 python3 tools/run_physics_intuition.py
 python3 -m unittest tests.test_physics_intuition
+python3 tools/run_intuition_filters.py
+python3 -m unittest tests.test_intuition_filters
+python3 docs/elenchus/intuition/review_2/explore.py   # double precision, exploration only
+python3 docs/elenchus/intuition/review_2/make_review.py
 ```
 
 Rules that apply here: a candidate is a guess with a test, a control that must fail and a kill criterion; it becomes

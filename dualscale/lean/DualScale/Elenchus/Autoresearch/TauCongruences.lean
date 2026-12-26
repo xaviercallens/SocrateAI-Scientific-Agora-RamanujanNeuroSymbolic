@@ -30,11 +30,18 @@ stabilisation argument is involved (compare `H21.tau`, defined with `n` factors)
   none of 5, 7, 23, so the residue conditions of `tau_mod5`, `tau_mod7`, `tau_mod23` cannot be
   dropped.
 
-## What is NOT proved
+## What is NOT proved in this file
 
 The full congruences `tau n ≡ n σ_1(n) (mod 5)`, `≡ n σ_3(n) (mod 7)`, `≡ n^2 σ_1(n) (mod 3)` and
 `≡ σ_11(n) (mod 691)`; only their vanishing consequences on the stated residue classes. For
 example `3 ∣ tau n` also holds for `n ≡ 2 (mod 3)`, which this method does not give.
+
+Proved in later files: modulo 691 in `Tau691Unconditional.ramanujan_tau_691`; modulo 5 and 7 in
+`TauDerivative.tau_mod5_full` and `tau_mod7_full`; `3 ∣ tau n` for `n ≡ 2 (mod 3)` in
+`TauDerivative.tau_mod3_two`. The full congruence modulo 3, for every `n` (indeed modulo 36), is
+`tau_mod36` in `dualscale/lean-niemeier/Niemeier/Ramanujan.lean`. That is a separate package: the
+proof uses Ramanujan's differential equations, which only a newer Mathlib provides, so the
+statement is not available under the toolchain of this package.
 -/
 
 open PowerSeries

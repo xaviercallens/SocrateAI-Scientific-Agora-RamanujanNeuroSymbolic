@@ -18,9 +18,9 @@ Classical mathematics; nothing here is new. Standard axioms only.
 * `e8Identity`: `E₄² = E₈ = 1 + 480 ∑ σ₇(n) Xⁿ`, and `sigma_seven_convolution`:
   `σ₇(n) = σ₃(n) + 120 ∑_{i+j=n} σ₃(i) σ₃(j)` for `n ≥ 1`.
 
-Not proved: the full congruences `τ(n) ≡ n σ₃(n) (mod 7)`, `τ(n) ≡ n σ₁(n) (mod 5)`. They
-need Ramanujan's derivative identities for `E₂`, which are not available as `q`-expansion
-statements.
+Not proved in this file: the full congruences `τ(n) ≡ n σ₃(n) (mod 7)`,
+`τ(n) ≡ n σ₁(n) (mod 5)`. They are proved in `TauDerivative.lean`, from the formal identity
+`θΔ = E₂Δ` and `e8Identity`, without Ramanujan's differential system.
 -/
 
 open PowerSeries Filter Topology UpperHalfPlane

@@ -1,0 +1,317 @@
+{
+ "id": "H60",
+ "status": "discard",
+ "status_note": "The finite parts (i)-(iii) hold on the whole range. The analytic statement is a short deduction from a known bound and absolute convergence (N=0, V=0); the non-vanishing of L(Delta, s) in Re s >= 12 is standard, the disjointness of zeros was not found verbatim and is one line. 'discard' in the strict sense of program.md (not 'keep' because V=0; not 'known' because the full sentence was not found); relabel as 'known (corollary)' if preferred.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "statement": "For Re s >= 12: |sum tau(n) n^-s - 1| <= (6/5) sum_{n>=2} n^-6 < 1/30, so L(Delta,s) != 0; hence Z_h(s) = 0 iff -Z_0(s)/(24 L(Delta,s)) = h, and lattices with different h have no common zero in Re s > 12.",
+ "what_is_and_is_not_shown": "A finite computation shows only (i)-(iii) below. The 'if and only if' and the disjointness of the zero sets are DEDUCTIONS from (i)-(iii) and absolute convergence; they are not shown by the script. The bound (i) for all n is not shown by the script either: it needs a theorem. Nothing is claimed for Re s <= 12.",
+ "evidence": "(i) |tau(n)| <= (6/5) n^6: 0 counterexamples for 1 <= n <= 20000 (exact integers). Largest ratio |tau(n)|/n^6 over n >= 1: exactly 1, at n = 1. Over n >= 2: exactly 3/8, at n = 2 (tau(2) = -24). Next: 23/64 at n = 4, 28/81 at n = 3, 165/512 at n = 8, 966/3125 at n = 5. Over n >= 100: 0.18906..., at n = 103; over n >= 10000: 0.02736..., at n = 10951. So 6/5 is not sharp on this range: 1 works for n >= 1 (equality at n = 1) and 3/8 for 2 <= n <= 20000. (ii) Exact Fractions: n^-6 <= (1/5)((n-1)^-5 - n^-5) for 3 <= n <= 1000 (0 violations), the telescoped sum is exactly 1/64 + 1/160 - 1/(5*1000^5), and sum_{n>=2} n^-6 lies in [0.01734306198444913921, 0.01734306198444914022], which is below 1/64 + 1/160 = 7/320; (6/5)*(7/320) = 21/800 < 1/30. (iii) a_h(m) - a_0(m) = 24 h tau(m): 0 violations for 19 distinct h (24 lattices), m <= 5000 (exact division by 691 checked). This is immediate from the definition of a_h. Auxiliary, added by this agent: (iv) tau(n)^2 <= d(n)^2 n^11 (Deligne) has 0 violations for n <= 20000; (v) 25 d(n)^2 > 36 n happens for exactly 26 values of n <= 20000, the largest being 360, and by multiplicativity of d(n)^2/n every such n divides 2^5*3^2*5 or 2^5*3^2*7, hence is <= 2016 (pencil argument); so Deligne's theorem gives (i) for all n > 360 and the table gives it for n <= 360; (vi) Theta_h - Theta_Leech = 24 h Delta to q^100 with both theta series taken from lattice constructions: 0 failures for (1), (2), (3b), (4), (6); the prescribed series (3) fails from m = 2. Independent theta series (exact integer power series to q^100, x = exp(i pi t), coefficient of x^(2m) against a_h(m)): (1) E4^3, h=30: MATCH; (2) (th3^24+th4^24+th2^24)/2, h=46: MATCH; (3) ((th3^12+th4^12+th2^12)/2)^2, h=22, as prescribed: MISMATCH, first at m=2 (x^4): formula gives 85584, a_22(2) = 183888, difference 98304 = 2*2^11*24; the prescribed series also has odd powers of x (4096 x^3 + 1130496 x^5 + ...), so it is the theta series of the ODD unimodular lattice D12+ (+) D12+, not of the even Niemeier lattice D12^2; (3b) variant introduced by this agent and labelled as such, glue cosets (0,0),(s,v),(v,s),(c,c): thD^2 + 2*ths*thv + thc^2 with thD=(th3^12+th4^12)/2, thv=(th3^12-th4^12)/2, ths=thc=th2^12/2: MATCH; (4) Golay weight enumerator at (th3(2t), th2(2t)), h=2: MATCH; extras added by this agent: (5) Leech lattice from the Golay code, (1/2)[W(th3(2t),th2(2t)) + th4(2t)^24] + 2^11 x^3 [(sum x^(2k^2+k))^24 - (sum (-1)^k x^(2k^2+k))^24], h=0: MATCH; (6) A2^12 with ternary Golay glue, a^12 + 264 a^6 c^6 + 440 a^3 c^9 + 24 c^12, h=3: MATCH. Normalisations tried: one per formula, no tuning; for h=22 exactly two formulas were computed (the prescribed one and the glue one). tau computed three ways, equal. E=3 for the finite parts (range, controls, independent computations). N=0. V=0. F=2. Runtime 8.6 s.",
+ "controls": "3/3 perturbed statements are false, as required. |tau(n)| <= (6/5) n^5: first counterexample n = 4 (|tau(4)| = 1472 > 1228.8); 19121 counterexamples among n <= 20000 (it holds at n = 1, 2, 3, 6, 7, 10, ...). a_h(m) - a_0(m) = 24 h sigma_11(m): fails at m = 2 for every h >= 2 (89982 failures in all); for h = 0 both sides are 0, so it cannot fail there. Extra: sum_{n>=2} n^-6 <= 1/64 (integral term dropped): false, the certified lower bound is 0.017343... > 0.015625.",
+ "counterexample": null,
+ "run": {
+  "id": "H60",
+  "ok": true,
+  "range": "(i) 1<=n<=20000; (ii) exact partial sums to n=1000 plus tail; (iii) m<=5000, 24 lattices (19 distinct h)",
+  "cases": 115998,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "seconds": 8.6
+ },
+ "run_detail_selected": {
+  "part_i": {
+   "counterexamples": 0,
+   "first": -1,
+   "largest_ratio_n>=1": {
+    "n": 1,
+    "ratio": "1"
+   },
+   "largest_ratio_n>=2": {
+    "n": 2,
+    "ratio": "3/8",
+    "decimal_floor": "0.375000000000"
+   },
+   "largest_ratio_n>=100": {
+    "n": 103,
+    "ratio": "225755128648/1194052296529",
+    "decimal_floor": "0.189066366108"
+   },
+   "largest_ratio_n>=10000": {
+    "n": 10951,
+    "decimal_floor": "0.027365838332"
+   },
+   "six_largest": [
+    {
+     "n": 1,
+     "ratio": "1",
+     "decimal_floor": "1.000000000000",
+     "tau": 1
+    },
+    {
+     "n": 2,
+     "ratio": "3/8",
+     "decimal_floor": "0.375000000000",
+     "tau": -24
+    },
+    {
+     "n": 4,
+     "ratio": "23/64",
+     "decimal_floor": "0.359375000000",
+     "tau": -1472
+    },
+    {
+     "n": 3,
+     "ratio": "28/81",
+     "decimal_floor": "0.345679012345",
+     "tau": 252
+    },
+    {
+     "n": 8,
+     "ratio": "165/512",
+     "decimal_floor": "0.322265625000",
+     "tau": 84480
+    },
+    {
+     "n": 5,
+     "ratio": "966/3125",
+     "decimal_floor": "0.309120000000",
+     "tau": 4830
+    }
+   ]
+  },
+  "part_ii": {
+   "ok": true,
+   "termwise_n^-6<=integral_violations_3..N": 0,
+   "telescoping_identity_exact": true,
+   "certified_enclosure_of_sum_n>=2_n^-6": [
+    "0.01734306198444913921",
+    "0.01734306198444914021 (floor)"
+   ],
+   "1/64+1/160": "7/320",
+   "(6/5)*(1/64+1/160)": "21/800",
+   "(6/5)*upper_decimal_floor": "0.02081167438133896825",
+   "(6/5)*upper < 1/30": true
+  },
+  "part_iii": {
+   "violations": 0,
+   "first_h_m": null,
+   "a_h_integral": true
+  },
+  "controls": {
+   "|tau(n)| <= (6/5)*n^5": {
+    "fails_as_required": true,
+    "first_counterexample": 4,
+    "tau_at_first": -1472,
+    "counterexamples": 19121,
+    "tested": 20000,
+    "n_where_it_still_holds": [
+     1,
+     2,
+     3,
+     6,
+     7,
+     10,
+     14,
+     16,
+     21,
+     26,
+     42,
+     43,
+     48,
+     70,
+     73,
+     81,
+     86,
+     112,
+     121,
+     129,
+     146,
+     162,
+     172,
+     182,
+     210,
+     215,
+     219,
+     241,
+     242,
+     258,
+     292,
+     301,
+     324,
+     336,
+     344,
+     361,
+     363,
+     365,
+     387,
+     405
+    ]
+   },
+   "a_h(m) - a_0(m) = 24*h*sigma_11(m)": {
+    "fails_as_required": true,
+    "first_m_per_h": {
+     "0": -1,
+     "2": 2,
+     "3": 2,
+     "4": 2,
+     "5": 2,
+     "6": 2,
+     "7": 2,
+     "8": 2,
+     "9": 2,
+     "10": 2,
+     "12": 2,
+     "13": 2,
+     "14": 2,
+     "16": 2,
+     "18": 2,
+     "22": 2,
+     "25": 2,
+     "30": 2,
+     "46": 2
+    },
+    "counterexamples": 89982,
+    "note": "for h = 0 both sides are 0, so the control cannot fail there; m = 1 always agrees"
+   },
+   "sum_{n>=2} n^-6 <= 1/64 (integral term dropped)": {
+    "fails_as_required": true,
+    "certified_lower_bound_of_the_sum": "0.01734306198444913921"
+   }
+  },
+  "auxiliary_iv": 0,
+  "auxiliary_v": {
+   "count": 26,
+   "largest": 360,
+   "none_above_2016": true,
+   "list": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    18,
+    20,
+    24,
+    30,
+    36,
+    40,
+    42,
+    48,
+    60,
+    72,
+    84,
+    90,
+    96,
+    120,
+    144,
+    168,
+    180,
+    240,
+    360
+   ]
+  },
+  "auxiliary_vi": {
+   "(1) E4^3 [E8^3]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 30,
+    "prescribed_by_orchestrator": true,
+    "Theta_h - Theta_Leech = 24*h*Delta on construction coefficients": {
+     "failures": 0,
+     "first_failure_m": null
+    }
+   },
+   "(2) (th3^24+th4^24+th2^24)/2 [D24+]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 46,
+    "prescribed_by_orchestrator": true,
+    "Theta_h - Theta_Leech = 24*h*Delta on construction coefficients": {
+     "failures": 0,
+     "first_failure_m": null
+    }
+   },
+   "(3) ((th3^12+th4^12+th2^12)/2)^2 [prescribed for D12^2]": {
+    "match": false,
+    "first_mismatch_m": 2,
+    "construction_value": 85584,
+    "formula_value": 183888,
+    "formula_minus_construction": 98304,
+    "h": 22,
+    "prescribed_by_orchestrator": true,
+    "Theta_h - Theta_Leech = 24*h*Delta on construction coefficients": {
+     "failures": 99,
+     "first_failure_m": 2
+    }
+   },
+   "(3b) thD^2 + 2 ths thv + thc^2 [D12^2 with glue, agent's variant]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 22,
+    "prescribed_by_orchestrator": false,
+    "Theta_h - Theta_Leech = 24*h*Delta on construction coefficients": {
+     "failures": 0,
+     "first_failure_m": null
+    }
+   },
+   "(4) W_Golay(th3(2t), th2(2t)) [A1^24]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 2,
+    "prescribed_by_orchestrator": true,
+    "Theta_h - Theta_Leech = 24*h*Delta on construction coefficients": {
+     "failures": 0,
+     "first_failure_m": null
+    }
+   },
+   "(5) Leech from the Golay code [extra]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 0,
+    "prescribed_by_orchestrator": false,
+    "Theta_h - Theta_Leech = 24*h*Delta on construction coefficients": {
+     "failures": 0,
+     "first_failure_m": null
+    }
+   },
+   "(6) A2^12 with ternary Golay glue [extra]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 3,
+    "prescribed_by_orchestrator": false,
+    "Theta_h - Theta_Leech = 24*h*Delta on construction coefficients": {
+     "failures": 0,
+     "first_failure_m": null
+    }
+   }
+  }
+ },
+ "statements_tried": {
+  "main_parts": 3,
+  "controls": 3,
+  "auxiliary": 3,
+  "total": 9,
+  "theta_formulas_computed": 7
+ },
+ "novelty_search": "Web search (standard mode), 2026-12-25, mathematics-only queries, verbatim below. Sources opened beyond result summaries are named. Absence of a hit is not novelty. Queries: (1) Epstein zeta function of the Leech lattice zeros \"zeta(s) zeta(s-11)\" Ramanujan L-function linear combination off critical line; (2) Epstein zeta function even unimodular lattice dimension 24 Niemeier lattices zeros \"Epstein zeta\" Leech lattice Riemann hypothesis fails zero-free half-plane; (3) explicit Hecke bound Ramanujan tau \"|tau(n)|\" \"n^6\" explicit constant elementary proof; Deligne bound |tau(n)| <= d(n) n^{11/2}; Ramanujan L-function non-vanishing region of absolute convergence Re s > 13/2; (4) Epstein zeta function Leech lattice equals (65520/691) (zeta(s) zeta(s-11) - L(Delta,s)) Dirichlet series of theta series even unimodular lattice Ramanujan tau. Found: Deligne's bound |tau(n)| <= d(n) n^(11/2) (standard); Hecke's bound |c(n)| <= C n^(k/2) without an explicit constant in the sources seen; zeros of Epstein zeta functions off the critical line (Davenport-Heilbronn, Potter-Titchmarsh, McPhedran et al. arXiv:1601.01724); Epstein zeta of the Leech lattice in Sarnak-Stroembergsson and in Cohn-Kumar-Miller-Radchenko-Viazovska; the coefficient formula for the Leech lattice (OEIS A008408, MathWorld). The Dirichlet-series decomposition is immediate from the coefficient formula; the disjointness statement was not found. L(Delta, s) != 0 in its half-plane of absolute convergence follows from the Euler product (Re s > 13/2 with Deligne). Verdict: not novel (standard bound plus one-line deduction); V=0.",
+ "lean_plan": "Days at most, because the two hard inputs are already stated in the repository's lean-niemeier package (I read the statements, compiled nothing): abs_tau_le : |tau n| <= 6/5 * n^6 for n >= 1 (transported from the FrustratedOptimality package) and niemeier_LSeries (Dirichlet series of a Niemeier lattice with roots for Re s > 12). Remaining: (1) LSeries tau s != 0 for 12 <= Re s: write LSeries tau s = 1 + sum_{n>=2}, bound the norm of the tail by sum_{n>=2} (6/5) n^(6 - Re s) <= (6/5) sum_{n>=2} n^-6; for non-vanishing a crude bound suffices: n^-6 <= (1/16) * 1/(n(n-1)) for n >= 2, telescoping sum 1, so the tail is <= 3/40 < 1; the sharper 21/800 < 1/30 needs the integral comparison (or zeta(6) = pi^6/945 with a bound on pi). (2) For two rows r, r' with different Coxeter numbers and Re s > 12: if both L-series vanish at s, subtract the two instances of niemeier_LSeries to get 24 (h - h') LSeries tau s = 0, contradiction with (1). (3) The 'iff' with -Z_0/(24 L) = h is field_simp from niemeier_LSeries and (1). State the theorem only for Re s > 12; nothing for Re s <= 12. Negative control: two rows with the same h (A5^4D4 and D4^6) have equal L-series, so 'different h' cannot be dropped.",
+ "scripts": [
+  "experiments/h60.py"
+ ],
+ "round": 4,
+ "date": "2026-12-25",
+ "lean_status": {
+  "date": "2026-12-25",
+  "by": "orchestrating agent (AI), after the loop; not rescored",
+  "file": "dualscale/lean-niemeier/Niemeier/Zeros.lean",
+  "result": "Proved the same day by the orchestrating agent, with a weaker constant than in the statement: `norm_LSeries_tau_sub_one_le`: |L(Delta, s) - 1| <= 6/25 for Re s >= 12 (telescoping bound; the statement's 1/30 is NOT proved in Lean); `LSeries_tau_ne_zero`; `niemeier_LSeries_eq_leech_add`: Z_N = Z_Leech + 24 h L(Delta, s); `niemeier_zero_iff`: Z_N(s) = 0 iff -Z_Leech(s)/(24 L(Delta, s)) = h; `niemeier_no_common_zero`; `leech_zero_not_shared`: the certified zero of the Leech series (FrustratedOptimality, 12.384 < Re s < 12.385) is not a zero of any of the 23 lattices with roots. All for Re s > 12 only. The Hecke bound |tau(n)| <= (6/5) n^6 comes from the FrustratedOptimality package.",
+  "checks": "compiled with dualscale/lean-niemeier/build_local.py (lean v4.36.0 in a sandbox without network): rc 0; every #print axioms line gives propext, Classical.choice, Quot.sound only. For kernel replay and lake build see dualscale/lean-niemeier/README.md and REPLAY.md. No human review."
+ }
+}

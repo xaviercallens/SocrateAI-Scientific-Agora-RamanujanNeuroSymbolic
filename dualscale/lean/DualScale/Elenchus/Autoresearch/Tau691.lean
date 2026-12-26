@@ -32,8 +32,10 @@ The Eisenstein series are *formal* integer power series built from divisor sums:
   coefficients of `X⁰` and `X¹` (`deltaIdentity_coeff_zero/one`,
   `e12Identity_coeff_zero/one`). Both are proved in `Tau691Unconditional`, which gives the
   congruence with no hypothesis (`ramanujan_tau_691`).
-* Nothing about lattices: no lattice is defined, and no series is shown to be a theta
-  series. `IsNiemeierTheta` is only the algebraic shape of such a series.
+* Nothing about lattices: no lattice is defined in this package, and no series is shown to be
+  a theta series. `IsNiemeierTheta` is only the algebraic shape of such a series. The Leech
+  lattice and the 23 Niemeier lattices with roots are shown to have this shape in the separate
+  package `dualscale/lean-niemeier` (other toolchain, TauCeti as trust base).
 
 No custom axiom, no unfinished proof, no `native_decide`.
 -/

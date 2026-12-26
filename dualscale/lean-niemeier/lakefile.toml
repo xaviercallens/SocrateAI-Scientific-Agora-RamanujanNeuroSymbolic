@@ -1,0 +1,59 @@
+# Bridge between the formal tau of ../lean and the lattices of TauCeti (see README.md).
+# Same pins as lean-m5 in SocrateAI-Scientific-FrustratedOptimality.
+name = "niemeier"
+defaultTargets = ["DualScaleUnchanged", "DualScaleCompat", "Niemeier"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+# The Mathlib commit locked in TauCeti's manifest at that revision.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# The package lean-m5 of SocrateAI-Scientific-FrustratedOptimality (Leech series, Hecke bound,
+# certified zero), at the commit of its public main branch on 2026-12-25. It has the same two
+# pins as above.
+[[require]]
+name = "leech_m5"
+git = { url = "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality.git", subDir = "lean-m5" }
+rev = "c4df5a5cb0c892c1e34e7c42b5c33a58e43be2fa"
+
+# Files of ../lean compiled as they are.
+[[lean_lib]]
+name = "DualScaleUnchanged"
+srcDir = "../lean"
+roots = [
+  "DualScale.Elenchus.LostNotebook.RogersRamanujan",
+  "DualScale.Elenchus.LostNotebook.PartitionMod5",
+  "DualScale.Elenchus.Autoresearch.H06",
+  "DualScale.Elenchus.Autoresearch.RamanujanCongruences",
+  "DualScale.Elenchus.Autoresearch.TauCongruences",
+  "DualScale.Elenchus.Autoresearch.Tau691",
+  "DualScale.Elenchus.Autoresearch.Tau691Unconditional",
+  "DualScale.Elenchus.Autoresearch.Tau691Corollaries",
+  "DualScale.Elenchus.Autoresearch.TauDerivative",
+]
+
+# Copy with proof-only repairs for the newer Mathlib (compat.patch).
+[[lean_lib]]
+name = "DualScaleCompat"
+srcDir = "compat"
+roots = ["DualScale.Elenchus.Autoresearch.JacobiCube"]
+
+[[lean_lib]]
+name = "Niemeier"
+roots = [
+  "Niemeier.Bridge",
+  "Niemeier.Rootful",
+  "Niemeier.Frustrated",
+  "Niemeier.Ramanujan",
+  "Niemeier.Shells",
+  "Niemeier.Hecke",
+  "Niemeier.Zeros",
+  "Niemeier.Complete",
+  "Niemeier.Audit",
+]

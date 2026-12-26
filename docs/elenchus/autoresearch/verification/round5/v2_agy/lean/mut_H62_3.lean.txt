@@ -1,0 +1,14 @@
+import Niemeier.LevelTwoTrace
+
+open PowerSeries DualScale.Niemeier.LevelTwo
+open DualScale.Elenchus.Autoresearch.Tau691
+
+-- Mutant H62-3: change 2^(k+1) to 2^k in trace_coeff, keeping original proof
+theorem trace_coeff_mut (k n : ℕ) :
+    (-1) ^ k * coeff n (invPhi ^ k) + 2 ^ k * coeff (2 * n) (invPhi ^ k) =
+      coeff n (G k * invE6 ^ k) := by
+  have h : Tr k = G k * invE6 ^ k := by
+    rw [← trace_identity k]
+    calc Tr k = Tr k * (E6 * invE6) ^ k := by rw [E6_mul_invE6, one_pow, mul_one]
+      _ = E6 ^ k * Tr k * invE6 ^ k := by ring
+  rw [← h, coeff_Tr]

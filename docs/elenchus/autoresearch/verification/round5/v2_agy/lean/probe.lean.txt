@@ -1,0 +1,3 @@
+import Niemeier.LevelTwoTrace
+open DualScale.Niemeier.LevelTwo in
+#print axioms h62_i

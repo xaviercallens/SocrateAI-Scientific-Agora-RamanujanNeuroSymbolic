@@ -1,0 +1,2 @@
+'DualScale.Elenchus.Autoresearch.H65.s_ne_zero' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H65.mul_one_sub_lt' depends on axioms: [propext, Classical.choice, Quot.sound]

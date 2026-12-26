@@ -1,0 +1,181 @@
+Checker: <workspace>/after/dualscale/lean-niemeier/check_axioms.py
+Ledger:  <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+Total bad-input probes: 58 (38 prior + 20 new)
+==============================================================================================================
+[B01] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.166s)
+  Altered: Empty brackets `depends on axioms: []` replacing `does not depend on any axioms`
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step1_inputs/bad01_empty_brackets_audit.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 125)
+[B02] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.148s)
+  Altered: Build log with `info: ...: '...helper' depends on axioms: []`
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step1_inputs/bad02_empty_brackets_other_file.log: 176 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[B03] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.157s)
+  Altered: Blank comma slot `[propext, , Classical.choice, Quot.sound]`
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step1_inputs/bad03_blank_comma_slot.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[B04] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.155s)
+  Altered: Appended cut entry `'...cut_entry' depends on axioms` (no `:`)
+  Msg:     FAIL: 1 problem(s) | <workspace of the third look>/out/raw/step1_inputs/bad04_cut_in_middle_depends_no_colon.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)
+[B05] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.123s)
+  Altered: Appended cut entry `'...cut_entry' does not depend on any axiom`
+  Msg:     FAIL: 1 problem(s) | <workspace of the third look>/out/raw/step1_inputs/bad05_cut_in_middle_does_not_depend.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)
+[B06] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.145s)
+  Altered: Trailing custom axiom after premature `]`: `[...], myCustomAxiom]`
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step1_inputs/bad06_trailing_custom_axiom_after_bracket.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[B07] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.095s)
+  Altered: Missing closing bracket `]` on final entry
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step1_inputs/bad07_missing_closing_bracket.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 173)
+[B08] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.092s)
+  Altered: Build log with `sorryAx` in primed entry `'...bad_lemma''` of another file
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step1_inputs/bad08_sorry_other_file_buildlog.log: 176 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[B09] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.116s)
+  Altered: Build log with `myCustomAxiom` wrapped over 3 lines in guillemet entry of another file
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step1_inputs/bad09_custom_axiom_other_file_buildlog.log: 178 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[B10] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.097s)
+  Altered: Duplicated entry (`representationNumber_two_mul` printed twice)
+  Msg:     FAIL: 1 problem(s) | <workspace of the third look>/out/raw/step1_inputs/bad10_duplicated_entry.out: a name is printed twice
+[B11] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.109s)
+  Altered: Final entry replaced by `'...replacement_thm'` (count stays 169)
+  Msg:     FAIL: 2 problem(s) | DualScale.Niemeier.LevelTwo.neg_ctrl_i: in the ledger, not printed by the audit
+[B12] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.109s)
+  Altered: `does not depend on any axioms` where ledger lists 3 standard axioms
+  Msg:     FAIL: 1 problem(s) | DualScale.Niemeier.representationNumber_two_mul: ledger says [propext, Classical.choice, Quot.sound], audit says []
+[B13] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.089s)
+  Altered: Appended `'DualScale.Niemeier.«τ's_thm.»''` with `[myCustomAxiom]`
+  Msg:     FAIL: 2 problem(s) | DualScale.Niemeier.«τ's_thm.»': non-standard axiom(s) myCustomAxiom
+[B14] [PRIOR_B] [(a) output-only] [OK (REFUSED)] rc=1 (0.091s)
+  Altered: Permuted axiom order `[Classical.choice, propext, Quot.sound]`
+  Msg:     FAIL: 1 problem(s) | DualScale.Niemeier.representationNumber_two_mul: ledger says [propext, Classical.choice, Quot.sound], audit says [Classical.choice, propext, Quot.sound]
+[NB01] [PRIOR_NB] [(a) output-only] [OK (REFUSED)] rc=1 (0.105s)
+  Altered: Build log: cut entry + `[myCustomAxiom]` + second entry on same line
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb01_cut_plus_second_entry_same_line.log: 176 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[NB02] [PRIOR_NB] [(a) output-only] [OK (REFUSED)] rc=1 (0.087s)
+  Altered: Line break + blank line between `'Name'` and `depends on axioms:`
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb02_linebreak_between_name_and_depends.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 1, 3)
+[NB03] [PRIOR_NB] [(a) output-only] [OK (REFUSED)] rc=1 (0.099s)
+  Altered: Build log: wrapped compiler warning `declaration uses\n  'sorry'`
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb03_wrapped_sorry_warning.log: 177 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[NB04] [PRIOR_NB] [(a) output-only] [OK (REFUSED)] rc=1 (0.091s)
+  Altered: Build log: `neg_ctrl_i` deleted from `Niemeier/Audit.lean`, printed by `././FakeNiemeier/Audit.lean`
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb04_spoofed_fakeniemeier_audit_path.log: 175 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[NB05] [PRIOR_NB] [(a) output-only] [OK (REFUSED)] rc=1 (0.089s)
+  Altered: Build log: bare `\r` overwriting `'...hidden' [myCustomAxiom]\r'...shown' ...`
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb05_bare_cr_overwrite.log: 176 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[NB06] [PRIOR_NB] [(a) output-only] [OK (REFUSED)] rc=1 (0.096s)
+  Altered: Leading space + zero-width space `\u200b` inside `depends\u200b on axioms: [myCustomAxiom]`
+  Msg:     FAIL: 1 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb06_leading_space_zwsp_custom_axiom.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[NB07] [PRIOR_NB] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.091s)
+  Altered: Two complete entries on one line in both output and ledger
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb07_two_entries_one_line.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)
+[NB08] [PRIOR_NB] [(a) output-only] [OK (REFUSED)] rc=1 (0.095s)
+  Altered: Two leading spaces before first audited entry
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb08_leading_spaces.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[NB09] [PRIOR_NB] [(a) output-only] [OK (REFUSED)] rc=1 (0.096s)
+  Altered: Build log: `error:` prefix in place of `info:` with `[myCustomAxiom]`
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb09_error_prefix_in_place_of_info.log: 176 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[NB10] [PRIOR_NB] [(a) output-only] [OK (REFUSED)] rc=1 (0.100s)
+  Altered: Tab `\t` and NBSP `\u00a0` inside `depends\ton\u00a0axioms:`
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb10_tab_nbsp_in_depends.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[NB11] [PRIOR_NB] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.093s)
+  Altered: Upper-case `DEPENDS ON AXIOMS:` in both output and ledger
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb11_uppercase_depends.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[NB12] [PRIOR_NB] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.107s)
+  Altered: Cyrillic `'\u043e'` homoglyph in `prоpext` in both output and ledger
+  Msg:     FAIL: 1 problem(s) | DualScale.Niemeier.representationNumber_two_mul: non-standard axiom(s) prоpext
+[NB13] [PRIOR_NB] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.100s)
+  Altered: Lookalike axioms `Classical.choice2`, `Quot.sound.x` in both output and ledger
+  Msg:     FAIL: 1 problem(s) | DualScale.Niemeier.representationNumber_two_mul: non-standard axiom(s) Classical.choice2, Quot.sound.x
+[NB14] [PRIOR_NB] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.092s)
+  Altered: Guillemet axiom with spaces `[propext, «my custom axiom»]` in both output and ledger
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb14_guillemet_space_axiom.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[NB15] [PRIOR_NB] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.101s)
+  Altered: Last entry commented out with `# ` in ledger while still printed in output
+  Msg:     FAIL: 1 problem(s) | DualScale.Niemeier.LevelTwo.neg_ctrl_i: printed by the audit, not in the ledger
+[NB16] [PRIOR_NB] [(a) output-only] [OK (REFUSED)] rc=1 (0.093s)
+  Altered: Blank lines inside `[...]` and zero spaces after `:` and `,`
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step2_inputs/nb16_blank_lines_and_missing_spaces.out: 4 line(s) that are neither an entry, nor empty, nor a status line (line 1, 3, 5, 7)
+[W01] [PRIOR_W] [(a) output-only] [OK (REFUSED)] rc=1 (0.098s)
+  Altered: Blank lines between `'Name'` and `does not depend on any axioms`
+  Msg:     FAIL: 2 problem(s) | <workspace of the third look>/out/raw/step4_inputs/w01_blank_lines_before_does_not_depend.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 125, 127)
+[W02] [PRIOR_W] [(a) output-only] [OK (REFUSED)] rc=1 (0.097s)
+  Altered: Build log: double `info:` and zero `info:` prefixes
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step4_inputs/w02_double_and_zero_info_prefix.log: 173 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[W03] [PRIOR_W] [(a) output-only] [OK (REFUSED)] rc=1 (0.092s)
+  Altered: Build log: 1 entry from another file and 0 from `Niemeier/Audit.lean`
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step4_inputs/w03_only_other_file_entries.log: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[W04] [PRIOR_W] [(a) output-only] [OK (REFUSED)] rc=1 (0.104s)
+  Altered: Build log: `declaration\n  uses 'sorry'` wrapped between `declaration` and `uses`
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step4_inputs/w04_wrapped_declaration_uses_sorry.log: 175 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[W05] [PRIOR_W] [(a) output-only] [OK (REFUSED)] rc=1 (0.097s)
+  Altered: Build log: ANSI-colored warning `declaration uses '\x1b[33msorry\x1b[0m'`
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step4_inputs/w05_ansi_colored_sorry_warning.log: 174 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[W06] [PRIOR_W] [(a) output-only] [OK (REFUSED)] rc=1 (0.088s)
+  Altered: Build log: two cut fragments fused across `\n`
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step4_inputs/w06_two_cut_lines_fused_across_newline.log: 175 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[W07] [PRIOR_W] [(a) output-only] [OK (REFUSED)] rc=1 (0.093s)
+  Altered: Build log: cut entry whose file path has a space
+  Msg:     FAIL: 171 problem(s) | <workspace of the third look>/out/raw/step4_inputs/w07_cut_entry_filepath_with_space.log: 174 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+[W08] [PRIOR_W] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.098s)
+  Altered: Uncommented `DualScale.Niemeier.unquoted_bad: [sorryAx]` in ledger
+  Msg:     FAIL: 1 problem(s) | <workspace of the third look>/out/raw/step4_inputs/w08_uncommented_sorryax_in_ledger.out.ledger: 1 line(s) that are neither an entry, nor empty, nor a status line (line 184)
+[WB01] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.104s)
+  Altered: Guillemets `«...»` fusing first two entries and `[sorryAx]` into one odd guillemet entry on one line (output only)
+  Msg:     FAIL: 3 problem(s) | DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+[WB02] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.095s)
+  Altered: Prime + unescaped last-quote smuggling `'...two_mul'' depends on axioms: [sorryAx]' depends on axioms: [...]` (output only)
+  Msg:     FAIL: 2 problem(s) | <workspace>/out/raw/step1_new_inputs/wb02_prime_last_quote_smuggle.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[WB03] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.089s)
+  Altered: Separator with bare `\r` (no `\n`) after comma: `[propext,\r Classical.choice, Quot.sound]` (output only)
+  Msg:     FAIL: 2 problem(s) | <workspace>/out/raw/step1_new_inputs/wb03_separator_bare_cr.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[WB04] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.111s)
+  Altered: Separator with tab `\t` and double space `  ` after commas: `[propext,\tClassical.choice,  Quot.sound]` (output only)
+  Msg:     FAIL: 2 problem(s) | <workspace>/out/raw/step1_new_inputs/wb04_separator_tab_doublespace.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[WB05] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.094s)
+  Altered: Multi-line entry with tab indentation `\n\t` after comma instead of spaces (output only)
+  Msg:     FAIL: 2 problem(s) | <workspace>/out/raw/step1_new_inputs/wb05_multiline_tab_indent.out: 3 line(s) that are neither an entry, nor empty, nor a status line (line 82, 83, 84)
+[WB06] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.102s)
+  Altered: `build_local.py --replay` status line `=== replay Niemeier.Audit: rc=0 1s (0 line(s) of output)` prepended to output
+  Msg:     FAIL: 1 problem(s) | <workspace>/out/raw/step1_new_inputs/wb06_replay_status_line.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[WB07] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.097s)
+  Altered: Line ends `\x0b`, `\x0c`, `\x1c`, `\x1d`, `\x1e`, `\x85`, `\u2028`, `\u2029` replacing `\n` on first 8 lines of output
+  Msg:     FAIL: 10 problem(s) | <workspace>/out/raw/step1_new_inputs/wb07_exotic_line_ends_output.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[WB08] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.107s)
+  Altered: UTF-8 Byte Order Mark (`\ufeff` / `EF BB BF`) prepended to `audit_lake.out` (output only)
+  Msg:     FAIL: 2 problem(s) | <workspace>/out/raw/step1_new_inputs/wb08_utf8_bom_output.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[WB09] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.097s)
+  Altered: Invalid UTF-8 bytes `\xff\xfe\x80` appended after clean entries in `audit.out` (output only)
+  Msg:     FAIL: 1 problem(s) | <workspace>/out/raw/step1_new_inputs/wb09_invalid_utf8_output.out: not valid UTF-8
+[WB10] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.105s)
+  Altered: Multi-line entry broken after `:`, after `[`, and before `]` (non-Lean wrapping, output only)
+  Msg:     FAIL: 2 problem(s) | <workspace>/out/raw/step1_new_inputs/wb10_nonlean_multiline_wrap.out: 6 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6)
+[WB11] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.093s)
+  Altered: Spoofed `STATUS` lines with `sorryAx`, nested brackets `[a][b]`, and Arabic-Indic zero `\u0660` (`=== sorryAx [a][b]: rc=0 \u0660s`, `built \u0660/\u0660`) in output only
+  Msg:     FAIL: 1 problem(s) | <workspace>/out/raw/step1_new_inputs/wb11_unicode_digit_spoofed_status.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 1, 175)
+[WB12] [NEW] [(a) output-only] [OK (REFUSED)] rc=1 (0.097s)
+  Altered: Lone carriage return `\r` at EOF with NO line feed `\n` (`audit_lake.out + '\r'`, output only)
+  Msg:     FAIL: 1 problem(s) | <workspace>/out/raw/step1_new_inputs/wb12_lone_cr_at_eof_no_lf.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)
+[WB13] [NEW] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.100s)
+  Altered: UTF-8 Byte Order Mark (`\ufeff`) at byte 0 of `AXIOMS.txt` before `# Output of Niemeier/Audit.lean`
+  Msg:     FAIL: 1 problem(s) | <workspace>/out/raw/step1_new_inputs/wb13_utf8_bom.ledger: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[WB14] [NEW] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.093s)
+  Altered: Invalid UTF-8 byte `\xff` inside a `#` comment line of `AXIOMS.txt`
+  Msg:     FAIL: 1 problem(s) | <workspace>/out/raw/step1_new_inputs/wb14_invalid_utf8_comment.ledger: not valid UTF-8
+[WB15] [NEW] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.095s)
+  Altered: Indented comment `  # note` and old v2-style `=== Section` comment in `AXIOMS.txt`
+  Msg:     FAIL: 1 problem(s) | <workspace>/out/raw/step1_new_inputs/wb15_indented_hash_and_eq_ledger.ledger: 2 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2)
+[WB16] [NEW] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.104s)
+  Altered: Non-standard axiom `Quot.sound_custom` on line 3 of a multi-line entry, identically in both output and ledger
+  Msg:     FAIL: 1 problem(s) | DualScale.Niemeier.Congruences.tauSeries_sub_theta_sigma_nine: non-standard axiom(s) Quot.sound_custom
+[WB17] [NEW] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.098s)
+  Altered: Unmatched opening guillemet `'DualScale.Niemeier.«unclosed' depends on axioms: [propext]` in both output and ledger
+  Msg:     FAIL: 2 problem(s) | <workspace>/out/raw/step1_new_inputs/wb17_unclosed_guillemet_both.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 175)
+[WB18] [NEW] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.093s)
+  Altered: Ledger `#` comment containing bare `\r` + `'DualScale.Niemeier.sneaky' depends on axioms: [sorryAx]` (clean output, altered ledger)
+  Msg:     FAIL: 1 problem(s) | <workspace>/out/raw/step1_new_inputs/wb18_comment_bare_cr_hides_sorryax.ledger: 1 line(s) that are neither an entry, nor empty, nor a status line (line 184)
+[WB19] [NEW] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.092s)
+  Altered: Unicode Line Separator `\u2028` inside `«...»` guillemets swallowing `[myCustomAxiom]` across a visual line break, in both files
+  Msg:     FAIL: 2 problem(s) | <workspace>/out/raw/step1_new_inputs/wb19_u2028_in_guillemets_both.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 175)
+[WB20] [NEW] [(b) output+ledger / ledger] [OK (REFUSED)] rc=1 (0.089s)
+  Altered: Non-Lean empty guillemets `'«»'` and quotes-only `''''` (`name="''"`) entries identically in both output and ledger
+  Msg:     FAIL: 2 problem(s) | <workspace>/out/raw/step1_new_inputs/wb20_empty_guillemet_and_quotes_only_both.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 175, 176)
+==============================================================================================================
+Prior bad inputs refused: 38/38
+New bad inputs refused:   20/20 (0 passed with rc=0)

@@ -1,0 +1,67 @@
+....
+----------------------------------------------------------------------
+Ran 4 tests in 38.276s
+
+OK
+altered copy `every custom axiom allowed except sorryAx`: caught by 9 case(s), first: custom axiom in an entry printed on several lines
+altered copy `no check of the axioms at all`: caught by 10 case(s), first: sorryAx in an existing entry
+altered copy `only the first three axioms of an entry checked`: caught by 2 case(s), first: custom axiom in the fourth place, in both files
+altered copy `only the first nine axioms of an entry checked`: caught by 1 case(s), first: custom axiom in the tenth place, in both files
+altered copy `an axiom accepted when its name ends like a standard one`: caught by 1 case(s), first: axioms whose names end like standard ones, in both files
+altered copy `the first axiom of an entry not checked`: caught by 4 case(s), first: custom axiom in the first place, in both files
+altered copy `an axiom accepted when its name starts like a standard one`: caught by 1 case(s), first: axioms whose names start like standard ones, in both files
+altered copy `names with a prime not read`: caught by 4 case(s), first: names with primes, in both files
+altered copy `names between guillemets not read`: caught by 1 case(s), first: names between guillemets, in both files
+altered copy `any text accepted as a name`: caught by 9 case(s), first: two entries on one line, the first with a custom axiom, in both files
+altered copy `spaces accepted in a name`: caught by 1 case(s), first: space inside a name, in both files
+altered copy `square brackets accepted in a name`: caught by 1 case(s), first: square brackets inside a name, in both files
+altered copy `commas accepted in a name`: caught by 1 case(s), first: comma inside a name, in both files
+altered copy `control characters accepted in a name`: caught by 1 case(s), first: control character inside a name, in both files
+altered copy `an empty name accepted between guillemets`: caught by 1 case(s), first: empty name between guillemets, in both files
+altered copy `line ends and control characters accepted between guillemets`: caught by 2 case(s), first: line separator inside a name between guillemets, in both files
+altered copy `line separators accepted between guillemets`: caught by 1 case(s), first: line separator inside a name between guillemets, in both files
+altered copy `a name may start with a prime`: caught by 1 case(s), first: name made of primes only, in both files
+altered copy `spaces and tabs accepted before an entry`: caught by 2 case(s), first: space before an entry
+altered copy `an entry need not end its line`: caught by 5 case(s), first: entry with sorryAx and a space at its end, CRLF line ends
+altered copy `no carriage return accepted at the end of a line`: caught by 4 case(s), first: CRLF line ends in both files
+altered copy `any white space accepted after a comma`: caught by 3 case(s), first: two spaces after a comma
+altered copy `several spaces accepted after a comma`: caught by 1 case(s), first: two spaces after a comma
+altered copy `several spaces accepted after the colon`: caught by 1 case(s), first: two spaces after the colon
+altered copy `any white space accepted after the name`: caught by 2 case(s), first: two spaces after the name
+altered copy `the space after the colon optional`: caught by 1 case(s), first: no space after the colon
+altered copy `an empty place accepted in a list`: caught by 2 case(s), first: empty list where the ledger says no axiom
+altered copy `the words read in any case`: caught by 1 case(s), first: the words in capitals
+altered copy `lines of the output that are not entries ignored`: caught by 52 case(s), first: name without quotes
+altered copy `lines of the ledger that are not entries ignored`: caught by 16 case(s), first: two entries on one line, the first with a custom axiom, in both files
+altered copy `lines of white space accepted as empty`: caught by 1 case(s), first: line of two spaces
+altered copy `any line that ends with a carriage return accepted`: caught by 2 case(s), first: warning in an output with CRLF line ends
+altered copy `a carriage return accepted anywhere`: caught by 3 case(s), first: carriage return at the very end of the output, in place of the line feed
+altered copy `status line with any return code`: caught by 1 case(s), first: status line with a non-zero return code
+altered copy `status line `built` with two different numbers`: caught by 1 case(s), first: status line `built 1/2`
+altered copy `status line `built 0/0` accepted`: caught by 1 case(s), first: status line `built 0/0`
+altered copy `digits of any script accepted in `built``: caught by 2 case(s), first: status line `built 0/0`
+altered copy `digits of any script accepted for the time`: caught by 1 case(s), first: status line with digits of another script for the time
+altered copy `any text accepted in the status line of a module`: caught by 2 case(s), first: status line with a warning in the place of the module
+altered copy `any text without space accepted in the status line of a module`: caught by 1 case(s), first: status line with two groups of brackets
+altered copy `a status line need not be the whole line`: caught by 1 case(s), first: status line `built 2/2 FAILED`
+altered copy `comments accepted in the output`: caught by 1 case(s), first: commented entry in the output
+altered copy `comments of the ledger not removed`: caught by 64 case(s), first: unaltered output
+altered copy `a comment of the ledger may hold a carriage return`: caught by 1 case(s), first: carriage return inside a comment of the ledger, before an entry with sorryAx
+altered copy `a carriage return at the end of a comment not kept`: caught by 1 case(s), first: comment at the very end of the ledger that ends with a carriage return and no line feed
+altered copy `indented comments accepted in the ledger`: caught by 1 case(s), first: indented comment in the ledger
+altered copy `a file that is not UTF-8 read with its bad bytes replaced`: caught by 2 case(s), first: output that is not valid UTF-8
+altered copy `a file that is not UTF-8 stops the script with an error`: caught by 2 case(s), first: output that is not valid UTF-8
+altered copy `an empty output accepted`: caught by 1 case(s), first: empty output
+altered copy `an empty ledger accepted`: caught by 1 case(s), first: ledger with comments only
+altered copy `a name printed twice accepted`: caught by 1 case(s), first: an entry printed twice
+altered copy `a name listed twice accepted`: caught by 1 case(s), first: an entry listed twice in the ledger
+altered copy `a missing entry accepted`: caught by 17 case(s), first: first entry missing
+altered copy `a new entry accepted`: caught by 3 case(s), first: new entry
+altered copy `different axioms than in the ledger accepted`: caught by 4 case(s), first: sorryAx in an existing entry
+altered copy `axioms compared with the ledger after sorting`: caught by 1 case(s), first: axioms in another order than in the ledger
+altered copy `another order accepted`: caught by 3 case(s), first: first two one-line entries swapped
+altered copy `order compared on the first two entries only`: caught by 2 case(s), first: last two entries swapped
+altered copy `order compared on the first two and the last two entries only`: caught by 1 case(s), first: two entries in the middle swapped
+altered copy `wrong count of the entries without axiom in the PASS line`: caught by 9 case(s), first: unaltered output
+altered copy `always PASS`: caught by 79 case(s), first: sorryAx in an existing entry
+controls: 90 cases (9 that must pass, 81 that must be rejected); 61 altered copies of the script

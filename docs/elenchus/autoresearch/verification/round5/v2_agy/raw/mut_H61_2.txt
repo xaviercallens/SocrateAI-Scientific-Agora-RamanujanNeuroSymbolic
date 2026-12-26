@@ -1,0 +1,18 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H61_2.lean:131:71: error: unsolved goals
+case e_t
+R : Type u_1
+inst✝ : CommRing R
+x : R
+p : ℕ → R
+D : Rˣ
+u : R
+K M : ℕ
+h : Gam x p (-D⁻¹) (-u * -↑D⁻¹) K M = -↑D * Gam x p (-D) (-u) K M
+hinv : (-D)⁻¹ = -D⁻¹
+⊢ -(u * ↑D⁻¹) = u * ↑D⁻¹

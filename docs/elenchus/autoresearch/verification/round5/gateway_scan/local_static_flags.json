@@ -1,0 +1,26 @@
+[
+ {
+  "tag": "H61",
+  "local_flags": []
+ },
+ {
+  "tag": "H62",
+  "local_flags": [
+   "FORGERY_NOTATION_HIJACK: macro_rules or local/scoped notation override"
+  ]
+ },
+ {
+  "tag": "H65",
+  "local_flags": []
+ },
+ {
+  "tag": "H71",
+  "local_flags": [
+   "FORGERY_NOTATION_HIJACK: macro_rules or local/scoped notation override"
+  ]
+ },
+ {
+  "tag": "H76",
+  "local_flags": []
+ }
+]

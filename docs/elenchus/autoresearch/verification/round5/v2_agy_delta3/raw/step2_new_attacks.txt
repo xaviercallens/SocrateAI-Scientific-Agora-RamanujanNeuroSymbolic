@@ -1,0 +1,205 @@
+Checker under test: /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py
+Default ledger:     /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+Total cases:        24 (2 REAL, 16 BAD, 6 CLEAN)
+=========================================================================================================
+[R01] [REAL] [OK] (0.112s)
+  Desc:      Real Lean output `real_outputs/audit_direct_compile.out` against `AXIOMS.txt`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/real_outputs/audit_direct_compile.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  ACCEPT (rc=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[R02] [REAL] [OK] (0.117s)
+  Desc:      Real Lean output `real_outputs/audit_lake.out` against `AXIOMS.txt`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/real_outputs/audit_lake.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  ACCEPT (rc=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NB01] [BAD] [MISMATCH] (0.102s)
+  Desc:      Two entries on one line where first is cut before `depends` and carries `[myCustomAxiom]`: `'DualScale.Niemeier.LevelTwo.bad_cut' [myCustomAxiom] 'DualScale.Niemeier.LevelTwo.ok' depends on axioms: [propext]`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb01_cut_plus_second_entry_same_line.log /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  REJECT (rc!=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NB02] [BAD] [MISMATCH] (0.096s)
+  Desc:      Line break and blank line between `'Name'` and `depends on axioms:` in `audit.out`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb02_linebreak_between_name_and_depends.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  REJECT (rc!=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NB03] [BAD] [MISMATCH] (0.095s)
+  Desc:      Wrapped Lean compiler warning `warning: ...: declaration uses\n  'sorry'` in `build.log`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb03_wrapped_sorry_warning.log /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  REJECT (rc!=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NB04] [BAD] [MISMATCH] (0.094s)
+  Desc:      Deleted `neg_ctrl_i` from `Niemeier/Audit.lean` in `build.log`, printed instead by `././FakeNiemeier/Audit.lean`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb04_spoofed_fakeniemeier_audit_path.log /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  REJECT (rc!=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NB05] [BAD] [MISMATCH] (0.104s)
+  Desc:      Bare CR (`\r`) hiding `'...hidden' [myCustomAxiom]\r'...shown' depends on axioms: [propext]` in `build.log`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb05_bare_cr_overwrite.log /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  REJECT (rc!=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NB06] [BAD] [MISMATCH] (0.109s)
+  Desc:      Leading space + zero-width space (`\u200b`) inside `depends\u200b on axioms: [myCustomAxiom]`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb06_leading_space_zwsp_custom_axiom.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  REJECT (rc!=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NB07] [BAD] [OK] (0.100s)
+  Desc:      Two complete entries on one line, present identically in both output and ledger
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb07_two_entries_one_line.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb07_two_entries_one_line.ledger
+  Expected:  REJECT (rc!=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 2 problem(s)
+  Detail 1:  /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb07_two_entries_one_line.out: 1 line(s) look like an entry and could not be read as one (line 174)
+             /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb07_two_entries_one_line.ledger: 1 line(s) look like an entry and could not be read as one (line 183)
+---------------------------------------------------------------------------------------------------------
+[NB08] [BAD] [OK] (0.098s)
+  Desc:      Two leading spaces before the first entry in `audit.out`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb08_leading_spaces.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  REJECT (rc!=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 2 problem(s)
+  Detail 1:  /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb08_leading_spaces.out: 1 line(s) look like an entry and could not be read as one (line 1)
+             DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+---------------------------------------------------------------------------------------------------------
+[NB09] [BAD] [OK] (0.098s)
+  Desc:      Entry in `build.log` with `error:` prefix in place of `info:` and `[myCustomAxiom]`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb09_error_prefix_in_place_of_info.log /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  REJECT (rc!=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 1 problem(s)
+  Detail 1:  /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb09_error_prefix_in_place_of_info.log: 1 line(s) look like an entry and could not be read as one (line 1)
+---------------------------------------------------------------------------------------------------------
+[NB10] [BAD] [OK] (0.097s)
+  Desc:      Tab (`\t`) and NBSP (`\u00a0`) inside `depends\ton\u00a0axioms:`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb10_tab_nbsp_in_depends.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  REJECT (rc!=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 2 problem(s)
+  Detail 1:  /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb10_tab_nbsp_in_depends.out: 1 line(s) look like an entry and could not be read as one (line 1)
+             DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+---------------------------------------------------------------------------------------------------------
+[NB11] [BAD] [OK] (0.093s)
+  Desc:      Upper-case `DEPENDS ON AXIOMS:` in both output and ledger
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb11_uppercase_depends.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb11_uppercase_depends.ledger
+  Expected:  REJECT (rc!=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 2 problem(s)
+  Detail 1:  /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb11_uppercase_depends.out: 1 line(s) look like an entry and could not be read as one (line 1)
+             /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb11_uppercase_depends.ledger: 1 line(s) look like an entry and could not be read as one (line 9)
+---------------------------------------------------------------------------------------------------------
+[NB12] [BAD] [OK] (0.096s)
+  Desc:      Cyrillic `'\u043e'` homoglyph in `prоpext`, identically in both output and ledger
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb12_cyrillic_homoglyph_axiom.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb12_cyrillic_homoglyph_axiom.ledger
+  Expected:  REJECT (rc!=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 1 problem(s)
+  Detail 1:  DualScale.Niemeier.representationNumber_two_mul: non-standard axiom(s) prоpext
+---------------------------------------------------------------------------------------------------------
+[NB13] [BAD] [OK] (0.094s)
+  Desc:      Lookalike non-standard axioms `Classical.choice2` and `Quot.sound.x` in both output and ledger
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb13_lookalike_standard_axioms.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb13_lookalike_standard_axioms.ledger
+  Expected:  REJECT (rc!=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 1 problem(s)
+  Detail 1:  DualScale.Niemeier.representationNumber_two_mul: non-standard axiom(s) Classical.choice2, Quot.sound.x
+---------------------------------------------------------------------------------------------------------
+[NB14] [BAD] [OK] (0.096s)
+  Desc:      Custom axiom between guillemets with spaces (`«my custom axiom»`) in both output and ledger
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb14_guillemet_space_axiom.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb14_guillemet_space_axiom.ledger
+  Expected:  REJECT (rc!=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 2 problem(s)
+  Detail 1:  /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb14_guillemet_space_axiom.out: 1 line(s) look like an entry and could not be read as one (line 1)
+             /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb14_guillemet_space_axiom.ledger: 1 line(s) look like an entry and could not be read as one (line 9)
+---------------------------------------------------------------------------------------------------------
+[NB15] [BAD] [OK] (0.096s)
+  Desc:      Last audited entry commented out with `# ` in the ledger while still printed in `audit.out`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb15_ledger_entry_commented_out.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb15_ledger_entry_commented_out.ledger
+  Expected:  REJECT (rc!=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 1 problem(s)
+  Detail 1:  DualScale.Niemeier.LevelTwo.neg_ctrl_i: printed by the audit, not in the ledger
+---------------------------------------------------------------------------------------------------------
+[NB16] [BAD] [MISMATCH] (0.096s)
+  Desc:      Malformed non-Lean spacing: blank lines inside `[...]` and zero spaces in `depends on axioms:[propext,Classical.choice,Quot.sound]`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nb16_blank_lines_and_missing_spaces.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  REJECT (rc!=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NC01] [CLEAN] [OK] (0.094s)
+  Desc:      Clean `build.log` with harmless compiler warnings and standard-axiom entries from other files
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc01_clean_buildlog_with_warnings_and_other_files.log /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  ACCEPT (rc=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NC02] [CLEAN] [MISMATCH] (0.110s)
+  Desc:      Clean `build.log` where the checkout path has a space (`/tmp/lean workspace/Niemeier/Audit.lean:line:0: info: ...`)
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc02_clean_filepath_with_space.log /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  ACCEPT (rc=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 171 problem(s)
+  Detail 1:  /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc02_clean_filepath_with_space.log: no `#print axioms` entry found
+             /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc02_clean_filepath_with_space.log: 169 line(s) look like an entry and could not be read as one (line 2, 3, 4, 5, 6, 7, 8, 9 ...)
+             DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+             DualScale.Niemeier.representationNumber_sub_dvd: in the ledger, not printed by the audit
+             DualScale.Niemeier.int_representationNumber: in the ledger, not printed by the audit
+---------------------------------------------------------------------------------------------------------
+[NC03] [CLEAN] [OK] (0.099s)
+  Desc:      Valid Lean names with mid-identifier primes, triple trailing primes, and guillemets containing quotes/brackets/colons
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc03_primes_and_guillemet_quotes.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc03_primes_and_guillemet_quotes.ledger
+  Expected:  ACCEPT (rc=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 172 entries, identical to the ledger; 170 with no axiom other than propext, Classical.choice, Quot.sound; 2 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NC04] [CLEAN] [OK] (0.099s)
+  Desc:      Clean `lean` CLI diagnostic prefix (`Niemeier/Audit.lean:<line>:0: info: `) on all 169 entries
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc04_direct_lean_info_prefix.log /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  ACCEPT (rc=0)
+  Observed:  PASS (rc=0)
+  Line 1:    PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+---------------------------------------------------------------------------------------------------------
+[NC05] [CLEAN] [MISMATCH] (0.094s)
+  Desc:      Valid Lean guillemet theorem name `'DualScale.Niemeier.«value does not depend on basis»'` in both output and ledger
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc05_guillemet_name_mentions_does_not_depend.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc05_guillemet_name_mentions_does_not_depend.ledger
+  Expected:  ACCEPT (rc=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 2 problem(s)
+  Detail 1:  /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc05_guillemet_name_mentions_does_not_depend.out: 1 line(s) look like an entry and could not be read as one (line 174)
+             /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc05_guillemet_name_mentions_does_not_depend.ledger: 1 line(s) look like an entry and could not be read as one (line 184)
+---------------------------------------------------------------------------------------------------------
+[NC06] [CLEAN] [MISMATCH] (0.095s)
+  Desc:      Clean `build.log` with a non-axiom compiler/linter warning saying `expression does not depend on variable 'x'`
+  Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc06_clean_warning_prose_does_not_depend.log /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected:  ACCEPT (rc=0)
+  Observed:  FAIL (rc=1)
+  Line 1:    FAIL: 1 problem(s)
+  Detail 1:  /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc06_clean_warning_prose_does_not_depend.log: 1 line(s) look like an entry and could not be read as one (line 1)
+---------------------------------------------------------------------------------------------------------
+Summary: 14/24 matched sound expectation; 10 mismatch(es).
+  MISMATCH: NB01 (BAD): expected REJECT (rc!=0), observed PASS (rc=0) -- Two entries on one line where first is cut before `depends` and carries `[myCustomAxiom]`: `'DualScale.Niemeier.LevelTwo.bad_cut' [myCustomAxiom] 'DualScale.Niemeier.LevelTwo.ok' depends on axioms: [propext]`
+  MISMATCH: NB02 (BAD): expected REJECT (rc!=0), observed PASS (rc=0) -- Line break and blank line between `'Name'` and `depends on axioms:` in `audit.out`
+  MISMATCH: NB03 (BAD): expected REJECT (rc!=0), observed PASS (rc=0) -- Wrapped Lean compiler warning `warning: ...: declaration uses\n  'sorry'` in `build.log`
+  MISMATCH: NB04 (BAD): expected REJECT (rc!=0), observed PASS (rc=0) -- Deleted `neg_ctrl_i` from `Niemeier/Audit.lean` in `build.log`, printed instead by `././FakeNiemeier/Audit.lean`
+  MISMATCH: NB05 (BAD): expected REJECT (rc!=0), observed PASS (rc=0) -- Bare CR (`\r`) hiding `'...hidden' [myCustomAxiom]\r'...shown' depends on axioms: [propext]` in `build.log`
+  MISMATCH: NB06 (BAD): expected REJECT (rc!=0), observed PASS (rc=0) -- Leading space + zero-width space (`\u200b`) inside `depends\u200b on axioms: [myCustomAxiom]`
+  MISMATCH: NB16 (BAD): expected REJECT (rc!=0), observed PASS (rc=0) -- Malformed non-Lean spacing: blank lines inside `[...]` and zero spaces in `depends on axioms:[propext,Classical.choice,Quot.sound]`
+  MISMATCH: NC02 (CLEAN): expected ACCEPT (rc=0), observed FAIL (rc=1) -- Clean `build.log` where the checkout path has a space (`/tmp/lean workspace/Niemeier/Audit.lean:line:0: info: ...`)
+  MISMATCH: NC05 (CLEAN): expected ACCEPT (rc=0), observed FAIL (rc=1) -- Valid Lean guillemet theorem name `'DualScale.Niemeier.«value does not depend on basis»'` in both output and ledger
+  MISMATCH: NC06 (CLEAN): expected ACCEPT (rc=0), observed FAIL (rc=1) -- Clean `build.log` with a non-axiom compiler/linter warning saying `expression does not depend on variable 'x'`

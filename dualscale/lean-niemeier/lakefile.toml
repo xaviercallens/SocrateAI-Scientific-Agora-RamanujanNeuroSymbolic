@@ -38,11 +38,12 @@ roots = [
   "DualScale.Elenchus.Autoresearch.TauDerivative",
 ]
 
-# Copy with proof-only repairs for the newer Mathlib (compat.patch).
+# Copies with proof-only repairs for the newer Mathlib (compat.patch): JacobiCube of ../lean, and
+# LeechZeroGen of FrustratedOptimality's `lean/` directory (three `set_option` lines added).
 [[lean_lib]]
 name = "DualScaleCompat"
 srcDir = "compat"
-roots = ["DualScale.Elenchus.Autoresearch.JacobiCube"]
+roots = ["DualScale.Elenchus.Autoresearch.JacobiCube", "FrustratedOptimality.LeechZeroGen"]
 
 [[lean_lib]]
 name = "Niemeier"
@@ -55,5 +56,11 @@ roots = [
   "Niemeier.Hecke",
   "Niemeier.Zeros",
   "Niemeier.Complete",
+  "Niemeier.Congruences",
+  "Niemeier.RealZeros",
+  "Niemeier.ComplexZero",
+  "Niemeier.RootSystems",
+  "Niemeier.RealZeroIntervals",
+  "Niemeier.LevelTwoTrace",
   "Niemeier.Audit",
 ]

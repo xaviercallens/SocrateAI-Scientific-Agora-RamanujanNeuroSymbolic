@@ -1,0 +1,8 @@
+'DualScale.Elenchus.Autoresearch.H61.e_symm' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H61.two_mul_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H61.e_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H61.c_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H61.Gam_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H61.G_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H61.c_zero_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H61.c_symm_ne_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

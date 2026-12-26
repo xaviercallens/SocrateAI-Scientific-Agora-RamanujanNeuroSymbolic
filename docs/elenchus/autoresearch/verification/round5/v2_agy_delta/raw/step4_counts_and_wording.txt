@@ -1,0 +1,50 @@
+=== 1. Niemeier/Audit.lean Section Header Counts ===
+  line  27 | Niemeier/Bridge.lean             | claimed=10 | actual=10 | OK
+  line  40 | Niemeier/Rootful.lean            | claimed= 9 | actual= 9 | OK
+  line  52 | Niemeier/Frustrated.lean         | claimed= 8 | actual= 8 | OK
+  line  63 | Niemeier/Ramanujan.lean          | claimed=12 | actual=12 | OK
+  line  78 | Niemeier/Shells.lean             | claimed=15 | actual=15 | OK
+  line  96 | Niemeier/Hecke.lean              | claimed= 6 | actual= 6 | OK
+  line 105 | Niemeier/Zeros.lean              | claimed= 7 | actual= 7 | OK
+  line 115 | Niemeier/Complete.lean           | claimed= 8 | actual= 8 | OK
+  line 126 | Niemeier/Congruences.lean        | claimed=19 | actual=19 | OK
+  line 148 | Niemeier/RealZeros.lean          | claimed=11 | actual=11 | OK
+  line 162 | Niemeier/ComplexZero.lean        | claimed=14 | actual=14 | OK
+  line 179 | Niemeier/RootSystems.lean        | claimed=10 | actual=10 | OK
+  line 192 | Niemeier/RealZeroIntervals.lean  | claimed=21 | actual=21 | OK
+  line 216 | Niemeier/LevelTwoTrace.lean      | claimed=19 | actual=19 | OK
+  TOTAL sections=14, total_claimed=169, total_actual=169, unique_names=169
+  Audit.lean `#print axioms` list matches AXIOMS.txt 169 names in exact order: OK
+
+=== 2. Declaration Counts in H61.lean, H65.lean, H76.lean (worktree 3a4377e) ===
+  H61.lean: theorems=7 (expected 7), lemmas=1 ['two_mul_choose_two'] (expected 1), defs=1
+  H65.lean: theorems=26 (expected 26), lemmas=2 ['s_ne_zero', 'mul_one_sub_lt'] (expected 2), defs=0
+  H76.lean: theorems=32 (expected 32), lemmas=0 [] (expected 0), defs=2
+
+=== 3. Workflow `.github/workflows/lean_niemeier.yml` Working Directory Check ===
+   35:     runs-on: ubuntu-latest
+   36:     timeout-minutes: 240
+   37:     defaults:
+   38:       run:
+   39:         shell: bash
+   40:         working-directory: dualscale/lean-niemeier
+   41:     steps:
+   42:       - name: Checkout repository
+   43:         uses: actions/checkout@v4
+   44: 
+   45:       - name: Controls of the axiom checker (altered outputs must be rejected)
+   46:         run: python3 test_check_axioms.py
+   47: 
+   48:       - name: Free disk space (Mathlib's build is about 7 GB)
+   49:         working-directory: /
+   50:         run: |
+   51:           df -h /
+   52:           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+   53:           df -h /
+   54: 
+   55:       - name: Install elan (the toolchain comes from lean-toolchain)
+  Job default working-directory is `dualscale/lean-niemeier`: True
+  Step runs `python3 test_check_axioms.py` with no step-level working-directory override: True
+  `dualscale/lean-niemeier/test_check_axioms.py` exists and resolves HERE via `Path(__file__).resolve().parent`: True
+
+Step 4 automated structural issues: 0

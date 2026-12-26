@@ -1,0 +1,95 @@
+{
+ "verifier": "agy (Antigravity command line) with the model Gemini Carbon (High), a model family other than the producer's. It ran on the producer's workstation, in an isolated worktree of the reviewed commit made by the worktree manager of AgoraSwarmHermes, with a separate output folder, no network inside the Lean sandbox, and no right to commit, push or comment.",
+ "producer": "Claude (a Claude Code session), which wrote the Lean files, the written proofs, the documents and the two briefs.",
+ "commit": "3a4377e228c504beeede5e96cfe749ef4bed0379",
+ "runs": [
+  {
+   "name": "Run 1",
+   "started": "2026-12-26T14:12:11Z",
+   "ended": "2026-12-26T14:52:18Z",
+   "exit_code": 3,
+   "note": "Cut by the 40-minute limit of the command line before any report was written; its compilations and the mutant outputs it had were kept (`v2_agy/run1/`, `v2_agy/raw/`)."
+  },
+  {
+   "name": "Run 2",
+   "started": "2026-12-26T14:55:17Z",
+   "ended": "2026-12-26T15:32:27Z",
+   "exit_code": 0,
+   "note": "Started with a second brief (`brief_run2.md`) that asked for the report to be saved after each step. It wrote the report kept here."
+  }
+ ],
+ "producer_edit": "none to the text of the report except the home directory replaced by `$HOME` where it occurred (see `IMPORT_MANIFEST.json`); the Lean files are stored with the suffix `.txt`; six verbatim copies of repository files, the client logs of the verifier's program and two unrelated folders of the workspace were not copied. `import_agy.py` did all of it.",
+ "producer_checks": [
+  {
+   "level": "ERROR",
+   "finding": "`check_axioms.py` does not read an entry whose name holds a prime, so `sorryAx` in such an entry passes.",
+   "confirmed": "Yes. The script of the reviewed commit returns exit code 0 on the altered output (`check_axioms_before_after.txt`). No audited name has a prime, so the 169 entries of the ledger were all read.",
+   "action": "Script rewritten three times: the first correction read primed names; the second look found it incomplete; the third look found the second version unsound as well; the third version is a whitelist, which the fourth look passed with notes, and which was tightened after it (sections below). Controls in `dualscale/lean-niemeier/test_check_axioms.py`; the workflow runs them first."
+  },
+  {
+   "level": "ERROR",
+   "finding": "When `check_axioms.py` reads a build log, an entry printed by a file other than `Niemeier/Audit.lean` is dropped before its axioms are looked at.",
+   "confirmed": "Yes, same output file. In the workflow the separate step that searches the build log for \"sorry\" covered `sorryAx` there, and no other non-standard axiom; the script alone covered neither.",
+   "action": "First and second versions: the axioms of every entry were checked, whatever file printed it. Third version: a build log is no longer read at all; the script takes the standard output of Lean for `Audit.lean` only, and any other line is a failure."
+  },
+  {
+   "level": "GAP",
+   "finding": "`deep/H61.md`, section 6: the vanishing of a term is justified by substituting z = x^(-m) \"formally\" in a series of Z[[x]], where the result does not live.",
+   "confirmed": "Yes. The vanishing itself is true (exact check on 56 pairs modulo x^120, `h61_zero_terms.txt`), and that check also meets terms with negative exponents, as the verifier says.",
+   "action": "Sentence rewritten: the argument is now made in the ring of Laurent series, with the relation used at each step."
+  },
+  {
+   "level": "NIT",
+   "finding": "`deep/H61.md`, section 5: \"commutes with the two infinite sums\" does not say what happens to the negative powers of D(u).",
+   "confirmed": "Read. The step is correct (a ring endomorphism sends the inverse of a unit to the inverse of its image) but was too short.",
+   "action": "One clause added, in `deep/H61.md` and in the article. The verifier's own suggestion (to go through the expansion of section 4) was not followed; it is not needed."
+  },
+  {
+   "level": "NIT",
+   "finding": "The documents say \"7 theorems\" for `H61.lean`; the file also holds 1 lemma, which the producer's `#print axioms` had not covered.",
+   "confirmed": "Yes (`verifier_outputs_summary.txt`: 7 theorem, 1 lemma).",
+   "action": "Count corrected in `deep/H61.md` and `DISCOVERIES.md`. The producer printed the axioms of the lemma (`axioms_H61_lemma.txt`)."
+  },
+  {
+   "level": "NIT",
+   "finding": "The documents say \"26 theorems\" for `H65.lean`, and the table of `deep/H65.md` lists a lemma among them; the file holds 26 theorems and 2 lemmas.",
+   "confirmed": "Yes (`verifier_outputs_summary.txt`: 26 theorem, 2 lemma).",
+   "action": "Count corrected in `deep/H65.md` and `DISCOVERIES.md`. The producer printed the axioms of the two lemmas (`axioms_H65_lemmas.txt`)."
+  },
+  {
+   "level": "NIT",
+   "finding": "A section title of `dualscale/lean-niemeier/README.md` still says \"the real zero\", which suggests uniqueness.",
+   "confirmed": "Yes, by reading the title.",
+   "action": "Title changed to \"one unit interval that contains a real zero\"."
+  },
+  {
+   "level": "NIT",
+   "finding": "Two comment headers of `Niemeier/Audit.lean` give a wrong number of names (17 for 19, 11 for 14).",
+   "confirmed": "Yes (`audit_header_counts.txt`).",
+   "action": "Headers corrected. The file was compiled again and its output compared with the ledger (`check_axioms_after_fix.txt`)."
+  }
+ ],
+ "mutants_note": "A mutant changes one statement and keeps the proof. For H61, H65 and H76 it is a copy of the file (for H65 a shortened copy: declarations that the changed one does not use are taken out); for H62 and H71 it is a short file with one new theorem, the changed claim, closed with the original proof, and in one case (`mut_H71_2`) with a deduction from the true theorem. \"Killed\" means that Lean rejects the changed declaration; it does not prove that the changed claim is false. The counts are in the table \"Who checked what\" above, computed from the files. For its mutants of H65 the verifier had narrowed the imports to save time; an instance was then missing and the first error was not on the changed claim, so it did not count them and listed them as not checked. The producer compiled the same files again with the two import lines of `H65.lean` put back. That last step was done by the producer, not by a second family. Two listings follow, both written by the producer's scripts from the stored outputs: the first error of every raw output of the verifier (an output without the suffix `_run2` comes from run 1), then, among the outputs of the producer's checks, the declaration in which the first error lies.",
+ "quoted_outputs": [
+  "producer_checks/raw/check_axioms_before_after.txt",
+  "producer_checks/raw/test_check_axioms.txt",
+  "producer_checks/raw/h61_zero_terms.txt",
+  "producer_checks/raw/audit_header_counts.txt",
+  "producer_checks/raw/check_axioms_after_fix.txt",
+  "producer_checks/raw/axioms_H61_lemma.txt",
+  "producer_checks/raw/axioms_H65_lemmas.txt",
+  "producer_checks/raw/mutant_locations.txt",
+  "producer_checks/raw/timings.txt"
+ ],
+ "report_inaccuracies": [
+  "Several line numbers quoted in the report do not match the files of the reviewed commit (for example `README.md:322` for a title that is at line 285, `Audit.lean:155,191` for headers at lines 126 and 162). The quoted sentences are in the files.",
+  "The report says the correction of `check_axioms.py` is \"a one-line regex/filter fix\". The correction made here is larger: it also refuses anything it cannot read."
+ ],
+ "not_covered": [
+  "Everything changed after the reviewed commit: this report is about that commit only. The corrections were read in the later look or looks described below, which say what they cover.",
+  "The producer's experiment scripts were read by the verifier, not run; it ran its own exact recomputation instead (`scripts/v2_independent_recompute.py`, output in `raw/`). The producer did not run the verifier's scripts again.",
+  "The closed form of y_3 (H61), the open direction of H76, the libraries the proofs rest on (TauCeti, Mathlib, the Leech certificate of the FrustratedOptimality package), `leanchecker --fresh`, and the literature: listed by the verifier itself as not checked.",
+  "The request sent to other machines on the message bus had received no answer when this file was generated.",
+  "No human mathematician has read any of it."
+ ]
+}

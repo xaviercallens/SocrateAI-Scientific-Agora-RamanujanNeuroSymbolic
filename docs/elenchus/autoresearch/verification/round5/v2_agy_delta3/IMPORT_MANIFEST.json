@@ -1,0 +1,574 @@
+{
+ "files": [
+  {
+   "source": "brief.md",
+   "kept_as": "brief.md",
+   "source_bytes": 5146,
+   "source_sha256": "e8bd9c027022e4ec7b9396d7b5adc5093b3a432e1a48d07cb1802b54b4f94558",
+   "home_replacements": 0
+  },
+  {
+   "source": "times.txt",
+   "kept_as": "times.txt",
+   "source_bytes": 61,
+   "source_sha256": "312fee49aa2c4685d0225b9f43d624f8f5ef1cc3f67e8d9090fdd6dc0c5748ad",
+   "home_replacements": 0
+  },
+  {
+   "source": "stdout.txt",
+   "kept_as": "stdout.txt",
+   "source_bytes": 6553,
+   "source_sha256": "7ca26c42d20cfcc235086546d78b3be085e946a166a3b95bd2be5e9929172e0c",
+   "home_replacements": 0
+  },
+  {
+   "source": "stderr.txt",
+   "kept_as": "stderr.txt",
+   "source_bytes": 0,
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "home_replacements": 0
+  },
+  {
+   "source": "after/docs/DISCOVERIES_ix2_first_item.md",
+   "kept_as": "reviewed/DISCOVERIES_ix2_first_item.md",
+   "source_bytes": 1995,
+   "source_sha256": "48d7b7af43f743c8e4c660fe4193aed57d514ea65412a24424f1de6d44e5edbe",
+   "home_replacements": 0
+  },
+  {
+   "source": "after/docs/README_lean_niemeier_paragraph.md",
+   "kept_as": "reviewed/README_lean_niemeier_paragraph.md",
+   "source_bytes": 1690,
+   "source_sha256": "b4566b4f3d40c82c1ab935d6bdf7651fbf158f5423cac54e19d1c3feac02fde1",
+   "home_replacements": 0
+  },
+  {
+   "source": "after/dualscale/lean-niemeier/check_axioms.py",
+   "kept_as": "reviewed/check_axioms.py.txt",
+   "source_bytes": 8146,
+   "source_sha256": "91cae0dbdc7241402205aaf3060f6e93f6c10d71297ba6d5a49f05ffc02d9887",
+   "home_replacements": 0
+  },
+  {
+   "source": "after/dualscale/lean-niemeier/test_check_axioms.py",
+   "kept_as": "reviewed/test_check_axioms.py.txt",
+   "source_bytes": 16738,
+   "source_sha256": "a821700b4b7c872e5a5195efa9fb2d51e0210e14feac9215bd3a86c67939413f",
+   "home_replacements": 0
+  },
+  {
+   "source": "after/lean_niemeier.yml",
+   "kept_as": "reviewed/lean_niemeier.yml.txt",
+   "source_bytes": 4195,
+   "source_sha256": "c3eb3423c94df6e7819d063187ca5d147ca8443a43a1920b3d8f5ca3b5074e52",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/DELTA3_REPORT.md",
+   "kept_as": "DELTA3_REPORT.md",
+   "source_bytes": 46482,
+   "source_sha256": "72ac19dae9a9a95d3c8fc69d19222e08607a34989490e5bd17937c42fc3318a1",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_attack_check_axioms.txt",
+   "kept_as": "raw/step1_attack_check_axioms.txt",
+   "source_bytes": 16138,
+   "source_sha256": "a084c0e1935410eeadb25e0172581048bd0672088f5d4cbff80ec7c15e3c2741",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad01_empty_brackets_audit.out",
+   "kept_as": "raw/step1_inputs/bad01_empty_brackets_audit.out",
+   "source_bytes": 17109,
+   "source_sha256": "51bf6d9b65d617690e28c06c39d41009ba792700f0c3b2de99885854256c0a03",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad02_empty_brackets_other_file.log",
+   "kept_as": "raw/step1_inputs/bad02_empty_brackets_other_file.log",
+   "source_bytes": 23449,
+   "source_sha256": "9ddf4467a70d057fcd5fd4de1deb46a77ff6292c4398a1ea448ad56ebe85ef6a",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad03_blank_comma_slot.out",
+   "kept_as": "raw/step1_inputs/bad03_blank_comma_slot.out",
+   "source_bytes": 17119,
+   "source_sha256": "34db9a2ed668e6e31ce5df04fb0b135c4711b48775f658e0d2f8eb1137be5109",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad04_cut_in_middle_depends_no_colon.out",
+   "kept_as": "raw/step1_inputs/bad04_cut_in_middle_depends_no_colon.out",
+   "source_bytes": 17175,
+   "source_sha256": "c278ec5c1f30d10c7f1fa644d355d2546bdea41cd32a0c72312dd697f9f52196",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad05_cut_in_middle_does_not_depend.out",
+   "kept_as": "raw/step1_inputs/bad05_cut_in_middle_does_not_depend.out",
+   "source_bytes": 17186,
+   "source_sha256": "dcb9da08015f10ec4a29636d18a248910a6e628ea9477c56dd1a3f1ea79a7fee",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad06_trailing_custom_axiom_after_bracket.out",
+   "kept_as": "raw/step1_inputs/bad06_trailing_custom_axiom_after_bracket.out",
+   "source_bytes": 17133,
+   "source_sha256": "435948947b3ddf19d9a113e1b0cb9ff7217fe94b1070abec1c88a6d2b45adccf",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad07_missing_closing_bracket.out",
+   "kept_as": "raw/step1_inputs/bad07_missing_closing_bracket.out",
+   "source_bytes": 17116,
+   "source_sha256": "fbf568d652d8f94c5461ad1c2eb721908c8a0d78b18a9fbf0eb92a2dd86e01d7",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad08_sorry_other_file_buildlog.log",
+   "kept_as": "raw/step1_inputs/bad08_sorry_other_file_buildlog.log",
+   "source_bytes": 23469,
+   "source_sha256": "56c8dbde53c9d664e6f13dc7551c7b40b6a9d8ca0afb9c7e7301d5a3524c7915",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad09_custom_axiom_other_file_buildlog.log",
+   "kept_as": "raw/step1_inputs/bad09_custom_axiom_other_file_buildlog.log",
+   "source_bytes": 23492,
+   "source_sha256": "5e1a2b38a63919f31d7d132d7fb1df4ed297a19d8e01efcecb2ef09df3604477",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad10_duplicated_entry.out",
+   "kept_as": "raw/step1_inputs/bad10_duplicated_entry.out",
+   "source_bytes": 17226,
+   "source_sha256": "6409d67379aad6f648e72990991a0f86e179cf13e0dfb1e5fc9e41bd40770129",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad11_removed_one_added_one.out",
+   "kept_as": "raw/step1_inputs/bad11_removed_one_added_one.out",
+   "source_bytes": 17122,
+   "source_sha256": "172e0ba8d25c69703712b21444d2ddbc12d6469ec2856bf825303195b1f18dca",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad12_no_axioms_for_ledger_with_axioms.out",
+   "kept_as": "raw/step1_inputs/bad12_no_axioms_for_ledger_with_axioms.out",
+   "source_bytes": 17088,
+   "source_sha256": "6b487ea71cd6e1eade8b55e6331db6b819c9dd211e711267ab7a839482cddf4b",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad13_primed_guillemet_quote_custom_axiom.out",
+   "kept_as": "raw/step1_inputs/bad13_primed_guillemet_quote_custom_axiom.out",
+   "source_bytes": 17188,
+   "source_sha256": "f7bcb4ac5eed1088949d0d46538fe8b7b46bcb7dbbad66e2065670b62a8dbb9a",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad14_axiom_order_changed.out",
+   "kept_as": "raw/step1_inputs/bad14_axiom_order_changed.out",
+   "source_bytes": 17117,
+   "source_sha256": "a65cbbf7636e5cc281fb0af81aafc731a5d09dc025bc741220d01eb989d89362",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean01_crlf.ledger",
+   "kept_as": "raw/step1_inputs/clean01_crlf.ledger",
+   "source_bytes": 17946,
+   "source_sha256": "f246d640aa8c4522f826488a1bb9e903a4410f04cae16fecfc38cf98eb3209a7",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean01_crlf.out",
+   "kept_as": "raw/step1_inputs/clean01_crlf.out",
+   "source_bytes": 17290,
+   "source_sha256": "76360912cef32f4eb68d9ac98bc493bc8b1c1ca7f279f7ee37e288b152ae408c",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean02_wrapped_multiline.out",
+   "kept_as": "raw/step1_inputs/clean02_wrapped_multiline.out",
+   "source_bytes": 17197,
+   "source_sha256": "6545ce7d1126e71481e7f880118b5c8308020c9570221224a0f139f5517ffb2a",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean03_special_names.ledger",
+   "kept_as": "raw/step1_inputs/clean03_special_names.ledger",
+   "source_bytes": 18140,
+   "source_sha256": "794788cde8a5dd3842e94f760d04c8f56f41f867e9b68ed05983397c75c680a6",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean03_special_names.out",
+   "kept_as": "raw/step1_inputs/clean03_special_names.out",
+   "source_bytes": 17493,
+   "source_sha256": "d5f43fed9d7f69f5af9aa4cb21a361a19e6535ef14e7f9cd46c5e98cfd10e6b8",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean04_buildlog_mixed_prefixes.log",
+   "kept_as": "raw/step1_inputs/clean04_buildlog_mixed_prefixes.log",
+   "source_bytes": 23268,
+   "source_sha256": "d2244e1523324b29857fc52a94d2818bbb57bbf78359539333b2b823759d0e71",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean05_build_local_format.out",
+   "kept_as": "raw/step1_inputs/clean05_build_local_format.out",
+   "source_bytes": 17178,
+   "source_sha256": "60bc0774aa3847fe716e2955ff890de08b97a24e1c462bd88369b78aa01bc26b",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb01_cut_plus_second_entry_same_line.log",
+   "kept_as": "raw/step2_inputs/nb01_cut_plus_second_entry_same_line.log",
+   "source_bytes": 23506,
+   "source_sha256": "b1ad858b9d5048a6e663d6edac41105eda150b73349ce9728c3723f40bd126eb",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb02_linebreak_between_name_and_depends.out",
+   "kept_as": "raw/step2_inputs/nb02_linebreak_between_name_and_depends.out",
+   "source_bytes": 17118,
+   "source_sha256": "28df9b92c494a227c997ba8f068ef108eadc5c1a5dd960f622d2cd7a31c2bbed",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb03_wrapped_sorry_warning.log",
+   "kept_as": "raw/step2_inputs/nb03_wrapped_sorry_warning.log",
+   "source_bytes": 23425,
+   "source_sha256": "b0e235ef0e789f56ef238a493e97eb27815cb898627397129a1585960736a2eb",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb04_spoofed_fakeniemeier_audit_path.log",
+   "kept_as": "raw/step2_inputs/nb04_spoofed_fakeniemeier_audit_path.log",
+   "source_bytes": 23347,
+   "source_sha256": "86121e61a92217a345486f0544094ddc84f07b2e2f1a048477565c84563e3615",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb05_bare_cr_overwrite.log",
+   "kept_as": "raw/step2_inputs/nb05_bare_cr_overwrite.log",
+   "source_bytes": 23508,
+   "source_sha256": "2080646630228db0d8092205120c6b2996c69eaefe8993b135445ea15cdeafc2",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb06_leading_space_zwsp_custom_axiom.out",
+   "kept_as": "raw/step2_inputs/nb06_leading_space_zwsp_custom_axiom.out",
+   "source_bytes": 17193,
+   "source_sha256": "9d5e5775a35cdb528e9b594527b8a0d10b57b591e003f91ebd214693c5edbd44",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb07_two_entries_one_line.ledger",
+   "kept_as": "raw/step2_inputs/nb07_two_entries_one_line.ledger",
+   "source_bytes": 17909,
+   "source_sha256": "c11bbcfc4a47b337b5d01f4d8595cf9f0debffbf649c70cb22ee87bc6a751aea",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb07_two_entries_one_line.out",
+   "kept_as": "raw/step2_inputs/nb07_two_entries_one_line.out",
+   "source_bytes": 17262,
+   "source_sha256": "d462a480168f8341cca85bf23213282fdfe63e854ea513761839af5132a7b6a9",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb08_leading_spaces.out",
+   "kept_as": "raw/step2_inputs/nb08_leading_spaces.out",
+   "source_bytes": 17119,
+   "source_sha256": "9db5bfd804456db684f99dfc6a2198be68886c3cc0eb5a214712df5a92cb4cc3",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb09_error_prefix_in_place_of_info.log",
+   "kept_as": "raw/step2_inputs/nb09_error_prefix_in_place_of_info.log",
+   "source_bytes": 23460,
+   "source_sha256": "784e2dae831e5db66308718ba0e749d5f6d37bb87ac6590858b650faf38a3ada",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb10_tab_nbsp_in_depends.out",
+   "kept_as": "raw/step2_inputs/nb10_tab_nbsp_in_depends.out",
+   "source_bytes": 17118,
+   "source_sha256": "55f420b1ae9f6f8cc27e10c31136a027a1d8cf383babf48bf5446a5a75dbd302",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb11_uppercase_depends.ledger",
+   "kept_as": "raw/step2_inputs/nb11_uppercase_depends.ledger",
+   "source_bytes": 17764,
+   "source_sha256": "8ced6a41af8efeb3d796294b1a5652c3704fa09c2b30fd453c062dfb1499fbfb",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb11_uppercase_depends.out",
+   "kept_as": "raw/step2_inputs/nb11_uppercase_depends.out",
+   "source_bytes": 17117,
+   "source_sha256": "1fa61d935047bfefce3387f35463e73c009018c8d0cc647b1b34d3e01d8c6909",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb12_cyrillic_homoglyph_axiom.ledger",
+   "kept_as": "raw/step2_inputs/nb12_cyrillic_homoglyph_axiom.ledger",
+   "source_bytes": 17765,
+   "source_sha256": "7f3c5121991ca379bb0d03cdcef3612c53f5fdbb57993a6b0a8b175e122a88e4",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb12_cyrillic_homoglyph_axiom.out",
+   "kept_as": "raw/step2_inputs/nb12_cyrillic_homoglyph_axiom.out",
+   "source_bytes": 17118,
+   "source_sha256": "871192a79b544b7a052d96579a5fbc1c98472da04fa92e3f7a50157f8669c932",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb13_lookalike_standard_axioms.ledger",
+   "kept_as": "raw/step2_inputs/nb13_lookalike_standard_axioms.ledger",
+   "source_bytes": 17767,
+   "source_sha256": "4df43e29590e7f2e22ea4d1a82f64e205b2441932ee01ad24f3ddbee5dd812f3",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb13_lookalike_standard_axioms.out",
+   "kept_as": "raw/step2_inputs/nb13_lookalike_standard_axioms.out",
+   "source_bytes": 17120,
+   "source_sha256": "247ff0122209fe48b206b9b08a19ae366e05011e30baad012794c3b32b363cc7",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb14_guillemet_space_axiom.ledger",
+   "kept_as": "raw/step2_inputs/nb14_guillemet_space_axiom.ledger",
+   "source_bytes": 17755,
+   "source_sha256": "a78c0142e635f41b8db6357ccfcde48ff1f9690a6053db2d5198022df606e52a",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb14_guillemet_space_axiom.out",
+   "kept_as": "raw/step2_inputs/nb14_guillemet_space_axiom.out",
+   "source_bytes": 17108,
+   "source_sha256": "8107f6129a7404a4048bb9de809bac2d6ecaf56ec65df63802e15eda4f318236",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb15_ledger_entry_commented_out.ledger",
+   "kept_as": "raw/step2_inputs/nb15_ledger_entry_commented_out.ledger",
+   "source_bytes": 17766,
+   "source_sha256": "a35e14aee3e1faba810ca1f2c8608b5cb63cf73dd947e0f232eb945a53604316",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb15_ledger_entry_commented_out.out",
+   "kept_as": "raw/step2_inputs/nb15_ledger_entry_commented_out.out",
+   "source_bytes": 17117,
+   "source_sha256": "ae78e4bbf770dfd6457ac667b5aa05186d6c1932f1ace2a1795527ad67e79b49",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nb16_blank_lines_and_missing_spaces.out",
+   "kept_as": "raw/step2_inputs/nb16_blank_lines_and_missing_spaces.out",
+   "source_bytes": 17120,
+   "source_sha256": "6173b91a60aff6431983019082b3dcc5c22100ebfcfd9482009f498cb1fffbea",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nc01_clean_buildlog_with_warnings_and_other_files.log",
+   "kept_as": "raw/step2_inputs/nc01_clean_buildlog_with_warnings_and_other_files.log",
+   "source_bytes": 23791,
+   "source_sha256": "e9cfff501b6a6e8aaf27cabd3b139161dc8461b616bdabee4a24be3936f9cf7a",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nc02_clean_filepath_with_space.log",
+   "kept_as": "raw/step2_inputs/nc02_clean_filepath_with_space.log",
+   "source_bytes": 26049,
+   "source_sha256": "75e3af0397c33e6d028d717a8d299174c49d1bf89a834c9dd6799a30d6903296",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nc03_primes_and_guillemet_quotes.ledger",
+   "kept_as": "raw/step2_inputs/nc03_primes_and_guillemet_quotes.ledger",
+   "source_bytes": 18018,
+   "source_sha256": "af2ac0ffbaa0ecdc88d10926e816f3e05dd37d4077978465a1a6c58554b9d9be",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nc03_primes_and_guillemet_quotes.out",
+   "kept_as": "raw/step2_inputs/nc03_primes_and_guillemet_quotes.out",
+   "source_bytes": 17348,
+   "source_sha256": "063dd93de3e3cc2f99a62be6761fa26db7641bf53911da975f3f614bbaf188b8",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nc04_direct_lean_info_prefix.log",
+   "kept_as": "raw/step2_inputs/nc04_direct_lean_info_prefix.log",
+   "source_bytes": 22669,
+   "source_sha256": "433d503f6a89d4b8e194e123dbf17c202a37f98ac2f7210ce0586f02078073a4",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nc05_guillemet_name_mentions_does_not_depend.ledger",
+   "kept_as": "raw/step2_inputs/nc05_guillemet_name_mentions_does_not_depend.ledger",
+   "source_bytes": 17880,
+   "source_sha256": "728b958f97cc7a2062697a37e02991e3b94909e93f1935b203e95d307ef1b7eb",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nc05_guillemet_name_mentions_does_not_depend.out",
+   "kept_as": "raw/step2_inputs/nc05_guillemet_name_mentions_does_not_depend.out",
+   "source_bytes": 17232,
+   "source_sha256": "81e8a7202ec52a92240c51d3f1634703eeee1a1929ccf59e882ec009da05be1c",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_inputs/nc06_clean_warning_prose_does_not_depend.log",
+   "kept_as": "raw/step2_inputs/nc06_clean_warning_prose_does_not_depend.log",
+   "source_bytes": 23441,
+   "source_sha256": "6f9a4fa55699b013e95e5e2adc2bf8ae920e0e375a7a8b847544cd3c3e1d8b34",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_new_attacks.txt",
+   "kept_as": "raw/step2_new_attacks.txt",
+   "source_bytes": 22957,
+   "source_sha256": "f2d7b4bf860f70498180f6e97c872957509228a5298366c77748653cb7876591",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step3_controls_and_mutants.txt",
+   "kept_as": "raw/step3_controls_and_mutants.txt",
+   "source_bytes": 12195,
+   "source_sha256": "ffea6588399e61eb2388b8d4bda183a472d975a7ee83081a386711a74a47260c",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w01_blank_lines_before_does_not_depend.out",
+   "kept_as": "raw/step4_inputs/w01_blank_lines_before_does_not_depend.out",
+   "source_bytes": 17121,
+   "source_sha256": "defaddac33e67a678195a6af9f79854b80aba98d8dcb26f49faffce3e127aef0",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w02_double_and_zero_info_prefix.log",
+   "kept_as": "raw/step4_inputs/w02_double_and_zero_info_prefix.log",
+   "source_bytes": 22594,
+   "source_sha256": "80c8ab00f7bc60b4fa09d6e16c0d349a55b5afdee151ca59ce2cee6a27a2ab70",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w03_only_other_file_entries.log",
+   "kept_as": "raw/step4_inputs/w03_only_other_file_entries.log",
+   "source_bytes": 115,
+   "source_sha256": "8403c4d7e0e9f8ea58cbb56c7e09555252cd51f4b5c115b0104b9603bb9a0df5",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w04_wrapped_declaration_uses_sorry.log",
+   "kept_as": "raw/step4_inputs/w04_wrapped_declaration_uses_sorry.log",
+   "source_bytes": 23338,
+   "source_sha256": "3eabf087e2b177fb682ec264eb512e9c05530b0563018426b8613c7c3b12089f",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w05_ansi_colored_sorry_warning.log",
+   "kept_as": "raw/step4_inputs/w05_ansi_colored_sorry_warning.log",
+   "source_bytes": 23345,
+   "source_sha256": "bd7080f9e55d13aff97b3cf51161a402b9cc99c07aef10627a0e7c4568fdf2d3",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w06_two_cut_lines_fused_across_newline.log",
+   "kept_as": "raw/step4_inputs/w06_two_cut_lines_fused_across_newline.log",
+   "source_bytes": 23376,
+   "source_sha256": "a7cfad0743399a69a996f861638820e49b4165f897335948208ed8f81d2ca9b3",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w07_cut_entry_filepath_with_space.log",
+   "kept_as": "raw/step4_inputs/w07_cut_entry_filepath_with_space.log",
+   "source_bytes": 23314,
+   "source_sha256": "08134d9fc4f1d25de5d77d2f545911686647a03f39025b0d160c0c0aa631cdd1",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w08_uncommented_sorryax_in_ledger.out",
+   "kept_as": "raw/step4_inputs/w08_uncommented_sorryax_in_ledger.out",
+   "source_bytes": 17117,
+   "source_sha256": "ae78e4bbf770dfd6457ac667b5aa05186d6c1932f1ace2a1795527ad67e79b49",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w08_uncommented_sorryax_in_ledger.out.ledger",
+   "kept_as": "raw/step4_inputs/w08_uncommented_sorryax_in_ledger.out.ledger",
+   "source_bytes": 17808,
+   "source_sha256": "49bde011d4bc2ae57829acfd8754f796704968976c58a12f4ab8ded12049ce70",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w09_lake_lean_with_normal_warnings.out",
+   "kept_as": "raw/step4_inputs/w09_lake_lean_with_normal_warnings.out",
+   "source_bytes": 17291,
+   "source_sha256": "36105e06ab5009e74781cb5864a024802e50d374c8be9bd2d89b4fe4e92abb66",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_inputs/w10_lake_lean_wrapped_warning_leading_quote.out",
+   "kept_as": "raw/step4_inputs/w10_lake_lean_wrapped_warning_leading_quote.out",
+   "source_bytes": 17212,
+   "source_sha256": "3463b59cf1fbd6d17074096321aa0d4fcfad1caab8b8b327a93bd6cce6a0e811",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_wording_audit.txt",
+   "kept_as": "raw/step4_wording_audit.txt",
+   "source_bytes": 6563,
+   "source_sha256": "3dae47cd4aeffb0eea964ebf4489d2b74ba8c4050e5975be4173c720515d5b36",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/scripts/step1_attack_check_axioms.py",
+   "kept_as": "scripts/step1_attack_check_axioms.py",
+   "source_bytes": 14915,
+   "source_sha256": "25d422dfd068bd44311596d5ad75d93e14fff0de761db8bf3d6510a22b89bff8",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/scripts/step2_new_attacks.py",
+   "kept_as": "scripts/step2_new_attacks.py",
+   "source_bytes": 18046,
+   "source_sha256": "3160e8d5d39947816dfa6759b6d16e4f9671ac110fe8279265084db6e8851a0a",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/scripts/step3_controls_and_mutants.py",
+   "kept_as": "scripts/step3_controls_and_mutants.py",
+   "source_bytes": 10095,
+   "source_sha256": "7c369f1be9c1807ea3c5ee5b24cd34916c508823db56ce8737c848827c2ea8f4",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/scripts/step4_wording_audit.py",
+   "kept_as": "scripts/step4_wording_audit.py",
+   "source_bytes": 11937,
+   "source_sha256": "a30f7f2617b5d1aa7864a4cbb6011a4f9c8cb32648104c36cb85c8a8bf775bb7",
+   "home_replacements": 0
+  }
+ ],
+ "not_text_not_copied": [],
+ "not_copied": [
+  "agy.log",
+  "real_outputs/",
+  "evidence/",
+  "producer_rerun/"
+ ],
+ "identical_to_the_repository_file_not_copied": [
+  "after/dualscale/lean-niemeier/AXIOMS.txt"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "verifier": "the same as for the first report: agy with Gemini Carbon (High). It was given the diff against the reviewed commit and the corrected files in a folder outside the repository, and its own first report; it was not given the producer's notes on its findings. No Lean, no network, no right to write outside its output folder.",
+ "runs": [
+  {
+   "name": "Run",
+   "started": "2026-12-26T16:22:19Z",
+   "ended": "2026-12-26T16:42:50Z",
+   "exit_code": 0,
+   "note": "One run with a 25-minute limit. The brief is `v2_agy_delta/brief.md`."
+  }
+ ],
+ "producer_edit": "none to the text of the report. `import_agy_delta.py` copied the files; the scratch copies of scripts that the verifier made under `raw/` are stored with the suffix `.txt`; the two files that the findings are about are kept as `reviewed/*.txt`.",
+ "producer_checks": [
+  {
+   "level": "ERROR",
+   "finding": "Text after the closing bracket on the same line is ignored, so `[propext, Classical.choice, Quot.sound], myAxiom]` passes.",
+   "confirmed": "Yes, with the producer's own input (`delta_findings_before_after.txt`).",
+   "action": "Second version: an entry must end its line. Kept in the third version. Case and altered copy in the controls."
+  },
+  {
+   "level": "ERROR",
+   "finding": "An empty list `[]` and an empty place between two commas pass.",
+   "confirmed": "Yes, same file. Lean prints neither; an empty list was read as \"no axiom\".",
+   "action": "Second version: a list must hold one axiom or more, with no empty place. Kept in the third version. Cases in the controls."
+  },
+  {
+   "level": "ERROR",
+   "finding": "An entry cut after \"depends on axioms\" (no colon) or after \"does not depend on any axiom\" is skipped, against what the docstring and two documents said.",
+   "confirmed": "Yes, same file; so is an entry cut right after its name, which the producer added.",
+   "action": "Second version: a line that starts with a quote and is not an entry was a failure, and so were the words about axioms outside an entry. The third look found the second version unsound as well; the third version replaces these rules by a whitelist (next section). The two documents were reworded twice."
+  },
+  {
+   "level": "GAP",
+   "finding": "The 14 controls pass on a copy of the script that allows every custom axiom except `sorryAx`.",
+   "confirmed": "Yes, same file (exit code 0 on that copy).",
+   "action": "Second version: each case names the words that the message must hold, a custom axiom is tested where the ledger agrees with the output, and the controls run altered copies of the script, each of which must be caught by at least one case. The third look wrote nine altered copies that no case saw; the controls were rewritten again."
+  },
+  {
+   "level": "NIT",
+   "finding": "One control on primed names passes for another reason than the one in its name; one control uses a text that Lean does not print (`declaration uses sorryAx`), and Lean's real warning passes.",
+   "confirmed": "Yes for the warning (same file). For the control: on the altered copy the whole file fails through two other controls; the control named by the verifier is the one that passes, as it says.",
+   "action": "Second version: the case asks for the message about that name, and Lean's warning for `sorry` was searched in the output. Third version: no search any more; a warning is a line that is not an entry, hence a failure."
+  },
+  {
+   "level": "NIT",
+   "finding": "Two sentences of the documents: \"the step that searches the build log for sorry covered that case\" (it covers `sorryAx` only), and \"a name that ends with a prime\" (any name holding a prime).",
+   "confirmed": "Yes, by reading the script of the reviewed commit and the workflow.",
+   "action": "Both reworded, in `dualscale/lean-niemeier/README.md`, `DISCOVERIES.md` and the docstring."
+  }
+ ],
+ "quoted_outputs": [
+  "producer_checks/raw/delta_findings_before_after.txt"
+ ],
+ "report_inaccuracies": [],
+ "not_covered": [
+  "The later versions of `check_axioms.py` and of its controls, written after this report: see the later sections and the table \"Who checked what\".",
+  "Lean was not run in this look: the recompilation of `Audit.lean` and of the three H65 mutants by the producer was not repeated by the verifier.",
+  "Files that were not in the patch: this record, the producer's check scripts, the article, the intuition candidates. Listed by the verifier itself as not checked.",
+  "The run of the workflow on a hosted runner with its new step."
+ ],
+ "quoted_last_lines": {
+  "producer_checks/raw/verifier_attack_script_on_second_version.txt": 1
+ }
+}

@@ -1,0 +1,6 @@
+[H76 PASS] Exact brute-force verified for all 1..10000: w(137)=9, w(n)<=8 for all n!=137, w(n)>=8 iff n in 3 families (670 members <= 10000), descent 16n<->n holds for k<=7 and fails at (k=8, n=137).
+[H62 PASS] Identities (i), (ii), trace k=0..6 verified for all n=0..60; relations (A),(B),(C) and G_3..G_6 verified to x^120.
+[H65 PASS] Exact norms, traces, 8th-power reductions, and identities verified in Q(sqrt5)(2^(1/3)) and Q(sqrt5)(10^(1/3)); c^2 ink reading proved strictly smaller.
+[H71 PASS] Rational bounds decided all signs at s=8,9,10,11 for h in {0,2,3,4,5,6,30} (h=4:[+,+,-,-], h=5:[+,+,+,-], h=6,30:[+,+,+,+]) and verified every bound in deep/H71.md.
+[H61 PASS] Finite-window G(1/D,-v/D)=-D*G(D,v), G(1,0)=0, shifted-window control (35 vs 5), and double-series D(u)D(-u/D(u))=1, y_1, y_2, y_4, y_6 verified mod (u^7, x^30).
+ALL V2 INDEPENDENT EXACT RECOMPUTATIONS PASSED.

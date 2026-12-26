@@ -1,0 +1,20 @@
+look3_step1: 19 inputs; refused 14 of the 14 that the verifier expects refused; accepted 3 of the 5 that it expects accepted
+look3_step2: 24 inputs; refused 16 of the 16 that the verifier expects refused; accepted 4 of the 8 that it expects accepted
+look3_step4: 10 inputs; refused 8 of the 8 that the verifier expects refused; accepted 0 of the 2 that it expects accepted
+look4_step1: 58 inputs; refused 58 of the 58 that the verifier expects refused; accepted 0 of the 0 that it expects accepted
+look4_step2: 22 inputs; refused 8 of the 8 that the verifier expects refused; accepted 12 of the 14 that it expects accepted
+look4_step4: 17 inputs; refused 14 of the 14 that the verifier expects refused; accepted 2 of the 3 that it expects accepted
+inputs that the verifier expects accepted and that the current version refuses: 11
+  C02: entries with a line break after the colon and after the opening bracket: Lean does not print that shape
+  C04: a build log (entries with Lake's prefix): no longer read
+  NC01: a build log with warnings: no longer read
+  NC02: a build log whose path holds a space: no longer read
+  NC04: entries with a `<file>:<line>:<col>: info:` prefix: Lean prints an info message without prefix
+  NC06: a build log with a warning: no longer read
+  W09: the output with warnings of other files in front: refused; in the run kept in `lake_streams.txt` Lake wrote them to the standard error, which the workflow does not redirect to the file
+  W10: the same, with a warning on two lines
+  CL01: the ledger itself given as the output: its `#` comments are accepted in the ledger only (the producer's brief wrongly listed this input as one that must pass)
+  CL10: the output of `build_local.py Niemeier.Audit` when it also compiles an import: the messages of that import are in it; the docstring now says so
+  SW02: the same input as CL10, as a probe of the docstring
+total over the six files: 118 of 118 refused; 21 of 32 accepted
+RESULT: as expected

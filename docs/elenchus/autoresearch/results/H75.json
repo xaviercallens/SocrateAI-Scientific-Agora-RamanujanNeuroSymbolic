@@ -1,0 +1,496 @@
+{
+ "id": "H75",
+ "status": "keep",
+ "status_note": "True on the range: all 38 cofactors for 6 <= M <= 24 are certified irreducible over Q (degrees 6 to 143), including the 16 out-of-sample cases 17 <= M <= 24, and L1(q,5) = Phi_5 Phi_6.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 0
+ },
+ "statement": "With L0, L1, D0, D1 as in H63: L1(q,5) = Phi_5(q) Phi_6(q); and for every 6 <= M <= 24 the quotient of L0(q,M) by the product of Phi_d (d in D0(M)) and the quotient of L1(q,M) by the product of Phi_d (d in D1(M)) are irreducible over Q, of positive degree.",
+ "what_is_and_is_not_shown": "Shown: 38 irreducibility certificates; each is a proof for that polynomial (the modular arithmetic was self-tested on known factorisations, and the 22 cases shared with H63 agree). Not shown: any M > 24. No structural reason is known to the author of this file.",
+ "evidence": "One run of experiments/h75.py: ok = True, range '6 <= M <= 24, L0 and L1', 38 cases, 10.3 s. True on the range: all 38 cofactors for 6 <= M <= 24 are certified irreducible over Q (degrees 6 to 143), including the 16 out-of-sample cases 17 <= M <= 24, and L1(q,5) = Phi_5 Phi_6.",
+ "controls": "7 of 7 perturbed statements are false, as required.",
+ "counterexample": null,
+ "run": {
+  "cases": 38,
+  "controls_failed": 7,
+  "controls_total": 7,
+  "id": "H75",
+  "ok": true,
+  "range": "6 <= M <= 24, L0 and L1",
+  "seconds": 10.3
+ },
+ "run_detail": {
+  "L1(q,5) = Phi_5 Phi_6": true,
+  "controls_certified(should be false)": {
+   "L0(q,12) itself is irreducible": false,
+   "L0(q,13) itself is irreducible": false,
+   "L0(q,17) itself is irreducible": false,
+   "L0(q,18) itself is irreducible": false,
+   "L0(q,7) itself is irreducible": false,
+   "L0(q,8) itself is irreducible": false,
+   "cofactor(L0,6) * cofactor(L0,7) is irreducible": false
+  },
+  "exact division by the H27 factors": true,
+  "largest cofactor degree": 143,
+  "not_certified": [],
+  "out-of-sample cases (17 <= M <= 24)": 16,
+  "out-of-sample certified": 16,
+  "results": {
+   "L0(10)": {
+    "cofactor_degree": 25,
+    "cyclotomic": [],
+    "degree_L": 25,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L0(11)": {
+    "cofactor_degree": 30,
+    "cyclotomic": [],
+    "degree_L": 30,
+    "irreducible_certified": true,
+    "primes_used": [
+     5
+    ]
+   },
+   "L0(12)": {
+    "cofactor_degree": 32,
+    "cyclotomic": [
+     12
+    ],
+    "degree_L": 36,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3,
+     5
+    ]
+   },
+   "L0(13)": {
+    "cofactor_degree": 30,
+    "cyclotomic": [
+     13
+    ],
+    "degree_L": 42,
+    "irreducible_certified": true,
+    "primes_used": [
+     2
+    ]
+   },
+   "L0(14)": {
+    "cofactor_degree": 37,
+    "cyclotomic": [
+     5,
+     15
+    ],
+    "degree_L": 49,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3,
+     5
+    ]
+   },
+   "L0(15)": {
+    "cofactor_degree": 56,
+    "cyclotomic": [],
+    "degree_L": 56,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     5,
+     11
+    ]
+   },
+   "L0(16)": {
+    "cofactor_degree": 64,
+    "cyclotomic": [],
+    "degree_L": 64,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L0(17)": {
+    "cofactor_degree": 56,
+    "cyclotomic": [
+     17
+    ],
+    "degree_L": 72,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L0(18)": {
+    "cofactor_degree": 75,
+    "cyclotomic": [
+     18
+    ],
+    "degree_L": 81,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3,
+     5,
+     11
+    ]
+   },
+   "L0(19)": {
+    "cofactor_degree": 74,
+    "cyclotomic": [
+     5,
+     10,
+     20
+    ],
+    "degree_L": 90,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L0(20)": {
+    "cofactor_degree": 100,
+    "cyclotomic": [],
+    "degree_L": 100,
+    "irreducible_certified": true,
+    "primes_used": [
+     3,
+     5,
+     7
+    ]
+   },
+   "L0(21)": {
+    "cofactor_degree": 110,
+    "cyclotomic": [],
+    "degree_L": 110,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3,
+     5
+    ]
+   },
+   "L0(22)": {
+    "cofactor_degree": 111,
+    "cyclotomic": [
+     22
+    ],
+    "degree_L": 121,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L0(23)": {
+    "cofactor_degree": 110,
+    "cyclotomic": [
+     23
+    ],
+    "degree_L": 132,
+    "irreducible_certified": true,
+    "primes_used": [
+     5,
+     11
+    ]
+   },
+   "L0(24)": {
+    "cofactor_degree": 120,
+    "cyclotomic": [
+     5,
+     25
+    ],
+    "degree_L": 144,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L0(6)": {
+    "cofactor_degree": 9,
+    "cyclotomic": [],
+    "degree_L": 9,
+    "irreducible_certified": true,
+    "primes_used": [
+     2
+    ]
+   },
+   "L0(7)": {
+    "cofactor_degree": 6,
+    "cyclotomic": [
+     7
+    ],
+    "degree_L": 12,
+    "irreducible_certified": true,
+    "primes_used": [
+     3,
+     5
+    ]
+   },
+   "L0(8)": {
+    "cofactor_degree": 12,
+    "cyclotomic": [
+     8
+    ],
+    "degree_L": 16,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L0(9)": {
+    "cofactor_degree": 12,
+    "cyclotomic": [
+     5,
+     10
+    ],
+    "degree_L": 20,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L1(10)": {
+    "cofactor_degree": 6,
+    "cyclotomic": [
+     5,
+     10,
+     11
+    ],
+    "degree_L": 24,
+    "irreducible_certified": true,
+    "primes_used": [
+     2
+    ]
+   },
+   "L1(11)": {
+    "cofactor_degree": 30,
+    "cyclotomic": [],
+    "degree_L": 30,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L1(12)": {
+    "cofactor_degree": 35,
+    "cyclotomic": [],
+    "degree_L": 35,
+    "irreducible_certified": true,
+    "primes_used": [
+     5,
+     7,
+     11,
+     13
+    ]
+   },
+   "L1(13)": {
+    "cofactor_degree": 36,
+    "cyclotomic": [
+     14
+    ],
+    "degree_L": 42,
+    "irreducible_certified": true,
+    "primes_used": [
+     2
+    ]
+   },
+   "L1(14)": {
+    "cofactor_degree": 48,
+    "cyclotomic": [],
+    "degree_L": 48,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3,
+     5
+    ]
+   },
+   "L1(15)": {
+    "cofactor_degree": 36,
+    "cyclotomic": [
+     5,
+     15,
+     16
+    ],
+    "degree_L": 56,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L1(16)": {
+    "cofactor_degree": 63,
+    "cyclotomic": [],
+    "degree_L": 63,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     5
+    ]
+   },
+   "L1(17)": {
+    "cofactor_degree": 72,
+    "cyclotomic": [],
+    "degree_L": 72,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L1(18)": {
+    "cofactor_degree": 62,
+    "cyclotomic": [
+     19
+    ],
+    "degree_L": 80,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3,
+     5
+    ]
+   },
+   "L1(19)": {
+    "cofactor_degree": 90,
+    "cyclotomic": [],
+    "degree_L": 90,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     5
+    ]
+   },
+   "L1(20)": {
+    "cofactor_degree": 71,
+    "cyclotomic": [
+     5,
+     10,
+     20,
+     21
+    ],
+    "degree_L": 99,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     5
+    ]
+   },
+   "L1(21)": {
+    "cofactor_degree": 110,
+    "cyclotomic": [],
+    "degree_L": 110,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3,
+     5,
+     7
+    ]
+   },
+   "L1(22)": {
+    "cofactor_degree": 120,
+    "cyclotomic": [],
+    "degree_L": 120,
+    "irreducible_certified": true,
+    "primes_used": [
+     2
+    ]
+   },
+   "L1(23)": {
+    "cofactor_degree": 124,
+    "cyclotomic": [
+     24
+    ],
+    "degree_L": 132,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L1(24)": {
+    "cofactor_degree": 143,
+    "cyclotomic": [],
+    "degree_L": 143,
+    "irreducible_certified": true,
+    "primes_used": [
+     5,
+     7,
+     11,
+     13
+    ]
+   },
+   "L1(6)": {
+    "cofactor_degree": 8,
+    "cyclotomic": [],
+    "degree_L": 8,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3
+    ]
+   },
+   "L1(7)": {
+    "cofactor_degree": 12,
+    "cyclotomic": [],
+    "degree_L": 12,
+    "irreducible_certified": true,
+    "primes_used": [
+     2
+    ]
+   },
+   "L1(8)": {
+    "cofactor_degree": 9,
+    "cyclotomic": [
+     9
+    ],
+    "degree_L": 15,
+    "irreducible_certified": true,
+    "primes_used": [
+     2
+    ]
+   },
+   "L1(9)": {
+    "cofactor_degree": 20,
+    "cyclotomic": [],
+    "degree_L": 20,
+    "irreducible_certified": true,
+    "primes_used": [
+     2,
+     3,
+     5,
+     7
+    ]
+   }
+  },
+  "self-test of the factorisation code": true,
+  "statements_tried": 46,
+  "time budget reached": false
+ },
+ "statements_tried": 46,
+ "novelty_search": "Same search as H63: nothing on irreducibility of the cofactors of Schur's polynomials was found in snippets. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": "No general proof is known. A single case could be certified in Lean by Polynomial.Monic.irreducible_of_irreducible_map over ZMod p when one prime gives an irreducible reduction (e.g. L0(q,11) modulo 5, L0(q,13) modulo 2).",
+ "scripts": [
+  "experiments/h75.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

@@ -1,0 +1,40 @@
+'DualScale.Elenchus.Autoresearch.H76.isLoeschian_zero' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.isLoeschian_one' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.isLoeschian_three' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.isLoeschian_four' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.isLoeschian_seven' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.isLoeschian_nine' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.isLoeschian_thirteen' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.isLoeschian_forty_three' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.isLoeschian_iff_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.IsLoeschian.mod_three_ne_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.IsLoeschian.mod_four_ne_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.IsLoeschian.four_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.IsLoeschian.four_mul' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.sq_mod_eight_of_odd' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.IsSumOfLoeschSq.mono' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.sum_sq_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.all_even_of_mod_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.quarter_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.IsSumOfLoeschSq.mul_sixteen' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.sixteen_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.pow_sixteen_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.not_seven_of_mod_sixteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.counts_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.not_eight_137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.nine_137' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.not_seven_121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.eight_121' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.eight_2192' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.H76.family_mod_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.family_121' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.family_137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.H76.two_mul_sq_eq_fourth_powers' depends on axioms: [propext]

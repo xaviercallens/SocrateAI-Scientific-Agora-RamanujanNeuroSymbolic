@@ -35,7 +35,11 @@ class DomainMapper:
             shadow = "Sub-CFT Immersion W_eff ⊂ V_Kerr (Sen 1-Loop Logarithmic Correction)"
             physics_detail = (
                 f"Non-BPS Extreme SUSY Breaking (k = {k_weight:g}). "
-                f"Wald-Sen Entropy Ratio: {math.sqrt(c_eff / 3.0)*100:.2f}% (88.12% Target Degrees of Freedom Frozen)."
+                + (
+                    f"Wald-Sen Entropy Ratio: {math.sqrt(c_eff / 3.0)*100:.2f}% (88.12% Target Degrees of Freedom Frozen)."
+                    if c_eff >= 0
+                    else "Wald-Sen Entropy Ratio: undefined (c_eff < 0)."
+                )
             )
 
         # 2. String Theory & K3 Compactification (Class I BPS Ground State k = 1/2)
@@ -75,7 +79,7 @@ class DomainMapper:
             )
 
         # 6. Topological Quantum Computing & Tensor Networks
-        elif "quantum" in hint_lower or "mera" in hint_lower or "tensor" in hint_lower or "anyom" in hint_lower:
+        elif "quantum" in hint_lower or "mera" in hint_lower or "tensor" in hint_lower or "anyon" in hint_lower:
             domain = "Topological Quantum Computing & Tensor Networks"
             shadow = "MERA Bond Dimension Scale Invariance & Anionic Fusion"
             physics_detail = (
@@ -118,5 +122,8 @@ class DomainMapper:
         return {
             "domain_target": domain,
             "shadow": shadow,
-            "physics_detail": physics_detail
+            "physics_detail": physics_detail,
+            # The three strings above are chosen by keywords and thresholds. They are labels,
+            # not consequences computed from the exponents: no statement of physics is derived here.
+            "epistemic_status": "keyword label, no derivation",
         }

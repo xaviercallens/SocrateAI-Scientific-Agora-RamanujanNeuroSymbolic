@@ -1,0 +1,1 @@
+cases 56, mismatches 0 (expected: zero exactly when n+j+1 <= 0), terms of S(x^-m) with a negative exponent met: 120, truncation x^120

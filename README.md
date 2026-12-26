@@ -1,6 +1,15 @@
-# Ramanujan Neuro-Symbolic Mathematics: Dual-Scale Geometry & $K3 \times T^2$ (v3.3 — Elenchus Canon)
+# Ramanujan Neuro-Symbolic Mathematics: Dual-Scale Geometry & $K3 \times T^2$ (release v4.1; Elenchus Canon v3.3)
 
 Welcome to the **Ramanujan Neuro-Symbolic Mathematics** pipeline (`SocrateAI-Scientific-RajMathRecovery`). This repository implements an auditable neuro-symbolic verification program connecting Srinivasa Ramanujan's complete mathematical works ($q$-series, partitions, continued fractions, mock modular forms, $\tau(n)$, $1/\pi$ series, Ramanujan sums, highly composite numbers), $K3 \times T^2$ dual-scale geometry, and regularized hydrodynamic models under strict Lean 4.33.1 kernel verification, ChromaDB RAG grounding, and the **Socratic Elenchus** prover–skeptic–negative-control methodology.
+
+---
+
+## Status at a glance (26 December 2026)
+
+- **Latest release:** [v4.1](https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic/releases/tag/v4.1) (26 December 2026). The sections from "Epistemic Protocol" to "Verification Commands" below describe the state at v3.3 (27 November 2026) and are kept as they were; what came after is in ["Since v3.3"](#since-v33-releases-v34-to-v41) and the sections that follow it.
+- **Open pull request:** [#13](https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic/pull/13), Ramanujan's τ congruences modulo 27, 25, 49 and 125, zeros of Niemeier lattice sums, autoresearch round 5 and five proofs (H61, H62, H65, H71, H76). Not merged.
+- **Who wrote this:** the mathematics, the Lean files and the documents of the releases after v3.3 were written by AI agents working for the owner. **No human mathematician has reviewed them.** A Lean theorem is checked by the kernel for the statement it states and for nothing else. **No claim of novelty is made** anywhere in this repository; where a literature check was done, it found the results known or could not conclude.
+- **Not proved**, among the things the documents talk about: τ(n) modulo 2¹¹; Niemeier's classification (the list of 24 is complete only under an explicit hypothesis); any zero of the lattice sum of A₂¹²; the converse half of H76; the involution law of H61 in Lean (one step only). Each document has its own "what is not proved" section.
 
 ---
 
@@ -62,6 +71,70 @@ Campaign v2 and Wave 4 regenerated the entire Ramanujan manuscript extraction an
 
 ---
 
+## Since v3.3: releases v3.4 to v4.1
+
+| Release | Date | Content, as titled on GitHub |
+|---|---|---|
+| v3.4 | 29 Nov 2026 | Lean port to Mathlib 85e3a25, certification loop, first unconditional proofs from Ramanujan's letters to Hardy |
+| v3.5 | 29 Nov 2026 | Library R3 cleanup: vacuous theorems removed, `groundStateShift` documented as −E₀ |
+| v3.6 | 29 Nov 2026 | Hardy–Ramanujan homage books (FR + EN), physics bridge and black-hole theorems |
+| v3.7 | 29 Nov 2026 | The Ramanujan student books (FR + EN): diagrams, Lean 4 primer, human proofs |
+| v3.8 | 30 Nov 2026 | Manuscripts re-read, Lean results, reviewed mathematics, book Appendix F |
+| v3.9 | 30 Nov 2026 | Student books edition 5: Rogers–Ramanujan in Lean, real-data figures, treasure-hunt interludes |
+| v4.0 | 30 Nov 2026 | Jacobi cube and Ramanujan congruences mod 5 and 7 in Lean; autoresearch (55 hypotheses); books with Appendix J |
+| v4.1 | 26 Dec 2026 | Ramanujan τ congruences (mod 5, 7, 36, 691) and Niemeier lattice shells in Lean; autoresearch round 4 |
+
+Where to read:
+
+- **Manuscript loop** (133 pages of the lost notebook and 8 letters, re-read from the images by AI readers; an exact-arithmetic ledger): [docs/elenchus/lost_notebook/README.md](docs/elenchus/lost_notebook/README.md). Agreement of a transcribed formula with a 60-term expansion is evidence, not a proof.
+- **Lean results from the lost notebook and the letters:** `dualscale/lean/DualScale/Elenchus/LostNotebook/` (7 files) and `dualscale/lean/DualScale/Elenchus/Autoresearch/` (21 files). These files are not imported by `DualScale.lean`: the `DualScale CI` workflow does not compile them; each is compiled by hand with `lake env lean <file>` (Lean v4.34.0-rc2).
+- **Autoresearch loop** (76 hypotheses, H01 to H76, each frozen before its first test, tested in exact arithmetic): [docs/elenchus/autoresearch/REPORT.md](docs/elenchus/autoresearch/REPORT.md), [DISCOVERIES.md](docs/elenchus/autoresearch/DISCOVERIES.md), rules in [program.md](docs/elenchus/autoresearch/program.md).
+- **Student books** (French and English): [docs/book/etudiant/](docs/book/etudiant/README.md).
+
+## Second Lean package: `dualscale/lean-niemeier`
+
+[dualscale/lean-niemeier](dualscale/lean-niemeier/README.md) is a separate Lake package (Lean v4.36.0, Mathlib, the Tau Ceti library and a vendored package of the owner). It holds 15 files on the Niemeier lattices, Ramanujan's differential equations for P, Q, R, the τ congruences, and the zeros of lattice sums. Its ledger [AXIOMS.txt](dualscale/lean-niemeier/AXIOMS.txt) lists the axioms of 169 audited theorems: `propext`, `Classical.choice`, `Quot.sound` only. The definitions of the 23 lattices with roots come from Tau Ceti and were read by AI agents, not by a human ([REVIEW_DEFINITIONS.md](dualscale/lean-niemeier/REVIEW_DEFINITIONS.md)).
+
+Continuous integration has two workflows:
+
+| Workflow | What it builds | What it does not cover |
+|---|---|---|
+| [dualscale_ci.yml](.github/workflows/dualscale_ci.yml) (`DualScale CI`) | the package `dualscale/lean` as imported by `DualScale.lean`, rules R1 to R5, the unit tests | the files of `Elenchus/Autoresearch` and `Elenchus/LostNotebook`; the package `lean-niemeier` |
+| [lean_niemeier.yml](.github/workflows/lean_niemeier.yml) (`lean-niemeier`) | `lake build` of `dualscale/lean-niemeier`, then [check_axioms.py](dualscale/lean-niemeier/check_axioms.py): the axioms printed by `Niemeier/Audit.lean` must equal `AXIOMS.txt`, name by name | the three files H61, H65, H76 of `dualscale/lean` |
+
+The workflow `lean-niemeier` ran for the first time on pull request #13 (run 51957673105, GitHub-hosted runner, 26 December 2026): success in 23 min 35 s. Its log has the lines `Build completed successfully (19590 jobs).`, `PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom` and `Audit passed on 15 file(s).` It ran again on commit `9af16db`, with the controls of `check_axioms.py` as its first step (run 51991368280): success in 5 min 34 s, the build restored from the cache of an earlier run, the same three lines in its log, and `controls: 90 cases (9 that must pass, 81 that must be rejected); 61 altered copies of the script`.
+
+## Autoresearch round 5: five statements with proofs
+
+| Id | Statement | What is proved | Files |
+|---|---|---|---|
+| H62 | For φ = 2P(x²) − P(x): identities between the coefficients of φ⁻ᵏ and of G_k(Q,R)/Rᵏ | Lean, every n and every k | [LevelTwoTrace.lean](dualscale/lean-niemeier/Niemeier/LevelTwoTrace.lean), [deep/H62.md](docs/elenchus/autoresearch/deep/H62.md) |
+| H65 | Lost notebook p. 52: α(1−α) = (1/5)((c−1)/(c²+1))⁸ with c³ = 2, and its conjugate with t³ = 10 | Lean, any field of characteristic 0; the reading "cube root of 4" is false | [H65.lean](dualscale/lean/DualScale/Elenchus/Autoresearch/H65.lean), [deep/H65.md](docs/elenchus/autoresearch/deep/H65.md) |
+| H71 | A real zero of the continued lattice sum in (9,10) for h = 4, (10,11) for h = 5, (11,12) for h ≥ 6 | Lean, existence only | [RealZeroIntervals.lean](dualscale/lean-niemeier/Niemeier/RealZeroIntervals.lean), [deep/H71.md](docs/elenchus/autoresearch/deep/H71.md) |
+| H76 | Sums of squares of Loeschian numbers: three families need at least 8 squares | Lean, this direction only; "8 suffice except for 137" is open | [H76.lean](dualscale/lean/DualScale/Elenchus/Autoresearch/H76.lean), [deep/H76.md](docs/elenchus/autoresearch/deep/H76.md) |
+| H61 | Lost notebook p. 57: D(u)·D(−u/D(u)) = 1 for the formal root attached to the zeros of the Rogers–Ramanujan entire function | written proof; Lean for one step (a functional equation on finite windows) | [H61.lean](dualscale/lean/DualScale/Elenchus/Autoresearch/H61.lean), [deep/H61.md](docs/elenchus/autoresearch/deep/H61.md) |
+
+- **Verification record** (who checked what, with the outputs): [docs/elenchus/autoresearch/verification/round5/](docs/elenchus/autoresearch/verification/round5/README.md).
+- **Second model family.** A model of another family (Gemini Carbon (High), through the `agy` command line, on the author's workstation) checked commit `3a4377e`: verdict `PASS WITH NOTES`, 8 findings (2 errors in the script `check_axioms.py`, 1 gap in the written proof of H61, 5 remarks on counts and wording), none about a Lean statement or a Lean proof. The producer confirmed each finding with a command and corrected it after that commit. The same verifier then read the corrections (second look, no Lean): verdict `FAIL`, 6 findings (3 errors in the corrected `check_axioms.py`, 1 gap in its controls, 2 remarks); it judges the two changes to the written proof of H61 correct and complete. A third look, at the second version of that script: verdict `FAIL`, 6 findings (4 errors, 1 gap in the controls, 1 remark on the wording). The script was then rewritten as a whitelist that no longer reads build logs. A fourth look, at that third version: verdict `PASS WITH NOTES`, 5 findings (0 errors, 1 gap in the controls, 4 remarks). The script and its controls were tightened after that report; no second family has read these last changes. Reports of the later looks: [second](docs/elenchus/autoresearch/verification/round5/v2_agy_delta/DELTA_REPORT.md), [third](docs/elenchus/autoresearch/verification/round5/v2_agy_delta3/DELTA3_REPORT.md), [fourth](docs/elenchus/autoresearch/verification/round5/v2_agy_delta4/DELTA4_REPORT.md); the whole record: [verification/round5/README.md](docs/elenchus/autoresearch/verification/round5/README.md). The verifier ran on the same workstation as the producer: a request to the other machines of the swarm got no answer, and H61, H65, H76 have been compiled on that one machine only. Report, scripts, mutants and raw outputs: [verification/round5/v2_agy/](docs/elenchus/autoresearch/verification/round5/v2_agy/REPORT.md).
+- **Article draft** for Zenodo, built from the repository files: [docs/elenchus/autoresearch/paper_round5/](docs/elenchus/autoresearch/paper_round5/README.md). Not published.
+
+## Intuition mode for lattice physics (26 December 2026)
+
+The genetic engine of Project NAMAGIRI (`src/evolution/`) and its physics files (`src/physics/`) were reviewed: [docs/elenchus/intuition/REVIEW_NAGA_ENGINE.md](docs/elenchus/intuition/REVIEW_NAGA_ENGINE.md). At the settings of the old pipeline the genetic search recovered a planted eta quotient in 2 runs out of 20, where the exact inversion already in the repository recovers 5 targets out of 5; the physics labels it attached to a result were strings chosen by keywords.
+
+What was added:
+
+- [src/physics/lattice_theta.py](src/physics/lattice_theta.py): exact counts of lattice points (cubic lattices with or without alternating charges, the triangular lattice with or without three charges), exact rational fits in a dictionary of divisor sums with held-out coefficients, and the reading of the Epstein zeta function as an elementary factor times L-functions.
+- [src/evolution/intuition.py](src/evolution/intuition.py): a seeded genetic search with an integer score and an exhaustive control, and the "card", the only form in which the engine states a candidate (status `INTUITION_OPEN`; a test and a control that must fail are mandatory).
+- [docs/elenchus/intuition/CANDIDATES.md](docs/elenchus/intuition/CANDIDATES.md): ten candidates I01 to I10 taken from entries of the lost notebook, for the owner's work on frustrated optimisation, universal optimality of the triangular lattice, string theory and the de Sitter window. **They are guesses to be tested later, not results.** The first run of the engine ([ENGINE_RUN.md](docs/elenchus/intuition/ENGINE_RUN.md), generated) checked the coefficient formulas of four of them on 160 coefficients; no statement about zeros, no inequality and no closed form was tested.
+
+```bash
+python3 tools/run_physics_intuition.py            # targets and three controls that must fail
+python3 -m unittest tests.test_physics_intuition  # 31 tests
+```
+
+---
+
 ## Verification Commands (Zero-Token Local Gates)
 
 ```bash
@@ -85,6 +158,16 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -v
 
 # 6. Rebuild v3.2 LaTeX paper, arXiv package, and SHA-256 release bundle
 python3 tools/build_publication_packages.py
+
+# 7. Package lean-niemeier (Lean v4.36.0): build, then compare the axioms with the ledger
+cd dualscale/lean-niemeier && lake exe cache get && lake build
+lake lean Niemeier/Audit.lean > audit.out && python3 check_axioms.py audit.out AXIOMS.txt
+
+# 8. One file of Elenchus/Autoresearch or Elenchus/LostNotebook (Lean v4.34.0-rc2), by hand
+cd dualscale/lean && lake env lean DualScale/Elenchus/Autoresearch/H76.lean
+
+# 9. Round-5 article (XeLaTeX): statements, counts and tables are generated from the files
+python3 docs/elenchus/autoresearch/paper_round5/build_paper.py
 ```
 
 ---
@@ -98,3 +181,5 @@ python3 tools/build_publication_packages.py
 - **arXiv Submission Package:** [docs/arxiv_submission/metadata.txt](docs/arxiv_submission/metadata.txt) and `docs/arxiv_submission/arxiv_package.zip`.
 - **Consolidated Release Manifest (SHA-256):** [docs/release_consolidated/MANIFEST.md](docs/release_consolidated/MANIFEST.md) and `docs/release_consolidated/Final_Release_Package.zip`.
 - **OEIS Exact 30-Term Payload (54 Unique Sequences):** [docs/oeis_submission/oeis_batch.txt](docs/oeis_submission/oeis_batch.txt).
+- **Student books on Zenodo** (edition 6, same files as GitHub release v4.0; AI-made, not peer-reviewed): French [10.5281/zenodo.24689202](https://doi.org/10.5281/zenodo.24689202), English [10.5281/zenodo.24689203](https://doi.org/10.5281/zenodo.24689203).
+- **Round-5 article draft (not published):** [docs/elenchus/autoresearch/paper_round5/main.tex](docs/elenchus/autoresearch/paper_round5/main.tex), metadata in [zenodo.json](docs/elenchus/autoresearch/paper_round5/zenodo.json).

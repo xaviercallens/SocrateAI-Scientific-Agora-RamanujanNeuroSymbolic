@@ -1,0 +1,4 @@
+3a4377e: sum of headers 164, `#print axioms` lines 169, headers that differ 2
+exit code 1
+working file: sum of headers 169, `#print axioms` lines 169, headers that differ 0
+exit code 0

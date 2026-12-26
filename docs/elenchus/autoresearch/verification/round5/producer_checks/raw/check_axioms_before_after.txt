@@ -1,0 +1,6 @@
+clean.out | check_axioms_at_3a4377e.py | rc=0 | PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+clean.out | check_axioms.py | rc=0 | PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+primed.out | check_axioms_at_3a4377e.py | rc=0 | PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+primed.out | check_axioms.py | rc=1 | FAIL: 2 problem(s)
+otherfile.log | check_axioms_at_3a4377e.py | rc=0 | PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+otherfile.log | check_axioms.py | rc=1 | FAIL: 171 problem(s)

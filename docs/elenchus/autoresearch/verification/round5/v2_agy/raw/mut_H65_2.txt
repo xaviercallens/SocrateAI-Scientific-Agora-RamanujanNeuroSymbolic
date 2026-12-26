@@ -1,0 +1,28 @@
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H65_2.lean:3:5: error: unexpected token ','; expected identifier
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H65_2.lean:3:26: error: unexpected token '.'; expected ':'
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H65_2.lean:130:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (c - 1) / (1 + (1 + s) / 2 * c)
+in the target expression
+  (s + 1) / (2 * s) * ((c - 1) / (1 + (1 + s) / 2 * c ^ 2)) ^ 8 *
+      (1 - (s + 1) / (2 * s) * ((c - 1) / (1 + (1 + s) / 2 * c ^ 2)) ^ 8) =
+    1 / 5 * ((c - 1) / (c ^ 2 + 1)) ^ 8
+
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : CharZero K
+s c : K
+hs : s ^ 2 = 5
+hc : c ^ 3 = 2
+hs0 : s ≠ 0
+hz : c ^ 2 + 1 ≠ 0
+hd : 1 + (1 + s) / 2 * c ≠ 0
+hm : (1 + (1 + s) / 2 * c) * (1 - (s - 1) / 2 * c) = (c - 1) * (c ^ 2 + 1)
+hA : (c - 1) / (1 + (1 + s) / 2 * c) = (1 - (s - 1) / 2 * c) / (c ^ 2 + 1)
+hAB : (1 - (s - 1) / 2 * c) / (c ^ 2 + 1) * ((1 + (1 + s) / 2 * c) / (c ^ 2 + 1)) = (c - 1) / (c ^ 2 + 1)
+htr :
+  (s + 1) / (2 * s) * ((1 - (s - 1) / 2 * c) / (c ^ 2 + 1)) ^ 8 +
+      (s - 1) / (2 * s) * ((1 + (1 + s) / 2 * c) / (c ^ 2 + 1)) ^ 8 =
+    1
+⊢ (s + 1) / (2 * s) * ((c - 1) / (1 + (1 + s) / 2 * c ^ 2)) ^ 8 *
+      (1 - (s + 1) / (2 * s) * ((c - 1) / (1 + (1 + s) / 2 * c ^ 2)) ^ 8) =
+    1 / 5 * ((c - 1) / (c ^ 2 + 1)) ^ 8

@@ -1,0 +1,12 @@
+import Niemeier.LevelTwoTrace
+
+open PowerSeries DualScale.Niemeier.LevelTwo
+open DualScale.Elenchus.Autoresearch.Tau691
+
+-- Mutant H62-1: change coefficient 3 to 2 in h62_i, keeping original proof
+theorem h62_i_mut (n : ℕ) :
+    2 * coeff n (E4 * invE6) + coeff n invPhi = 4 * coeff (2 * n) invPhi := by
+  have h := trace_coeff 1 n
+  rw [G_one, pow_one, pow_one, mul_assoc, coeff_ofNat_mul] at h
+  norm_num at h
+  linarith

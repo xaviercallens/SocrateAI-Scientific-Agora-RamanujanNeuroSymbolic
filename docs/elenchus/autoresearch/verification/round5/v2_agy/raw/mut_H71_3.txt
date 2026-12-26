@@ -1,0 +1,9 @@
+[lean_niemeier] rc=1 15s
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H71_3.lean:8:73: error: Application type mismatch: The argument
+  hh
+has type
+  5 ≤ h
+but is expected to have type
+  6 ≤ h
+in the application
+  zExt_eleven_pos hh

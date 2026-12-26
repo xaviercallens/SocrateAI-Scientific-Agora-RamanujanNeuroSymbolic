@@ -1,0 +1,90 @@
+{
+ "id": "H67",
+ "status": "known",
+ "status_note": "True for 1 <= k <= 100 and classical: the eight lambda values of the page are exactly those of the recurrence, and H_k - 1/2 - sum (2a)^(4k/(p-1))/p is an integer (Hurwitz, 1899). The three perturbed conventions all fail at k = 1.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "statement": "Define lambda_4 = 1/12 and lambda_(4k) = 12 sum_{i+j=k, i,j>=1} (4i-1)(4j-1) lambda_(4i) lambda_(4j) / ((2k-3)(4k-1)(4k+1)) for k >= 2 (the recurrence of p110-07), and H_k = 4 (4k)! lambda_(4k)/80^k; then for 1 <= k <= 100 the number H_k - 1/2 - sum_p (2a)^(4k/(p-1))/p is an integer, the sum being over the primes p = 1 (mod 4) with (p-1) | 4k, written p = a^2 + b^2 with b even and a = b + 1 (mod 4).",
+ "what_is_and_is_not_shown": "Shown: exact rational arithmetic up to H_100 (numerator of 590 digits).",
+ "evidence": "One run of experiments/h67.py: ok = True, range '1 <= k <= 100', 108 cases, 0.2 s. True for 1 <= k <= 100 and classical: the eight lambda values of the page are exactly those of the recurrence, and H_k - 1/2 - sum (2a)^(4k/(p-1))/p is an integer (Hurwitz, 1899). The three perturbed conventions all fail at k = 1.",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": null,
+ "run": {
+  "cases": 108,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H67",
+  "ok": true,
+  "range": "1 <= k <= 100",
+  "seconds": 0.2
+ },
+ "run_detail": {
+  "H_1..H_6": [
+   "1/10",
+   "3/10",
+   "567/130",
+   "43659/170",
+   "392931/10",
+   "1724574159/130"
+  ],
+  "all remainders integral, k <= KMAX": true,
+  "controls_hold(should be false)": {
+   "constant 1/2 replaced by 0": false,
+   "convention a = b - 1 (mod 4)": false,
+   "primes p = 3 (mod 4) with (p-1) | 4k included (term 1/p)": false
+  },
+  "denominator of H_k, k <= 8": [
+   10,
+   10,
+   130,
+   170,
+   10,
+   130,
+   290,
+   170
+  ],
+  "digits of the numerator of H_100": 590,
+  "first failing k of each control": {
+   "constant 1/2 replaced by 0": 1,
+   "convention a = b - 1 (mod 4)": 1,
+   "primes p = 3 (mod 4) with (p-1) | 4k included (term 1/p)": 1
+  },
+  "first non-integral k": null,
+  "integer parts G_1..G_8": [
+   "0",
+   "-1",
+   "5",
+   "253",
+   "39299",
+   "13265939",
+   "8616924013",
+   "9833937781275"
+  ],
+  "lambda_4..lambda_32 equal the eight values on the page": true,
+  "primes used at k = 3": [
+   [
+    5,
+    -1
+   ],
+   [
+    13,
+    3
+   ]
+  ],
+  "statements_tried": 5
+ },
+ "statements_tried": 5,
+ "novelty_search": "Not searched: the statement is Hurwitz's theorem on the lemniscate analogue of the von Staudt-Clausen theorem, recalled from memory. V = 0. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": "Out of reach: needs the Weierstrass function of the lemniscatic lattice and complex multiplication.",
+ "scripts": [
+  "experiments/h67.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

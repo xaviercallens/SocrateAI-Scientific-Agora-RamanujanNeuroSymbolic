@@ -12,6 +12,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".
 from rama_framework import EnergyWeights, EtaQuotientState, TrackAInverseEngineering
 from src.lean.code_generator import LeanCodeGenerator
 from src.lean.verifier import LeanVerifier
+from src.math_engine.exact_qseries import eta_quotient_coeffs
 
 
 class FitnessEvaluator:
@@ -28,6 +29,20 @@ class FitnessEvaluator:
         C, I, D = self.track_a.compute_metrics(state)
         energy = self.weights.alpha * C + self.weights.beta * I + self.weights.gamma * D
         return energy, C, I, D
+
+    def exact_matched_prefix(self, state: EtaQuotientState) -> int:
+        """Number of leading target coefficients that the state reproduces exactly.
+
+        Integers only, no tolerance: the energy above is a float and a small energy is not an identity.
+        The q-shift of the state plays no part, as in the energy.
+        """
+        target = [int(round(float(x))) for x in self.track_a.target_coeffs]
+        exponents = {int(d): int(r) for d, r in state.exponents.items() if r != 0}
+        series = eta_quotient_coeffs(exponents, len(target))
+        for i, (a, b) in enumerate(zip(series, target)):
+            if a != b:
+                return i
+        return len(target)
 
     def lean_fitness_gate(self, state: EtaQuotientState) -> bool:
         """

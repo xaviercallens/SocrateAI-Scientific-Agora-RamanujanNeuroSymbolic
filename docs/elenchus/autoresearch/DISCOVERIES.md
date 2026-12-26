@@ -177,3 +177,134 @@ All run by the AI session that wrote the files, on one machine, on 2026-12-25 an
 - Congruences for τ modulo 27, 2¹¹, 5³, 7²; Lehmer's question.
 - The converse of H27 for d ≠ M and the L1 family (unchanged from (iv)).
 - Human reading of TauCeti's definitions and of every statement of (v) and (vi).
+
+## (vii) Addendum 2026-12-26: the three items left open in (vi), and round 5 (H61–H76)
+
+Written by an AI agent in one working session. No human has read the statements. No novelty claim: literature was searched at the level of titles, abstracts and snippets only (see (vii.3)).
+
+### (vii.1) The three items of (vi.4), in Lean (`dualscale/lean-niemeier`, Lean v4.36.0)
+
+| Item of (vi.4) | What is now proved | What is still not proved |
+|---|---|---|
+| Congruences modulo 27, 2¹¹, 5³, 7² | `Niemeier/Congruences.lean`: τ(n) ≡ n²σ₇(n) mod 540 (hence 27) for all n; τ(n) ≡ nσ₉(n) mod 1050 (hence 25) for all n, and mod 49 for n ≡ 3, 5, 6 (mod 7); τ(n) ≡ 5n²σ₇(n) − 4nσ₉(n) mod 125 for 5 ∤ n; seven negative controls (among them: 343 fails at n = 3 on the non-residues, and the form modulo 125 fails at n = 5) | **2¹¹: nothing.** For powers of 2 the repository only has the factor 4 of 36 and 8 ∣ τ(2n). Also open: 3⁴ and higher (3⁶, 3⁷); the classical σ₇₁ form modulo 5³ (it agrees with the Lean form for n ≤ 20000: H72, a computation); modulo 7² the classes n ≡ 0, 1, 2, 4 (mod 7), where τ(n) ≡ nσ₉(n) fails; the rule modulo 23 on the residues |
+| A zero for a lattice with roots | `Niemeier/RealZeros.lean`: a real zero in (9, 12) of the continued series for the 21 lattices with h ≥ 4. `Niemeier/ComplexZero.lean`: two kernel-checked certificates for A₁²⁴, each with exactly one zero in a closed disk inside Re s > 12: centre 12.366224027679 + 14.008192766625 i (radius 10⁻⁶) and centre 12.100399082433666 + 168.991008299453984 i (radius 10⁻⁷). The second is the zero the floating-point scan of round 4 had reported. Both disks lie in Re s > 12 (`a1_disk_re`, `a1_high_disk_re`) | Any zero for A₂¹²; a real zero for A₁²⁴ or Leech; any non-real zero with Re s ≤ 12; counts of zeros outside the two disks (the conjugates of the two zeros are zeros too; Lean does not state it) |
+| Completeness of the 24; uniqueness per root system | `Niemeier/RootSystems.lean`: the enumeration step. A multiset of simply-laced components of total rank 24, all with numRoots = rank·h for one h, is the component multiset of exactly one of the 23 rows; there are exactly 23 such multisets | **Venkov's lemma** (the roots of such a lattice satisfy these conditions), **uniqueness of the lattice for a given root system** and **uniqueness of Leech**. None is formalised here or in TauCeti. Completeness still rests on the hypothesis `AtMost 24` |
+
+The copy `compat/FrustratedOptimality/LeechZeroGen.lean` differs from the original by three `set_option` lines (README, section "compat").
+
+The statements (not the proofs) of the four new files were read by a second AI agent of another model. It found no wrong or vacuous Lean statement; it found one false sentence in the prose ("the only zeros": the conjugates are zeros too), one docstring that said more than its statement, and seven smaller points. All were applied: five theorems added (three on the disks, two controls), the rest in the prose (`dualscale/lean-niemeier/REVIEW_DEFINITIONS.md`, section 7).
+
+### (vii.2) Round 5: thirteen hypotheses, three replacements
+
+Thirteen statements were fixed before any run (H61–H73). Eight come from a survey of the lost-notebook ledger made by a sub-agent (H61–H68); five from the Lean work on τ and the lattices (H69–H73). Three were false as stated; each was replaced by a new id written after seeing the failure (H74–H76), as the program requires. 16 experiments, each run once (H65 twice: the second run after a display-only fix; the exact results are the same), the longest 120.9 s. Statements tried in all, counting the 71 controls: 244 (`log_round5.tsv`). Every one of the 71 perturbed statements is false, as required.
+
+| id | Statement (short) | Status | Score (E N V F) | What the run showed |
+|---|---|---|---|---|
+| H61 | Lost notebook p. 57: the zeros of Ramanujan's entire Rogers–Ramanujan function obey D(u)·D(−u/D(u)) = 1 | keep | 6 (3 1 1 1) | True modulo (u⁹, x⁸⁰); gives y₂ = 0, y₄ = y₁y₃ (Ramanujan), y₆ = 2y₁y₅ + y₃² − y₁³y₃ and y₈ = 3y₃y₅ + 3y₁y₇ − 6y₁²y₃² − 5y₁³y₅ + 3y₁⁵y₃: the law gives every even-indexed y from the odd-indexed ones (`experiments/h61_consequences.py`). Zeros 10 and 11 confirmed by a second method. A derivation exists (symmetry j → −1−j−k of the exponent), not checked by a second reader |
+| H62 | Level-2 trace identities: `3[xⁿ](Q/R) + [xⁿ](1/φ) = 4[x²ⁿ](1/φ)`, and k = 2..6 | keep | 5 (2 1 1 1) | True for n ≤ 200; G₃ = 27Q³ − 12R², G₄ = 81Q⁴ − 48QR², G₅ = 243Q⁵ − 180Q²R², G₆ = 729Q⁶ − 648Q³R² + 48R⁴ |
+| H63 | Schur's polynomials, 5 ≤ M ≤ 16: the non-cyclotomic cofactor is irreducible | **false** | 4 | L1(q,5) = Φ₅Φ₆: cofactor 1. The 23 others certified irreducible |
+| H75 | Same for 6 ≤ M ≤ 24 (17..24 out of sample) | keep | 5 (3 1 1 0) | 38 of 38 certified irreducible (degrees 6 to 143), 16 out of sample |
+| H64 | Every n ≤ 10⁷ is a sum of ≤ 8 squares of Loeschian numbers; 8 needed iff n = 16ʲ(16t+8) | **false** | 4 | 137 needs 9; 121·16ʲ and 137·16ʲ need 8 |
+| H76 | Same with the families m ≡ 8 (mod 16), m = 121, m = 137, up to 4·10⁷ | keep | 6 (3 1 1 1) | True; no violation among the 3·10⁷ new values. "If n needs ≥ 8 then 16n does" is proved by hand |
+| H65 | Lost notebook p. 52, degree 9: α(1−α) = (1/5)((c−1)/(c²+1))⁸ with c = 2^(1/3) | keep | 7 (3 1 1 2) | Exact in ℚ(√5, 2^(1/3)) and ℚ(√5, 10^(1/3)); false with 4^(1/3) |
+| H66 | Rank table of the coefficients of ηⁿ on coprime products (p. 122) | **false** | 4 | 22 of 23 predicted ranks exact; n = 46 has rank 7, not 8, on the window a, b ≤ 100 |
+| H67 | Lost notebook p. 110: the λ table and Hurwitz's theorem for H_k, k ≤ 100 | known | 4 | True (Hurwitz 1899) |
+| H68 | Crank tables of p. 61 complete beyond n = 320 | keep | 6 (3 1 1 1) | Complete to n = 5000 (8th root of unity) and 10000 (6th and cube roots), with 214 added |
+| H69 | Mass formula in rank 24 with the orders of Aut written from memory | **false** | 3 | Excess exactly 1/47943914618880000: one order wrong (A₇²D₅²) |
+| H74 | Same with \|G₂(A₇²D₅²)\| = 4 | known | 4 | Mass formula and the q-coefficient identity both exact; mean of h = 2730/691 |
+| H70 | The 23 Niemeier root systems are the rank-24 ADE systems that are 2-designs | known | 5 | True: 23 of 10458; none is a 4-design; E₈ is, in rank 8 |
+| H71 | Real zeros: in (9,10) for h = 4, (10,11) for h = 5, (11,12) for h ≥ 6 | keep | 7 (3 1 1 2) | All 76 signs decided by rational enclosures |
+| H72 | Classical table for τ modulo 2¹¹..2¹⁴, 3⁶, 3⁷, 5³, 7, 7², 23, 23² | known | 4 | True for n ≤ 20000; every exponent exact; Lean forms agree with the classical ones |
+| H73 | Δ² has no zero coefficient up to 30000; Leech minimal vectors: 11-design, not 12 | known | 4 | True on the range |
+
+Kept (score ≥ 5 and V ≥ 1): H61, H62, H65, H68, H71, H75, H76. "Kept" means "survived this round", nothing more.
+
+What looks most worth a human reading: H61 (a one-line reason for two of Ramanujan's relations, and a relation he did not write), H76 (an exact description of the exceptional numbers in a Waring-type problem that Ramanujan raises in his letter to Hardy on fourth powers), H75 (38 irreducibility certificates with no known reason), H71 (ready to be turned into Lean).
+
+### (vii.3) Limits of this round
+
+- **Literature.** Queries are listed in each `results/HNN.json`. Only search snippets were read. The two papers most likely to contain H61 and H62 (Andrews, *Adv. Math.* 191 (2005); Berndt–Bialek, *Trans. AMS* 357 (2005)) could not be opened (HTTP 403). V = 1 means "not found in snippets".
+- **H61**: verified to finite order; the derivation is a sketch.
+- **H66**: a rank on a finite window is a lower bound; "r(46) = 8" for the infinite table is not refuted.
+- **H68**: one secondary source describes a table of 22 values modulo a + 1 + 1/a, where page 61 has two; not reconciled.
+- **H69/H74**: the value (2, 4) for A₇²D₅² is supported by two exact identities but was not read verbatim in a source this round.
+- **H74, H75, H76** were written after seeing data. H75 and H76 each contain an out-of-sample range.
+- Scores were given by the agent that ran the experiments (producer = scorer for this round).
+
+### (vii.4) Checks
+
+All run on 2026-12-26 by the AI session that wrote the files, on one machine, after the last source change (the review corrections). Details: `dualscale/lean-niemeier/README.md` and `REPLAY.md`.
+
+- Compilation, route 1 (`build_local.py`): `Congruences`, `RealZeros`, `ComplexZero`, `RootSystems`, `Audit` rc 0; the copy of `LeechZeroGen` rc 0. `AXIOMS.txt`: 129 theorems, `propext`, `Classical.choice`, `Quot.sound` only (one theorem uses no axiom). No `sorry`, no `native_decide`, no new `axiom`.
+- Kernel replay (`leanchecker`, one module per call) of these six modules: all rc 0. The replay of `ComplexZero` makes the kernel evaluate the two certificates again.
+- Compilation, route 2 (`lake build` with the extended `lakefile.toml`, offline): rc 0, 19586 jobs, no error.
+- `audit_lean.py` on `Niemeier/` (13 files, no open target), mathesis gate report-only (axiom hygiene and vacuity pass), `validate_refs.py` (passed).
+- Round 5: each of the 16 scripts run once by the agent that wrote it (H65 twice). No second agent re-ran them.
+- Statements of the four Lean files: read by a second agent of another model ((vii.1)).
+- Not run: `lake build` on a fresh clone that fetches from GitHub; `leanchecker --fresh`; a replay of the `.olean` files written by `lake build`; the main package's own `lake build` (nothing changed there); any check by a human.
+
+### (vii.5) Still not proved (replaces (vi.4))
+
+- **Completeness of the table of 24** without the hypothesis `AtMost 24`: Venkov's lemma, the uniqueness of the lattice with a given root system, and the uniqueness of the Leech lattice are not formalised. Only the enumeration of the 23 root systems is.
+- **Zeros**: any zero for A₂¹²; a real zero for A₁²⁴ or for the Leech lattice; any non-real zero with Re s ≤ 12 for any of the 24 lattices; the number of zeros in any region; the finer location of the real zeros (H71 is a computation).
+- **Congruences for τ**: modulo 2¹¹ (and 2¹², 2¹³, 2¹⁴); modulo 3⁴ and higher; the σ₇₁ form modulo 5³ and anything for 5 ∣ n; modulo 7² for n ≡ 0, 1, 2, 4 (mod 7); modulo 23 on the residues; Lehmer's question.
+- **Round 5**: every kept statement is a finite verification. H61 to all orders (a derivation is sketched), H62 for all n, H65's reading of the manuscript (two fields were tried), H68 for all n, H75 and H76 beyond their ranges. None is in Lean.
+- The converse of H27 for d ≠ M and the L1 family (unchanged from (iv)).
+- Human reading of TauCeti's definitions and of every statement of (v), (vi) and (vii).
+
+## (viii) Addendum 2026-12-26 (later): proofs for H61, H62, H65, H71, H76
+
+Written by an AI agent. No human review. Nothing here is a novelty claim. This addendum supersedes, for the five hypotheses below, these sentences of (vii): in (vii.5), "every kept statement is a finite verification", "H61 to all orders (a derivation is sketched)", "H62 for all n", "None is in Lean", and "(H71 is a computation)" in the line on zeros; in (vii.3), "H61: verified to finite order; the derivation is a sketch". Their statements were not changed.
+
+### (viii.1) What is proved
+
+| Id | Written proof | Lean | Proved | Not proved |
+|---|---|---|---|---|
+| H62 | `deep/H62.md` | `lean-niemeier/Niemeier/LevelTwoTrace.lean` (19 names) | Everything, for every n, and for every k instead of k ≤ 6: `E6^k · T_k = G_k` with G₀ = 3, G₁ = 3Q, G₂ = 9Q², G_{k+3} = 3Q·G_{k+2} − 4R²·G_k. Also three relations: R = 4φ³ − 3Qφ, 4Q(x²) = 5φ² − Q, 2R(x²) = 3Q(x²)φ − φ³ | The modular reading (trace from Γ₀(2)) |
+| H65 | `deep/H65.md` | `lean/DualScale/Elenchus/Autoresearch/H65.lean` (26 theorems, 2 lemmas) | Both rows, in any field of characteristic 0 with s² = 5, c³ = 2, t³ = 10, and over ℝ; the reading with 4^(1/3) is false | That α is the singular modulus of degree 9 |
+| H71 | `deep/H71.md` | `lean-niemeier/Niemeier/RealZeroIntervals.lean` (21 names) | For every natural h: negative at 10 iff h ≤ 4, negative at 11 iff h ≤ 5; a real zero in (9,10) for h = 4, (10,11) for h = 5, (11,12) for h ≥ 6; four negative values for h ≤ 3; the same for any analytic continuation of the series of a row | Uniqueness of the zero; a zero or its absence for h = 0, 2, 3 |
+| H76 | `deep/H76.md` | `lean/DualScale/Elenchus/Autoresearch/H76.lean` (32 theorems) | For every j: 16^j·m with m ≡ 8 (mod 16), m = 121, m = 137 is not a sum of 7; 16^j·121 needs exactly 8; 137 needs 9; 16^j·137 (j ≥ 1) exactly 8 | That 8 terms suffice for every n ≠ 137, and that no other number needs 8 (open; computed to 4·10⁷) |
+| H61 | `deep/H61.md` (whole statement except the closed form of y₃) | `lean/DualScale/Elenchus/Autoresearch/H61.lean` (7 theorems, 1 lemma) | In Lean: the functional equation G(1/D, −u/D) = −D·G(D, u) for the finite truncations −1−k−M ≤ j ≤ M, k < K (stable under j → −1−j−k; they exhaust ℤ × ℕ), in any commutative ring | In Lean: the infinite sums, the uniqueness of the root, the law D(u)·D(−u/D(u)) = 1. On paper and in Lean: the closed form of y₃ |
+
+### (viii.2) Checks
+
+- `dualscale/lean` (Lean v4.34.0-rc2), `lake env lean` on each file, one at a time: H61 rc 0 (12 s), H65 rc 0 (146 s), H76 rc 0 (29 s), no warning. `#print axioms` on every theorem (7, 26, 32; the three lemmas of H61 and H65 were not printed then, see (ix)): `propext`, `Classical.choice`, `Quot.sound` only.
+- `dualscale/lean-niemeier` (Lean v4.36.0), `build_local.py`: `RealZeroIntervals` rc 0 (40 s, last run), `LevelTwoTrace` rc 0 (29 s), `Audit` rc 0, no warning. `AXIOMS.txt`: 169 names (129 before), standard axioms only. `leanchecker` replay of the three modules: rc 0.
+- `audit_lean.py` and the mathesis gate: pass on `Niemeier/` (15 files) and on `lean/DualScale/Elenchus/Autoresearch` (41 files).
+- `experiments/h62_proof.py`: exact check of the steps of the proof of H62 to x²⁴⁰ and k ≤ 12, all true, 60 s; run three times with the same result (by the author, by the second reader, and after two comments of the script were corrected).
+- `lake build` of `dualscale/lean-niemeier`, offline (`lake_local.py`), run twice (after the two new files, then after the rewording of one header): rc 0, 19590 jobs, 2 min 55 s and 1 min 30 s; 343 `#print axioms` entries, 341 with the three standard axioms and 2 with none. `lake lean Niemeier/Audit.lean` compared with `AXIOMS.txt` by `check_axioms.py`: pass, 169 entries.
+- CI: a workflow for `dualscale/lean-niemeier` was written the same day (`.github/workflows/lean_niemeier.yml`: `lake exe cache get`, `lake build`, axioms against `AXIOMS.txt`). It had not run when this was written, so no CI run has compiled these files. The three files of `dualscale/lean` are not imported by `DualScale.lean` and no CI job compiles them.
+- One agent wrote the statements, the proofs and the documents. A second agent, which wrote none of them, then read the five Lean files (statements and definitions, not the tactic scripts) and the five written proofs against the frozen statements, and recomputed the arithmetic with its own exact scripts. It found no wrong or vacuous Lean statement and one arithmetic slip in a written proof (H71: a bound printed as "> 195" was 194.87 with the rounded constant 0.9716; with the exact constant 3731/3840 it is 195.37; the sign does not change). Its other remarks were about wording ("the real zero" where only existence is proved; "every symmetric truncation" where Lean treats one family of windows; "the odd orders hold identically"), three unjustified exchanges of sums in `deep/H61.md`, a weak control in `H61.lean`, and two wrong comments in `experiments/h62_proof.py`. All were applied the same day; the general statement that the law only constrains the even orders is now proved in `deep/H61.md`. Not read by the second agent: the tactic proofs, the literature, the modular reading in `deep/H62.md`, the closed form of y₃. No human has read any of this.
+
+### (viii.3) Still not proved
+
+Unchanged from (vii.5), except for the five lines above. In particular: H61 in Lean; the open direction of H76; τ modulo 2¹¹; Venkov's lemma and the uniqueness statements behind the completeness of the list of 24; any zero for A₂¹².
+
+## (ix) Addendum 2026-12-26 (evening): (viii) read by a second model family, first CI run, corrections
+
+Written by an AI agent. No human review. Nothing here is a novelty claim. No statement of (vii) or (viii) changes, and the five Lean files of H61, H62, H65, H71, H76 are identical to commit `3a4377e`. The record, with every output, is `verification/round5/README.md`; it is generated from the files next to it.
+
+### (ix.1) Who checked, and where
+
+- **Second model family.** A model of another family (Gemini Carbon (High), through the `agy` command line, on the author's workstation) checked commit `3a4377e`: verdict `PASS WITH NOTES`, 8 findings (2 errors in the script `check_axioms.py`, 1 gap in the written proof of H61, 5 remarks on counts and wording), none about a Lean statement or a Lean proof. Two runs: the first was cut by the 40-minute limit of the command line before it wrote a report; the second wrote the report kept in `verification/round5/v2_agy/REPORT.md`. Its verdicts by hypothesis: H61, H65, H71 confirmed with remarks, H62 and H76 confirmed; for H61 and H76 it rates the Lean statement weaker than the frozen hypothesis, as (viii.1) already says.
+- **CI.** This replaces the sentence of (viii.2) "It had not run when this was written". The workflow `lean-niemeier` ran once on a hosted runner (run 51957673105): `Build completed successfully (19590 jobs).`, `PASS: 169 entries, identical to the ledger`, `Audit passed on 15 file(s).`, 23 min 35 s. It covers H62 and H71. H61, H65 and H76 are still compiled by no CI job: they have been compiled on one machine only, the author's workstation, by the producer and by the verifier.
+- **Other machines.** A request was published on the message bus of the swarm (event `amcp-c1a0b98224104aed`), and the result of the run above after it (event `amcp-2220e5b4bd5f4cab`). No other machine had answered when this was written.
+- **Static scan** by the audit service of the swarm: the five files in 19 pieces, no forbidden token; a pattern scan, not a kernel check.
+
+### (ix.2) What the second family found, and what was done
+
+Each finding was confirmed by the producer with one command before anything was changed (`verification/round5/producer_checks/`). The corrections are later than the reviewed commit. The same verifier then read the corrections (second look, no Lean): verdict `FAIL`, 6 findings (3 errors in the corrected `check_axioms.py`, 1 gap in its controls, 2 remarks); it judges the two changes to the written proof of H61 correct and complete. A third look, at the second version of that script: verdict `FAIL`, 6 findings (4 errors, 1 gap in the controls, 1 remark on the wording). The script was then rewritten as a whitelist that no longer reads build logs. A fourth look, at that third version: verdict `PASS WITH NOTES`, 5 findings (0 errors, 1 gap in the controls, 4 remarks). The script and its controls were tightened after that report; no second family has read these last changes. The three later reports are `verification/round5/v2_agy_delta/DELTA_REPORT.md`, `v2_agy_delta3/DELTA3_REPORT.md` and `v2_agy_delta4/DELTA4_REPORT.md`; what they found in the script is in the first item below.
+
+- `dualscale/lean-niemeier/check_axioms.py` did not read an entry whose name holds a prime, and, on a build log, dropped the entries printed by other files before looking at their axioms. In both cases an entry with `sorryAx` passed. No audited name has a prime, so the 169 entries of the ledger had all been read; the holes concerned future entries. First correction: primed names are read and the axioms of every entry are checked. The second look showed that this version still accepted an empty list `[]`, an empty place between two commas, text after the closing bracket and two kinds of entries cut in the middle, and that its 14 controls still passed on a copy of the script that allowed every custom axiom except `sorryAx`. Second correction: a search for the lines that look like an entry and are not one. A third look showed that this version still accepted a cut entry followed by another entry on its line, a list with empty lines and a warning for `sorry` printed on two lines, that it refused clean build logs, and that nine altered copies of the script written by the verifier were seen by no case of the controls. Third correction: every line of the output and of the ledger must be part of an entry exactly as Lean prints it, an empty line, a status line of the local build script or, in the ledger, a comment; a line that is none of these is a failure, and build logs are no longer read. The fourth look passed that version with notes: no error; against the real ledger, the only bad inputs that passed held no entry (a status line with digits of another script, a carriage return at the very end of the file); with an altered ledger, a carriage return inside a comment and odd names between guillemets passed; ten altered copies of the script that it wrote were seen by no case. After it the rules were tightened without a change of design (a carriage return only right before a line feed, no control character in a name, ASCII digits in status lines, a clean failure on a file that is not UTF-8) and controls were added; no second family has read these last changes. The grammar of an entry and what the script does not do are written in its docstring. The controls are cases (an output, a ledger, the verdict, the words of the message) and altered copies of the script, each of which must be caught by a case; their numbers and their output are in `verification/round5/README.md`. The altered copies are examples, not a proof that every rule is tested. The workflow runs the controls first; it ran with them on commit `9af16db` (run 51991368280, hosted runner): every step succeeded, and the comparison of the axioms passed on the standard output of `lake lean` there too (`verification/round5/producer_checks/raw/ci_run_51991368280.txt`).
+- `deep/H61.md`, section on the zeros: the vanishing of a term was justified by a substitution z = x^(−m) inside Z[[x]], where the result does not live. The statement was true (exact check on 56 pairs modulo x¹²⁰, 0 mismatch); the paragraph is now argued in Z((x)). One clause was added to step 3 about the negative powers of D(u).
+- Counts: `H61.lean` holds 7 theorems and 1 lemma, `H65.lean` 26 theorems and 2 lemmas; the documents gave the theorems only, and the producer's `#print axioms` had not covered the three lemmas. Printed now: `H61.two_mul_choose_two` and `H65.mul_one_sub_lt` use `propext`, `Classical.choice`, `Quot.sound`; `H65.s_ne_zero` uses `propext`, `Quot.sound`.
+- One title of `dualscale/lean-niemeier/README.md` said "the real zero" (uniqueness is not proved); two comment headers of `Niemeier/Audit.lean` gave a wrong number of names. Both corrected; `Audit.lean` was compiled again and its output is identical to the ledger (169 entries).
+- Mutants: the verifier wrote 15. It counts 12 rejected at the changed statement, and does not count its three mutants of H65, where it had narrowed the imports and Lean stopped first on a missing instance. The producer compiled those three again with the imports of `H65.lean`: Lean rejects each inside the changed theorem. A rejected mutant shows that the proof does not go through for the changed claim; it does not prove the changed claim false.
+
+### (ix.3) Not hypotheses of this loop: the intuition candidates
+
+`docs/elenchus/intuition/CANDIDATES.md` holds ten candidates I01 to I10 for lattice physics, frozen on 2026-12-26. They carry no id of this loop and are in no ledger. They are guesses: an exact run agrees with the coefficient formulas of I01, I02, I03 and with identity (i) of I08 on 160 coefficients, and nothing else about them has been tested.
+
+### (ix.4) Still not proved
+
+Unchanged from (viii.3).

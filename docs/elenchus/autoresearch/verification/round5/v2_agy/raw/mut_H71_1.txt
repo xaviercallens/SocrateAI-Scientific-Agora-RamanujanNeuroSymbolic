@@ -1,0 +1,6 @@
+[lean_niemeier] rc=1 83s
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H71_1.lean:11:29: error: mod_cast has type
+  h ≤ 5
+but is expected to have type
+  h ≤ 4
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H71_1.lean:13:70: error(lean.unknownIdentifier): Unknown constant `LSeries.LSeries`

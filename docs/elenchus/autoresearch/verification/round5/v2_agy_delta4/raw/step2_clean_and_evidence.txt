@@ -1,0 +1,94 @@
+[R01] [REQUIRED_CLEAN] [OK] rc=0 (0.117s)
+  Desc: Real output `real_outputs/audit_direct_compile.out` vs `AXIOMS.txt`
+  Msg:  PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[R02] [REQUIRED_CLEAN] [OK] rc=0 (0.130s)
+  Desc: Real output `real_outputs/audit_lake.out` vs `AXIOMS.txt`
+  Msg:  PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[R03] [REQUIRED_CLEAN] [OK] rc=0 (0.117s)
+  Desc: Evidence stdout `evidence/lake_lean_audit_stdout.txt` vs `AXIOMS.txt`
+  Msg:  PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[CL01] [REQUIRED_CLEAN] [REFUSED/MISMATCH] rc=1 (0.108s)
+  Desc: The real ledger `AXIOMS.txt` given directly as the output (`check_axioms.py AXIOMS.txt AXIOMS.txt`)
+  Msg:  FAIL: 1 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/after/dualscale/lean-niemeier/AXIOMS.txt: 7 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7) | (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+[CL01b] [REQUIRED_CLEAN] [OK] rc=0 (0.105s)
+  Desc: `AXIOMS.txt` without its 7 `#` comment lines (retaining `=== Niemeier.Audit...` and `built 2/2`) given as the output
+  Msg:  PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[CL02] [REQUIRED_CLEAN] [OK] rc=0 (0.097s)
+  Desc: CRLF (`\r\n`) in output only against LF `AXIOMS.txt`
+  Msg:  PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[CL03] [REQUIRED_CLEAN] [OK] rc=0 (0.144s)
+  Desc: LF output against CRLF (`\r\n`) `AXIOMS.txt`
+  Msg:  PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[CL04] [REQUIRED_CLEAN] [OK] rc=0 (0.099s)
+  Desc: CRLF (`\r\n`) in both output and ledger (`C01`)
+  Msg:  PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[CL05] [REQUIRED_CLEAN] [OK] rc=0 (0.096s)
+  Desc: Names with primes, double primes + Greek `τ_φ`, guillemets with quote/space and trailing dot (`C03`)
+  Msg:  PASS: 173 entries, identical to the ledger; 171 with no axiom other than propext, Classical.choice, Quot.sound; 2 with no axiom
+[CL06] [REQUIRED_CLEAN] [OK] rc=0 (0.096s)
+  Desc: Names with mid-identifier primes, triple trailing primes, and guillemets holding quotes/brackets/colons (`NC03`)
+  Msg:  PASS: 172 entries, identical to the ledger; 170 with no axiom other than propext, Classical.choice, Quot.sound; 2 with no axiom
+[CL07] [REQUIRED_CLEAN] [OK] rc=0 (0.149s)
+  Desc: Valid Lean guillemet theorem `'DualScale.Niemeier.«value does not depend on basis»'` (`NC05`, previously refused by v2)
+  Msg:  PASS: 170 entries, identical to the ledger; 169 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[CL08] [REQUIRED_CLEAN] [OK] rc=0 (0.104s)
+  Desc: Primes immediately before/after guillemets (`'DualScale.'«odd, [name] 'with' quotes»'''`) + deeper-indented multi-line list
+  Msg:  PASS: 170 entries, identical to the ledger; 169 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[CL09] [REQUIRED_CLEAN] [OK] rc=0 (0.125s)
+  Desc: Output as `build_local.py Niemeier.Audit` prints it when all 14 imports are already up to date (`overlay`, `plan: 1`, `=== Niemeier.Audit`, entries, `built 1/1`)
+  Msg:  PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[CL10] [REQUIRED_CLEAN] [REFUSED/MISMATCH] rc=1 (0.118s)
+  Desc: Output as `build_local.py Niemeier.Audit` prints it when 1 imported module (`Niemeier.Bridge`) is stale (`plan: 2`, `=== Niemeier.Bridge` + its 10 `#print axioms` lines, `=== Niemeier.Audit` + 169 entries, `built 2/2`)
+  Msg:  FAIL: 1 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step2_clean_inputs/cl10_build_local_two_modules_stale_dep.out: a name is printed twice
+[DR_C02] [DELIBERATE_REFUSAL] [OK] rc=1 (0.103s)
+  Desc: Prior C02 (line breaks after `:` and `[`)
+  Msg:  FAIL: 11 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step1_inputs/clean02_wrapped_multiline.out: 45 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...) | DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+[DR_C04] [DELIBERATE_REFUSAL] [OK] rc=1 (0.092s)
+  Desc: Prior C04 (build log with mixed Lake `info:` prefixes)
+  Msg:  FAIL: 171 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step1_inputs/clean04_buildlog_mixed_prefixes.log: 179 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step1_inputs/clean04_buildlog_mixed_prefixes.log: no `#print axioms` entry found
+[DR_NC01] [DELIBERATE_REFUSAL] [OK] rc=1 (0.094s)
+  Desc: Prior NC01 (clean build log with warnings & other files)
+  Msg:  FAIL: 171 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc01_clean_buildlog_with_warnings_and_other_files.log: 180 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc01_clean_buildlog_with_warnings_and_other_files.log: no `#print axioms` entry found
+[DR_NC02] [DELIBERATE_REFUSAL] [OK] rc=1 (0.144s)
+  Desc: Prior NC02 (build log with space in path)
+  Msg:  FAIL: 171 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc02_clean_filepath_with_space.log: 175 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc02_clean_filepath_with_space.log: no `#print axioms` entry found
+[DR_NC04] [DELIBERATE_REFUSAL] [OK] rc=1 (0.098s)
+  Desc: Prior NC04 (direct `lean` `file:line:col: info:` prefix)
+  Msg:  FAIL: 171 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc04_direct_lean_info_prefix.log: 175 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc04_direct_lean_info_prefix.log: no `#print axioms` entry found
+[DR_NC06] [DELIBERATE_REFUSAL] [OK] rc=1 (0.093s)
+  Desc: Prior NC06 (build log with warning saying `does not depend`)
+  Msg:  FAIL: 171 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc06_clean_warning_prose_does_not_depend.log: 176 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step2_inputs/nc06_clean_warning_prose_does_not_depend.log: no `#print axioms` entry found
+[DR_W09] [DELIBERATE_REFUSAL] [OK] rc=1 (0.098s)
+  Desc: Prior W09 (stdout with compiler `warning:` lines)
+  Msg:  FAIL: 1 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step4_inputs/w09_lake_lean_with_normal_warnings.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2) | (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+[DR_W10] [DELIBERATE_REFUSAL] [OK] rc=1 (0.091s)
+  Desc: Prior W10 (stdout with wrapped `warning:` starting with `'`)
+  Msg:  FAIL: 1 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/out/raw/step4_inputs/w10_lake_lean_wrapped_warning_leading_quote.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2) | (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+==============================================================================================================
+EVIDENCE AUDIT:
+{
+  "direct_eq_lake": true,
+  "lake_eq_evidence_stdout": true,
+  "stdout_bytes": 17117,
+  "stdout_lines": 173,
+  "stdout_sha256_16": "ae78e4bbf770dfd6",
+  "stderr_bytes": 52927,
+  "stderr_lines": 358,
+  "stderr_sha256_16": "dc31dedd6a4fee38",
+  "stderr_jobs_total": 48,
+  "stderr_replayed_jobs": 31,
+  "stderr_ran_irarts_jobs": 17,
+  "stderr_building_jobs": 0,
+  "stderr_warning_lines": 109,
+  "stderr_other_file_axiom_infos": 174,
+  "stderr_other_tactic_infos": 1,
+  "stderr_mentions_of_Audit": [],
+  "stdout_foreign_lines": 0,
+  "recorded_lake_streams_txt": "lake_lean_audit_stdout.txt: 17117 bytes, 173 lines, SHA-256 ae78e4bbf770dfd6\nlake_lean_audit_stderr.txt: 52927 bytes, 358 lines, SHA-256 dc31dedd6a4fee38\nstandard error: 48 job lines of Lake (`[n/m] Replayed ...`, `[n/m] Ran ...`), 109 lines that start with `warning: `, 174 `#print axioms` messages of other files with Lake's prefix `info: `\nstandard output: 0 lines with a prefix or a job mark of Lake\ncheck_axioms.py on the standard output: rc=0 | PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom\nRESULT: in this run Lake wrote its own messages and those of the other files to the standard error; the standard output held the entries only",
+  "lake_streams_py_in_place_rc": 1,
+  "lake_streams_py_in_place_stderr_head": "    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/evidence/raw/lake_lean_audit_stdout.txt'"
+}
+==============================================================================================================
+Mismatches / Refusals on required clean probes: 2
+  REFUSAL/MISMATCH: CL01 (REQUIRED_CLEAN): expected rc=0, got rc=1 -- The real ledger `AXIOMS.txt` given directly as the output (`check_axioms.py AXIOMS.txt AXIOMS.txt`)
+  REFUSAL/MISMATCH: CL10 (REQUIRED_CLEAN): expected rc=0, got rc=1 -- Output as `build_local.py Niemeier.Audit` prints it when 1 imported module (`Niemeier.Bridge`) is stale (`plan: 2`, `=== Niemeier.Bridge` + its 10 `#print axioms` lines, `=== Niemeier.Audit` + 169 entries, `built 2/2`)

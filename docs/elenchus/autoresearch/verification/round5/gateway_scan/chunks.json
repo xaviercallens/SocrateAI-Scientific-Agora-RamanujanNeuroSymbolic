@@ -1,0 +1,231 @@
+{
+ "summary": {
+  "pieces": 19,
+  "pieces_passed": 19,
+  "characters_scanned": 98477,
+  "controls_rejected": 0,
+  "controls": 2,
+  "ok": false
+ },
+ "rows": [
+  {
+   "file": "H61.lean",
+   "piece": "1/2",
+   "chars": 5961,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "H61.lean",
+   "piece": "2/2",
+   "chars": 1955,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "LevelTwoTrace.lean",
+   "piece": "1/5",
+   "chars": 5937,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "LevelTwoTrace.lean",
+   "piece": "2/5",
+   "chars": 5961,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "LevelTwoTrace.lean",
+   "piece": "3/5",
+   "chars": 5991,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "LevelTwoTrace.lean",
+   "piece": "4/5",
+   "chars": 6000,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "LevelTwoTrace.lean",
+   "piece": "5/5",
+   "chars": 3783,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "H65.lean",
+   "piece": "1/4",
+   "chars": 5941,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "H65.lean",
+   "piece": "2/4",
+   "chars": 5977,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "H65.lean",
+   "piece": "3/4",
+   "chars": 5972,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "H65.lean",
+   "piece": "4/4",
+   "chars": 2672,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "RealZeroIntervals.lean",
+   "piece": "1/5",
+   "chars": 5940,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "RealZeroIntervals.lean",
+   "piece": "2/5",
+   "chars": 5950,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "RealZeroIntervals.lean",
+   "piece": "3/5",
+   "chars": 5955,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "RealZeroIntervals.lean",
+   "piece": "4/5",
+   "chars": 5986,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "RealZeroIntervals.lean",
+   "piece": "5/5",
+   "chars": 2371,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "H76.lean",
+   "piece": "1/3",
+   "chars": 5986,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "H76.lean",
+   "piece": "2/3",
+   "chars": 5986,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  },
+  {
+   "file": "H76.lean",
+   "piece": "3/3",
+   "chars": 4153,
+   "passed": true,
+   "signature_preserved": true,
+   "forbidden_tokens": [],
+   "semantic_drift_flags": [],
+   "physical_vacuity_flags": [],
+   "disallowed_axioms": []
+  }
+ ],
+ "controls": [
+  {
+   "file": "CONTROL sorry",
+   "error": "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+  },
+  {
+   "file": "CONTROL axiom",
+   "error": "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+mut_H65_1: 1 error(s); first at line 138 of the compiled copy, inside `alpha_identity` (changed declaration: `alpha_identity`): error: ring failed, ring expressions not equal
+mut_H65_2: 1 error(s); first at line 128 of the compiled copy, inside `alpha_identity` (changed declaration: `alpha_identity`): error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+mut_H65_3: 1 error(s); first at line 152 of the compiled copy, inside `beta_identity` (changed declaration: `beta_identity`): error: Tactic `rewrite` failed: Did not find an occurrence of the pattern

@@ -1,0 +1,119 @@
+=== 1. Direct execution of `python3 test_check_axioms.py` ===
+Command:   python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta3/after/dualscale/lean-niemeier/test_check_axioms.py
+Exit code: 0
+Wall time: 17.867s
+--- stderr (unittest runner output) ---
+....
+----------------------------------------------------------------------
+Ran 4 tests in 17.639s
+
+OK
+--- stdout (mutant catch summary, last lines) ---
+  altered copy `every custom axiom allowed except sorryAx`: caught by 4 case(s), first: custom axiom in an entry printed on several lines
+  altered copy `no check of the axioms at all`: caught by 6 case(s), first: sorryAx in an existing entry
+  altered copy `axioms checked for the audit file only`: caught by 2 case(s), first: build log, custom axiom in an entry of another file
+  altered copy `names with a prime not read`: caught by 4 case(s), first: primed name in the output and in the ledger
+  altered copy `anything accepted after an entry on its line`: caught by 2 case(s), first: custom axiom after the closing bracket
+  altered copy `any text accepted between the brackets`: caught by 3 case(s), first: empty list where the ledger says no axiom
+  altered copy `lines that start with a quote not looked at`: caught by 1 case(s), first: entry cut after the name
+  altered copy `words about axioms outside an entry not looked at`: caught by 2 case(s), first: name without quotes
+  altered copy `two entries on one line read as one long name`: caught by 1 case(s), first: two entries on one line, the first with a custom axiom, in both files
+  altered copy `the words about axioms looked for in lower case only`: caught by 1 case(s), first: the words about axioms in capitals, not at the start of a line
+  altered copy `unread lines of the ledger not reported`: caught by 1 case(s), first: unread line in the ledger
+  altered copy `the text sorryAx and Lean's warning not searched`: caught by 2 case(s), first: the text sorryAx outside any entry
+  altered copy `Lean's warning for sorry not searched`: caught by 1 case(s), first: Lean's warning for sorry in a build log
+  altered copy `an empty output accepted`: caught by 1 case(s), first: empty output
+  altered copy `an empty ledger accepted`: caught by 1 case(s), first: empty ledger
+  altered copy `a name printed twice accepted`: caught by 1 case(s), first: an entry printed twice
+  altered copy `a name listed twice accepted`: caught by 1 case(s), first: an entry listed twice in the ledger
+  altered copy `a missing entry accepted`: caught by 1 case(s), first: missing entry
+  altered copy `a new entry accepted`: caught by 2 case(s), first: new entry
+  altered copy `different axioms than in the ledger accepted`: caught by 2 case(s), first: no axiom in the output where the ledger lists three
+  altered copy `another order accepted`: caught by 1 case(s), first: two entries swapped
+  altered copy `always PASS`: caught by 31 case(s), first: sorryAx in an existing entry
+  controls: 38 cases (7 that must pass, 31 that must be rejected); 22 altered copies of the script
+====================================================================================================
+=== 2. Testing 10 NEW altered copies against all 38 control cases ===
+[NM01] [SURVIVED (UNCAUGHT!)] (0.761s) -- ledger comment stripping removed completely
+  Rule weakened: Removes `strip_comments(...)` so `#` and `===` lines in the ledger are parsed as ordinary lines
+  Diff:          `ledger = strip_comments(handle.read())`  -->  `ledger = handle.read()`
+  Clean run:     rc=0, first_line=PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+  Caught by (0): NONE -- all 38 control cases passed with expected needles!
+----------------------------------------------------------------------------------------------------
+[NM02] [SURVIVED (UNCAUGHT!)] (0.783s) -- only the first two axioms of each entry checked against STANDARD
+  Rule weakened: Ignores 3rd and later axioms (`entry.axioms[2:]`), allowing e.g. `[propext, Classical.choice, Quot.sound, myAxiom]`
+  Diff:          `extra = [a for a in entry.axioms if a not in STANDARD]`  -->  `extra = [a for a in entry.axioms[:2] if a not in STANDARD]`
+  Clean run:     rc=0, first_line=PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+  Caught by (0): NONE -- all 38 control cases passed with expected needles!
+----------------------------------------------------------------------------------------------------
+[NM03] [SURVIVED (UNCAUGHT!)] (0.892s) -- STANDARD check weakened from exact membership to prefix match
+  Rule weakened: Uses `a.startswith(tuple(STANDARD))` instead of `a in STANDARD`, allowing `Classical.choice2`, `propext_x`, `Quot.sound.bad`
+  Diff:          `extra = [a for a in entry.axioms if a not in STANDARD]`  -->  `extra = [a for a in entry.axioms if not a.startswith(tuple(STANDARD))]`
+  Clean run:     rc=0, first_line=PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+  Caught by (0): NONE -- all 38 control cases passed with expected needles!
+----------------------------------------------------------------------------------------------------
+[NM04] [SURVIVED (UNCAUGHT!)] (0.786s) -- `does not depend` and singular `depend on axiom` removed from MENTIONS_AXIOMS
+  Rule weakened: Weakens `MENTIONS_AXIOMS` to `r"depends\s+on\s+axioms:"` (requiring plural `axioms:` with colon, dropping `does not depend`)
+  Diff:          `MENTIONS_AXIOMS = re.compile(r"depends?\s+on\s+(?:any\s+)?axiom|does\s+not\s+depend", re.IGNORECASE)`  -->  `MENTIONS_AXIOMS = re.compile(r"depends\s+on\s+axioms:", re.IGNORECASE)`
+  Clean run:     rc=0, first_line=PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+  Caught by (0): NONE -- all 38 control cases passed with expected needles!
+----------------------------------------------------------------------------------------------------
+[NM05] [SURVIVED (UNCAUGHT!)] (0.771s) -- Lake/Lean prefix removed from LOOKS_LIKE_A_START
+  Rule weakened: Weakens `LOOKS_LIKE_A_START` to `r"^'"`, so prefixed build-log lines `info: file.lean:1:0: 'Name' dep` are ignored
+  Diff:          `LOOKS_LIKE_A_START = re.compile(r"^" + PREFIX.replace("?P<file>", "?:") + r"'", re.MULTILINE)`  -->  `LOOKS_LIKE_A_START = re.compile(r"^'", re.MULTILINE)`
+  Clean run:     rc=0, first_line=PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+  Caught by (0): NONE -- all 38 control cases passed with expected needles!
+----------------------------------------------------------------------------------------------------
+[NM06] [SURVIVED (UNCAUGHT!)] (0.832s) -- direct `lean` CLI `<file>:<line>:<col>: info: ` format removed from PREFIX
+  Rule weakened: Removes trailing `(?:info: )?` after `:<line>:<col>: `, breaking `<file>:<line>:<col>: info: 'Name' ...`
+  Diff:          `PREFIX = r"(?:(?:info: )?(?P<file>[^\s:']+\.lean):\d+:\d+: (?:info: )?)?"`  -->  `PREFIX = r"(?:(?:info: )?(?P<file>[^\s:']+\.lean):\d+:\d+: )?"`
+  Clean run:     rc=0, first_line=PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+  Caught by (0): NONE -- all 38 control cases passed with expected needles!
+----------------------------------------------------------------------------------------------------
+[NM07] [SURVIVED (UNCAUGHT!)] (0.879s) -- SORRY warning restricted to single quotes only
+  Rule weakened: Weakens `declaration uses\W{0,3}sorry` to `declaration uses 'sorry`, missing backticks `` `sorry` `` and other quotes
+  Diff:          `SORRY = re.compile(r"sorryAx|declaration uses\W{0,3}sorry")`  -->  `SORRY = re.compile(r"sorryAx|declaration uses 'sorry")`
+  Clean run:     rc=0, first_line=PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+  Caught by (0): NONE -- all 38 control cases passed with expected needles!
+----------------------------------------------------------------------------------------------------
+[NM08] [SURVIVED (UNCAUGHT!)] (0.767s) -- AUDIT_FILE directory prefix `Niemeier/` removed
+  Rule weakened: Weakens `AUDIT_FILE` from `"Niemeier/Audit.lean"` to `"Audit.lean"`, accepting any `OtherDir/Audit.lean` as the audit file
+  Diff:          `AUDIT_FILE = "Niemeier/Audit.lean"`  -->  `AUDIT_FILE = "Audit.lean"`
+  Clean run:     rc=0, first_line=PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+  Caught by (0): NONE -- all 38 control cases passed with expected needles!
+----------------------------------------------------------------------------------------------------
+[NM09] [SURVIVED (UNCAUGHT!)] (0.780s) -- order comparison restricted to the first two entries only
+  Rule weakened: Weakens `[n for n, _ in got] != [n for n, _ in want]` to check only `got[:2]` vs `want[:2]`, allowing any permutation of entries 3..169
+  Diff:          `if not failures and [n for n, _ in got] != [n for n, _ in want]:`  -->  `if not failures and [n for n, _ in got[:2]] != [n for n, _ in want[:2]]:`
+  Clean run:     rc=0, first_line=PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+  Caught by (0): NONE -- all 38 control cases passed with expected needles!
+----------------------------------------------------------------------------------------------------
+[NM10] [CAUGHT] (0.790s) -- CRLF `\r?` support removed from END_OF_LINE
+  Rule weakened: Removes `\r?` from `END_OF_LINE` (`r"[ \t]*$"`), testing whether the CRLF control catches it
+  Diff:          `END_OF_LINE = r"[ \t]*\r?$"`  -->  `END_OF_LINE = r"[ \t]*$"`
+  Clean run:     rc=0, first_line=PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+  Caught by (1): CRLF line ends in both files
+----------------------------------------------------------------------------------------------------
+=== 3. Needle specificity / false-reason audit across control cases ===
+Probe A (`two entries on one line, the first with a custom axiom, in both files` under `END_OF_LINE = r""`): holds=True
+  Output: exit code 1: FAIL: 3 problem(s)
+  /mnt/data/xdev-cache/tmp/tmpw_w7y8df/audit.out: 1 line(s) look like an entry and could not be read as one (line 175)
+  /mnt/data/xdev-cache/tmp/tmpw_w7y8df/AXIOMS.txt: 1 line(s) look like an entry and could not be read as one (line 175)
+  Some.a: non-standard axiom(s) myAxiom
+Probe B (`unread line in the ledger` when unread_ledger is ignored & argv[0] fails): holds=True
+  Output: exit code 1: FAIL: 1 problem(s)
+  /mnt/data/xdev-cache/tmp/tmp82sfh_sh/audit.out: 1 line(s) look like an entry and could not be read as one (line 1)
+Probe C (`Lean's warning for sorry in a build log` if `SORRY` includes closing quote `'`): holds=False
+  Output: exit code 1: FAIL: 1 problem(s)
+  /mnt/data/xdev-cache/tmp/tmp6ytkuxa8/audit.out: the text `declaration uses 'sorry'` occurs in the output
+====================================================================================================
+Summary: `test_check_axioms.py` rc=0; 9/10 new weakened mutants SURVIVED all 38 controls.
+  SURVIVED: NM01 (`ledger comment stripping removed completely`)
+  SURVIVED: NM02 (`only the first two axioms of each entry checked against STANDARD`)
+  SURVIVED: NM03 (`STANDARD check weakened from exact membership to prefix match`)
+  SURVIVED: NM04 (``does not depend` and singular `depend on axiom` removed from MENTIONS_AXIOMS`)
+  SURVIVED: NM05 (`Lake/Lean prefix removed from LOOKS_LIKE_A_START`)
+  SURVIVED: NM06 (`direct `lean` CLI `<file>:<line>:<col>: info: ` format removed from PREFIX`)
+  SURVIVED: NM07 (`SORRY warning restricted to single quotes only`)
+  SURVIVED: NM08 (`AUDIT_FILE directory prefix `Niemeier/` removed`)
+  SURVIVED: NM09 (`order comparison restricted to the first two entries only`)

@@ -1,0 +1,22 @@
+# Intuition mode: candidates for lattice physics, strings and the de Sitter window
+
+Written 2026-12-26 by an AI agent. No human review. Nothing here is a result.
+
+| File | Content |
+|---|---|
+| [REVIEW_NAGA_ENGINE.md](REVIEW_NAGA_ENGINE.md) | review of the genetic engine of Project NAMAGIRI and of its physics files; what was changed |
+| [CANDIDATES.md](CANDIDATES.md) | ten statements I01 to I10 taken from entries of the lost notebook, frozen before any run, **not tested** except where `ENGINE_RUN.md` says so |
+| [ENGINE_RUN.md](ENGINE_RUN.md), `engine_run.json` | generated: the first run of the new mode on lattice targets and controls |
+| `review_runs/` | the script and the output behind finding 1 of the review |
+
+Reproduce:
+
+```bash
+python3 tools/run_physics_intuition.py
+python3 -m unittest tests.test_physics_intuition
+```
+
+Rules that apply here: a candidate is a guess with a test, a control that must fail and a kill criterion; it becomes
+a hypothesis of the autoresearch loop only when it is copied unchanged into `../autoresearch/hypotheses/` and tested
+under `../autoresearch/program.md`; no claim of novelty; the other repositories named in the candidates were read,
+not written.

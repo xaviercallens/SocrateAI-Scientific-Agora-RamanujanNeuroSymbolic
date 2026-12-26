@@ -3,7 +3,7 @@ Project NAMAGIRI — Population Management & Genetic Operators (WS-7)
 Handles crossover and mutation of symbolic states for the Genetic RAMA engine.
 """
 import random
-from typing import List, Dict
+from typing import List, Dict, Optional
 import numpy as np
 
 # We import the base state from our rama_framework
@@ -14,19 +14,21 @@ from rama_framework import EtaQuotientState
 
 
 class PopulationManager:
-    def __init__(self, d_max: int = 12):
+    def __init__(self, d_max: int = 12, rng: Optional[random.Random] = None) -> None:
         self.d_max = d_max
+        # One generator for every random choice: pass random.Random(seed) to repeat a run.
+        self.rng = rng if rng is not None else random.Random()
 
     def generate_initial_population(self, pop_size: int = 50) -> List[EtaQuotientState]:
         """Generate a diverse initial population of eta-quotient states."""
         pop = []
         for _ in range(pop_size):
             # Start with random small exponents on a few dividers
-            num_factors = random.randint(1, 4)
+            num_factors = self.rng.randint(1, 4)
             exponents = {}
             for _ in range(num_factors):
-                d = random.randint(1, self.d_max)
-                r = random.choice([-24, -12, -4, -3, -2, -1, 1, 2, 3, 4, 12, 24])
+                d = self.rng.randint(1, self.d_max)
+                r = self.rng.choice([-24, -12, -4, -3, -2, -1, 1, 2, 3, 4, 12, 24])
                 exponents[d] = exponents.get(d, 0) + r
             
             # Clean up zero exponents
@@ -34,7 +36,7 @@ class PopulationManager:
             if not exponents:
                 exponents = {1: 1}
                 
-            q_shift = random.choice([-24, -12, -4, -2, 0, 2, 4, 12, 24])
+            q_shift = self.rng.choice([-24, -12, -4, -2, 0, 2, 4, 12, 24])
             pop.append(EtaQuotientState(q_shift_24=q_shift, exponents=exponents))
         return pop
 
@@ -50,19 +52,19 @@ class PopulationManager:
         for d in all_ds:
             if d in parent_a.exponents and d in parent_b.exponents:
                 # If both have it, randomly pick one or average
-                if random.random() < 0.5:
+                if self.rng.random() < 0.5:
                     child_exp[d] = parent_a.exponents[d]
                 else:
                     child_exp[d] = parent_b.exponents[d]
             elif d in parent_a.exponents:
-                if random.random() < 0.7:  # 70% chance to inherit trait
+                if self.rng.random() < 0.7:  # 70% chance to inherit trait
                     child_exp[d] = parent_a.exponents[d]
             else:
-                if random.random() < 0.7:
+                if self.rng.random() < 0.7:
                     child_exp[d] = parent_b.exponents[d]
                     
         # Mix q_shifts
-        if random.random() < 0.5:
+        if self.rng.random() < 0.5:
             child_shift = parent_a.q_shift_24
         else:
             child_shift = parent_b.q_shift_24
@@ -76,36 +78,36 @@ class PopulationManager:
         """Apply random micro-operators to a state, including weight-preserving (homological) mutations."""
         mutated = state.copy()
         
-        if random.random() < mutation_rate:
+        if self.rng.random() < mutation_rate:
             # Exponent edit (Standard)
-            d = random.randint(1, self.d_max)
-            delta = random.choice([-4, -2, -1, 1, 2, 4])
+            d = self.rng.randint(1, self.d_max)
+            delta = self.rng.choice([-4, -2, -1, 1, 2, 4])
             mutated.exponents[d] = mutated.exponents.get(d, 0) + delta
             if mutated.exponents[d] == 0:
                 del mutated.exponents[d]
 
-        if random.random() < mutation_rate:
+        if self.rng.random() < mutation_rate:
             # Weight-preserving mutation (Modular Homology)
             # Adds delta to one divider and subtracts from another to keep sum(r_d) constant.
-            d1 = random.randint(1, self.d_max)
-            d2 = random.randint(1, self.d_max)
+            d1 = self.rng.randint(1, self.d_max)
+            d2 = self.rng.randint(1, self.d_max)
             if d1 != d2:
-                delta = random.choice([1, 2, 3, 4, 12, 24])
+                delta = self.rng.choice([1, 2, 3, 4, 12, 24])
                 mutated.exponents[d1] = mutated.exponents.get(d1, 0) + delta
                 mutated.exponents[d2] = mutated.exponents.get(d2, 0) - delta
                 if mutated.exponents[d1] == 0: del mutated.exponents[d1]
                 if mutated.exponents[d2] == 0: del mutated.exponents[d2]
                 
-        if random.random() < mutation_rate:
+        if self.rng.random() < mutation_rate:
             # Modular shift edit
-            mutated.q_shift_24 += random.choice([-24, -1, 1, 24])
+            mutated.q_shift_24 += self.rng.choice([-24, -1, 1, 24])
             
-        if random.random() < mutation_rate:
+        if self.rng.random() < mutation_rate:
             # Cyclotomic jump
             if mutated.exponents:
-                d = random.choice(list(mutated.exponents.keys()))
+                d = self.rng.choice(list(mutated.exponents.keys()))
                 r = mutated.exponents[d]
-                m = random.choice([2, 3])
+                m = self.rng.choice([2, 3])
                 if d * m <= self.d_max:
                     del mutated.exponents[d]
                     mutated.exponents[d * m] = mutated.exponents.get(d * m, 0) + r

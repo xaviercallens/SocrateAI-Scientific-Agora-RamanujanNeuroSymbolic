@@ -1,0 +1,294 @@
+{
+ "id": "H87",
+ "status": "keep",
+ "status_note": "True on the certified computation (twelve points, a finite check). (a) |M - G - T'| <= 20000 t^4 at t = 1/10, ..., 1/20480. (b) (M - G - T')/t^4 = 8939.93, 9124.88, 9220.88, 9269.81, 9294.51, 9306.92 at t = 1/640, ..., 1/20480, all inside (8500, 9500); the last two points, 9294.51 and 9306.92, had never been computed before the statement was fixed (prediction written in H87.md: between 9270 and 9330). (c) with -921/2, the T of H86, the values are 24300, 39845, 70661, 132150, 255055, 500827: the bound 20000 of H86 is violated at each of the six points. So at these points the tail of the formula is consistent with a coefficient -873/2 for t^3 and not with -921/2.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "twelve certified points; two of them (t = 1/10240, 1/20480) were unseen when the statement and a numerical prediction were written, and at these the window of (b) is sensitive to an error of 0.05 in the coefficient; 3 controls false; the four points shared with H86 agree with the 128-bit arithmetic of round6_lib. The series for G is the same recurrence in both arithmetics: there is no second method for G. E = 3 is the generous reading; E = 2 (score 4, discard) is defensible",
+  "N": "not an obvious corollary; -873/2 is not explained",
+  "V": "not found in the searched snippets (same single query as H86); not a claim of novelty: the formula is Ramanujan's and its expansion may be in the Andrews-Berndt volumes, which were not opened",
+  "F": "a finite check of numerical inequalities; no general statement is made"
+ },
+ "statement": "Let G(t) = sum_{n >= 0} q^(n(n+1)/2) (-q; q)_n with q = e^(-t), M(t) = (2/(5 - sqrt 5))^(1/2) (pi/t)^(1/2) exp(pi^2/(60 t) + 11 t/60), and T'(t) = 1 - 3t + (57/2) t^2 - (873/2) t^3. For t_j = 1/(10 * 2^j): (a) |M - G - T'| <= 20000 t_j^4 for j = 0..11; (b) 8500 < (M - G - T')/t_j^4 < 9500 for j = 6..11; (c) with -921/2 in place of -873/2, |M - G - T| > 20000 t_j^4 for j = 6..11.",
+ "what_is_and_is_not_shown": "Shown: the three finite claims, with integer interval arithmetic at scale 2^-8192 written inside h87.py (exp by Taylor series and squaring, pi by Machin, integer square roots; all interval quantities positive, so each operation is monotone), enclosure widths below 1e-100. NOT shown: that the tail has an asymptotic expansion, or that its coefficient of t^3 is -873/2 (twelve points cannot prove a limit; they are consistent with it, and the values 9294.5, 9306.9 suggest a next coefficient near 9320, which is a guess); what -873/2 is; any relation with L-values. The claim of the filter run that the tail is sum L(-2k, chi_-8) t^k/k! predicts -921/2 = -2763/6 and is contradicted at these points by (c); whether some other character, scaling or normalisation fits was not examined. The ledger entry p021-02 itself gives only 1 - 3t + 57t^2/2 + O(t^3) and is not contradicted.",
+ "evidence": "Third launch of experiments/h87.py: ok = True, 12 cases, 75.4 s under the lock, exit code 0. True on the certified computation (twelve points, a finite check). (a) |M - G - T'| <= 20000 t^4 at t = 1/10, ..., 1/20480. (b) (M - G - T')/t^4 = 8939.93, 9124.88, 9220.88, 9269.81, 9294.51, 9306.92 at t = 1/640, ..., 1/20480, all inside (8500, 9500); the last two points, 9294.51 and 9306.92, had never been computed before the statement was fixed (prediction written in H87.md: between 9270 and 9330). (c) with -921/2, the T of H86, the values are 24300, 39845, 70661, 132150, 255055, 500827: the bound 20000 of H86 is violated at each of the six points. So at these points the tail of the formula is consistent with a coefficient -873/2 for t^3 and not with -921/2.",
+ "controls": "3 of 3 perturbed statements are false, as required. K1 (-436 in place of -873/2): (b) violated, e.g. 4174.51 at t = 1/10240 and -933.08 at 1/20480. K2 (-437): (b) violated, e.g. 14414.51 at 1/10240 and 19546.92 at 1/20480. K3 (11/60 replaced by 0 in M): (a) violated at 1/20 (-262436) and beyond.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "Two, both of the script; the statement was not changed. Launch 1 (15.7 s, exit code 1, no JSON line): the fixed-point precision was 2048 bits, too small for numbers of size 2^4860 obtained by squaring (relative error 2^-2048), so the enclosures were useless and the script stopped with an OverflowError while printing a width; precision raised to 8192 bits and the Taylor order to 1000. Launch 2 (75.9 s, exit code 1, no JSON line): NameError of a display helper defined after its first use. Launch 3 is the recorded one. No value of (b) at j = 10, 11 was printed by launches 1 and 2.",
+ "run": {
+  "cases": 12,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H87",
+  "ok": true,
+  "range": "t = 1/(10 * 2^j), j = 0..11",
+  "seconds": 75.4
+ },
+ "run_detail": {
+  "(M - G - T')/t^4 with -873/2, enclosures (display of exact rational ends)": {
+   "1/10": [
+    2791.987902870301,
+    2791.987902870301
+   ],
+   "1/10240": [
+    9294.51150685462,
+    9294.51150685462
+   ],
+   "1/1280": [
+    9124.88059825394,
+    9124.88059825394
+   ],
+   "1/160": [
+    7992.288259043116,
+    7992.288259043116
+   ],
+   "1/20": [
+    4210.467711256993,
+    4210.467711256993
+   ],
+   "1/20480": [
+    9306.92298357076,
+    9306.92298357076
+   ],
+   "1/2560": [
+    9220.881069571638,
+    9220.881069571638
+   ],
+   "1/320": [
+    8595.599321869066,
+    8595.599321869066
+   ],
+   "1/40": [
+    5718.869760767467,
+    5718.869760767467
+   ],
+   "1/5120": [
+    9269.809242240432,
+    9269.809242240432
+   ],
+   "1/640": [
+    8939.931067178775,
+    8939.931067178775
+   ],
+   "1/80": [
+    7034.847491851905,
+    7034.847491851905
+   ]
+  },
+  "(M - G - T)/t^4 with -921/2 (the T of H86)": {
+   "1/10": [
+    3031.987902870301,
+    3031.987902870301
+   ],
+   "1/10240": [
+    255054.51150685461,
+    255054.51150685461
+   ],
+   "1/1280": [
+    39844.88059825394,
+    39844.88059825394
+   ],
+   "1/160": [
+    11832.288259043116,
+    11832.288259043116
+   ],
+   "1/20": [
+    4690.467711256993,
+    4690.467711256993
+   ],
+   "1/20480": [
+    500826.9229835708,
+    500826.9229835708
+   ],
+   "1/2560": [
+    70660.88106957164,
+    70660.88106957164
+   ],
+   "1/320": [
+    16275.599321869066,
+    16275.599321869066
+   ],
+   "1/40": [
+    6678.869760767467,
+    6678.869760767467
+   ],
+   "1/5120": [
+    132149.80924224044,
+    132149.80924224044
+   ],
+   "1/640": [
+    24299.931067178775,
+    24299.931067178775
+   ],
+   "1/80": [
+    8954.847491851904,
+    8954.847491851904
+   ]
+  },
+  "(a) failing j": [],
+  "(a) holds at j = 0..11": true,
+  "(b) 8500 < value < 9500 at j = 6..11": true,
+  "(b) failing j": [],
+  "(b) the two points never explored before the statement was fixed (j = 10, 11)": {
+   "1/10240": [
+    9294.51150685462,
+    9294.51150685462
+   ],
+   "1/20480": [
+    9306.92298357076,
+    9306.92298357076
+   ]
+  },
+  "(c) bound of H86 certified violated at j = 6..11": true,
+  "(c) failing j": [],
+  "G: number of terms": {
+   "1/10": 76,
+   "1/10240": 14195,
+   "1/1280": 1774,
+   "1/160": 354,
+   "1/20": 108,
+   "1/20480": 28391,
+   "1/2560": 3548,
+   "1/320": 558,
+   "1/40": 157,
+   "1/5120": 7097,
+   "1/640": 919,
+   "1/80": 233
+  },
+  "control K1 values": {
+   "1/10240": [
+    4174.51150685462,
+    4174.51150685462
+   ],
+   "1/1280": [
+    8484.88059825394,
+    8484.88059825394
+   ],
+   "1/20480": [
+    -933.07701642924,
+    -933.07701642924
+   ],
+   "1/2560": [
+    7940.881069571639,
+    7940.881069571639
+   ],
+   "1/5120": [
+    6709.809242240431,
+    6709.809242240431
+   ],
+   "1/640": [
+    8619.931067178775,
+    8619.931067178775
+   ]
+  },
+  "control K2 values": {
+   "1/10240": [
+    14414.51150685462,
+    14414.51150685462
+   ],
+   "1/1280": [
+    9764.88059825394,
+    9764.88059825394
+   ],
+   "1/20480": [
+    19546.92298357076,
+    19546.92298357076
+   ],
+   "1/2560": [
+    10500.881069571638,
+    10500.881069571638
+   ],
+   "1/5120": [
+    11829.809242240432,
+    11829.809242240432
+   ],
+   "1/640": [
+    9259.931067178775,
+    9259.931067178775
+   ]
+  },
+  "control K3 values (j = 0..3)": {
+   "1/10": [
+    -1778.268790354886,
+    -1778.268790354886
+   ],
+   "1/20": [
+    -262436.2785165588,
+    -262436.2785165588
+   ],
+   "1/40": [
+    -80776625.28435616,
+    -80776625.28435616
+   ],
+   "1/80": [
+    -657607368341.6204,
+    -657607368341.6204
+   ]
+  },
+  "controls_hold(should be false)": {
+   "K1: (b) with -873/2 replaced by -436": false,
+   "K2: (b) with -873/2 replaced by -437": false,
+   "K3: (a) with 11/60 replaced by 0 in M": false
+  },
+  "cross-check with results/H86.json": {
+   "1/10": {
+    "H86": 3031.987902870301,
+    "agree to the printed precision": true,
+    "here": 3031.987902870301
+   },
+   "1/20": {
+    "H86": 4690.467711256993,
+    "agree to the printed precision": true,
+    "here": 4690.467711256993
+   },
+   "1/40": {
+    "H86": 6678.869760767467,
+    "agree to the printed precision": true,
+    "here": 6678.869760767467
+   },
+   "1/80": {
+    "H86": 8954.847491851906,
+    "agree to the printed precision": true,
+    "here": 8954.847491851904
+   }
+  },
+  "cross-check: pi and exp(7/2) agree with round6_lib": [
+   true,
+   true
+  ],
+  "cross-checks ok": true,
+  "enclosure widths": {
+   "1/10": 2.221221009620063e-120,
+   "1/10240": 0.0,
+   "1/1280": 1.4537395564656499e-196,
+   "1/160": 7.561576469058444e-113,
+   "1/20": 2.2247731151413873e-116,
+   "1/20480": 0.0,
+   "1/2560": 0.0,
+   "1/320": 1.685817186923182e-111,
+   "1/40": 3.5073673292992646e-115,
+   "1/5120": 0.0,
+   "1/640": 2.0053993165980866e-110,
+   "1/80": 1.5659862643040264e-114
+  },
+  "non-vacuity ok (all widths < 1e-6)": true,
+  "statements_tried": 6
+ },
+ "exploration_not_evidence": "The decimal exploration quoted in H86 (400 digits, no error control) for t = 1/80 .. 1/5120 was seen before this statement was fixed; the certified values agree with it to the digits printed (e.g. 24299.93, 39844.88, 70660.88, 132149.81 with -921/2).",
+ "statements_tried": 6,
+ "novelty_search": "Same single web query as H86 (2026-12-26, mathematics only, titles and snippets): nothing on the coefficients of this tail was seen. Not a claim of novelty.",
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h87.py",
+  "experiments/round6_lib.py (cross-check only)",
+  "experiments/round5_lib.py"
+ ],
+ "round": 7,
+ "date": "2026-12-26"
+}

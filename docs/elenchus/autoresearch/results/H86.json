@@ -1,0 +1,435 @@
+{
+ "id": "H86",
+ "status": "discard",
+ "status_note": "True as written: at t = 1/10, 1/20, 1/40, 1/80 the certified values of (M - G - T)/t^4 are 3031.99, 4690.47, 6678.87, 8954.85, all below 20000. But the statement is too weak to test its title: the bound also holds with 57/2 replaced by 28 at these four points (the control named in H86.md does not fail), and at t = 1/10 it holds with T replaced by 0. Outside the statement, the certified values at t = 1/160 and 1/320 are 11832.29 and [16273.4, 16276.7]: they grow instead of settling near 10447, and a decimal exploration (not evidence) gives a coefficient of t^3 near -436.5 = -873/2, not -921/2. So the reason given under 'Why plausible' (tail = sum L(-2k, chi_-8) t^k/k!) is contradicted at k = 3 by the exploration; H87 states this as a testable claim.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 1,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "four certified points with enclosures of width < 1e-20; two of the three named controls are false and the third only after two points were added; no independent second method for G",
+  "N": "0 by the rubric: a control statement also passes (57/2 -> 28 on the four points), and at t = 1/10 the bound holds without T",
+  "V": "not found in the searched snippets; not a claim of novelty",
+  "F": "a finite check of four numerical inequalities; no general statement"
+ },
+ "statement": "Let G(t) = sum_{n >= 0} q^(n(n+1)/2) (-q; q)_n with q = e^(-t), M(t) = (2/(5 - sqrt 5))^(1/2) (pi/t)^(1/2) exp(pi^2/(60 t) + 11 t/60) and T(t) = 1 - 3t + (57/2) t^2 - (921/2) t^3. Then |M(t) - G(t) - T(t)| <= 20000 t^4 for t = 1/10, 1/20, 1/40 and 1/80.",
+ "what_is_and_is_not_shown": "Certified with integer-endpoint interval arithmetic (scale 2^-128, outward rounding): G by the recurrence w_n = w_{n-1} q^n (1 + q^n) with the tail bound sum_{n>N} w_n <= w_N once q^(N+1) <= 1/4 (39, 58, 88, 139 terms); M with pi by Machin, square roots by integer square roots, exp by round6_lib. The reading of M was compared with the ledger string of p021-02 quoted in docs/elenchus/intuition/CANDIDATES.md (I10): 1/sqrt((5 - sqrt 5)/2) sqrt(pi/t) e^(pi^2/(60t) + 11t/60), the same. NOT shown: that the coefficient of t^3 is -921/2 (four points with a bound of 20000 t^4 cannot show it, and the exploration says it is not); anything about the asymptotic expansion as t -> 0; anything about L-values.",
+ "evidence": "Second launch of experiments/h86.py: ok = True, 4 cases, 0.1 s, exit code 0. Enclosures of (M - G - T)/t^4: 1/10: 3031.9879; 1/20: 4690.4677; 1/40: 6678.8698; 1/80: 8954.8475 (widths below 3e-21). Outside the statement: 1/160: 11832.2883; 1/320: [16273.40, 16276.72].",
+ "controls": "3 of 3 counted controls are false, as required: C1 (-921/2 -> 0) violated at t = 1/80 (-27885.15); C3 (11/60 -> 0 in M) violated at 1/20, 1/40, 1/80 (-261956, -8.1e7, -6.6e11); C2 (57/2 -> 28) violated at 1/160 (24632.29) and 1/320 (>= 67473.4). C2 exactly as named in H86.md, on the four points only, is NOT false (values 3081.99, 4890.47, 7478.87, 12154.85): the named control is unusable, because t^2/2 <= 3200 t^4 at these points; the counted control adds the points 1/160 and 1/320, a choice written in the script before the first launch.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "One. The first launch exited with code 1: the non-vacuity check required 'without T the bound is violated at every point', which is false at t = 1/10 (|M - G| = 8277 t^4). The check was changed to 'at one point at least' and the idle point is reported. Statement, bound, points and controls unchanged; all numbers of the two launches are identical.",
+ "run": {
+  "cases": 4,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H86",
+  "ok": true,
+  "range": "t = 1/10, 1/20, 1/40, 1/80",
+  "seconds": 0.1
+ },
+ "run_detail": {
+  "(M - G - T)/t^4, enclosures at the four points": {
+   "1/10": [
+    3031.987902870301,
+    3031.987902870301
+   ],
+   "1/20": [
+    4690.467711256993,
+    4690.467711256993
+   ],
+   "1/40": [
+    6678.869760767467,
+    6678.869760767467
+   ],
+   "1/80": [
+    8954.847491851906,
+    8954.847491851906
+   ]
+  },
+  "(M - G)/t^4 without T (display)": {
+   "1/10": [
+    8276.987902870302,
+    8276.987902870302
+   ],
+   "1/20": [
+    142880.467711257,
+    142880.467711257
+   ],
+   "1/40": [
+    2401858.8697607676,
+    2401858.8697607676
+   ],
+   "1/80": [
+    39578514.84749185,
+    39578514.84749185
+   ]
+  },
+  "G(t) enclosures (display)": {
+   "1/10": [
+    24.330185146261705,
+    24.330185146261705
+   ],
+   "1/20": [
+    181.7461409108091,
+    181.7461409108091
+   ],
+   "1/40": [
+    6899.710504726038,
+    6899.710504726038
+   ],
+   "1/80": [
+    7013789.924627113,
+    7013789.924627113
+   ]
+  },
+  "G: terms used and tail bound": {
+   "1/10": [
+    39,
+    2.9178644164970524e-31
+   ],
+   "1/160": [
+    229,
+    7.177182679487589e-31
+   ],
+   "1/20": [
+    58,
+    2.400955175528749e-31
+   ],
+   "1/320": [
+    443,
+    5.877471754111438e-39
+   ],
+   "1/40": [
+    88,
+    5.874225068101825e-31
+   ],
+   "1/80": [
+    139,
+    5.963608365494566e-31
+   ]
+  },
+  "M(t) enclosures (display)": {
+   "1/10": [
+    25.157883936548735,
+    25.157883936548735
+   ],
+   "1/20": [
+    182.63914383400447,
+    182.63914383400447
+   ],
+   "1/40": [
+    6900.648730847039,
+    6900.648730847039
+   ],
+   "1/80": [
+    7013790.890899448,
+    7013790.890899448
+   ]
+  },
+  "bound 20000 holds at every point": true,
+  "control C1 values (M - G - T')/t^4": {
+   "1/10": [
+    -1573.0120971296992,
+    -1573.0120971296992
+   ],
+   "1/20": [
+    -4519.532288743007,
+    -4519.532288743007
+   ],
+   "1/40": [
+    -11741.130239232534,
+    -11741.130239232534
+   ],
+   "1/80": [
+    -27885.152508148094,
+    -27885.152508148094
+   ]
+  },
+  "control C2 as named in H86.md (four points only) is false": false,
+  "control C2 values (six points)": {
+   "1/10": [
+    3081.987902870301,
+    3081.987902870301
+   ],
+   "1/160": [
+    24632.288259043115,
+    24632.288259043115
+   ],
+   "1/20": [
+    4890.467711256993,
+    4890.467711256993
+   ],
+   "1/320": [
+    67473.4040359445,
+    67476.71387050972
+   ],
+   "1/40": [
+    7478.869760767467,
+    7478.869760767467
+   ],
+   "1/80": [
+    12154.847491851906,
+    12154.847491851906
+   ]
+  },
+  "control C3 values": {
+   "1/10": [
+    -1538.2687903548858,
+    -1538.2687903548858
+   ],
+   "1/20": [
+    -261956.2785165588,
+    -261956.2785165588
+   ],
+   "1/40": [
+    -80775665.28435616,
+    -80775665.28435616
+   ],
+   "1/80": [
+    -657607366421.6204,
+    -657607366421.6204
+   ]
+  },
+  "controls_hold(should be false)": {
+   "C1: -921/2 replaced by 0 (four points)": false,
+   "C2: 57/2 replaced by 28, six points 1/10 .. 1/320 (the four points alone are reported apart)": false,
+   "C3: 11/60 replaced by 0 in M (four points)": false
+  },
+  "non-vacuity ok": true,
+  "non-vacuity: enclosure widths of (M - G - T)/t^4": {
+   "1/10": 2.917927481768974e-27,
+   "1/20": 3.84384635570582e-26,
+   "1/40": 1.5541468104424971e-24,
+   "1/80": 2.985382861949673e-21
+  },
+  "non-vacuity: points where the bound holds even with T replaced by 0 (the statement says nothing about T there)": [
+   "1/10"
+  ],
+  "non-vacuity: points where the bound is violated without T (T matters there)": [
+   "1/20",
+   "1/40",
+   "1/80"
+  ],
+  "outside the statement, for information: (M - G - T)/t^4 at 1/160 and 1/320": {
+   "1/160": [
+    11832.288259043116,
+    11832.288259043116
+   ],
+   "1/320": [
+    16273.40403594451,
+    16276.713870509715
+   ]
+  },
+  "outside the statement: bound 20000 holds at 1/160, 1/320": [
+   true,
+   true
+  ],
+  "points where the bound is certified violated": [],
+  "points where the enclosure does not decide": [],
+  "predicted next coefficient 250737/24 (display)": 10447.375,
+  "statements_tried": 5,
+  "truncation recheck (twice the terms) overlaps": true
+ },
+ "first_run": {
+  "cases": 4,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "detail": {
+   "(M - G - T)/t^4, enclosures at the four points": {
+    "1/10": [
+     3031.987902870301,
+     3031.987902870301
+    ],
+    "1/20": [
+     4690.467711256993,
+     4690.467711256993
+    ],
+    "1/40": [
+     6678.869760767467,
+     6678.869760767467
+    ],
+    "1/80": [
+     8954.847491851906,
+     8954.847491851906
+    ]
+   },
+   "G(t) enclosures (display)": {
+    "1/10": [
+     24.330185146261705,
+     24.330185146261705
+    ],
+    "1/20": [
+     181.7461409108091,
+     181.7461409108091
+    ],
+    "1/40": [
+     6899.710504726038,
+     6899.710504726038
+    ],
+    "1/80": [
+     7013789.924627113,
+     7013789.924627113
+    ]
+   },
+   "G: terms used and tail bound": {
+    "1/10": [
+     39,
+     2.9178644164970524e-31
+    ],
+    "1/160": [
+     229,
+     7.177182679487589e-31
+    ],
+    "1/20": [
+     58,
+     2.400955175528749e-31
+    ],
+    "1/320": [
+     443,
+     5.877471754111438e-39
+    ],
+    "1/40": [
+     88,
+     5.874225068101825e-31
+    ],
+    "1/80": [
+     139,
+     5.963608365494566e-31
+    ]
+   },
+   "M(t) enclosures (display)": {
+    "1/10": [
+     25.157883936548735,
+     25.157883936548735
+    ],
+    "1/20": [
+     182.63914383400447,
+     182.63914383400447
+    ],
+    "1/40": [
+     6900.648730847039,
+     6900.648730847039
+    ],
+    "1/80": [
+     7013790.890899448,
+     7013790.890899448
+    ]
+   },
+   "bound 20000 holds at every point": true,
+   "control C1 values (M - G - T')/t^4": {
+    "1/10": [
+     -1573.0120971296992,
+     -1573.0120971296992
+    ],
+    "1/20": [
+     -4519.532288743007,
+     -4519.532288743007
+    ],
+    "1/40": [
+     -11741.130239232534,
+     -11741.130239232534
+    ],
+    "1/80": [
+     -27885.152508148094,
+     -27885.152508148094
+    ]
+   },
+   "control C2 as named in H86.md (four points only) is false": false,
+   "control C2 values (six points)": {
+    "1/10": [
+     3081.987902870301,
+     3081.987902870301
+    ],
+    "1/160": [
+     24632.288259043115,
+     24632.288259043115
+    ],
+    "1/20": [
+     4890.467711256993,
+     4890.467711256993
+    ],
+    "1/320": [
+     67473.4040359445,
+     67476.71387050972
+    ],
+    "1/40": [
+     7478.869760767467,
+     7478.869760767467
+    ],
+    "1/80": [
+     12154.847491851906,
+     12154.847491851906
+    ]
+   },
+   "control C3 values": {
+    "1/10": [
+     -1538.2687903548858,
+     -1538.2687903548858
+    ],
+    "1/20": [
+     -261956.2785165588,
+     -261956.2785165588
+    ],
+    "1/40": [
+     -80775665.28435616,
+     -80775665.28435616
+    ],
+    "1/80": [
+     -657607366421.6204,
+     -657607366421.6204
+    ]
+   },
+   "controls_hold(should be false)": {
+    "C1: -921/2 replaced by 0 (four points)": false,
+    "C2: 57/2 replaced by 28, six points 1/10 .. 1/320 (the four points alone are reported apart)": false,
+    "C3: 11/60 replaced by 0 in M (four points)": false
+   },
+   "non-vacuity ok": false,
+   "non-vacuity: enclosure widths of (M - G - T)/t^4": {
+    "1/10": 2.917927481768974e-27,
+    "1/20": 3.84384635570582e-26,
+    "1/40": 1.5541468104424971e-24,
+    "1/80": 2.985382861949673e-21
+   },
+   "non-vacuity: without T the bound is violated at every point": false,
+   "outside the statement, for information: (M - G - T)/t^4 at 1/160 and 1/320": {
+    "1/160": [
+     11832.288259043116,
+     11832.288259043116
+    ],
+    "1/320": [
+     16273.40403594451,
+     16276.713870509715
+    ]
+   },
+   "outside the statement: bound 20000 holds at 1/160, 1/320": [
+    true,
+    true
+   ],
+   "points where the bound is certified violated": [],
+   "points where the enclosure does not decide": [],
+   "predicted next coefficient 250737/24 (display)": 10447.375,
+   "statements_tried": 5,
+   "truncation recheck (twice the terms) overlaps": true
+  },
+  "id": "H86",
+  "ok": true,
+  "range": "t = 1/10, 1/20, 1/40, 1/80",
+  "seconds": 0.0
+ },
+ "exploration_not_evidence": "Decimal arithmetic at 400 digits, no error control (scratch script, not in the repository): (M - G - 1 + 3t - 57t^2/2)/t^3 = -348.56, -386.55, -409.64, -422.53, -429.37, -432.90, -434.69 at t = 1/80, 1/160, ..., 1/5120; two Richardson steps give -436.4995. (M - G - T)/t^4 = 24300, 39845, 70661, 132150 at t = 1/640 .. 1/5120, i.e. above 20000. This suggests a coefficient -873/2 for t^3 (3! c_3 = -2619, not L(-6, chi_-8) = -2763). It is the reason for H87.",
+ "statements_tried": 5,
+ "novelty_search": "Web search of 2026-12-26, one mathematics-only query: 'Ramanujan lost notebook asymptotic formula sum q^(n(n+1)/2) (-q;q)_n as q -> 1, exp(pi^2/(60t)), expansion 1 - 3t + 57t^2/2'. Read as titles and snippets only. Found: 'Asymptotic transformations of q-series' (Canad. J. Math., title only, not read), Folsom-Males-Rolen-Storzer on sigma(q) = sum q^(n(n+1)/2)/(-q;q)_n (a different series), nothing stating the coefficients of this tail. The Andrews-Berndt volumes were not opened. 'Not found in snippets' is not a claim of novelty; the formula itself is Ramanujan's.",
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h86.py",
+  "experiments/round7_lib.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 7,
+ "date": "2026-12-26"
+}

@@ -1,0 +1,218 @@
+{
+ "id": "H83",
+ "status": "keep",
+ "status_note": "True on the certified computation. (a) Exactly one zero in the closed disk, by three counts that agree: Rouche against the linear part of a Taylor model of degree 8 (margin 0.1123, two Euler-Maclaurin parameter sets) and the argument principle on 24 arcs (winding number 1). The zero lies within 1e-18 of 3314864430569251953850797934043e-30 + 8953504442999017374108242782118e-30 i (i.e. 3.314864430569251953... + 8.953504442999017374... i); every point of the disk has real part >= 3.3049 > 3.3. (b) The 2000 coefficients agree.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "a certified count on the whole disk by two different methods (Rouche on one Taylor model; argument principle on 24 arcs with other parameters and centres), two Euler-Maclaurin parameter sets, cross-checks of the four functions, 3 controls false with certified count 0 on the two control disks, (b) on 2000 coefficients with two independent computations",
+  "N": "expected from the first-order displacement at s_1 = 3 + 2 pi i/ln 2; not a corollary of a known identity, but explained by an obvious structure (two Eisenstein-type terms)",
+  "V": "not found in the searched snippets; not a claim of novelty",
+  "F": "a precise statement, but a Lean proof needs certified complex enclosures of zeta and L(., chi_-4) by Euler-Maclaurin (the repository did this once for a zero of the zeta function of A1^24): weeks"
+ },
+ "statement": "Let F(s) = -16 (1 - 2^(3-s)) L(s, chi_-4) zeta(s-2) + 4 (1 - 2^(1-s)) zeta(s) L(s-2, chi_-4). Then (a) F has exactly one zero in the closed disk of centre 3.3149 + 8.9535 i and radius 1/100, and every point of that disk has real part greater than 3.3; (b) for every n with 1 <= n <= 2000, the coefficient of q^n in (sum over integers m of (-1)^m q^(m^2))^6 equals -16 sum_{d | n} chi_-4(n/d) d^2 + 4 sum_{d | n} chi_-4(d) d^2 + 128 [2 | n] sum_{d | n/2} chi_-4(n/(2d)) d^2 - 8 [2 | n] sum_{d | n/2} chi_-4(d) d^2, the n-th Dirichlet coefficient of F.",
+ "what_is_and_is_not_shown": "Shown with integer-endpoint complex interval arithmetic: the count of zeros of F in the closed disk is 1, no zero on its circle, and the zero is enclosed to 1e-18. The four functions are the series S(s; q, b) = sum (q x + b)^-s summed by Euler-Maclaurin at Re s >= 1.29, where they converge. Analytic inputs not proved here: Euler-Maclaurin with Lehmer's bound |B~_2M| <= |B_2M| for complex s, Rouche's theorem, the argument principle, the Taylor remainders of exp. (b) is a finite exact check, n <= 2000. NOT shown: that F is the analytic function attached to the alternating sum over Z^6 beyond these 2000 Dirichlet coefficients (the identity of all coefficients is Jacobi's theorem, taken as known, not proved here); any other zero of F; anything about the real part of zeros in general; a Lean proof. The interval code (round7_lib) is new and has been read by nobody else.",
+ "evidence": "One launch of experiments/h83.py: ok = True, 2076 cases, 65.3 s, exit code 0. True on the certified computation. (a) Exactly one zero in the closed disk, by three counts that agree: Rouche against the linear part of a Taylor model of degree 8 (margin 0.1123, two Euler-Maclaurin parameter sets) and the argument principle on 24 arcs (winding number 1). The zero lies within 1e-18 of 3314864430569251953850797934043e-30 + 8953504442999017374108242782118e-30 i (i.e. 3.314864430569251953... + 8.953504442999017374... i); every point of the disk has real part >= 3.3049 > 3.3. (b) The 2000 coefficients agree. At the centre: F = -0.000404 + 0.000045 i, F' = -11.3304 - 0.1527 i; the terms |f_k| r^k of the model are 4.06e-4, 0.1133, 5.84e-4, 2.2e-6, ... and the error bound 6.3e-19.",
+ "controls": "3 of 3 perturbed statements are false, as required. K1, disk of centre 3.3149 + 8.5 i: certified count 0 by both methods (|F| >= 4.93 on it), so 'exactly one zero' is false there, and the counting function is seen to return 0 as well as 1. K2, 2^(1-s) replaced by 2^(2-s): certified count 0 on the disk of the statement (|F~| >= 0.995). K3, 128 replaced by 127: the formula fails at n = 2 and at all 1000 even n.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "none after the first launch of h83.py. Before it, while probing the timing of one Taylor model (scratch script, no output used), the Euler-Maclaurin terms of round7_lib.prog_tm were rescaled (the factor (q/n)^(2k-1) is now carried inside the product) because the first version formed numbers below the resolution 2^-128 and gave enclosures of width 1e-19 instead of 1e-34; correct but loose. H84, H85, H86 do not call prog_tm; they were launched again afterwards and print the same lines.",
+ "run": {
+  "cases": 2076,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H83",
+  "ok": true,
+  "range": "(a) closed disk |s - (3.3149 + 8.9535 i)| <= 1/100; (b) 1 <= n <= 2000",
+  "seconds": 65.3
+ },
+ "run_detail": {
+  "(a) certified enclosure of the zero": {
+   "centre": [
+    "31151337798125626977623945128862624451242/9397469625258882467236163987370953966361",
+    "75247607364472799019251677355790022100541/8404263140039082601459789165085299270558"
+   ],
+   "centre (decimal display)": [
+    3.314864430569252,
+    8.953504442999018
+   ],
+   "centre, 30 digits (display)": [
+    "3314864430569251953850797934043e-30",
+    "8953504442999017374108242782118e-30"
+   ],
+   "inside the disk of the statement": true,
+   "radius": "1e-18"
+  },
+  "(a) certified: exactly one zero in the closed disk": true,
+  "(a) count by Rouche, parameters N = 30/20, M = 10 [count, margin]": [
+   1,
+   0.11232216077539942
+  ],
+  "(a) count by Rouche, parameters N = 44/28, M = 12 [count, margin]": [
+   1,
+   0.11232216077539942
+  ],
+  "(a) count by the argument principle, 24 arcs [winding number, smallest 2|w|/(3R) (needs >= 1), smallest |w_j|]": [
+   1,
+   5.016690962786019,
+   0.11217304289548301
+  ],
+  "(a) every point of the disk has real part > 3.3 (exact)": true,
+  "(a) first Newton point (display)": [
+   3.3148644299240178,
+   8.95350444314568
+  ],
+  "(a) model at the centre: f_0 (display)": [
+   [
+    -0.00040370107267036356,
+    -0.00040370107267036356
+   ],
+   [
+    4.490955523271415e-05,
+    4.490955523271415e-05
+   ]
+  ],
+  "(a) model at the centre: f_1 = F'(c0) (display)": [
+   [
+    -11.330378589673952,
+    -11.330378589673952
+   ],
+   [
+    -0.1527398326922088,
+    -0.1527398326922088
+   ]
+  ],
+  "(a) model at the centre: |f_k| r^k for k = 0..8 and err (display)": [
+   [
+    0.0004061913640470491,
+    0.11331408052039814,
+    0.0005835213012499777,
+    2.2001588481089085e-06,
+    6.901374602983216e-09,
+    1.9427607372950615e-11,
+    5.124465440568635e-14,
+    1.283703350764381e-16,
+    3.0405505111256164e-19
+   ],
+   6.328692421974399e-19
+  ],
+  "(b) coefficients equal for 1 <= n <= 2000": true,
+  "(b) equals (-1)^n r_6(n), r_6 by Kronecker multiplication": true,
+  "(b) equals the Dirichlet coefficients of F by Dirichlet convolution of the factors": true,
+  "(b) first coefficients of the six-fold product": [
+   1,
+   -12,
+   60,
+   -160,
+   252,
+   -312,
+   544,
+   -960
+  ],
+  "(b) first disagreements": [],
+  "(b) r_6(n) = 16 A1(n) - 4 A2(n) for n <= 2000 (Jacobi)": true,
+  "control K1: Rouche [count, margin]; argument principle [winding, ratio, smallest |w_j|]": [
+   [
+    0,
+    4.933766056631205
+   ],
+   [
+    0,
+    227.18188489651348,
+    4.935452941666803
+   ]
+  ],
+  "control K1: f_0 at 3.3149 + 8.5 i (display)": [
+   [
+    -1.226900603313957,
+    -1.226900603313957
+   ],
+   [
+    4.893686669121112,
+    4.893686669121112
+   ]
+  ],
+  "control K2: Rouche [count, margin]; argument principle [winding, ratio, smallest |w_j|]": [
+   [
+    0,
+    0.9951839316197141
+   ],
+   [
+    0,
+    49.05892460073351,
+    0.9962577412650068
+   ]
+  ],
+  "control K2: f_0 of the modified function at the centre (display)": [
+   [
+    -1.086837862452643,
+    -1.086837862452643
+   ],
+   [
+    0.15851941064178723,
+    0.15851941064178723
+   ]
+  ],
+  "control K3: first n where the formula with 127 disagrees, and how many n <= 2000 disagree": [
+   [
+    2,
+    4,
+    6
+   ],
+   1000
+  ],
+  "controls_hold(should be false)": {
+   "K1: exactly one zero in the disk of centre 3.3149 + 8.5 i [false when both counts are 0]": false,
+   "K2: (a) with 2^(1-s) replaced by 2^(2-s) [false when the count on the disk of the statement is certified 0]": false,
+   "K3: (b) with 128 replaced by 127 [false when a coefficient disagrees]": false
+  },
+  "cross-checks": {
+   "(1 - 2^-w) zeta(w) = S(w;4,1) + S(w;4,3) at w = c0 - 2 (q = 1 code against q = 4 code)": true,
+   "L(c0, chi_-4) by 1500 terms of the Dirichlet series and its tail overlaps": true,
+   "L(s): two Euler-Maclaurin parameter sets overlap": [
+    true,
+    1.0231260566837181,
+    -0.016937954160206735,
+    1.4326513777757502e-22
+   ],
+   "L(s-2): two Euler-Maclaurin parameter sets overlap": [
+    true,
+    1.2249109988343054,
+    -0.2966790653260784,
+    2.923492810657185e-19
+   ],
+   "zeta(c0) by 1500 terms of the Dirichlet series and its tail overlaps": true,
+   "zeta(s): two Euler-Maclaurin parameter sets overlap": [
+    true,
+    1.0835093621620173,
+    0.017003086193989762,
+    1.4880707273789214e-22
+   ],
+   "zeta(s-2): two Euler-Maclaurin parameter sets overlap": [
+    true,
+    1.279773698058714,
+    0.09956830220804544,
+    6.861335215322891e-20
+   ]
+  },
+  "cross-checks and independent computations agree": true,
+  "honest count: the two methods agree on the three disks and give both answers": true,
+  "non-vacuity ok": true,
+  "statements_tried": 5
+ },
+ "statements_tried": 5,
+ "novelty_search": "Web search of 2026-12-26, one mathematics-only query: 'zeros of alternating lattice sum Z^6 Epstein zeta (-1)^ charges zeros off critical line right of abscissa linear combination zeta(s-2) L(s, chi_-4) two terms'. Read as titles and snippets only. Found: Potter-Titchmarsh (1935), McPhedran's series 'Zeros of lattice sums', Betermin on off-critical zeros of two-dimensional Epstein zeta functions, and the title Travenec-Samaj 'Generation of off-critical zeros for hypercubic Epstein zeta functions' (2022, not read; the closest lead). The alternating sum on Z^6 was not seen. 'Not found in snippets' is not a claim of novelty; (b) is Jacobi's six-square formula with signs, known.",
+ "lean_plan": "Statement: exists s with |s - (3.3149 + 8.9535 I)| <= 1/100 and F s = 0 (existence is the realistic target; uniqueness needs Rouche, absent from Mathlib). Route: as dualscale/lean-niemeier/Niemeier/ComplexZero.lean, certified enclosures of zeta(s), zeta(s-2), L(s), L(s-2) by Euler-Maclaurin or by Dirichlet sums with tails where Re > 3, then a fixed-point or degree argument. Weeks.",
+ "scripts": [
+  "experiments/h83.py",
+  "experiments/round7_lib.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 7,
+ "date": "2026-12-26"
+}

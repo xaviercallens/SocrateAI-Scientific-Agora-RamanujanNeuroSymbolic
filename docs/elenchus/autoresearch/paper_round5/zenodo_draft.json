@@ -1,0 +1,29 @@
+{
+ "deposition": 25666459,
+ "state": "unsubmitted",
+ "submitted": false,
+ "page": "https://zenodo.org/deposit/25666459",
+ "reserved_doi": "10.5281/zenodo.25666459",
+ "file": {
+  "name": "lean4_proofs_five_statements_round5_draft.pdf",
+  "bytes": 143222,
+  "md5": "1885a7ead1f5bfa0f6c629e5dcf2ee09",
+  "sha256": "e2409282c79958d4ef666150a2089bd68973db1057184cde5a7b51014439a98e"
+ },
+ "built_from_commit": "2e10d37",
+ "reviewed_commit": "3a4377e",
+ "version": "0.1",
+ "paper_version_printed_in_the_pdf": "0.1, draft, not published",
+ "publication_date": "2026-12-26",
+ "written": "2026-12-26 19:32 UTC",
+ "checks": {
+  "not submitted": true,
+  "state is unsubmitted": true,
+  "one file, same name, MD5 and size": true,
+  "title": true,
+  "version": true,
+  "licence": true,
+  "creators": true
+ },
+ "note": "A draft. The reserved DOI does not resolve until the deposit is published. The PDF says 'draft, not published' on its first page: set the final version, commit, push, rebuild and run this script again with --deposition before any publication."
+}

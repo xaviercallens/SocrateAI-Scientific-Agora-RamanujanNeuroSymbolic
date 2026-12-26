@@ -13,6 +13,8 @@ import Niemeier.Congruences
 import Niemeier.RealZeros
 import Niemeier.ComplexZero
 import Niemeier.RootSystems
+import Niemeier.RealZeroIntervals
+import Niemeier.LevelTwoTrace
 
 /-!
 # Axiom audit of the package
@@ -186,3 +188,49 @@ import Niemeier.RootSystems
 #print axioms DualScale.Niemeier.RootSystems.existsUnique_row
 #print axioms DualScale.Niemeier.RootSystems.ncard_root_systems
 #print axioms DualScale.Niemeier.RootSystems.not_row_a23_a1
+
+/-! ## `Niemeier/RealZeroIntervals.lean` (21 names) -/
+
+#print axioms DualScale.Niemeier.riemannZeta_neg_one_eq
+#print axioms DualScale.Niemeier.riemannZeta_neg_three_eq
+#print axioms DualScale.Niemeier.riemannZeta_nat_re_bounds
+#print axioms DualScale.Niemeier.norm_LSeries_tau_sub_two_terms_le
+#print axioms DualScale.Niemeier.LSeries_tau_eleven_re
+#print axioms DualScale.Niemeier.LSeries_tau_eight_re
+#print axioms DualScale.Niemeier.zExt_ten_re
+#print axioms DualScale.Niemeier.zExt_eleven_re
+#print axioms DualScale.Niemeier.zExt_eight_re
+#print axioms DualScale.Niemeier.zExt_ten_neg_iff
+#print axioms DualScale.Niemeier.zExt_eleven_neg_iff
+#print axioms DualScale.Niemeier.zExt_neg_of_le_three
+#print axioms DualScale.Niemeier.zExt_zero_between
+#print axioms DualScale.Niemeier.zExt_four_real_zero
+#print axioms DualScale.Niemeier.zExt_five_real_zero
+#print axioms DualScale.Niemeier.zExt_ge_six_real_zero
+#print axioms DualScale.Niemeier.niemeier_real_zero_interval
+#print axioms DualScale.Niemeier.niemeier_any_continuation_real_zero_interval
+#print axioms DualScale.Niemeier.card_coxeter_eq_four
+#print axioms DualScale.Niemeier.card_coxeter_eq_five
+#print axioms DualScale.Niemeier.card_coxeter_ge_six
+
+/-! ## `Niemeier/LevelTwoTrace.lean` (19 names) -/
+
+#print axioms DualScale.Niemeier.LevelTwo.coeff_phi
+#print axioms DualScale.Niemeier.LevelTwo.theta_V
+#print axioms DualScale.Niemeier.LevelTwo.ode_A
+#print axioms DualScale.Niemeier.LevelTwo.ode_B
+#print axioms DualScale.Niemeier.LevelTwo.ode_C
+#print axioms DualScale.Niemeier.LevelTwo.ode_unique
+#print axioms DualScale.Niemeier.LevelTwo.relations
+#print axioms DualScale.Niemeier.LevelTwo.level_two_relations
+#print axioms DualScale.Niemeier.LevelTwo.vieta_cubic
+#print axioms DualScale.Niemeier.LevelTwo.roots_vieta
+#print axioms DualScale.Niemeier.LevelTwo.trace_identity
+#print axioms DualScale.Niemeier.LevelTwo.trace_coeff
+#print axioms DualScale.Niemeier.LevelTwo.h62_i
+#print axioms DualScale.Niemeier.LevelTwo.h62_ii
+#print axioms DualScale.Niemeier.LevelTwo.G_three
+#print axioms DualScale.Niemeier.LevelTwo.G_four
+#print axioms DualScale.Niemeier.LevelTwo.G_five
+#print axioms DualScale.Niemeier.LevelTwo.G_six
+#print axioms DualScale.Niemeier.LevelTwo.neg_ctrl_i

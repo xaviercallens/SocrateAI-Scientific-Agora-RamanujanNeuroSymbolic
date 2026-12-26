@@ -60,5 +60,7 @@ roots = [
   "Niemeier.RealZeros",
   "Niemeier.ComplexZero",
   "Niemeier.RootSystems",
+  "Niemeier.RealZeroIntervals",
+  "Niemeier.LevelTwoTrace",
   "Niemeier.Audit",
 ]

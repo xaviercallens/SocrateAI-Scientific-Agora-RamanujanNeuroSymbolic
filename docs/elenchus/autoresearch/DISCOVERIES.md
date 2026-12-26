@@ -251,3 +251,31 @@ All run on 2026-12-26 by the AI session that wrote the files, on one machine, af
 - **Round 5**: every kept statement is a finite verification. H61 to all orders (a derivation is sketched), H62 for all n, H65's reading of the manuscript (two fields were tried), H68 for all n, H75 and H76 beyond their ranges. None is in Lean.
 - The converse of H27 for d ≠ M and the L1 family (unchanged from (iv)).
 - Human reading of TauCeti's definitions and of every statement of (v), (vi) and (vii).
+
+## (viii) Addendum 2026-12-26 (later): proofs for H61, H62, H65, H71, H76
+
+Written by an AI agent. No human review. Nothing here is a novelty claim. This addendum supersedes, for the five hypotheses below, these sentences of (vii): in (vii.5), "every kept statement is a finite verification", "H61 to all orders (a derivation is sketched)", "H62 for all n", "None is in Lean", and "(H71 is a computation)" in the line on zeros; in (vii.3), "H61: verified to finite order; the derivation is a sketch". Their statements were not changed.
+
+### (viii.1) What is proved
+
+| Id | Written proof | Lean | Proved | Not proved |
+|---|---|---|---|---|
+| H62 | `deep/H62.md` | `lean-niemeier/Niemeier/LevelTwoTrace.lean` (19 names) | Everything, for every n, and for every k instead of k ≤ 6: `E6^k · T_k = G_k` with G₀ = 3, G₁ = 3Q, G₂ = 9Q², G_{k+3} = 3Q·G_{k+2} − 4R²·G_k. Also three relations: R = 4φ³ − 3Qφ, 4Q(x²) = 5φ² − Q, 2R(x²) = 3Q(x²)φ − φ³ | The modular reading (trace from Γ₀(2)) |
+| H65 | `deep/H65.md` | `lean/DualScale/Elenchus/Autoresearch/H65.lean` (26 theorems) | Both rows, in any field of characteristic 0 with s² = 5, c³ = 2, t³ = 10, and over ℝ; the reading with 4^(1/3) is false | That α is the singular modulus of degree 9 |
+| H71 | `deep/H71.md` | `lean-niemeier/Niemeier/RealZeroIntervals.lean` (21 names) | For every natural h: negative at 10 iff h ≤ 4, negative at 11 iff h ≤ 5; a real zero in (9,10) for h = 4, (10,11) for h = 5, (11,12) for h ≥ 6; four negative values for h ≤ 3; the same for any analytic continuation of the series of a row | Uniqueness of the zero; a zero or its absence for h = 0, 2, 3 |
+| H76 | `deep/H76.md` | `lean/DualScale/Elenchus/Autoresearch/H76.lean` (32 theorems) | For every j: 16^j·m with m ≡ 8 (mod 16), m = 121, m = 137 is not a sum of 7; 16^j·121 needs exactly 8; 137 needs 9; 16^j·137 (j ≥ 1) exactly 8 | That 8 terms suffice for every n ≠ 137, and that no other number needs 8 (open; computed to 4·10⁷) |
+| H61 | `deep/H61.md` (whole statement except the closed form of y₃) | `lean/DualScale/Elenchus/Autoresearch/H61.lean` (7 theorems) | In Lean: the functional equation G(1/D, −u/D) = −D·G(D, u) for the finite truncations −1−k−M ≤ j ≤ M, k < K (stable under j → −1−j−k; they exhaust ℤ × ℕ), in any commutative ring | In Lean: the infinite sums, the uniqueness of the root, the law D(u)·D(−u/D(u)) = 1. On paper and in Lean: the closed form of y₃ |
+
+### (viii.2) Checks
+
+- `dualscale/lean` (Lean v4.34.0-rc2), `lake env lean` on each file, one at a time: H61 rc 0 (12 s), H65 rc 0 (146 s), H76 rc 0 (29 s), no warning. `#print axioms` on every theorem (7, 26, 32): `propext`, `Classical.choice`, `Quot.sound` only.
+- `dualscale/lean-niemeier` (Lean v4.36.0), `build_local.py`: `RealZeroIntervals` rc 0 (40 s, last run), `LevelTwoTrace` rc 0 (29 s), `Audit` rc 0, no warning. `AXIOMS.txt`: 169 names (129 before), standard axioms only. `leanchecker` replay of the three modules: rc 0.
+- `audit_lean.py` and the mathesis gate: pass on `Niemeier/` (15 files) and on `lean/DualScale/Elenchus/Autoresearch` (41 files).
+- `experiments/h62_proof.py`: exact check of the steps of the proof of H62 to x²⁴⁰ and k ≤ 12, all true, 60 s; run three times with the same result (by the author, by the second reader, and after two comments of the script were corrected).
+- `lake build` of `dualscale/lean-niemeier`, offline (`lake_local.py`), run twice (after the two new files, then after the rewording of one header): rc 0, 19590 jobs, 2 min 55 s and 1 min 30 s; 343 `#print axioms` entries, 341 with the three standard axioms and 2 with none. `lake lean Niemeier/Audit.lean` compared with `AXIOMS.txt` by `check_axioms.py`: pass, 169 entries.
+- CI: a workflow for `dualscale/lean-niemeier` was written the same day (`.github/workflows/lean_niemeier.yml`: `lake exe cache get`, `lake build`, axioms against `AXIOMS.txt`). It had not run when this was written, so no CI run has compiled these files. The three files of `dualscale/lean` are not imported by `DualScale.lean` and no CI job compiles them.
+- One agent wrote the statements, the proofs and the documents. A second agent, which wrote none of them, then read the five Lean files (statements and definitions, not the tactic scripts) and the five written proofs against the frozen statements, and recomputed the arithmetic with its own exact scripts. It found no wrong or vacuous Lean statement and one arithmetic slip in a written proof (H71: a bound printed as "> 195" was 194.87 with the rounded constant 0.9716; with the exact constant 3731/3840 it is 195.37; the sign does not change). Its other remarks were about wording ("the real zero" where only existence is proved; "every symmetric truncation" where Lean treats one family of windows; "the odd orders hold identically"), three unjustified exchanges of sums in `deep/H61.md`, a weak control in `H61.lean`, and two wrong comments in `experiments/h62_proof.py`. All were applied the same day; the general statement that the law only constrains the even orders is now proved in `deep/H61.md`. Not read by the second agent: the tactic proofs, the literature, the modular reading in `deep/H62.md`, the closed form of y₃. No human has read any of this.
+
+### (viii.3) Still not proved
+
+Unchanged from (vii.5), except for the five lines above. In particular: H61 in Lean; the open direction of H76; τ modulo 2¹¹; Venkov's lemma and the uniqueness statements behind the completeness of the list of 24; any zero for A₂¹².

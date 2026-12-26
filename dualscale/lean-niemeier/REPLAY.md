@@ -7,14 +7,14 @@ imports are trusted, not replayed. It uses the same kernel as `lean`: it detects
 were added without going through the kernel, not kernel bugs. `--fresh` was not used.
 
 Runs of 2026-12-25 and of the night that followed, and of 2026-12-26 for `Niemeier.Congruences`,
-`RealZeros`, `ComplexZero`, `RootSystems`, `FrustratedOptimality.LeechZeroGen` and `Niemeier.Audit`,
-on the `.olean` files produced by
+`RealZeros`, `ComplexZero`, `RootSystems`, `RealZeroIntervals`, `LevelTwoTrace`,
+`FrustratedOptimality.LeechZeroGen` and `Niemeier.Audit`, on the `.olean` files produced by
 `build_local.py`. The `.olean` files produced by `lake build` (route 2 of the README) were not
 replayed. This file is generated from the logs by a script; no result is typed by hand.
 
-## The 34 modules that are not TauCeti's
+## The 36 modules that are not TauCeti's
 
-34 of 34 modules rc 0; total 887 s of checker time; slowest `Niemeier.ComplexZero` (114 s).
+36 of 36 modules rc 0; total 935 s of checker time; slowest `Niemeier.ComplexZero` (114 s).
 
 | Module | rc | seconds |
 |---|---|---|
@@ -26,7 +26,7 @@ replayed. This file is generated from the logs by a script; no result is typed b
 | `Niemeier.Hecke` | 0 | 18 |
 | `Niemeier.Zeros` | 0 | 17 |
 | `Niemeier.Complete` | 0 | 17 |
-| `Niemeier.Audit` | 0 | 16 |
+| `Niemeier.Audit` | 0 | 22 |
 | `DualScale.Elenchus.LostNotebook.RogersRamanujan` | 0 | 22 |
 | `DualScale.Elenchus.LostNotebook.PartitionMod5` | 0 | 18 |
 | `DualScale.Elenchus.Autoresearch.JacobiCube` | 0 | 14 |
@@ -52,6 +52,8 @@ replayed. This file is generated from the logs by a script; no result is typed b
 | `Niemeier.ComplexZero` | 0 | 114 |
 | `Niemeier.RootSystems` | 0 | 28 |
 | `FrustratedOptimality.LeechZeroGen` | 0 | 78 |
+| `Niemeier.RealZeroIntervals` | 0 | 21 |
+| `Niemeier.LevelTwoTrace` | 0 | 21 |
 
 The Niemeier modules whose comments were corrected after the first replay were compiled again and
 replayed again; the table gives the last run of each module.

@@ -1,11 +1,11 @@
-# Output of Niemeier/Audit.lean: one #print axioms line per theorem printed by the twelve files
+# Output of Niemeier/Audit.lean: one #print axioms line per theorem printed by the fourteen files
 # Bridge, Rootful, Frustrated, Ramanujan, Shells, Hecke, Zeros, Complete, Congruences, RealZeros,
-# ComplexZero, RootSystems.
+# ComplexZero, RootSystems, RealZeroIntervals, LevelTwoTrace.
 # Command: NIEMEIER_OUT=<dir> python3 build_local.py Niemeier.Audit   (Lean v4.36.0, 2026-12-26)
-# 129 names: 128 depend on propext, Classical.choice, Quot.sound and nothing else
-# (1 of them printed on three lines because the name is long); 1 depends on no axiom
+# 169 names: 168 depend on no axiom other than propext, Classical.choice, Quot.sound
+# (2 of them printed on several lines because the name is long); 1 depends on no axiom
 # (row_components, proved by rfl). No other axiom appears.
-=== Niemeier.Audit [Niemeier/Audit.lean]: rc=0 10s
+=== Niemeier.Audit [Niemeier/Audit.lean]: rc=0 14s
 'DualScale.Niemeier.representationNumber_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DualScale.Niemeier.representationNumber_sub_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DualScale.Niemeier.int_representationNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -137,3 +137,46 @@
 'DualScale.Niemeier.RootSystems.existsUnique_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DualScale.Niemeier.RootSystems.ncard_root_systems' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DualScale.Niemeier.RootSystems.not_row_a23_a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.riemannZeta_neg_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.riemannZeta_neg_three_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.riemannZeta_nat_re_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.norm_LSeries_tau_sub_two_terms_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LSeries_tau_eleven_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LSeries_tau_eight_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.zExt_ten_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.zExt_eleven_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.zExt_eight_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.zExt_ten_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.zExt_eleven_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.zExt_neg_of_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.zExt_zero_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.zExt_four_real_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.zExt_five_real_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.zExt_ge_six_real_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_real_zero_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_any_continuation_real_zero_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Niemeier.card_coxeter_eq_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.card_coxeter_eq_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.card_coxeter_ge_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.coeff_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.theta_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.ode_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.ode_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.ode_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.ode_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.level_two_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.vieta_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.roots_vieta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.trace_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.trace_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.h62_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.h62_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.G_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.G_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.G_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.G_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.LevelTwo.neg_ctrl_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+built 2/2

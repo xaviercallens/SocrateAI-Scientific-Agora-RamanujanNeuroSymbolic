@@ -6,10 +6,17 @@ changed for it (two comments there now point to results proved here).
 
 **Status (2026-12-26): compiled and replayed through the kernel; read by AI agents only.**
 Written by an AI (Claude Code) in two working sessions (2026-12-25 and the night that followed;
-2026-12-26 for `Congruences`, `RealZeros`, `ComplexZero` and `RootSystems`).
-No human has read the statements. The statements (not the proofs) of the four files of
+2026-12-26 for `Congruences`, `RealZeros`, `ComplexZero` and `RootSystems`, and later that day
+for `RealZeroIntervals` and `LevelTwoTrace`).
+No human has read the statements. The statements (not the proofs) of the first four files of
 2026-12-26 were read by a second AI agent of another model, which wrote none of them
-(`REVIEW_DEFINITIONS.md`, section 7); its nine remarks were applied the same day.
+(`REVIEW_DEFINITIONS.md`, section 7); its nine remarks were applied the same day. The statements
+and definitions of `RealZeroIntervals` and `LevelTwoTrace`, and the two written proofs
+(`docs/elenchus/autoresearch/deep/H71.md`, `H62.md`), were read by a second AI agent that wrote
+none of them and recomputed the arithmetic with its own exact scripts: no wrong or vacuous
+statement; one rounded bound corrected in `H71.md`; the header of `RealZeroIntervals` reworded
+("a real zero", not "the real zero": uniqueness is not proved). Its report is summarised in
+`docs/elenchus/autoresearch/DISCOVERIES.md`, section (viii.2).
 A second AI agent read TauCeti's definitions of the 23 lattices, and a third read the
 statements of `Ramanujan`, `Shells`, `Hecke`, `Zeros` and `Complete` against this file
 (`REVIEW_DEFINITIONS.md`, sections 1 to 5 and section 6). The statements of `Bridge`, `Rootful`
@@ -211,9 +218,9 @@ analytic continuation of `Z_N` to that region.
 - `card_coxeter_ge_four`: 21 rows have `h ≥ 4`. The two others are `A₁²⁴` (`h = 2`) and `A₂¹²`
   (`h = 3`); for them, and for the Leech lattice, no real zero is proved or disproved.
 
-Not proved: uniqueness of the real zero; a finer location (experiment H71 puts it in `(9, 10)`
-for `h = 4`, in `(10, 11)` for `h = 5` and in `(11, 12)` for `h ≥ 6`, by exact rational
-enclosures; that is a computation outside Lean).
+Not proved: uniqueness of the real zero. The finer location found by experiment H71 (`(9, 10)`
+for `h = 4`, `(10, 11)` for `h = 5`, `(11, 12)` for `h ≥ 6`) is proved in
+`RealZeroIntervals.lean`, below.
 
 ### `Niemeier/ComplexZero.lean` (two certified zeros of `A₁²⁴`, `Re s > 12`; added 2026-12-26)
 
@@ -275,9 +282,69 @@ for `A₁²⁴` the uniqueness of the Golay code) and the uniqueness of the Leec
 Completeness of the table of 24 therefore still rests on the hypothesis `AtMost 24` of
 `Complete.lean`. Experiment H70 checks the content of (1) on explicit roots, outside Lean.
 
+### `Niemeier/RealZeroIntervals.lean` (one unit interval for the real zero; hypothesis H71; added 2026-12-26)
+
+Written proof: `docs/elenchus/autoresearch/deep/H71.md`. `zExt` is the function of
+`RealZeros.lean`.
+
+- `riemannZeta_neg_one_eq`, `riemannZeta_neg_three_eq`: `ζ(-1) = -1/12`, `ζ(-3) = 1/120`.
+  `riemannZeta_nat_re_bounds`: `1 ≤ ζ(k) ≤ 1 + 2^{-(k-2)}` for a natural `k ≥ 3`.
+- `zExt_eight_re`, `zExt_ten_re`, `zExt_eleven_re`: the values at 8, 10, 11 as
+  `(546/691) ζ(8) + c L(Δ, 8)`, `-(5460/691) ζ(10) + c L(Δ, 10)`,
+  `-(32760/691) ζ(11) + c L(Δ, 11)`, with `c = 24 h - 65520/691`.
+- `LSeries_tau_eleven_re`, `LSeries_tau_eight_re`: lower bounds for `L(Δ, 11)` and `L(Δ, 8)`
+  from the first two terms and the Hecke bound on the tail.
+- `zExt_ten_neg_iff`: for every natural `h`, `zExt h 10 < 0` if and only if `h ≤ 4`.
+  `zExt_eleven_neg_iff`: `zExt h 11 < 0` if and only if `h ≤ 5`. (Real parts; `zExt h` is real
+  on the real axis, `zExt_ofReal_im` of `RealZeros.lean`.)
+- `zExt_four_real_zero`: a real zero in `(9, 10)` for `h = 4`. `zExt_five_real_zero`: in
+  `(10, 11)` for `h = 5`. `zExt_ge_six_real_zero`: in `(11, 12)` for every `h ≥ 6`.
+- `zExt_neg_of_le_three`: for `h ≤ 3` the values at 8, 9, 10 and 11 are negative.
+- `niemeier_real_zero_interval`: the three cases for the Coxeter number of a row.
+  `niemeier_any_continuation_real_zero_interval`: the same for ANY function analytic on
+  `{Re s > 7, s ≠ 12}` that equals the Dirichlet series of the lattice for `Re s > 12`.
+- `card_coxeter_eq_four`, `card_coxeter_eq_five`, `card_coxeter_ge_six`: 1, 1 and 19 rows.
+
+Not proved: uniqueness of the zero in its interval; the absence of other real zeros in
+`(7, 12)`; a real zero or its absence for `h = 0, 2, 3` (four negative values prove nothing);
+anything for `Re s ≤ 7`.
+
+### `Niemeier/LevelTwoTrace.lean` (level-2 trace identities; hypothesis H62; added 2026-12-26)
+
+Written proof: `docs/elenchus/autoresearch/deep/H62.md`. This file is about power series only;
+it uses no lattice. It is in this package because Ramanujan's differential equations as
+identities of integer power series (`ram_P`, `ram_Q`, `ram_R`) are in `Congruences.lean`.
+
+`V f = f(x²)`, `U f = ∑ a_{2n} xⁿ`, `phi = 2·V(E₂) - E₂` in `ℤ⟦X⟧`.
+
+- `coeff_phi`: for `n ≥ 1` the coefficient of `xⁿ` in `phi` is 24 times the sum of the odd
+  divisors of `n`.
+- `level_two_relations`: `E₆ = 4 φ³ - 3 E₄ φ`, `4 E₄(x²) = 5 φ² - E₄`,
+  `2 E₆(x²) = 3 E₄(x²) φ - φ³`. Proof: the three differences satisfy a linear differential
+  system (`ode_A`, `ode_B`, `ode_C`) whose only solution with two given vanishing coefficients
+  is zero (`ode_unique`).
+- `roots_vieta`: `-1/φ(x²)`, `2/φ(x)`, `2/φ(-x)`, read in `x = y²`, are three distinct roots of
+  `E₆(y²) z³ - 3 E₄(y²) z² + 4`; `vieta_cubic` gives their sum and their second symmetric
+  function.
+- `trace_identity`: for every `k`, `E₆^k · Tr k = G k`, where
+  `Tr k = (-1)^k φ^{-k} + 2^{k+1} U(φ^{-k})` and `G 0 = 3`, `G 1 = 3 E₄`, `G 2 = 9 E₄²`,
+  `G (k+3) = 3 E₄ · G (k+2) - 4 E₆² · G k`. `trace_coeff`: for every `k` and `n`,
+  `(-1)^k [xⁿ] φ^{-k} + 2^{k+1} [x^{2n}] φ^{-k} = [xⁿ] (G k · E₆^{-k})`, with `invPhi` and
+  `invE6` the inverses of `φ` and `E₆` in `ℤ⟦X⟧` (both have constant term 1).
+- `h62_i`, `h62_ii`: the two identities of H62 for `k = 1, 2`, for every `n`:
+  `3 [xⁿ](E₄/E₆) + [xⁿ](1/φ) = 4 [x^{2n}](1/φ)` and
+  `9 [xⁿ](E₄²/E₆²) = [xⁿ](1/φ²) + 8 [x^{2n}](1/φ²)`. `G_three` … `G_six`: the closed forms
+  `27 E₄³ - 12 E₆²`, `81 E₄⁴ - 48 E₄ E₆²`, `243 E₄⁵ - 180 E₄² E₆²`,
+  `729 E₄⁶ - 648 E₄³ E₆² + 48 E₆⁴`; with `trace_coeff` this is part (iii) of H62.
+- `neg_ctrl_i`: control, the identity for `k = 1` with 2 in place of 4 fails (already at
+  `n = 0`).
+
+Not proved: that `phi` is a modular form for `Γ₀(2)`, and the reading of `Tr` as a trace from
+`Γ₀(2)` to level 1. Not a novelty claim; the literature was not read.
+
 ### `Niemeier/Audit.lean`
 
-One `#print axioms` line for each of the 129 theorems printed by the twelve files above.
+One `#print axioms` line for each of the 169 theorems printed by the fourteen files above.
 `AXIOMS.txt` is its output.
 
 ## What must be trusted
@@ -309,7 +376,8 @@ One `#print axioms` line for each of the 129 theorems printed by the twelve file
 - A bound on the number of roots of a general even unimodular lattice of rank 24 without the
   hypothesis `AtMost 24`: this is why `int_representationNumber_pos` carries `r_L(2) ≤ 2623`.
 - About zeros (state of 2026-12-26): a real zero in `(9, 12)` is proved for the 21 rows with
-  `h ≥ 4`, and two zeros with `Re s > 12` for `A₁²⁴`. Not proved: any zero for `A₂¹²`; a real
+  `h ≥ 4` (in `(9, 10)` for `h = 4`, `(10, 11)` for `h = 5`, `(11, 12)` for `h ≥ 6`), and two
+  zeros with `Re s > 12` for `A₁²⁴`. Not proved: any zero for `A₂¹²`; a real
   zero for `A₁²⁴` or for the Leech lattice; any non-real zero with `Re s ≤ 12`; uniqueness or
   counts of zeros in any region beyond the certified disks; a non-vanishing region for
   `L(Δ, s)` better than `Re s ≥ 9` (`LSeries_tau_ne_zero_of_nine`).
@@ -362,12 +430,14 @@ Niemeier lattices (about 25 minutes with `--jobs 3` on the 8-core machine used; 
 took 629 s), 231 for the level-one Hecke theory, and `Rank24/ReferenceLattices`. The TauCeti
 directory is never written.
 
-Result: every module rc 0. `AXIOMS.txt`: 129 names (75 on 2026-12-25), standard axioms only;
-one of them (`row_components`, proved by `rfl`) depends on no axiom. Warnings: two linter
+Result: every module rc 0. `AXIOMS.txt`: 169 names (75 on 2026-12-25, 129 in the morning of
+2026-12-26), standard axioms only; one of them (`row_components`, proved by `rfl`) depends on
+no axiom. Warnings: two linter
 warnings in `Tau691Corollaries.lean` of `../lean` (line 101) under Lean v4.36.0; none in the
 `Niemeier` files. Times of the four files of 2026-12-26, last run: `Congruences` 36 s,
 `RealZeros` 33 s, `ComplexZero` 156 s (the two `decide +kernel` evaluations), `RootSystems`
-117 s; the copy of `LeechZeroGen` 218 s.
+117 s; the copy of `LeechZeroGen` 218 s. The two files added later that day:
+`RealZeroIntervals` 40 s (last run, after its header was reworded), `LevelTwoTrace` 29 s, no warning.
 
 ### Route 2: `lake build` with `lakefile.toml`, offline (`lake_local.py`)
 
@@ -398,6 +468,8 @@ Results (8-core machine, Lake restricted to 4 cores, Mathlib taken as already co
 | `lake build`, second run | 0 | 2 min 6 s | 19576 jobs; compiled the 7 modules added or edited during the first run (`Complete`, `Audit`, `Ramanujan`, `Hecke`, `Zeros`, and two files of `../lean` whose comments changed) |
 | `lake build`, third run | 0 | 25 s | compiled nothing |
 | `lake build`, 2026-12-26, after the four new files and the review corrections | 0 | about 6 min 40 s (from the time stamps of the logs) | 19586 jobs; compiled `Congruences`, `RealZeros`, `RootSystems`, `ComplexZero`, `Audit` and the copy `FrustratedOptimality.LeechZeroGen` of the library `DualScaleCompat` |
+| `lake build`, 2026-12-26 (later), after `RealZeroIntervals` and `LevelTwoTrace` | 0 | 2 min 55 s | 19590 jobs; compiled `LevelTwoTrace` (97 s), `RealZeroIntervals` (108 s) and `Audit` (21 s) |
+| `lake build`, 2026-12-26 (last), after the header of `RealZeroIntervals` was reworded | 0 | 1 min 30 s | 19590 jobs; compiled `RealZeroIntervals` (45 s) and `Audit` (17 s) |
 
 No error. Warnings: 102 lines of Lake's notice that a file without a `module` header imports
 Mathlib; one unused variable in `compat/.../JacobiCube.lean` (line 214); the two linter lines of
@@ -405,7 +477,11 @@ Mathlib; one unused variable in `compat/.../JacobiCube.lean` (line 214); the two
 build (155, counting those of FrustratedOptimality's files) lists `propext`,
 `Classical.choice`, `Quot.sound` and nothing else. In the run of 2026-12-26: no error; the same
 warnings, plus Lake's notice for the Mathlib import of `RealZeros.lean`; 263 `#print axioms`
-lines, 261 with the three standard axioms and 2 with none.
+lines, 261 with the three standard axioms and 2 with none. In the two later runs of 2026-12-26:
+no error; the same warnings, plus Lake's notice for the Mathlib import of `LevelTwoTrace.lean`;
+343 `#print axioms` entries, 341 with the three standard axioms and 2 with none. After the
+last run, `python3 lake_local.py lean Niemeier/Audit.lean` printed 169 entries, identical to
+`AXIOMS.txt` (`check_axioms.py`: pass).
 
 **Not run:** `lake build` on a fresh clone with network access, which fetches TauCeti, Mathlib
 and FrustratedOptimality from GitHub. What was checked instead, through the GitHub API on
@@ -415,12 +491,34 @@ The manifest pins the same commits as the checkouts used here, so a networked bu
 resolve to the same sources; that build itself has not been tested, and without a Mathlib
 cache it would compile Mathlib.
 
+### CI (`.github/workflows/lean_niemeier.yml`, added 2026-12-26)
+
+One job, on pull requests and pushes to `main` that touch this package, `../lean/DualScale/Elenchus`
+or the workflow file, and on manual dispatch: `lake exe cache get`, `lake build`, then
+`lake lean Niemeier/Audit.lean` compared with `AXIOMS.txt` by `check_axioms.py`, and
+`audit_lean.py` on `Niemeier/`. The build of TauCeti, `lean-m5` and this package is kept in the
+Actions cache, keyed by `lean-toolchain` and `lake-manifest.json`.
+
+**This workflow had not run when this was written.** It is the networked route described as
+"Not run" above. Tested here: `check_axioms.py` on the output of
+`python3 lake_local.py lean Niemeier/Audit.lean` (pass, 169 entries, identical to the ledger),
+on the log of `lake build` (pass) and on six altered copies (a `sorryAx`, a custom axiom in an
+entry printed on several lines, a missing entry, a new entry, two entries swapped, an empty
+file: all rejected); the syntax of the workflow file. Not tested: `lake exe cache get` for the
+pinned Mathlib commit; time, memory and disk on a GitHub runner; the restore of a build from the
+Actions cache.
+
+`lake env lean Niemeier/Audit.lean` does not work in this package: the module
+`FrustratedOptimality.LeechZeroGen` of the library `DualScaleCompat` is then looked up in the
+build directory of `lean-m5`. `lake lean Niemeier/Audit.lean` works.
+
 ### Kernel replay
 
 `build_local.py --replay` runs `leanchecker -v` of the same toolchain, one module per call, in
-the same sandbox, imports trusted. Results (`REPLAY.md`): the 34 modules that are not
+the same sandbox, imports trusted. Results (`REPLAY.md`): the 36 modules that are not
 TauCeti's (the 29 of 2026-12-25, and on 2026-12-26 `Congruences`, `RealZeros`, `ComplexZero`,
-`RootSystems`, the copy of `LeechZeroGen`, and `Audit` again) and the 377 TauCeti modules
+`RootSystems`, the copy of `LeechZeroGen`, `RealZeroIntervals`, `LevelTwoTrace`, and `Audit`
+again) and the 377 TauCeti modules
 compiled here, all rc 0. The replay of `ComplexZero` (114 s) makes the kernel evaluate the two
 certificates again. One TauCeti module made
 `leanchecker` crash at the first call because the tool also picked up its sub-module; replayed
@@ -431,8 +529,8 @@ TauCeti modules that were already compiled, and of Mathlib.
 ### Other checks
 
 Run after the last source change of 2026-12-26: `python3 dualscale/ci/audit_lean.py` on
-`Niemeier/` (passed, 13 files, no open target); the mathesis gate, report only, on `Niemeier/`
-(13 files, axiom hygiene and vacuity pass); `python3 dualscale/ci/validate_refs.py` (passed).
+`Niemeier/` (passed, 15 files, no open target); the mathesis gate, report only, on `Niemeier/`
+(15 files, axiom hygiene and vacuity pass); `python3 dualscale/ci/validate_refs.py` (passed).
 Run on 2026-12-25 and not again since (nothing there changed): `audit_lean.py` on
 `../lean/DualScale` (passed, 103 files; the 22 open targets it counts are older files of the
 repository, none of them used here) and the mathesis gate on

@@ -1,0 +1,10 @@
+workflow: lean-autoresearch | run 52000334424 | event pull_request | commit 37d0a7f | completed, success
+job: H61, H65, H76 (build, axiom ledger, kernel replay) | success | started 2026-12-26T19:55:41Z | ended 2026-12-26T19:59:58Z | 4 min 17 s
+steps: 12, of which not successful: 0
+audit file step | ok: Round5Audit.lean lists 68 names, those of the sources
+build step | modules compiled by Lake, with the time Lake prints: H61 (2.5s), H65 (37s), H76 (3.0s) | `Build completed successfully (3032 jobs).` printed 3 times
+build step | lines that say Lake compiled a module of Mathlib: 0 | lines `Replayed Mathlib...`: 0
+axioms step | PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom
+replay step | leanchecker printed `replaying` for: H61, H65, H76 | the step succeeded, so each call ended with exit code 0
+lines of the log that mention sorry, outside the text of the step that looks for it: 0
+RESULT: the run succeeded; H61, H65 and H76 were compiled, checked against the ledger and replayed on a hosted runner

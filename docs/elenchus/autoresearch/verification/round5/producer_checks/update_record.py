@@ -38,6 +38,41 @@ FIVE = [
 HOSTED_RUN = "ci_run_51991368280.txt"   # written by ci_run_summary.py
 
 
+AUTORESEARCH_RUN = "ci_run_52000334424.txt"   # written by ci_autoresearch_run_summary.py
+
+
+def autoresearch_run() -> tuple[dict[str, str], str]:
+    """Row and note about the first run of the workflow lean-autoresearch (H61, H65, H76) on a hosted runner."""
+    text = (RAW / AUTORESEARCH_RUN).read_text(encoding="utf-8")
+    if "RESULT: the run succeeded" not in text:
+        fail(f"{AUTORESEARCH_RUN} does not end as expected")
+    head = re.search(r"^workflow: lean-autoresearch \| run (\d+) \| event (\S+) \| commit (\w+) \| completed, success$", text, flags=re.M)
+    job = re.search(r"^job: .* \| success \| started (\S+) \| ended (\S+) \| (\d+ min \d+ s)$", text, flags=re.M)
+    steps = re.search(r"^steps: (\d+), of which not successful: 0$", text, flags=re.M)
+    build = re.search(r"with the time Lake prints: (.*) \| `(Build completed successfully \(\d+ jobs\)\.)` printed 3 times$", text, flags=re.M)
+    verdict = re.search(r"^axioms step \| (PASS: .*)$", text, flags=re.M).group(1)
+    replay = re.search(r"^replay step \| leanchecker printed `replaying` for: (H61, H65, H76) \|", text, flags=re.M)
+    if not (head and job and steps and build and replay):
+        fail(f"{AUTORESEARCH_RUN}: a line of the summary is missing")
+    row = {
+        "check": "Build of H61, H65, H76 on another machine",
+        "by": "GitHub Actions, workflow lean-autoresearch, hosted runner",
+        "what": (
+            f"Run {head.group(1)} on commit `{head.group(3)}` (pull request 13), the first run of this workflow: the {steps.group(1)} "
+            f"steps succeeded, job time {job.group(3)}. Lake compiled the three modules, one call each ({build.group(1)}: the time "
+            f"Lake prints for each): `{build.group(2)}` Then `lake lean` on `Round5Audit.lean` and `check_axioms.py` on its standard "
+            f"output, against `ROUND5_AXIOMS.txt`: `{verdict}`. Then `leanchecker -v` on each of the three modules; Mathlib is not "
+            f"replayed. These times are far shorter than on the author's workstation "
+            f"(`producer_checks/raw/lean_autoresearch_local_first_run.txt`); the producer has not looked for the reason."
+        ),
+        "result": "pass",
+    }
+    note = (f"H61, H65 and H76 were compiled on the author's workstation (by the producer and by the verifier) and, since commit "
+            f"`{head.group(3)}`, on a hosted runner by the workflow `lean-autoresearch` (run {head.group(1)}, "
+            f"`producer_checks/raw/{AUTORESEARCH_RUN}`). The workflow `lean-niemeier` covers H62 and H71.")
+    return row, note
+
+
 def hosted_run() -> tuple[dict[str, str], str]:
     """Row and note about the run of the workflow on a hosted runner after the corrections, read from its summary."""
     text = (RAW / HOSTED_RUN).read_text(encoding="utf-8")
@@ -77,7 +112,7 @@ def hosted_run() -> tuple[dict[str, str], str]:
     return row, note
 
 
-def notes(commit: str, last_version_note: str, workflow_note: str) -> list[str]:
+def notes(commit: str, last_version_note: str, workflow_note: str, three_files_note: str) -> list[str]:
     """Notes of the record; the first one is written only if git confirms it."""
     repo = R5.parents[4]
     changed = subprocess.run(["git", "diff", "--name-only", commit, "--"] + FIVE, cwd=repo, capture_output=True,
@@ -87,18 +122,19 @@ def notes(commit: str, last_version_note: str, workflow_note: str) -> list[str]:
     lean_changed = [f for f in lean_changed if f.endswith(".lean")]
     if changed:
         fail(f"a file of the five hypotheses differs from the reviewed commit: {changed}")
-    if lean_changed != ["dualscale/lean-niemeier/Niemeier/Audit.lean"]:
+    if lean_changed != ["dualscale/lean-niemeier/Niemeier/Audit.lean",
+                        "dualscale/lean/DualScale/Elenchus/Autoresearch/Round5Audit.lean"]:
         fail(f"Lean files changed since the reviewed commit: {lean_changed}")
     return [
         "The five Lean files of the hypotheses are identical to the reviewed commit. The only Lean file changed after it is "
-        "`Niemeier/Audit.lean` (two comment lines).",
+        "`Niemeier/Audit.lean` (two comment lines); one Lean file was added, `Round5Audit.lean`, which holds no proof: "
+        "three imports and one `#print axioms` line per theorem or lemma of H61, H65 and H76.",
         "Changed after the reviewed commit: the script `check_axioms.py` and its controls (rewritten three times, then tightened), one step of the "
         "workflow, the written proof of H61 (one paragraph, one clause, the clause also in this article), counts and one title "
         "in the documents, code spans around the formulas of one sentence of the written proof of H62. The second look read "
         "all of these; the later looks read the script, its controls, the two paragraphs about them and the workflow file. "
         + last_version_note + " No second family has read this article.",
-        "H61, H65 and H76 were compiled on one machine only, the author's workstation (by the producer and by the verifier). "
-        "The build on a hosted runner covers H62 and H71.",
+        three_files_note,
         workflow_note,
     ]
 
@@ -400,8 +436,11 @@ def main() -> int:
     checks[index + 1:index + 1] = [follow, second, second_follow] + later
     first_build = next(i for i, c in enumerate(checks) if c["check"] == "Build on another machine")
     checks.insert(first_build + 1, hosted)
+    three_row, three_note = autoresearch_run()
+    checks = [c for c in checks if c["check"] != three_row["check"]]
+    checks.insert(first_build + 2, three_row)
     record["checks"] = checks
-    record["notes"] = notes(record["reviewed_commit"], last_version_note, workflow_note)
+    record["notes"] = notes(record["reviewed_commit"], last_version_note, workflow_note, three_note)
     path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"verdict {verdict}; declarations {declarations}; mutants {mutants} ({strict} counted by the verifier, "
           f"{not_counted} compiled again, {in_place} rejected in place); findings {levels}; second look {delta_verdict} {dl}; third look {third_verdict} {tl}; fourth look {fourth_verdict} {fl}; "

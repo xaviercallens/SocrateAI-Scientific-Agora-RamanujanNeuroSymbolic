@@ -20,6 +20,7 @@ Written by an AI agent. **No human mathematician has read the statements, the pr
 | Follow-up of the fourth look | producer (Claude), author's workstation | **done; these last changes were read by no second family** |
 | Build on another machine | GitHub Actions, workflow lean-niemeier, hosted runner | **pass** |
 | Build on another machine, after the corrections | GitHub Actions, workflow lean-niemeier, hosted runner | **pass** |
+| Build of H61, H65, H76 on another machine | GitHub Actions, workflow lean-autoresearch, hosted runner | **pass** |
 | Existing library | GitHub Actions, workflow DualScale CI | **pass, does not cover the five files** |
 | Static scan on a third machine | HiveMind gateway (audit endpoint, pattern rules) | **pass, static only** |
 | Request to other machines | message bus of the swarm | **requested, no answer** |
@@ -38,6 +39,7 @@ Written by an AI agent. **No human mathematician has read the statements, the pr
 - **Follow-up of the fourth look.** Findings confirmed with the producer's own inputs, then the script tightened, with no change of design: a carriage return is accepted only right before a line feed; control characters and Unicode line separators are refused in names; a name is not empty and does not start with a prime; status lines take ASCII digits and a plain module and file name; a file that is not valid UTF-8 fails with a message. The docstring now says that the output of the local build script is accepted only when the imports are already built. On the current version, the verifier's own scripts of its third and fourth looks (only the path of the workspace changed; six output files, some inputs in two of them): 118 of the 118 inputs that it expects refused are refused; 21 of the 32 that it expects accepted are accepted, and the others are 11 distinct inputs refused on purpose (listed in the record). Of its 21 altered copies, 11 apply as written and 5 have a copy of the same rule in the controls; each of these is caught by a case; the other 5 weaken rules that were removed with the reading of build logs. The controls are now 90 cases and 61 altered copies of the script, each caught by at least one case; they remain examples. The real outputs of Lean kept on the workstation pass.
 - **Build on another machine.** Build of the package lean-niemeier from a clean checkout, then comparison of the axioms with AXIOMS.txt. First run of this workflow (run 51957673105, pull request 13): every step succeeded, job time 23 min 35 s. Log: `Build completed successfully (19590 jobs).`; `PASS: 169 entries, identical to the ledger`; `Audit passed on 15 file(s).` Covers H62 and H71; does not compile H61, H65, H76.
 - **Build on another machine, after the corrections.** Run 51991368280 on commit `9af16db` (pull request 13), the first with the new step: the 14 steps succeeded, job time 5 min 34 s. The controls of `check_axioms.py` ran first: `controls: 90 cases (9 that must pass, 81 that must be rejected); 61 altered copies of the script`. The build was restored from the cache of an earlier run (the build step printed 31 `Replayed` lines and 1 `Built` line, `Niemeier.Audit`): `Build completed successfully (19590 jobs).` Then `lake lean Niemeier/Audit.lean` with its standard output sent to a file, and `check_axioms.py` on that file: `PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom`. The log of that step, which shows the standard error, holds 48 job lines of Lake, 109 lines that start with `warning: ` and 174 `#print axioms` messages of other files with the prefix `info: `; none of these reached the file, or the check would have failed. `Audit passed on 15 file(s).` Covers H62 and H71; does not compile H61, H65, H76.
+- **Build of H61, H65, H76 on another machine.** Run 52000334424 on commit `37d0a7f` (pull request 13), the first run of this workflow: the 12 steps succeeded, job time 4 min 17 s. Lake compiled the three modules, one call each (H61 (2.5s), H65 (37s), H76 (3.0s): the time Lake prints for each): `Build completed successfully (3032 jobs).` Then `lake lean` on `Round5Audit.lean` and `check_axioms.py` on its standard output, against `ROUND5_AXIOMS.txt`: `PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom`. Then `leanchecker -v` on each of the three modules; Mathlib is not replayed. These times are far shorter than on the author's workstation (`producer_checks/raw/lean_autoresearch_local_first_run.txt`); the producer has not looked for the reason.
 - **Existing library.** Jobs ci and lean-kernel-live succeeded on the reviewed commit. This workflow does not compile any of the five files.
 - **Static scan on a third machine.** The five files, cut in 19 pieces (98,477 characters) because the service reads about 8 KiB per call: no forbidden token. Two altered pieces (a `sorry`, an `axiom`) were rejected. A pattern scan, not a kernel check.
 - **Request to other machines.** A request for a verification by a model family other than Claude, on another machine, was published on the AgoraSwarmHermes bus on 26 December 2026 at 14:14 UTC (event amcp-c1a0b98224104aed). The result of the first cross-family run was published there at 16:11 UTC (event amcp-2220e5b4bd5f4cab), and a second note, about the three later looks, at 18:04 UTC (event amcp-e3110b5c33424fb8). The bus was read again at 18:05 UTC: no event about this request other than these three, which are the producer's own. No other machine had answered.
@@ -45,9 +47,9 @@ Written by an AI agent. **No human mathematician has read the statements, the pr
 
 Notes:
 
-- The five Lean files of the hypotheses are identical to the reviewed commit. The only Lean file changed after it is `Niemeier/Audit.lean` (two comment lines).
+- The five Lean files of the hypotheses are identical to the reviewed commit. The only Lean file changed after it is `Niemeier/Audit.lean` (two comment lines); one Lean file was added, `Round5Audit.lean`, which holds no proof: three imports and one `#print axioms` line per theorem or lemma of H61, H65 and H76.
 - Changed after the reviewed commit: the script `check_axioms.py` and its controls (rewritten three times, then tightened), one step of the workflow, the written proof of H61 (one paragraph, one clause, the clause also in this article), counts and one title in the documents, code spans around the formulas of one sentence of the written proof of H62. The second look read all of these; the later looks read the script, its controls, the two paragraphs about them and the workflow file. The fourth look read the third version of the script and of its controls. What was changed after it (rules tightened, cases and altered copies added, docstring and two paragraphs) was read by no second family. No second family has read this article.
-- H61, H65 and H76 were compiled on one machine only, the author's workstation (by the producer and by the verifier). The build on a hosted runner covers H62 and H71.
+- H61, H65 and H76 were compiled on the author's workstation (by the producer and by the verifier) and, since commit `37d0a7f`, on a hosted runner by the workflow `lean-autoresearch` (run 52000334424, `producer_checks/raw/ci_run_52000334424.txt`). The workflow `lean-niemeier` covers H62 and H71.
 - The workflow ran with its new step on commit `9af16db` (run 51991368280, hosted runner): every step succeeded. It gives the script the standard output of `lake lean`; in one local run (`producer_checks/raw/lake_streams.txt`) and in that hosted run (`producer_checks/raw/ci_run_51991368280.txt`) the output held nothing that the script refuses. In that hosted run the build was restored from a cache.
 
 ## Cross-family verification (`v2_agy/`)
@@ -543,6 +545,33 @@ RESULT: the run succeeded; on this runner the standard output of `lake lean` pas
 
 Not shown by this run: what happens when `Niemeier/Audit.lean` itself prints a warning (the check passed, so it
 printed none), and a build that is not restored from a cache with this version of the script.
+
+## Run of the workflow for H61, H65, H76 on a hosted runner
+
+The workflow `lean-autoresearch` builds the three modules that `DualScale.lean` does not import, compares the
+axioms of their 68 theorems and lemmas with `ROUND5_AXIOMS.txt` and replays the modules with `leanchecker`.
+`producer_checks/ci_autoresearch_run_summary.py` wrote the summary below from the metadata and the log of its
+first run. The log is not kept here. The same steps on the author's workstation:
+`producer_checks/lean_autoresearch_local_run.sh`, outputs `producer_checks/raw/lean_autoresearch_local_*.txt`.
+
+`producer_checks/raw/ci_run_52000334424.txt`:
+
+```
+workflow: lean-autoresearch | run 52000334424 | event pull_request | commit 37d0a7f | completed, success
+job: H61, H65, H76 (build, axiom ledger, kernel replay) | success | started 2026-12-26T19:55:41Z | ended 2026-12-26T19:59:58Z | 4 min 17 s
+steps: 12, of which not successful: 0
+audit file step | ok: Round5Audit.lean lists 68 names, those of the sources
+build step | modules compiled by Lake, with the time Lake prints: H61 (2.5s), H65 (37s), H76 (3.0s) | `Build completed successfully (3032 jobs).` printed 3 times
+build step | lines that say Lake compiled a module of Mathlib: 0 | lines `Replayed Mathlib...`: 0
+axioms step | PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom
+replay step | leanchecker printed `replaying` for: H61, H65, H76 | the step succeeded, so each call ended with exit code 0
+lines of the log that mention sorry, outside the text of the step that looks for it: 0
+RESULT: the run succeeded; H61, H65 and H76 were compiled, checked against the ledger and replayed on a hosted runner
+```
+
+Not shown by this run: a replay of Mathlib (`leanchecker --fresh`); why Lake's times are far shorter on the
+hosted runner than on the workstation (not investigated). The cross-family verifier read the three source
+files at commit `3a4377e`; it did not read this workflow, `Round5Audit.lean` or the script that writes it.
 
 ## Static scan by the gateway of the swarm (`gateway_scan/`)
 

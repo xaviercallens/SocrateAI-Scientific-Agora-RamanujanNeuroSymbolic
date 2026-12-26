@@ -34,6 +34,32 @@ def checks_table(record: dict) -> list[str]:
     return lines
 
 
+def autoresearch_run_section() -> list[str]:
+    """The first run of the workflow lean-autoresearch on a hosted runner: the summary written from its log."""
+    name = "ci_run_52000334424.txt"
+    summary = (HERE / "producer_checks" / "raw" / name).read_text(encoding="utf-8").rstrip("\n")
+    return [
+        "## Run of the workflow for H61, H65, H76 on a hosted runner",
+        "",
+        "The workflow `lean-autoresearch` builds the three modules that `DualScale.lean` does not import, compares the",
+        "axioms of their 68 theorems and lemmas with `ROUND5_AXIOMS.txt` and replays the modules with `leanchecker`.",
+        "`producer_checks/ci_autoresearch_run_summary.py` wrote the summary below from the metadata and the log of its",
+        "first run. The log is not kept here. The same steps on the author's workstation:",
+        "`producer_checks/lean_autoresearch_local_run.sh`, outputs `producer_checks/raw/lean_autoresearch_local_*.txt`.",
+        "",
+        f"`producer_checks/raw/{name}`:",
+        "",
+        "```",
+        summary,
+        "```",
+        "",
+        "Not shown by this run: a replay of Mathlib (`leanchecker --fresh`); why Lake's times are far shorter on the",
+        "hosted runner than on the workstation (not investigated). The cross-family verifier read the three source",
+        "files at commit `3a4377e`; it did not read this workflow, `Round5Audit.lean` or the script that writes it.",
+        "",
+    ]
+
+
 def hosted_run_section() -> list[str]:
     """The run of the workflow on a hosted runner after the corrections: the summary written by ci_run_summary.py."""
     name = "ci_run_51991368280.txt"
@@ -260,6 +286,7 @@ def main() -> int:
         *later_look_section("v2_agy_delta3", "DELTA3_REPORT.md", "Third look: the second version of `check_axioms.py` and of its controls"),
         *later_look_section("v2_agy_delta4", "DELTA4_REPORT.md", "Fourth look: the third version of `check_axioms.py` and of its controls"),
         *hosted_run_section(),
+        *autoresearch_run_section(),
         *gateway_section(),
         "## Request to other machines (`swarm_request/`)",
         "",

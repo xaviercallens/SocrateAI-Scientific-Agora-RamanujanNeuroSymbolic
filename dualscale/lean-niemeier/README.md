@@ -282,7 +282,7 @@ for `A₁²⁴` the uniqueness of the Golay code) and the uniqueness of the Leec
 Completeness of the table of 24 therefore still rests on the hypothesis `AtMost 24` of
 `Complete.lean`. Experiment H70 checks the content of (1) on explicit roots, outside Lean.
 
-### `Niemeier/RealZeroIntervals.lean` (one unit interval for the real zero; hypothesis H71; added 2026-12-26)
+### `Niemeier/RealZeroIntervals.lean` (one unit interval that contains a real zero; hypothesis H71; added 2026-12-26)
 
 Written proof: `docs/elenchus/autoresearch/deep/H71.md`. `zExt` is the function of
 `RealZeros.lean`.
@@ -507,6 +507,57 @@ entry printed on several lines, a missing entry, a new entry, two entries swappe
 file: all rejected); the syntax of the workflow file. Not tested: `lake exe cache get` for the
 pinned Mathlib commit; time, memory and disk on a GitHub runner; the restore of a build from the
 Actions cache.
+
+**First run, 2026-12-26, after the paragraph above was written.** Pull request #13, run
+51957673105, GitHub-hosted runner: every step succeeded; the job took 23 min 35 s. Lines of its
+log: `Build completed successfully (19590 jobs).`; `PASS: 169 entries, identical to the ledger;
+168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom`;
+`Audit passed on 15 file(s).` So `lake exe cache get` works for the pinned Mathlib commit and the
+job fits in a hosted runner. Still not tested: the restore of a build from the Actions cache
+(a first run has no saved build); memory and disk were sufficient and were not measured.
+
+**`check_axioms.py` was rewritten three times on 2026-12-26 (after the run above), each time
+after a verifier of another model family had read it, and tightened once more after a fourth
+reading.** First look, at commit `3a4377e`: (1) an entry whose name holds a prime (`'foo''`) was
+not read at all, so a `sorryAx` there passed. No audited name has a prime, so the 169 entries of
+the ledger were all read; the hole was for a future entry. (2) When the input is a build log, an
+entry printed by a file other than `Niemeier/Audit.lean` was dropped before its axioms were looked
+at; in CI the separate step that searches the build log for "sorry" covered `sorryAx` there, and
+no other non-standard axiom. Second look, at the first correction: an empty list `[]`, an empty
+place between two commas, text after the closing bracket and two kinds of entries cut in the
+middle still passed, and the controls of that version still passed on a copy of the script that
+allowed every custom axiom except `sorryAx`. Third look, at the second correction (which searched
+for lines that look like an entry): a cut entry followed by another entry on its line, a list with
+empty lines and a warning for `sorry` printed on two lines still passed, clean build logs were
+refused, and nine altered copies of the script written by the verifier were seen by no case of
+the controls. Fourth look, at the third version (described next): verdict `PASS WITH NOTES`, no
+error. Against the real ledger the only bad inputs that passed held no entry (a status line with
+digits of another script, a carriage return at the very end of the file); with an altered ledger,
+a carriage return inside a comment and odd names between guillemets passed; ten altered copies of
+the script written by the verifier were seen by no case.
+
+The script now works the other way round. Every line of the output and of the ledger must be
+part of an entry exactly as Lean prints it, an empty line, a status line of `build_local.py` or,
+in the ledger, a comment; a line that is none of these is a failure. It no longer reads a build
+log: the sentence above about the log of `lake build` describes the first version, and the step
+of the workflow that searches the build log for "sorry" is a separate one. After the fourth look
+the rules were tightened without a change of design (a carriage return only right before a line
+feed, no control character in a name, ASCII digits in status lines, a clean failure on a file
+that is not UTF-8) and controls were added; no second family has read these last changes. The
+grammar of an entry and what the script does not do are in its docstring. `test_check_axioms.py`
+holds cases (an output, a ledger, the verdict, the words of the message) and altered copies of
+the script, each of which must be caught by at least one case; it prints their numbers. The
+altered copies are examples: they do not show that every rule is tested. The workflow runs these
+controls first.
+
+The workflow has not run since these changes. It gives the script the standard output of
+`lake lean Niemeier/Audit.lean`. In one local run with the pinned toolchain, Lake wrote its own
+messages and the messages of the other files to the standard error, and the standard output held
+the entries only (`producer_checks/raw/lake_streams.txt` in the folder named below); the hosted
+runner was not observed. If anything else reached the standard output there (a message of Lake,
+or a warning of `Audit.lean` itself, which Lean prints on the standard output), the step would
+fail and name the lines. The reports of the verifier and the producer's checks:
+`docs/elenchus/autoresearch/verification/round5/`.
 
 `lake env lean Niemeier/Audit.lean` does not work in this package: the module
 `FrustratedOptimality.LeechZeroGen` of the library `DualScaleCompat` is then looked up in the

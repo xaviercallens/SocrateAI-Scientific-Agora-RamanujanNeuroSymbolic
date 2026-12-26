@@ -42,6 +42,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Controls of the axiom checker (altered outputs must be rejected)
+        run: python3 test_check_axioms.py
+
       - name: Free disk space (Mathlib's build is about 7 GB)
         working-directory: /
         run: |

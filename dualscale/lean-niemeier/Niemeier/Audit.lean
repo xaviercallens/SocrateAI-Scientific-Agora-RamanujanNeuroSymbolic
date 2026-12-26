@@ -123,7 +123,7 @@ import Niemeier.LevelTwoTrace
 #print axioms DualScale.Niemeier.represents_of_atMost
 #print axioms DualScale.Niemeier.roots_d24
 
-/-! ## `Niemeier/Congruences.lean` (17 names) -/
+/-! ## `Niemeier/Congruences.lean` (19 names) -/
 
 #print axioms DualScale.Niemeier.Congruences.e10Identity
 #print axioms DualScale.Niemeier.Congruences.tauSeries_eq_sigma_seven
@@ -159,7 +159,7 @@ import Niemeier.LevelTwoTrace
 #print axioms DualScale.Niemeier.niemeier_any_continuation_real_zero
 #print axioms DualScale.Niemeier.card_coxeter_ge_four
 
-/-! ## `Niemeier/ComplexZero.lean` (11 names) -/
+/-! ## `Niemeier/ComplexZero.lean` (14 names) -/
 
 #print axioms DualScale.Niemeier.ComplexZero.norm_zH_le
 #print axioms DualScale.Niemeier.ComplexZero.mem_zBallH

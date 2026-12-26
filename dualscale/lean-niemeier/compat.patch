@@ -20,3 +20,29 @@
          = -(q ^ (Tri (n + 1) + (n + 1) * (n + 1)) * (-1) ^ n *
            ((∏ i ∈ range (n + 1), (1 - q ^ (i + 1))) * ∏ i ∈ range n, (1 - q ^ (i + 1)))) := by
        rw [show (1 : ℕ) = 0 + 1 from rfl, Polynomial.coeff_X_mul, Polynomial.coeff_zero_eq_eval_zero]
+--- FrustratedOptimality@c4df5a5/lean/FrustratedOptimality/LeechZeroGen.lean
++++ lean-niemeier/compat/FrustratedOptimality/LeechZeroGen.lean
+@@ -229,6 +229,7 @@
+   rw [Complex.cpow_sub _ _ hN0, Complex.cpow_natCast]
+   ring
+ 
++set_option maxHeartbeats 1600000 in
+ theorem emMain_eqN {N : ℕ} (hN : 0 < N) (w : ℂ) :
+     emMain w N 10 = (∑ n ∈ Finset.Ico (1 : ℕ) N, (n : ℂ) ^ (-w))
+       + (N : ℂ) * (N : ℂ) ^ (-w) / (w - 1) + (N : ℂ) ^ (-w) / 2 + (N : ℂ) ^ (-w) * corrN w N := by
+@@ -670,6 +671,7 @@
+     fun n => l1.getD (n - 1) ⟨0, 0, 0⟩) fun B1 =>
+   valOKG C.Ed B0 && slopeOKG C (slopeBallG C.Hd B0 B1)
+ 
++set_option maxRecDepth 20000 in
+ theorem norm_value_leG {Ed : ℕ} (hEd : 0 < Ed) {B : Ball} {z : ℂ} (h : Mem 100 B z)
+     (hv : valOKG Ed B = true) : ‖z‖ ≤ 1 / (Ed : ℝ) := by
+   have h1 := h.norm_scaled_le
+@@ -681,6 +683,7 @@
+   have h4 : ‖z‖ * Ed * 2 ^ 100 ≤ 1 * 2 ^ 100 := by nlinarith
+   nlinarith
+ 
++set_option maxRecDepth 20000 in
+ theorem slope_dataG (C : ZeroCert) (hηd : 0 < C.ηd) (hαd : 0 < C.αd) {S : Ball} {z : ℂ}
+     (h : Mem 100 S z) (hv : slopeOKG C S = true) :
+     ∃ a : ℂ, ‖z - a‖ ≤ (C.ηn : ℝ) / C.ηd ∧ (C.αn : ℝ) / C.αd ≤ ‖a‖ := by

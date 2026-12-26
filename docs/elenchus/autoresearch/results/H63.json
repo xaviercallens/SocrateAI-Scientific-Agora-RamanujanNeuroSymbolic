@@ -1,0 +1,383 @@
+{
+ "id": "H63",
+ "status": "false",
+ "status_note": "FALSE as stated, by one degenerate case: L1(q,5) = Phi_5 Phi_6, so its cofactor is the constant 1, which is not irreducible. The other 23 cofactors (5 <= M <= 16) are certified irreducible over Q. Replaced by H75.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 0
+ },
+ "statement": "For 5 <= M <= 16, the polynomials L0(q,M) / prod_{d in D0(M)} Phi_d(q) and L1(q,M) / prod_{d in D1(M)} Phi_d(q) are irreducible over Q, where L0(q,M) = sum_k q^(k^2) [M-k,k]_q, L1(q,M) = sum_k q^(k^2+k) [M-1-k,k]_q, D0(M) = {M} if M = 2, 3 mod 5, {d : d | M+1, 5 | d} if M = 4 mod 5, empty otherwise, and D1(M) = {M+1} if M = 3 mod 5, {M+1} union {d : d | M, 5 | d} if M = 0 mod 5, empty otherwise.",
+ "what_is_and_is_not_shown": "Shown: 23 irreducibility certificates (each is a proof: factor degrees modulo 1 to 4 primes leave only 0 and n); Ramanujan's L0(t,7)/Phi_7 = t^6 + t^4 + 1 re-derived. The 5 controls (reducible polynomials) are not certified, as required.",
+ "evidence": "One run of experiments/h63.py: ok = False, range '5 <= M <= 16, L0 and L1', 24 cases, 12.6 s. FALSE as stated, by one degenerate case: L1(q,5) = Phi_5 Phi_6, so its cofactor is the constant 1, which is not irreducible. The other 23 cofactors (5 <= M <= 16) are certified irreducible over Q. Replaced by H75.",
+ "controls": "5 of 5 perturbed statements are false, as required.",
+ "counterexample": "M = 5, L1(q,5) = 1 + q^2 + q^3 + q^4 + q^6 = Phi_5(q) Phi_6(q): cofactor 1.",
+ "run": {
+  "cases": 24,
+  "controls_failed": 5,
+  "controls_total": 5,
+  "id": "H63",
+  "ok": false,
+  "range": "5 <= M <= 16, L0 and L1",
+  "seconds": 12.6
+ },
+ "run_detail": {
+  "Ramanujan p057-07: L0(t,7)/Phi_7 = t^6 + t^4 + 1": true,
+  "cofactor_is_a_unit": [
+   "L1(5)"
+  ],
+  "controls_certified(should be false)": {
+   "L0(q,12) itself is irreducible": false,
+   "L0(q,13) itself is irreducible": false,
+   "L0(q,7) itself is irreducible": false,
+   "L0(q,8) itself is irreducible": false,
+   "cofactor(L0,6) * cofactor(L0,7) is irreducible": false
+  },
+  "exact_division_by_the_H27_factors": true,
+  "not_certified": [],
+  "results": {
+   "L0(10)": {
+    "cofactor_degree": 25,
+    "cyclotomic": [],
+    "degree_L": 25,
+    "irreducible_certified": true,
+    "last_prime": 3,
+    "primes_used": 2
+   },
+   "L0(11)": {
+    "cofactor_degree": 30,
+    "cyclotomic": [],
+    "degree_L": 30,
+    "irreducible_certified": true,
+    "last_prime": 5,
+    "primes_used": 1
+   },
+   "L0(12)": {
+    "cofactor_degree": 32,
+    "cyclotomic": [
+     12
+    ],
+    "degree_L": 36,
+    "irreducible_certified": true,
+    "last_prime": 5,
+    "primes_used": 3
+   },
+   "L0(13)": {
+    "cofactor_degree": 30,
+    "cyclotomic": [
+     13
+    ],
+    "degree_L": 42,
+    "irreducible_certified": true,
+    "last_prime": 2,
+    "primes_used": 1
+   },
+   "L0(14)": {
+    "cofactor_degree": 37,
+    "cyclotomic": [
+     5,
+     15
+    ],
+    "degree_L": 49,
+    "irreducible_certified": true,
+    "last_prime": 5,
+    "primes_used": 3
+   },
+   "L0(15)": {
+    "cofactor_degree": 56,
+    "cyclotomic": [],
+    "degree_L": 56,
+    "irreducible_certified": true,
+    "last_prime": 11,
+    "primes_used": 3
+   },
+   "L0(16)": {
+    "cofactor_degree": 64,
+    "cyclotomic": [],
+    "degree_L": 64,
+    "irreducible_certified": true,
+    "last_prime": 3,
+    "primes_used": 2
+   },
+   "L0(5)": {
+    "cofactor": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1
+    ],
+    "cofactor_degree": 6,
+    "cyclotomic": [],
+    "degree_L": 6,
+    "irreducible_certified": true,
+    "last_prime": 3,
+    "primes_used": 2
+   },
+   "L0(6)": {
+    "cofactor": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "cofactor_degree": 9,
+    "cyclotomic": [],
+    "degree_L": 9,
+    "irreducible_certified": true,
+    "last_prime": 2,
+    "primes_used": 1
+   },
+   "L0(7)": {
+    "cofactor": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "cofactor_degree": 6,
+    "cyclotomic": [
+     7
+    ],
+    "degree_L": 12,
+    "irreducible_certified": true,
+    "last_prime": 5,
+    "primes_used": 2
+   },
+   "L0(8)": {
+    "cofactor": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     1,
+     1,
+     1
+    ],
+    "cofactor_degree": 12,
+    "cyclotomic": [
+     8
+    ],
+    "degree_L": 16,
+    "irreducible_certified": true,
+    "last_prime": 3,
+    "primes_used": 2
+   },
+   "L0(9)": {
+    "cofactor": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cofactor_degree": 12,
+    "cyclotomic": [
+     5,
+     10
+    ],
+    "degree_L": 20,
+    "irreducible_certified": true,
+    "last_prime": 3,
+    "primes_used": 2
+   },
+   "L1(10)": {
+    "cofactor": [
+     1,
+     -1,
+     0,
+     1,
+     -1,
+     0,
+     1
+    ],
+    "cofactor_degree": 6,
+    "cyclotomic": [
+     5,
+     10,
+     11
+    ],
+    "degree_L": 24,
+    "irreducible_certified": true,
+    "last_prime": 2,
+    "primes_used": 1
+   },
+   "L1(11)": {
+    "cofactor_degree": 30,
+    "cyclotomic": [],
+    "degree_L": 30,
+    "irreducible_certified": true,
+    "last_prime": 3,
+    "primes_used": 2
+   },
+   "L1(12)": {
+    "cofactor_degree": 35,
+    "cyclotomic": [],
+    "degree_L": 35,
+    "irreducible_certified": true,
+    "last_prime": 13,
+    "primes_used": 4
+   },
+   "L1(13)": {
+    "cofactor_degree": 36,
+    "cyclotomic": [
+     14
+    ],
+    "degree_L": 42,
+    "irreducible_certified": true,
+    "last_prime": 2,
+    "primes_used": 1
+   },
+   "L1(14)": {
+    "cofactor_degree": 48,
+    "cyclotomic": [],
+    "degree_L": 48,
+    "irreducible_certified": true,
+    "last_prime": 5,
+    "primes_used": 3
+   },
+   "L1(15)": {
+    "cofactor_degree": 36,
+    "cyclotomic": [
+     5,
+     15,
+     16
+    ],
+    "degree_L": 56,
+    "irreducible_certified": true,
+    "last_prime": 3,
+    "primes_used": 2
+   },
+   "L1(16)": {
+    "cofactor_degree": 63,
+    "cyclotomic": [],
+    "degree_L": 63,
+    "irreducible_certified": true,
+    "last_prime": 5,
+    "primes_used": 2
+   },
+   "L1(5)": {
+    "cofactor": [
+     1
+    ],
+    "cofactor_degree": 0,
+    "cyclotomic": [
+     5,
+     6
+    ],
+    "degree_L": 6,
+    "irreducible_certified": false,
+    "note": "cofactor is a unit"
+   },
+   "L1(6)": {
+    "cofactor": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cofactor_degree": 8,
+    "cyclotomic": [],
+    "degree_L": 8,
+    "irreducible_certified": true,
+    "last_prime": 3,
+    "primes_used": 2
+   },
+   "L1(7)": {
+    "cofactor": [
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     0,
+     1
+    ],
+    "cofactor_degree": 12,
+    "cyclotomic": [],
+    "degree_L": 12,
+    "irreducible_certified": true,
+    "last_prime": 2,
+    "primes_used": 1
+   },
+   "L1(8)": {
+    "cofactor": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "cofactor_degree": 9,
+    "cyclotomic": [
+     9
+    ],
+    "degree_L": 15,
+    "irreducible_certified": true,
+    "last_prime": 2,
+    "primes_used": 1
+   },
+   "L1(9)": {
+    "cofactor_degree": 20,
+    "cyclotomic": [],
+    "degree_L": 20,
+    "irreducible_certified": true,
+    "last_prime": 7,
+    "primes_used": 4
+   }
+  },
+  "statements_tried": 29
+ },
+ "statements_tried": 29,
+ "novelty_search": "Query: 'Schur polynomials finite Rogers-Ramanujan identities e_n d_n cyclotomic factors irreducible factorization'. Found only the general literature on Schur's polynomials (Cigler, Sills, Andrews-Knopfmacher-Paule); nothing on irreducibility. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h63.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

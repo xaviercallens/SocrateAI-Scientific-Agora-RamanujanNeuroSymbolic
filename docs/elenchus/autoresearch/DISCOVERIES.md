@@ -177,3 +177,77 @@ All run by the AI session that wrote the files, on one machine, on 2026-12-25 an
 - Congruences for τ modulo 27, 2¹¹, 5³, 7²; Lehmer's question.
 - The converse of H27 for d ≠ M and the L1 family (unchanged from (iv)).
 - Human reading of TauCeti's definitions and of every statement of (v) and (vi).
+
+## (vii) Addendum 2026-12-26: the three items left open in (vi), and round 5 (H61–H76)
+
+Written by an AI agent in one working session. No human has read the statements. No novelty claim: literature was searched at the level of titles, abstracts and snippets only (see (vii.3)).
+
+### (vii.1) The three items of (vi.4), in Lean (`dualscale/lean-niemeier`, Lean v4.36.0)
+
+| Item of (vi.4) | What is now proved | What is still not proved |
+|---|---|---|
+| Congruences modulo 27, 2¹¹, 5³, 7² | `Niemeier/Congruences.lean`: τ(n) ≡ n²σ₇(n) mod 540 (hence 27) for all n; τ(n) ≡ nσ₉(n) mod 1050 (hence 25) for all n, and mod 49 for n ≡ 3, 5, 6 (mod 7); τ(n) ≡ 5n²σ₇(n) − 4nσ₉(n) mod 125 for 5 ∤ n; seven negative controls (among them: 343 fails at n = 3 on the non-residues, and the form modulo 125 fails at n = 5) | **2¹¹: nothing.** For powers of 2 the repository only has the factor 4 of 36 and 8 ∣ τ(2n). Also open: 3⁴ and higher (3⁶, 3⁷); the classical σ₇₁ form modulo 5³ (it agrees with the Lean form for n ≤ 20000: H72, a computation); modulo 7² the classes n ≡ 0, 1, 2, 4 (mod 7), where τ(n) ≡ nσ₉(n) fails; the rule modulo 23 on the residues |
+| A zero for a lattice with roots | `Niemeier/RealZeros.lean`: a real zero in (9, 12) of the continued series for the 21 lattices with h ≥ 4. `Niemeier/ComplexZero.lean`: two kernel-checked certificates for A₁²⁴, each with exactly one zero in a closed disk inside Re s > 12: centre 12.366224027679 + 14.008192766625 i (radius 10⁻⁶) and centre 12.100399082433666 + 168.991008299453984 i (radius 10⁻⁷). The second is the zero the floating-point scan of round 4 had reported. Both disks lie in Re s > 12 (`a1_disk_re`, `a1_high_disk_re`) | Any zero for A₂¹²; a real zero for A₁²⁴ or Leech; any non-real zero with Re s ≤ 12; counts of zeros outside the two disks (the conjugates of the two zeros are zeros too; Lean does not state it) |
+| Completeness of the 24; uniqueness per root system | `Niemeier/RootSystems.lean`: the enumeration step. A multiset of simply-laced components of total rank 24, all with numRoots = rank·h for one h, is the component multiset of exactly one of the 23 rows; there are exactly 23 such multisets | **Venkov's lemma** (the roots of such a lattice satisfy these conditions), **uniqueness of the lattice for a given root system** and **uniqueness of Leech**. None is formalised here or in TauCeti. Completeness still rests on the hypothesis `AtMost 24` |
+
+The copy `compat/FrustratedOptimality/LeechZeroGen.lean` differs from the original by three `set_option` lines (README, section "compat").
+
+The statements (not the proofs) of the four new files were read by a second AI agent of another model. It found no wrong or vacuous Lean statement; it found one false sentence in the prose ("the only zeros": the conjugates are zeros too), one docstring that said more than its statement, and seven smaller points. All were applied: five theorems added (three on the disks, two controls), the rest in the prose (`dualscale/lean-niemeier/REVIEW_DEFINITIONS.md`, section 7).
+
+### (vii.2) Round 5: thirteen hypotheses, three replacements
+
+Thirteen statements were fixed before any run (H61–H73). Eight come from a survey of the lost-notebook ledger made by a sub-agent (H61–H68); five from the Lean work on τ and the lattices (H69–H73). Three were false as stated; each was replaced by a new id written after seeing the failure (H74–H76), as the program requires. 16 experiments, each run once (H65 twice: the second run after a display-only fix; the exact results are the same), the longest 120.9 s. Statements tried in all, counting the 71 controls: 244 (`log_round5.tsv`). Every one of the 71 perturbed statements is false, as required.
+
+| id | Statement (short) | Status | Score (E N V F) | What the run showed |
+|---|---|---|---|---|
+| H61 | Lost notebook p. 57: the zeros of Ramanujan's entire Rogers–Ramanujan function obey D(u)·D(−u/D(u)) = 1 | keep | 6 (3 1 1 1) | True modulo (u⁹, x⁸⁰); gives y₂ = 0, y₄ = y₁y₃ (Ramanujan), y₆ = 2y₁y₅ + y₃² − y₁³y₃ and y₈ = 3y₃y₅ + 3y₁y₇ − 6y₁²y₃² − 5y₁³y₅ + 3y₁⁵y₃: the law gives every even-indexed y from the odd-indexed ones (`experiments/h61_consequences.py`). Zeros 10 and 11 confirmed by a second method. A derivation exists (symmetry j → −1−j−k of the exponent), not checked by a second reader |
+| H62 | Level-2 trace identities: 3[xⁿ](Q/R) + [xⁿ](1/φ) = 4[x²ⁿ](1/φ), and k = 2..6 | keep | 5 (2 1 1 1) | True for n ≤ 200; G₃ = 27Q³ − 12R², G₄ = 81Q⁴ − 48QR², G₅ = 243Q⁵ − 180Q²R², G₆ = 729Q⁶ − 648Q³R² + 48R⁴ |
+| H63 | Schur's polynomials, 5 ≤ M ≤ 16: the non-cyclotomic cofactor is irreducible | **false** | 4 | L1(q,5) = Φ₅Φ₆: cofactor 1. The 23 others certified irreducible |
+| H75 | Same for 6 ≤ M ≤ 24 (17..24 out of sample) | keep | 5 (3 1 1 0) | 38 of 38 certified irreducible (degrees 6 to 143), 16 out of sample |
+| H64 | Every n ≤ 10⁷ is a sum of ≤ 8 squares of Loeschian numbers; 8 needed iff n = 16ʲ(16t+8) | **false** | 4 | 137 needs 9; 121·16ʲ and 137·16ʲ need 8 |
+| H76 | Same with the families m ≡ 8 (mod 16), m = 121, m = 137, up to 4·10⁷ | keep | 6 (3 1 1 1) | True; no violation among the 3·10⁷ new values. "If n needs ≥ 8 then 16n does" is proved by hand |
+| H65 | Lost notebook p. 52, degree 9: α(1−α) = (1/5)((c−1)/(c²+1))⁸ with c = 2^(1/3) | keep | 7 (3 1 1 2) | Exact in ℚ(√5, 2^(1/3)) and ℚ(√5, 10^(1/3)); false with 4^(1/3) |
+| H66 | Rank table of the coefficients of ηⁿ on coprime products (p. 122) | **false** | 4 | 22 of 23 predicted ranks exact; n = 46 has rank 7, not 8, on the window a, b ≤ 100 |
+| H67 | Lost notebook p. 110: the λ table and Hurwitz's theorem for H_k, k ≤ 100 | known | 4 | True (Hurwitz 1899) |
+| H68 | Crank tables of p. 61 complete beyond n = 320 | keep | 6 (3 1 1 1) | Complete to n = 5000 (8th root of unity) and 10000 (6th and cube roots), with 214 added |
+| H69 | Mass formula in rank 24 with the orders of Aut written from memory | **false** | 3 | Excess exactly 1/47943914618880000: one order wrong (A₇²D₅²) |
+| H74 | Same with \|G₂(A₇²D₅²)\| = 4 | known | 4 | Mass formula and the q-coefficient identity both exact; mean of h = 2730/691 |
+| H70 | The 23 Niemeier root systems are the rank-24 ADE systems that are 2-designs | known | 5 | True: 23 of 10458; none is a 4-design; E₈ is, in rank 8 |
+| H71 | Real zeros: in (9,10) for h = 4, (10,11) for h = 5, (11,12) for h ≥ 6 | keep | 7 (3 1 1 2) | All 76 signs decided by rational enclosures |
+| H72 | Classical table for τ modulo 2¹¹..2¹⁴, 3⁶, 3⁷, 5³, 7, 7², 23, 23² | known | 4 | True for n ≤ 20000; every exponent exact; Lean forms agree with the classical ones |
+| H73 | Δ² has no zero coefficient up to 30000; Leech minimal vectors: 11-design, not 12 | known | 4 | True on the range |
+
+Kept (score ≥ 5 and V ≥ 1): H61, H62, H65, H68, H71, H75, H76. "Kept" means "survived this round", nothing more.
+
+What looks most worth a human reading: H61 (a one-line reason for two of Ramanujan's relations, and a relation he did not write), H76 (an exact description of the exceptional numbers in a Waring-type problem that Ramanujan raises in his letter to Hardy on fourth powers), H75 (38 irreducibility certificates with no known reason), H71 (ready to be turned into Lean).
+
+### (vii.3) Limits of this round
+
+- **Literature.** Queries are listed in each `results/HNN.json`. Only search snippets were read. The two papers most likely to contain H61 and H62 (Andrews, *Adv. Math.* 191 (2005); Berndt–Bialek, *Trans. AMS* 357 (2005)) could not be opened (HTTP 403). V = 1 means "not found in snippets".
+- **H61**: verified to finite order; the derivation is a sketch.
+- **H66**: a rank on a finite window is a lower bound; "r(46) = 8" for the infinite table is not refuted.
+- **H68**: one secondary source describes a table of 22 values modulo a + 1 + 1/a, where page 61 has two; not reconciled.
+- **H69/H74**: the value (2, 4) for A₇²D₅² is supported by two exact identities but was not read verbatim in a source this round.
+- **H74, H75, H76** were written after seeing data. H75 and H76 each contain an out-of-sample range.
+- Scores were given by the agent that ran the experiments (producer = scorer for this round).
+
+### (vii.4) Checks
+
+All run on 2026-12-26 by the AI session that wrote the files, on one machine, after the last source change (the review corrections). Details: `dualscale/lean-niemeier/README.md` and `REPLAY.md`.
+
+- Compilation, route 1 (`build_local.py`): `Congruences`, `RealZeros`, `ComplexZero`, `RootSystems`, `Audit` rc 0; the copy of `LeechZeroGen` rc 0. `AXIOMS.txt`: 129 theorems, `propext`, `Classical.choice`, `Quot.sound` only (one theorem uses no axiom). No `sorry`, no `native_decide`, no new `axiom`.
+- Kernel replay (`leanchecker`, one module per call) of these six modules: all rc 0. The replay of `ComplexZero` makes the kernel evaluate the two certificates again.
+- Compilation, route 2 (`lake build` with the extended `lakefile.toml`, offline): rc 0, 19586 jobs, no error.
+- `audit_lean.py` on `Niemeier/` (13 files, no open target), mathesis gate report-only (axiom hygiene and vacuity pass), `validate_refs.py` (passed).
+- Round 5: each of the 16 scripts run once by the agent that wrote it (H65 twice). No second agent re-ran them.
+- Statements of the four Lean files: read by a second agent of another model ((vii.1)).
+- Not run: `lake build` on a fresh clone that fetches from GitHub; `leanchecker --fresh`; a replay of the `.olean` files written by `lake build`; the main package's own `lake build` (nothing changed there); any check by a human.
+
+### (vii.5) Still not proved (replaces (vi.4))
+
+- **Completeness of the table of 24** without the hypothesis `AtMost 24`: Venkov's lemma, the uniqueness of the lattice with a given root system, and the uniqueness of the Leech lattice are not formalised. Only the enumeration of the 23 root systems is.
+- **Zeros**: any zero for A₂¹²; a real zero for A₁²⁴ or for the Leech lattice; any non-real zero with Re s ≤ 12 for any of the 24 lattices; the number of zeros in any region; the finer location of the real zeros (H71 is a computation).
+- **Congruences for τ**: modulo 2¹¹ (and 2¹², 2¹³, 2¹⁴); modulo 3⁴ and higher; the σ₇₁ form modulo 5³ and anything for 5 ∣ n; modulo 7² for n ≡ 0, 1, 2, 4 (mod 7); modulo 23 on the residues; Lehmer's question.
+- **Round 5**: every kept statement is a finite verification. H61 to all orders (a derivation is sketched), H62 for all n, H65's reading of the manuscript (two fields were tried), H68 for all n, H75 and H76 beyond their ranges. None is in Lean.
+- The converse of H27 for d ≠ M and the L1 family (unchanged from (iv)).
+- Human reading of TauCeti's definitions and of every statement of (v), (vi) and (vii).

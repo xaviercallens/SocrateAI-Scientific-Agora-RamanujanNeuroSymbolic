@@ -9,6 +9,10 @@ import Niemeier.Shells
 import Niemeier.Hecke
 import Niemeier.Zeros
 import Niemeier.Complete
+import Niemeier.Congruences
+import Niemeier.RealZeros
+import Niemeier.ComplexZero
+import Niemeier.RootSystems
 
 /-!
 # Axiom audit of the package
@@ -116,3 +120,69 @@ import Niemeier.Complete
 #print axioms DualScale.Niemeier.roots_le_of_atMost
 #print axioms DualScale.Niemeier.represents_of_atMost
 #print axioms DualScale.Niemeier.roots_d24
+
+/-! ## `Niemeier/Congruences.lean` (17 names) -/
+
+#print axioms DualScale.Niemeier.Congruences.e10Identity
+#print axioms DualScale.Niemeier.Congruences.tauSeries_eq_sigma_seven
+#print axioms DualScale.Niemeier.Congruences.tau_mod540
+#print axioms DualScale.Niemeier.Congruences.tau_mod27
+#print axioms DualScale.Niemeier.Congruences.neg_ctrl_1080
+#print axioms DualScale.Niemeier.Congruences.neg_ctrl_81
+#print axioms DualScale.Niemeier.Congruences.tauSeries_sub_theta_sigma_nine
+#print axioms DualScale.Niemeier.Congruences.tau_mod175
+#print axioms DualScale.Niemeier.Congruences.tau_mod25
+#print axioms DualScale.Niemeier.Congruences.tau_mod1050
+#print axioms DualScale.Niemeier.Congruences.neg_ctrl_2100
+#print axioms DualScale.Niemeier.Congruences.theta_four_red7_x
+#print axioms DualScale.Niemeier.Congruences.tau_mod49
+#print axioms DualScale.Niemeier.Congruences.neg_ctrl_49
+#print axioms DualScale.Niemeier.Congruences.neg_ctrl_343
+#print axioms DualScale.Niemeier.Congruences.theta_red5_w
+#print axioms DualScale.Niemeier.Congruences.tau_mod125
+#print axioms DualScale.Niemeier.Congruences.neg_ctrl_625
+#print axioms DualScale.Niemeier.Congruences.neg_ctrl_125_five
+
+/-! ## `Niemeier/RealZeros.lean` (11 names) -/
+
+#print axioms DualScale.Niemeier.analyticOnNhd_zExt
+#print axioms DualScale.Niemeier.isPreconnected_domain
+#print axioms DualScale.Niemeier.norm_LSeries_tau_sub_one_le_of_nine
+#print axioms DualScale.Niemeier.LSeries_tau_ne_zero_of_nine
+#print axioms DualScale.Niemeier.zExt_nine_pos
+#print axioms DualScale.Niemeier.zExt_nine_neg
+#print axioms DualScale.Niemeier.eventually_zExt_re_neg
+#print axioms DualScale.Niemeier.zExt_real_zero
+#print axioms DualScale.Niemeier.niemeier_real_zero
+#print axioms DualScale.Niemeier.niemeier_any_continuation_real_zero
+#print axioms DualScale.Niemeier.card_coxeter_ge_four
+
+/-! ## `Niemeier/ComplexZero.lean` (11 names) -/
+
+#print axioms DualScale.Niemeier.ComplexZero.norm_zH_le
+#print axioms DualScale.Niemeier.ComplexZero.mem_zBallH
+#print axioms DualScale.Niemeier.ComplexZero.zero_of_certH
+#print axioms DualScale.Niemeier.ComplexZero.niemeier_zero_of_cert
+#print axioms DualScale.Niemeier.ComplexZero.cert_disk_re
+#print axioms DualScale.Niemeier.ComplexZero.certA1_ok
+#print axioms DualScale.Niemeier.ComplexZero.certA1High_ok
+#print axioms DualScale.Niemeier.ComplexZero.a1_zero
+#print axioms DualScale.Niemeier.ComplexZero.a1_zero_high
+#print axioms DualScale.Niemeier.ComplexZero.a1_disk_re
+#print axioms DualScale.Niemeier.ComplexZero.a1_high_disk_re
+#print axioms DualScale.Niemeier.ComplexZero.a1_zero_box
+#print axioms DualScale.Niemeier.ComplexZero.a1_zero_high_box
+#print axioms DualScale.Niemeier.ComplexZero.a1_zero_not_shared
+
+/-! ## `Niemeier/RootSystems.lean` (10 names) -/
+
+#print axioms DualScale.Niemeier.RootSystems.shape
+#print axioms DualScale.Niemeier.RootSystems.arith
+#print axioms DualScale.Niemeier.RootSystems.tbl_row
+#print axioms DualScale.Niemeier.RootSystems.row_components
+#print axioms DualScale.Niemeier.RootSystems.types_classification
+#print axioms DualScale.Niemeier.RootSystems.components_classification
+#print axioms DualScale.Niemeier.RootSystems.components_iff
+#print axioms DualScale.Niemeier.RootSystems.existsUnique_row
+#print axioms DualScale.Niemeier.RootSystems.ncard_root_systems
+#print axioms DualScale.Niemeier.RootSystems.not_row_a23_a1

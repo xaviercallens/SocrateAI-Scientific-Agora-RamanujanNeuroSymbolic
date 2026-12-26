@@ -1,0 +1,88 @@
+{
+ "id": "H69",
+ "status": "false",
+ "status_note": "FALSE as stated: one order written from memory is wrong. With (|G1|, |G2|) = (2, 2) for A7^2 D5^2 the sum of 1/|Aut| exceeds the Bernoulli mass by exactly 1/47943914618880000. The rank-16 and rank-8 parts hold. Replaced by H74.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 0
+ },
+ "statement": "With |Aut N| = |W(R)| |G1| |G2| and (|G1|, |G2|) = D24 (1,1), D16E8 (1,1), E8^3 (1,6), A24 (2,1), D12^2 (1,2), A17E7 (2,1), D10E7^2 (1,2), A15D9 (2,1), D8^3 (1,6), A12^2 (2,2), A11D7E6 (2,1), E6^4 (2,24), A9^2D6 (2,2), D6^4 (1,24), A8^3 (2,6), A7^2D5^2 (2,2), A6^4 (2,12), A5^4D4 (2,24), D4^6 (3,720), A4^6 (2,120), A3^8 (2,1344), A2^12 (2,95040), A1^24 (1,244823040), and |Aut Leech| = 8315553613086720000: sum_N 1/|Aut N| = (|B_12|/24) prod_{j=1}^{11} |B_2j|/(4j) = 1027637932586061520960267/129477933340026851560636148613120000000 and sum_N 24 h_N/|Aut N| = (65520/691) sum_N 1/|Aut N|; in rank 16 the masses of E8^2 and D16+ are in the ratio 286 : 405 with 286 + 405 = 691 and sum to (|B_8|/16) prod_{j=1}^{7} |B_2j|/(4j); in rank 8 the mass is 1/|W(E8)| = 1/696729600.",
+ "what_is_and_is_not_shown": "Shown: the mass formula detects a factor 2 in a single automorphism group among 24. The diagnostic shows that A7^2 D5^2 is the only lattice whose order can be corrected by an integer factor.",
+ "evidence": "One run of experiments/h69.py: ok = False, range '24 lattices of rank 24; 2 of rank 16; 1 of rank 8; coefficients m <= 50', 79 cases, 0.0 s. FALSE as stated: one order written from memory is wrong. With (|G1|, |G2|) = (2, 2) for A7^2 D5^2 the sum of 1/|Aut| exceeds the Bernoulli mass by exactly 1/47943914618880000. The rank-16 and rank-8 parts hold. Replaced by H74.",
+ "controls": "4 of 4 perturbed statements are false, as required.",
+ "counterexample": "sum 1/|Aut N| - mass = 1/47943914618880000 with the table as frozen.",
+ "run": {
+  "cases": 79,
+  "controls_failed": 4,
+  "controls_total": 4,
+  "id": "H69",
+  "ok": false,
+  "range": "24 lattices of rank 24; 2 of rank 16; 1 of rank 8; coefficients m <= 50",
+  "seconds": 0.0
+ },
+ "run_detail": {
+  "a_h(m) integral, m <= 50": true,
+  "controls_hold(should be false)": {
+   "mass formula with |G2(A6^4)| = 6": false,
+   "mass formula without the Leech lattice": false,
+   "q-coefficient with 65520/693": false,
+   "rank 16 ratio 405 : 286": false
+  },
+  "mass 24": "1027637932586061520960267/129477933340026851560636148613120000000",
+  "mass-weighted mean of h": "4081592679674192133734010/1030338545048962897984267",
+  "orders": {
+   "A11D7E6": 16019260472033280000,
+   "A12^2": 155103152174530560000,
+   "A15D9": 3887340541213409280000,
+   "A17E7": 37172693925353226240000,
+   "A1^24": 4107449023856640,
+   "A24": 31022420086661971968000000,
+   "A2^12": 413762786426880,
+   "A3^8": 295882444505088,
+   "A4^6": 716636160000000,
+   "A5^4D4": 2476694568960000,
+   "A6^4": 15485790781440000,
+   "A7^2D5^2": 23971957309440000,
+   "A8^3": 573416710078464000,
+   "A9^2D6": 1213580338790400000,
+   "D10E7^2": 31316197926418513920000,
+   "D12^2": 1924703466207817236480000,
+   "D16E8": 477676405704303732326400000,
+   "D24": 5204698426366666226930810880000,
+   "D4^6": 108208436847575040,
+   "D6^4": 6763027302973440000,
+   "D8^3": 824788751971516416000,
+   "E6^4": 346657985428193280000,
+   "E8^3": 2029289625631919702016000000,
+   "Leech": 8315553613086720000
+  },
+  "rank 16: sum, ratio 286:405, value 691/277667181515243520000, q-coefficient": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "rank 24: mass equals the stated fraction": true,
+  "rank 24: mean of a_h(m) is (65520/691) sigma_11(m), m <= 50": false,
+  "rank 24: sum 1/|Aut| = Bernoulli mass": false,
+  "rank 24: sum 24 h/|Aut| = (65520/691) mass": false,
+  "rank 8: mass = 1/696729600": true,
+  "share of the largest term": {
+   "lattice": "A3^8",
+   "share": "437599241673834240000000/1030338545048962897984267"
+  },
+  "statements_tried": 13
+ },
+ "statements_tried": 13,
+ "novelty_search": "Classical (Conway-Sloane, Chapter 16). The Wikipedia table was fetched but the rows 7 to 22 were not returned verbatim; a machine summary gives (2, 4) for A7^2 D5^2, unverified. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h69.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

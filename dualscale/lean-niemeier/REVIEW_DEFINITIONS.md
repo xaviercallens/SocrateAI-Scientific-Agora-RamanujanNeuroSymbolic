@@ -188,3 +188,49 @@ Coxeter number 2 seems to have a zero near `12.1004 + 168.991 i`, which would me
 Not read by that agent: the proofs; Mathlib's own definitions; the 23 glue constructions; the
 certificate of the Leech zero beyond its final statement; `Bridge.lean`, `Rootful.lean` and
 `Frustrated.lean` (read for their definitions only).
+
+## 7. The statements of the four files of 2026-12-26, read by another agent
+
+`Congruences.lean`, `RealZeros.lean`, `ComplexZero.lean` and `RootSystems.lean` were written on
+2026-12-26 by the orchestrating agent. An AI agent of another model, which had written none of
+them, then read every statement (not the proofs) against the README and the docstrings. It
+compiled nothing and changed no file. Its report is model output, not a human review.
+
+Its verdict: no Lean statement is wrong or vacuous, and none is true because of a Lean
+convention (the subtractions are in `ℤ`, there is no division, `n = 0` is allowed and trivial;
+the hypotheses are satisfiable; the five controls it saw are concrete non-divisibilities). It
+found one false sentence in the prose, one statement weaker than its docstring, and seven
+smaller points. Actions, all taken the same day:
+
+| what the prose said | what is the case | action |
+|---|---|---|
+| not proved: "that these two are the only zeros of `A₁²⁴` in `Re s > 12`" | false, not open: the coefficients are real, so the conjugates of the two zeros are zeros | prose corrected (README, docstring); no Lean statement about the conjugates was added |
+| `niemeier_zero_of_cert`: "the disk lies in the half-plane of absolute convergence" | the statement had dropped that conjunct of `zero_of_certH`; Mathlib's `LSeries` is 0 where the series diverges, so the inclusion matters for the reading | three theorems added: `cert_disk_re`, `a1_disk_re`, `a1_high_disk_re`; docstring corrected |
+| not proved: "every power of 2 beyond the factor 4 of 36" | `8 ∣ τ(2n)` is proved in `../lean` (`TauDerivative.tau_even`) | README corrected |
+| not proved: "the rule modulo 23" | the non-residue case is proved in `../lean` (`TauCongruences.tau_mod23`) | README corrected: "on the residues" |
+| "`7²` on the residues (false there)"; "nothing for `n ≡ 1, 2, 4 (mod 7)`" | the class `n ≡ 0` is not covered either; Lean proves the failure at `n = 2` only; what fails is `τ ≡ n σ₉ (mod 49)`, first at `n = 7, 8, 2, 4` in the four classes | README and docstring corrected |
+| the classical forms "modulo powers of 3 agree with the forms above" | the agreement is modulo 27 only (`n² σ₇(n)` fails modulo 81 at `n = 2`) | README corrected |
+| `niemeier_real_zero`: "the continuation of the Dirichlet series has a real zero" | the statement is about `zExt r.coxeterNumber`; the lattice enters through `niemeier_LSeries_eq_zExt`, and `niemeier_any_continuation_real_zero` is the statement that carries it | docstring and README corrected |
+| "the 23 root systems by enumeration" | TauCeti's `numRoots` is a table of formulas on type labels, so the count is of multisets of labels | stated in the docstring and the README |
+| "exactly one zero" | one point; the multiplicity is not in the statement | stated in the docstring and the README |
+| controls | no control showed that 49 is the right modulus on the non-residues, nor that `5 ∤ n` is needed | two controls added: `neg_ctrl_343` (`n = 3`), `neg_ctrl_125_five` (`n = 5`) |
+
+The first, second, fifth and last rows were checked again by the orchestrating agent (by
+reading the statements and by an exact computation of `τ(n) - n σ₉(n)` and of the form modulo
+125 for `n ≤ 60`). The five added theorems were compiled and replayed with the rest
+(`AXIOMS.txt`, `REPLAY.md`). The corrected sources were not read again by the reviewing agent.
+
+What that agent verified numerically, by its own account (pure Python, exact integers): the
+seven congruences for `n ≤ 2000`, with gcds of the differences 540, 1050, `14700 = 2²·3·5²·7²`
+on the non-residues and `1500 = 12 · 125` for `5 ∤ n`; `E₄ E₆ = E₁₀` and the two series
+identities to 2000 coefficients; the classical forms modulo `5³`, `3⁶`, `3⁷` for `n ≤ 2000`;
+the rational side conditions of the two certificates and the two boxes, in exact fractions; an
+independent enumeration of the ADE multisets of rank 24 with a common Coxeter number (23
+multisets, 18 values of `h`, 21 with `h ≥ 4`, the same list as TauCeti's table). In floating
+point only, hence not evidence: a Newton iteration from each centre, and the signs of `zExt` at
+the integers 9 to 12.
+
+Not read by that agent: the proofs; the ball arithmetic, the Euler-Maclaurin files and the
+evaluation of `certOKH` in FrustratedOptimality (only the certificate shape and its rational
+side conditions); TauCeti's glue words and `gluedLattice`; the other files of this package
+beyond the statements the four files use; the experiment scripts. It ran no literature check.

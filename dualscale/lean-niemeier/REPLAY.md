@@ -6,13 +6,15 @@ every declaration of the named module through the kernel, in the environment of 
 imports are trusted, not replayed. It uses the same kernel as `lean`: it detects declarations that
 were added without going through the kernel, not kernel bugs. `--fresh` was not used.
 
-Runs of 2026-12-25 and of the night that followed, on the `.olean` files produced by
+Runs of 2026-12-25 and of the night that followed, and of 2026-12-26 for `Niemeier.Congruences`,
+`RealZeros`, `ComplexZero`, `RootSystems`, `FrustratedOptimality.LeechZeroGen` and `Niemeier.Audit`,
+on the `.olean` files produced by
 `build_local.py`. The `.olean` files produced by `lake build` (route 2 of the README) were not
 replayed. This file is generated from the logs by a script; no result is typed by hand.
 
-## The 29 modules that are not TauCeti's
+## The 34 modules that are not TauCeti's
 
-29 of 29 modules rc 0; total 626 s of checker time; slowest `Niemeier.Bridge` (84 s).
+34 of 34 modules rc 0; total 887 s of checker time; slowest `Niemeier.ComplexZero` (114 s).
 
 | Module | rc | seconds |
 |---|---|---|
@@ -45,13 +47,19 @@ replayed. This file is generated from the logs by a script; no result is typed b
 | `FrustratedOptimality.LeechZeroExist` | 0 | 13 |
 | `FrustratedOptimality.LeechZero1` | 0 | 34 |
 | `LeechM5.BridgeZero` | 0 | 15 |
+| `Niemeier.Congruences` | 0 | 24 |
+| `Niemeier.RealZeros` | 0 | 17 |
+| `Niemeier.ComplexZero` | 0 | 114 |
+| `Niemeier.RootSystems` | 0 | 28 |
+| `FrustratedOptimality.LeechZeroGen` | 0 | 78 |
 
 The Niemeier modules whose comments were corrected after the first replay were compiled again and
 replayed again; the table gives the last run of each module.
 
 `JacobiCube` is the copy in `compat/`. `LeechEM`, `LeechHecke`, `LeechTau`, `LeechZero1` and
-`LeechZeroExist` are the copies in `lean-m5/compat` of FrustratedOptimality; its other modules
-come from its `lean/` directory.
+`LeechZeroExist` are the copies in `lean-m5/compat` of FrustratedOptimality; `LeechZeroGen` is the
+copy in `compat/` of this package (three `set_option` lines added); its other modules come from
+its `lean/` directory.
 
 ## TauCeti: the 145 modules of the Niemeier lattices
 

@@ -1,0 +1,8 @@
+import Niemeier.RealZeroIntervals
+
+open DualScale.Niemeier
+
+-- Mutant H71-3: lower threshold in zExt_ge_six_real_zero from 6 <= h to 5 <= h, keeping original proof
+theorem zExt_ge_six_real_zero_mut {h : ℕ} (hh : 5 ≤ h) :
+    ∃ x : ℝ, 11 < x ∧ x < 12 ∧ zExt h (x : ℂ) = 0 :=
+  zExt_zero_before_twelve h (by norm_num) (by norm_num) (zExt_eleven_pos hh)

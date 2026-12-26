@@ -1,0 +1,109 @@
+{
+ "paper_date": "26 December 2026",
+ "paper_version": "0.1, draft, not published",
+ "reviewed_commit": "3a4377e",
+ "checks": [
+  {
+   "check": "Compilation and axioms",
+   "by": "producer (Claude), author's workstation",
+   "what": "H61, H65, H76 compiled one by one with `lake env lean` (exit code 0, no warning). Package lean-niemeier: `lake build` exit code 0, no error, no `sorry`; `#print axioms` on its 169 audited names gives only propext, Classical.choice, Quot.sound (one name uses none); kernel replay of the two new modules, exit code 0.",
+   "result": "pass"
+  },
+  {
+   "check": "Static audits of the repository",
+   "by": "scripts audit_lean.py and mathesis_gate.py",
+   "what": "No `sorry`, no `admit`, no `axiom` declaration, no vacuous pattern in the five files.",
+   "result": "pass"
+  },
+  {
+   "check": "Second reading (first filter)",
+   "by": "a second Claude agent: same family",
+   "what": "Statements compared with the frozen hypotheses; written proofs read; exact recomputation with its own scripts. Found one wrong sentence and three unjustified exchanges of sums in the written proof of H61, and four sentences that said more than what is proved. All corrected before the reviewed commit.",
+   "result": "pass after corrections"
+  },
+  {
+   "check": "Cross-family verification (V2)",
+   "by": "agy, Gemini Carbon (High): another model family, isolated worktree, same workstation",
+   "what": "Two runs on the reviewed commit (the first was cut by a time limit before it wrote a report). It compiled the five files, printed the axioms of their 175 theorems and lemmas (standard axioms only), compared each Lean statement with the frozen hypothesis, recomputed each of the five with its own exact scripts, wrote 15 mutants and compared the documents with the outputs. Verdict in its report: `PASS WITH NOTES`; by hypothesis: H61 `CONFIRMED WITH REMARKS`, H62 `CONFIRMED`, H65 `CONFIRMED WITH REMARKS`, H71 `CONFIRMED WITH REMARKS`, H76 `CONFIRMED`. By its count Lean rejected 12 mutants at the changed statement; it did not count the other 3 (H65) because of an import error of its own. 8 findings: 2 errors in the script `check_axioms.py`, 1 gap in the written proof of H61, 5 remarks on counts and wording. None of the 8 is about a Lean statement or a Lean proof.",
+   "result": "pass with notes"
+  },
+  {
+   "check": "Follow-up of the V2 findings",
+   "by": "producer (Claude), author's workstation",
+   "what": "Each of the 8 findings was confirmed with one command and corrected after the reviewed commit: `check_axioms.py` (a first correction, which the second look below found incomplete), one paragraph and one clause of the written proof of H61, the declaration counts of two files, one title, two comment headers of `Audit.lean`. `Audit.lean` was compiled again: 169 entries, identical to the ledger. The 3 H65 mutants were compiled again with the imports of `H65.lean`: Lean rejects 3 of 3. Over the 15 mutants, the first error of Lean is inside the changed declaration for 15.",
+   "result": "done; read again in the second look"
+  },
+  {
+   "check": "Second look at the corrections (V2)",
+   "by": "agy, Gemini Carbon (High): same verifier, given the patch and the corrected files",
+   "what": "One run, 2026-12-26T16:22:19Z to 2026-12-26T16:42:50Z, exit code 0, no Lean. Verdict in its report: `FAIL`, because of the script `check_axioms.py`. 6 findings: 3 errors (its own attack script: 6 of 19 inputs got the wrong verdict; an empty list, an empty place between commas, text after the closing bracket and two kinds of cut entries passed), 1 gap (the controls still passed on a copy of the script that allowed every custom axiom except sorryAx), 2 remarks. It judges the two changes to the written proof of H61 correct and complete (own exact check), the counts right, the workflow step in the right directory, and the description of its first report accurate.",
+   "result": "fail on the audit script; the rest confirmed"
+  },
+  {
+   "check": "Follow-up of the second look",
+   "by": "producer (Claude), author's workstation",
+   "what": "Findings confirmed with the producer's own inputs, then `check_axioms.py` rewritten (second version): a search for the lines that look like an entry and are not one. On that version the verifier's attack script, with only the path of its workspace changed, gave 19 of 19 expected verdicts, and the controls (38 cases, 22 altered copies, counted in the verifier's third report) passed. The third look, next row, found that version unsound as well.",
+   "result": "done; read again in the third look"
+  },
+  {
+   "check": "Third look at the audit script (V2)",
+   "by": "agy, Gemini Carbon (High): same verifier, given the second version, its controls, the two paragraphs and two real outputs",
+   "what": "One run, 2026-12-26T16:57:15Z to 2026-12-26T17:13:18Z, exit code 0, no Lean. Verdict in its report: `FAIL`. 6 findings: 4 errors, 1 gap, 1 remark. Its 19 earlier inputs now got the expected verdict (19 of 19) and both real outputs passed, but 7 of 16 new bad inputs passed, 3 of 6 new clean inputs were refused, 9 of 10 altered copies of the script that it wrote were seen by no case of the 38, and 8 of 10 probes of the wording and of the workflow showed a false sentence or the refusal of a clean input.",
+   "result": "fail on the audit script"
+  },
+  {
+   "check": "Follow-up of the third look",
+   "by": "producer (Claude), author's workstation",
+   "what": "Findings confirmed with the producer's own inputs, then `check_axioms.py` rewritten a third time, as a whitelist: every line of the output and of the ledger must be part of an entry exactly as Lean prints it, an empty line, a status line of the local build script or, in the ledger, a comment. Build logs are no longer read, so some inputs that the verifier had called clean are refused on purpose. Controls of that version: 60 cases and 34 altered copies of the script (counted in the fourth look's output). Docstring and two paragraphs rewritten. The fourth look, next row, read that version.",
+   "result": "done; read again in the fourth look"
+  },
+  {
+   "check": "Fourth look at the audit script (V2)",
+   "by": "agy, Gemini Carbon (High): same verifier, given the third version, its controls, the two paragraphs, the workflow file and the two streams of one real run of `lake lean`",
+   "what": "One run, 2026-12-26T17:30:09Z to 2026-12-26T17:47:24Z, exit code 0, no Lean. Verdict in its report: `PASS WITH NOTES`. 5 findings: 0 errors, 1 gap, 4 remarks. Its 38 bad inputs of the earlier looks were refused (38 of 38). Of 20 new bad inputs, 15 were refused; 2 passed against the real ledger (status lines with digits of another script; a carriage return at the very end of the file) and 3 with an altered ledger (a carriage return inside a comment; odd names between guillemets); it classes the 5 as remarks. 12 of 14 clean inputs were accepted; the other 2 are the ledger given as the output (wrongly listed as clean in the producer's brief) and the output of the local build script when it also compiles an import. 10 of 11 altered copies of the script that it wrote were seen by no case of the 60. Wording: 14 of 17 probes held, 3 with a qualification, no false sentence by its count. In the two stream files Lake's own messages are on the standard error, as the producer said; they do not show a warning of `Audit.lean` itself, a build that is not replayed from a cache, or the hosted runner.",
+   "result": "pass with notes"
+  },
+  {
+   "check": "Follow-up of the fourth look",
+   "by": "producer (Claude), author's workstation",
+   "what": "Findings confirmed with the producer's own inputs, then the script tightened, with no change of design: a carriage return is accepted only right before a line feed; control characters and Unicode line separators are refused in names; a name is not empty and does not start with a prime; status lines take ASCII digits and a plain module and file name; a file that is not valid UTF-8 fails with a message. The docstring now says that the output of the local build script is accepted only when the imports are already built. On the current version, the verifier's own scripts of its third and fourth looks (only the path of the workspace changed; six output files, some inputs in two of them): 118 of the 118 inputs that it expects refused are refused; 21 of the 32 that it expects accepted are accepted, and the others are 11 distinct inputs refused on purpose (listed in the record). Of its 21 altered copies, 11 apply as written and 5 have a copy of the same rule in the controls; each of these is caught by a case; the other 5 weaken rules that were removed with the reading of build logs. The controls are now 90 cases and 61 altered copies of the script, each caught by at least one case; they remain examples. The real outputs of Lean kept on the workstation pass.",
+   "result": "done; these last changes were read by no second family"
+  },
+  {
+   "check": "Build on another machine",
+   "by": "GitHub Actions, workflow lean-niemeier, hosted runner",
+   "what": "Build of the package lean-niemeier from a clean checkout, then comparison of the axioms with AXIOMS.txt. First run of this workflow (run 51957673105, pull request 13): every step succeeded, job time 23 min 35 s. Log: `Build completed successfully (19590 jobs).`; `PASS: 169 entries, identical to the ledger`; `Audit passed on 15 file(s).` Covers H62 and H71; does not compile H61, H65, H76.",
+   "result": "pass"
+  },
+  {
+   "check": "Existing library",
+   "by": "GitHub Actions, workflow DualScale CI",
+   "what": "Jobs ci and lean-kernel-live succeeded on the reviewed commit. This workflow does not compile any of the five files.",
+   "result": "pass, does not cover the five files"
+  },
+  {
+   "check": "Static scan on a third machine",
+   "by": "HiveMind gateway (audit endpoint, pattern rules)",
+   "what": "The five files, cut in 19 pieces (98,477 characters) because the service reads about 8 KiB per call: no forbidden token. Two altered pieces (a `sorry`, an `axiom`) were rejected. A pattern scan, not a kernel check.",
+   "result": "pass, static only"
+  },
+  {
+   "check": "Request to other machines",
+   "by": "message bus of the swarm",
+   "what": "A request for a verification by a model family other than Claude, on another machine, was published on the AgoraSwarmHermes bus on 26 December 2026 at 14:14 UTC (event amcp-c1a0b98224104aed). The result of the first cross-family run was published there at 16:11 UTC (event amcp-2220e5b4bd5f4cab), and a second note, about the three later looks, at 18:04 UTC (event amcp-e3110b5c33424fb8). The bus was read again at 18:05 UTC: no event about this request other than these three, which are the producer's own. No other machine had answered.",
+   "result": "requested, no answer"
+  },
+  {
+   "check": "Human review",
+   "by": "nobody",
+   "what": "No human mathematician has read the statements, the proofs, the Lean files or this text.",
+   "result": "not done"
+  }
+ ],
+ "notes": [
+  "The five Lean files of the hypotheses are identical to the reviewed commit. The only Lean file changed after it is `Niemeier/Audit.lean` (two comment lines).",
+  "Changed after the reviewed commit: the script `check_axioms.py` and its controls (rewritten three times, then tightened), one step of the workflow, the written proof of H61 (one paragraph, one clause, the clause also in this article), counts and one title in the documents, code spans around the formulas of one sentence of the written proof of H62. The second look read all of these; the later looks read the script, its controls, the two paragraphs about them and the workflow file. The fourth look read the third version of the script and of its controls. What was changed after it (rules tightened, cases and altered copies added, docstring and two paragraphs) was read by no second family. No second family has read this article.",
+  "H61, H65 and H76 were compiled on one machine only, the author's workstation (by the producer and by the verifier). The build on a hosted runner covers H62 and H71.",
+  "The workflow has not run since its new step was added. It gives the script the standard output of `lake lean`; in one local run that output held the entries only (`producer_checks/raw/lake_streams.txt`); the hosted runner was not observed."
+ ]
+}

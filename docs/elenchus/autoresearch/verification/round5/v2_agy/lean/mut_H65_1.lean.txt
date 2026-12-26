@@ -1,0 +1,144 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Field.Power
+
+namespace DualScale.Elenchus.Autoresearch.H65
+
+section Field
+
+variable {K : Type*} [Field K] [CharZero K]
+
+/-! ## The field `ℚ(√5, 2^(1/3))` -/
+
+/-- `(1 - (s-1)/2 · c)^8`, reduced with `s² = 5` and `c³ = 2`. Here `(s - 1)/2 = 1/g`. -/
+theorem w_pow_eight (s c : K) (hs : s ^ 2 = 5) (hc : c ^ 3 = 2) :
+    (1 - (s - 1) / 2 * c) ^ 8 =
+      1233 - 560 * s + (958 - 422 * s) * c + (752 - 336 * s) * c ^ 2 := by
+  have h2 : (1 - (s - 1) / 2 * c) ^ 2 = 1 + c - c * s + 3 / 2 * c ^ 2 - 1 / 2 * c ^ 2 * s := by
+    linear_combination (1 / 4 * c ^ 2) * hs
+  have h4 : (1 - (s - 1) / 2 * c) ^ 4 =
+      17 - 8 * s + 9 * c - 5 * c * s + 9 * c ^ 2 - 3 * c ^ 2 * s := by
+    have e : (1 - (s - 1) / 2 * c) ^ 4 = ((1 - (s - 1) / 2 * c) ^ 2) ^ 2 := by ring
+    rw [e, h2]
+    linear_combination
+      (3 - 4 * s + s ^ 2 + 9 / 4 * c - 3 / 2 * c * s + 1 / 4 * c * s ^ 2) * hc +
+        (2 + 1 / 2 * c + c ^ 2) * hs
+  have e : (1 - (s - 1) / 2 * c) ^ 8 = ((1 - (s - 1) / 2 * c) ^ 4) ^ 2 := by ring
+  rw [e, h4]
+  linear_combination
+    (162 - 144 * s + 30 * s ^ 2 + 81 * c - 54 * c * s + 9 * c * s ^ 2) * hc +
+      (124 + 98 * c + 73 * c ^ 2) * hs
+
+/-- `(1 + g c)^8` with `g = (1 + s)/2`, reduced. -/
+theorem v_pow_eight (s c : K) (hs : s ^ 2 = 5) (hc : c ^ 3 = 2) :
+    (1 + (1 + s) / 2 * c) ^ 8 =
+      1233 + 560 * s + (958 + 422 * s) * c + (752 + 336 * s) * c ^ 2 := by
+  have h2 : (1 + (1 + s) / 2 * c) ^ 2 = 1 + c + c * s + 3 / 2 * c ^ 2 + 1 / 2 * c ^ 2 * s := by
+    linear_combination (1 / 4 * c ^ 2) * hs
+  have h4 : (1 + (1 + s) / 2 * c) ^ 4 =
+      17 + 8 * s + 9 * c + 5 * c * s + 9 * c ^ 2 + 3 * c ^ 2 * s := by
+    have e : (1 + (1 + s) / 2 * c) ^ 4 = ((1 + (1 + s) / 2 * c) ^ 2) ^ 2 := by ring
+    rw [e, h2]
+    linear_combination
+      (3 + 4 * s + s ^ 2 + 9 / 4 * c + 3 / 2 * c * s + 1 / 4 * c * s ^ 2) * hc +
+        (2 + 1 / 2 * c + c ^ 2) * hs
+  have e : (1 + (1 + s) / 2 * c) ^ 8 = ((1 + (1 + s) / 2 * c) ^ 4) ^ 2 := by ring
+  rw [e, h4]
+  linear_combination
+    (162 + 144 * s + 30 * s ^ 2 + 81 * c + 54 * c * s + 9 * c * s ^ 2) * hc +
+      (124 + 98 * c + 73 * c ^ 2) * hs
+
+omit [CharZero K] in
+/-- `(c² + 1)^8 = 673 + 536 c + 416 c²` when `c³ = 2`. -/
+theorem z_pow_eight (c : K) (hc : c ^ 3 = 2) :
+    (c ^ 2 + 1) ^ 8 = 673 + 536 * c + 416 * c ^ 2 := by
+  have h2 : (c ^ 2 + 1) ^ 2 = 1 + 2 * c + 2 * c ^ 2 := by linear_combination c * hc
+  have h4 : (c ^ 2 + 1) ^ 4 = 17 + 12 * c + 8 * c ^ 2 := by
+    have e : (c ^ 2 + 1) ^ 4 = ((c ^ 2 + 1) ^ 2) ^ 2 := by ring
+    rw [e, h2]
+    linear_combination (8 + 4 * c) * hc
+  have e : (c ^ 2 + 1) ^ 8 = ((c ^ 2 + 1) ^ 4) ^ 2 := by ring
+  rw [e, h4]
+  linear_combination (192 + 64 * c) * hc
+
+/-- **The trace.** `(s+1)(1 - c/g)^8 + (s-1)(1 + g c)^8 = 2 s (c² + 1)^8`. -/
+theorem trace_identity (s c : K) (hs : s ^ 2 = 5) (hc : c ^ 3 = 2) :
+    (s + 1) * (1 - (s - 1) / 2 * c) ^ 8 + (s - 1) * (1 + (1 + s) / 2 * c) ^ 8 =
+      2 * s * (c ^ 2 + 1) ^ 8 := by
+  rw [w_pow_eight s c hs hc, v_pow_eight s c hs hc, z_pow_eight c hc]
+  ring
+
+/-- **The norm.** `(1 + g c)(1 - c/g) = (c - 1)(c² + 1)`. -/
+theorem den_mul (s c : K) (hs : s ^ 2 = 5) (hc : c ^ 3 = 2) :
+    (1 + (1 + s) / 2 * c) * (1 - (s - 1) / 2 * c) = (c - 1) * (c ^ 2 + 1) := by
+  linear_combination (-1 : K) * hc + (-1 / 4 * c ^ 2) * hs
+
+lemma s_ne_zero (s : K) (hs : s ^ 2 = 5) : s ≠ 0 := by
+  rintro rfl
+  exact (by norm_num : (5 : K) ≠ 0) (by rw [← hs]; ring)
+
+/-- `c² + 1 ≠ 0` when `c³ = 2`. -/
+theorem sq_add_one_ne_zero (c : K) (hc : c ^ 3 = 2) : c ^ 2 + 1 ≠ 0 := by
+  intro h
+  have h1 : c = -2 := by linear_combination (-1 : K) * hc + c * h
+  have h2 : (5 : K) = 0 := by rw [h1] at h; linear_combination h
+  exact (by norm_num : (5 : K) ≠ 0) h2
+
+/-- `1 + g c ≠ 0` when `s² = 5` and `c³ = 2`. -/
+theorem den_ne_zero (s c : K) (hs : s ^ 2 = 5) (hc : c ^ 3 = 2) : 1 + (1 + s) / 2 * c ≠ 0 := by
+  intro h
+  have hm := den_mul s c hs hc
+  rw [h, zero_mul] at hm
+  rcases mul_eq_zero.mp hm.symm with h1 | h1
+  · have h2 : c = 1 := by linear_combination h1
+    rw [h2] at hc
+    norm_num at hc
+  · exact sq_add_one_ne_zero c hc h1
+
+/-- **`α + α' = 1`**, where `α'` is the conjugate of `α` under `s ↦ -s`. -/
+theorem alpha_add_conj (s c : K) (hs : s ^ 2 = 5) (hc : c ^ 3 = 2) :
+    (s + 1) / (2 * s) * ((1 - (s - 1) / 2 * c) / (c ^ 2 + 1)) ^ 8 +
+      (s - 1) / (2 * s) * ((1 + (1 + s) / 2 * c) / (c ^ 2 + 1)) ^ 8 = 1 := by
+  have hs0 : s ≠ 0 := s_ne_zero s hs
+  have hz := sq_add_one_ne_zero c hc
+  have ht := trace_identity s c hs hc
+  have hz8 : (c ^ 2 + 1) ^ 8 ≠ 0 := pow_ne_zero 8 hz
+  rw [div_pow, div_pow, div_mul_div_comm, div_mul_div_comm, ← add_div,
+    div_eq_one_iff_eq (mul_ne_zero (mul_ne_zero two_ne_zero hs0) hz8)]
+  linear_combination ht
+
+/-- **H65, first row.** With `s² = 5`, `c³ = 2` and `g = (1 + s)/2`, the number
+`α = ((s + 1)/(2 s)) ((c - 1)/(1 + g c))^8` satisfies `α (1 - α) = (1/5) ((c - 1)/(c² + 1))^8`. -/
+theorem alpha_identity (s c : K) (hs : s ^ 2 = 5) (hc : c ^ 3 = 2) :
+    (s + 1) / (2 * s) * ((c - 1) / (1 + (1 + s) / 2 * c)) ^ 8 *
+        (1 - (s + 1) / (2 * s) * ((c - 1) / (1 + (1 + s) / 2 * c)) ^ 8) =
+      1 / 25 * ((c - 1) / (c ^ 2 + 1)) ^ 8 := by
+  have hs0 : s ≠ 0 := s_ne_zero s hs
+  have hz := sq_add_one_ne_zero c hc
+  have hd := den_ne_zero s c hs hc
+  have hm := den_mul s c hs hc
+  -- the two quotients
+  have hA : (c - 1) / (1 + (1 + s) / 2 * c) = (1 - (s - 1) / 2 * c) / (c ^ 2 + 1) := by
+    rw [div_eq_div_iff hd hz]
+    linear_combination (-1 : K) * hm
+  have hAB : (1 - (s - 1) / 2 * c) / (c ^ 2 + 1) * ((1 + (1 + s) / 2 * c) / (c ^ 2 + 1)) =
+      (c - 1) / (c ^ 2 + 1) := by
+    rw [div_mul_div_comm, div_eq_div_iff (mul_ne_zero hz hz) hz]
+    linear_combination (c ^ 2 + 1) * hm
+  have htr := alpha_add_conj s c hs hc
+  rw [hA]
+  set A := (1 - (s - 1) / 2 * c) / (c ^ 2 + 1) with hAdef
+  set B := (1 + (1 + s) / 2 * c) / (c ^ 2 + 1) with hBdef
+  have h1 : 1 - (s + 1) / (2 * s) * A ^ 8 = (s - 1) / (2 * s) * B ^ 8 := by
+    linear_combination (-1 : K) * htr
+  have h2s : 2 * s ≠ 0 := mul_ne_zero two_ne_zero hs0
+  have hk : (s + 1) / (2 * s) * ((s - 1) / (2 * s)) = 1 / 5 := by
+    rw [div_mul_div_comm, div_eq_div_iff (mul_ne_zero h2s h2s) (by norm_num)]
+    linear_combination hs
+  rw [h1, ← hAB]
+  linear_combination (A ^ 8 * B ^ 8) * hk
+
+end Field
+end DualScale.Elenchus.Autoresearch.H65

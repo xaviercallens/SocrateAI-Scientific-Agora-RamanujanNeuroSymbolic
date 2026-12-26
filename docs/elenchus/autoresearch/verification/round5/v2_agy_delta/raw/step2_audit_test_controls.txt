@@ -1,0 +1,209 @@
+=== 1. Controls against NEW check_axioms.py ===
+Command: python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_new/test_check_axioms.py -v
+Exit code: 0 (1.502s)
+test_build_log_passes_and_ignores_standard_entries_of_other_files (__main__.CheckAxiomsControls.test_build_log_passes_and_ignores_standard_entries_of_other_files) ... ok
+test_build_log_where_another_file_prints_sorry (__main__.CheckAxiomsControls.test_build_log_where_another_file_prints_sorry) ... ok
+test_custom_axiom_in_an_entry_printed_on_several_lines (__main__.CheckAxiomsControls.test_custom_axiom_in_an_entry_printed_on_several_lines) ... ok
+test_empty_output (__main__.CheckAxiomsControls.test_empty_output) ... ok
+test_entry_that_cannot_be_read_is_not_skipped (__main__.CheckAxiomsControls.test_entry_that_cannot_be_read_is_not_skipped) ... ok
+test_missing_entry (__main__.CheckAxiomsControls.test_missing_entry) ... ok
+test_new_entry (__main__.CheckAxiomsControls.test_new_entry) ... ok
+test_primed_name_in_both_files_passes (__main__.CheckAxiomsControls.test_primed_name_in_both_files_passes) ... ok
+test_primed_name_not_in_the_ledger (__main__.CheckAxiomsControls.test_primed_name_not_in_the_ledger) ... ok
+test_primed_name_with_sorry (__main__.CheckAxiomsControls.test_primed_name_with_sorry) ... ok
+test_sorry_in_an_existing_entry (__main__.CheckAxiomsControls.test_sorry_in_an_existing_entry) ... ok
+test_sorry_text_outside_any_entry (__main__.CheckAxiomsControls.test_sorry_text_outside_any_entry) ... ok
+test_two_entries_swapped (__main__.CheckAxiomsControls.test_two_entries_swapped) ... ok
+test_unaltered_output_passes_with_every_entry_read (__main__.CheckAxiomsControls.test_unaltered_output_passes_with_every_entry_read) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.284s
+
+OK
+
+=== 2. SAME 14 controls against OLD check_axioms.py (3a4377e) ===
+Command: python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py -v
+Exit code: 1 (1.375s)
+test_build_log_passes_and_ignores_standard_entries_of_other_files (__main__.CheckAxiomsControls.test_build_log_passes_and_ignores_standard_entries_of_other_files) ... ok
+test_build_log_where_another_file_prints_sorry (__main__.CheckAxiomsControls.test_build_log_where_another_file_prints_sorry) ... FAIL
+test_custom_axiom_in_an_entry_printed_on_several_lines (__main__.CheckAxiomsControls.test_custom_axiom_in_an_entry_printed_on_several_lines) ... ok
+test_empty_output (__main__.CheckAxiomsControls.test_empty_output) ... ok
+test_entry_that_cannot_be_read_is_not_skipped (__main__.CheckAxiomsControls.test_entry_that_cannot_be_read_is_not_skipped) ... FAIL
+test_missing_entry (__main__.CheckAxiomsControls.test_missing_entry) ... ok
+test_new_entry (__main__.CheckAxiomsControls.test_new_entry) ... ok
+test_primed_name_in_both_files_passes (__main__.CheckAxiomsControls.test_primed_name_in_both_files_passes) ... FAIL
+test_primed_name_not_in_the_ledger (__main__.CheckAxiomsControls.test_primed_name_not_in_the_ledger) ... FAIL
+test_primed_name_with_sorry (__main__.CheckAxiomsControls.test_primed_name_with_sorry) ... FAIL
+test_sorry_in_an_existing_entry (__main__.CheckAxiomsControls.test_sorry_in_an_existing_entry) ... ok
+test_sorry_text_outside_any_entry (__main__.CheckAxiomsControls.test_sorry_text_outside_any_entry) ... FAIL
+test_two_entries_swapped (__main__.CheckAxiomsControls.test_two_entries_swapped) ... ok
+test_unaltered_output_passes_with_every_entry_read (__main__.CheckAxiomsControls.test_unaltered_output_passes_with_every_entry_read) ... ok
+
+======================================================================
+FAIL: test_build_log_where_another_file_prints_sorry (__main__.CheckAxiomsControls.test_build_log_where_another_file_prints_sorry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 117, in test_build_log_where_another_file_prints_sorry
+    self.assert_rejected(log, "Other.bad_thm")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 56, in assert_rejected
+    self.assertEqual(code, 1, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+
+
+======================================================================
+FAIL: test_entry_that_cannot_be_read_is_not_skipped (__main__.CheckAxiomsControls.test_entry_that_cannot_be_read_is_not_skipped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 120, in test_entry_that_cannot_be_read_is_not_skipped
+    self.assert_rejected(self.clean + "Some.name_without_quotes depends on axioms: [propext]\n", "could not be read")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 56, in assert_rejected
+    self.assertEqual(code, 1, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+
+
+======================================================================
+FAIL: test_primed_name_in_both_files_passes (__main__.CheckAxiomsControls.test_primed_name_in_both_files_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 104, in test_primed_name_in_both_files_passes
+    self.assertIn(f"PASS: {number_of_entries(self.clean) + 1} entries", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PASS: 170 entries' not found in 'PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom\n'
+
+======================================================================
+FAIL: test_primed_name_not_in_the_ledger (__main__.CheckAxiomsControls.test_primed_name_not_in_the_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 98, in test_primed_name_not_in_the_ledger
+    self.assert_rejected(self.clean + f"'Some.Name.with_prime'' depends on axioms: {STANDARD_LIST}\n", "Some.Name.with_prime'")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 56, in assert_rejected
+    self.assertEqual(code, 1, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+
+
+======================================================================
+FAIL: test_primed_name_with_sorry (__main__.CheckAxiomsControls.test_primed_name_with_sorry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 95, in test_primed_name_with_sorry
+    self.assert_rejected(self.clean + "'Some.Name.with_prime'' depends on axioms: [sorryAx]\n", "sorryAx")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 56, in assert_rejected
+    self.assertEqual(code, 1, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+
+
+======================================================================
+FAIL: test_sorry_text_outside_any_entry (__main__.CheckAxiomsControls.test_sorry_text_outside_any_entry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 123, in test_sorry_text_outside_any_entry
+    self.assert_rejected(self.clean + "warning: declaration uses sorryAx\n", "sorryAx")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_old/test_check_axioms.py", line 56, in assert_rejected
+    self.assertEqual(code, 1, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.989s
+
+FAILED (failures=6)
+
+=== 3. Control-Adequacy Probe M1: Mutant allowing ALL custom axioms (only blocking sorryAx) ===
+Command: python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_mut1_allow_custom_axioms/test_check_axioms.py -v
+Exit code: 0 (1.600s)
+test_build_log_passes_and_ignores_standard_entries_of_other_files (__main__.CheckAxiomsControls.test_build_log_passes_and_ignores_standard_entries_of_other_files) ... ok
+test_build_log_where_another_file_prints_sorry (__main__.CheckAxiomsControls.test_build_log_where_another_file_prints_sorry) ... ok
+test_custom_axiom_in_an_entry_printed_on_several_lines (__main__.CheckAxiomsControls.test_custom_axiom_in_an_entry_printed_on_several_lines) ... ok
+test_empty_output (__main__.CheckAxiomsControls.test_empty_output) ... ok
+test_entry_that_cannot_be_read_is_not_skipped (__main__.CheckAxiomsControls.test_entry_that_cannot_be_read_is_not_skipped) ... ok
+test_missing_entry (__main__.CheckAxiomsControls.test_missing_entry) ... ok
+test_new_entry (__main__.CheckAxiomsControls.test_new_entry) ... ok
+test_primed_name_in_both_files_passes (__main__.CheckAxiomsControls.test_primed_name_in_both_files_passes) ... ok
+test_primed_name_not_in_the_ledger (__main__.CheckAxiomsControls.test_primed_name_not_in_the_ledger) ... ok
+test_primed_name_with_sorry (__main__.CheckAxiomsControls.test_primed_name_with_sorry) ... ok
+test_sorry_in_an_existing_entry (__main__.CheckAxiomsControls.test_sorry_in_an_existing_entry) ... ok
+test_sorry_text_outside_any_entry (__main__.CheckAxiomsControls.test_sorry_text_outside_any_entry) ... ok
+test_two_entries_swapped (__main__.CheckAxiomsControls.test_two_entries_swapped) ... ok
+test_unaltered_output_passes_with_every_entry_read (__main__.CheckAxiomsControls.test_unaltered_output_passes_with_every_entry_read) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.352s
+
+OK
+
+=== 4. Control-Adequacy Probe M2: Mutant reverting primed-name regex to `[^'\n]+` ===
+Command: python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_mut2_broken_prime_regex/test_check_axioms.py -v
+Exit code: 1 (1.714s)
+test_build_log_passes_and_ignores_standard_entries_of_other_files (__main__.CheckAxiomsControls.test_build_log_passes_and_ignores_standard_entries_of_other_files) ... ok
+test_build_log_where_another_file_prints_sorry (__main__.CheckAxiomsControls.test_build_log_where_another_file_prints_sorry) ... ok
+test_custom_axiom_in_an_entry_printed_on_several_lines (__main__.CheckAxiomsControls.test_custom_axiom_in_an_entry_printed_on_several_lines) ... ok
+test_empty_output (__main__.CheckAxiomsControls.test_empty_output) ... ok
+test_entry_that_cannot_be_read_is_not_skipped (__main__.CheckAxiomsControls.test_entry_that_cannot_be_read_is_not_skipped) ... FAIL
+test_missing_entry (__main__.CheckAxiomsControls.test_missing_entry) ... ok
+test_new_entry (__main__.CheckAxiomsControls.test_new_entry) ... ok
+test_primed_name_in_both_files_passes (__main__.CheckAxiomsControls.test_primed_name_in_both_files_passes) ... FAIL
+test_primed_name_not_in_the_ledger (__main__.CheckAxiomsControls.test_primed_name_not_in_the_ledger) ... FAIL
+test_primed_name_with_sorry (__main__.CheckAxiomsControls.test_primed_name_with_sorry) ... ok
+test_sorry_in_an_existing_entry (__main__.CheckAxiomsControls.test_sorry_in_an_existing_entry) ... ok
+test_sorry_text_outside_any_entry (__main__.CheckAxiomsControls.test_sorry_text_outside_any_entry) ... ok
+test_two_entries_swapped (__main__.CheckAxiomsControls.test_two_entries_swapped) ... ok
+test_unaltered_output_passes_with_every_entry_read (__main__.CheckAxiomsControls.test_unaltered_output_passes_with_every_entry_read) ... ok
+
+======================================================================
+FAIL: test_entry_that_cannot_be_read_is_not_skipped (__main__.CheckAxiomsControls.test_entry_that_cannot_be_read_is_not_skipped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_mut2_broken_prime_regex/test_check_axioms.py", line 120, in test_entry_that_cannot_be_read_is_not_skipped
+    self.assert_rejected(self.clean + "Some.name_without_quotes depends on axioms: [propext]\n", "could not be read")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_mut2_broken_prime_regex/test_check_axioms.py", line 56, in assert_rejected
+    self.assertEqual(code, 1, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+
+
+======================================================================
+FAIL: test_primed_name_in_both_files_passes (__main__.CheckAxiomsControls.test_primed_name_in_both_files_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_mut2_broken_prime_regex/test_check_axioms.py", line 104, in test_primed_name_in_both_files_passes
+    self.assertIn(f"PASS: {number_of_entries(self.clean) + 1} entries", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'PASS: 170 entries' not found in 'PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom\n'
+
+======================================================================
+FAIL: test_primed_name_not_in_the_ledger (__main__.CheckAxiomsControls.test_primed_name_not_in_the_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_mut2_broken_prime_regex/test_check_axioms.py", line 98, in test_primed_name_not_in_the_ledger
+    self.assert_rejected(self.clean + f"'Some.Name.with_prime'' depends on axioms: {STANDARD_LIST}\n", "Some.Name.with_prime'")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_mut2_broken_prime_regex/test_check_axioms.py", line 56, in assert_rejected
+    self.assertEqual(code, 1, text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.355s
+
+FAILED (failures=3)
+
+=== 5. Real Lean 4 `declaration uses 'sorry'` warning vs Control 14's `declaration uses sorryAx` ===
+Command: python3 /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/after/dualscale/lean-niemeier/check_axioms.py /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/out/raw/step2_real_lean_sorry_warning.out /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta/after/dualscale/lean-niemeier/AXIOMS.txt
+Exit code: 0 (0.094s)
+Stdout: PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+
+=== Summary of Step 2 Issues ===
+  [1] CONTROL DEFECT (M1 SURVIVED ALL 14 CONTROLS): Mutating `a not in STANDARD` to `a == 'sorryAx'` (accepting EVERY custom non-standard axiom!) passes 14/14 controls in test_check_axioms.py, because `test_custom_axiom_in_an_entry_printed_on_several_lines` leaves `myAxiom` out of the ledger and only asserts `'myAxiom' in text` (satisfied by the ledger-mismatch diff `audit says [propext, myAxiom, Quot.sound]`).
+  [2] CONTROL WEAKNESS (M2): `test_primed_name_with_sorry` passes (`ok`) even when `ENTRY` cannot parse primed names at all, because line 105 (`if 'sorryAx' in output`) rejects the raw substring `'sorryAx'` and `test_primed_name_with_sorry` only asserts `'sorryAx'` (not `'Some.Name.with_prime\''`).

@@ -1,0 +1,13 @@
+import Niemeier.RealZeroIntervals
+
+open LSeries DualScale.Niemeier
+
+-- Mutant H71-1: change threshold h <= 4 to h <= 5 in zExt_ten_neg, keeping original proof
+theorem zExt_ten_neg_mut {h : ℕ} (hh : h ≤ 5) : (zExt h ((10 : ℝ) : ℂ)).re < 0 := by
+  rw [zExt_ten_re]
+  obtain ⟨hz1, -⟩ := zeta_ten_bounds
+  obtain ⟨hL1, hL2⟩ := LSeries_tau_re_bounds_of_nine (x := 10) (by norm_num)
+  have hc : 24 * (h : ℝ) - 65520 / 691 ≤ 816 / 691 := by
+    have : (h : ℝ) ≤ 4 := by exact_mod_cast hh
+    linarith
+  nlinarith [mul_nonneg (sub_nonneg.mpr hc) (by linarith : (0 : ℝ) ≤ (LSeries FrustratedOptimality.Leech.tau ((10 : ℝ) : ℂ)).re)]

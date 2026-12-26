@@ -1,0 +1,8 @@
+audit_after_fix rc=0 sec=231
+check_axioms rc=0
+H61_lemma rc=0 sec=71
+H65_lemmas rc=0 sec=207
+mut_H65_1_fullimport rc=1 sec=34
+mut_H65_2_fullimport rc=1 sec=26
+mut_H65_3_fullimport rc=1 sec=21
+done

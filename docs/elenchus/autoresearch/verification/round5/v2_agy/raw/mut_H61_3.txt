@@ -1,0 +1,15 @@
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H61_3.lean:152:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (-1) ^ (-1 - j)
+in the target expression
+  ↑(1 ^ j) * x ^ (e j 0).toNat + ↑(1 ^ (-1 - j)) * x ^ (e j 0).toNat = 0
+
+case refine_1
+R : Type u_1
+inst✝ : CommRing R
+x : R
+M : ℕ
+j : ℤ
+ha✝ : j ∈ Finset.Icc (-1 - ↑0 - ↑M) ↑M
+he : e (-1 - j) 0 = e j 0
+hpow : (-1) ^ (-1 - j) = -(-1) ^ j
+⊢ ↑(1 ^ j) * x ^ (e j 0).toNat + ↑(1 ^ (-1 - j)) * x ^ (e j 0).toNat = 0

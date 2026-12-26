@@ -1,0 +1,578 @@
+% Lean 4 proofs for five statements found by an automated search (autoresearch round 5).
+% Built by build_paper.py (XeLaTeX). Everything under generated/ is written by that script from the
+% repository files: Lean statements, counts, hashes, the verification table. Nothing there is typed.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+\setmathfont{TeX Gyre DejaVu Math}
+\usepackage{newunicodechar}
+\usepackage{fancyvrb}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers]{natbib}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\DeclareRobustCommand{\lean}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\newcommand{\leaninput}[1]{\VerbatimInput[fontsize=\small,frame=leftline,framesep=3mm,xleftmargin=4mm]{generated/#1.lean}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\emergencystretch=2.5em
+\setlist{itemsep=0.1em,topsep=0.2em}
+
+\input{generated/facts.tex}
+\input{generated/tables.tex}
+
+\title{Lean 4 proofs for five statements found by an automated search\\[2mm]
+\large Level-2 trace identities, a degree-9 identity of the lost notebook, real zeros of Niemeier zeta functions,
+sums of squares of Loeschian numbers, and an involution law for the Rogers--Ramanujan zeros}
+\author{Xavier Callens\\ \small SocrateAI Lab}
+\date{\PaperDate\quad (version \PaperVersion)}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{Status of this text.} The statements were found by an automated search; the proofs, the Lean files and this
+text were written by AI agents (Claude, Anthropic) working for the author. \textbf{No human mathematician has reviewed
+any of it.} The Lean kernel checked the formal statements that are quoted in the grey-ruled boxes, and nothing else:
+it did not check that these statements say what the surrounding prose says, nor the written proofs.
+\textbf{No claim of novelty is made.} Section~\ref{sec:verif} lists who checked what, and
+Section~\ref{sec:open} what is not proved.}}
+\end{center}
+
+\begin{abstract}
+Five statements that came out of a hypothesis loop run on a formalisation project around Ramanujan's work are
+recorded, with what has been proved about each. (1)~For $\varphi = 2P(x^2) - P(x)$, the Eisenstein series of weight~2
+and level~2, the coefficients of $\varphi^{-k}$ at $n$ and $2n$ are tied to those of $G_k(Q,R)/R^k$, for every $k$ and
+every $n$, where $G_k$ obeys a three-term recurrence. (2)~Two identities of the shape
+$\alpha(1-\alpha) = \tfrac15\bigl((c-1)/(c^2+1)\bigr)^8$ from a table of page~52 of the lost notebook hold in every
+field of characteristic~0, and another reading of the handwriting gives a false identity. (3)~For each of the 21
+Niemeier lattices with Coxeter number $h \ge 4$, the continued Epstein zeta function has a real zero in an explicit
+interval of length~1. (4)~For sums of squares of Loeschian numbers, $16n$ is a sum of $k \le 7$ such squares exactly
+when $n$ is, and three infinite families need at least eight squares. (5)~The formal root $D(u)$ attached to the zeros
+of Ramanujan's entire function of page~57 satisfies $D(u)\,D(-u/D(u)) = 1$. Statements (1), (2), (3) are proved in
+Lean~4 with Mathlib. For (4), Lean has one direction and the converse is open. For (5), Lean has one step only, a
+functional equation on finite windows; the rest is a written proof. All Lean proofs use only the axioms
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{Where the statements come from.} The repository
+\begin{center}
+\url{https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic}
+\end{center}
+formalises parts of Ramanujan's work in Lean~4, among them statements read by AI agents from the facsimile of the lost
+notebook \cite{Narosa1988}. It contains a search loop (``autoresearch'', file \lean{docs/elenchus/autoresearch/program.md}). A hypothesis is written
+and frozen before its first test; it is tested in exact integer or rational arithmetic; a statement that fails is
+recorded as failed and a changed statement receives a new identifier. Round~5 produced sixteen hypotheses,
+H61 to H76; seven were kept. This text is about the five of them for which a proof was then attempted: H61, H62, H65,
+H71 and H76. Their frozen statements are in \lean{docs/elenchus/autoresearch/hypotheses/}.
+
+\paragraph{What is proved.} Table~\ref{tab:status} gives the state of each. ``Lean'' means: a theorem whose statement
+is quoted in this text was accepted by the Lean kernel. ``Written'' means: a proof in ordinary mathematical prose,
+read by AI agents only.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lp{0.50\textwidth}p{0.33\textwidth}@{}}
+\toprule
+Id & Statement & State \\
+\midrule
+H62 & Level-2 trace identities for $\varphi^{-k}$ & Lean, every $n$ and every $k$ (Theorem~\ref{thm:h62}) \\
+H65 & Two identities of page~52, degree~9 & Lean, any field of characteristic~0 (Theorem~\ref{thm:h65}) \\
+H71 & A real zero in a unit interval, $h\ge4$ & Lean, existence only (Theorem~\ref{thm:h71}) \\
+H76 & Sums of squares of Loeschian numbers & Lean, one direction; converse open (Theorem~\ref{thm:h76}) \\
+H61 & $D(u)\,D(-u/D(u))=1$ & written proof; Lean for one step (Theorem~\ref{thm:h61}, Proposition~\ref{prop:h61lean}) \\
+\bottomrule
+\end{tabular}
+\caption{The five statements.}\label{tab:status}
+\end{table}
+
+\paragraph{The Lean files.} Two Lean packages of the repository are used. The package \lean{dualscale/lean}
+(toolchain \lean{\ToolchainMain}, Mathlib) holds H61, H65 and H76. The package \lean{dualscale/lean-niemeier}
+(toolchain \lean{\ToolchainNiemeier}, Mathlib and the Tau~Ceti library \cite{TauCeti2026}) holds H62 and H71; its
+theorems about the L-function of $\Delta$ rest on Tau~Ceti and on a vendored package of the author
+(\lean{FrustratedOptimality}), both written by AI agents and taken here as a trust base. Table~\ref{tab:files} is
+generated from the files at the commit named in Section~\ref{sec:verif}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Id & File & theorems & lemmas & SHA-256 (first 16 hex digits) \\
+\midrule
+\FilesRows
+\bottomrule
+\end{tabular}
+\caption{The five Lean files. Counts are the numbers of top-level \lean{theorem} and \lean{lemma} declarations.}
+\label{tab:files}
+\end{table}
+
+\paragraph{Notation.} $P$, $Q$, $R$ are Ramanujan's Eisenstein series in the variable $x$ \cite{Ramanujan1916}:
+$P = 1 - 24\sum_{n\ge1} \sigma_1(n)x^n$, $Q = 1 + 240\sum \sigma_3(n)x^n$, $R = 1 - 504\sum \sigma_5(n)x^n$.
+$\Delta = \sum \tau(n)x^n$ and $L(\Delta,s) = \sum \tau(n)n^{-s}$. $(a;x)_k = \prod_{i=0}^{k-1}(1-ax^i)$.
+$[x^n]f$ is the coefficient of $x^n$ in $f$.
+
+%======================================================================================================
+\section{H62: level-2 trace identities}\label{sec:h62}
+
+Put $\varphi = 2P(x^2) - P(x) = 1 + 24\sum_{k\ \mathrm{odd}} k\,x^k/(1-x^k)$. For a series $f = \sum a_nx^n$ write
+$Uf = \sum a_{2n}x^n$ and $Vf = f(x^2)$. The experiment had found, for $n \le 200$,
+\[
+3\,[x^n]\frac{Q}{R} + [x^n]\frac1\varphi = 4\,[x^{2n}]\frac1\varphi, \qquad
+9\,[x^n]\frac{Q^2}{R^2} = [x^n]\frac1{\varphi^2} + 8\,[x^{2n}]\frac1{\varphi^2},
+\]
+and four more identities of the same kind for the powers 3 to 6, with fitted polynomials in $Q$ and $R$.
+
+\begin{theorem}\label{thm:h62}
+Put $T_k = (-1)^k\varphi^{-k} + 2^{k+1}\,U(\varphi^{-k})$. For every $k \ge 0$, $R^k\,T_k = G_k$ in $\Z[[x]]$, where
+\[
+G_0 = 3,\quad G_1 = 3Q,\quad G_2 = 9Q^2,\quad G_{k+3} = 3Q\,G_{k+2} - 4R^2\,G_k .
+\]
+Hence, for every $k$ and every $n$: $(-1)^k[x^n]\varphi^{-k} + 2^{k+1}[x^{2n}]\varphi^{-k} = [x^n]\bigl(G_k/R^k\bigr)$.
+\end{theorem}
+
+In particular $G_3 = 27Q^3 - 12R^2$, $G_4 = 81Q^4 - 48QR^2$, $G_5 = 243Q^5 - 180Q^2R^2$ and
+$G_6 = 729Q^6 - 648Q^3R^2 + 48R^4$, the four polynomials that the experiment had fitted. The proof has two parts.
+
+\begin{proposition}\label{prop:relations}
+In $\Z[[x]]$:\quad \textup{(A)} $R = 4\varphi^3 - 3Q\varphi$;\quad \textup{(B)} $2R(x^2) = 3Q(x^2)\varphi - \varphi^3$;\quad
+\textup{(C)} $4Q(x^2) = 5\varphi^2 - Q$.
+\end{proposition}
+
+\begin{proof}
+Let $\theta = x\,d/dx$. Ramanujan's equations \cite{Ramanujan1916} are $12\theta P = P^2 - Q$, $3\theta Q = PQ - R$,
+$2\theta R = PR - Q^2$. Since $\theta(Vf) = 2V(\theta f)$, with $P_2 = VP = (\varphi+P)/2$, $Q_2 = VQ$, $R_2 = VR$,
+\[
+6\theta P_2 = P_2^2 - Q_2,\qquad 3\theta Q_2 = (\varphi+P)Q_2 - 2R_2,\qquad 2\theta R_2 = (\varphi+P)R_2 - 2Q_2^2,
+\]
+and $12\theta\varphi = \varphi^2 + 2\varphi P - 4Q_2 + Q$. Let $A = 4\varphi^3 - 3Q\varphi - R$,
+$B = \varphi^3 - 3Q_2\varphi + 2R_2$, $C = 5\varphi^2 - Q - 4Q_2$. A direct computation, which is a polynomial identity
+in $\varphi, P, Q, R, Q_2, R_2$, gives
+\begin{align*}
+12\theta A &= (6P - 12\varphi)A + (12\varphi^2 - 3Q)\,C,\\
+12\theta B &= (6P + 18\varphi)B + (3Q_2 - 3\varphi^2)\,C,\\
+12\theta C &= -4A + 16B + (4P + 2\varphi)\,C.
+\end{align*}
+Let $a_n, b_n, c_n$ be the coefficients of $A, B, C$ and suppose that they vanish for all indices below $n$. The
+constant terms of the multipliers are $-6$ and $9$; $24$ and $0$; $-4$, $16$ and $6$. So the coefficient of $x^n$ gives
+\[
+(12n+6)\,a_n = 9c_n,\qquad (12n-24)\,b_n = 0,\qquad (12n-6)\,c_n = -4a_n + 16b_n .
+\]
+If $n \ne 2$ then $b_n = 0$. Then $(12n-6)(12n+6)a_n = 9(12n-6)c_n = -36a_n$, that is $144n^2a_n = 0$, so $a_n = 0$
+for $n \ge 1$ and then $c_n = 0$. Two values remain: $a_0 = 4 - 3 - 1 = 0$, and $b_2$. With
+$\varphi = 1 + 24x + 24x^2 + \dots$, $Q_2 = 1 + 240x^2 + \dots$, $R_2 = 1 - 504x^2 + \dots$, one finds
+$b_2 = 1800 - 792 - 1008 = 0$. By induction $A = B = C = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:h62}]
+Work in the domain $\Z[[y]]$ and read a series in $x$ at $x = y^2$. Put $I = 1/\varphi$ (a series in $y$),
+$r = R(y^2)$, $q = Q(y^2)$, and
+\[
+z_1 = -I(y^2),\qquad z_2 = 2I(y),\qquad z_3 = 2I(-y).
+\]
+These are three distinct roots of $rz^3 - 3qz^2 + 4 = 0$. For $z_2$:
+$r(2I)^3 - 3q(2I)^2 + 4 = 4I^3\,(2r - 3q\varphi + \varphi^3) = 0$ by (B) read in the variable $y$. For $z_3$ apply
+$y \mapsto -y$, which fixes $r$ and $q$. For $z_1$: (A) multiplied by $I^3$ is $RI^3 + 3QI^2 - 4 = 0$, read at $y^2$.
+They are distinct: the constant terms are $-1, 2, 2$ and the coefficients of $y$ in $z_2$, $z_3$ are $-48$ and $48$.
+
+In a domain, three distinct roots of $rz^3 - 3qz^2 + 4$ with $r \ne 0$ satisfy $r(z_1+z_2+z_3) = 3q$ and
+$z_1z_2 + z_1z_3 + z_2z_3 = 0$ (subtract the equations two by two and cancel the differences). With
+$S_k = z_1^k + z_2^k + z_3^k$ this gives $S_0 = 3$, $rS_1 = 3q$, $r^2S_2 = 9q^2$, and $rS_{k+3} = 3qS_{k+2} - 4S_k$
+(multiply the equation of each root by $z^k$ and add).
+
+For a series $g$ in $y$, $g(y) + g(-y) = 2(Ug)(y^2)$. So
+$T_k(y^2) = (-1)^kI(y^2)^k + 2^k\bigl(I(y)^k + I(-y)^k\bigr) = S_k$. Since $V$ is injective, $T_0 = 3$, $RT_1 = 3Q$,
+$R^2T_2 = 9Q^2$ and $RT_{k+3} = 3QT_{k+2} - 4T_k$; by induction $R^kT_k = G_k$.
+\end{proof}
+
+\begin{remark}
+The matrix of constant terms in the proof of Proposition~\ref{prop:relations} has eigenvalues $0$, $0$ and
+$24 = 12\cdot2$, which is why two coefficients must be computed. Behind the algebra: $\varphi$ is the Eisenstein
+series of weight 2 for $\Gamma_0(2)$, its three conjugates under the modular group are the roots of
+$4X^3 - 3QX - R$, and $S_k$ is, up to sign, the trace of $\varphi^{-k}$ from level 2 to level 1. This reading is not
+formalised and is not used in the proof.
+\end{remark}
+
+\paragraph{Lean.} File \lean{Niemeier/LevelTwoTrace.lean}. \lean{E₂}, \lean{E4}, \lean{E6} are $P$, $Q$, $R$ as
+elements of $\Z[[X]]$; \lean{invPhi} and \lean{invE6} are the inverses of $\varphi$ and $R$.
+\leaninput{h62_defs}
+\leaninput{h62_thms}
+\lean{trace\_coeff} is the last sentence of Theorem~\ref{thm:h62}; \lean{h62\_i} and \lean{h62\_ii} are the two
+displayed identities of the experiment, for every $n$.
+
+%======================================================================================================
+\section{H65: two identities of page 52}\label{sec:h65}
+
+Page~52 of the lost notebook \cite{Narosa1988} has a table of expressions built on $\sqrt5$ and cube roots. The
+loop read one row as an identity for $\alpha(1-\alpha)$ and tested it numerically with two readings of one glyph,
+a cube root of~2 or of~4.
+
+\begin{theorem}\label{thm:h65}
+Let $K$ be a field of characteristic $0$ and $s, c, t \in K$ with $s^2 = 5$, $c^3 = 2$, $t^3 = 10$. Put $g = (1+s)/2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\alpha = \dfrac{s+1}{2s}\Bigl(\dfrac{c-1}{1+gc}\Bigr)^{8}$ satisfies
+$\alpha(1-\alpha) = \dfrac15\Bigl(\dfrac{c-1}{c^2+1}\Bigr)^{8}$.
+\item $\beta = \dfrac{g^5}{5s}\Bigl(\dfrac{t-1}{1+\frac{3+s}{2s}\,t}\Bigr)^{8}$ satisfies
+$\beta(1-\beta) = \dfrac1{125}\Bigl(\dfrac{t-1}{1+t^2/5}\Bigr)^{8}$.
+\item Over $\R$, with $s = \sqrt5$ and $c = 2^{1/3}$, identity \textup{(a)} becomes false when $1 + gc$ is replaced by
+$1 + gc^2$ (the reading ``cube root of 4'').
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Note $1/g = (s-1)/2$ and $g - 1/g = 1$.
+
+(a) Let $\alpha' = \frac{s-1}{2s}\bigl((c-1)/(1-c/g)\bigr)^8$, the image of $\alpha$ under $s \mapsto -s$.
+\emph{Norm.} $(1+gc)(1-c/g) = 1 + (g-1/g)c - c^2 = 1 + c - c^2$, and $(c-1)(c^2+1) = c^3 - c^2 + c - 1 = 1 + c - c^2$
+because $c^3 = 2$. So
+\begin{equation}\label{eq:N}
+(1+gc)(1-c/g) = (c-1)(c^2+1).
+\end{equation}
+\emph{Denominators.} $c^2+1 \ne 0$: otherwise $2 = c^3 = -c$, so $c = -2$ and $c^2 = 4$. $c \ne 1$ because $c^3 = 2$.
+By \eqref{eq:N}, $1+gc$ and $1-c/g$ are not $0$; and $s \ne 0$.
+\emph{Product.} By \eqref{eq:N},
+$\alpha\alpha' = \frac{s^2-1}{4s^2}\,(c-1)^{16}/\bigl((c-1)(c^2+1)\bigr)^8 = \frac15\bigl((c-1)/(c^2+1)\bigr)^8$.
+\emph{Sum.} By \eqref{eq:N}, $(c-1)/(1+gc) = (1-c/g)/(c^2+1)$ and $(c-1)/(1-c/g) = (1+gc)/(c^2+1)$, so
+$\alpha + \alpha' = 1$ is the identity
+\begin{equation}\label{eq:T}
+(s+1)(1-c/g)^8 + (s-1)(1+gc)^8 = 2s\,(c^2+1)^8 .
+\end{equation}
+Reducing with $s^2 = 5$ and $c^3 = 2$ (three squarings each):
+\begin{align*}
+(1-c/g)^8 &= 1233 - 560s + (958 - 422s)\,c + (752 - 336s)\,c^2,\\
+(1+gc)^8 &= 1233 + 560s + (958 + 422s)\,c + (752 + 336s)\,c^2,\\
+(c^2+1)^8 &= 673 + 536c + 416c^2 .
+\end{align*}
+In \eqref{eq:T} the coefficient of $1$ is $(s+1)(1233-560s) + (s-1)(1233+560s) = 2466s - 1120s = 1346s = 2s\cdot673$;
+that of $c$ is $1916s - 844s = 1072s = 2s\cdot536$; that of $c^2$ is $1504s - 672s = 832s = 2s\cdot416$. So
+\eqref{eq:T} holds, and $\alpha(1-\alpha) = \alpha\alpha'$.
+
+(b) Put $\kappa = (3+s)/(2s) = (3s+5)/10$ and $\kappa' = (5-3s)/10$. Then $\kappa + \kappa' = 1$ and
+$\kappa\kappa' = (25-45)/100 = -1/5$, so $(1+\kappa t)(1+\kappa't) = 1 + t - t^2/5 = (t-1)(1+t^2/5)$ because
+$t^3 = 10$. Also $g^5 = (11+5s)/2$, and $(11+5s)(11-5s)/4 = -1$. The image of $\beta$ under $s \mapsto -s$ is
+$\beta' = -\frac{11-5s}{10s}\bigl((t-1)/(1+\kappa't)\bigr)^8$. As in (a),
+$\beta\beta' = \frac1{25s^2}\bigl((t-1)/(1+t^2/5)\bigr)^8 = \frac1{125}\bigl((t-1)/(1+t^2/5)\bigr)^8$, and
+$\beta + \beta' = 1$ is the identity
+$\frac{11+5s}{2}(1+\kappa't)^8 - \frac{11-5s}{2}(1+\kappa t)^8 = 5s\,(1+t^2/5)^8$, which follows from
+\begin{align*}
+(1+\kappa t)^8 &= \tfrac{20277}{5} + \tfrac{9072}{5}s + \bigl(\tfrac{9342}{5} + \tfrac{20898}{25}s\bigr)t
+ + \bigl(\tfrac{20304}{25} + \tfrac{9072}{25}s\bigr)t^2,\\
+(1+t^2/5)^8 &= \tfrac{1593}{25} + \tfrac{3672}{125}\,t + \tfrac{1728}{125}\,t^2,
+\end{align*}
+and the conjugate formula for $(1+\kappa't)^8$. For instance the constant coefficient is
+$\bigl(-\tfrac{99792}{5} + \tfrac{101385}{5}\bigr)s = \tfrac{1593}{5}s = 5s\cdot\tfrac{1593}{25}$. The denominators
+do not vanish: $1 + t^2/5 = 0$ would give $t^3 = -5t = 10$, $t = -2$, $t^2 = 4$; and $t \ne 1$.
+
+(c) Let $\alpha_4 = \frac{s+1}{2s}\bigl((c-1)/(1+gc^2)\bigr)^8$. Since $c > 1$ and $g > 0$,
+$1 + gc^2 > 1 + gc > 0$, so $0 < \alpha_4 < \alpha$. Also $\alpha < 1/2$, because $(s+1)/(2s) < 1$ and
+$0 < (c-1)/(1+gc) < c - 1 < 1/2$. The function $x(1-x)$ is strictly increasing on $[0, 1/2]$, so
+$\alpha_4(1-\alpha_4) < \alpha(1-\alpha)$, which by (a) is the right-hand side.
+\end{proof}
+
+\paragraph{Lean.} File \lean{H65.lean}; \lean{K} is any field of characteristic~0.
+\leaninput{h65_thms}
+The file also has \lean{alpha\_identity\_real} and \lean{beta\_identity\_real}, the cases $s = \sqrt5$,
+$c = 2^{1/3}$, $t = 10^{1/3}$ in $\R$. Nothing is proved about the meaning of $\alpha$: that it is a singular
+modulus of degree~9, or any modular statement, is outside this text; and which glyph is on the page is a question
+about the manuscript.
+
+%======================================================================================================
+\section{H71: a real zero in a unit interval}\label{sec:h71}
+
+For a Niemeier lattice $N$ with roots, of Coxeter number $h$, the theta series is $E_{12} + c_h\Delta$ with
+$c_h = 24h - 65520/691$, so $Z_N(s) = \sum_{m\ge1} r_N(2m)\,m^{-s}$ converges for $\operatorname{Re}s > 12$ and
+continues to $\operatorname{Re}s > 7$ as
+\[
+Z_h(s) = \frac{65520}{691}\,\zeta(s)\,\zeta(s-11) + c_h\,L(\Delta,s),
+\]
+with one pole, at $s = 12$. In Lean the lattices are the 23 rows with roots of Tau~Ceti's table
+\cite{TauCeti2026} (the classification itself \cite{Niemeier1973,ConwaySloane1988} is not formalised), and $Z_h$ is
+the function \lean{zExt h}. An earlier file of the package proves a real zero in $(9,12)$ for $h \ge 4$.
+
+\begin{theorem}\label{thm:h71}
+For every natural number $h$: $Z_h(10) < 0$ if and only if $h \le 4$, and $Z_h(11) < 0$ if and only if $h \le 5$.
+For $h \le 3$, $Z_h$ is negative at $8$, $9$, $10$ and $11$. Consequently $Z_h$ has a real zero in $(9,10)$ if
+$h = 4$, in $(10,11)$ if $h = 5$, and in $(11,12)$ if $h \ge 6$.
+\end{theorem}
+
+\begin{proof}
+\emph{Special values.} $\zeta(-3) = 1/120$, $\zeta(-2) = 0$, $\zeta(-1) = -1/12$, $\zeta(0) = -1/2$, so
+\begin{align*}
+Z_h(8) &= \tfrac{546}{691}\,\zeta(8) + c_h L(\Delta,8), & Z_h(9) &= c_h L(\Delta,9),\\
+Z_h(10) &= -\tfrac{5460}{691}\,\zeta(10) + c_h L(\Delta,10), & Z_h(11) &= -\tfrac{32760}{691}\,\zeta(11) + c_h L(\Delta,11).
+\end{align*}
+\emph{Bounds on $\zeta$.} For an integer $k \ge 3$, $1 \le \zeta(k) \le 1 + 2^{-(k-2)}$. Indeed
+\[
+\sum_{n\ge2} n^{-k} \le 2^{-(k-3)}\sum_{n\ge2} n^{-3}, \qquad \sum_{n\ge2} n^{-3} \le \frac12
+\quad\text{by}\quad (m+1)^{-3} \le \frac1{2m^2} - \frac1{2(m+1)^2} .
+\]
+
+\emph{Bounds on $L(\Delta,x)$ for real $x$.} Hecke's bound $|\tau(n)| \le \frac65 n^6$ (a theorem of the vendored
+package) gives: for $x \ge 9$, $|L - 1| \le \frac65\sum_{n\ge2} n^{-3} \le \frac35$, so
+$\frac25 \le L(\Delta,x) \le \frac85$; at $x = 11$, the tail from $n = 3$ is at most
+$\frac65\sum_{n\ge3} n^{-5} \le \frac65\cdot\frac19\cdot\frac18 = \frac1{60}$, so
+$L(\Delta,11) \ge 1 - \frac{24}{2048} - \frac1{60} = \frac{3731}{3840}$; at $x = 8$ the tail is at most
+$\frac65\sum_{n\ge3} n^{-2} \le \frac35$, so $L(\Delta,8) \ge 1 - \frac{24}{256} - \frac35 = 0.30625$.
+
+\emph{Signs.} $691c_3 = -15768$, $691c_4 = 816$, $691c_5 = 17400$, $691c_6 = 33984$, and $c_h$ increases with $h$.
+Multiplying by 691:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Point and condition & Bound on $691\,Z_h$ & Sign\\
+\midrule
+$10$, $h \le 4$ & $\le -5460 + 816\cdot\frac85 = -4154.4$ & negative\\
+$10$, $h \ge 5$ & $\ge -5460\,(1+\frac1{256}) + 17400\cdot\frac25 > 1478$ & positive\\
+$11$, $h \le 5$ & $\le -32760 + 17400\cdot\frac85 = -4920$ & negative\\
+$11$, $h \ge 6$ & $\ge -32760\,(1+\frac1{512}) + 33984\cdot\frac{3731}{3840} > 195$ & positive\\
+$8$, $h \le 3$ & $\le 546\,(1+\frac1{64}) - 15768\cdot0.30625 < -4274$ & negative\\
+$9$ & $691\,c_h\,L(\Delta,9)$ with $L \ge \frac25$ & sign of $c_h$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(When $c_h < 0$ in the first and third rows, the term $c_hL$ is negative, which only helps.)
+
+\emph{Zeros.} $Z_h$ is real on the real axis and continuous on $(7,12)$. As $x \to 12^-$, $\zeta(x-11) \to -\infty$
+and $\zeta(12) > 0$, so $Z_h(x) < 0$ near $12$. By the intermediate value theorem: for $h = 4$,
+$Z_h(9) > 0 > Z_h(10)$; for $h = 5$, $Z_h(10) > 0 > Z_h(11)$; for $h \ge 6$, $Z_h(11) > 0$ and $Z_h < 0$ near $12$.
+\end{proof}
+
+\paragraph{Lean.} File \lean{Niemeier/RealZeroIntervals.lean}; \lean{zExt} is defined in \lean{Niemeier/RealZeros.lean}.
+\leaninput{h71_defs}
+\leaninput{h71_thms}
+The row with $h = 4$ is $A_3^8$, the row with $h = 5$ is $A_4^6$, and 19 rows have $h \ge 6$ (\lean{card\_coxeter\_eq\_four},
+\lean{card\_coxeter\_eq\_five}, \lean{card\_coxeter\_ge\_six}). A further theorem, named \lean{niemeier\_any\_continuation\_real\_zero\_interval}, gives the same conclusion for any function analytic on
+$\{\operatorname{Re}s > 7,\ s \ne 12\}$ that equals the Dirichlet series of the representation numbers of the row for
+$\operatorname{Re}s > 12$. Only existence is proved: uniqueness of the zero in its interval, and the absence of other
+real zeros in $(7,12)$, are not. For $h \le 3$ (the rows $A_1^{24}$ and $A_2^{12}$, and $h = 0$ for the Leech lattice)
+four negative values prove nothing about zeros.
+
+%======================================================================================================
+\section{H76: sums of squares of Loeschian numbers}\label{sec:h76}
+
+A Loeschian number is a number $a^2 + ab + b^2$ with $a, b$ integers; $\mathcal L$ is their set. $S_k$ is the set of
+sums of $k$ squares of elements of $\mathcal L$; since $0 \in \mathcal L$, $S_k$ is also the set of sums of at most
+$k$ such squares. $w(n)$ is the least $k$ with $n \in S_k$. The loop took the question from the identity
+$2(a^2+ab+b^2)^2 = a^4 + b^4 + (a+b)^4$, which its hypothesis file attaches to the pages of the lost notebook on
+fourth powers \cite{Narosa1988}. The frozen statement of the loop is: for $1 \le n \le 4\cdot10^7$, $w(n) \le 8$ except $w(137) = 9$, and $w(n) \ge 8$ exactly when $n = 16^jm$
+with $m \equiv 8 \pmod{16}$, $m = 121$ or $m = 137$.
+
+\begin{theorem}\label{thm:h76}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $k \le 7$ and every $n$: $16n \in S_k$ if and only if $n \in S_k$.
+\item For every $j \ge 0$ and every $m \equiv 8 \pmod{16}$: $w(16^jm) \ge 8$.
+\item For every $j \ge 0$: $w(16^j\cdot121) = 8$; $w(137) = 9$; and $w(16^{j+1}\cdot137) = 8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{An even element of $\mathcal L$ is $4$ times an element of $\mathcal L$}: modulo 2, $a^2+ab+b^2 = 0$ only for
+$a = b = 0$, so $a = 2a'$, $b = 2b'$. \emph{A sum $l_1^2 + \dots + l_k^2$ with $l_i \in \mathcal L$ is congruent
+modulo $8$ to the number of odd $l_i$}: an odd square is $1$ modulo 8, and an even $l_i$ is $4l'$, with square
+$16l'^2$.
+
+(i) If $16n$ is a sum of $k \le 7$ squares, the number of odd terms is $0$ modulo 8 and at most 7, so it is 0; every
+$l_i$ is $4l_i'$ with $l_i' \in \mathcal L$, and $n = \sum l_i'^2$. Conversely multiply every term by 4.
+
+(ii) If $m \equiv 8 \pmod{16}$ were in $S_7$, every term would be even as above, so 16 would divide $m$. By (i),
+$16^jm \notin S_7$.
+
+(iii) The elements of $\mathcal L$ up to 11 are $0, 1, 3, 4, 7, 9$: an element of $\mathcal L$ is not $2$ modulo 3
+and not $2$ modulo 4, which excludes $2, 5, 6, 8, 10, 11$. A term of a sum equal to $n \le 143$ is at most 11, so
+the sum is $a + 9b + 16c + 49d + 81e$ with $a, b, c, d, e$ the numbers of terms $1, 3, 4, 7, 9$. For $n = 137$ and
+at most 8 terms, and for $n = 121$ and at most 7 terms, every case fails (a finite check). On the other side,
+$121 = 7\cdot4^2 + 3^2$ (8 terms), $137 = 9^2 + 7^2 + 7\cdot1^2$ (9 terms), and
+$16\cdot137 = 2192 = 43^2 + 13^2 + 9^2 + 9^2 + 3^2 + 1 + 1 + 1$ (8 terms; $43 = 36+6+1$, $13 = 9+3+1$). The lower
+bounds for $16^j\cdot121$ and $16^j\cdot137$ follow from (i); the upper bounds from the examples multiplied by $4^j$
+term by term.
+\end{proof}
+
+\begin{remark}
+Part (i) is false for $k = 8$: $137 \notin S_8$ and $16\cdot137 \in S_8$. With 8 terms the number of odd terms can
+be 8.
+\end{remark}
+
+\paragraph{Lean.} File \lean{H76.lean}.
+\leaninput{h76_defs}
+\leaninput{h76_thms}
+\lean{not\_eight\_137} and \lean{nine\_137} give $w(137) = 9$.
+
+\paragraph{Open.} The converse half of the frozen statement is \emph{not} proved: that $w(n) \le 8$ for every
+$n \ne 137$, that no number outside the three families has $w(n) \ge 8$, and that $w(16^jm) = 8$ for
+$m \equiv 8 \pmod{16}$. The evidence is an exact computation for $n \le 4\cdot10^7$, which is not reproduced in Lean.
+
+%======================================================================================================
+\section{H61: an involution law for the Rogers--Ramanujan zeros}\label{sec:h61}
+
+On page~57 of the lost notebook \cite{Narosa1988}, Ramanujan expands the zeros of the entire function
+$F(a) = \sum_{k\ge0} a^kx^{k^2}/(x;x)_k$; see Andrews \cite{Andrews2005LN8}, which the agents could not read. The loop
+found, to the order $(u^9, x^{80})$, a law that produces two of Ramanujan's relations.
+
+Let $A = \Z[[x]]$ and $B = A[[u]]$. Put $e(j,k) = j(j+1) + k(j+1) + k(k-1)/2$ for $j \in \Z$, $k \ge 0$. For
+$D \in 1 + uB$ and $v \in uB$ put
+\[
+G(D,v) = \sum_{k\ge0}\frac{(-v)^k}{(x;x)_k}\sum_{j\in\Z}(-D)^j\,x^{e(j,k)} .
+\]
+This is $\sum_j (-D)^jx^{j(j+1)}\,(vx^{j+1};x)_\infty$ after Euler's expansion of $(z;x)_\infty$. It is well defined:
+$4e(j,k) = (2j+k+1)^2 + k^2 - 1$ for $k \ge 1$ and $e(j,0) = j(j+1)$, so $e \ge 0$ and $e(j,k) \to \infty$ with
+$|j|$; the inner sum converges $x$-adically, the outer one $u$-adically.
+
+\begin{theorem}[written proof only]\label{thm:h61}
+There is exactly one $D = D(u) \in 1 + uB$ with $G(D(u),u) = 0$, and
+\[
+D(u)\,D\bigl(-u/D(u)\bigr) = 1 .
+\]
+Writing $D = 1 - \sum_{k\ge1} y_ku^k$: $y_2 = 0$, $y_4 = y_1y_3$, $y_6 = 2y_1y_5 + y_3^2 - y_1^3y_3$, and
+$y_1 = 1/\bigl((1-x)\,\psi(x)^2\bigr)$ with $\psi(x) = \sum_{m\ge0} x^{m(m+1)/2}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1, a functional equation.} One checks $e(-1-j-k,k) = e(j,k)$. Put $E = -D$ and
+$c_k(E) = \sum_j E^jx^{e(j,k)}$. The map $j \mapsto -1-j-k$ is a bijection of $\Z$, so
+$c_k(E) = E^{-1-k}c_k(1/E)$. Replacing $(E,-v)$ by $(1/E,-v/E)$ in $G = \sum_k \frac{(-v)^k}{(x;x)_k}c_k(E)$ gives
+\begin{equation}\label{eq:fe}
+G(1/D,\,-v/D) = -D\cdot G(D,v).
+\end{equation}
+
+\emph{Step 2, uniqueness of the root with constant term $1$.} Write $D = 1 - w$ with $w \in uB$ and expand
+$(1-w)^j = \sum_{i\ge0}\binom ji(-w)^i$ for $j \in \Z$. The family of terms indexed by $(j,k,i)$ is summable for the
+$(x,u)$-adic topology (the term has $x$-order at least $e(j,k)$ and $u$-order at least $k+i$), so
+$G(1-w,v) = \sum_{k,i\ge0} A_{k,i}v^kw^i$ with
+$A_{k,i} = \frac{(-1)^{k+i}}{(x;x)_k}\sum_j(-1)^j\binom ji x^{e(j,k)} \in A$. Here $A_{0,0} = 0$ (the terms $j$ and
+$-1-j$ cancel) and $A_{0,1} = -\sum_{j\ge0}(-1)^j(2j+1)x^{j(j+1)}$ has constant term $-1$, so it is a unit. Hence
+$G(1-w,v) = 0$ reads $w = \Phi(w)$, where every term of $\Phi$ has a factor $v$ or degree at least 2 in $w$; so
+$w \equiv w' \pmod{u^m}$ implies $\Phi(w) \equiv \Phi(w') \pmod{u^{m+1}}$, and $\Phi$ has exactly one fixed point in
+$uB$. So for every $v \in uB$ there is exactly one $D \in 1 + uB$ with $G(D,v) = 0$.
+
+\emph{Step 3, the involution.} Let $D = D(u)$ be the root for $v = u$, and put $v = -u/D \in uB$, $E = 1/D$. By
+\eqref{eq:fe}, $G(E,v) = -D\,G(D,u) = 0$. The substitution $u \mapsto v$ is a continuous endomorphism of the
+$A$-algebra $B$, so it commutes with the two infinite sums, and it sends the inverse of the unit $D(u)$ to the
+inverse of $D(v)$, hence $(-D(u))^j$ to $(-D(v))^j$ for every $j \in \Z$; applied to $G(D(u),u) = 0$ it gives $G(D(v),v) = 0$ with
+$D(v) \in 1 + uB$. By uniqueness for this $v$, $D(v) = E$, that is $D(-u/D(u)) = 1/D(u)$.
+
+\emph{Coefficients.} With $v = -u(1 + y_1u + \dots)$ the law reads $-2y_2 = 0$ at order $u^2$, and the orders 4
+and 6 give the two other relations. For $y_1$: the order $u$ of $G(1-w,u) = 0$ is $A_{0,1}y_1 + A_{1,0} = 0$; since
+$e(j,1) = (j+1)^2$, $A_{1,0} = \phi(-x)/(1-x)$ with $\phi(q) = \sum_{m\in\Z}q^{m^2}$, and
+$-A_{0,1} = (x^2;x^2)_\infty^3$ by Jacobi's identity. With Gauss's product formulas
+$\phi(-x) = (x;x)_\infty^2/(x^2;x^2)_\infty$ and $\psi(x) = (x^2;x^2)_\infty^2/(x;x)_\infty$ this is
+$y_1 = 1/((1-x)\psi(x)^2)$.
+\end{proof}
+
+\begin{remark}
+Put $\iota(u) = -u/D(u)$. The law says that $\iota$ is an involution. For any series $\iota = -u + O(u^2)$, if
+$\iota(\iota(u)) = u + cu^n + O(u^{n+1})$ then computing $\iota\circ\iota\circ\iota$ in two ways gives
+$-c = (-1)^nc$, so $c = 0$ when $n$ is even. Hence the law is equivalent to one relation for each even $m$, which
+gives $2y_m$ as a polynomial in $y_1, \dots, y_{m-1}$; it says nothing about the odd $y_k$. In particular it does
+not give the closed form of $y_3$ written on page~57.
+\end{remark}
+
+\begin{remark}
+The link with the zeros, which is also a written argument only (file \lean{deep/H61.md}, Section~6): for $n \ge 1$
+the substitution $u = x^n$ turns $G(D(u),u) = 0$ into
+\[
+\sum_{k\ge0}\frac{(-D_n)^k\,x^{(k-n)(k-n+1)}}{(x;x)_k} = 0, \qquad D_n = D(x^n),
+\]
+so that $a_n = -D(x^n)\,x^{-(2n-1)}$ is a zero of $F$.
+\end{remark}
+
+\paragraph{Lean: step 1 only.} File \lean{H61.lean}. \lean{R} is any commutative ring, \lean{E} and \lean{D} are
+units, \lean{p k} stands for $1/(x;x)_k$, and the sums run over the finite windows $-1-k-M \le j \le M$, $k < K$,
+which are stable under $j \mapsto -1-j-k$.
+\leaninput{h61_defs}
+
+\begin{proposition}[Lean]\label{prop:h61lean}
+On each window, $e(-1-j-k,k) = e(j,k)$, $c_k(E) = E^{-1-k}c_k(1/E)$, and \eqref{eq:fe} holds.
+\end{proposition}
+
+\begin{proof}
+These are the theorems \lean{e\_symm}, \lean{c\_symm} and \lean{G\_symm} below, checked by the kernel; the written
+argument is Step~1 above with finite sums.
+\end{proof}
+\leaninput{h61_thms}
+Not in Lean: the passage to infinite sums in $\Z[[x]][[u]]$, Step~2, Step~3, the coefficient relations and the
+value of $y_1$.
+
+%======================================================================================================
+\section{Verification record}\label{sec:verif}
+
+The Lean files were verified at commit \lean{\ReviewedCommit} of the repository (pull request 13). Table~\ref{tab:verif}
+is generated from \lean{docs/elenchus/autoresearch/verification/round5/verification.json}, itself filled from the
+outputs kept next to it. ``Same family'' means a model of the family that wrote the proofs; such a reading is a
+first filter and is not counted as an independent check.
+
+\begin{small}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\caption{Who checked what.}\label{tab:verif}\\
+\toprule
+Check & By & What was done and found & Result\\
+\midrule
+\endfirsthead
+\toprule
+Check & By & What was done and found & Result\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\VerificationRows
+\end{longtable}
+\end{small}
+
+\input{generated/verification_notes.tex}
+
+\section{What is not proved}\label{sec:open}
+
+\begin{itemize}
+\item \textbf{H61.} In Lean: everything except the functional equation on finite windows. On paper or in Lean: the
+closed form of $y_3$ of page~57 (it agrees with the computed $y_3$ modulo $x^{80}$, which is evidence only).
+\item \textbf{H76.} That eight squares suffice for every $n \ne 137$; that the three families are the only numbers
+needing eight; the upper bound $w(16^jm) \le 8$ for $m \equiv 8 \pmod{16}$.
+\item \textbf{H71.} Uniqueness of the zero in its interval; any statement on zeros for $h \le 3$; anything for
+$\operatorname{Re}s \le 7$. The classification of Niemeier is not formalised: the theorem is about the rows of a
+table whose definitions were read by AI agents, not by a human.
+\item \textbf{H62.} The modular interpretation of the proof.
+\item \textbf{H65.} Any modular meaning of $\alpha$ and $\beta$.
+\item \textbf{Novelty.} None is claimed. For H62 a specialist would probably call the identities known consequences
+of the cubic satisfied by the level-2 Eisenstein series; for H61 the law may be in \cite{Andrews2005LN8} or in later
+work on these zeros, which were not read; H65 is a norm and a trace in a quadratic extension; H71 is a short
+deduction from special values of $\zeta$ and Hecke's bound. No human has checked the literature.
+\item \textbf{Human review.} None so far, of the statements, the proofs, the Lean files or this text.
+\end{itemize}
+
+\section{How to reproduce}
+
+\begin{Verbatim}[fontsize=\small]
+git clone https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic
+# H62, H71 (Lean v4.36.0; first build: one to three hours)
+cd dualscale/lean-niemeier && lake exe cache get && lake build
+lake lean Niemeier/Audit.lean > audit.out && python3 check_axioms.py audit.out AXIOMS.txt
+# H61, H65, H76 (Lean v4.34.0-rc2), one file at a time
+cd ../lean && lake exe cache get
+lake env lean DualScale/Elenchus/Autoresearch/H65.lean
+# exact experiments (Python standard library)
+cd ../../docs/elenchus/autoresearch && python3 experiments/h62_proof.py
+\end{Verbatim}
+The written proofs, with tables that match each step to a Lean name, are in the folder
+\lean{docs/elenchus/autoresearch/deep/} of the repository.
+
+\bibliographystyle{plainnat}
+\bibliography{generated/refs}
+\end{document}

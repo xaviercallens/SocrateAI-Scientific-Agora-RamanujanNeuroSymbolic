@@ -1,0 +1,22 @@
+input | kind | checker read by the verifier | corrected checker | finding
+cut entry, custom axiom and another entry on one line, entry of another file in a build log | bad | rc=0 | rc=1 | 1
+carriage return alone hiding a custom axiom, same place | bad | rc=0 | rc=1 | 1
+Lean's warning for sorry on two lines, in a build log | bad | rc=0 | rc=1 | 2
+the same warning with colour codes around the word | bad | rc=0 | rc=1 | 2
+line of the ledger that is not an entry (`unquoted_bad: [sorryAx]`) | bad | rc=0 | rc=1 | 2, 4
+empty line between the name and the words, first entry | bad | rc=0 | rc=1 | 3
+entry of another file cut after its name, the words on the next line | bad | rc=0 | rc=1 | 3
+list with empty lines and no space after colon and comma, first entry | bad | rc=0 | rc=1 | 3
+last entry printed by `././FakeNiemeier/Audit.lean` in place of the audit file | bad | rc=0 | rc=1 | 3
+space before an entry with a custom axiom, zero-width space in the words | bad | rc=0 | rc=1 | 4
+name between guillemets that holds the words `does not depend`, in both files | clean | rc=1 | rc=0 | 4
+build log whose path holds a space | clean build log | rc=1 | rc=1 | 4
+build log with a warning that holds the words `does not depend` | clean build log | rc=1 | rc=1 | 4
+unaltered output | clean | rc=0 | rc=0 | (producer)
+unaltered output as `build_local.py` prints it | clean | rc=0 | rc=0 | (producer)
+unaltered output and ledger with CRLF line ends | clean | rc=0 | rc=0 | (producer)
+cases read by the verifier, on its checker with `only the first two axioms of an entry checked`: rc=0 (OK) | finding 5
+cases read by the verifier, on its checker with `an axiom accepted when its name starts like a standard one`: rc=0 (OK) | finding 5
+cases read by the verifier, on its checker with `order compared on the first two entries only`: rc=0 (OK) | finding 5
+corrected controls on the corrected checker: rc=0 (controls: 90 cases (9 that must pass, 81 that must be rejected); 61 altered copies of the script | Ran 4 tests in 38.091s | OK)
+RESULT: as expected

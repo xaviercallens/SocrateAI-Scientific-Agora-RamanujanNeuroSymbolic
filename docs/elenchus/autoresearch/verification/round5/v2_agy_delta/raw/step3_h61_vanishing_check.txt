@@ -1,0 +1,37 @@
+=== Step 3A: Direct Laurent-ring checks in Z((x)) / x^150 ===
+  m=0 (i= 0): S(x^0) == 0 mod x^150 [OK]; negative-order k indices = [] (count=0, min_exp=0)
+  m=1 (i=-1): S(x^-1) == 0 mod x^150 [OK]; negative-order k indices = [1, 2] (count=2, min_exp=-1)
+  m=2 (i=-2): S(x^-2) == 0 mod x^150 [OK]; negative-order k indices = [1, 2, 3, 4] (count=4, min_exp=-3)
+  m=3 (i=-3): S(x^-3) == 0 mod x^150 [OK]; negative-order k indices = [1, 2, 3, 4, 5, 6] (count=6, min_exp=-6)
+  m=4 (i=-4): S(x^-4) == 0 mod x^150 [OK]; negative-order k indices = [1, 2, 3, 4, 5, 6, 7, 8] (count=8, min_exp=-10)
+  m=5 (i=-5): S(x^-5) == 0 mod x^150 [OK]; negative-order k indices = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] (count=10, min_exp=-15)
+  m=8 (i=-8): S(x^-8) == 0 mod x^150 [OK]; negative-order k indices = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] (count=16, min_exp=-36)
+
+=== Step 3B: 24 pairs (n, j) in A = Z[[x]] / x^150 ===
+  (n= 1, j= -2) | n+j+1=  0 <= 0 | terms summed=18 | vanishes mod x^150: True
+  (n= 1, j= -3) | n+j+1= -1 <= 0 | terms summed=19 | vanishes mod x^150: True
+  (n= 1, j= -4) | n+j+1= -2 <= 0 | terms summed=20 | vanishes mod x^150: True
+  (n= 1, j= -6) | n+j+1= -4 <= 0 | terms summed=21 | vanishes mod x^150: True
+  (n= 2, j= -3) | n+j+1=  0 <= 0 | terms summed=18 | vanishes mod x^150: True
+  (n= 2, j= -4) | n+j+1= -1 <= 0 | terms summed=19 | vanishes mod x^150: True
+  (n= 2, j= -5) | n+j+1= -2 <= 0 | terms summed=19 | vanishes mod x^150: True
+  (n= 2, j= -8) | n+j+1= -5 <= 0 | terms summed=21 | vanishes mod x^150: True
+  (n= 3, j= -4) | n+j+1=  0 <= 0 | terms summed=18 | vanishes mod x^150: True
+  (n= 3, j= -5) | n+j+1= -1 <= 0 | terms summed=18 | vanishes mod x^150: True
+  (n= 3, j= -7) | n+j+1= -3 <= 0 | terms summed=19 | vanishes mod x^150: True
+  (n= 4, j= -5) | n+j+1=  0 <= 0 | terms summed=17 | vanishes mod x^150: True
+  (n= 4, j= -8) | n+j+1= -3 <= 0 | terms summed=18 | vanishes mod x^150: True
+  (n= 5, j=-14) | n+j+1= -8 <= 0 | terms summed=19 | vanishes mod x^150: True
+  (n= 1, j= -1) | n+j+1=  1 >  0 | terms summed=17 | NON-ZERO (lead=1*x^0), matches x^0*(x^1;x)_inf: True
+  (n= 1, j=  0) | n+j+1=  2 >  0 | terms summed=16 | NON-ZERO (lead=1*x^0), matches x^0*(x^2;x)_inf: True
+  (n= 1, j=  1) | n+j+1=  3 >  0 | terms summed=15 | NON-ZERO (lead=1*x^2), matches x^2*(x^3;x)_inf: True
+  (n= 1, j=  3) | n+j+1=  5 >  0 | terms summed=13 | NON-ZERO (lead=1*x^12), matches x^12*(x^5;x)_inf: True
+  (n= 2, j= -2) | n+j+1=  1 >  0 | terms summed=17 | NON-ZERO (lead=1*x^2), matches x^2*(x^1;x)_inf: True
+  (n= 2, j= -1) | n+j+1=  2 >  0 | terms summed=16 | NON-ZERO (lead=1*x^0), matches x^0*(x^2;x)_inf: True
+  (n= 2, j=  0) | n+j+1=  3 >  0 | terms summed=15 | NON-ZERO (lead=1*x^0), matches x^0*(x^3;x)_inf: True
+  (n= 2, j=  2) | n+j+1=  5 >  0 | terms summed=14 | NON-ZERO (lead=1*x^6), matches x^6*(x^5;x)_inf: True
+  (n= 3, j= -3) | n+j+1=  1 >  0 | terms summed=17 | NON-ZERO (lead=1*x^6), matches x^6*(x^1;x)_inf: True
+  (n= 4, j= -2) | n+j+1=  3 >  0 | terms summed=15 | NON-ZERO (lead=1*x^2), matches x^2*(x^3;x)_inf: True
+
+Completed in 0.305s; failures=0
+ALL STEP 3 EXACT LAURENT & POWER-SERIES CHECKS PASSED.

@@ -1,0 +1,3 @@
+Test 1 (sorryAx on existing unprimed decl): rc=1 -> FAIL: 2 problem(s)
+Test 2 (BYPASS A: primed declaration with sorryAx in audit.out): rc=0 -> PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+Test 3 (BYPASS B: build.log with sorryAx printed by non-Audit module): rc=0 -> PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom

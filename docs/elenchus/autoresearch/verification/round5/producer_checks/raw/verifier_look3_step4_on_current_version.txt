@@ -1,0 +1,73 @@
+Real output comparison: audit_direct_compile.out (17117 B) == audit_lake.out (17117 B): True
+=========================================================================================================
+[W01] [CLAIM HOLDS] (0.098s)
+  Location:  check_axioms.py:7-12, README:10-11, DISCOVERIES:5
+  Claim:     An entry is what Lean prints for `#print axioms`, and nothing else ... `'Name' does not depend on any axioms`
+  Input:     Blank lines inserted between `'Name'` and `does not depend on any axioms`
+  Expected:  rc=1 | Observed: rc=1
+  Stdout:    FAIL: 2 problem(s) | <workspace>/out/raw/step4_inputs/w01_blank_lines_before_does_not_depend.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 125, 127)
+---------------------------------------------------------------------------------------------------------
+[W02] [CLAIM HOLDS] (0.091s)
+  Location:  check_axioms.py:7,13 & README:10-11
+  Claim:     An entry is what Lean prints for `#print axioms`, and nothing else ... Lake's prefix `info: <file>:<line>:<col>: ` is accepted
+  Input:     Non-Lean double `info:` prefix `info: Niemeier/Audit.lean:1:0: info: '...'` and zero-`info:` prefix `Niemeier/Audit.lean:2:0: '...'`
+  Expected:  rc=1 | Observed: rc=1
+  Stdout:    FAIL: 171 problem(s) | <workspace>/out/raw/step4_inputs/w02_double_and_zero_info_prefix.log: 173 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+---------------------------------------------------------------------------------------------------------
+[W03] [CLAIM HOLDS] (0.090s)
+  Location:  check_axioms.py:19
+  Claim:     The check fails (exit code 1) if * the output contains no entry at all
+  Input:     `build.log` containing 1 valid entry from `LevelTwoTrace.lean` and 0 entries from `Niemeier/Audit.lean`
+  Expected:  rc=1 | Observed: rc=1
+  Stdout:    FAIL: 171 problem(s) | <workspace>/out/raw/step4_inputs/w03_only_other_file_entries.log: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+---------------------------------------------------------------------------------------------------------
+[W04] [CLAIM HOLDS] (0.091s)
+  Location:  check_axioms.py:22-23, README:14, DISCOVERIES:5
+  Claim:     Lean's warning `declaration uses 'sorry'` (with any quoting of the last word), occurs anywhere in the output
+  Input:     Warning wrapped between `declaration` and `uses` (`declaration\n  uses 'sorry'`), or ANSI-colored `'\x1b[33msorry\x1b[0m'`
+  Expected:  rc=1 | Observed: rc=1
+  Stdout:    FAIL: 171 problem(s) | <workspace>/out/raw/step4_inputs/w04_wrapped_declaration_uses_sorry.log: 175 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+---------------------------------------------------------------------------------------------------------
+[W05] [CLAIM HOLDS] (0.107s)
+  Location:  check_axioms.py:22-23, README:14, DISCOVERIES:5
+  Claim:     Lean's warning `declaration uses 'sorry'` (with any quoting of the last word), occurs anywhere in the output
+  Input:     ANSI-colored warning `declaration uses '\x1b[33msorry\x1b[0m'`
+  Expected:  rc=1 | Observed: rc=1
+  Stdout:    FAIL: 171 problem(s) | <workspace>/out/raw/step4_inputs/w05_ansi_colored_sorry_warning.log: 174 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+---------------------------------------------------------------------------------------------------------
+[W06] [CLAIM HOLDS] (0.098s)
+  Location:  check_axioms.py:25-28,34-35, README:12, DISCOVERIES:5
+  Claim:     fails on a line that starts with a quote and is not an entry ... What the rule on unread places does not see: a cut that leaves neither a quote at the start of a line nor one of the two phrases
+  Input:     Two cut fragments on consecutive lines in `build.log`: `info: ...: 'Other.cut_thm'\n` + `depends on axioms: [propext]\n`
+  Expected:  rc=1 | Observed: rc=1
+  Stdout:    FAIL: 171 problem(s) | <workspace>/out/raw/step4_inputs/w06_two_cut_lines_fused_across_newline.log: 175 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+---------------------------------------------------------------------------------------------------------
+[W07] [CLAIM HOLDS] (0.092s)
+  Location:  check_axioms.py:25-28,34-35
+  Claim:     a line that starts with a quote (after Lake's prefix, if any) and is not the start of an entry
+  Input:     Cut entry in `build.log` whose path has a space: `info: /tmp/my dir/Other.lean:1:0: 'Other.cut' dep`
+  Expected:  rc=1 | Observed: rc=1
+  Stdout:    FAIL: 171 problem(s) | <workspace>/out/raw/step4_inputs/w07_cut_entry_filepath_with_space.log: 174 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+---------------------------------------------------------------------------------------------------------
+[W08] [CLAIM HOLDS] (0.090s)
+  Location:  check_axioms.py:31
+  Claim:     Lines of the ledger that start with `#` or `===` are comments.
+  Input:     Uncommented non-entry line `DualScale.Niemeier.unquoted_bad: [sorryAx]` added to `AXIOMS.txt`
+  Expected:  rc=1 | Observed: rc=1
+  Stdout:    FAIL: 1 problem(s) | <workspace>/out/raw/step4_inputs/w08_uncommented_sorryax_in_ledger.out.ledger: 1 line(s) that are neither an entry, nor empty, nor a status line (line 184)
+---------------------------------------------------------------------------------------------------------
+[W09] [CLAIM REFUTED / FALSE REJECTION] (0.093s)
+  Location:  lean_niemeier.yml:103-104
+  Claim:     `lake lean Niemeier/Audit.lean > "$RUNNER_TEMP/audit.out"` with ordinary Lean warnings from other files on stdout
+  Input:     `audit_lake.out` preceded by typical Lean warnings (`unused variable`, `deprecated`) on stdout
+  Expected:  rc=0 | Observed: rc=1
+  Stdout:    FAIL: 1 problem(s) | <workspace>/out/raw/step4_inputs/w09_lake_lean_with_normal_warnings.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2)
+---------------------------------------------------------------------------------------------------------
+[W10] [CLAIM REFUTED / FALSE REJECTION] (0.099s)
+  Location:  lean_niemeier.yml:103-104
+  Claim:     `lake lean Niemeier/Audit.lean > "$RUNNER_TEMP/audit.out"` when a wrapped warning line on stdout starts at column 0 with `'foo'`
+  Input:     `audit_lake.out` with a 2-line compiler warning whose wrapped second line begins `'DualScale.Niemeier.old_fn' is deprecated`
+  Expected:  rc=0 | Observed: rc=1
+  Stdout:    FAIL: 1 problem(s) | <workspace>/out/raw/step4_inputs/w10_lake_lean_wrapped_warning_leading_quote.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2)
+---------------------------------------------------------------------------------------------------------
+Summary: 2/10 wording/workflow probes exposed false claims or false rejections.

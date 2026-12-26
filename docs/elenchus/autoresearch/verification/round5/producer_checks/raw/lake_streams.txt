@@ -1,0 +1,6 @@
+lake_lean_audit_stdout.txt: 17117 bytes, 173 lines, SHA-256 ae78e4bbf770dfd6
+lake_lean_audit_stderr.txt: 52927 bytes, 358 lines, SHA-256 dc31dedd6a4fee38
+standard error: 48 job lines of Lake (`[n/m] Replayed ...`, `[n/m] Ran ...`), 109 lines that start with `warning: `, 174 `#print axioms` messages of other files with Lake's prefix `info: `
+standard output: 0 lines with a prefix or a job mark of Lake
+check_axioms.py on the standard output: rc=0 | PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+RESULT: in this run Lake wrote its own messages and those of the other files to the standard error; the standard output held the entries only

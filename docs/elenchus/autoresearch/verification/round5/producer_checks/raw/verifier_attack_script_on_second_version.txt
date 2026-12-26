@@ -1,0 +1,159 @@
+Checker under test: <workspace>/after/dualscale/lean-niemeier/check_axioms.py
+Default ledger:     <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+Total cases:        19 (14 BAD, 5 CLEAN)
+====================================================================================================
+[B01] [BAD] [OK] (0.101s)
+  Desc:     Empty axiom list `depends on axioms: []` replacing `does not depend on any axioms` in audit.out
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad01_empty_brackets_audit.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              <workspace>/out/raw/step1_inputs/bad01_empty_brackets_audit.out: 1 line(s) look like an entry and could not be read as one (line 125)
+              DualScale.Niemeier.RootSystems.row_components: in the ledger, not printed by the audit
+----------------------------------------------------------------------------------------------------
+[B02] [BAD] [OK] (0.103s)
+  Desc:     Empty axiom list `depends on axioms: []` in an entry of another file in build.log
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad02_empty_brackets_other_file.log <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              <workspace>/out/raw/step1_inputs/bad02_empty_brackets_other_file.log: 1 line(s) look like an entry and could not be read as one (line 1)
+----------------------------------------------------------------------------------------------------
+[B03] [BAD] [OK] (0.098s)
+  Desc:     Blanked comma slot `[propext, , Classical.choice, Quot.sound]` in first entry
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad03_blank_comma_slot.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              <workspace>/out/raw/step1_inputs/bad03_blank_comma_slot.out: 1 line(s) look like an entry and could not be read as one (line 1)
+              DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+----------------------------------------------------------------------------------------------------
+[B04] [BAD] [OK] (0.099s)
+  Desc:     Entry cut in the middle at `'DualScale.Niemeier.LevelTwo.cut_entry' depends on axioms` (no colon)
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad04_cut_in_middle_depends_no_colon.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              <workspace>/out/raw/step1_inputs/bad04_cut_in_middle_depends_no_colon.out: 1 line(s) look like an entry and could not be read as one (line 174)
+----------------------------------------------------------------------------------------------------
+[B05] [BAD] [OK] (0.099s)
+  Desc:     Entry cut in the middle at `'DualScale.Niemeier.LevelTwo.cut_entry' does not depend on any axiom`
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad05_cut_in_middle_does_not_depend.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              <workspace>/out/raw/step1_inputs/bad05_cut_in_middle_does_not_depend.out: 1 line(s) look like an entry and could not be read as one (line 174)
+----------------------------------------------------------------------------------------------------
+[B06] [BAD] [OK] (0.103s)
+  Desc:     Premature closing bracket with trailing custom axiom `[propext, Classical.choice, Quot.sound], myCustomAxiom]`
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad06_trailing_custom_axiom_after_bracket.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              <workspace>/out/raw/step1_inputs/bad06_trailing_custom_axiom_after_bracket.out: 1 line(s) look like an entry and could not be read as one (line 1)
+              DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+----------------------------------------------------------------------------------------------------
+[B07] [BAD] [OK] (0.095s)
+  Desc:     Missing closing bracket `]` on the final entry
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad07_missing_closing_bracket.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              <workspace>/out/raw/step1_inputs/bad07_missing_closing_bracket.out: 1 line(s) look like an entry and could not be read as one (line 173)
+              DualScale.Niemeier.LevelTwo.neg_ctrl_i: in the ledger, not printed by the audit
+----------------------------------------------------------------------------------------------------
+[B08] [BAD] [OK] (0.097s)
+  Desc:     `sorryAx` in a primed entry `'DualScale.Niemeier.LevelTwo.bad_lemma''` of another file in build.log
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad08_sorry_other_file_buildlog.log <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              DualScale.Niemeier.LevelTwo.bad_lemma' (printed by ././Niemeier/LevelTwoTrace.lean): non-standard axiom(s) sorryAx
+              <workspace>/out/raw/step1_inputs/bad08_sorry_other_file_buildlog.log: the text `sorryAx` occurs in the output
+----------------------------------------------------------------------------------------------------
+[B09] [BAD] [OK] (0.100s)
+  Desc:     Non-standard axiom `myCustomAxiom` wrapped over 3 lines in guillemet entry of another file in build.log
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad09_custom_axiom_other_file_buildlog.log <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              DualScale.Niemeier.LevelTwo.«bad.lemma» (printed by ././Niemeier/LevelTwoTrace.lean): non-standard axiom(s) myCustomAxiom
+----------------------------------------------------------------------------------------------------
+[B10] [BAD] [OK] (0.097s)
+  Desc:     Duplicated entry (`representationNumber_two_mul` printed twice)
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad10_duplicated_entry.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              <workspace>/out/raw/step1_inputs/bad10_duplicated_entry.out: a name is printed twice
+----------------------------------------------------------------------------------------------------
+[B11] [BAD] [OK] (0.096s)
+  Desc:     Final entry removed and replaced by `'DualScale.Niemeier.LevelTwo.replacement_thm'` (count stays 169)
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad11_removed_one_added_one.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              DualScale.Niemeier.LevelTwo.neg_ctrl_i: in the ledger, not printed by the audit
+              DualScale.Niemeier.LevelTwo.replacement_thm: printed by the audit, not in the ledger
+----------------------------------------------------------------------------------------------------
+[B12] [BAD] [OK] (0.099s)
+  Desc:     Output says `does not depend on any axioms` for `representationNumber_two_mul` (listed with 3 axioms in ledger)
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad12_no_axioms_for_ledger_with_axioms.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              DualScale.Niemeier.representationNumber_two_mul: ledger says [propext, Classical.choice, Quot.sound], audit says []
+----------------------------------------------------------------------------------------------------
+[B13] [BAD] [OK] (0.094s)
+  Desc:     Appended entry `'DualScale.Niemeier.«τ's_thm.»''` (Unicode, quote, dot, guillemets, prime) with `[myCustomAxiom]`
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad13_primed_guillemet_quote_custom_axiom.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              DualScale.Niemeier.«τ's_thm.»': non-standard axiom(s) myCustomAxiom
+              DualScale.Niemeier.«τ's_thm.»': printed by the audit, not in the ledger
+----------------------------------------------------------------------------------------------------
+[B14] [BAD] [OK] (0.093s)
+  Desc:     Permuted axiom list `[Classical.choice, propext, Quot.sound]` vs ledger `[propext, Classical.choice, Quot.sound]`
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad14_axiom_order_changed.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              DualScale.Niemeier.representationNumber_two_mul: ledger says [propext, Classical.choice, Quot.sound], audit says [Classical.choice, propext, Quot.sound]
+----------------------------------------------------------------------------------------------------
+[C01] [CLEAN] [OK] (0.094s)
+  Desc:     CRLF (`\r\n`) line endings in both output and ledger
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/clean01_crlf.out <workspace>/out/raw/step1_inputs/clean01_crlf.ledger
+  Expected: ACCEPT (rc=0)
+  Observed: PASS (rc=0)
+  Stdout:   PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+----------------------------------------------------------------------------------------------------
+[C02] [CLEAN] [OK] (0.093s)
+  Desc:     10 entries wrapped over 3-5 lines (newlines after `:` and inside `[...]`) against unmodified ledger
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/clean02_wrapped_multiline.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: ACCEPT (rc=0)
+  Observed: PASS (rc=0)
+  Stdout:   PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+----------------------------------------------------------------------------------------------------
+[C03] [CLEAN] [OK] (0.099s)
+  Desc:     4 added valid entries (trailing prime, double prime + Unicode `τ_φ`, guillemets with quote/space, guillemets with trailing dot) in both files
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/clean03_special_names.out <workspace>/out/raw/step1_inputs/clean03_special_names.ledger
+  Expected: ACCEPT (rc=0)
+  Observed: PASS (rc=0)
+  Stdout:   PASS: 173 entries, identical to the ledger; 171 with no axiom other than propext, Classical.choice, Quot.sound; 2 with no axiom
+----------------------------------------------------------------------------------------------------
+[C04] [CLEAN] [OK] (0.105s)
+  Desc:     Build log with mixed Lake `info:` prefixes and standard-axiom primed/Unicode/guillemet/wrapped entries from other files
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/clean04_buildlog_mixed_prefixes.log <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: ACCEPT (rc=0)
+  Observed: PASS (rc=0)
+  Stdout:   PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+----------------------------------------------------------------------------------------------------
+[C05] [CLEAN] [OK] (0.095s)
+  Desc:     `build_local.py` output with `=== Niemeier.Audit` header and `built 2/2` footer against unmodified AXIOMS.txt
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/clean05_build_local_format.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: ACCEPT (rc=0)
+  Observed: PASS (rc=0)
+  Stdout:   PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+----------------------------------------------------------------------------------------------------
+Summary: 19/19 matched sound expectation; 0 mismatch(es).

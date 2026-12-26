@@ -1,0 +1,8 @@
+import Niemeier.RealZeroIntervals
+
+open DualScale.Niemeier
+
+-- Mutant H71-2: shift unit interval for h = 5 from (10, 11) to (9, 10), closing from zExt_five_real_zero
+theorem zExt_five_real_zero_mut : ∃ x : ℝ, 9 < x ∧ x < 10 ∧ zExt 5 (x : ℂ) = 0 := by
+  obtain ⟨x, hx10, hx11, hz⟩ := zExt_five_real_zero
+  exact ⟨x, by linarith, by linarith, hz⟩

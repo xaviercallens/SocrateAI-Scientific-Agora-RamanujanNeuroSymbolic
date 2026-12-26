@@ -1,0 +1,13 @@
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H76_1.lean:233:43: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑n
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H76_1.lean:242:80: error: Application type mismatch: The argument
+  hk
+has type
+  k ≤ 7
+but is expected to have type
+  k ≤ 8
+in the application
+  sixteen_mul_iff hk

@@ -1,0 +1,9 @@
+[lean_niemeier] rc=1 18s
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H62_2.lean:7:82: error: unsolved goals
+⊢ -(E4 ^ 3 * E6 ^ 2 * 648) + E4 ^ 6 * 729 + E6 ^ 4 * 48 = -(E4 ^ 3 * E6 ^ 2 * 648) + E4 ^ 6 * 729 - E6 ^ 4 * 48

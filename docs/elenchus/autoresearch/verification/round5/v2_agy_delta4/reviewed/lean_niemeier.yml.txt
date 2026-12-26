@@ -1,0 +1,108 @@
+name: lean-niemeier
+
+# Compiles the second Lake package, dualscale/lean-niemeier (Lean v4.36.0; TauCeti, Mathlib and
+# lean-m5 of SocrateAI-Scientific-FrustratedOptimality at the commits of lake-manifest.json),
+# and compares the axioms of its theorems with the committed ledger AXIOMS.txt.
+# dualscale_ci.yml does not build this package.
+#
+# First run, or after a change of toolchain or manifest: Lake compiles about 400 modules of
+# TauCeti (39 minutes on four cores of the development machine). Later runs restore that build.
+
+on:
+  pull_request:
+    paths:
+      - 'dualscale/lean-niemeier/**'
+      - 'dualscale/lean/DualScale/Elenchus/**'
+      - '.github/workflows/lean_niemeier.yml'
+  push:
+    branches: [ main ]
+    paths:
+      - 'dualscale/lean-niemeier/**'
+      - 'dualscale/lean/DualScale/Elenchus/**'
+      - '.github/workflows/lean_niemeier.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-niemeier-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: lake build and axiom ledger
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+        working-directory: dualscale/lean-niemeier
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Controls of the axiom checker (altered outputs must be rejected)
+        run: python3 test_check_axioms.py
+
+      - name: Free disk space (Mathlib's build is about 7 GB)
+        working-directory: /
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan (the toolchain comes from lean-toolchain)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the dependencies and Mathlib's build cache
+        run: |
+          lake --version
+          lake exe cache get
+
+      # After the step above: the package directories must exist before files are restored
+      # into them.
+      - name: Restore the build of TauCeti, lean-m5 and this package
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            dualscale/lean-niemeier/.lake/build
+            dualscale/lean-niemeier/.lake/packages/TauCeti/.lake/build
+            dualscale/lean-niemeier/.lake/packages/leech_m5/lean-m5/.lake/build
+          key: lean-niemeier-${{ runner.os }}-${{ hashFiles('dualscale/lean-niemeier/lean-toolchain', 'dualscale/lean-niemeier/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            lean-niemeier-${{ runner.os }}-${{ hashFiles('dualscale/lean-niemeier/lean-toolchain', 'dualscale/lean-niemeier/lake-manifest.json') }}-
+
+      - name: Build (DualScaleUnchanged, DualScaleCompat, Niemeier)
+        id: build
+        run: lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      # Also when the build failed, so that the part already compiled is kept for the next run.
+      - name: Save the build
+        if: always() && steps.build.conclusion != 'skipped' && steps.restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            dualscale/lean-niemeier/.lake/build
+            dualscale/lean-niemeier/.lake/packages/TauCeti/.lake/build
+            dualscale/lean-niemeier/.lake/packages/leech_m5/lean-m5/.lake/build
+          key: ${{ steps.restore.outputs.cache-primary-key }}
+
+      - name: The build log mentions no sorry
+        run: |
+          if grep -n -i "sorry" "$RUNNER_TEMP/build.log"; then
+            echo "The build log mentions sorry."
+            exit 1
+          fi
+
+      - name: Axioms of the theorems, against AXIOMS.txt
+        run: |
+          lake lean Niemeier/Audit.lean > "$RUNNER_TEMP/audit.out"
+          python3 check_axioms.py "$RUNNER_TEMP/audit.out" AXIOMS.txt
+
+      - name: Static audit of the sources (sorry, admit, axiom declarations)
+        working-directory: ${{ github.workspace }}
+        run: python3 dualscale/ci/audit_lean.py --root dualscale/lean-niemeier/Niemeier

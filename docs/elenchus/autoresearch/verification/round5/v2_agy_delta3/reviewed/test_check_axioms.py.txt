@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Controls for `check_axioms.py`.
+
+Two kinds of controls, none of which needs a Lean build (the inputs are built from `AXIOMS.txt`):
+
+* cases: an output and a ledger, with the verdict that a sound checker must give and, for a rejection,
+  the words that its message must hold (so that a rejection for another reason does not count);
+* altered copies of the script (one rule taken out or weakened in each): every one of them must give a
+  wrong verdict on at least one case. This is what shows that the cases can fail.
+
+Usage:  python3 test_check_axioms.py          (exit code 0 only if every control holds)
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Callable, NamedTuple
+
+HERE = Path(__file__).resolve().parent
+SCRIPT = HERE / "check_axioms.py"
+LEDGER = HERE / "AXIOMS.txt"
+STD = "[propext, Classical.choice, Quot.sound]"
+WRAPPED = "[propext,\n Classical.choice,\n Quot.sound]"
+NONE = "does not depend on any axioms"
+OTHER = "info: ././Niemeier/LevelTwoTrace.lean:680:0: "
+PRIMED = "'Some.Name.with_prime''"
+
+
+def clean_output() -> str:
+    """What `lake lean Niemeier/Audit.lean` prints when it agrees with the ledger."""
+    lines = LEDGER.read_text(encoding="utf-8").splitlines()
+    return "\n".join(l for l in lines if not l.startswith("#") and not l.startswith("===")) + "\n"
+
+
+def number_of_entries(text: str) -> int:
+    """Counted without the parser under test."""
+    return text.count("depends on axioms:") + text.count(NONE)
+
+
+def as_build_log(text: str) -> str:
+    """Give every entry the prefix that `lake build` prints for the audit file."""
+    return "\n".join(
+        f"info: ././Niemeier/Audit.lean:{i + 1}:0: {line}" if line.startswith("'") else line
+        for i, line in enumerate(text.splitlines())
+    ) + "\n"
+
+
+def without_first(text: str, ending: str) -> str:
+    lines = text.splitlines()
+    first = next(i for i, line in enumerate(lines) if line.endswith(ending))
+    return "\n".join(lines[:first] + lines[first + 1:]) + "\n"
+
+
+def swapped(text: str) -> str:
+    lines = text.splitlines()
+    i, j = [k for k, line in enumerate(lines) if line.endswith(STD)][:2]
+    lines[i], lines[j] = lines[j], lines[i]
+    return "\n".join(lines) + "\n"
+
+
+def without_last_bracket(text: str) -> str:
+    cut = text.rindex("]")
+    return text[:cut] + text[cut + 1:]
+
+
+def doubled(text: str) -> str:
+    first = next(line for line in text.splitlines() if line.endswith(STD))
+    return text + first + "\n"
+
+
+class Case(NamedTuple):
+    name: str
+    build: Callable[[str], tuple[str, str | None]]  # clean output -> (output, ledger or None for AXIOMS.txt)
+    passes: bool
+    needle: str  # words of the message: of the rejection, or of the PASS line
+
+
+def cases(clean: str) -> list[Case]:
+    n = number_of_entries(clean)
+    primed_std = f"{PRIMED} depends on axioms: {STD}\n"
+    return [
+        # --- must pass
+        Case("unaltered output, every entry counted", lambda c: (c, None), True, f"PASS: {n} entries"),
+        Case("build log, standard entries of another file", lambda c: (OTHER + f"'Other.fine_thm' depends on axioms: {STD}\n" + as_build_log(c), None), True, f"PASS: {n} entries"),
+        Case("primed name in the output and in the ledger", lambda c: (c + primed_std, c + primed_std), True, f"PASS: {n + 1} entries"),
+        Case("CRLF line ends in both files", lambda c: (c.replace("\n", "\r\n"), c.replace("\n", "\r\n")), True, f"PASS: {n} entries"),
+        Case("name with guillemets, a quote and a dot, in both files",
+             lambda c: (c + f"'Some.«it's odd.»' depends on axioms: {STD}\n",) * 2, True, f"PASS: {n + 1} entries"),
+        Case("line breaks after the colon, after the opening bracket and before the closing one",
+             lambda c: (c.replace(f"depends on axioms: {STD}", "depends on axioms:\n  [\n  propext,\n  Classical.choice,\n  Quot.sound\n]", 3), None), True, f"PASS: {n} entries"),
+        Case("entry with one axiom, in both files", lambda c: (c + "'Some.one' depends on axioms: [propext]\n",) * 2, True, f"PASS: {n + 1} entries"),
+        # --- axioms
+        Case("sorryAx in an existing entry", lambda c: (c.replace(STD, "[propext, sorryAx]", 1), None), False, "non-standard axiom(s) sorryAx"),
+        Case("custom axiom in an entry printed on several lines", lambda c: (c.replace(WRAPPED, "[propext,\n myAxiom,\n Quot.sound]", 1), None), False, "non-standard axiom(s) myAxiom"),
+        Case("custom axiom in the output and in the ledger alike",
+             lambda c: (c.replace(STD, "[propext, myAxiom]", 1),) * 2, False, "non-standard axiom(s) myAxiom"),
+        Case("primed name with a custom axiom, in both files",
+             lambda c: (c + f"{PRIMED} depends on axioms: [myAxiom]\n",) * 2, False, "Some.Name.with_prime': non-standard axiom(s) myAxiom"),
+        Case("build log, custom axiom in an entry of another file",
+             lambda c: (OTHER + "'Other.bad_thm' depends on axioms: [propext, myAxiom]\n" + as_build_log(c), None), False,
+             "Other.bad_thm (printed by ././Niemeier/LevelTwoTrace.lean): non-standard axiom(s) myAxiom"),
+        Case("build log, sorryAx in an entry of another file",
+             lambda c: (OTHER + "'Other.bad_thm' depends on axioms: [sorryAx]\n" + as_build_log(c), None), False,
+             "Other.bad_thm (printed by ././Niemeier/LevelTwoTrace.lean): non-standard axiom(s) sorryAx"),
+        Case("the text sorryAx outside any entry", lambda c: (c + "note: sorryAx was here\n", None), False, "the text `sorryAx` occurs"),
+        Case("Lean's warning for sorry in a build log",
+             lambda c: ("warning: ././Niemeier/LevelTwoTrace.lean:12:8: declaration uses 'sorry'\n" + as_build_log(c), None), False,
+             "the text `declaration uses 'sorry` occurs"),
+        # --- comparison with the ledger
+        Case("missing entry", lambda c: (without_first(c, STD), None), False, "in the ledger, not printed by the audit"),
+        Case("new entry", lambda c: (c + f"'Some.new_theorem' depends on axioms: {STD}\n", None), False, "Some.new_theorem: printed by the audit, not in the ledger"),
+        Case("primed name that the ledger does not list", lambda c: (c + primed_std, None), False, "Some.Name.with_prime': printed by the audit, not in the ledger"),
+        Case("two entries swapped", lambda c: (swapped(c), None), False, "same entries, different order"),
+        Case("an entry printed twice", lambda c: (doubled(c), None), False, "a name is printed twice"),
+        Case("an entry listed twice in the ledger", lambda c: (c, doubled(c)), False, "a name is listed twice"),
+        Case("no axiom in the output where the ledger lists three", lambda c: (c.replace(f"depends on axioms: {STD}", NONE, 1), None), False, "audit says []"),
+        Case("axioms in another order than in the ledger", lambda c: (c.replace(STD, "[Classical.choice, propext, Quot.sound]", 1), None), False, "audit says [Classical.choice, propext, Quot.sound]"),
+        Case("empty output", lambda c: ("", None), False, "no `#print axioms` entry found"),
+        Case("empty ledger", lambda c: (c, "# nothing\n"), False, "no entry found in the ledger"),
+        # --- things that look like an entry and are not one
+        Case("name without quotes", lambda c: (c + "Some.name_without_quotes depends on axioms: [propext]\n", None), False, "could not be read as one"),
+        Case("empty list where the ledger says no axiom", lambda c: (c.replace(NONE, "depends on axioms: []", 1), None), False, "could not be read as one"),
+        Case("build log, empty list in an entry of another file", lambda c: (OTHER + "'Other.helper' depends on axioms: []\n" + as_build_log(c), None), False, "could not be read as one"),
+        Case("empty place between two commas", lambda c: (c.replace(STD, "[propext, , Classical.choice, Quot.sound]", 1), None), False, "could not be read as one"),
+        Case("custom axiom after the closing bracket", lambda c: (c.replace(STD, STD + ", myAxiom]", 1), None), False, "could not be read as one"),
+        Case("text after `does not depend on any axioms`", lambda c: (c.replace(NONE, NONE + ", myAxiom", 1), None), False, "could not be read as one"),
+        Case("missing closing bracket on the last entry", lambda c: (without_last_bracket(c), None), False, "could not be read as one"),
+        Case("entry cut after `depends on axioms`", lambda c: (c + "'Some.cut_entry' depends on axioms\n", None), False, "could not be read as one"),
+        Case("entry cut after `does not depend on any axiom`", lambda c: (c + "'Some.cut_entry' does not depend on any axiom\n", None), False, "could not be read as one"),
+        Case("entry cut after the name", lambda c: (c + "'Some.cut_entry' dep\n", None), False, "could not be read as one"),
+        Case("two entries on one line, the first with a custom axiom, in both files",
+             lambda c: (c + f"'Some.a' depends on axioms: [myAxiom] 'Some.b' depends on axioms: {STD}\n",) * 2, False, "could not be read as one"),
+        Case("the words about axioms in capitals, not at the start of a line",
+             lambda c: (c + "note: Some.x Depends On Axioms: [myAxiom]\n", None), False, "could not be read as one"),
+        Case("unread line in the ledger", lambda c: (c, c + "'Some.cut_entry' depends on axioms\n"), False, "could not be read as one"),
+    ]
+
+
+class Mutant(NamedTuple):
+    name: str
+    old: str
+    new: str
+
+
+# Each altered copy of the script takes one rule out. `old` must occur exactly once in the script.
+MUTANTS: list[Mutant] = [
+    Mutant("every custom axiom allowed except sorryAx", "a not in STANDARD", 'a == "sorryAx"'),
+    Mutant("no check of the axioms at all", "extra = [a for a in entry.axioms if a not in STANDARD]", "extra = []"),
+    Mutant("axioms checked for the audit file only", "    checked = printed\n", "    checked = [e for e in printed if e.file is None or e.file.endswith(AUDIT_FILE)]\n"),
+    Mutant("names with a prime not read", "NAME = r\"'(?P<name>[^\\n]+?)'\"", "NAME = r\"'(?P<name>[^'\\n]+)'\""),
+    Mutant("anything accepted after an entry on its line", r'END_OF_LINE = r"[ \t]*\r?$"', 'END_OF_LINE = r""'),
+    Mutant("any text accepted between the brackets", 'AXIOM_LIST = AXIOM + r"(?:,\\s*" + AXIOM + r")*"', 'AXIOM_LIST = r"[^\\]]*"'),
+    Mutant("lines that start with a quote not looked at", "if m.start() not in starts]", "if False]"),
+    Mutant("words about axioms outside an entry not looked at", "if not any(start <= m.start() and m.end() <= end for start, end in spans)", "if False"),
+    Mutant("two entries on one line read as one long name", "        if MENTIONS_AXIOMS.search(match.group(\"name\")):\n            continue", "        if False:\n            continue"),
+    Mutant("the words about axioms looked for in lower case only", '"depends?\\s+on\\s+(?:any\\s+)?axiom|does\\s+not\\s+depend", re.IGNORECASE)', '"depends?\\s+on\\s+(?:any\\s+)?axiom|does\\s+not\\s+depend")'),
+    Mutant("unread lines of the ledger not reported", "for label, unread in ((argv[0], unread_output), (argv[1], unread_ledger)):", "for label, unread in ((argv[0], unread_output),):"),
+    Mutant("the text sorryAx and Lean's warning not searched", "found = SORRY.search(output)", "found = None"),
+    Mutant("Lean's warning for sorry not searched", r'SORRY = re.compile(r"sorryAx|declaration uses\W{0,3}sorry")', 'SORRY = re.compile(r"sorryAx")'),
+    Mutant("an empty output accepted", "    if not got:\n", "    if False:\n"),
+    Mutant("an empty ledger accepted", "    if not want:\n", "    if False:\n"),
+    Mutant("a name printed twice accepted", "if len(got_map) != len(got):", "if False:"),
+    Mutant("a name listed twice accepted", "if len(want_map) != len(want):", "if False:"),
+    Mutant("a missing entry accepted", "        if name not in got_map:\n", "        if False:\n"),
+    Mutant("a new entry accepted", "        if name not in want_map:\n            failures.append(f\"{name}: printed by the audit, not in the ledger\")\n        elif",
+           "        if name not in want_map:\n            pass\n        elif"),
+    Mutant("different axioms than in the ledger accepted", "elif want_map[name] != axioms:", "elif False:"),
+    Mutant("another order accepted", "if not failures and [n for n, _ in got] != [n for n, _ in want]:", "if False:"),
+    Mutant("always PASS", "    if failures:\n        print(f\"FAIL", "    if False:\n        print(f\"FAIL"),
+]
+
+
+CAUGHT: dict[str, list[str]] = {}  # filled by the control on the altered copies, printed at the end
+
+
+def run_check(source: str, output: str, ledger: str | None) -> tuple[int, str]:
+    """Run `main` of the script given by its source on two files; return its exit code and what it printed."""
+    namespace: dict[str, object] = {"__name__": "check_axioms_under_test"}
+    exec(compile(source, "check_axioms_under_test.py", "exec"), namespace)
+    with tempfile.TemporaryDirectory() as folder:
+        out_path = Path(folder) / "audit.out"
+        out_path.write_bytes(output.encode("utf-8"))
+        ledger_path = LEDGER
+        if ledger is not None:
+            ledger_path = Path(folder) / "AXIOMS.txt"
+            ledger_path.write_bytes(ledger.encode("utf-8"))
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            code = namespace["main"]([str(out_path), str(ledger_path)])  # type: ignore[operator]
+        return int(code), printed.getvalue()
+
+
+def holds(case: Case, source: str, clean: str) -> tuple[bool, str]:
+    """Does the script with this source give on `case` the verdict of a sound checker, for the right reason?"""
+    output, ledger = case.build(clean)
+    code, text = run_check(source, output, ledger)
+    return code == (0 if case.passes else 1) and case.needle in text, f"exit code {code}: {text[:300]}"
+
+
+class CheckAxiomsControls(unittest.TestCase):
+    clean = ""
+    table: list[Case] = []
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.clean = clean_output()
+        cls.table = cases(cls.clean)
+
+    def test_the_ledger_has_what_the_cases_alter(self) -> None:
+        for piece in (STD, WRAPPED, NONE):
+            self.assertIn(piece, self.clean)
+        self.assertEqual(len({case.name for case in self.table}), len(self.table))
+
+    def test_every_case_gets_the_sound_verdict(self) -> None:
+        source = SCRIPT.read_text(encoding="utf-8")
+        for case in self.table:
+            with self.subTest(case=case.name):
+                ok, seen = holds(case, source, self.clean)
+                self.assertTrue(ok, f"expected {'PASS' if case.passes else 'FAIL'} with `{case.needle}`; {seen}")
+
+    def test_every_altered_copy_of_the_script_is_caught(self) -> None:
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertEqual(len({m.name for m in MUTANTS}), len(MUTANTS))
+        for mutant in MUTANTS:
+            with self.subTest(mutant=mutant.name):
+                self.assertEqual(source.count(mutant.old), 1, "the text to alter must occur exactly once in the script")
+                altered = source.replace(mutant.old, mutant.new)
+                caught = [case.name for case in self.table if not holds(case, altered, self.clean)[0]]
+                CAUGHT[mutant.name] = caught
+                self.assertTrue(caught, "no case sees the difference")
+
+    def test_command_line(self) -> None:
+        """The script as the workflow calls it: exit code 0 on the clean output, 1 on an altered one, 2 without arguments."""
+        with tempfile.TemporaryDirectory() as folder:
+            good, bad = Path(folder) / "good.out", Path(folder) / "bad.out"
+            good.write_text(self.clean, encoding="utf-8")
+            bad.write_text(self.clean.replace(STD, "[propext, sorryAx]", 1), encoding="utf-8")
+            for arguments, expected in (([str(good), str(LEDGER)], 0), ([str(bad), str(LEDGER)], 1), ([], 2)):
+                done = subprocess.run([sys.executable, str(SCRIPT), *arguments], capture_output=True, text=True, check=False)
+                self.assertEqual(done.returncode, expected, done.stdout[:300])
+
+
+def summary() -> str:
+    table = cases(clean_output())
+    return (f"controls: {len(table)} cases ({sum(c.passes for c in table)} that must pass, "
+            f"{sum(not c.passes for c in table)} that must be rejected); {len(MUTANTS)} altered copies of the script")
+
+
+if __name__ == "__main__":
+    program = unittest.main(exit=False)
+    for mutant_name, caught_by in CAUGHT.items():
+        print(f"altered copy `{mutant_name}`: caught by {len(caught_by)} case(s)" + (f", first: {caught_by[0]}" if caught_by else ""))
+    print(summary())
+    sys.exit(0 if program.result.wasSuccessful() else 1)

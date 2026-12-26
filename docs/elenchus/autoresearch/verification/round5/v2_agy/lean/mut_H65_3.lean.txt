@@ -1,0 +1,160 @@
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Mathlib.Algebra.Field.Power
+
+namespace DualScale.Elenchus.Autoresearch.H65
+
+section Field
+
+variable {K : Type*} [Field K] [CharZero K]
+
+lemma s_ne_zero (s : K) (hs : s ^ 2 = 5) : s ≠ 0 := by
+  rintro rfl
+  exact (by norm_num : (5 : K) ≠ 0) (by rw [← hs]; ring)
+
+/-! ## The field `ℚ(√5, 10^(1/3))`: the row marked "Conjugate" -/
+
+/-- `(1 + ((3 s + 5)/10) t)^8`, reduced with `s² = 5` and `t³ = 10`. -/
+theorem d_one_pow_eight (s t : K) (hs : s ^ 2 = 5) (ht : t ^ 3 = 10) :
+    (1 + (3 * s + 5) / 10 * t) ^ 8 =
+      20277 / 5 + 9072 / 5 * s + (9342 / 5 + 20898 / 25 * s) * t +
+        (20304 / 25 + 9072 / 25 * s) * t ^ 2 := by
+  have h2 : (1 + (3 * s + 5) / 10 * t) ^ 2 =
+      1 + t + 3 / 5 * t * s + 7 / 10 * t ^ 2 + 3 / 10 * t ^ 2 * s := by
+    linear_combination (9 / 100 * t ^ 2) * hs
+  have h4 : (1 + (3 * s + 5) / 10 * t) ^ 4 =
+      33 + 72 / 5 * s + 57 / 5 * t + 27 / 5 * t * s + 21 / 5 * t ^ 2 + 9 / 5 * t ^ 2 * s := by
+    have e : (1 + (3 * s + 5) / 10 * t) ^ 4 = ((1 + (3 * s + 5) / 10 * t) ^ 2) ^ 2 := by ring
+    rw [e, h2]
+    linear_combination
+      (7 / 5 + 36 / 25 * s + 9 / 25 * s ^ 2 + 49 / 100 * t + 21 / 50 * t * s +
+          9 / 100 * t * s ^ 2) * ht +
+        (18 / 5 + 9 / 10 * t + 9 / 25 * t ^ 2) * hs
+  have e : (1 + (3 * s + 5) / 10 * t) ^ 8 = ((1 + (3 * s + 5) / 10 * t) ^ 4) ^ 2 := by ring
+  rw [e, h4]
+  linear_combination
+    (2394 / 25 + 432 / 5 * s + 486 / 25 * s ^ 2 + 441 / 25 * t + 378 / 25 * t * s +
+        81 / 25 * t * s ^ 2) * ht +
+      (10044 / 25 + 4698 / 25 * t + 81 * t ^ 2) * hs
+
+/-- `(1 - ((3 s - 5)/10) t)^8`, reduced: the conjugate of `d_one_pow_eight` under `s ↦ -s`. -/
+theorem d_two_pow_eight (s t : K) (hs : s ^ 2 = 5) (ht : t ^ 3 = 10) :
+    (1 - (3 * s - 5) / 10 * t) ^ 8 =
+      20277 / 5 - 9072 / 5 * s + (9342 / 5 - 20898 / 25 * s) * t +
+        (20304 / 25 - 9072 / 25 * s) * t ^ 2 := by
+  have hs' : (-s) ^ 2 = 5 := by rw [neg_sq]; exact hs
+  have h := d_one_pow_eight (-s) t hs' ht
+  have e : 1 + (3 * -s + 5) / 10 * t = 1 - (3 * s - 5) / 10 * t := by ring
+  rw [e] at h
+  rw [h]
+  ring
+
+/-- `(1 + t²/5)^8 = 1593/25 + (3672/125) t + (1728/125) t²` when `t³ = 10`. -/
+theorem zt_pow_eight (t : K) (ht : t ^ 3 = 10) :
+    (1 + t ^ 2 / 5) ^ 8 = 1593 / 25 + 3672 / 125 * t + 1728 / 125 * t ^ 2 := by
+  have h2 : (1 + t ^ 2 / 5) ^ 2 = 1 + 2 / 5 * t + 2 / 5 * t ^ 2 := by
+    linear_combination (1 / 25 * t) * ht
+  have h4 : (1 + t ^ 2 / 5) ^ 4 = 21 / 5 + 12 / 5 * t + 24 / 25 * t ^ 2 := by
+    have e : (1 + t ^ 2 / 5) ^ 4 = ((1 + t ^ 2 / 5) ^ 2) ^ 2 := by ring
+    rw [e, h2]
+    linear_combination (8 / 25 + 4 / 25 * t) * ht
+  have e : (1 + t ^ 2 / 5) ^ 8 = ((1 + t ^ 2 / 5) ^ 4) ^ 2 := by ring
+  rw [e, h4]
+  linear_combination (576 / 125 + 576 / 625 * t) * ht
+
+/-- `g^5 = (11 + 5 s)/2` for `g = (1 + s)/2`, `s² = 5`. -/
+theorem g_pow_five (s : K) (hs : s ^ 2 = 5) : ((1 + s) / 2) ^ 5 = (11 + 5 * s) / 2 := by
+  linear_combination (35 / 32 + 15 / 32 * s + 5 / 32 * s ^ 2 + 1 / 32 * s ^ 3) * hs
+
+/-- **The trace** for the second row. -/
+theorem trace_identity_t (s t : K) (hs : s ^ 2 = 5) (ht : t ^ 3 = 10) :
+    (11 + 5 * s) / 2 * (1 - (3 * s - 5) / 10 * t) ^ 8 -
+        (11 - 5 * s) / 2 * (1 + (3 * s + 5) / 10 * t) ^ 8 =
+      5 * s * (1 + t ^ 2 / 5) ^ 8 := by
+  rw [d_one_pow_eight s t hs ht, d_two_pow_eight s t hs ht, zt_pow_eight t ht]
+  ring
+
+/-- **The norm** for the second row. -/
+theorem den_mul_t (s t : K) (hs : s ^ 2 = 5) (ht : t ^ 3 = 10) :
+    (1 + (3 * s + 5) / 10 * t) * (1 - (3 * s - 5) / 10 * t) = (t - 1) * (1 + t ^ 2 / 5) := by
+  linear_combination (-1 / 5 : K) * ht + (-9 / 100 * t ^ 2) * hs
+
+/-- `1 + t²/5 ≠ 0` when `t³ = 10`. -/
+theorem sq_div_add_one_ne_zero (t : K) (ht : t ^ 3 = 10) : 1 + t ^ 2 / 5 ≠ 0 := by
+  intro h
+  have h1 : t = -2 := by linear_combination (-1 / 5 : K) * ht + t * h
+  have h2 : (9 : K) = 0 := by rw [h1] at h; linear_combination 5 * h
+  exact (by norm_num : (9 : K) ≠ 0) h2
+
+/-- `1 + ((3 s + 5)/10) t ≠ 0` when `s² = 5` and `t³ = 10`. -/
+theorem den_t_ne_zero (s t : K) (hs : s ^ 2 = 5) (ht : t ^ 3 = 10) :
+    1 + (3 * s + 5) / 10 * t ≠ 0 := by
+  intro h
+  have hm := den_mul_t s t hs ht
+  rw [h, zero_mul] at hm
+  rcases mul_eq_zero.mp hm.symm with h1 | h1
+  · have h2 : t = 1 := by linear_combination h1
+    rw [h2] at ht
+    norm_num at ht
+  · exact sq_div_add_one_ne_zero t ht h1
+
+/-- The coefficient written `(3 + √5)/(2√5)` on the page is `(3 s + 5)/10`. -/
+theorem coeff_eq (s : K) (hs : s ^ 2 = 5) : (3 + s) / (2 * s) = (3 * s + 5) / 10 := by
+  have hs0 : s ≠ 0 := s_ne_zero s hs
+  rw [div_eq_div_iff (mul_ne_zero two_ne_zero hs0) (by norm_num)]
+  linear_combination (-6 : K) * hs
+
+/-- **`β + β' = 1`**, where `β'` is the conjugate of `β` under `s ↦ -s`. -/
+theorem beta_add_conj (s t : K) (hs : s ^ 2 = 5) (ht : t ^ 3 = 10) :
+    (11 + 5 * s) / 2 / (5 * s) * ((1 - (3 * s - 5) / 10 * t) / (1 + t ^ 2 / 5)) ^ 8 -
+      (11 - 5 * s) / 2 / (5 * s) * ((1 + (3 * s + 5) / 10 * t) / (1 + t ^ 2 / 5)) ^ 8 = 1 := by
+  have hs0 : s ≠ 0 := s_ne_zero s hs
+  have hz := sq_div_add_one_ne_zero t ht
+  have htr := trace_identity_t s t hs ht
+  rw [div_pow, div_pow]
+  have hz8 : (1 + t ^ 2 / 5) ^ 8 ≠ 0 := pow_ne_zero 8 hz
+  rw [div_mul_div_comm, div_mul_div_comm, ← sub_div, div_eq_one_iff_eq (mul_ne_zero
+    (mul_ne_zero (by norm_num) hs0) hz8)]
+  linear_combination htr
+
+/-- **H65, the row marked "Conjugate".** With `s² = 5`, `t³ = 10` and `g = (1 + s)/2`, the number
+`β = (g^5/(5 s)) ((t - 1)/(1 + ((3 + s)/(2 s)) t))^8` satisfies
+`β (1 - β) = (1/125) ((t - 1)/(1 + t²/5))^8`. -/
+theorem beta_identity (s t : K) (hs : s ^ 2 = 5) (ht : t ^ 3 = 10) :
+    1 / (5 * s) * ((1 + s) / 2) ^ 5 * ((t - 1) / (1 + (3 + s) / (2 * s) * t)) ^ 8 *
+        (1 - 1 / (5 * s) * ((1 + s) / 2) ^ 5 * ((t - 1) / (1 + (3 + s) / (2 * s) * t)) ^ 8) =
+      1 / 125 * ((t - 1) / (1 - t ^ 2 / 5)) ^ 8 := by
+  have hs0 : s ≠ 0 := s_ne_zero s hs
+  have hz := sq_div_add_one_ne_zero t ht
+  have hd := den_t_ne_zero s t hs ht
+  have hm := den_mul_t s t hs ht
+  rw [coeff_eq s hs, g_pow_five s hs]
+  have hA : (t - 1) / (1 + (3 * s + 5) / 10 * t) =
+      (1 - (3 * s - 5) / 10 * t) / (1 + t ^ 2 / 5) := by
+    rw [div_eq_div_iff hd hz]
+    linear_combination (-1 : K) * hm
+  have hAB : (1 - (3 * s - 5) / 10 * t) / (1 + t ^ 2 / 5) *
+      ((1 + (3 * s + 5) / 10 * t) / (1 + t ^ 2 / 5)) = (t - 1) / (1 + t ^ 2 / 5) := by
+    rw [div_mul_div_comm, div_eq_div_iff (mul_ne_zero hz hz) hz]
+    linear_combination (1 + t ^ 2 / 5) * hm
+  have htr := beta_add_conj s t hs ht
+  rw [hA]
+  set A := (1 - (3 * s - 5) / 10 * t) / (1 + t ^ 2 / 5) with hAdef
+  set B := (1 + (3 * s + 5) / 10 * t) / (1 + t ^ 2 / 5) with hBdef
+  have h1 : 1 - 1 / (5 * s) * ((11 + 5 * s) / 2) * A ^ 8 =
+      -((11 - 5 * s) / 2 / (5 * s)) * B ^ 8 := by
+    linear_combination (-1 : K) * htr
+  have h5s : 5 * s ≠ 0 := mul_ne_zero (by norm_num) hs0
+  have hk : 1 / (5 * s) * ((11 + 5 * s) / 2) * -((11 - 5 * s) / 2 / (5 * s)) = 1 / 125 := by
+    have hi : 5 * s * (5 * s)⁻¹ = 1 := mul_inv_cancel₀ h5s
+    rw [one_div, div_eq_mul_inv ((11 - 5 * s) / 2) (5 * s)]
+    linear_combination (121 / 20 * ((5 * s)⁻¹) ^ 2) * hs +
+      (1 / 125 * (5 * s * (5 * s)⁻¹ + 1)) * hi
+  rw [h1, ← hAB]
+  linear_combination (A ^ 8 * B ^ 8) * hk
+
+end Field
+
+end DualScale.Elenchus.Autoresearch.H65

@@ -1,0 +1,8 @@
+import Niemeier.LevelTwoTrace
+
+open PowerSeries DualScale.Niemeier.LevelTwo
+open DualScale.Elenchus.Autoresearch.Tau691
+
+-- Mutant H62-2: flip +48 * E6^4 to -48 * E6^4 in G_six, keeping original proof
+theorem G_six_mut : G 6 = 729 * E4 ^ 6 - 648 * (E4 ^ 3 * E6 ^ 2) - 48 * E6 ^ 4 := by
+  rw [G_succ 3, G_five, G_three]; ring

@@ -1,0 +1,26 @@
+<scratch>/mut_H65_2_fullimport.lean:128:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (c - 1) / (1 + (1 + s) / 2 * c)
+in the target expression
+  (s + 1) / (2 * s) * ((c - 1) / (1 + (1 + s) / 2 * c ^ 2)) ^ 8 *
+      (1 - (s + 1) / (2 * s) * ((c - 1) / (1 + (1 + s) / 2 * c ^ 2)) ^ 8) =
+    1 / 5 * ((c - 1) / (c ^ 2 + 1)) ^ 8
+
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : CharZero K
+s c : K
+hs : s ^ 2 = 5
+hc : c ^ 3 = 2
+hs0 : s ≠ 0
+hz : c ^ 2 + 1 ≠ 0
+hd : 1 + (1 + s) / 2 * c ≠ 0
+hm : (1 + (1 + s) / 2 * c) * (1 - (s - 1) / 2 * c) = (c - 1) * (c ^ 2 + 1)
+hA : (c - 1) / (1 + (1 + s) / 2 * c) = (1 - (s - 1) / 2 * c) / (c ^ 2 + 1)
+hAB : (1 - (s - 1) / 2 * c) / (c ^ 2 + 1) * ((1 + (1 + s) / 2 * c) / (c ^ 2 + 1)) = (c - 1) / (c ^ 2 + 1)
+htr :
+  (s + 1) / (2 * s) * ((1 - (s - 1) / 2 * c) / (c ^ 2 + 1)) ^ 8 +
+      (s - 1) / (2 * s) * ((1 + (1 + s) / 2 * c) / (c ^ 2 + 1)) ^ 8 =
+    1
+⊢ (s + 1) / (2 * s) * ((c - 1) / (1 + (1 + s) / 2 * c ^ 2)) ^ 8 *
+      (1 - (s + 1) / (2 * s) * ((c - 1) / (1 + (1 + s) / 2 * c ^ 2)) ^ 8) =
+    1 / 5 * ((c - 1) / (c ^ 2 + 1)) ^ 8

@@ -35,7 +35,49 @@ FIVE = [
 ]
 
 
-def notes(commit: str, last_version_note: str) -> list[str]:
+HOSTED_RUN = "ci_run_51991368280.txt"   # written by ci_run_summary.py
+
+
+def hosted_run() -> tuple[dict[str, str], str]:
+    """Row and note about the run of the workflow on a hosted runner after the corrections, read from its summary."""
+    text = (RAW / HOSTED_RUN).read_text(encoding="utf-8")
+    if "RESULT: the run succeeded" not in text:
+        fail(f"{HOSTED_RUN} does not end as expected")
+    head = re.search(r"^workflow: (\S+) \| run (\d+) \| event (\S+) \| commit (\w+) \| completed, success$", text, flags=re.M)
+    job = re.search(r"^job: .* \| success \| started (\S+) \| ended (\S+) \| (\d+ min \d+ s)$", text, flags=re.M)
+    steps = re.search(r"^steps: (\d+), of which not successful: 0$", text, flags=re.M)
+    controls = re.search(r"^controls step \| (controls: .*)$", text, flags=re.M).group(1)
+    build = re.search(r"^build step \| (Build completed successfully \(\d+ jobs\)\.) \| job lines: (\d+) Replayed, (\d+) Built \| built: (.*)$", text, flags=re.M)
+    log = re.search(r"job lines of Lake: (\d+) Replayed, (\d+) Ran, 0 Built \| lines that start with `warning: `: (\d+) \| lines that start "
+                    r"with `info: `: (\d+), of which `#print axioms` messages of other files: (\d+) \| lines that start with a prime "
+                    r"\(an entry without prefix\): 0$", text, flags=re.M)
+    verdict = re.search(r"^axioms step \| (PASS: .*)$", text, flags=re.M).group(1)
+    audit = re.search(r"^static audit step \| (Audit passed on \d+ file\(s\)\.)$", text, flags=re.M).group(1)
+    if "restore step | cache restored from the key of an earlier run" not in text:
+        fail(f"{HOSTED_RUN}: the sentence about the cache no longer matches")
+    row = {
+        "check": "Build on another machine, after the corrections",
+        "by": "GitHub Actions, workflow lean-niemeier, hosted runner",
+        "what": (
+            f"Run {head.group(2)} on commit `{head.group(4)}` (pull request 13), the first with the new step: the {steps.group(1)} "
+            f"steps succeeded, job time {job.group(3)}. The controls of `check_axioms.py` ran first: `{controls}`. The build was "
+            f"restored from the cache of an earlier run (the build step printed {build.group(2)} `Replayed` lines and "
+            f"{build.group(3)} `Built` line, `{build.group(4)}`): `{build.group(1)}` Then `lake lean Niemeier/Audit.lean` with its standard output sent to a "
+            f"file, and `check_axioms.py` on that file: `{verdict}`. The log of that step, which shows the standard error, holds "
+            f"{int(log.group(1)) + int(log.group(2))} job lines of Lake, {log.group(3)} lines that start with `warning: ` and "
+            f"{log.group(5)} `#print axioms` messages of other files with the prefix `info: `; none of these reached the file, "
+            f"or the check would have failed. `{audit}` Covers H62 and H71; does not compile H61, H65, H76."
+        ),
+        "result": "pass",
+    }
+    note = (f"The workflow ran with its new step on commit `{head.group(4)}` (run {head.group(2)}, hosted runner): every step "
+            f"succeeded. It gives the script the standard output of `lake lean`; in one local run "
+            f"(`producer_checks/raw/lake_streams.txt`) and in that hosted run (`producer_checks/raw/{HOSTED_RUN}`) the output held "
+            f"nothing that the script refuses. In that hosted run the build was restored from a cache.")
+    return row, note
+
+
+def notes(commit: str, last_version_note: str, workflow_note: str) -> list[str]:
     """Notes of the record; the first one is written only if git confirms it."""
     repo = R5.parents[4]
     changed = subprocess.run(["git", "diff", "--name-only", commit, "--"] + FIVE, cwd=repo, capture_output=True,
@@ -57,8 +99,7 @@ def notes(commit: str, last_version_note: str) -> list[str]:
         + last_version_note + " No second family has read this article.",
         "H61, H65 and H76 were compiled on one machine only, the author's workstation (by the producer and by the verifier). "
         "The build on a hosted runner covers H62 and H71.",
-        "The workflow has not run since its new step was added. It gives the script the standard output of `lake lean`; in one "
-        "local run that output held the entries only (`producer_checks/raw/lake_streams.txt`); the hosted runner was not observed.",
+        workflow_note,
     ]
 
 
@@ -350,14 +391,17 @@ def main() -> int:
                 if one not in (repo / rel).read_text(encoding="utf-8"):
                     fail(f"{rel} does not hold a sentence of producer_checks/raw/summary_sentence.txt: {one[:60]}...")
         print("documents hold the generated sentences")
+    hosted, workflow_note = hosted_run()
     ours = {follow["check"], second["check"], second_follow["check"], "Third look at the audit script (V2)",
-            "Follow-up of the third look", "Fourth look at the audit script (V2)", "Follow-up of the fourth look"}
+            "Follow-up of the third look", "Fourth look at the audit script (V2)", "Follow-up of the fourth look", hosted["check"]}
     checks = [c for c in record["checks"] if c["check"] not in ours]
     index = next(i for i, c in enumerate(checks) if c["check"] == v2["check"])
     checks[index] = v2
     checks[index + 1:index + 1] = [follow, second, second_follow] + later
+    first_build = next(i for i, c in enumerate(checks) if c["check"] == "Build on another machine")
+    checks.insert(first_build + 1, hosted)
     record["checks"] = checks
-    record["notes"] = notes(record["reviewed_commit"], last_version_note)
+    record["notes"] = notes(record["reviewed_commit"], last_version_note, workflow_note)
     path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"verdict {verdict}; declarations {declarations}; mutants {mutants} ({strict} counted by the verifier, "
           f"{not_counted} compiled again, {in_place} rejected in place); findings {levels}; second look {delta_verdict} {dl}; third look {third_verdict} {tl}; fourth look {fourth_verdict} {fl}; "

@@ -550,14 +550,16 @@ the script, each of which must be caught by at least one case; it prints their n
 altered copies are examples: they do not show that every rule is tested. The workflow runs these
 controls first.
 
-The workflow has not run since these changes. It gives the script the standard output of
-`lake lean Niemeier/Audit.lean`. In one local run with the pinned toolchain, Lake wrote its own
-messages and the messages of the other files to the standard error, and the standard output held
-the entries only (`producer_checks/raw/lake_streams.txt` in the folder named below); the hosted
-runner was not observed. If anything else reached the standard output there (a message of Lake,
-or a warning of `Audit.lean` itself, which Lean prints on the standard output), the step would
-fail and name the lines. The reports of the verifier and the producer's checks:
-`docs/elenchus/autoresearch/verification/round5/`.
+The workflow ran with these changes on commit `9af16db` (run 51991368280, GitHub-hosted runner,
+26 December 2026): every step succeeded, the controls first, in 5 min 34 s; the build was restored
+from the cache of an earlier run. The workflow gives the script the standard output of
+`lake lean Niemeier/Audit.lean`. In one local run with the pinned toolchain and in that hosted
+run, Lake wrote its own messages and the messages of the other files to the standard error, and
+the standard output held the entries only (`producer_checks/raw/lake_streams.txt` and
+`producer_checks/raw/ci_run_51991368280.txt` in the folder named below). If anything else reached
+the standard output (a message of Lake, or a warning of `Audit.lean` itself, which Lean prints on
+the standard output), the step would fail and name the lines. The reports of the verifier and the
+producer's checks: `docs/elenchus/autoresearch/verification/round5/`.
 
 `lake env lean Niemeier/Audit.lean` does not work in this package: the module
 `FrustratedOptimality.LeechZeroGen` of the library `DualScaleCompat` is then looked up in the

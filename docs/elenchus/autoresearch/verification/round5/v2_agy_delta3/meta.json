@@ -55,7 +55,7 @@
  "report_inaccuracies": [],
  "not_covered": [
   "The third version of `check_axioms.py` and of its controls, written after this report: read in the fourth look (next section).",
-  "Lean and lake were not run in this look. Whether Lake writes warnings to the standard output was left open by the verifier; the producer looked at the two streams of one local run (`lake_streams.txt`), not at a hosted runner.",
+  "Lean and lake were not run in this look. Whether Lake writes warnings to the standard output was left open by the verifier; the producer looked at the two streams of one local run (`lake_streams.txt`), not at a hosted runner. A hosted run was read after the fourth look (`producer_checks/raw/ci_run_51991368280.txt`).",
   "The verifier's inputs and altered copies of this look, run again on the current version: see the outputs quoted in the next section.",
   "Documents outside the two paragraphs it was given, and the run of the workflow on a hosted runner."
  ]

@@ -34,6 +34,31 @@ def checks_table(record: dict) -> list[str]:
     return lines
 
 
+def hosted_run_section() -> list[str]:
+    """The run of the workflow on a hosted runner after the corrections: the summary written by ci_run_summary.py."""
+    name = "ci_run_51991368280.txt"
+    summary = (HERE / "producer_checks" / "raw" / name).read_text(encoding="utf-8").rstrip("\n")
+    return [
+        "## Run of the workflow on a hosted runner, after the corrections",
+        "",
+        "The workflow `lean-niemeier` ran on the commit that holds the corrected script and its controls. The producer",
+        "fetched the metadata and the log of the run with the GitHub command line; `producer_checks/ci_run_summary.py`",
+        "wrote the summary below from them. The log itself is not kept here, except the part of the step that compares the",
+        f"axioms (`producer_checks/raw/{name.replace('.txt', '_axioms_step_log.txt')}`): in that step the standard output of",
+        "`lake lean` goes to a file, so the log shows its standard error.",
+        "",
+        f"`producer_checks/raw/{name}`:",
+        "",
+        "```",
+        summary,
+        "```",
+        "",
+        "Not shown by this run: what happens when `Niemeier/Audit.lean` itself prints a warning (the check passed, so it",
+        "printed none), and a build that is not restored from a cache with this version of the script.",
+        "",
+    ]
+
+
 def gateway_section() -> list[str]:
     chunks = load("gateway_scan/chunks.json")
     controls = load("gateway_scan/controls.json")
@@ -234,6 +259,7 @@ def main() -> int:
         *later_look_section("v2_agy_delta", "DELTA_REPORT.md", "Second look: the corrections, read by the same verifier"),
         *later_look_section("v2_agy_delta3", "DELTA3_REPORT.md", "Third look: the second version of `check_axioms.py` and of its controls"),
         *later_look_section("v2_agy_delta4", "DELTA4_REPORT.md", "Fourth look: the third version of `check_axioms.py` and of its controls"),
+        *hosted_run_section(),
         *gateway_section(),
         "## Request to other machines (`swarm_request/`)",
         "",
@@ -268,6 +294,7 @@ def main() -> int:
         "| `producer_checks/raw/verifier_look3_step*_on_current_version.txt`, `verifier_look4_step*_on_current_version.txt` | outputs of the verifier's own scripts of its third and fourth looks, run by the producer on the current version of the script (one line changed in each: the path of the workspace, written `<workspace>` in these files) |",
         "| `producer_checks/summarise_verifier_inputs.py`, `verifier_altered_copies_on_current_version.py` | the counts read from those outputs, and the verifier's altered copies tried on the current version |",
         "| `producer_checks/lake_streams.py` | what the two streams of one real run of `lake lean Niemeier/Audit.lean` held |",
+        "| `producer_checks/ci_run_summary.py`, `raw/ci_run_51991368280.txt`, `raw/ci_run_51991368280_axioms_step_log.txt` | the run of the workflow on a hosted runner after the corrections: summary of its metadata and log, and the log of the step that compares the axioms |",
         "",
     ]
     (HERE / "README.md").write_text("\n".join(lines), encoding="utf-8")

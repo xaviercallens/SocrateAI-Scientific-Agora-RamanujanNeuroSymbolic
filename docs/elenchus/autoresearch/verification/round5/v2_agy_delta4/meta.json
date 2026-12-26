@@ -54,6 +54,6 @@
   "What was changed after this report: the tightening of `check_axioms.py` listed in the table above, the cases and altered copies added to its controls, the docstring, and the two paragraphs of the documents. No second family has read them.",
   "Lean and lake were not run in this look. The verifier notes what the two stream files do not show: a warning of `Niemeier/Audit.lean` itself (Lean would print it on the standard output, and the check would fail), a build that is not replayed from a cache, the hosted runner.",
   "One input of the brief was wrong: the producer listed \"the real ledger given as the output\" among the inputs that must pass; the script refuses it on purpose (comments are accepted in the ledger only), and the verifier says so.",
-  "The run of the workflow on a hosted runner, and whether `Niemeier/Audit.lean` names every theorem of the package."
+  "The run of the workflow on a hosted runner (the producer read one afterwards: `producer_checks/raw/ci_run_51991368280.txt`), and whether `Niemeier/Audit.lean` names every theorem of the package."
  ]
 }

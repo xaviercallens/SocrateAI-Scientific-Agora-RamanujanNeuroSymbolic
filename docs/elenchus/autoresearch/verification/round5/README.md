@@ -19,6 +19,7 @@ Written by an AI agent. **No human mathematician has read the statements, the pr
 | Fourth look at the audit script (V2) | agy, Gemini Carbon (High): same verifier, given the third version, its controls, the two paragraphs, the workflow file and the two streams of one real run of `lake lean` | **pass with notes** |
 | Follow-up of the fourth look | producer (Claude), author's workstation | **done; these last changes were read by no second family** |
 | Build on another machine | GitHub Actions, workflow lean-niemeier, hosted runner | **pass** |
+| Build on another machine, after the corrections | GitHub Actions, workflow lean-niemeier, hosted runner | **pass** |
 | Existing library | GitHub Actions, workflow DualScale CI | **pass, does not cover the five files** |
 | Static scan on a third machine | HiveMind gateway (audit endpoint, pattern rules) | **pass, static only** |
 | Request to other machines | message bus of the swarm | **requested, no answer** |
@@ -36,6 +37,7 @@ Written by an AI agent. **No human mathematician has read the statements, the pr
 - **Fourth look at the audit script (V2).** One run, 2026-12-26T17:30:09Z to 2026-12-26T17:47:24Z, exit code 0, no Lean. Verdict in its report: `PASS WITH NOTES`. 5 findings: 0 errors, 1 gap, 4 remarks. Its 38 bad inputs of the earlier looks were refused (38 of 38). Of 20 new bad inputs, 15 were refused; 2 passed against the real ledger (status lines with digits of another script; a carriage return at the very end of the file) and 3 with an altered ledger (a carriage return inside a comment; odd names between guillemets); it classes the 5 as remarks. 12 of 14 clean inputs were accepted; the other 2 are the ledger given as the output (wrongly listed as clean in the producer's brief) and the output of the local build script when it also compiles an import. 10 of 11 altered copies of the script that it wrote were seen by no case of the 60. Wording: 14 of 17 probes held, 3 with a qualification, no false sentence by its count. In the two stream files Lake's own messages are on the standard error, as the producer said; they do not show a warning of `Audit.lean` itself, a build that is not replayed from a cache, or the hosted runner.
 - **Follow-up of the fourth look.** Findings confirmed with the producer's own inputs, then the script tightened, with no change of design: a carriage return is accepted only right before a line feed; control characters and Unicode line separators are refused in names; a name is not empty and does not start with a prime; status lines take ASCII digits and a plain module and file name; a file that is not valid UTF-8 fails with a message. The docstring now says that the output of the local build script is accepted only when the imports are already built. On the current version, the verifier's own scripts of its third and fourth looks (only the path of the workspace changed; six output files, some inputs in two of them): 118 of the 118 inputs that it expects refused are refused; 21 of the 32 that it expects accepted are accepted, and the others are 11 distinct inputs refused on purpose (listed in the record). Of its 21 altered copies, 11 apply as written and 5 have a copy of the same rule in the controls; each of these is caught by a case; the other 5 weaken rules that were removed with the reading of build logs. The controls are now 90 cases and 61 altered copies of the script, each caught by at least one case; they remain examples. The real outputs of Lean kept on the workstation pass.
 - **Build on another machine.** Build of the package lean-niemeier from a clean checkout, then comparison of the axioms with AXIOMS.txt. First run of this workflow (run 51957673105, pull request 13): every step succeeded, job time 23 min 35 s. Log: `Build completed successfully (19590 jobs).`; `PASS: 169 entries, identical to the ledger`; `Audit passed on 15 file(s).` Covers H62 and H71; does not compile H61, H65, H76.
+- **Build on another machine, after the corrections.** Run 51991368280 on commit `9af16db` (pull request 13), the first with the new step: the 14 steps succeeded, job time 5 min 34 s. The controls of `check_axioms.py` ran first: `controls: 90 cases (9 that must pass, 81 that must be rejected); 61 altered copies of the script`. The build was restored from the cache of an earlier run (the build step printed 31 `Replayed` lines and 1 `Built` line, `Niemeier.Audit`): `Build completed successfully (19590 jobs).` Then `lake lean Niemeier/Audit.lean` with its standard output sent to a file, and `check_axioms.py` on that file: `PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom`. The log of that step, which shows the standard error, holds 48 job lines of Lake, 109 lines that start with `warning: ` and 174 `#print axioms` messages of other files with the prefix `info: `; none of these reached the file, or the check would have failed. `Audit passed on 15 file(s).` Covers H62 and H71; does not compile H61, H65, H76.
 - **Existing library.** Jobs ci and lean-kernel-live succeeded on the reviewed commit. This workflow does not compile any of the five files.
 - **Static scan on a third machine.** The five files, cut in 19 pieces (98,477 characters) because the service reads about 8 KiB per call: no forbidden token. Two altered pieces (a `sorry`, an `axiom`) were rejected. A pattern scan, not a kernel check.
 - **Request to other machines.** A request for a verification by a model family other than Claude, on another machine, was published on the AgoraSwarmHermes bus on 26 December 2026 at 14:14 UTC (event amcp-c1a0b98224104aed). The result of the first cross-family run was published there at 16:11 UTC (event amcp-2220e5b4bd5f4cab), and a second note, about the three later looks, at 18:04 UTC (event amcp-e3110b5c33424fb8). The bus was read again at 18:05 UTC: no event about this request other than these three, which are the producer's own. No other machine had answered.
@@ -46,7 +48,7 @@ Notes:
 - The five Lean files of the hypotheses are identical to the reviewed commit. The only Lean file changed after it is `Niemeier/Audit.lean` (two comment lines).
 - Changed after the reviewed commit: the script `check_axioms.py` and its controls (rewritten three times, then tightened), one step of the workflow, the written proof of H61 (one paragraph, one clause, the clause also in this article), counts and one title in the documents, code spans around the formulas of one sentence of the written proof of H62. The second look read all of these; the later looks read the script, its controls, the two paragraphs about them and the workflow file. The fourth look read the third version of the script and of its controls. What was changed after it (rules tightened, cases and altered copies added, docstring and two paragraphs) was read by no second family. No second family has read this article.
 - H61, H65 and H76 were compiled on one machine only, the author's workstation (by the producer and by the verifier). The build on a hosted runner covers H62 and H71.
-- The workflow has not run since its new step was added. It gives the script the standard output of `lake lean`; in one local run that output held the entries only (`producer_checks/raw/lake_streams.txt`); the hosted runner was not observed.
+- The workflow ran with its new step on commit `9af16db` (run 51991368280, hosted runner): every step succeeded. It gives the script the standard output of `lake lean`; in one local run (`producer_checks/raw/lake_streams.txt`) and in that hosted run (`producer_checks/raw/ci_run_51991368280.txt`) the output held nothing that the script refuses. In that hosted run the build was restored from a cache.
 
 ## Cross-family verification (`v2_agy/`)
 
@@ -393,7 +395,7 @@ RESULT: as expected
 ### Not covered
 
 - The third version of `check_axioms.py` and of its controls, written after this report: read in the fourth look (next section).
-- Lean and lake were not run in this look. Whether Lake writes warnings to the standard output was left open by the verifier; the producer looked at the two streams of one local run (`lake_streams.txt`), not at a hosted runner.
+- Lean and lake were not run in this look. Whether Lake writes warnings to the standard output was left open by the verifier; the producer looked at the two streams of one local run (`lake_streams.txt`), not at a hosted runner. A hosted run was read after the fourth look (`producer_checks/raw/ci_run_51991368280.txt`).
 - The verifier's inputs and altered copies of this look, run again on the current version: see the outputs quoted in the next section.
 - Documents outside the two paragraphs it was given, and the run of the workflow on a hosted runner.
 
@@ -513,7 +515,34 @@ RESULT: in this run Lake wrote its own messages and those of the other files to 
 - What was changed after this report: the tightening of `check_axioms.py` listed in the table above, the cases and altered copies added to its controls, the docstring, and the two paragraphs of the documents. No second family has read them.
 - Lean and lake were not run in this look. The verifier notes what the two stream files do not show: a warning of `Niemeier/Audit.lean` itself (Lean would print it on the standard output, and the check would fail), a build that is not replayed from a cache, the hosted runner.
 - One input of the brief was wrong: the producer listed "the real ledger given as the output" among the inputs that must pass; the script refuses it on purpose (comments are accepted in the ledger only), and the verifier says so.
-- The run of the workflow on a hosted runner, and whether `Niemeier/Audit.lean` names every theorem of the package.
+- The run of the workflow on a hosted runner (the producer read one afterwards: `producer_checks/raw/ci_run_51991368280.txt`), and whether `Niemeier/Audit.lean` names every theorem of the package.
+
+## Run of the workflow on a hosted runner, after the corrections
+
+The workflow `lean-niemeier` ran on the commit that holds the corrected script and its controls. The producer
+fetched the metadata and the log of the run with the GitHub command line; `producer_checks/ci_run_summary.py`
+wrote the summary below from them. The log itself is not kept here, except the part of the step that compares the
+axioms (`producer_checks/raw/ci_run_51991368280_axioms_step_log.txt`): in that step the standard output of
+`lake lean` goes to a file, so the log shows its standard error.
+
+`producer_checks/raw/ci_run_51991368280.txt`:
+
+```
+workflow: lean-niemeier | run 51991368280 | event pull_request | commit 9af16db | completed, success
+job: lake build and axiom ledger | success | started 2026-12-26T18:40:33Z | ended 2026-12-26T18:46:07Z | 5 min 34 s
+steps: 14, of which not successful: 0
+controls step | Ran 4 tests in 13.285s | OK
+controls step | controls: 90 cases (9 that must pass, 81 that must be rejected); 61 altered copies of the script
+restore step | cache restored from the key of an earlier run (restore-key)
+build step | Build completed successfully (19590 jobs). | job lines: 31 Replayed, 1 Built | built: Niemeier.Audit
+axioms step, log (standard error of `lake lean`, then the line of check_axioms.py) | 364 lines | job lines of Lake: 31 Replayed, 17 Ran, 0 Built | lines that start with `warning: `: 109 | lines that start with `info: `: 175, of which `#print axioms` messages of other files: 174 | lines that start with a prime (an entry without prefix): 0
+axioms step | PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+static audit step | Audit passed on 15 file(s).
+RESULT: the run succeeded; on this runner the standard output of `lake lean` passed check_axioms.py, and Lake's own messages and those of the other files are in the log of the step, that is, on the standard error
+```
+
+Not shown by this run: what happens when `Niemeier/Audit.lean` itself prints a warning (the check passed, so it
+printed none), and a build that is not restored from a cache with this version of the script.
 
 ## Static scan by the gateway of the swarm (`gateway_scan/`)
 
@@ -593,3 +622,4 @@ No machine other than the producer workstation had answered the request when thi
 | `producer_checks/raw/verifier_look3_step*_on_current_version.txt`, `verifier_look4_step*_on_current_version.txt` | outputs of the verifier's own scripts of its third and fourth looks, run by the producer on the current version of the script (one line changed in each: the path of the workspace, written `<workspace>` in these files) |
 | `producer_checks/summarise_verifier_inputs.py`, `verifier_altered_copies_on_current_version.py` | the counts read from those outputs, and the verifier's altered copies tried on the current version |
 | `producer_checks/lake_streams.py` | what the two streams of one real run of `lake lean Niemeier/Audit.lean` held |
+| `producer_checks/ci_run_summary.py`, `raw/ci_run_51991368280.txt`, `raw/ci_run_51991368280_axioms_step_log.txt` | the run of the workflow on a hosted runner after the corrections: summary of its metadata and log, and the log of the step that compares the axioms |

@@ -76,6 +76,12 @@
    "result": "pass"
   },
   {
+   "check": "Build on another machine, after the corrections",
+   "by": "GitHub Actions, workflow lean-niemeier, hosted runner",
+   "what": "Run 51991368280 on commit `9af16db` (pull request 13), the first with the new step: the 14 steps succeeded, job time 5 min 34 s. The controls of `check_axioms.py` ran first: `controls: 90 cases (9 that must pass, 81 that must be rejected); 61 altered copies of the script`. The build was restored from the cache of an earlier run (the build step printed 31 `Replayed` lines and 1 `Built` line, `Niemeier.Audit`): `Build completed successfully (19590 jobs).` Then `lake lean Niemeier/Audit.lean` with its standard output sent to a file, and `check_axioms.py` on that file: `PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom`. The log of that step, which shows the standard error, holds 48 job lines of Lake, 109 lines that start with `warning: ` and 174 `#print axioms` messages of other files with the prefix `info: `; none of these reached the file, or the check would have failed. `Audit passed on 15 file(s).` Covers H62 and H71; does not compile H61, H65, H76.",
+   "result": "pass"
+  },
+  {
    "check": "Existing library",
    "by": "GitHub Actions, workflow DualScale CI",
    "what": "Jobs ci and lean-kernel-live succeeded on the reviewed commit. This workflow does not compile any of the five files.",
@@ -104,6 +110,6 @@
   "The five Lean files of the hypotheses are identical to the reviewed commit. The only Lean file changed after it is `Niemeier/Audit.lean` (two comment lines).",
   "Changed after the reviewed commit: the script `check_axioms.py` and its controls (rewritten three times, then tightened), one step of the workflow, the written proof of H61 (one paragraph, one clause, the clause also in this article), counts and one title in the documents, code spans around the formulas of one sentence of the written proof of H62. The second look read all of these; the later looks read the script, its controls, the two paragraphs about them and the workflow file. The fourth look read the third version of the script and of its controls. What was changed after it (rules tightened, cases and altered copies added, docstring and two paragraphs) was read by no second family. No second family has read this article.",
   "H61, H65 and H76 were compiled on one machine only, the author's workstation (by the producer and by the verifier). The build on a hosted runner covers H62 and H71.",
-  "The workflow has not run since its new step was added. It gives the script the standard output of `lake lean`; in one local run that output held the entries only (`producer_checks/raw/lake_streams.txt`); the hosted runner was not observed."
+  "The workflow ran with its new step on commit `9af16db` (run 51991368280, hosted runner): every step succeeded. It gives the script the standard output of `lake lean`; in one local run (`producer_checks/raw/lake_streams.txt`) and in that hosted run (`producer_checks/raw/ci_run_51991368280.txt`) the output held nothing that the script refuses. In that hosted run the build was restored from a cache."
  ]
 }

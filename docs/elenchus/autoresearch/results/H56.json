@@ -1,0 +1,141 @@
+{
+ "id": "H56",
+ "status": "known",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "statement": "For every n >= 1: tau(n) = n^2*sigma_1(n) (mod 36); and Delta = P^3 th^2A + 36 P^2 (thA)^2 + 13824 (thA)^3 + 432 P thA th^2A - 432 (th^2A)^2 with A = sum sigma_1(n) q^n, P = 1-24A, th = q d/dq.",
+ "evidence": "Verified, not proved. Congruence: 0 counterexamples for 1 <= n <= 20000 (6666/6667/6667 values of n in the classes 0/1/2 mod 3); the gcd of all tau(n) - n^2 sigma_1(n), n <= 20000, is exactly 36 (n = 2 gives -36). Identity: all coefficients agree to q^20000 (Kronecker multiplication) and to q^400 (schoolbook, against the literal product). tau computed four ways, all equal on their common range: (A) Jacobi cube to the 8th power, n <= 20000; (B) recurrence (n-1)tau(n) = -24 sum sigma_1(k) tau(n-k), n <= 3000; (C) literal product q prod (1-q^k)^24, n <= 1200; (D) (E4^3 - E6^2)/1728, n <= 20000. The 5 coefficients of the identity, treated as unknowns and solved exactly from q^1..q^12, have the unique solution (1, 36, 13824, 432, -432). Auxiliary (consequence of the identity): tau(n) - n^2 sigma_1(n) = 36*[q^n](thA)^2 (mod 72) for all n <= 20000, and the modulus-72 statement fails exactly at n = 2*(odd square) (50 values). E=3: range 20000, controls, four independent tau computations, uniqueness test. N=0: corollary of known congruences (mod 9 and mod 8) by the Chinese remainder theorem; the identity is Ramanujan's differential system substituted into 1728 Delta = E4^3 - E6^2. V=0: found (see novelty_search). F=1: see lean_plan. Runtime 40.7 s (first run), 28.8 s (identical re-run).",
+ "controls": "9/9 perturbed statements are false, as required. Modulus 72: first n=2, 50 counterexamples up to 20000. Modulus 108: first n=2, 6171. n^1 sigma_1 mod 36: first n=2, 7160. n^3 sigma_1 mod 36: first n=2, 6171. n^2 sigma_3 mod 36: first n=2, 6171. Identity with 36->35: first nonzero coefficient q^2; 13824->13823: q^3; +432->+431: q^2; -432->-431: q^2. Side observation (scratch check to n = 2500, not part of the script): the controls 'modulus 108', 'n^3' and 'sigma_3' fail on exactly the same set of n (all with 3 not dividing n); this is structure modulo 27, not a bug.",
+ "counterexample": null,
+ "run": {
+  "id": "H56",
+  "ok": true,
+  "range": "congruence 1<=n<=20000; identity to q^20000 (Kronecker) and q^400 (schoolbook)",
+  "cases": 40402,
+  "controls_failed": 9,
+  "controls_total": 9,
+  "seconds": 28.8
+ },
+ "run_detail_selected": {
+  "congruence_mod36_counterexamples": 0,
+  "gcd_of_all_tau_minus_n2sigma1": 36,
+  "verified_by_class": {
+   "n=0 mod 3": 6666,
+   "n=1 mod 3": 6667,
+   "n=2 mod 3": 6667
+  },
+  "identity_first_nonzero_coefficient_kronecker": -1,
+  "identity_first_nonzero_coefficient_schoolbook": -1,
+  "identity_coefficients_unique_solution": true,
+  "tau_methods": {
+   "A_jacobi_range": 20000,
+   "B_recurrence_range": 3000,
+   "C_literal_product_range": 1200,
+   "D_eisenstein_range": 20000,
+   "A_equals_B": true,
+   "A_equals_C": true,
+   "A_equals_D": true,
+   "recurrence_divisions_exact": true,
+   "division_by_1728_exact": true,
+   "first_12_values_match_table": true,
+   "kronecker_equals_schoolbook_to_q400": true,
+   "tau_20000": 96168919242518876160000
+  },
+  "controls": {
+   "modulus 72": {
+    "fails_as_required": true,
+    "first_counterexample": 2,
+    "counterexamples": 50,
+    "tested": 20000
+   },
+   "modulus 108": {
+    "fails_as_required": true,
+    "first_counterexample": 2,
+    "counterexamples": 6171,
+    "tested": 20000
+   },
+   "n^1*sigma_1 mod 36": {
+    "fails_as_required": true,
+    "first_counterexample": 2,
+    "counterexamples": 7160,
+    "tested": 20000
+   },
+   "n^3*sigma_1 mod 36": {
+    "fails_as_required": true,
+    "first_counterexample": 2,
+    "counterexamples": 6171,
+    "tested": 20000
+   },
+   "n^2*sigma_3 mod 36": {
+    "fails_as_required": true,
+    "first_counterexample": 2,
+    "counterexamples": 6171,
+    "tested": 20000
+   },
+   "identity 36 -> 35": {
+    "fails_as_required": true,
+    "first_counterexample": 2,
+    "counterexamples": null,
+    "tested": 20001
+   },
+   "identity 13824 -> 13823": {
+    "fails_as_required": true,
+    "first_counterexample": 3,
+    "counterexamples": null,
+    "tested": 20001
+   },
+   "identity +432 -> +431 (P thA th2A term)": {
+    "fails_as_required": true,
+    "first_counterexample": 2,
+    "counterexamples": null,
+    "tested": 20001
+   },
+   "identity -432 -> -431 ((th2A)^2 term)": {
+    "fails_as_required": true,
+    "first_counterexample": 2,
+    "counterexamples": null,
+    "tested": 20001
+   }
+  },
+  "auxiliary": {
+   "defect_mod72_equals_36_times_coeff_of_thA_squared": true,
+   "mod72_fails_exactly_at_2_times_odd_square": true,
+   "number_of_mod72_failures": 50,
+   "first_mod72_failures": [
+    2,
+    18,
+    50,
+    98,
+    162,
+    242
+   ]
+  }
+ },
+ "statements_tried": {
+  "main": 2,
+  "controls": 9,
+  "auxiliary": 3,
+  "side_observation": 1,
+  "total": 15
+ },
+ "novelty_search": "Web search (standard mode), 2026-12-25, mathematics-only queries, verbatim below. Sources opened beyond result summaries are named. Absence of a hit is not novelty. Queries: (1) Ramanujan tau function congruence \"tau(n) ≡ n^2 sigma(n)\" modulo 9; (2) Ramanujan tau function congruences \"n^2 sigma_7(n)\" mod 27 and \"sigma_11(n)\" mod 2^8 for odd n Lehmer Lahiri Bambah Chowla; (3) Niebur 1975 \"A formula for Ramanujan's tau-function\" tau(n) = n^4 sigma(n) - 24 sum (35 k^4 - 52 k^3 n + 18 k^2 n^2) sigma(k) sigma(n-k); (4) Swinnerton-Dyer \"On l-adic representations and congruences for coefficients of modular forms\" tau(n) congruence \"mod 2^5\" \"mod 3^2\" all n \"n^2 sigma_1(n)\" OR \"n^2σ_1(n)\"; (5) Delta expressed through E_2 and its derivatives identity \"E_2\" derivative \"theta^2\" Ramanujan tau \"n^2 sigma(n)\" convolution sum sigma(k) sigma(n-k) formula for tau(n) only sigma_1. Pages opened: arXiv 2005.10345 (HTML rendering), Wikipedia 'Ramanujan tau function'. Found: tau(n) = n^2 sigma_1(n) (mod 9), for all n, is eq. (1.2) of Balakrishnan-Craig-Ono, 'Variations of Lehmer's conjecture for Ramanujan's tau-function' (arXiv:2005.10345), attributed to Ramanujan and Berndt-Ono. Modulo 8: Kolberg (1962) tau(n) = c sigma_11(n) mod 2^11, 2^13, 2^12, 2^14 for n = 1,3,5,7 mod 8 with c = 1, 1217, 1537, 705 (all = 1 mod 64) gives tau(n) = sigma_11(n) = sigma_1(n) (mod 8) for odd n; a 1947 Bull. AMS 53 note (Bambah, Chowla and co-authors) has a congruence modulo 8 for odd n and 8 | tau(n) for even n (the subscript of sigma was garbled in the search summary; I did not open the paper). Niebur's formula (confirmed: Illinois J. Math. 19 (1975); Ramakrishnan-Sahu arXiv:0711.3512 Thm 2.5(i)) gives tau(n) = n^4 sigma(n) mod 24. The modulus-36 statement was not found verbatim; it is the two congruences combined. The identity was not found written in this form; it is E4 = E2^2 - 12 th E2 and E6 = E2^3 - 18 E2 th E2 + 36 th^2 E2 put into 1728 Delta = E4^3 - E6^2. Verdict: KNOWN (corollary). One search summary asserted that the congruence fails at n = 2; that summary is wrong (tau(2) = -24 and 4*sigma_1(2) = 12 are both 3 mod 9).",
+ "lean_plan": "Statements: theorem delta_E2 : tauSeries = P^3 * theta (theta A) + 36 * P^2 * (theta A)^2 + 13824 * (theta A)^3 + 432 * P * theta A * theta (theta A) - 432 * (theta (theta A))^2 in Z[[X]], and theorem tau_mod36 (n) : (36:Z) | tau n - n^2 * sigma 1 n, with a negative control not (72:Z) | tau 2 - 4 * sigma 1 2 (the difference is -36). Lemmas: (L1) E4 = E2^2 + 288 * theta A, i.e. Ramanujan's th E2 = (E2^2 - E4)/12, equivalent to sum_{k=1}^{n-1} sigma_1(k) sigma_1(n-k) = (5 sigma_3(n) - (6n-1) sigma_1(n))/12; (L2) E6 = E2*E4 - 3 * theta E4, i.e. th E4 = (E2 E4 - E6)/3, equivalent to a sigma_1*sigma_3 convolution; (L3) 1728 Delta = E4^3 - E6^2, already in the repository (Tau691.deltaIdentity); (L4) algebra with theta_mul, theta_C_mul (TauDerivative.lean): 1728*Delta = 1728*RHS, then cancel 1728 (Z[[X]] has no Z-torsion); (L5) coefficientwise reduction modulo 36, using P^3 = 1 - 72A + 1728A^2 - 13824A^3. L3-L5 are hours. L1 and L2 are NOT in the repository (the header of TauDerivative.lean says the differential system is absent) and, as far as I know, not in Mathlib; they need either the quasi-modularity of E2 with the dimensions of M_4 and M_6, or an elementary proof of the two convolution identities (Skoruppa 1993, 'A quick combinatorial proof of Eisenstein series identities'; Glaisher). Hence F=1; F would be 2 once L1 and L2 exist. Only the first two of Ramanujan's three equations are needed. This route would prove the case n = 1 mod 3 of tau(n) = n^2 sigma_1(n) (mod 3) that TauDerivative.lean lists as not proved, and strengthen it to mod 9 and mod 4. Nothing was compiled in this round (Lean was out of scope).",
+ "scripts": [
+  "experiments/h56.py"
+ ],
+ "round": 4,
+ "date": "2026-12-25",
+ "lean_status": {
+  "date": "2026-12-25",
+  "by": "orchestrating agent (AI), after the loop; not rescored",
+  "file": "dualscale/lean-niemeier/Niemeier/Ramanujan.lean",
+  "result": "Proved the same day by the orchestrating agent. `ramanujan_E2`, `ramanujan_E4`, `ramanujan_E6`: Ramanujan's three differential equations in Z[[X]] (12 theta P + Q = P^2, 3 theta Q + R = P Q, 2 theta R + Q^2 = P R), transferred from Mathlib's statements on the upper half-plane (`Derivative.normalizedDerivOfComplex_E2/E4/E6`, Mathlib of November 2026, available only in the second package, Lean v4.36.0). `tau_mod36`: 36 | tau n - n^2 sigma_1(n) for every n. `tauSeries_five_terms`: the five-term identity of the statement. `neg_ctrl_72`: modulus 72 fails at n = 2. So the plan's remark that the two differential equations are missing no longer holds for the second package; they are still absent from the main package (Lean v4.34.0-rc2).",
+  "checks": "compiled with dualscale/lean-niemeier/build_local.py (lean v4.36.0 in a sandbox without network): rc 0; every #print axioms line gives propext, Classical.choice, Quot.sound only. For kernel replay and lake build see dualscale/lean-niemeier/README.md and REPLAY.md. No human review."
+ },
+ "correction_2026-12-25": "arXiv:2005.10345 has three authors (Balakrishnan, Craig, Ono); an earlier version of this file added a fourth. Page 1 of the paper was read by the orchestrating agent: eq. (1.2) is as quoted."
+}

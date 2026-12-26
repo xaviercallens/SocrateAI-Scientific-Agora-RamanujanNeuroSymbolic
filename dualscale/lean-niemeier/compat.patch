@@ -1,0 +1,22 @@
+--- lean/DualScale/Elenchus/Autoresearch/JacobiCube.lean	2026-11-30 16:43:13.833890504 +0100
++++ lean-niemeier/compat/DualScale/Elenchus/Autoresearch/JacobiCube.lean	2026-12-25 20:49:37.572408989 +0100
+@@ -95,15 +95,15 @@
+     ring
+   rw [hL, hR] at hQB
+   constructor
+-  · have := congrArg (fun p => Polynomial.coeff p 0) hQB
++  · have := congrArg (fun p : Polynomial ℤ⟦X⟧ => p.coeff 0) hQB
+     simp only [Polynomial.coeff_X_mul_zero, Polynomial.finsetSum_coeff] at this
+     simp only [Polynomial.coeff_C_mul, Polynomial.coeff_one_add_X_pow] at this
+     simpa using this.symm
+-  · have := congrArg (fun p => Polynomial.coeff p 1) hQB
++  · have := congrArg (fun p : Polynomial ℤ⟦X⟧ => p.coeff 1) hQB
+     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul,
+       Polynomial.coeff_one_add_X_pow] at this
+-    have h2 : Polynomial.coeff (Polynomial.X * (-(b ^ Tri (n + 1) * (∏ i ∈ range (n + 1), (1 - z * b ^ (i + 1)))
+-          * ((b ^ (n + 1)) ^ (n + 1) * ∏ i ∈ range n, (b ^ (i + 1) - z))))) 1
++    have h2 : (Polynomial.X * (-(b ^ Tri (n + 1) * (∏ i ∈ range (n + 1), (1 - z * b ^ (i + 1)))
++          * ((b ^ (n + 1)) ^ (n + 1) * ∏ i ∈ range n, (b ^ (i + 1) - z)))) : Polynomial ℤ⟦X⟧).coeff 1
+         = -(q ^ (Tri (n + 1) + (n + 1) * (n + 1)) * (-1) ^ n *
+           ((∏ i ∈ range (n + 1), (1 - q ^ (i + 1))) * ∏ i ∈ range n, (1 - q ^ (i + 1)))) := by
+       rw [show (1 : ℕ) = 0 + 1 from rfl, Polynomial.coeff_X_mul, Polynomial.coeff_zero_eq_eval_zero]

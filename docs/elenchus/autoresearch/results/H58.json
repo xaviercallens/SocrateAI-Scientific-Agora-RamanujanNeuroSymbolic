@@ -1,0 +1,502 @@
+{
+ "id": "H58",
+ "status": "discard",
+ "status_note": "True on the whole range; one-line corollary of a_h(m)/24 = h*tau(m) (mod 2) and of the classical parity of tau (N=0, V=0). Not found verbatim, so 'discard' rather than 'known' in the strict sense of program.md; relabel as 'known (corollary)' if preferred.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 3
+ },
+ "statement": "For every Niemeier Coxeter number h >= 2 and every m >= 1: 24 | a_h(m), and a_h(m)/24 is odd iff h is odd and m is an odd square.",
+ "evidence": "Verified, not proved by the script. 0 violations on 360000 cases (18 distinct h >= 2, i.e. the 23 lattices with roots, 1 <= m <= 20000). For each of the 6 odd h (3, 5, 7, 9, 13, 25) the quotient is odd at exactly the 71 odd squares below 20000; for the 12 even h it is never odd. Mechanism checked on the same range: a_h(m)/24 = h*tau(m) (mod 2) with 0 violations, and tau(m) odd iff m is an odd square with 0 violations. Reported, not assumed: the same statement holds for h = 0 (never odd) and for all 42 other h in 1..60. tau computed three ways (Jacobi/Kronecker to 20000, recurrence to 1500, (E4^3-E6^2)/1728 to 20000), equal. Independent theta series (exact integer power series to q^100, x = exp(i pi t), coefficient of x^(2m) against a_h(m)): (1) E4^3, h=30: MATCH; (2) (th3^24+th4^24+th2^24)/2, h=46: MATCH; (3) ((th3^12+th4^12+th2^12)/2)^2, h=22, as prescribed: MISMATCH, first at m=2 (x^4): formula gives 85584, a_22(2) = 183888, difference 98304 = 2*2^11*24; the prescribed series also has odd powers of x (4096 x^3 + 1130496 x^5 + ...), so it is the theta series of the ODD unimodular lattice D12+ (+) D12+, not of the even Niemeier lattice D12^2; (3b) variant introduced by this agent and labelled as such, glue cosets (0,0),(s,v),(v,s),(c,c): thD^2 + 2*ths*thv + thc^2 with thD=(th3^12+th4^12)/2, thv=(th3^12-th4^12)/2, ths=thc=th2^12/2: MATCH; (4) Golay weight enumerator at (th3(2t), th2(2t)), h=2: MATCH; extras added by this agent: (5) Leech lattice from the Golay code, (1/2)[W(th3(2t),th2(2t)) + th4(2t)^24] + 2^11 x^3 [(sum x^(2k^2+k))^24 - (sum (-1)^k x^(2k^2+k))^24], h=0: MATCH; (6) A2^12 with ternary Golay glue, a^12 + 264 a^6 c^6 + 440 a^3 c^9 + 24 c^12, h=3: MATCH. Normalisations tried: one per formula, no tuning; for h=22 exactly two formulas were computed (the prescribed one and the glue one). Parity statement tested directly on the construction coefficients (m <= 100): 0 violations for (1), (2), (3b), (4), (5), (6); for (6), h = 3, the quotient is odd exactly at m = 1, 9, 25, 49, 81. The prescribed series (3) violates it (22 times, first at m = 3), consistent with its not being the Niemeier lattice. E=3. N=0: immediate corollary. V=0. F=3. Runtime 13.4 s.",
+ "controls": "5/5 perturbed statements are false, as required. 'm is a square' without 'odd': 420 violations, all for odd h, first at m = 4. 'h is odd' dropped: 852 violations, all for even h, first at m = 1. 'Modulus 16 in place of the parity statement' is ambiguous as worded; two readings were run: (a) a_h(m)/24 = [h odd and m odd square] (mod 16): 124642 violations, first at m = 1 or 2; (b) 16 | a_h(m)/24 iff the condition is false: 124269 violations. Extra control: '48 | a_h(m) for all h, m': false (426 violations, odd h only; it holds for every even h, as the statement predicts).",
+ "counterexample": null,
+ "run": {
+  "id": "H58",
+  "ok": true,
+  "range": "1<=m<=20000, 23 lattices with roots (18 distinct h); theta constructions to q^100",
+  "cases": 360000,
+  "controls_failed": 5,
+  "controls_total": 5,
+  "seconds": 13.4
+ },
+ "run_detail_selected": {
+  "per_h": {
+   "2": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "3": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 71
+   },
+   "4": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "5": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 71
+   },
+   "6": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "7": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 71
+   },
+   "8": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "9": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 71
+   },
+   "10": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "12": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "13": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 71
+   },
+   "14": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "16": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "18": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "22": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "25": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 71
+   },
+   "30": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   },
+   "46": {
+    "violations": 0,
+    "first": -1,
+    "m_with_odd_quotient": 0
+   }
+  },
+  "auxiliary": {
+   "a_h/24 = h*tau (mod 2) violations": 0,
+   "tau odd iff odd square violations": 0
+  },
+  "controls": {
+   "square without odd": {
+    "fails_as_required": true,
+    "violations_over_all_h": 420,
+    "first_m_per_h": {
+     "2": -1,
+     "3": 4,
+     "4": -1,
+     "5": 4,
+     "6": -1,
+     "7": 4,
+     "8": -1,
+     "9": 4,
+     "10": -1,
+     "12": -1,
+     "13": 4,
+     "14": -1,
+     "16": -1,
+     "18": -1,
+     "22": -1,
+     "25": 4,
+     "30": -1,
+     "46": -1
+    },
+    "h_where_it_differs_from_the_claim": [
+     3,
+     5,
+     7,
+     9,
+     13,
+     25
+    ],
+    "h_where_it_differs_but_still_holds": []
+   },
+   "h odd dropped": {
+    "fails_as_required": true,
+    "violations_over_all_h": 852,
+    "first_m_per_h": {
+     "2": 1,
+     "3": -1,
+     "4": 1,
+     "5": -1,
+     "6": 1,
+     "7": -1,
+     "8": 1,
+     "9": -1,
+     "10": 1,
+     "12": 1,
+     "13": -1,
+     "14": 1,
+     "16": 1,
+     "18": 1,
+     "22": 1,
+     "25": -1,
+     "30": 1,
+     "46": 1
+    },
+    "h_where_it_differs_from_the_claim": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14,
+     16,
+     18,
+     22,
+     30,
+     46
+    ],
+    "h_where_it_differs_but_still_holds": []
+   },
+   "mod 16 reading (a)": {
+    "fails_as_required": true,
+    "violations_over_all_h": 124642,
+    "first_m_per_h": {
+     "2": 1,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1,
+     "10": 1,
+     "12": 1,
+     "13": 1,
+     "14": 1,
+     "16": 2,
+     "18": 1,
+     "22": 1,
+     "25": 1,
+     "30": 1,
+     "46": 1
+    },
+    "h_where_it_differs_from_the_claim": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     18,
+     22,
+     25,
+     30,
+     46
+    ],
+    "h_where_it_differs_but_still_holds": []
+   },
+   "mod 16 reading (b)": {
+    "fails_as_required": true,
+    "violations_over_all_h": 124269,
+    "first_m_per_h": {
+     "2": 1,
+     "3": 2,
+     "4": 1,
+     "5": 2,
+     "6": 1,
+     "7": 2,
+     "8": 1,
+     "9": 2,
+     "10": 1,
+     "12": 1,
+     "13": 2,
+     "14": 1,
+     "16": 2,
+     "18": 1,
+     "22": 1,
+     "25": 2,
+     "30": 1,
+     "46": 1
+    },
+    "h_where_it_differs_from_the_claim": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     18,
+     22,
+     25,
+     30,
+     46
+    ],
+    "h_where_it_differs_but_still_holds": []
+   },
+   "48 divides": {
+    "fails_as_required": true,
+    "violations_over_all_h": 426,
+    "first_m_per_h": {
+     "2": -1,
+     "3": 1,
+     "4": -1,
+     "5": 1,
+     "6": -1,
+     "7": 1,
+     "8": -1,
+     "9": 1,
+     "10": -1,
+     "12": -1,
+     "13": 1,
+     "14": -1,
+     "16": -1,
+     "18": -1,
+     "22": -1,
+     "25": 1,
+     "30": -1,
+     "46": -1
+    },
+    "h_where_it_differs_from_the_claim": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     18,
+     22,
+     25,
+     30,
+     46
+    ],
+    "h_where_it_differs_but_still_holds": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14,
+     16,
+     18,
+     22,
+     30,
+     46
+    ]
+   }
+  },
+  "h=0_reported": {
+   "violations_of_the_same_statement": 0,
+   "first": -1,
+   "m_with_odd_quotient": 0
+  },
+  "non_niemeier_h": {
+   "tested": [
+    1,
+    11,
+    15,
+    17,
+    19,
+    20,
+    21,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60
+   ],
+   "h_where_statement_fails": []
+  },
+  "independent_theta": {
+   "(1) E4^3 [E8^3]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 30,
+    "prescribed_by_orchestrator": true,
+    "parity_statement_on_construction_coefficients": {
+     "violations": 0,
+     "first": -1,
+     "m_with_odd_quotient": 0
+    }
+   },
+   "(2) (th3^24+th4^24+th2^24)/2 [D24+]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 46,
+    "prescribed_by_orchestrator": true,
+    "parity_statement_on_construction_coefficients": {
+     "violations": 0,
+     "first": -1,
+     "m_with_odd_quotient": 0
+    }
+   },
+   "(3) ((th3^12+th4^12+th2^12)/2)^2 [prescribed for D12^2]": {
+    "match": false,
+    "first_mismatch_m": 2,
+    "construction_value": 85584,
+    "formula_value": 183888,
+    "formula_minus_construction": 98304,
+    "h": 22,
+    "prescribed_by_orchestrator": true,
+    "parity_statement_on_construction_coefficients": {
+     "violations": 22,
+     "first": 3,
+     "m_with_odd_quotient": 0
+    }
+   },
+   "(3b) thD^2 + 2 ths thv + thc^2 [D12^2 with glue, agent's variant]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 22,
+    "prescribed_by_orchestrator": false,
+    "parity_statement_on_construction_coefficients": {
+     "violations": 0,
+     "first": -1,
+     "m_with_odd_quotient": 0
+    }
+   },
+   "(4) W_Golay(th3(2t), th2(2t)) [A1^24]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 2,
+    "prescribed_by_orchestrator": true,
+    "parity_statement_on_construction_coefficients": {
+     "violations": 0,
+     "first": -1,
+     "m_with_odd_quotient": 0
+    }
+   },
+   "(5) Leech from the Golay code [extra]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 0,
+    "prescribed_by_orchestrator": false,
+    "parity_statement_on_construction_coefficients": {
+     "violations": 0,
+     "first": -1,
+     "m_with_odd_quotient": 0
+    }
+   },
+   "(6) A2^12 with ternary Golay glue [extra]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 3,
+    "prescribed_by_orchestrator": false,
+    "parity_statement_on_construction_coefficients": {
+     "violations": 0,
+     "first": -1,
+     "m_with_odd_quotient": 5
+    }
+   }
+  }
+ },
+ "statements_tried": {
+  "main": 1,
+  "controls": 5,
+  "auxiliary": 2,
+  "generalisation_to_other_h": 1,
+  "total": 9,
+  "theta_formulas_computed": 7
+ },
+ "novelty_search": "Web search (standard mode), 2026-12-25, mathematics-only queries, verbatim below. Sources opened beyond result summaries are named. Absence of a hit is not novelty. Queries: (1) Ramanujan tau function \"tau(n) is odd if and only if n is an odd square\"; (2) number of vectors of given norm in Niemeier lattice parity modulo 48 theta series coefficients congruence modulo 2 odd square; (3) Leech lattice theta series coefficients congruence modulo powers of 2 \"theta series\" even unimodular lattice coefficients divisible by 48 automorphism -1 orbit counting. Found: the parity of tau is classical (Balakrishnan-Craig-Ono arXiv:2005.10345 and Bennett-Gherga-Patel-Siksek, 'Odd values of the Ramanujan tau function', arXiv:2101.02933, both call it well known, via Jacobi's identity; OEIS A098108). Congruences for Niemeier theta series in the literature are modulo 11, 13, 23 (Nagaoka-Takemori arXiv:1504.06715, 1907.04056), not modulo 2. The parity statement for a_h(m)/24 was not found; it is a one-line corollary. Verdict: not novel (corollary); V=0.",
+ "lean_plan": "Hours, given the repository's tau_odd_iff (TauCongruences.lean: Odd (tau n) <-> exists m, n = (2m+1)^2) and niemeier_sub_dvd (65520 | r(2m) - rootCount * tau m). Statement: for r : RootfulNiemeierType and m >= 1, 24 | r(2m) and (Odd (r(2m) / 24) <-> Odd h /\\ exists k, m = (2k+1)^2). Proof: r(2m) = 65520 c + 24 h tau(m), so r(2m)/24 = 2730 c + h tau(m), parity = parity of h*tau(m) (Int.odd_add, Int.odd_mul), then tau_odd_iff. Works for IsNiemeierTheta h Theta with any integer h. Negative controls: h = 3, m = 4 (even square, even quotient); h = 2, m = 1 (quotient 2). Nothing was compiled in this round.",
+ "scripts": [
+  "experiments/h58.py"
+ ],
+ "round": 4,
+ "date": "2026-12-25",
+ "lean_status": {
+  "date": "2026-12-25",
+  "by": "orchestrating agent (AI), after the loop; not rescored",
+  "file": "dualscale/lean-niemeier/Niemeier/Shells.lean",
+  "result": "Proved the same day by the orchestrating agent, for TauCeti's 23 lattices with roots: `niemeier_dvd24`: 24 | r_N(2m) for m >= 1; `niemeier_parity`: 48 | r_N(2m) if and only if not (h odd and m an odd square). Given the first, the second is the statement (r_N(2m)/24 odd iff h odd and m an odd square). Uses `tau_odd_iff` of the main package.",
+  "checks": "compiled with dualscale/lean-niemeier/build_local.py (lean v4.36.0 in a sandbox without network): rc 0; every #print axioms line gives propext, Classical.choice, Quot.sound only. For kernel replay and lake build see dualscale/lean-niemeier/README.md and REPLAY.md. No human review."
+ },
+ "correction_2026-12-25": "arXiv:2005.10345 has three authors (Balakrishnan, Craig, Ono); an earlier version of this file added a fourth. Page 1 of the paper was read by the orchestrating agent: eq. (1.2) is as quoted."
+}

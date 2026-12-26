@@ -1,0 +1,629 @@
+{
+ "id": "H57",
+ "status": "discard",
+ "status_note": "True on the whole range, but a three-line corollary of the classical formula that holds for every integer h (N=0, V=0), so it cannot be 'keep'; not found stated verbatim, so not 'known' in the strict sense of program.md section 5. If 'known' is meant to include easy corollaries, relabel it; the content does not change.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 3
+ },
+ "statement": "For every Niemeier Coxeter number h (and h = 0): gcd_{m>=1} a_h(m) = 24*gcd(h, 2730), a_h(m) = (65520 sigma_11(m) + (691*24*h - 65520) tau(m))/691.",
+ "evidence": "Verified, not proved by the script. For all 24 lattices (19 distinct h) and 1 <= m <= 3000: a_h(m) is an integer (691 divides the numerator, checked), the running gcd of a_h(1..M) equals 24*gcd(h,2730) for every M from 3 to 3000, and 24*gcd(h,2730) divides every value. Values of the gcd: h=0: 65520; h=2,4,8,16,22,46: 48; h=3,9: 72; h=5,25: 120; h=6,12,18: 144; h=7: 168; h=10: 240; h=13: 312; h=14: 336; h=30: 720. Reported, not assumed: the same statement holds for all 46 non-Niemeier values tested (h = 1, every other h up to 60, 691, 1382, 2730, 5460); for h = 1 the gcd is 24. So the statement says nothing specific about lattices. Reason (pencil): a_h(m)/24 = 2730 c(m) + h tau(m) with c(m) = (sigma_11(m)-tau(m))/691, a_h(1)/24 = h, c(2) = 3, c(3) = 256. tau was computed three ways (Jacobi/Kronecker, recurrence to 1500, (E4^3-E6^2)/1728), all equal. Independent theta series (exact integer power series to q^100, x = exp(i pi t), coefficient of x^(2m) against a_h(m)): (1) E4^3, h=30: MATCH; (2) (th3^24+th4^24+th2^24)/2, h=46: MATCH; (3) ((th3^12+th4^12+th2^12)/2)^2, h=22, as prescribed: MISMATCH, first at m=2 (x^4): formula gives 85584, a_22(2) = 183888, difference 98304 = 2*2^11*24; the prescribed series also has odd powers of x (4096 x^3 + 1130496 x^5 + ...), so it is the theta series of the ODD unimodular lattice D12+ (+) D12+, not of the even Niemeier lattice D12^2; (3b) variant introduced by this agent and labelled as such, glue cosets (0,0),(s,v),(v,s),(c,c): thD^2 + 2*ths*thv + thc^2 with thD=(th3^12+th4^12)/2, thv=(th3^12-th4^12)/2, ths=thc=th2^12/2: MATCH; (4) Golay weight enumerator at (th3(2t), th2(2t)), h=2: MATCH; extras added by this agent: (5) Leech lattice from the Golay code, (1/2)[W(th3(2t),th2(2t)) + th4(2t)^24] + 2^11 x^3 [(sum x^(2k^2+k))^24 - (sum (-1)^k x^(2k^2+k))^24], h=0: MATCH; (6) A2^12 with ternary Golay glue, a^12 + 264 a^6 c^6 + 440 a^3 c^9 + 24 c^12, h=3: MATCH. Normalisations tried: one per formula, no tuning; for h=22 exactly two formulas were computed (the prescribed one and the glue one). The gcd claim was also tested directly on the construction coefficients (m <= 100): true for (1), (2), (3b), (4), (5), (6); false for the prescribed series (3) (gcd 16). E=3 (range, controls, independent constructions; note the one prescribed formula that does not match, explained above; lower E to 2 if that is judged disqualifying). N=0: forced by the first three coefficients, true for every integer h. V=0: corollary of the classical formula. F=3. Runtime 1.1 s.",
+ "controls": "3/3 perturbed statements are false, as required. (a) '48*gcd(h,2730) divides every a_h(m)': fails for all 19 h, at m=1 or m=2. (b) 'gcd = 24*gcd(h, 2*2730)': a different statement only for h = 0, 4, 8, 12, 16; false for all five; for the other 14 h it coincides with the claim. (c) 'gcd = 24*gcd(h, 210)' (13 dropped): different only for h = 0 and 13; false for both.",
+ "counterexample": null,
+ "run": {
+  "id": "H57",
+  "ok": true,
+  "range": "1<=m<=3000, 24 lattices (19 distinct h); theta constructions to q^100",
+  "cases": 57000,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "seconds": 1.1
+ },
+ "run_detail_selected": {
+  "per_h": {
+   "0": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     0,
+     196560,
+     65520
+    ],
+    "final_gcd": 65520,
+    "claim": 65520,
+    "lattices": [
+     "Leech"
+    ]
+   },
+   "2": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     48,
+     48,
+     48
+    ],
+    "final_gcd": 48,
+    "claim": 48,
+    "lattices": [
+     "A1^24"
+    ]
+   },
+   "3": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     72,
+     72,
+     72
+    ],
+    "final_gcd": 72,
+    "claim": 72,
+    "lattices": [
+     "A2^12"
+    ]
+   },
+   "4": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     96,
+     48,
+     48
+    ],
+    "final_gcd": 48,
+    "claim": 48,
+    "lattices": [
+     "A3^8"
+    ]
+   },
+   "5": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     120,
+     120,
+     120
+    ],
+    "final_gcd": 120,
+    "claim": 120,
+    "lattices": [
+     "A4^6"
+    ]
+   },
+   "6": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     144,
+     144,
+     144
+    ],
+    "final_gcd": 144,
+    "claim": 144,
+    "lattices": [
+     "A5^4D4",
+     "D4^6"
+    ]
+   },
+   "7": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     168,
+     168,
+     168
+    ],
+    "final_gcd": 168,
+    "claim": 168,
+    "lattices": [
+     "A6^4"
+    ]
+   },
+   "8": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     192,
+     48,
+     48
+    ],
+    "final_gcd": 48,
+    "claim": 48,
+    "lattices": [
+     "A7^2D5^2"
+    ]
+   },
+   "9": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     216,
+     216,
+     72
+    ],
+    "final_gcd": 72,
+    "claim": 72,
+    "lattices": [
+     "A8^3"
+    ]
+   },
+   "10": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     240,
+     240,
+     240
+    ],
+    "final_gcd": 240,
+    "claim": 240,
+    "lattices": [
+     "A9^2D6",
+     "D6^4"
+    ]
+   },
+   "12": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     288,
+     144,
+     144
+    ],
+    "final_gcd": 144,
+    "claim": 144,
+    "lattices": [
+     "A11D7E6",
+     "E6^4"
+    ]
+   },
+   "13": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     312,
+     312,
+     312
+    ],
+    "final_gcd": 312,
+    "claim": 312,
+    "lattices": [
+     "A12^2"
+    ]
+   },
+   "14": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     336,
+     336,
+     336
+    ],
+    "final_gcd": 336,
+    "claim": 336,
+    "lattices": [
+     "D8^3"
+    ]
+   },
+   "16": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     384,
+     48,
+     48
+    ],
+    "final_gcd": 48,
+    "claim": 48,
+    "lattices": [
+     "A15D9"
+    ]
+   },
+   "18": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     432,
+     432,
+     144
+    ],
+    "final_gcd": 144,
+    "claim": 144,
+    "lattices": [
+     "A17E7",
+     "D10E7^2"
+    ]
+   },
+   "22": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     528,
+     48,
+     48
+    ],
+    "final_gcd": 48,
+    "claim": 48,
+    "lattices": [
+     "D12^2"
+    ]
+   },
+   "25": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     600,
+     120,
+     120
+    ],
+    "final_gcd": 120,
+    "claim": 120,
+    "lattices": [
+     "A24"
+    ]
+   },
+   "30": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     720,
+     720,
+     720
+    ],
+    "final_gcd": 720,
+    "claim": 720,
+    "lattices": [
+     "D16E8",
+     "E8^3"
+    ]
+   },
+   "46": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     1104,
+     48,
+     48
+    ],
+    "final_gcd": 48,
+    "claim": 48,
+    "lattices": [
+     "D24"
+    ]
+   }
+  },
+  "controls": {
+   "48*gcd(h,2730) divides every a_h(m)": {
+    "fails_as_required": true,
+    "first_m_not_divisible_per_h": {
+     "0": 2,
+     "2": 1,
+     "3": 1,
+     "4": 2,
+     "5": 1,
+     "6": 1,
+     "7": 1,
+     "8": 2,
+     "9": 1,
+     "10": 1,
+     "12": 2,
+     "13": 1,
+     "14": 1,
+     "16": 2,
+     "18": 1,
+     "22": 1,
+     "25": 1,
+     "30": 1,
+     "46": 1
+    },
+    "h_tested": 19
+   },
+   "gcd = 24*gcd(h, 2*2730)": {
+    "fails_as_required": true,
+    "h_where_statement_differs_and_holds": {
+     "0": false,
+     "4": false,
+     "8": false,
+     "12": false,
+     "16": false
+    },
+    "h_where_statement_coincides_with_claim": [
+     2,
+     3,
+     5,
+     6,
+     7,
+     9,
+     10,
+     13,
+     14,
+     18,
+     22,
+     25,
+     30,
+     46
+    ]
+   },
+   "gcd = 24*gcd(h, 210) (13 dropped)": {
+    "fails_as_required": true,
+    "h_where_statement_differs_and_holds": {
+     "0": false,
+     "13": false
+    },
+    "h_where_statement_coincides_with_claim": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     14,
+     16,
+     18,
+     22,
+     25,
+     30,
+     46
+    ]
+   }
+  },
+  "non_niemeier_h": {
+   "tested": [
+    1,
+    11,
+    15,
+    17,
+    19,
+    20,
+    21,
+    23,
+    24,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    691,
+    1382,
+    2730,
+    5460
+   ],
+   "h_where_claim_fails": [],
+   "h_with_non_integral_a_h": [],
+   "h=1": {
+    "ok": true,
+    "first_M_with_wrong_gcd": -1,
+    "claim_divides_all": true,
+    "gcd_after_1_2_3": [
+     24,
+     24,
+     24
+    ],
+    "final_gcd": 24
+   },
+   "note": "the claim holds for these h too: it is not specific to lattices"
+  },
+  "independent_theta": {
+   "(1) E4^3 [E8^3]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 30,
+    "exact_halving_and_parity": true,
+    "prescribed_by_orchestrator": true,
+    "gcd_claim_on_construction_coefficients": {
+     "ok": true,
+     "first_M_with_wrong_gcd": -1,
+     "claim_divides_all": true,
+     "gcd_after_1_2_3": [
+      720,
+      720,
+      720
+     ],
+     "final_gcd": 720
+    }
+   },
+   "(2) (th3^24+th4^24+th2^24)/2 [D24+]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 46,
+    "exact_halving_and_parity": true,
+    "prescribed_by_orchestrator": true,
+    "gcd_claim_on_construction_coefficients": {
+     "ok": true,
+     "first_M_with_wrong_gcd": -1,
+     "claim_divides_all": true,
+     "gcd_after_1_2_3": [
+      1104,
+      48,
+      48
+     ],
+     "final_gcd": 48
+    }
+   },
+   "(3) ((th3^12+th4^12+th2^12)/2)^2 [prescribed for D12^2]": {
+    "match": false,
+    "first_mismatch_m": 2,
+    "construction_value": 85584,
+    "formula_value": 183888,
+    "formula_minus_construction": 98304,
+    "h": 22,
+    "exact_halving_and_parity": true,
+    "prescribed_by_orchestrator": true,
+    "odd_degree_coefficients_vanish": false,
+    "first_odd_degree_terms": [
+     [
+      3,
+      4096
+     ],
+     [
+      5,
+      1130496
+     ],
+     [
+      7,
+      45785088
+     ]
+    ],
+    "gcd_claim_on_construction_coefficients": {
+     "ok": false,
+     "first_M_with_wrong_gcd": 3,
+     "claim_divides_all": false,
+     "gcd_after_1_2_3": [
+      528,
+      48,
+      16
+     ],
+     "final_gcd": 16
+    }
+   },
+   "(3b) thD^2 + 2 ths thv + thc^2 [D12^2 with glue, agent's variant]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 22,
+    "exact_halving_and_parity": true,
+    "prescribed_by_orchestrator": false,
+    "gcd_claim_on_construction_coefficients": {
+     "ok": true,
+     "first_M_with_wrong_gcd": -1,
+     "claim_divides_all": true,
+     "gcd_after_1_2_3": [
+      528,
+      48,
+      48
+     ],
+     "final_gcd": 48
+    }
+   },
+   "(4) W_Golay(th3(2t), th2(2t)) [A1^24]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 2,
+    "exact_halving_and_parity": true,
+    "prescribed_by_orchestrator": true,
+    "gcd_claim_on_construction_coefficients": {
+     "ok": true,
+     "first_M_with_wrong_gcd": -1,
+     "claim_divides_all": true,
+     "gcd_after_1_2_3": [
+      48,
+      48,
+      48
+     ],
+     "final_gcd": 48
+    }
+   },
+   "(5) Leech from the Golay code [extra]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 0,
+    "exact_halving_and_parity": true,
+    "prescribed_by_orchestrator": false,
+    "gcd_claim_on_construction_coefficients": {
+     "ok": true,
+     "first_M_with_wrong_gcd": -1,
+     "claim_divides_all": true,
+     "gcd_after_1_2_3": [
+      0,
+      196560,
+      65520
+     ],
+     "final_gcd": 65520
+    }
+   },
+   "(6) A2^12 with ternary Golay glue [extra]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 3,
+    "exact_halving_and_parity": true,
+    "prescribed_by_orchestrator": false,
+    "gcd_claim_on_construction_coefficients": {
+     "ok": true,
+     "first_M_with_wrong_gcd": -1,
+     "claim_divides_all": true,
+     "gcd_after_1_2_3": [
+      72,
+      72,
+      72
+     ],
+     "final_gcd": 72
+    }
+   }
+  }
+ },
+ "statements_tried": {
+  "main": 1,
+  "controls": 3,
+  "generalisation_to_non_niemeier_h": 1,
+  "total": 5,
+  "theta_formulas_computed": 7
+ },
+ "novelty_search": "Web search (standard mode), 2026-12-25, mathematics-only queries, verbatim below. Sources opened beyond result summaries are named. Absence of a hit is not novelty. Queries: (1) Niemeier lattice theta series E_12 + (24h - 65520/691) Delta Coxeter number h number of vectors of norm 2m formula; (2) Leech lattice theta series coefficients \"divisible by 65520\" number of vectors of norm 2m = 65520/691 (sigma_11(m) - tau(m)); (3) greatest common divisor of coefficients of theta series of even unimodular lattice dimension 24 Niemeier divisibility of representation numbers by 24h. Found: theta = E4^3 + (24h - 720) Delta for a Niemeier lattice of Coxeter number h (Nagaoka-Takemori, 'Notes on theta series for Niemeier lattices', arXiv:1504.06715; Conway-Sloane SPLAG); Leech: 65520 (sigma_11(m) - tau(m))/691 (OEIS A008408, MathWorld 'Leech Lattice'). The gcd statement was not found. It is an immediate corollary of the formula. Verdict: not novel (corollary); V=0.",
+ "lean_plan": "Feasible in hours on top of what the repository already states (lean-niemeier: niemeier_eq_leech_add, niemeier_sub_dvd, niemeier_four, leech_dvd; I read the statements, compiled nothing). Statement, for IsNiemeierTheta h Theta with h : Z (no lattice needed): (a) for all m >= 1, 24*gcd(h,2730) | coeff m Theta; (b) every d dividing coeff 1, coeff 2 and coeff 3 of Theta divides 24*gcd(h,2730). Proof of (a): coeff m Theta = a_0(m) + 24 h tau(m) and 65520 | a_0(m). Proof of (b): coeff 1 = 24h, coeff 2 = 196560 - 576h, coeff 3 = 16773120 + 6048h, so d | 24h, d | 196560, d | 16773120, and gcd(196560, 16773120) = 65520, gcd(24h, 65520) = 24 gcd(h, 2730) (Int.gcd lemmas, norm_num, omega). Needs tau 3 = 252 and sigma 11 3 by decide/norm_num. Non-vacuity: instantiate at the 23 rows and at Leech; negative control: 48*gcd(h,2730) does not divide coeff 1 or coeff 2.",
+ "scripts": [
+  "experiments/h57.py"
+ ],
+ "round": 4,
+ "date": "2026-12-25",
+ "lean_status": {
+  "date": "2026-12-25",
+  "by": "orchestrating agent (AI), after the loop; not rescored",
+  "file": "dualscale/lean-niemeier/Niemeier/Shells.lean",
+  "result": "Proved the same day by the orchestrating agent, for TauCeti's lattices (not only for the formula a_h): `niemeier_dvd_iff`: an integer d divides r_N(2m) for every m >= 1 if and only if d divides 24*gcd(h, 2730); `leech_dvd_iff`: the same for the Leech lattice with 65520. This is the universal property of the gcd in the statement. Inputs proved in the same file: tau(3) = 252, r_Leech(6) = 16773120, r_N(6) = 16773120 + 6048 h.",
+  "checks": "compiled with dualscale/lean-niemeier/build_local.py (lean v4.36.0 in a sandbox without network): rc 0; every #print axioms line gives propext, Classical.choice, Quot.sound only. For kernel replay and lake build see dualscale/lean-niemeier/README.md and REPLAY.md. No human review."
+ }
+}

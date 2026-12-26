@@ -1,0 +1,297 @@
+{
+ "id": "H59",
+ "status": "discard",
+ "status_note": "True on the whole range; an algebraic consequence of a_h = k sigma_11 + c tau and of the multiplicativity of sigma_11 and tau (N=0, V=0). Empty for h = 0. Not found verbatim, so 'discard' rather than 'known' in the strict sense of program.md.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "statement": "For every Niemeier h (and h = 0) and coprime m, n >= 1: 65520*(24h a_h(mn) - a_h(m) a_h(n)) = (691*24h - 65520) a_0(m) a_0(n).",
+ "evidence": "Verified, not proved by the script. 0 violations on 166649 cases: 19 distinct h (24 lattices) times the 8771 ordered coprime pairs with m, n <= 120 (tau up to 14400). Of these pairs, 239 have m = 1 or n = 1, where both sides are 0 (a_0(1) = 0), and 8532 have m, n >= 2. Degenerate case: for h = 0 both sides are -65520 a_0(m) a_0(n) for EVERY pair, coprime or not, so the statement is empty for the Leech lattice. Pencil derivation: with k = 65520/691, c = 24h - k, (k+c)(k s s' + c t t') - (k s + c t)(k s' + c t') = k c (s - t)(s' - t'). tau computed three ways, equal. Independent theta series (exact integer power series to q^100, x = exp(i pi t), coefficient of x^(2m) against a_h(m)): (1) E4^3, h=30: MATCH; (2) (th3^24+th4^24+th2^24)/2, h=46: MATCH; (3) ((th3^12+th4^12+th2^12)/2)^2, h=22, as prescribed: MISMATCH, first at m=2 (x^4): formula gives 85584, a_22(2) = 183888, difference 98304 = 2*2^11*24; the prescribed series also has odd powers of x (4096 x^3 + 1130496 x^5 + ...), so it is the theta series of the ODD unimodular lattice D12+ (+) D12+, not of the even Niemeier lattice D12^2; (3b) variant introduced by this agent and labelled as such, glue cosets (0,0),(s,v),(v,s),(c,c): thD^2 + 2*ths*thv + thc^2 with thD=(th3^12+th4^12)/2, thv=(th3^12-th4^12)/2, ths=thc=th2^12/2: MATCH; (4) Golay weight enumerator at (th3(2t), th2(2t)), h=2: MATCH; extras added by this agent: (5) Leech lattice from the Golay code, (1/2)[W(th3(2t),th2(2t)) + th4(2t)^24] + 2^11 x^3 [(sum x^(2k^2+k))^24 - (sum (-1)^k x^(2k^2+k))^24], h=0: MATCH; (6) A2^12 with ternary Golay glue, a^12 + 264 a^6 c^6 + 440 a^3 c^9 + 24 c^12, h=3: MATCH. Normalisations tried: one per formula, no tuning; for h=22 exactly two formulas were computed (the prescribed one and the glue one). The relation was also tested on vector counts taken from the constructions, with a_0 from the Golay construction of the Leech lattice (5): 359 coprime pairs with mn <= 100, of which 160 have m, n >= 2; 0 failures for (1), (2), (3b), (4), (5), (6); the prescribed series (3) fails on all 160 non-trivial pairs (first (2,3)). E=3. N=0: algebraic corollary of multiplicativity. V=0. F=1 unconditional (needs Mordell's multiplicativity of tau, which I did not find in the repository's Lean names nor know to be in Mathlib); F=3 if multiplicativity is taken as an explicit hypothesis. Runtime 6.9 s.",
+ "controls": "5/5 perturbed statements are false, as required. Non-coprime pairs: the relation fails on 5629/5629 non-coprime ordered pairs for every h >= 2 (failure rate 100%), and on 0/5629 for h = 0 (the control cannot fail there, see the degenerate case). 65520 -> 65521 on the left only: fails on 162108/162108 coprime pairs with m, n >= 2 (all 19 h) and on 0/4541 trivial pairs. 65521 in both places: fails on 153576/162108 (the 8532 passes are h = 0, again identically true) and 0/4541 trivial pairs. a_0 replaced by a_h on the right (h >= 2): fails on 153576/153576 and also on the 4302 trivial pairs. Extra, 691 -> 692 (h >= 2): fails on 153576/153576.",
+ "counterexample": null,
+ "run": {
+  "id": "H59",
+  "ok": true,
+  "range": "ordered coprime pairs m,n<=120 (tau up to 14400), 24 lattices (19 distinct h); theta constructions to q^100",
+  "cases": 166649,
+  "controls_failed": 5,
+  "controls_total": 5,
+  "seconds": 6.9
+ },
+ "run_detail_selected": {
+  "pairs": {
+   "coprime_ordered": 8771,
+   "of_which_m=1_or_n=1": 239,
+   "of_which_m,n>=2": 8532,
+   "non_coprime_ordered": 5629
+  },
+  "violations_per_h": {
+   "0": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0,
+   "8": 0,
+   "9": 0,
+   "10": 0,
+   "12": 0,
+   "13": 0,
+   "14": 0,
+   "16": 0,
+   "18": 0,
+   "22": 0,
+   "25": 0,
+   "30": 0,
+   "46": 0
+  },
+  "controls": {
+   "relation on non-coprime pairs": {
+    "fails_as_required": true,
+    "failure_rate_per_h": {
+     "0": "0/5629",
+     "2": "5629/5629",
+     "3": "5629/5629",
+     "4": "5629/5629",
+     "5": "5629/5629",
+     "6": "5629/5629",
+     "7": "5629/5629",
+     "8": "5629/5629",
+     "9": "5629/5629",
+     "10": "5629/5629",
+     "12": "5629/5629",
+     "13": "5629/5629",
+     "14": "5629/5629",
+     "16": "5629/5629",
+     "18": "5629/5629",
+     "22": "5629/5629",
+     "25": "5629/5629",
+     "30": "5629/5629",
+     "46": "5629/5629"
+    },
+    "fails_on_every_non_coprime_pair_for_h>=2": true,
+    "h=0_failures": 0,
+    "note": "for h = 0 the relation is -65520*a_0(m)*a_0(n) on both sides for every pair, so the control cannot fail there: the statement is empty for the Leech lattice"
+   },
+   "65521 on the left only": {
+    "fails_as_required": true,
+    "failures_on_pairs_with_m,n>=2": "162108/162108",
+    "failures_on_pairs_with_m=1_or_n=1": "0/4541",
+    "h_tested": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     18,
+     22,
+     25,
+     30,
+     46
+    ]
+   },
+   "65521 in both places": {
+    "fails_as_required": true,
+    "failures_on_pairs_with_m,n>=2": "153576/162108",
+    "failures_on_pairs_with_m=1_or_n=1": "0/4541",
+    "h_tested": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     18,
+     22,
+     25,
+     30,
+     46
+    ]
+   },
+   "a_0 replaced by a_h on the right": {
+    "fails_as_required": true,
+    "failures_on_pairs_with_m,n>=2": "153576/153576",
+    "failures_on_pairs_with_m=1_or_n=1": "4302/4302",
+    "h_tested": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     18,
+     22,
+     25,
+     30,
+     46
+    ]
+   },
+   "691 -> 692": {
+    "fails_as_required": true,
+    "failures_on_pairs_with_m,n>=2": "153576/153576",
+    "failures_on_pairs_with_m=1_or_n=1": "0/4302",
+    "h_tested": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     18,
+     22,
+     25,
+     30,
+     46
+    ]
+   }
+  },
+  "independent_theta": {
+   "(1) E4^3 [E8^3]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 30,
+    "prescribed_by_orchestrator": true,
+    "relation_on_construction_counts": {
+     "pairs": 359,
+     "pairs_with_m,n>=2": 160,
+     "failures": 0,
+     "first_failure": null
+    }
+   },
+   "(2) (th3^24+th4^24+th2^24)/2 [D24+]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 46,
+    "prescribed_by_orchestrator": true,
+    "relation_on_construction_counts": {
+     "pairs": 359,
+     "pairs_with_m,n>=2": 160,
+     "failures": 0,
+     "first_failure": null
+    }
+   },
+   "(3) ((th3^12+th4^12+th2^12)/2)^2 [prescribed for D12^2]": {
+    "match": false,
+    "first_mismatch_m": 2,
+    "construction_value": 85584,
+    "formula_value": 183888,
+    "formula_minus_construction": 98304,
+    "h": 22,
+    "prescribed_by_orchestrator": true,
+    "relation_on_construction_counts": {
+     "pairs": 359,
+     "pairs_with_m,n>=2": 160,
+     "failures": 160,
+     "first_failure": [
+      2,
+      3
+     ]
+    }
+   },
+   "(3b) thD^2 + 2 ths thv + thc^2 [D12^2 with glue, agent's variant]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 22,
+    "prescribed_by_orchestrator": false,
+    "relation_on_construction_counts": {
+     "pairs": 359,
+     "pairs_with_m,n>=2": 160,
+     "failures": 0,
+     "first_failure": null
+    }
+   },
+   "(4) W_Golay(th3(2t), th2(2t)) [A1^24]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 2,
+    "prescribed_by_orchestrator": true,
+    "relation_on_construction_counts": {
+     "pairs": 359,
+     "pairs_with_m,n>=2": 160,
+     "failures": 0,
+     "first_failure": null
+    }
+   },
+   "(5) Leech from the Golay code [extra]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 0,
+    "prescribed_by_orchestrator": false,
+    "relation_on_construction_counts": {
+     "pairs": 359,
+     "pairs_with_m,n>=2": 160,
+     "failures": 0,
+     "first_failure": null
+    }
+   },
+   "(6) A2^12 with ternary Golay glue [extra]": {
+    "match": true,
+    "first_mismatch_m": null,
+    "h": 3,
+    "prescribed_by_orchestrator": false,
+    "relation_on_construction_counts": {
+     "pairs": 359,
+     "pairs_with_m,n>=2": 160,
+     "failures": 0,
+     "first_failure": null
+    }
+   }
+  }
+ },
+ "statements_tried": {
+  "main": 1,
+  "controls": 5,
+  "total": 6,
+  "theta_formulas_computed": 7
+ },
+ "novelty_search": "Web search (standard mode), 2026-12-25, mathematics-only queries, verbatim below. Sources opened beyond result summaries are named. Absence of a hit is not novelty. Queries: (1) theta series of Niemeier lattice is not a Hecke eigenform; Hecke operators on theta series of even unimodular lattices dimension 24 eigenvalues Nebe Venkov \"Kneser neighbours\"; (2) representation numbers of Leech lattice multiplicative relation coprime m n \"r(mn)\" sigma_11 tau \"not multiplicative\" quadratic form 24 variables Hecke relation theta series E_12 Delta; (3) Walling \"Hecke operators on theta series\" representation numbers even unimodular lattice relation r(mn) coprime weight 12 theta series decomposition Eisenstein plus cusp form multiplicativity; (4) coefficients of a modular form of weight 12 that is a sum of Eisenstein series and Delta: relation a(mn) versus a(m)a(n) for coprime m n, \"multiplicative defect\" theta series of Niemeier lattices compared with Leech lattice. Found: Hecke eigenvectors in rank 24 are the Nebe-Venkov combinations (Nebe-Venkov; Chenevier-Lannes), not single lattices; L. Walling, 'Hecke eigenforms and representation numbers of quadratic forms', gives multiplicative relations between representation numbers of a genus from Hecke operators; the decomposition E_12 + c Delta and the Leech formula are standard (OEIS A008408). The displayed bilinear relation was not found. It is a two-line algebraic corollary. Verdict: not novel (corollary); V=0.",
+ "lean_plan": "Conditional version, hours: for IsNiemeierTheta h Theta and IsNiemeierTheta 0 Theta0, and for m, n with explicit hypotheses tau (m*n) = tau m * tau n and sigma 11 (m*n) = sigma 11 m * sigma 11 n (the second is ArithmeticFunction.isMultiplicative_sigma for coprime m, n), the relation follows by clearing 691 and linear_combination / ring from 691 * coeff = 65520 sigma_11 + (691*24h - 65520) tau. The hypothesis on tau is used, so it is not vacuous, but the theorem stays conditional. Unconditional version: needs Mordell's theorem tau(mn) = tau(m) tau(n), i.e. Hecke operators on S_12 or an equivalent, which is outside what I saw in the repository and, to my knowledge, outside Mathlib: F=1. For h = 0 the statement is a tautology and must not be presented as content. Nothing was compiled in this round.",
+ "scripts": [
+  "experiments/h59.py"
+ ],
+ "round": 4,
+ "date": "2026-12-25",
+ "lean_status": {
+  "date": "2026-12-25",
+  "by": "orchestrating agent (AI), after the loop; not rescored",
+  "file": "dualscale/lean-niemeier/Niemeier/Hecke.lean",
+  "result": "Proved the same day by the orchestrating agent, unconditionally: `niemeier_mul` is the statement, for TauCeti's lattices and coprime m, n >= 1. The multiplicativity of tau that the plan lists as missing is `tau_mul_coprime`, transferred from TauCeti's `ModularForm.discriminant_qExpansion_coeff_mul` (Hecke operators in level one; a statement about Mathlib's discriminant only). Also `tau_prime_pow` (Mordell's recurrence) and `leech_mul` for the case h = 0, where the statement itself is empty.",
+  "checks": "compiled with dualscale/lean-niemeier/build_local.py (lean v4.36.0 in a sandbox without network): rc 0; every #print axioms line gives propext, Classical.choice, Quot.sound only. For kernel replay and lake build see dualscale/lean-niemeier/README.md and REPLAY.md. No human review."
+ }
+}

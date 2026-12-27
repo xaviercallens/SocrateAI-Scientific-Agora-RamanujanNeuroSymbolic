@@ -61,13 +61,21 @@ def tail(x: str, s: F, root: int) -> RI:
     return tail3(s, root, m, dlo, dhi, sum(wlo[:n + 1], F(0)), sum(whi[:n + 1], F(0)))
 
 
-def S(x: str, s: F) -> RI:
-    return (partial(x, s, 2, N) + tail(x, s, ROOT)) / ABS[x][1]
+def S(x: str, s: F, root: int = ROOT, with_tail: bool = True) -> RI:
+    acc = partial(x, s, 2, root * root)
+    return ((acc + tail(x, s, root)) if with_tail else acc) / ABS[x][1]
 
 
 def consistent(x: str, s: F) -> bool:
     """The tail bounds from N' = 71^2 must overlap (exact sum over N' < n <= N) + (tail bounds from N)."""
     return tail(x, s, 71).overlaps(partial(x, s, 71 * 71 + 1, N) + tail(x, s, ROOT))
+
+
+def assembled(x: str, s: F, with_tail: bool = True) -> bool:
+    """Added after the cross-family review of 27 Dec 2026 (finding D1: consistent() tests tail(), not S(), so a copy of this script
+    whose S() forgets the tail passed every control). The FINAL quantity S computed with the cut-off 71^2 must overlap the one
+    computed with the cut-off 142^2. With with_tail = False the two are disjoint: that case is run below and must return False."""
+    return S(x, s, 71, with_tail).overlaps(S(x, s, ROOT, with_tail))
 
 
 one = F(1)
@@ -83,16 +91,18 @@ controls = {"K1 S_nacl(2.28) < 1": not C["nacl 2.28"].gt(one), "K2 S_col(2.52) <
             "K3 S_tri3(1.93) < 1": not C["tri3 1.93"].gt(one), "K4 1 < S_nacl(2.30)": not C["nacl 2.30"].lt(one)}
 cf = sum(1 for v in controls.values() if not v)
 cons = {f"{x} at {s}": consistent(x, F(s)) for x, s in (("nacl", "229/100"), ("col", "253/100"), ("tri3", "39/20"))}
+asm = {f"{x} at {s}": [assembled(x, F(s)), assembled(x, F(s), False)] for x, s in (("nacl", "229/100"), ("col", "253/100"), ("tri3", "39/20"))}
 tails = {x: tail(x, s, ROOT).fl() for x, s in (("nacl", F(229, 100)), ("col", F(253, 100)), ("tri3", F(195, 100)))}
 detail = {"enclosures (display)": {f"S_{x}({s})": v.fl() for (x, s), v in V.items()},
           "control enclosures (display)": {k: v.fl() for k, v in C.items()}, "the six inequalities": parts,
           "tails beyond n = 142^2, not normalised (display)": tails,
           "consistency of the tail bounds between N' = 71^2 and N = 142^2": cons,
+          "final S at the cut-offs 71^2 and 142^2 overlap: [with the tail (must be true), tail left out (must be false)]": asm,
           "float estimates written before the statement was fixed": "thresholds about 2.28952, 2.53075, 1.9503",
           "lab values (F32)": "2.29, 2.531, 1.9635",
           "controls (True = perturbed statement still holds)": controls}
 emit("H116", ok, "three charge orders, sigma at 10 abscissas, n <= 20164 plus certified tails", 10, cf, len(controls), T0, detail)
-if not (all(cons.values()) and cf == len(controls)):
+if not (all(cons.values()) and all(v == [True, False] for v in asm.values()) and cf == len(controls)):
     sys.exit(1)
 if not ok:
     sys.exit(2)

@@ -99,5 +99,34 @@
   "experiments/round6_lib.py",
   "experiments/round5_lib.py"
  ],
- "source_of_the_round": "frustrated-optimality lab"
+ "source_of_the_round": "frustrated-optimality lab",
+ "rerun_after_review": {
+  "date": "2026-12-27",
+  "reason": "Finding D1 of a cross-family review (a Gemini model, on the copy of this script in the frustrated-optimality lab): the controls did not test that the tail term enters the final quantity; the consistency check compared tail bounds, not the final sum.",
+  "change": "The final quantity is computed at two cut-offs and the two enclosures must overlap; with the tail left out they must be disjoint, and that case is run. Statement, cut-off of the certified values and tail bound unchanged.",
+  "run": {
+   "cases": 7,
+   "controls_failed": 3,
+   "controls_total": 3,
+   "id": "H117",
+   "ok": true,
+   "range": "two structures, sigma at 7 abscissas, n <= 20164 plus certified tails",
+   "seconds": 6.8
+  },
+  "added_detail": {
+   "final S at the cut-offs 71^2 and 142^2 overlap: [with the tail (must be true), tail left out (must be false)]": {
+    "cscl at 59/25": [
+     true,
+     false
+    ],
+    "zns at 11/5": [
+     true,
+     false
+    ]
+   }
+  },
+  "every_other_value_of_run_detail_identical_to_the_first_scored_run": true,
+  "mutants_run_by_the_producer_all_exit_1": "tail left out of S; tail halved in S",
+  "not_done": "The corrected script was not read by a second model family."
+ }
 }

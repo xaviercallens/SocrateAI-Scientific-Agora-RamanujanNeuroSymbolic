@@ -22,16 +22,20 @@ NV = [0] + [65520 * (s11[m] - tau[m]) // 691 for m in range(1, M + 1)]
 NV24 = [0] + [F(65520 * (s11[m] + 24 * tau[m]), 691) for m in range(1, M + 1)]
 
 
-def D(s: F, counts: list = NV) -> RI:
+def D(s: F, counts: list = NV, cut: int = M, with_tail: bool = True) -> RI:
     """Terms are written N(2m) (m/2)^(-s) = (N(2m)/m^11) * 2^s * m^(11-s): the intervals of round6_lib are fixed-point numbers with 128
-    fractional bits, which cannot hold m^(-13.4) for m beyond a few hundred (first run: useless enclosures). m^(11-s) is of ordinary size."""
+    fractional bits, which cannot hold m^(-13.4) for m beyond a few hundred (first run: useless enclosures). m^(11-s) is of ordinary size.
+    cut and with_tail were added after the cross-family review of 27 Dec 2026 (finding D1: a copy of this script without the tail term
+    passed every control): the final quantity is compared at two cut-offs below, and with the tail left out the comparison must fail."""
     t = npow_table(M, s - 11)                           # m^(11 - s)
     two = RI.of(1) / npow(2, s)                         # 2^s
     acc = RI.of(0)
-    for m in range(3, M + 1):
+    for m in range(3, cut + 1):
         acc = acc + t[m] * F(counts[m], m ** 11)
     acc = acc * two / 196560
-    tail = t[M] * M * two * (F(65520, 691) * F(1001, 1000) / (s - 12)) / 196560       # M^(12-s) = M * M^(11-s)
+    if not with_tail:
+        return acc
+    tail = t[cut] * cut * two * (F(65520, 691) * F(1001, 1000) / (s - 12)) / 196560   # cut^(12-s) = cut * cut^(11-s)
     return RI(acc.lo, acc.hi + tail.hi)
 
 
@@ -40,15 +44,17 @@ ok = d412.lt(F(1)) and d411.gt(F(1))
 k3 = D(F(13412, 1000), NV24)
 controls = {"K1 D(13.40) < 1": not d400.gt(F(1)), "K2 1 < D(13.42)": not d420.lt(F(1)),
             "K3 D(13.412) < 1 with tau replaced by -24 tau": not k3.gt(F(1))}
+asm = {str(s): [D(s, NV, M // 2, w).overlaps(D(s, NV, M, w)) for w in (True, False)] for s in (F(1341, 100), F(13412, 1000))}
 cf = sum(1 for v in controls.values() if not v)
 basics = NV[1] == 0 and NV[2] == 196560 and NV[3] == 16773120
 detail = {"D(13.40), D(13.411), D(13.412), D(13.42) (display)": [d400.fl(), d411.fl(), d412.fl(), d420.fl()],
           "float estimate written before the statement was fixed": "D(13.411) about 1.00004, D(13.412) about 0.99908 (4000 terms, no tail)",
           "N(2) = 0, N(4) = 196560, N(6) = 16773120": basics, "K3 value (display)": k3.fl(),
+          "final D at the cut-offs 2000 and 4000 overlap: [with the tail (must be true), tail left out (must be false)]": asm,
           "lab value": "Re rho < 13.412 (Arb; review pending there)",
           "controls (True = perturbed statement still holds)": controls}
 emit("H130", ok, "sigma = 13.40, 13.411, 13.412, 13.42; m <= 4000 plus tail", 4, cf, len(controls), T0, detail)
-if not (basics and cf == len(controls)):
+if not (basics and all(v == [True, False] for v in asm.values()) and cf == len(controls)):
     sys.exit(1)
 if not ok:
     sys.exit(2)

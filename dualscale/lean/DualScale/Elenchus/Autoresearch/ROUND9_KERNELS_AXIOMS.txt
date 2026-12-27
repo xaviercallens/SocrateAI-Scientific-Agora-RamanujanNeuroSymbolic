@@ -1,6 +1,7 @@
 # Axioms of the 20 theorems of Round9Kernels.lean (the elementary steps of the two hand proofs of round 9).
 # Standard output of Lean v4.34.0-rc2 for DualScale/Elenchus/Autoresearch/Round9KernelsAudit.lean, 27 December 2026,
-# with the module compiled by `lean -o` against the built package (not by `lake build`: no workflow builds it yet).
+# with the module compiled by `lean -o` against the built package. The same 20 entries came out of `lake lean`
+# after `lake build` of the module, later the same day (the workflow lean-autoresearch now does both).
 # Compared with ../../../../lean-niemeier/check_axioms.py.
 # Lines that start with '#' are comments; every other line is part of an entry, exactly as Lean prints it.
 'DualScale.Elenchus.Autoresearch.Round9Kernels.sum_sq_ge_third' depends on axioms: [propext,

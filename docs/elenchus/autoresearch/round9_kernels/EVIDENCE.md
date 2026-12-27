@@ -14,9 +14,13 @@ proposition**; its header lists what is missing.
   `ROUND9_KERNELS_AXIOMS.txt`.
 - After these runs one sentence of the header comment of `Round9Kernels.lean` was reworded (so that the words
   counted by `audit_lean.py` do not appear in it). No statement or proof was touched. The file was not compiled again.
-- **Not done:** `lake build` of the module, a kernel replay with `leanchecker`, and any workflow. The workflow
-  `lean-autoresearch` does not know this file: adding it (the module to `MODULES`, `round9_kernels_audit.py --check`,
-  the audit against the ledger) is left to the owner, because another branch is editing that workflow file.
+- **Added later on 27 December 2026 (workflow wiring).** In a git worktree with a private copy of the built
+  package: `lake build DualScale.Elenchus.Autoresearch.Round9Kernels` exit 0 (8763 jobs, the module in 82 s, no
+  `sorry` in the log); `lake lean` on the audit file gives the 20 entries of the ledger, byte for byte, and
+  `check_axioms.py` says PASS; `lake env leanchecker -v` on the module exit 0 (imports not replayed).
+  The workflow `lean-autoresearch` now has the module in `MODULES` (twenty-one modules), runs
+  `round9_kernels_audit.py --check`, and compares the audit with the ledger. These are local runs: the first run
+  of the workflow with this module is the one of the pull request that carries this change.
 
 ## Altered statements (each must be refused)
 A copy of the file with six altered statements appended, each with the proof of the original: Lean reports

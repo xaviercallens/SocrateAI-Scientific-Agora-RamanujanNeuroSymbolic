@@ -1,5 +1,5 @@
-# Axioms of the 51 theorems and lemmas of GenocchiCoefficient.lean (open item O3) and PrinciplesOpenItems.lean (the index of
-# the open items O2, O3, O5, O6, O10), added for version 1 of the research journal.
+# Axioms of the 54 theorems and lemmas of GenocchiCoefficient.lean (open item O3) and PrinciplesOpenItems.lean (the index of
+# the open items O2, O3, O5, O6, O6b, O10), added for versions 1.0 and 1.1 of the research journal.
 # Standard output of `lake lean DualScale/Elenchus/Autoresearch/JournalV1Audit.lean` (Lean v4.34.0-rc2), 27 December 2026.
 # The workflow lean-autoresearch compares what Lean prints with this file: ../../../../lean-niemeier/check_axioms.py.
 # Lines that start with '#' are comments; every other line is part of an entry, exactly as Lean prints it.
@@ -128,6 +128,15 @@
  Classical.choice,
  Quot.sound]
 'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6b' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6b_four_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6b_classification' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O10' depends on axioms: [propext,

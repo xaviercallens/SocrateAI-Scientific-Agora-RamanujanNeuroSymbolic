@@ -1,9 +1,9 @@
 /-
-# The open items O2, O3, O5, O6 and O10 of the research journal: an index checked by the kernel
+# The open items O2, O3, O5, O6, O6b and O10 of the research journal: an index checked by the kernel
 
 Companion of `Principles.lean` and of the research journal `docs/elenchus/autoresearch/paper_principles/`.
-Release v4.2 of the journal ended on ten open statements O1 to O10. Seven modules of this folder settle five of
-them, in the form written below:
+Release v4.2 of the journal ended on ten open statements O1 to O10, with O6 in two parts O6 and O6b. Nine
+modules of this folder settle six of them, in the form written below:
 
 * **O2** (`OddDetermination.lean`, `OddDeterminationChecks.lean`, on `SymmetricInvolution.lean`): for every
   solution `D = 1 + d₁ X + …` of the law `D(X) · D(-X / D(X)) = 1` over a commutative ring where `2` is not a
@@ -14,8 +14,11 @@ them, in the form written below:
 * **O5** (`OddDescent.lean`): the descent `16 n ↦ n` for sums of at most seven squares of values of
   `x² + xy + cy²`, for every odd `c`.
 * **O6** (`A2Design.lean`): for `k ≥ 2` the fourth moment of the roots of `A₂ᵏ` is not a multiple of `|x|⁴`
-  (so they are not a spherical 4-design), while it is `9 Σⱼ |xⱼ|⁴`. That the roots form a 3-design, and the
-  statement on `E₈`, are not in Lean.
+  (so they are not a spherical 4-design), while it is `9 Σⱼ |xⱼ|⁴`.
+* **O6b** (`A2SphericalDesign.lean`, on `SphericalDesign.lean`, which defines a spherical design by averages over
+  the unit sphere): for `k ≥ 2` the roots of `A₂ᵏ`, divided by their norm, form a spherical 3-design and not a
+  spherical 4-design; for every `k` and `t` they form a `t`-design exactly when `k = 1` and `t ≤ 5`, or `k ≥ 2`
+  and `t ≤ 3`. The statement on `E₈` is not in Lean.
 * **O10** (`CatalanInvolution.lean`): the Catalan solution satisfies the law, and the mutant "drop `d₃²` from
   `d₆`" is false.
 
@@ -31,6 +34,7 @@ No unfinished proof, no `axiom`, no `native_decide`. Nothing here is a novelty c
 import DualScale.Elenchus.Autoresearch.OddDeterminationChecks
 import DualScale.Elenchus.Autoresearch.OddDescent
 import DualScale.Elenchus.Autoresearch.A2Design
+import DualScale.Elenchus.Autoresearch.A2SphericalDesign
 import DualScale.Elenchus.Autoresearch.CatalanInvolution
 import DualScale.Elenchus.Autoresearch.GenocchiCoefficient
 
@@ -112,6 +116,28 @@ theorem principle4_O6 {K : Type*} [CommRing K] {k : ℕ} (hk : 2 ≤ k) (h72 : (
     ¬ ∃ C : K, ∀ x : Fin k → Fin 3 → K, A2Design.InSpan x →
       A2Design.moment 4 x = C * A2Design.dot x x ^ 2 :=
   A2Design.not_four_design hk h72
+
+/-! ## O6b. The roots of `A₂ᵏ` as a spherical design -/
+
+/-- **O6b.** For `k ≥ 2` the `6k` roots of `A₂ᵏ`, divided by their norm, are a spherical 3-design and not a
+spherical 4-design in the space they span. Restatement of `A2SphericalDesign.unitRoots_three_not_four`. -/
+theorem principle4_O6b {k : ℕ} (hk : 2 ≤ k) :
+    SphericalDesign.IsSphericalDesign 3 (A2SphericalDesign.unitRoots k) ∧
+      ¬ SphericalDesign.IsSphericalDesign 4 (A2SphericalDesign.unitRoots k) :=
+  A2SphericalDesign.unitRoots_three_not_four hk
+
+/-- **O6b, the bound on `k` is needed.** The roots of `A₂ᵏ` are a 4-design exactly when `k = 1` (the regular
+hexagon). Restatement of `A2SphericalDesign.isSphericalDesign_four_unitRoots_iff`. -/
+theorem principle4_O6b_four_iff (k : ℕ) :
+    SphericalDesign.IsSphericalDesign 4 (A2SphericalDesign.unitRoots k) ↔ k = 1 :=
+  A2SphericalDesign.isSphericalDesign_four_unitRoots_iff k
+
+/-- **O6b, every strength.** The roots of `A₂ᵏ` are a spherical `t`-design exactly when `k = 1` and `t ≤ 5`, or
+`k ≥ 2` and `t ≤ 3`. Restatement of `A2SphericalDesign.isSphericalDesign_unitRoots_classification`. -/
+theorem principle4_O6b_classification (k t : ℕ) :
+    SphericalDesign.IsSphericalDesign t (A2SphericalDesign.unitRoots k) ↔
+      (k = 1 ∧ t ≤ 5) ∨ (2 ≤ k ∧ t ≤ 3) :=
+  A2SphericalDesign.isSphericalDesign_unitRoots_classification k t
 
 /-! ## O10. The Catalan solution and the mutant of `d₆` -/
 

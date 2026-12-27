@@ -6,7 +6,7 @@ repository files; nothing there is typed.
   python3 build_paper.py --no-tex   generate and check only
 
 Sources: the Lean files of dualscale/lean/DualScale/Elenchus/Autoresearch and dualscale/lean-niemeier/Niemeier
-(statements copied verbatim, counts, hashes); the four axiom ledgers of the workflow lean-autoresearch and the ledger
+(statements copied verbatim, counts, hashes); the five axiom ledgers of the workflow lean-autoresearch and the ledger
 of lean-niemeier; the workflow file (the modules it builds); the result files and logs of the loop (through
 ../register/make_register.py); the outputs of the programs of ../programme/ and of dualscale/rust/elenchus_checks;
 ci_run.json (one run of the workflow on a hosted runner, written by record_ci_run.py); verification.json (the
@@ -47,6 +47,7 @@ import round5_audit  # noqa: E402
 import round8_audit  # noqa: E402
 import open_items_audit  # noqa: E402
 import journal_v1_audit  # noqa: E402
+import spherical_design_audit  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("check_axioms", REPO / "dualscale" / "lean-niemeier" / "check_axioms.py")
 check_axioms = importlib.util.module_from_spec(_spec)
@@ -66,7 +67,8 @@ OPEN_INDEX: str = M + "PrinciplesOpenItems.lean"
 AUDITS: dict = {"ROUND5": (round5_audit, "Round5Audit.lean", "ROUND5_AXIOMS.txt"),
                 "ROUND8": (round8_audit, "Round8Audit.lean", "ROUND8_AXIOMS.txt"),
                 "OPEN": (open_items_audit, "OpenItemsAudit.lean", "OPEN_ITEMS_AXIOMS.txt"),
-                "JOURNAL": (journal_v1_audit, "JournalV1Audit.lean", "JOURNAL_V1_AXIOMS.txt")}
+                "JOURNAL": (journal_v1_audit, "JournalV1Audit.lean", "JOURNAL_V1_AXIOMS.txt"),
+                "SPHERE": (spherical_design_audit, "SphericalDesignAudit.lean", "SPHERICAL_DESIGN_AXIOMS.txt")}
 
 # (output name, file, [declaration names]): statements copied verbatim into the text
 SELECTION: list[tuple[str, str, list[str]]] = [
@@ -81,6 +83,7 @@ SELECTION: list[tuple[str, str, list[str]]] = [
     ("o3", OPEN_INDEX, ["principle3_O3", "principle3_O3_generating_function"]),
     ("o5", OPEN_INDEX, ["principle4_O5"]),
     ("o6", OPEN_INDEX, ["principle4_O6_moment_four", "principle4_O6"]),
+    ("o6b", OPEN_INDEX, ["principle4_O6b", "principle4_O6b_four_iff"]),
     ("o10", OPEN_INDEX, ["principle3_O10", "principle3_O10_d6_mutant"]),
 ]
 # Lean files of the other package that the principles cite (counted, not quoted)
@@ -534,7 +537,8 @@ def generate() -> dict[str, object]:
         "NModulesCI": len(modules), "NLedgerFive": len(ledgers["ROUND5_AXIOMS.txt"]),
         "NLedgerEight": len(ledgers["ROUND8_AXIOMS.txt"]), "NLedgerOpen": len(ledgers["OPEN_ITEMS_AXIOMS.txt"]),
         "NLedgerJournal": len(ledgers["JOURNAL_V1_AXIOMS.txt"]),
-        "NLedgers": {2: "two", 3: "three", 4: "four"}[len(ledgers)], "NLedgerCI": sum(len(v) for v in ledgers.values()),
+        "NLedgerSphere": len(ledgers["SPHERICAL_DESIGN_AXIOMS.txt"]),
+        "NLedgers": {2: "two", 3: "three", 4: "four", 5: "five"}[len(ledgers)], "NLedgerCI": sum(len(v) for v in ledgers.values()),
         "NNiemeier": len(niemeier),
         "CatalanCoeffs": ", ".join(str(x) for x in catalan["D_coefficients"]),
         "TowerMax": tower["nmax"], "ExplorePoints": len(explore),

@@ -1,8 +1,8 @@
 /-
 Axioms of every theorem and lemma of the two Lean files added for version 1 of the research journal
-(open item O3, and the index of the open items O2, O3, O5, O6, O10):
+(open item O3, and the index of the open items O2, O3, O5, O6, O6b, O10):
 GenocchiCoefficient.lean, PrinciplesOpenItems.lean.
-51 names. Written by `dualscale/ci/journal_v1_audit.py`; do not edit by hand.
+54 names. Written by `dualscale/ci/journal_v1_audit.py`; do not edit by hand.
 
 `DualScale.lean` does not import these files, nor this one. The workflow `lean-autoresearch` builds the
 modules, elaborates this file and compares what Lean prints with `JOURNAL_V1_AXIOMS.txt`.
@@ -53,7 +53,7 @@ import DualScale.Elenchus.Autoresearch.PrinciplesOpenItems
 #print axioms DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_coeff_mutant
 #print axioms DualScale.Elenchus.Autoresearch.GenocchiCoefficient.bernoulli_mutant
 
--- PrinciplesOpenItems.lean: 10 names
+-- PrinciplesOpenItems.lean: 13 names
 #print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O2
 #print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O2_two_needed
 #print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O2_odd_free
@@ -62,5 +62,8 @@ import DualScale.Elenchus.Autoresearch.PrinciplesOpenItems
 #print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O5
 #print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6_moment_four
 #print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6
+#print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6b
+#print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6b_four_iff
+#print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6b_classification
 #print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O10
 #print axioms DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O10_d6_mutant

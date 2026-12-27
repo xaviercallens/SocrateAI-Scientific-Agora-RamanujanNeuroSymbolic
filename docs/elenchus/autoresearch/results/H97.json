@@ -1,0 +1,76 @@
+{
+ "id": "H97",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True (exact integers): for 400 <= n <= 2997 the sign of a(n) depends only on n modulo 3: + for n = 0, - for n = 1 and n = 2 (mod 3); no zero coefficient up to 3000. Reported, not in the statement: the rule holds from n = 236 on; 1926 of the 3001 coefficients are negative, the first at n = 1 (a(1) = -24). So the 'Deep Burn Candidate' has negative coefficients from the start: c_eff > 0 does not give a spectrum 'without ghost states' if that means non-negative multiplicities.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "2598 exact cases; the period 3 was predicted from the cusp analysis before any coefficient was computed; two controls false; second method (direct products) for n <= 300; positive control p(100), p(200)",
+  "N": "explained by the circle method (dominant cusp of denominator 3), a short derivation exists but an effective bound was not written",
+  "V": "not found for this quotient; periodic sign changes of eta quotients are an active subject (Bringmann-Han-Heim-Kane 2024, Schlosser-Zhou), so the phenomenon is known",
+  "F": "finite check; the statement for all large n would need an effective circle method"
+ },
+ "statement": "Let a(n) be the coefficient of q^n in prod_{d=1..12} prod_{m>=1} (1 - q^(dm))^(e_d) with e = (24, 23, -14, -24, -24, -24, -24, -24, -24, -24, -24, -24);\nthen for every 400 <= n <= 2997, a(n) is non-zero and has the sign of a(n+3), and both signs occur among a(400), a(401), a(402).",
+ "frozen_statement_sha256": "c34e7ebe32e279ffc279c80f4c2ab9c9eefd10fe9712c62038420eed4aaf6aac",
+ "frozen_file_sha256": "a8fe7a5d19df2e16962335f50bc33a38c9f6a811e5b4e17d728595da8ae9ef56",
+ "what_is_and_is_not_shown": "Shown: the sign rule on 400 <= n <= 2997. Not shown: for all n >= 236; the phase that makes two classes negative was not computed. The quotient is the one typed in the paper; nothing is shown about its physical meaning.",
+ "evidence": "see run_detail",
+ "controls": "2 of 2 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 2598,
+  "controls_failed": 2,
+  "controls_total": 2,
+  "id": "H97",
+  "ok": true,
+  "range": "400 <= n <= 2997",
+  "seconds": 4.3
+ },
+ "run_detail": {
+  "a(0..8)": [
+   "1",
+   "-24",
+   "229",
+   "-906",
+   "-1048",
+   "24942",
+   "-78956",
+   "-114576",
+   "1364463"
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 period 2": false,
+   "K2 all a(n) >= 0 on the range": false
+  },
+  "first negative coefficient at n": 1,
+  "indices with a(n) = 0 up to 3000": [],
+  "least n0 such that the period-3 rule holds on [n0, 2997] (reported)": 236,
+  "number of negative a(n), 0 <= n <= 3000": 1926,
+  "positive control p(100), p(200)": true,
+  "reported only: same rule for the quotient with e_3 = 0": false,
+  "second method (direct products) equal for n <= 300": true,
+  "sign of a(n) by n mod 3 on the range": {
+   "0": 1,
+   "1": -1,
+   "2": -1
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Phenomenon known for other eta quotients; this quotient not found. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'sign pattern coefficients eta quotient periodic sign changes negative weight circle method' -> an active subject: Bringmann-Han-Heim-Kane (arXiv:2409.07164, 2410.11318), Schlosser-Zhou (theta quotients, circle method), proofs of their conjectures (arXiv:2609.35893, 2610.41569); specific quotients, not this one. Absence of a hit is not novelty.",
+ "lean_plan": "None (a table check by decide is possible; low value).",
+ "scripts": [
+  "experiments/h97.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "dual scale"
+}

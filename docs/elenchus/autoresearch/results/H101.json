@@ -1,0 +1,82 @@
+{
+ "id": "H101",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "The two inequalities are certified (rational intervals): M(3.48) = 3.9112 < 4 < M(3.46) = 4.1248 (also M(3.44) = 4.3648, M(3.50) = 3.7201). With the majorant argument of the hypothesis file, F has no zero with Re s >= 3.48; and the method cannot give better than the root of M = 4, between 3.46 and 3.48. H102 shows a zero at real part 3.3877, so the supremum of the real parts of the zeros lies in [3.3877, 3.48).",
+ "score": 6,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "certified enclosures at four abscissas, three controls false, two assembly checks against truncated Euler products at sigma = 5, exact sign checks of the Taylor coefficients",
+  "N": "a short argument (term-by-term majorant of two Euler factors); written by the agent, not reviewed",
+  "V": "this instance not found; the method (majorant on the Bohr torus for a combination of Euler products) is standard and is used in the frustrated-optimality lab for other functions",
+  "F": "feasible in Lean in days given Mathlib's Euler products for zeta and Dirichlet L-functions, except the numerical enclosures"
+ },
+ "statement": "Let F(s) = -16 (1 - 2^(3-s)) L(s, chi_-4) zeta(s-2) + 4 (1 - 2^(1-s)) zeta(s) L(s-2, chi_-4) and\nM(sigma) = (1 - 2^(1-sigma)) (1 - 2^(2-sigma))^2 zeta(sigma-2) L(sigma, chi_-4) / ((1 - 2^(3-sigma)) (1 - 2^(-sigma))^2 L(sigma-2, chi_-4) zeta(sigma));\nthen M(3.48) < 4 < M(3.46), and consequently F(s) is non-zero for every s with Re s >= 3.48.",
+ "frozen_statement_sha256": "336a585117992d99f7eb681254060991d2d2ae45e2b085fd578e19f5d02cfa9d",
+ "frozen_file_sha256": "95e8c5ba427e68baf8cf771fbc56bf25ef74156828db3480d614dca201d19a3f",
+ "what_is_and_is_not_shown": "Shown by computation: the two numerical inequalities and the sign of finitely many Taylor coefficients. Shown only by a paper argument (5 lines, not machine-checked): |Q(sigma + it)| <= M(sigma), M decreasing, and F = 0 iff Q = 4. Not shown: that the supremum of the real parts equals the root of M = 4 (that needs Kronecker's theorem and is not claimed).",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "One, of the script: launch 1 certified the same inequalities (enclosures of width 4e-6) and exited 1 because the non-vacuity check asks for a relative width below 1e-6; the tail of the alternating L-series is now enclosed by the convexity bound a_0/2 <= T <= a_0/2 + (a_0 - a_1)/2. The statement, the abscissas and the controls were not changed.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 4,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H101",
+  "ok": true,
+  "range": "sigma = 3.44, 3.46, 3.48, 3.50; assembly at 5",
+  "seconds": 11.5
+ },
+ "run_detail": {
+  "M(3.44), M(3.46), M(3.48), M(3.50) (display of the enclosures)": [
+   [
+    4.364801306488616,
+    4.36480130730616
+   ],
+   [
+    4.124832386924726,
+    4.124832387572029
+   ],
+   [
+    3.9112087932179063,
+    3.911208793732111
+   ],
+   [
+    3.7200518291032645,
+    3.720051829512972
+   ]
+  ],
+  "M(5) (display)": [
+   1.215367805624281,
+   1.215367805629041
+  ],
+  "assembly: -A(5)/B(5) Q(5) contains 4 (Euler product to p < 2000)": true,
+  "assembly: M(5) overlaps its product form": true,
+  "coefficients of f_2 non-negative and equal to 3(8^k - 1)/7 (first 60)": true,
+  "coefficients of g_p non-negative (p = 3 mod 4, p < 200, first 40)": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 M(3.44) < 4": false,
+   "K2 M(3.5) > 4": false,
+   "K3 M(3.48) < 4 with (1 - 2^(2-sigma)) to the first power": false
+  },
+  "non-vacuity: relative width of the enclosures below 1e-6": true,
+  "predicted before the run": "M(3.48) about 3.93, M(3.46) about 4.14"
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found for the charged six-dimensional sum. Prior art not read: Bombieri-Ghosh 2011 (the notion), Travenec-Samaj arXiv:1909.07112, 2110.09368, McPhedran et al. arXiv:1601.01724 (zeros of lattice sums). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'zeros alternating lattice sum six dimensions real part greater than abscissa sum of two Euler products' -> background on lattice sums (Borwein et al., MathWorld); nothing on zeros of the charged six-dimensional sum; earlier rounds (REGISTER.md, H57 to H88) and the frustrated-optimality lab notes (read-only greps): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Days: the majorant inequality and the monotonicity; the enclosures of zeta and L at 1.48 would need interval tactics.",
+ "scripts": [
+  "experiments/h101.py",
+  "experiments/round5_lib.py",
+  "experiments/round6_lib.py"
+ ],
+ "source_of_the_round": "frustrated optimisation"
+}

@@ -1,0 +1,90 @@
+{
+ "id": "H95",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "discard",
+ "status_note": "True: for k = 3, 4, 6 the circulant C_n(+-1..+-k) is Ramanujan exactly for 2k+1 <= n <= 18, 19, 24 (n <= 3000 tested; 8974 graphs, no undecided comparison). The three graphs of the dual-scale certificates (n = 100) are far outside: lambda_1 = 5.9449, 7.8820, 11.6437, the values of the certificates. So those certificates fail because of the construction (a circulant, i.e. an abelian Cayley graph), not because of the arithmetic. Elementary: below the cut.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "all n to 3000 for three k, rational enclosures, three controls false, complete-graph control",
+  "N": "closed form lambda_j = sin((2k+1) pi j/n)/sin(pi j/n) - 1; lambda_1 increases to 2k",
+  "V": "elementary; abelian Cayley graphs of bounded degree are not expanders (standard); no search made",
+  "F": "feasible in Lean in days (trigonometric bounds)"
+ },
+ "statement": "For k in {3, 4, 6} and every 2k+1 <= n <= 3000, all eigenvalues other than 2k of the circulant graph C_n(+-1, ..., +-k) have absolute value\nat most 2 sqrt(2k-1) if and only if n <= n0(k), with n0(3) = 18, n0(4) = 19, n0(6) = 24.",
+ "frozen_statement_sha256": "3850b49adea8c757c63de3225bbafb00992f656b86a8ccc8dc32b926c3bc6598",
+ "frozen_file_sha256": "11f6b5abe6cd252b6e42fe5976e18c2c38b563164fd856dd31e1e9d6a76e14fc",
+ "what_is_and_is_not_shown": "Shown: the threshold for n <= 3000 (for larger n the first eigenvalue only grows, an argument not run here). Not shown: anything about a graph built from triads of an actual flow.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "The first launch was too slow and was stopped by me (two attempts: the cosine enclosure used fractions with denominators of thousands of digits); the enclosure was rewritten with integers and the bounds of pi rounded outwards to 2^-200. The statement, the thresholds and the controls were not changed; the recorded run is the last one.",
+ "run": {
+  "cases": 8974,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H95",
+  "ok": true,
+  "range": "k in {3,4,6}, 2k+1 <= n <= 3000",
+  "seconds": 123.9
+ },
+ "run_detail": {
+  "bounds 2 sqrt(2k-1) (display only)": {
+   "3": 4.47213595499958,
+   "4": 5.291502622129181,
+   "6": 6.6332495807108
+  },
+  "complete graph n = 2k+1: all other eigenvalues enclose -1 within 1e-25": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 n0 = (19, 20, 25)": false,
+   "K2 n0 = (17, 18, 23)": false,
+   "K3 the three certificate graphs (n = 100) are Ramanujan": false
+  },
+  "lambda_1 at n = 100 (display only; the certificates give 5.9449, 7.8820, 11.6437)": {
+   "3": 5.944857360942876,
+   "4": 7.8820236832001385,
+   "6": 11.643689687566948
+  },
+  "lambda_1 at n0 and n0 + 1 (display only)": {
+   "3": [
+    4.411474127809773,
+    4.563811818438911
+   ],
+   "4": [
+    5.054782792720508,
+    5.313751514675043
+   ],
+   "6": [
+    6.59575411272515,
+    6.962985554954328
+   ]
+  },
+  "largest n that is Ramanujan, per k": {
+   "3": 18,
+   "4": 19,
+   "6": 24
+  },
+  "number of n in [2k+1, 3000] that are Ramanujan": {
+   "3": 12,
+   "4": 11,
+   "6": 12
+  },
+  "undecided comparisons": 0
+ },
+ "statements_tried": 1,
+ "novelty_search": "Standard fact; no search made. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H88) and the frustrated-optimality lab notes (read-only greps): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Possible in days; low value.",
+ "scripts": [
+  "experiments/h95.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "dual scale"
+}

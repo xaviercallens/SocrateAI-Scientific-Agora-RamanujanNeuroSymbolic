@@ -1,0 +1,64 @@
+{
+ "id": "H104",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True at the 19 points for the 1365 words: U_s(x) = sum (rho_k - [2 | k]) x^(k^2) < 0 for every word that is not a repetition of a two-letter word, and U = 0 for the six repetitions of AB. Smallest certified -U_s(x)/x^4: 1/6, word ABABABABABAC at x = 1/20. For every x and every period the statement follows from the chord bound for a convex function (mean 0 on [-1, 1] gives at most (Theta(1) + Theta(-1))/2), written before the run, not machine-checked. With H103: every Barlow stacking has its Gaussian energy between the cubic and the hexagonal one, at every scale.",
+ "score": 7,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "25935 exact cases, three controls false, non-vacuity check",
+  "N": "two-line derivation once the setting of H103 is in place",
+  "V": "not found: the 2026 preprint arXiv:2611.07197 reports the same ordering numerically for Lennard-Jones potentials; no proof for Gaussians found in the searched sources",
+  "F": "feasible in Lean in days, with H103"
+ },
+ "statement": "For every cyclic word s as in H103 and every x in (0, 1), sum_{k>=1} (rho_k(s) - [2 | k]) x^(k^2) <= 0, with equality exactly when s is a repetition of a\ntwo-letter word XY (L even).",
+ "frozen_statement_sha256": "24cd77b78485bdea2e326ccbe4979a7410a8cdb7fb084f2b173f3571e2e8e950",
+ "frozen_file_sha256": "2bf83a76ee17fe881cb653931dd6bd5b478d2c2947641b206c4d9cc0e9ea0b0d",
+ "what_is_and_is_not_shown": "As H103: computation at 19 points and length <= 12; all x and all periods by a paper argument only.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "The run took more than the 300 s budget of program.md (411.3 s): exact rationals with denominators 20^3600 for 1365 words at 19 points. Not re-run with a faster evaluator; the statement, the points and the controls are those of the plan.",
+ "run": {
+  "cases": 25935,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H104",
+  "ok": true,
+  "range": "words of length <= 12, x = j/20",
+  "seconds": 411.3
+ },
+ "run_detail": {
+  "controls (True = perturbed statement still holds)": {
+   "K1 ABC is the maximiser": false,
+   "K2 strict inequality for all words including AB": false,
+   "K3 bound with [4 | k] in place of [2 | k]": false
+  },
+  "non-vacuity": true,
+  "smallest certified -U_s(x)/x^4 over the other words: value (display), word, x": [
+   0.1666666666666667,
+   "ABABABABABAC",
+   "1/20"
+  ],
+  "two-letter repetitions among them": 6,
+  "undecided cases": 0,
+  "violations": [],
+  "words": 1365
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found as a proved statement; numerical analogue for Lennard-Jones (n, m) potentials in arXiv:2611.07197 (title and abstract only). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'fcc hcp stacking sequences Gaussian potential energy theta function minimizer among all stackings' -> Betermin-Petrache, arXiv:1607.08716 (read through alphaXiv, pages 1-3, 13, 17, 19): Theorem 1.1 proves that the period-|H| stackings minimise the theta function among all periodic stackings when alpha >= 1/(2 pi t^2) (t the layer distance), and for all alpha only among stackings of period at most |H|; theta_FCC < theta_HCP for all alpha; 'Barlow packings stacking sequences theta function energy fcc minimizer hcp maximizer among close-packed stackings' -> arXiv:1607.08716 again; a 2026 preprint (arXiv:2611.07197) reports NUMERICALLY, for Lennard-Jones (n, m) potentials, that the cohesive energies of all Barlow packings lie between those of hcp and fcc; no proof for all Gaussian parameters found. Absence of a hit is not novelty.",
+ "lean_plan": "With H103, days.",
+ "scripts": [
+  "experiments/h104.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated optimisation; lattices"
+}

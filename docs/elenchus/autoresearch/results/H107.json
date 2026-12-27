@@ -1,0 +1,125 @@
+{
+ "id": "H107",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True for 1 <= n <= 10^7 (exact integers): six elements of T_1 = {(a^2 + b^2)^2} always suffice; exactly seven numbers need six (15, 39, 60, 63, 78, 159, 240), none above 240; 693 need five, the largest being 9961472, so five-term numbers go on to the end of the range.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "10^7 exact cases, two controls false, hand values reproduced, second method for n <= 20000",
+  "N": "not a corollary of Lagrange or of the fourth-power results of H18 and H76 (the set is larger than the fourth powers and smaller than the squares)",
+  "V": "not found in the searched sources (two queries; OEIS has the sets, not the least number of terms)",
+  "F": "finite check; a statement for all n would need the circle method or a descent that was not found"
+ },
+ "statement": "Every integer 1 <= n <= 10^7 is a sum of at most six elements of T_1 = {(a^2 + b^2)^2 : (a, b) in Z^2, not (0, 0)}, and no n with 10^5 < n <= 10^7 needs six.",
+ "frozen_statement_sha256": "f8e9de11dd1fbf2791c6adb46cb24423ba80ab32e12d39c586a92514eb257f1c",
+ "frozen_file_sha256": "06a9cf29abe4fd164513b899391129b40ebd3899bd1a2e79d1871d9b1674ccbb",
+ "what_is_and_is_not_shown": "Shown: the table to 10^7. Not shown: that six suffice for all n, nor that only seven numbers need six.",
+ "evidence": "see run_detail",
+ "controls": "2 of 2 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 10000000,
+  "controls_failed": 2,
+  "controls_total": 2,
+  "id": "H107",
+  "ok": true,
+  "range": "1 <= n <= 10^7",
+  "seconds": 14.3
+ },
+ "run_detail": {
+  "controls (True = perturbed statement still holds)": {
+   "K1 five always suffice": false,
+   "K2 six suffice for the set without the element 1 (n <= 10^5)": false
+  },
+  "count by number of terms": {
+   "1": 942,
+   "2": 327458,
+   "3": 7151578,
+   "4": 2519322,
+   "5": 693,
+   "6": 7
+  },
+  "elements of the set": 942,
+  "hand values g(15), g(60), g(63), g(11), g(14), g(23), g(47), g(79) reproduced": true,
+  "maximum of g": 6,
+  "n in (10^5, 10^7] needing six": 0,
+  "n needing 5: how many, first 40, largest": [
+   693,
+   [
+    11,
+    14,
+    23,
+    35,
+    38,
+    44,
+    47,
+    53,
+    56,
+    59,
+    62,
+    71,
+    74,
+    77,
+    92,
+    95,
+    119,
+    134,
+    137,
+    140,
+    143,
+    152,
+    155,
+    158,
+    176,
+    215,
+    218,
+    221,
+    224,
+    236,
+    239,
+    248,
+    284,
+    296,
+    299,
+    302,
+    303,
+    308,
+    311,
+    312
+   ],
+   9961472
+  ],
+  "n needing 6: how many, first 40, largest": [
+   7,
+   [
+    15,
+    39,
+    60,
+    63,
+    78,
+    159,
+    240
+   ],
+   240
+  ],
+  "second method equal for n <= 20000": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'every integer is a sum of squares of sums of two squares Waring problem restricted variables' -> general background only (Lagrange, two squares); nothing on this set; 'OEIS numbers that are squares of sums of two squares ... every number sum of at most k' -> OEIS A001481, A009003 and neighbours; no entry on the least number of terms. Absence of a hit is not novelty.",
+ "lean_plan": "None planned; the seven exceptions could be checked by decide.",
+ "scripts": [
+  "experiments/h107.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "lattices"
+}

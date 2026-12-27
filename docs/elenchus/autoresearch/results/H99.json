@@ -1,0 +1,83 @@
+{
+ "id": "H99",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "True (exact arithmetic in Z[x]/Phi_m) for the 20 values m = 5, 10, ..., 100: P_(m-2) = 0, Q_(m-1) = 0, P_(m-1) Q_(m-2) = -1 and N^2 - 3N + 1 = 0. Consequence: at a primitive m-th root of unity with 5 | m, P_(n+m) = P_(m-1) P_n and Q_(n+m) = Q_(m-2) Q_n with |P_(m-1)| = golden ratio or its inverse, so the convergents go to infinity or to 0 except on one residue class of n: divergence with exactly two limit states. Known: the divergence is Schur's theorem (1917); the paper's 'finitely many limit classes' is, at these points, the number two.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "20 values of m, four relations each, three controls false",
+  "N": "classical (Schur's polynomials at roots of unity)",
+  "V": "known (Schur 1917; Bowman-McLaughlin 2004 for general convergence)",
+  "F": "feasible in Lean in days for each m; the general m needs Schur's lemma"
+ },
+ "statement": "Let P_n = P_(n-1) + q^n P_(n-2), Q_n = Q_(n-1) + q^n Q_(n-2), P_(-1) = P_0 = Q_0 = 1, Q_(-1) = 0 (convergents of 1 + q/(1 + q^2/(1 + ...)));\nfor every m <= 100 divisible by 5, in Z[x]/Phi_m(x): P_(m-2) = 0, Q_(m-1) = 0, P_(m-1) Q_(m-2) = -1, and N = P_(m-1)(x) P_(m-1)(x^(-1)) satisfies\nN^2 - 3N + 1 = 0.",
+ "frozen_statement_sha256": "08b49c8bf781c2fe324629162d37d9a3baffcb8c2de6118e4684ebaa25c0032e",
+ "frozen_file_sha256": "0b11009b43315a7bca6675f213d62cfa73d0b87ff77e6bf93615bed44bbfce52",
+ "what_is_and_is_not_shown": "Shown: the four relations for m <= 100. Not shown: all m divisible by 5 (that is Schur's theorem, not re-proved); that these exact relations are written in this form in Schur's paper (not read).",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "One, in a control only: the positive control compared P_4 for m = 5 with [1, 1, 0, 0, 1] before reduction modulo Phi_5 (the representative modulo x^5 - 1 is 2 + 2x + x^2 + x^3 + 2x^4); launch 1 printed ok = true and exited 1 on that control. The control now reduces first. The statement and its test were not changed.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 80,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H99",
+  "ok": true,
+  "range": "m = 5, 10, ..., 100",
+  "seconds": 0.2
+ },
+ "run_detail": {
+  "K1 per m": {
+   "7": false,
+   "12": false,
+   "16": false
+  },
+  "controls (True = perturbed statement still holds)": {
+   "K1 P_(m-2) = 0 for m = 7, 12, 16": false,
+   "K2 P_(m-1) = 0 for the 20 values of m": false,
+   "K3 N^2 - 3N - 1 = 0 for the 20 values of m": false
+  },
+  "failures (m, relation)": [],
+  "m tested": [
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95,
+   100
+  ],
+  "m with P_(m-1) = 0": [],
+  "positive control (P_4 = 2 + 2x + x^2 + x^3 + 2x^4 = 1 + x + x^4 modulo Phi_5; Phi_5, Phi_12)": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known: I. Schur 1917 (divergence when 5 | m); D. Bowman and J. McLaughlin, Trans. AMS 356 (2004). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Rogers-Ramanujan continued fraction divergence roots of unity order divisible by 5 Schur Bowman McLaughlin' -> Schur 1917: K(x) diverges at primitive m-th roots of unity with 5 | m and converges otherwise; Bowman-McLaughlin (Trans. AMS 2004, arXiv:math/0107043): convergence in the general sense at all roots of unity; Ciolan-Neiss 2015. Absence of a hit is not novelty.",
+ "lean_plan": "Small m by decide in a cyclotomic ring; days.",
+ "scripts": [
+  "experiments/h99.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "dual scale"
+}

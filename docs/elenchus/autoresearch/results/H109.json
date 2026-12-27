@@ -1,0 +1,87 @@
+{
+ "id": "H109",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True for 1 <= n <= 10^7 (exact integers): eight elements of T_7 = {(a^2 + ab + 2b^2)^2} always suffice and 47 is the only number that needs eight; four numbers need seven (31, 43, 46, 79) and 23 need six.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "10^7 exact cases, two controls false, hand values reproduced, second method for n <= 20000",
+  "N": "not a corollary of a known result that I can name; the exceptions are small because the set has few small elements (1, 4, 16, 49, 64, 81)",
+  "V": "not found in the searched sources",
+  "F": "finite check"
+ },
+ "statement": "Every integer 1 <= n <= 10^7 is a sum of at most eight elements of T_7 = {(a^2 + ab + 2 b^2)^2 : (a, b) not (0, 0)}, and n = 47 is the only one that needs eight.",
+ "frozen_statement_sha256": "3556a3abbe036f60875207654eda08099e3a3972e6d266ad3b6f459582ae919d",
+ "frozen_file_sha256": "1daa1207b519876631d9ca4b01c7343407ce725ab100ad63be405c2d7b4e47fb",
+ "what_is_and_is_not_shown": "Shown: the table to 10^7. Not shown: anything for larger n.",
+ "evidence": "see run_detail",
+ "controls": "2 of 2 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 10000000,
+  "controls_failed": 2,
+  "controls_total": 2,
+  "id": "H109",
+  "ok": true,
+  "range": "1 <= n <= 10^7",
+  "seconds": 18.0
+ },
+ "run_detail": {
+  "controls (True = perturbed statement still holds)": {
+   "K1 seven always suffice": false,
+   "K2 47 is a sum of seven": false
+  },
+  "count by number of terms": {
+   "1": 892,
+   "2": 288151,
+   "3": 6860598,
+   "4": 2848609,
+   "5": 1722,
+   "6": 23,
+   "7": 4,
+   "8": 1
+  },
+  "elements of the set": 892,
+  "hand values g(31), g(47), g(79), g(95), g(111) reproduced": true,
+  "maximum of g": 8,
+  "n needing 7: how many, first 40, largest": [
+   4,
+   [
+    31,
+    43,
+    46,
+    79
+   ],
+   79
+  ],
+  "n needing 8: how many, first 40, largest": [
+   1,
+   [
+    47
+   ],
+   47
+  ],
+  "n needing eight": [
+   47
+  ],
+  "second method equal for n <= 20000": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'every integer is a sum of squares of sums of two squares Waring problem restricted variables' -> general background only (Lagrange, two squares); nothing on this set; 'OEIS numbers that are squares of sums of two squares ... every number sum of at most k' -> OEIS A001481, A009003 and neighbours; no entry on the least number of terms. Absence of a hit is not novelty.",
+ "lean_plan": "None planned.",
+ "scripts": [
+  "experiments/h109.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "lattices"
+}

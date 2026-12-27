@@ -1,0 +1,83 @@
+{
+ "id": "H91",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "The three readings of page 21 hold modulo q^601 (exact integers); the controls fail at q^2 or q^3. Known: they are Ramanujan's own entries on page 21 of the lost notebook, and the fifth-order identities of the lost notebook are proved in Andrews-Berndt, Part V. The run confirms the transcription in the ledger.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "3 x 601 coefficients, three controls false",
+  "N": "entries of the lost notebook",
+  "V": "known by its source",
+  "F": "q-series machinery absent from Mathlib"
+ },
+ "statement": "Modulo q^601, with psi(q) = sum_{n>=0} q^(n(n+1)/2): (i) sum_n q^(n(n+1)/2) (-q;q)_n = psi(q) sum_n q^(2n)/((-q;q^2)_n (q^4;q^4)_n);\n(ii) 1 + sum_n q^((n+1)(n+2)/2) (-q;q)_n = psi(q) sum_n q^(4n)/((-q;q^2)_n (q^4;q^4)_n);\n(iii) sum_n q^((n+1)(n+2)/2) (-q;q)_n = psi(q) sum_n q^(2n+1)/((-q;q^2)_(n+1) (q^4;q^4)_n) (all sums over n >= 0).",
+ "frozen_statement_sha256": "142adc8ee5655f7458ea1fedbbda7f30c0054b7decd86e63bd858b6c00755302",
+ "frozen_file_sha256": "5986efd22db941559b5192dac51d6e119b9b4458f4b9018d28abdec9a3b40576",
+ "what_is_and_is_not_shown": "Shown: the ledger readings p021-05, -06, -07 are mutually consistent and true through q^600. Not shown: a proof.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 1803,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H91",
+  "ok": true,
+  "range": "exponents 0..600, three identities",
+  "seconds": 0.4
+ },
+ "run_detail": {
+  "controls (True = perturbed statement still holds)": {
+   "K1 exponents 2n and 4n exchanged": false,
+   "K2 (q;q^2)_n in (i)": false,
+   "K3 (-q;q^2)_n in (iii)": false
+  },
+  "equal to the ledger entry p021-05": true,
+  "first 16 coefficients of psi_1/psi": [
+   1,
+   0,
+   1,
+   -1,
+   2,
+   -2,
+   4,
+   -5,
+   7,
+   -8,
+   12,
+   -15,
+   20,
+   -24,
+   32,
+   -40
+  ],
+  "first failing exponent (None = identity holds through q^600)": {
+   "(i)": null,
+   "(ii)": null,
+   "(iii)": null
+  },
+  "first failing exponents of the controls": {
+   "K1 exponents 2n and 4n exchanged": "(2, 2)",
+   "K2 (q;q^2)_n in (i)": "3",
+   "K3 (-q;q^2)_n in (iii)": "2"
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known: Ramanujan, lost notebook p. 21; Andrews-Berndt, Ramanujan's Lost Notebook Part V (Springer 2018), chapter on the elementary identities of the fifth-order functions (chapter title seen in the search; the page not read). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Watson mock theta functions (2) fifth order psi_0 psi_1 identities ... lost notebook page 21 Andrews Berndt Part V' -> Andrews-Berndt, Ramanujan's Lost Notebook Part V (Springer 2018), chapters 'Fifth Order Mock Theta Functions: Elementary Identities' and 'Proof of the Mock Theta Conjectures'; the page-21 identities were not visible in the snippets. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h91.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "lost notebook"
+}

@@ -1,0 +1,26 @@
+id	iter	change	metric	kept|discarded
+H89	1	first design, first launch; statement and prediction c'_0..c'_2 = 1, -2, 18 written before any value was computed	ok=True; 5 cases; controls false 5/5; 4.9 s; score 6 (E3 N1 V1 F1)	kept
+H90	1	first design, first launch	ok=True; 601 cases; controls false 3/3; 0.5 s; score 5 (E2 N1 V1 F1)	kept
+H91	1	first design, first launch	ok=True; 1803 cases; controls false 3/3; 0.4 s; score 3 (E2 N0 V0 F1)	discarded (known)
+H92	1	first design, first launch	ok=True; 2001 cases; controls false 3/3; 3.5 s; score 3 (E2 N0 V1 F0)	discarded (discard)
+H93	1	first design, first launch	ok=True; 60 cases; controls false 4/4; 0.8 s; score 4 (E2 N1 V1 F0)	discarded (discard)
+H94	1	first design, first launch	ok=True; 1999 cases; controls false 3/3; 3.4 s; score 5 (E2 N1 V1 F1)	kept
+H95	1	first design; cosine enclosures by Taylor polynomials on rationals with 50-digit grid	no JSON line; stopped by the agent (too slow, more than 5 minutes); not scored	discarded (script)
+H95	2	integer Taylor evaluation; statement unchanged	ok=True; 129.6 s with the pi bounds still unreduced; superseded by the next run	discarded (script)
+H95	3	iteration 3: pi bounds rounded outwards to 2^-200; statement unchanged	ok=True; 8974 cases; controls false 3/3; 123.9 s; score 4 (E2 N0 V0 F2)	discarded (discard)
+H96	1	first design, first launch; certified at the first checkpoint m = 500	ok=True; 1 cases; controls false 2/2; 13.2 s; score 5 (E3 N0 V0 F2)	discarded (known)
+H97	1	first design, first launch; period 3 predicted in writing before any coefficient was computed	ok=True; 2598 cases; controls false 2/2; 4.3 s; score 5 (E3 N1 V1 F0)	kept
+H98	1	first design, first launch	ok=False; 3 cases; controls false 3/3; 1.4 s; score 0 (E0 N0 V0 F0)	discarded (false)
+H99	1	first design	ok=True; 80 cases; controls false 3/3; exit 1: the positive control compared an unreduced representative; not scored	discarded (script)
+H99	2	iteration 2: positive control reduced modulo Phi_5; statement unchanged	ok=True; 80 cases; controls false 3/3; 0.2 s; score 4 (E2 N0 V0 F2)	discarded (known)
+H100	1	first design, first launch	ok=True; 167 cases; controls false 3/3; 12.5 s; score 3 (E2 N0 V0 F1)	discarded (known)
+H101	1	first design; tail of L by two consecutive partial sums	ok=True; controls false 3/3; exit 1: enclosure width 4e-6 above the 1e-6 of the non-vacuity check; not scored	discarded (script)
+H101	2	iteration 2: convexity bound for the tail of the L-series; statement unchanged	ok=True; 4 cases; controls false 3/3; 11.5 s; score 6 (E2 N1 V1 F2)	kept
+H102	1	first design, first launch (the floating stage had been run once in a scratch script, tier X, before the certificate was written)	ok=True; 1 cases; controls false 2/2; 21.6 s; score 6 (E3 N1 V1 F1)	kept
+H103	1	first design, first launch	ok=True; 25935 cases; controls false 3/3; 384.0 s; score 7 (E3 N1 V1 F2)	kept
+H104	1	first design, first launch	ok=True; 25935 cases; controls false 3/3; 411.3 s; score 7 (E3 N1 V1 F2)	kept
+H105	1	first design, first launch	ok=True; 2 cases; controls false 2/2; 95.9 s; score 5 (E2 N1 V1 F1)	kept
+H106	1	first design, first launch	ok=True; 6000 cases; controls false 3/3; 1.3 s; score 4 (E2 N0 V0 F2)	discarded (known)
+H107	1	first design, first launch	ok=True; 10000000 cases; controls false 2/2; 14.3 s; score 5 (E3 N1 V1 F0)	kept
+H108	1	first design, first launch	ok=False; 10000000 cases; controls false 2/2; 13.4 s; score 0 (E0 N0 V0 F0)	discarded (false)
+H109	1	first design, first launch	ok=True; 10000000 cases; controls false 2/2; 18.0 s; score 5 (E3 N1 V1 F0)	kept

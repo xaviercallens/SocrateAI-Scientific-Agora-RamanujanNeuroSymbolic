@@ -1,0 +1,86 @@
+{
+ "id": "H92",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "discard",
+ "status_note": "True for 0 <= n <= 2000 (exact integers), but for a reason that makes it uninformative: a(2000) has 57 digits and b(2000) has 53, so the two sequences grow at different rates and a(n) - b(n) is asymptotically a(n) itself (ratio 0.99997 at n = 2000).",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 1,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "2001 exact cases, three controls false, ledger coefficients reproduced",
+  "N": "the two series have different growth rates; the ordering is then automatic for large n",
+  "V": "not found (no specific search beyond the ledger's OEIS lookups)",
+  "F": "finite check"
+ },
+ "statement": "Let a(n) and b(n) be the coefficients of sum_{n>=0} q^n/((q;q)_n (q;q^2)_n) and of sum_{n>=0} q^n (-q;q^2)_n/(q;q)_(2n); then\na(n) = b(n) for 0 <= n <= 3 and 0 < a(n) - b(n) < a(n+1) - b(n+1) for 4 <= n <= 2000.",
+ "frozen_statement_sha256": "b270cd4b8ed0446b751679f9e09c7c84e5f0f443773ebdf1d3f648c03b59eaea",
+ "frozen_file_sha256": "b7f8e226eacefd480e711a73aca2bc3360d2a07fb7ac989fdd5ca92b6ba345b9",
+ "what_is_and_is_not_shown": "Shown: the inequalities for n <= 2000. Not shown: anything for larger n; no asymptotic formula was derived.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 2001,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H92",
+  "ok": true,
+  "range": "0 <= n <= 2000",
+  "seconds": 3.5
+ },
+ "run_detail": {
+  "controls (True = perturbed statement still holds)": {
+   "K1 a(n) - b(n) >= 1 for all 0 <= n <= 2000": false,
+   "K2 d(n+1) >= 2 d(n) for 4 <= n <= 2000": false,
+   "K3 reversed: 0 > d(n) > d(n+1)": false
+  },
+  "d(0..20)": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   2,
+   4,
+   8,
+   15,
+   25,
+   43,
+   70,
+   110,
+   171,
+   261,
+   390,
+   577,
+   840,
+   1209,
+   1723,
+   2431
+  ],
+  "d(2000)/a(2000) (display only)": 0.9999738874425579,
+  "digits of a(2000), b(2000), d(2000)": [
+   57,
+   53,
+   57
+  ],
+  "first n where K2 fails": 7,
+  "first n with the statement false": [],
+  "ledger coefficients reproduced (16 + 16)": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "No source for this comparison; the ledger's OEIS lookups of both sequences gave no match. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H88) and the frustrated-optimality lab notes (read-only greps): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h92.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "lost notebook"
+}

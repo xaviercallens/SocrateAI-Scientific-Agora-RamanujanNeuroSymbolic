@@ -1,0 +1,127 @@
+{
+ "id": "H89",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True on the certified computation at five points. R_j = 5009962.3, 5158048.5, 5235919.3, 5275877.5, 5296121.2 for j = 6..10, against c'_6 + c'_7 t_j = 4988312.7, ..., 5296030.3; the remaining gap is c'_8 t_j^2 to within the stated window. The constants c'_0, c'_1, c'_2 = 1, -2, 18 written by hand before the run are reproduced.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "five certified points, five controls false, the psi_1 data of H88 recovered by the same code; the generating function, the constant and the shift were derived and written before any value of psi_0 was computed",
+  "N": "a short derivation should exist (Mordell integral of the mock part q^2 g_3(q^2, q^10)); it was not written out",
+  "V": "not found in the searched sources; by the after-run note of H88 the content is probably classical (Watson 1937, Gordon-McIntosh 2003, Zwegers 2002, none read)",
+  "F": "general statement (an asymptotic expansion) needs Mordell integrals, absent from Mathlib"
+ },
+ "statement": "Let G_0(t) = sum_{n>=0} q^((n+1)(n+2)/2) (-q;q)_n at q = e^(-t), M_0(t) = (2/(5+sqrt5))^(1/2) (pi/t)^(1/2) exp(pi^2/(60 t) - t/60),\nintegers g'_k defined by g'_k + 2 sum_{j=1..k} C(2k,2j) 100^j g'_(k-j) = 81^k, and c'_k = sum_{j=0..k} (-1/60)^(k-j)/(k-j)! * g'_j/(60^j j!);\nthen for t_j = 1/(10*2^j), j = 6, 7, 8, 9, 10, the number R_j = (M_0(t_j) - G_0(t_j) - sum_{k=0..5} c'_k t_j^k)/t_j^6 satisfies\n|R_j - c'_6| <= 2 |c'_7| t_j and |R_j - c'_6 - c'_7 t_j| <= 2 |c'_8| t_j^2.",
+ "frozen_statement_sha256": "fdf965097994d947d7d10030541d5130d08158e7ebcb68654adcb63ff0f36024",
+ "frozen_file_sha256": "97d2b6c38bfd4726ef93071a5d76a895893431cc202969b8af5603cd92211e43",
+ "what_is_and_is_not_shown": "Shown: two finite inequalities at five points t = 1/640 ... 1/10240, by integer interval arithmetic. Not shown: that M_0 - G_0 has this asymptotic expansion; the Mordell-integral formula recalled from memory is only tested through these points and through the case r = 2/5 (H88). The range stops at j = 10 (H88 went to j = 13) to stay inside the time budget.",
+ "evidence": "see run_detail",
+ "controls": "5 of 5 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 5,
+  "controls_failed": 5,
+  "controls_total": 5,
+  "id": "H89",
+  "ok": true,
+  "range": "t = 1/(10 * 2^j), j = 6..10",
+  "seconds": 4.9
+ },
+ "run_detail": {
+  "R_j enclosures (display only)": {
+   "6": [
+    5009962.31244453,
+    5009962.31244453
+   ],
+   "7": [
+    5158048.518340914,
+    5158048.518340914
+   ],
+   "8": [
+    5235919.327343539,
+    5235919.327343539
+   ],
+   "9": [
+    5275877.491287254,
+    5275877.491287254
+   ],
+   "10": [
+    5296121.17279941,
+    5296121.17279941
+   ]
+  },
+  "bits": {
+   "6": 1024,
+   "7": 1024,
+   "8": 1536,
+   "9": 2048,
+   "10": 3328
+  },
+  "c'_0..c'_8": [
+   "1",
+   "-2",
+   "18",
+   "-820/3",
+   "5814",
+   "-2385364/15",
+   "26582724/5",
+   "-13234318408/63",
+   "335210347698/35"
+  ],
+  "c'_6 + c'_7 t_j (display only)": {
+   "6": 4988312.6966269845,
+   "7": 5152428.748313492,
+   "8": 5234486.774156746,
+   "9": 5275515.787078373,
+   "10": 5296030.293539187
+  },
+  "controls (True = perturbed statement still holds)": {
+   "K1 integrand cosh(3y) (9^k)": false,
+   "K2 integrand 1 (1^k)": false,
+   "K3 shift +11/60 in M_0 and c'": false,
+   "K4 constant 2/(5 - sqrt5)": false,
+   "K5 c'_6 * 1001/1000": false
+  },
+  "g'_0..g'_4": [
+   1,
+   -119,
+   129361,
+   -353851559,
+   1806970377121
+  ],
+  "hand values c'_0..2 = 1, -2, 18 and g'_1, g'_2 reproduced": true,
+  "non-vacuity": true,
+  "positive control psi_1 (H88) at j = 6": true,
+  "terms summed": {
+   "6": 917,
+   "7": 1775,
+   "8": 3549,
+   "9": 7098,
+   "10": 14196
+  },
+  "width of R_j (display only)": {
+   "6": 2.25260153553387e-104,
+   "7": 1.145622071756363e-189,
+   "8": 1.0937837008120067e-249,
+   "9": 2.758086807841229e-218,
+   "10": 4.142247772889429e-235
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Sister of H88; no explicit expansion of psi_0 found in the snippets. Probably known in substance. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'fifth order mock theta function psi_0 asymptotic expansion q to 1 Mordell integral Gordon McIntosh Watson 1937' -> background (Zwegers' thesis arXiv:0807.4834 in the hit list; Watson 1937 on bilateral series; arXiv:1311.3469 gives expansions for another function); no explicit expansion of psi_0 in the snippets; earlier rounds (REGISTER.md, H57 to H88) and the frustrated-optimality lab notes (read-only greps): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Arithmetic only, as H88Checks.lean: the recurrence of g'_k, the values c'_0..c'_8 and cosh(14y) + cosh(4y) = 2 cosh(9y) cosh(5y). A few hours.",
+ "scripts": [
+  "experiments/h89.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "lost notebook; open item O1"
+}

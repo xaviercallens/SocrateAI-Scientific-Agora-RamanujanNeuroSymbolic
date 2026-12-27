@@ -1,0 +1,91 @@
+{
+ "id": "H102",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True and certified: F has exactly one zero in the disk of radius 1/100 centred at 3.387733 + 208.479977 i (Rouche count 1 on a Taylor model with rational interval coefficients, margin 0.112; same count with other Euler-Maclaurin parameters and degree). The disk lies in the box Re s > 3.36, 200 < Im s < 216. The floating scan (tier X) had found one candidate in the box, 3.38773263 + 208.47997696 i; the prediction written before any computation was a real part between 3.36 and 3.40 near t = 208.5. With H83 (zero of real part 3.3149 at height 8.95) and H101: the supremum of the real parts of the zeros of F lies in [3.3877, 3.48).",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "certified zero count, two controls false with large margins (disk half a unit lower: 0 zeros; changed Euler factor: 0 zeros), positive control on H83's disk, second count with other parameters, location predicted in writing before the scan",
+  "N": "the height was predicted from simultaneous approximation of t log 2, t log 3, t log 5 (a Bohr-torus heuristic); the existence of the zero does not follow from a short argument",
+  "V": "not found for this function in the searched sources; the method is known (zeros of sums of Euler products to the right of the critical strip, Bombieri-Ghosh and followers, not read)",
+  "F": "a certified zero needs interval analysis of zeta and L in the complex plane, absent from Mathlib"
+ },
+ "statement": "F (as in H101) has a zero rho with Re rho > 3.36 and 200 < Im rho < 216.",
+ "frozen_statement_sha256": "82a472b53e9503087347cfcfaa0ae16994368082ceb72adbde6a0fc3ac9f2526",
+ "frozen_file_sha256": "934e4cbfde84937911f941ba0e9399edde69e05f2d73d69cc4b94e6087003b80",
+ "what_is_and_is_not_shown": "Shown: one zero in one disk, by a certificate written and run by the same agent. Not shown: that no zero has a larger real part (the scan is floating point and covers only 200 <= t <= 216 on a grid); the supremum is only bracketed.",
+ "evidence": "see run_detail",
+ "controls": "2 of 2 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "The grid of the floating stage is coarser (0.02 by 0.04) than a first draft of the script (0.01 by 0.02), changed before the first launch to keep stage 1 short. The falsification plan allowed radii down to 1/2000; the first radius 1/100 decided.",
+ "run": {
+  "cases": 1,
+  "controls_failed": 2,
+  "controls_total": 2,
+  "id": "H102",
+  "ok": true,
+  "range": "box Re s > 3.36, 200 < Im s < 216",
+  "seconds": 21.6
+ },
+ "run_detail": {
+  "certificate": {
+   "centre": [
+    "3387733/1000000",
+    "208479977/1000000"
+   ],
+   "count 1": 1,
+   "count 2 (other parameters)": 1,
+   "margin 1": 0.11172164784488169,
+   "margin 2": 0.11172164784488176,
+   "radius": "1/100"
+  },
+  "controls (True = perturbed statement still holds)": {
+   "K1 one zero in the disk centred 1/2 lower": false,
+   "K2 one zero for F with 2^(2-s)": false
+  },
+  "controls (count and margin)": {
+   "K1 count, margin": [
+    0,
+    5.674735573470521
+   ],
+   "K2 count, margin": [
+    0,
+    0.9785136255849263
+   ]
+  },
+  "inconclusive": false,
+  "positive control: one zero in the disk of H83 with this code": true,
+  "predicted before the run": "one zero with real part between 3.36 and 3.40 near t = 208.5",
+  "radii tried: count, margin, disk inside the box": {
+   "1/100": [
+    1,
+    0.11172164784488169,
+    true
+   ]
+  },
+  "stage 1 (floats, tier X): zeros found in the box, by decreasing real part": [
+   [
+    3.3877326333134543,
+    208.47997696182222
+   ]
+  ],
+  "stage 1 check at H83's zero: |F/B + 1| < 1e-3": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found. Prior art not read: Bombieri-Ghosh 2011; zeros of Epstein and lattice sums off the line (Travenec-Samaj, McPhedran et al.). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'zeros alternating lattice sum six dimensions real part greater than abscissa sum of two Euler products' -> background on lattice sums (Borwein et al., MathWorld); nothing on zeros of the charged six-dimensional sum; earlier rounds (REGISTER.md, H57 to H88) and the frustrated-optimality lab notes (read-only greps): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Not planned (machinery absent).",
+ "scripts": [
+  "experiments/h102.py",
+  "experiments/round5_lib.py",
+  "experiments/round7_lib.py"
+ ],
+ "source_of_the_round": "frustrated optimisation"
+}

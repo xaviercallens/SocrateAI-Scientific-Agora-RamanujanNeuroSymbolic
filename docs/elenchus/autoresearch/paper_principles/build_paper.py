@@ -37,6 +37,8 @@ sys.path.insert(0, str(AR / "paper_round5"))
 sys.path.insert(0, str(AR / "register"))
 import lean_statements as ls  # noqa: E402  (round 5: the function that copies a declaration)
 import make_register as reg  # noqa: E402
+sys.path.insert(0, str(HERE))
+import round9_facts as r9  # noqa: E402  (round 9: macros and table of round9.tex, read from the result files)
 
 REPO: Path = ls.REPO
 sys.path.insert(0, str(REPO / "dualscale" / "ci"))
@@ -127,6 +129,16 @@ def bib_entry(bib: str, key: str) -> str:
     entry = re.sub(r"^(\s*title\s*=\s*)\{(.*)\}(,?)\s*$", r"\1{{\2}}\3", m.group(0), count=1, flags=re.M)
     return re.sub(r"^(\s*note\s*=\s*\{)(.*)(\},?\s*)$",
                   lambda g: g.group(1) + re.sub(r"(?<!\\)_", r"\\_", g.group(2)) + g.group(3), entry, flags=re.M)
+
+
+def paper_source() -> str:
+    """main.tex with the section of round 9 in the place where main.tex reads it, so that the checks made on the
+    source (names set in code font, citations, a proof after every statement, markers) cover both files."""
+    main = (HERE / "main.tex").read_text(encoding="utf-8")
+    line = "\\input{generated/round9.tex}"
+    if main.count(line) != 1:
+        raise SystemExit(f"main.tex must read the section of round 9 once: {line}")
+    return main.replace(line, (HERE / "round9.tex").read_text(encoding="utf-8"))
 
 
 def macro(name: str, rows: list[str]) -> str:
@@ -346,6 +358,8 @@ def generate() -> dict[str, object]:
 
     # --- the loop -----------------------------------------------------------------------------------------
     rows = reg.load()
+    nine_facts, nine_rows = r9.generate(tex, {r["id"]: r["title"] for r in rows})
+    (GEN / "round9.tex").write_text((HERE / "round9.tex").read_text(encoding="utf-8"), encoding="utf-8")
     counts = Counter(r["status"] for r in rows)
     dates = round_dates(rows)
     rounds = sorted({r["round"] for r in rows}, key=lambda x: int(x))
@@ -517,16 +531,18 @@ def generate() -> dict[str, object]:
         else "",
         "CISentence": ci_sentence, "VSentence": v_sentence,
     }
-    raw = {"CatalanCoeffs", "CISentence", "VSentence", "TreeState"}
+    raw = {"CatalanCoeffs", "CISentence", "VSentence", "TreeState"} | set(nine_facts)
+    facts.update(nine_facts)
     (GEN / "facts.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v if k in raw else tex(v)}}}\n"
                                            for k, v in facts.items()), encoding="utf-8")
     tables = (macro("RoundRows", rrows) + macro("LeanCIRows", lrows) + macro("NiemeierRows", nrows)
               + macro("CertifiedRows", crow) + macro("ProgramRows", prow) + macro("VRows", vrows)
-              + macro("VNotCovered", [f"\\item {x}" for x in v_not] or ["\\item the whole text"]))
+              + macro("VNotCovered", [f"\\item {x}" for x in v_not] or ["\\item the whole text"])
+              + macro("RoundNineRows", nine_rows))
     (GEN / "tables.tex").write_text(tables, encoding="utf-8")
 
     # --- names in main.tex ---------------------------------------------------------------------------------
-    source = (HERE / "main.tex").read_text(encoding="utf-8")
+    source = paper_source()
     missing = []
     for raw_name in sorted(set(re.findall(r"\\lean\{([^}]*)\}", source))):
         name = raw_name.replace("\\_", "_")
@@ -560,7 +576,7 @@ def check_source(text: str | None = None) -> list[str]:
     """The proof-completeness rule: every theorem, proposition, lemma or corollary is followed by its own proof
     environment, before the next statement; a proof that follows no statement is an error too. LaTeX comments are
     removed first, so a commented-out proof does not count."""
-    source = (HERE / "main.tex").read_text(encoding="utf-8") if text is None else text
+    source = paper_source() if text is None else text
     errors: list[str] = []
     body = re.sub(r"(?<!\\)%.*", "", source)
     n_stmt = n_proof = 0

@@ -3,7 +3,7 @@
  "round": 9,
  "date": "2026-12-27",
  "status": "keep",
- "status_note": "The two inequalities are certified (rational intervals): M(3.48) = 3.9112 < 4 < M(3.46) = 4.1248 (also M(3.44) = 4.3648, M(3.50) = 3.7201). With the majorant argument of the hypothesis file, F has no zero with Re s >= 3.48; and the method cannot give better than the root of M = 4, between 3.46 and 3.48. H102 shows a zero at real part 3.3877, so the supremum of the real parts of the zeros lies in [3.3877, 3.48).",
+ "status_note": "The two inequalities are certified (rational intervals): M(3.48) = 3.9112 < 4 < M(3.46) = 4.1248 (also M(3.44) = 4.3648, M(3.50) = 3.7201). With the majorant argument of the hypothesis file, F has no zero with Re s >= 3.48; and the method cannot give better than the root of M = 4, between 3.46 and 3.48. H102 shows a zero of real part greater than 3.3777 (a disk of radius 1/100 centred at real part 3.3877), so the supremum of the real parts of the zeros lies in (3.3777, 3.48).",
  "score": 6,
  "score_breakdown": {
   "E": 2,
@@ -78,5 +78,6 @@
   "experiments/round5_lib.py",
   "experiments/round6_lib.py"
  ],
- "source_of_the_round": "frustrated optimisation"
+ "source_of_the_round": "frustrated optimisation",
+ "wording_correction": "Correction of wording, 2026-12-27, after the commit of the round: the certificate gives a zero in a disk of radius 1/100 centred at real part 3.387733, so what is certified is a real part greater than 3.377733; the earlier text gave 3.3877, the floating-point value (tier X), as the lower end of the bracket. No statement, run or status is changed."
 }

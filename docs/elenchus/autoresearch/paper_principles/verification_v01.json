@@ -1,0 +1,82 @@
+{
+  "model": "Gemini Carbon (High)",
+  "commit": "f07b163d29e8ccc1df0b13db6831464a139a55a2",
+  "date": "2026-12-27",
+  "text_state": "two versions of this text copied from the producer's working tree, with the SHA-256 of each file recorded (a first run was stopped from outside before its end; a second run read the text after the corrections of the first),",
+  "verdict": "PASS WITH NOTES",
+  "findings": [
+    {
+      "level": "run 1",
+      "finding": "Abstract: the law was said to force every even coefficient over any commutative ring. Over `Z/4Z`, `D = 1 + 2u^2` satisfies the law with every odd coefficient 0 and `d_2 = 2`.",
+      "action": "Confirmed by an exact computation; the abstract now says “when 2 is not a zero divisor”. The second run read the correction and found it right."
+    },
+    {
+      "level": "run 1",
+      "finding": "Proposition on the even coefficients: part (a) needs n ≥ 1, and parts (b) and (c) need m ≥ 1 (at m = 0, part (c) fails).",
+      "action": "Confirmed (`d_0 = 1`); the bounds were added. The second run found the correction right."
+    },
+    {
+      "level": "run 1",
+      "finding": "Proposition on linearisation: its second sentence divides by 2 without assuming 2 invertible, and the text gave `involution_linearised` more than it proves (the first sentence only).",
+      "action": "Confirmed (over `Z/2Z`, `u/(1+u)` is an involution that no change of variable turns into `-u`); 2 is now assumed invertible, and the second sentence is marked as a written proof only. The second run found the correction right."
+    },
+    {
+      "level": "NIT",
+      "finding": "Proof of the proposition on descent: it cites `scar_137` for the eight-square half only, while the statement also says that 137 is a sum of nine.",
+      "action": "Confirmed (`scar_137` proves both halves); the proof now gives `9^2 + 7^2 + 7*1^2` and says that the kernel checks both."
+    },
+    {
+      "level": "NIT",
+      "finding": "The sentence on the state of the tree names commit `bd053c9`, while the reading names `f07b163`.",
+      "action": "Confirmed: the text is built from `bd053c9`, whose tree is that of `f07b163` (empty `git diff`). The sentence on the reading now says so, from a `git diff` that the builder runs."
+    },
+    {
+      "level": "ERROR",
+      "finding": "The sentence on H84 and H85 said that the Poisson formula for the hexagonal lattice is stated as a `Prop` in `IntuitionOpen.lean`. That file states the two inequalities; it names the formula only in a comment.",
+      "action": "Confirmed by reading the file; the sentence now says that the certificate takes the formula as known, that the formula is not stated in Lean, and that the two inequalities are the `Prop` definitions."
+    },
+    {
+      "level": "NIT",
+      "finding": "The statement on Genocchi numbers, in the text and in row O3, lacks n ≥ 2; the check covers 2 ≤ n ≤ 9.",
+      "action": "Confirmed from the output of the tower (no such coefficient in degree 2) and its programme notes; both places now say n ≥ 2 and 2 ≤ n ≤ 9."
+    },
+    {
+      "level": "NIT",
+      "finding": "H88: the text said that the values `c_0`, ..., `c_8` are in Lean. The kernel checks them from the binomial recurrence; the link between that recurrence and the generating function is not formalised (header of `H88Checks.lean`).",
+      "action": "Confirmed by reading the header; the sentence now says what the kernel checks and that the link is a written argument."
+    },
+    {
+      "level": "NIT",
+      "finding": "Rule E1 counted the `Prop` definitions of `IntuitionOpen.lean` among the analytic inputs that enter as hypotheses, while nothing assumes them.",
+      "action": "Confirmed (`git grep`: no other Lean file names them); the sentence now separates the hypotheses of theorems from these open statements."
+    },
+    {
+      "level": "GAP",
+      "finding": "`statement_is_negation` in `build_paper.py` accepted a `≠` in a hypothesis, as in `n ≠ 137 → True`.",
+      "action": "Confirmed on the copy that was read; the check now reads the conclusion only (`¬ ∀`, `¬ ∃`, or after the last arrow `False`, `¬ ...` or `... ≠ ...` without `∧`, `∨`, `↔`). Controls in `test_build_paper.py`."
+    },
+    {
+      "level": "GAP",
+      "finding": "`ledger()` used a loose pattern: an entry with a primed name carrying `sorryAx`, or a malformed line, was skipped without a word.",
+      "action": "Confirmed with the verifier's altered ledger; ledgers are now read with the grammar of `check_axioms.py` (every line accounted for), and a stray line stops the build. Controls in `test_build_paper.py`."
+    },
+    {
+      "level": "GAP",
+      "finding": "`DECL` and `declared()` did not remove Lean comments, so a theorem inside a comment counted as declared.",
+      "action": "Confirmed; comments, nested block comments included, are now removed first. The builder also runs the scan of rule E1 (no `sorry`, `admit`, `native_decide` or `axiom` declaration once comments and strings are removed). Controls in `test_build_paper.py`."
+    },
+    {
+      "level": "GAP",
+      "finding": "`check_source()` counted proofs without removing `%` comments and only compared totals: a commented-out proof passed.",
+      "action": "Confirmed with the verifier's altered copy of `main.tex`; comments are now removed, and each statement must be followed by its own proof. Controls in `test_build_paper.py`."
+    }
+  ],
+  "not_covered": [
+    "The Lean package `lean-niemeier` was read, not compiled.",
+    "The modules that `Principles.lean` imports were loaded from their compiled files, not rebuilt, and `leanchecker --fresh` was not run.",
+    "The Rust sieve and the Python interval scripts were not run; their outputs were read.",
+    "The PDF was not read and XeLaTeX was not run; the bibliography was checked from the model's own knowledge, without network.",
+    "Everything changed after the second run: the corrections of the text and of the builder that this table lists, except the three of the first run; the scan of rule E1 in the builder; `test_build_paper.py`; the README of the folder."
+  ],
+  "reread_after_corrections": false
+}

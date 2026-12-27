@@ -364,8 +364,7 @@ the test; it proves nothing about the mutants not written.
 
 | Id | Statement | Kind of work |
 |---|---|---|
-| O1 | The correction term of P1 equals the Mordell integral of Watson (1937) or Gordon and McIntosh (2003) | read two sources; then a certified run on fresh points (P1) |
-| O3 | The Genocchi statement in Lean | Lean (P2b) |
+| O1 (revised) | The relation without integral that remains once the correction term of P1 is identified with the integral term of the Gordon–McIntosh law: q^(11/60)[ψ₁(q) − q³M(q⁴, q¹⁰)] in terms of φ₀, φ₁ and McIntosh's N at the dual base (see below) | a proof, or a source; read Gordon–McIntosh 2003 and Watson 1937 |
 | O4 | An explicit M₇ for the seven-squares hypothesis | analytic number theory; open here (P3a) |
 | O6b | A spherical design in Lean: the definition, and the two steps of section 4 that are written and not formalised, so that "the roots of A₂ᵏ are a 3-design and, for k ≥ 2, not a 4-design" is one Lean statement | Lean; no source file of the Mathlib revision used here contains the words "spherical design" |
 | O7 | Uniqueness of the real zero (H81) and its absence for h ≤ 3 (H78) | Lean, needs monotonicity bounds |
@@ -386,6 +385,16 @@ proposed Lean code for the same four statements. That code did not compile as gi
 | O5 | The descent of section 4 (b) for every odd c | `OddDescent.descent_odd_c`, with the definition `IsSumOfNormSq` of `Principles.lean` | nothing |
 | O6 | The roots of A₂ᵏ, k ≥ 2, are not a 4-design | `A2Design.moment_four`, `not_four_design`, `moment_four_not_radial`: the fourth moment is 9 Σᵢ \|xᵢ\|⁴ and, for k ≥ 2, it is not a function of \|x\| | the definition of a spherical design is not in Lean: O6b |
 | O10 | The Catalan involution in Lean: C = 1 + tC² from the recursion of the Catalan numbers; v = −uC(u³) solves u + v + u²v² = 0; w = φ(φ(u)) and u both solve the relation with φ(u), and their difference times the unit 1 + φ(u)²(w + u) is zero, so w = u; then d₃ = −1, and `coeff_tower` kills the mutant | `CatalanInvolution.cat_eq`, `catalan_relation`, `catalan_involution`, `catalan_law`, `catalan_coeffs`, `d6_mutant` | nothing. The involution is proved from the uniqueness of the solution of a symmetric relation (`SymmetricInvolution.SymEq.involution`), not by the argument of the first version |
+
+## Settled or narrowed by version 1 of the research journal (2026-12-27)
+
+| Id | What is done | Where | What is left |
+|---|---|---|---|
+| O3 | For n ≥ 2 the coefficient of x₀^(2n−3) x₁ in Eₙ (of d₁^(2n−3) d₃ in d₂ₙ) is the Genocchi number G₂ₙ₋₂ = 2(1 − 2^(2n−2)) B₂ₙ₋₂; the generating function 2t/(eᵗ + 1) is proved | `GenocchiCoefficient.genocchi_coeff`, `genocchiSeries_mul`; index `PrinciplesOpenItems.principle3_O3` | a closed formula for the other coefficients of Eₙ |
+| O1 | The correction integral of P1 is the integral term of the Gordon–McIntosh law for M(q^r, q) at r = 2/5, α = 10t (law read in McIntosh 2012, Section 4; a written change of variables); both formulas hold in 100-digit interval arithmetic at five new points | [o1_mordell/](o1_mordell/) | the relation without integral (O1 revised, above) |
+
+The index `PrinciplesOpenItems.lean` restates O2, O3, O5, O6 and O10; its axioms and those of
+`GenocchiCoefficient.lean` are in a fourth ledger, `JOURNAL_V1_AXIOMS.txt` (`dualscale/ci/journal_v1_audit.py`).
 
 ## How to check
 

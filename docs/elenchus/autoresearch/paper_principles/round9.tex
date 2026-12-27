@@ -51,8 +51,8 @@ root of unity with $5 \mid m$, the classical statement is Schur's divergence the
 \cite{Schur1917,BowmanMcLaughlin2004} (\st{L}). H99 checks its exact form in $\Z[x]/\Phi_m$ for
 $m = 5, 10, \dots, 100$ (\NineSchurCases{} exact identities): with $P_n$, $Q_n$ the numerators and denominators of the
 convergents, $P_{m-2} = 0$, $Q_{m-1} = 0$, $P_{m-1}Q_{m-2} = -1$, and $N = P_{m-1}(x)P_{m-1}(x^{-1})$ satisfies
-$N^2 - 3N + 1 = 0$ (\st{B}). So the convergents are multiplied by a number of modulus the golden ratio or its
-inverse every $m$ steps: two limit states, $0$ and $\infty$.
+$N^2 - 3N + 1 = 0$ (\st{B}). Since $|P_{m-1}(\zeta)|^2 = N = (3 \pm \sqrt 5)/2$, every $m$ steps the convergents $P_n/Q_n$ are multiplied by
+$P_{m-1}/Q_{m-2} = -P_{m-1}^2$, a number of modulus the square of the golden ratio or its inverse: two limit states, $0$ and $\infty$.
 
 \emph{Ap\'ery numbers.} A certificate of the dual-scale folder, marked as failed and as a placeholder, lists the
 numbers $1, 5, 73, 1445, 33001, 819005$: they are Ap\'ery's $A(n) = \sum_k \binom nk^2\binom{n+k}k^2$. An exact
@@ -70,8 +70,10 @@ normalised coefficients are not multiplicative. This is the contrast behind Sect
 
 \emph{The tail for $\psi_0$.} H88 tested, for $\psi_1$, an asymptotic formula as $q = e^{-t} \to 1$ whose
 correction is a power series in $t$ with rational coefficients computed from an integrand
-$\cosh(3y)/(2\cosh(10y)-1)$; open statement O1 asks whether that correction is the Mordell integral of
-\cite{Watson1937,GordonMcIntosh2003}. H89 is the sister statement for $\psi_0$. Let
+$\cosh(3y)/(2\cosh(10y)-1)$; version~0.1 asked in O1 whether that correction is the Mordell integral of
+\cite{Watson1937,GordonMcIntosh2003}, and Section~\ref{sec:p1} now identifies it with the integral term of the
+law of Gordon and McIntosh as restated in \cite{McIntosh2012HK}, leaving a relation without integral open (O1 as
+revised). H89 is the sister statement for $\psi_0$. Let
 $G_0(t) = \sum_{n \ge 0} q^{(n+1)(n+2)/2}(-q;q)_n$,
 $M_0(t) = \bigl(2/(5+\sqrt5)\bigr)^{1/2}(\pi/t)^{1/2}\exp(\pi^2/(60t) - t/60)$, let the integers $g'_k$ be
 defined by $g'_k + 2\sum_{j=1}^k \binom{2k}{2j}100^j g'_{k-j} = 81^k$ (so that
@@ -81,7 +83,8 @@ interval arithmetic shows that $(M_0 - G_0 - \sum_{k \le 5} c'_k t^k)/t^6$ is $c
 $c'_6 + c'_7 t$ to within $2|c'_8|t^2$; five altered statements (another integrand, another shift, another
 constant, $c'_6$ changed by one part in a thousand) fail (\st{B} for these inequalities). That $M_0 - G_0$ has
 this expansion is a conjecture (\st{C}). The integrand was recalled from memory by the agent and tested only
-through these points and through the case of $\psi_1$; O1 stays open, now for both functions.
+through these points and through the case of $\psi_1$; for $\psi_0$ no identification with a Mordell integral
+has been attempted (N1).
 
 \emph{A companion of an entry of page~25.} The ledger reads on page~25 the identity
 $\sum_n q^n/((q;q)_n(q;q^2)_n) = \phi_0(-q)/\varphi(-q)$, where $\varphi(-q) = \sum_{n \in \Z} (-1)^n q^{n^2}$.
@@ -186,7 +189,8 @@ letters, and $x = j/20$, $1 \le j \le 19$ (\NineWordCases{} cases, exact rationa
 tail), the first sum of Proposition~\ref{prop:stacking} is positive for every word that is not cubic, its
 smallest value divided by $x^4$ being \NineCubicMin{} (word \textsf{\NineCubicWord}, $x = \NineCubicX$); the
 second is negative for every word that is not hexagonal, its smallest absolute value divided by $x^4$ being
-$\NineHexMin$ (word \textsf{\NineHexWord}, $x = \NineHexX$). Three altered statements fail in each case. The run
+$\NineHexMin$ to five decimals (word \textsf{\NineHexWord}, $x = \NineHexX$; for this word the quotient is
+$\frac16(1 + x^{12} + x^{32} + \dots)$, slightly more than its limit $1/6$ as $x \to 0$). Three altered statements fail in each case. The run
 is an independent check of the proposition on these cases; the proposition covers every period and every $x$.
 
 \emph{No universal order in between} (H105, \st{B}). For the stackings $ABCBCACAB$ and $ABAC$, the sums

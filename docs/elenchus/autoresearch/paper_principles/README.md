@@ -13,8 +13,9 @@ each, and the PDF prints them (Table 7). The corrections made after that reading
 | `test_build_paper.py` | controls of the checks of the builder that the cross-family reading found too weak: inputs that must be refused (a `≠` in a hypothesis of a "mutant", a ledger line that is not an entry, a theorem inside a comment, a commented-out proof) and the real files, which must pass. Exit code 1 if a control fails. |
 | `paper.json` | date and version printed on the first page |
 | `record_ci_run.py` | reads one run of the workflow `lean-autoresearch` with `gh` and writes `ci_run.json` |
-| `ci_run.json` | that run: id, commit, conclusion, duration, the steps, the `PASS` lines of the two axiom ledgers |
+| `ci_run.json` | that run: id, commit, conclusion, duration, the steps, the `PASS` lines of the four axiom ledgers |
 | `verification.json` | the cross-family reading: model, commit, verdict, findings and what was done with each (written by the producer after reading the verifier's report) |
+| `verification_v01.json` | the earlier cross-family reading, of version 0.1 (commit f07b163), and what was done with its 13 findings |
 | `generated/` | Lean statements copied verbatim, the tables, the facts, the bibliography entries. Written by the builder; not committed. |
 | `zenodo.json`, `zenodo_draft.py`, `zenodo_draft.json` | metadata of the deposit; the script that creates or refreshes a Zenodo **draft** with three files, the PDF, `main.tex` and a zip of the LaTeX sources (`main.tex` and `generated/`, which compile without the repository); it holds no call to the publish action; what the draft holds, as read back |
 
@@ -29,12 +30,12 @@ python3 docs/elenchus/autoresearch/paper_principles/test_build_paper.py
 ```
 
 The builder reads the Lean files of `dualscale/lean/DualScale/Elenchus/Autoresearch/` (the index
-`Principles.lean` above all) and of `dualscale/lean-niemeier/Niemeier/`, the two axiom ledgers of the workflow
+`Principles.lean` above all) and of `dualscale/lean-niemeier/Niemeier/`, the four axiom ledgers of the workflow
 `lean-autoresearch`, the ledger of `lean-niemeier`, the workflow file, the result files and logs of the loop
 (through `../register/make_register.py`), the outputs of `../programme/` and of `dualscale/rust/elenchus_checks`,
 `ci_run.json`, `verification.json` and the bibliography `dualscale/refs/bib/dualscale.bib`. It stops when:
 
-- the workflow builds other modules than the two audit files list, or an audit file, its ledger and the Lean source
+- the workflow builds other modules than the four audit files list, or an audit file, its ledger and the Lean source
   of a module disagree on the theorems and lemmas of that module;
 - a ledger has a line that is neither an entry, nor a comment, nor a known status line (the grammar of
   `dualscale/lean-niemeier/check_axioms.py`), or holds an axiom other than `propext`, `Classical.choice`,
@@ -45,7 +46,7 @@ The builder reads the Lean files of `dualscale/lean/DualScale/Elenchus/Autoresea
   Catalan involution differ from an independent computation;
 - a kept statement of Table 4 has a run that is not `ok`, a control that did not fail, or a status other than `keep`;
 - `ci_run.json` is not a successful run, its `PASS` lines do not match the ledgers, or one of the files it checked
-  (the ten modules, the ledgers, the audit files, the workflow) differs from that run's commit;
+  (the eighteen modules, the ledgers, the audit files, the workflow) differs from that run's commit;
 - a name that `main.tex` sets in code font is not declared in the Lean sources (comments removed), or a theorem the
   text calls a mutant or a control does not conclude with a negation;
 - a result file of round 9 has another status than the one `round9.tex` gives it, a control that did not fail, a

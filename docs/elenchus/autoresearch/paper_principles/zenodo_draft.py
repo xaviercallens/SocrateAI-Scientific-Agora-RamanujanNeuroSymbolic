@@ -54,6 +54,8 @@ RECORD = HERE / "paper.json"
 REPO = HERE.parents[3]
 SOURCES = [p for p in [HERE / "main.tex", HERE / "build_paper.py", RECORD, HERE / "ci_run.json",
                         HERE / "verification.json", HERE.parent / "register" / "make_register.py",
+                        HERE / "round9.tex",
+                        REPO / "dualscale/lean/DualScale/Elenchus/Autoresearch/PrinciplesOpenItems.lean",
                         REPO / "dualscale/lean/DualScale/Elenchus/Autoresearch/Principles.lean",
                         REPO / "dualscale/rust/elenchus_checks/OUTPUT.jsonl",
                         HERE.parent / "programme" / "catalan_involution_output.txt",
@@ -74,6 +76,10 @@ def main() -> None:
     parser.add_argument("--file-name", default="five_principles_research_journal_draft.pdf")
     parser.add_argument("--tex-name", default="five_principles_research_journal_draft.tex")
     parser.add_argument("--zip-name", default="five_principles_research_journal_latex_sources.zip")
+    parser.add_argument("--remove-others", action="store_true",
+                        help="delete from the draft the files that are not among the three sent (e.g. older names)")
+    parser.add_argument("--allow-final-version", action="store_true",
+                        help="with --working-tree: accept a paper_version without the word draft (a dry check)")
     args = parser.parse_args()
 
     # --- checks before anything is sent ---------------------------------------------------------------
@@ -94,7 +100,7 @@ def main() -> None:
     else:
         if dirty and "a working tree" not in facts:
             fail("the files are not committed and the PDF does not say so: run build_paper.py again")
-        if "draft" not in record["paper_version"]:
+        if "draft" not in record["paper_version"] and not args.allow_final_version:
             fail("--working-tree is for drafts only: paper_version does not contain the word draft")
         metadata["notes"] += (f" DRAFT BUILT FROM A WORKING TREE (commit {head[:7]}, {len(dirty)} path{'' if len(dirty) == 1 else 's'} not committed"
                               f"{'' if head == upstream else ', commit not pushed'}): NOT FOR PUBLICATION IN THIS STATE. "
@@ -125,13 +131,17 @@ def main() -> None:
         if len(found) != 1:
             fail(f"generated/facts.tex: no single value for {name}")
         return found[0]
-    words = "zero one two three four five six seven eight nine ten eleven twelve".split()
-    n_open = len(re.findall(r"^O\d+ &", (HERE / "main.tex").read_text(encoding="utf-8"), re.M))
+    words = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+             "seventeen eighteen nineteen twenty").split()
+    tex_text = (HERE / "main.tex").read_text(encoding="utf-8")
+    open_table = tex_text[:tex_text.index("\\label{tab:open}")]
+    open_table = open_table[open_table.rindex("\\begin{longtable}"):]
+    n_open = len(re.findall(r"^O\d+b? &", open_table, re.M))
     stated = [f"{fact('NHyp')} statements in {words[int(fact('NRounds'))]} rounds ({fact('NKeep')} kept, "
               f"{fact('NKnown')} found in the literature, {fact('NFalse')} refuted, {fact('NDiscard')} discarded)",
               f"one workflow builds {words[int(fact('NModulesCI'))]} modules",
               f"of their {fact('NLedgerCI')} theorems and lemmas",
-              f"{words[n_open].capitalize()} open statements close the text"]
+              f"{words[n_open]} remain open"]
     missing = [s for s in stated if s not in metadata["description"]]
     if missing:
         fail("zenodo.json: the description does not state " + "; ".join(repr(s) for s in missing))
@@ -184,6 +194,17 @@ def main() -> None:
             if again != 200 or wanted not in held_files(deposit):
                 fail(f"uploading {name} to draft {ident}: HTTP {status}: {str(sent)[:120]}")
             print(f"upload answered HTTP {status}, but draft {ident} holds {name} with the same MD5 and size")
+    if args.remove_others:
+        status, listing = call("GET", f"{API}/{ident}/files", token)
+        if status != 200 or not isinstance(listing, list):
+            fail(f"listing the files of draft {ident}: HTTP {status}")
+        for f in listing:
+            if f.get("filename") not in payload:
+                st, _ = call("DELETE", f"{API}/{ident}/files/{f['id']}", token)
+                if st not in (200, 204):
+                    fail(f"removing {f.get('filename')} from draft {ident}: HTTP {st}")
+                print(f"removed {f.get('filename')} from draft {ident}")
+        status, deposit = call("GET", f"{API}/{ident}", token)
     status, answer = call("PUT", f"{API}/{ident}", token,
                           json.dumps({"metadata": metadata}).encode("utf-8"), "application/json")
     if status != 200:
@@ -224,7 +245,7 @@ def main() -> None:
         "written": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "checks": checks,
         "note": "A draft. The reserved DOI does not resolve until the deposit is published. The PDF says "
-                "'draft, not published' on its first page" + (
+                f"'version {record['paper_version']}' on its first page" + (
                     " and that it was built from a working tree: commit, push, rebuild and run this script again "
                     "with --deposition and without --working-tree before any publication."
                     if args.working_tree else

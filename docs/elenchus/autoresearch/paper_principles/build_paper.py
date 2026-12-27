@@ -21,6 +21,7 @@ import datetime
 import hashlib
 import importlib.util
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -427,6 +428,15 @@ def generate() -> dict[str, object]:
         raise SystemExit("involution_tower_output.txt: ok is false")
     explore = [float(m.group(1)) for m in re.finditer(r"difference =\s*(\S+)",
                                                        (PROG / "explore_mordell5_output.txt").read_text(encoding="utf-8"))]
+    o1_text = (PROG / "o1_mordell" / "o1_check_output.txt").read_text(encoding="utf-8")
+    if o1_text.strip().splitlines()[-2:] != ["RESULT: all checks pass and all controls fail", "exit code 0"]:
+        raise SystemExit("o1_check_output.txt: it does not end with the RESULT line of a run that passed and exit code 0")
+    o1_points = re.findall(r"^t = (\S+)", o1_text, re.M)
+    o1_bounds = [float(x) for x in re.findall(r"^\s+[FL]: .*\|diff\| <=\s+(\S+)\s+PASS$", o1_text, re.M)]
+    if len(o1_bounds) != 2 * len(o1_points) or o1_text.count("control fails as required") != 4 * len(o1_points) + 4:
+        raise SystemExit("o1_check_output.txt: not two bounds and four failed controls per point, plus four")
+    o1_exp = math.floor(math.log10(max(o1_bounds)))
+    o1_mant = math.ceil(max(o1_bounds) / 10 ** o1_exp * 10) / 10  # rounded up: the printed bound is a bound
     rust = jsonl(RUST / "OUTPUT.jsonl")
     if not rust[-1].get("all_checks_hold_and_all_controls_fail"):
         raise SystemExit("the Rust output does not end with all_checks_hold_and_all_controls_fail: true")
@@ -511,7 +521,7 @@ def generate() -> dict[str, object]:
     r5_v2 = next(c for c in r5["checks"] if c["check"] == "Cross-family verification (V2)")
     facts = {
         "RFiveCommit": r5["reviewed_commit"], "RFiveVerdict": r5_v2["result"],
-        "PaperDate": paper["paper_date"], "PaperVersion": paper["paper_version"], "TreeState": tree,
+        "PaperDate": paper["paper_date"], "PaperVersion": paper["paper_version"], "PaperDOI": paper["doi"], "TreeState": tree,
         "BaseCommit": head[:7],
         "ToolchainMain": "Lean " + (REPO / "dualscale/lean/lean-toolchain").read_text().strip().split(":")[-1],
         "ToolchainNiemeier": "Lean " + (REPO / "dualscale/lean-niemeier/lean-toolchain").read_text().strip().split(":")[-1],
@@ -527,14 +537,16 @@ def generate() -> dict[str, object]:
         "NLedgers": {2: "two", 3: "three", 4: "four"}[len(ledgers)], "NLedgerCI": sum(len(v) for v in ledgers.values()),
         "NNiemeier": len(niemeier),
         "CatalanCoeffs": ", ".join(str(x) for x in catalan["D_coefficients"]),
-        "TowerMax": tower["nmax"], "ExplorePoints": len(explore), "ExploreGap": f"{max(abs(x) for x in explore):.1e}",
+        "TowerMax": tower["nmax"], "ExplorePoints": len(explore),
+        "OonePoints": ", ".join(o1_points), "OoneCount": len(o1_points),
+        "OoneBound": f"{o1_mant:.1f}\\cdot 10^{{{o1_exp}}}", "ExploreGap": f"{max(abs(x) for x in explore):.1e}",
         "RustWall": f"{round(float(meta['wall_seconds']))}", "RustChecks": len(rchecks),
         "RustIds": " and ".join(", ".join(ids).rsplit(", ", 1)) if (ids := sorted({h for r in rchecks
                                                                               for h in re.findall(r"H\d\d", r["check"])}))
         else "",
         "CISentence": ci_sentence, "VSentence": v_sentence,
     }
-    raw = {"CatalanCoeffs", "CISentence", "VSentence", "TreeState"} | set(nine_facts)
+    raw = {"CatalanCoeffs", "CISentence", "VSentence", "TreeState", "OoneBound"} | set(nine_facts)
     facts.update(nine_facts)
     (GEN / "facts.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v if k in raw else tex(v)}}}\n"
                                            for k, v in facts.items()), encoding="utf-8")

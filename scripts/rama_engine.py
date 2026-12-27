@@ -1,3 +1,9 @@
+"""RAMA epoch with random draws (kept for the scripts that import it).
+
+The expression and its three scores below come from `random`: nothing here is computed from a series. The search
+that replaces the draw by exact arithmetic is `scripts/rama_search.py` (analytic repair of the exponents, then
+three proofreading stages); its reports are under `docs/elenchus/rama/`.
+"""
 import sqlite3
 import random
 import time

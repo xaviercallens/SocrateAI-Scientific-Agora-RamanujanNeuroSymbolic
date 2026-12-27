@@ -1,0 +1,97 @@
+{
+ "calibrations": {
+  "partitions 1/(q;q)": {
+   "found": true,
+   "expression": "(x^1;x^1)_inf^-1  with x = q",
+   "held_out": 13,
+   "random_hits": 10
+  },
+  "Rogers-Ramanujan G": {
+   "found": true,
+   "expression": "1 / ((x^1;x^5)_inf (x^4;x^5)_inf)  with x = q",
+   "held_out": 13,
+   "random_hits": 0
+  },
+  "Rogers-Ramanujan H": {
+   "found": true,
+   "expression": "1 / ((x^2;x^5)_inf (x^3;x^5)_inf)  with x = q",
+   "held_out": 13,
+   "random_hits": 0
+  },
+  "theta_3 = sum q^(n^2), from its definition": {
+   "found": true,
+   "expression": "(x^1;x^1)_inf^-2 (x^2;x^2)_inf^5 (x^4;x^4)_inf^-2  with x = q",
+   "held_out": 13,
+   "random_hits": 0
+  },
+  "psi = sum q^(n(n+1)/2), from its definition": {
+   "found": true,
+   "expression": "(x^1;x^1)_inf^-1 (x^2;x^2)_inf^2  with x = q",
+   "held_out": 13,
+   "random_hits": 1
+  },
+  "q * (q;q)^24 (Ramanujan tau)": {
+   "found": true,
+   "expression": "q^1 * (x^1;x^1)_inf^24  with x = q",
+   "held_out": 13,
+   "random_hits": 0
+  },
+  "3 * q^2 * (q^2;q^2)^5 / ((q;q)^2 (q^4;q^4)^2)": {
+   "found": true,
+   "expression": "3 * q^2 * (x^1;x^1)_inf^-2 (x^2;x^2)_inf^5 (x^4;x^4)_inf^-2  with x = q",
+   "held_out": 12,
+   "random_hits": 0
+  }
+ },
+ "negative_controls": {
+  "Fibonacci numbers": {
+   "refused": true,
+   "killed_by": [
+    "stage 2: no period"
+   ]
+  },
+  "Catalan numbers": {
+   "refused": true,
+   "killed_by": [
+    "stage 1: exponent not an integer or too large"
+   ]
+  },
+  "mock theta f(q) of order 3": {
+   "refused": true,
+   "killed_by": [
+    "stage 1: exponent not an integer or too large"
+   ]
+  },
+  "random integers in [-9, 9] with first term 1 (seed 20261227)": {
+   "refused": true,
+   "killed_by": [
+    "stage 1: exponent not an integer or too large"
+   ]
+  },
+  "Rogers-Ramanujan G with coefficient 38 changed by 1 (held-out range)": {
+   "refused": true,
+   "killed_by": [
+    "stage 2: no period",
+    "stage 3: held-out mismatch"
+   ]
+  },
+  "partitions with coefficient 5 changed by 1 (fitted range)": {
+   "refused": true,
+   "killed_by": [
+    "stage 2: no period"
+   ]
+  }
+ },
+ "random_baseline": {
+  "samples": 500,
+  "seed": 1729
+ },
+ "summary": {
+  "calibrations": 7,
+  "found_by_search": 7,
+  "found_by_random_baseline": 2,
+  "negative_controls": 6,
+  "refused": 6,
+  "ok": true
+ }
+}

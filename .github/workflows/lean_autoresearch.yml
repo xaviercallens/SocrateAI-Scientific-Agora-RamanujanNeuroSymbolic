@@ -1,14 +1,19 @@
 name: lean-autoresearch
 
-# Compiles the three Lean files of autoresearch round 5 that are in the package dualscale/lean
-# (Lean v4.34.0-rc2, Mathlib at the commit of lake-manifest.json): H61.lean, H65.lean, H76.lean.
+# Compiles the Lean files of the autoresearch loop that are in the package dualscale/lean
+# (Lean v4.34.0-rc2, Mathlib at the commit of lake-manifest.json):
+# - round 5: H61.lean, H65.lean, H76.lean;
+# - added after round 5 (rounds 6 to 8 and the index of the principles): H61Full.lean,
+#   H61Coefficients.lean, ThreeTierChecks.lean, ThreeTierChecks2.lean, IntuitionChecks.lean,
+#   H88Checks.lean, Principles.lean.
 # DualScale.lean does not import them, so `lake build DualScale` does not compile them, and no other
 # workflow does: dualscale_ci.yml builds the library on manual dispatch only, and lean_niemeier.yml
-# builds another package (the one that holds H62 and H71).
+# builds another package (the one that holds H62 and H71). The other Lean files of the folder
+# Autoresearch are compiled by no workflow.
 #
-# After the build: the axioms of their theorems and lemmas against the committed ledger
-# ROUND5_AXIOMS.txt, then a kernel replay of the three modules with leanchecker. The replay does
-# not replay Mathlib (no --fresh).
+# After the build: the axioms of their theorems and lemmas against the committed ledgers
+# ROUND5_AXIOMS.txt and ROUND8_AXIOMS.txt, then a kernel replay of the ten modules with leanchecker.
+# The replay does not replay Mathlib (no --fresh).
 
 on:
   pull_request:
@@ -18,10 +23,20 @@ on:
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H76.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round5Audit.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ROUND5_AXIOMS.txt'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H61Full.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ThreeTierChecks.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ThreeTierChecks2.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/IntuitionChecks.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Principles.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round8Audit.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ROUND8_AXIOMS.txt'
       - 'dualscale/lean/lean-toolchain'
       - 'dualscale/lean/lake-manifest.json'
       - 'dualscale/lean/lakefile.lean'
       - 'dualscale/ci/round5_audit.py'
+      - 'dualscale/ci/round8_audit.py'
       - 'dualscale/lean-niemeier/check_axioms.py'
       - '.github/workflows/lean_autoresearch.yml'
   push:
@@ -32,10 +47,20 @@ on:
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H76.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round5Audit.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ROUND5_AXIOMS.txt'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H61Full.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ThreeTierChecks.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ThreeTierChecks2.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/IntuitionChecks.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Principles.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round8Audit.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ROUND8_AXIOMS.txt'
       - 'dualscale/lean/lean-toolchain'
       - 'dualscale/lean/lake-manifest.json'
       - 'dualscale/lean/lakefile.lean'
       - 'dualscale/ci/round5_audit.py'
+      - 'dualscale/ci/round8_audit.py'
       - 'dualscale/lean-niemeier/check_axioms.py'
       - '.github/workflows/lean_autoresearch.yml'
   workflow_dispatch:
@@ -49,9 +74,11 @@ concurrency:
 
 jobs:
   build:
-    name: H61, H65, H76 (build, axiom ledger, kernel replay)
+    name: Autoresearch Lean files (build, axiom ledgers, kernel replay)
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      MODULES: H61 H65 H76 H61Full H61Coefficients ThreeTierChecks ThreeTierChecks2 IntuitionChecks H88Checks Principles
     defaults:
       run:
         shell: bash
@@ -60,10 +87,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Fails when a theorem was added to one of the three files and the audit file was not written again.
-      - name: The audit file names every theorem and lemma of the three sources
+      # Fails when a theorem was added to one of the sources and its audit file was not written again.
+      - name: The audit files name every theorem and lemma of their sources
         working-directory: ${{ github.workspace }}
-        run: python3 dualscale/ci/round5_audit.py --check
+        run: |
+          python3 dualscale/ci/round5_audit.py --check
+          python3 dualscale/ci/round8_audit.py --check
 
       - name: Free disk space (Mathlib's build is about 7 GB)
         working-directory: /
@@ -82,10 +111,12 @@ jobs:
           lake --version
           lake exe cache get
 
-      # One module per call: the three files import Mathlib only, not one another.
-      - name: Build H61, H65, H76
+      # One module per call. Some import others (H61Full imports H61, H61Coefficients imports H61Full,
+      # ThreeTierChecks imports H76, Principles imports H61Coefficients, ThreeTierChecks,
+      # ThreeTierChecks2 and IntuitionChecks); Lake builds each module once.
+      - name: Build the ten modules
         run: |
-          for f in H61 H65 H76; do
+          for f in $MODULES; do
             lake build "DualScale.Elenchus.Autoresearch.$f" || exit 1
           done 2>&1 | tee "$RUNNER_TEMP/build.log"
 
@@ -98,13 +129,15 @@ jobs:
 
       # check_axioms.py is the script of the other package: it takes any output of `#print axioms`
       # and any ledger, and refuses every line that is not part of an entry.
-      - name: Axioms of the theorems, against ROUND5_AXIOMS.txt
+      - name: Axioms of the theorems, against ROUND5_AXIOMS.txt and ROUND8_AXIOMS.txt
         run: |
-          lake lean DualScale/Elenchus/Autoresearch/Round5Audit.lean > "$RUNNER_TEMP/audit.out"
-          python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit.out" DualScale/Elenchus/Autoresearch/ROUND5_AXIOMS.txt
+          lake lean DualScale/Elenchus/Autoresearch/Round5Audit.lean > "$RUNNER_TEMP/audit5.out"
+          python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit5.out" DualScale/Elenchus/Autoresearch/ROUND5_AXIOMS.txt
+          lake lean DualScale/Elenchus/Autoresearch/Round8Audit.lean > "$RUNNER_TEMP/audit8.out"
+          python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit8.out" DualScale/Elenchus/Autoresearch/ROUND8_AXIOMS.txt
 
-      - name: Kernel replay of the three modules (leanchecker, imports not replayed)
+      - name: Kernel replay of the ten modules (leanchecker, imports not replayed)
         run: |
-          for f in H61 H65 H76; do
+          for f in $MODULES; do
             lake env leanchecker -v "DualScale.Elenchus.Autoresearch.$f"
           done

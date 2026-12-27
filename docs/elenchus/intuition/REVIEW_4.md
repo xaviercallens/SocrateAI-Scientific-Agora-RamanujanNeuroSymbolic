@@ -85,6 +85,10 @@ Everything else is the first version; see REVIEW_3.
 | "Arb / Veridials discharge the analytic hypotheses" | Not run. The certificates of the repository are Python programs with rational and interval arithmetic. |
 | "A result is solid only if 100 % of mutants are killed" | The experiments have controls that must fail (all do). No mutant of a Lean statement was written for the files of this round. `leanchecker --fresh` was not run. |
 
+Written afterwards: the same text is taken apart one principle at a time, with the precise statements, their standing,
+four mutants proved false in Lean and the open statements, in
+[../autoresearch/programme/PRINCIPLES.md](../autoresearch/programme/PRINCIPLES.md).
+
 ## 5. What was written instead
 
 - `dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean`: the law of H61 as an involution in both

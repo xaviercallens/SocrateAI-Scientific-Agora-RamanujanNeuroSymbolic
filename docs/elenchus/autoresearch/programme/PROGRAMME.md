@@ -12,6 +12,10 @@ points that the explorations did not touch.
 Tiers: A = Lean kernel, B = certified or exact computation, L = literature, C = conjecture, X = floating or
 uncontrolled multiprecision exploration.
 
+A pasted text that presents five "principles" of a new mathematics is taken apart, one principle at a time, in
+[PRINCIPLES.md](PRINCIPLES.md): the precise statements behind each principle, their standing, what is wrong as
+written, and the open statements (those of this programme, plus a few short Lean tasks).
+
 ## Summary
 
 | | statement | evidence today | what I expect | next step |
@@ -209,3 +213,5 @@ P1 and the two Mordell entries need the same missing piece: a Lean development o
 | `explore_mordell.py` ... `explore_mordell4.py` | successive explorations of the remainder M − G − e^(11t/60) J |
 | `explore_mordell5.py`, `explore_mordell5_output.txt` | the two sides of P1 at eight points, 130-digit decimals |
 | `involution_tower.py`, `involution_tower_output.txt` | E₂ to E₁₈, integrality, Genocchi coefficients, linearised law |
+| `PRINCIPLES.md` | the five pasted principles and three rules of method, made precise; index in Lean: `Principles.lean` |
+| `catalan_involution.py`, `catalan_involution_output.txt` | a solution of the law of H61 with d₃ ≠ 0 (exact, modulo u³⁰); it kills the mutant that drops d₃² from d₆ |

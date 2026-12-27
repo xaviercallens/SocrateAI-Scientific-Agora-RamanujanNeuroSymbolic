@@ -43,6 +43,9 @@ for publication in that state.
 ## State of the draft
 
 Deposit 25672457 on Zenodo, state `unsubmitted` (a draft: visible to the owner of the account only; the
-reserved DOI 10.5281/zenodo.25672457 does not resolve). Created on 2026-12-27 01:11 UTC with `--working-tree`: the PDF it holds
-was built from commit `3004c81` plus 20 paths that were not committed, and
-says so on its first page. The numbers of this paragraph are read from `zenodo_draft.json`.
+reserved DOI 10.5281/zenodo.25672457 does not resolve). Refreshed on 2026-12-27 06:00 UTC: the PDF it holds
+(136668 bytes, MD5 `38af4eecb46a74fe6800224ba0202f6e`) was built from the files of commit
+`c7bc10f`, which is pushed, and says so on its first page. It replaced a first upload made earlier
+the same day with `--working-tree`, from files that were not committed. The version printed is still
+"0.1, draft, not published": the final version has to be set, and the steps above run again, before
+any publication. The numbers of this paragraph are read from `zenodo_draft.json`.

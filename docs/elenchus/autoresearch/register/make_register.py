@@ -87,7 +87,7 @@ LEVEL_OF: dict[str, tuple[str, str]] = {
     "H94": ('F', '2 <= n <= 2000; coefficients of the lost-notebook series p025-05; a proof would need an effective asymptotic formula'),
     "H97": ('F', '400 <= n <= 2997; the eta quotient typed in the dual-scale paper; the period was predicted from the cusps before the run; it has negative coefficients from n = 1'),
     "H101": ('C', 'two certified inequalities for the majorant M; the zero-free half-plane Re s >= 3.48 follows by a five-line argument that is written, not machine-checked'),
-    "H102": ('C', 'one certified zero at 3.3877 + 208.4800 i (Rouche on rational Taylor models); with H83 and H101 the supremum of the real parts is in [3.3877, 3.48)'),
+    "H102": ('C', 'one certified zero at 3.3877 + 208.4800 i (Rouche on rational Taylor models); with H83 and H101 the supremum of the real parts is in (3.3777, 3.48)'),
     "H103": ('C', '19 points, words of length <= 12; for every x and every period by a written Jensen argument (not machine-checked). Nearest published theorem: Betermin-Petrache 2017, with a condition on the scale'),
     "H104": ('C', '19 points, words of length <= 12; for every x and every period by the chord bound (written, not machine-checked)'),
     "H105": ('F', 'two exact inequalities; the sign change of 9R against dhcp lies between x = 0.900 and 0.901'),

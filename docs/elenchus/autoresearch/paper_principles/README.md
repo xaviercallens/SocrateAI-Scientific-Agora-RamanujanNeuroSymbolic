@@ -7,6 +7,8 @@ each, and the PDF prints them (Table 7). The corrections made after that reading
 | file | content |
 |---|---|
 | `main.tex` | the text (XeLaTeX). Every theorem, proposition, lemma and corollary has a proof environment. |
+| `round9.tex` | the section on round 9 (H89 to H109): calibrations, computed statements, two propositions with written proofs (stackings of triangular layers; the supremum of the real parts of the zeros of the alternating lattice sum of Z^6). Read by `main.tex` through a copy in `generated/`. **Not read by a second model family.** |
+| `round9_facts.py` | the numbers and the table of that section, read from `../results/H89.json` to `H109.json`; stops the build when a result file no longer says what the section says in words |
 | `build_paper.py` | writes `generated/` from repository files, checks them and the source, compiles. Prints `BUILD OK` or `BUILD FAILED`. |
 | `test_build_paper.py` | controls of the checks of the builder that the cross-family reading found too weak: inputs that must be refused (a `≠` in a hypothesis of a "mutant", a ledger line that is not an entry, a theorem inside a comment, a commented-out proof) and the real files, which must pass. Exit code 1 if a control fails. |
 | `paper.json` | date and version printed on the first page |
@@ -46,6 +48,8 @@ The builder reads the Lean files of `dualscale/lean/DualScale/Elenchus/Autoresea
   (the ten modules, the ledgers, the audit files, the workflow) differs from that run's commit;
 - a name that `main.tex` sets in code font is not declared in the Lean sources (comments removed), or a theorem the
   text calls a mutant or a control does not conclude with a negation;
+- a result file of round 9 has another status than the one `round9.tex` gives it, a control that did not fail, a
+  violation, a zero count other than one, or an enclosure that no longer gives the inequality printed;
 - a statement environment is not followed by its own proof before the next statement (LaTeX comments removed), or
   XeLaTeX reports a missing glyph, an undefined reference or an overfull line wider than 15 pt.
 

@@ -1,0 +1,67 @@
+{
+ "run": 52072864427,
+ "workflow": "lean-autoresearch",
+ "commit": "bd053c993dc189e8873a38de8e4dd444e2356f36",
+ "event": "pull_request",
+ "conclusion": "success",
+ "started": "2026-12-27T07:06:35Z",
+ "ended": "2026-12-27T07:13:59Z",
+ "job": "Autoresearch Lean files (build, axiom ledgers, kernel replay)",
+ "duration": "7 min 17 s",
+ "steps": [
+  [
+   "Set up job",
+   "success"
+  ],
+  [
+   "Checkout repository",
+   "success"
+  ],
+  [
+   "The audit files name every theorem and lemma of their sources",
+   "success"
+  ],
+  [
+   "Free disk space (Mathlib's build is about 7 GB)",
+   "success"
+  ],
+  [
+   "Install elan (the toolchain comes from lean-toolchain)",
+   "success"
+  ],
+  [
+   "Fetch the dependencies and Mathlib's build cache",
+   "success"
+  ],
+  [
+   "Build the ten modules",
+   "success"
+  ],
+  [
+   "The build log mentions no sorry",
+   "success"
+  ],
+  [
+   "Axioms of the theorems, against ROUND5_AXIOMS.txt and ROUND8_AXIOMS.txt",
+   "success"
+  ],
+  [
+   "Kernel replay of the ten modules (leanchecker, imports not replayed)",
+   "success"
+  ],
+  [
+   "Post Checkout repository",
+   "success"
+  ],
+  [
+   "Complete job",
+   "success"
+  ]
+ ],
+ "build_lines": 10,
+ "pass_lines": [
+  "PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+  "PASS: 175 entries, identical to the ledger; 175 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom"
+ ],
+ "source": "gh run view --json and gh run view --log, read by record_ci_run.py"
+}

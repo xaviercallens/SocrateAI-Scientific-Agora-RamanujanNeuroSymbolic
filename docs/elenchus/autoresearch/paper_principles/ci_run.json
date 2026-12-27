@@ -1,13 +1,13 @@
 {
- "run": 52133718958,
+ "run": 52137242137,
  "workflow": "lean-autoresearch",
- "commit": "673291a662cb8fe294df74e96d34aae035b82b30",
- "event": "workflow_dispatch",
+ "commit": "2c0d8c23f2596f39eeb320c36e35f47f37a26a4c",
+ "event": "pull_request",
  "conclusion": "success",
- "started": "2026-12-27T15:56:34Z",
- "ended": "2026-12-27T16:06:05Z",
+ "started": "2026-12-27T16:24:38Z",
+ "ended": "2026-12-27T16:31:59Z",
  "job": "Autoresearch Lean files (build, axiom ledgers, kernel replay)",
- "duration": "9 min 21 s",
+ "duration": "7 min 14 s",
  "steps": [
   [
    "Set up job",

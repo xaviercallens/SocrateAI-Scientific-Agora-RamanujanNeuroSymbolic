@@ -11,6 +11,9 @@ Written 2026-12-26 by an AI agent. No human review. Nothing here is a result.
 | [FILTERS_RUN.md](FILTERS_RUN.md), `filters_run.json` | generated: three exact filters (product class of the targets, symmetry filter on I08, ratio test on I10) |
 | [REVIEW_2.md](REVIEW_2.md), `review_2/` | generated: two pasted analyses of I01 to I10 checked claim by claim; pre-registration, exploration script and its output for I03, I04, I05 |
 | [REVIEW_3.md](REVIEW_3.md), `review_3/` | a pasted Lean specification compiled as given (it fails) and read part by part; what was kept is in `ThreeTierChecks.lean` |
+| [REVIEW_4.md](REVIEW_4.md), `review_4/` | the second version of that specification: compiled as given (it fails; two parts arrived without indentation), its five additions and its "principles" read claim by claim; the instructions it contains for agents were not executed |
+| `../../../dualscale/lean/DualScale/Elenchus/Autoresearch/IntuitionOpen.lean` | the statements behind I03, I04, I05 and I09 that Mathlib cannot prove today, written as `Prop`, with small cases |
+| `../../../dualscale/lean/DualScale/Elenchus/Autoresearch/ThreeTierChecks2.lean` | the threshold 2730/691, the control for even c, and the lower bound 19 for the forms a² + ab + cb² with c ≥ 11 |
 
 Reproduce:
 

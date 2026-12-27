@@ -4,12 +4,13 @@ Welcome to the **Ramanujan Neuro-Symbolic Mathematics** pipeline (`SocrateAI-Sci
 
 ---
 
-## Status at a glance (26 December 2026)
+## Status at a glance (27 December 2026)
 
 - **Latest release:** [v4.1](https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic/releases/tag/v4.1) (26 December 2026). The sections from "Epistemic Protocol" to "Verification Commands" below describe the state at v3.3 (27 November 2026) and are kept as they were; what came after is in ["Since v3.3"](#since-v33-releases-v34-to-v41) and the sections that follow it.
 - **Open pull request:** [#13](https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic/pull/13), Ramanujan's τ congruences modulo 27, 25, 49 and 125, zeros of Niemeier lattice sums, autoresearch round 5 and five proofs (H61, H62, H65, H71, H76). Not merged.
 - **Who wrote this:** the mathematics, the Lean files and the documents of the releases after v3.3 were written by AI agents working for the owner. **No human mathematician has reviewed them.** A Lean theorem is checked by the kernel for the statement it states and for nothing else. **No claim of novelty is made** anywhere in this repository; where a literature check was done, it found the results known or could not conclude.
-- **Not proved**, among the things the documents talk about: τ(n) modulo 2¹¹; Niemeier's classification (the list of 24 is complete only under an explicit hypothesis); any zero of the lattice sum of A₂¹²; the converse half of H76; the involution law of H61 in Lean (one step only). Each document has its own "what is not proved" section.
+- **Not proved**, among the things the documents talk about: τ(n) modulo 2¹¹; Niemeier's classification (the list of 24 is complete only under an explicit hypothesis); any zero of the lattice sum of A₂¹²; the converse half of H76; that the coefficients forced by the law of H61 are integral in every degree (the law itself is in Lean since round 6, [H61Full.lean](dualscale/lean/DualScale/Elenchus/Autoresearch/H61Full.lean)); the asymptotic expansion behind H87 and H88. Each document has its own "what is not proved" section.
+- **Register of the 88 hypotheses of the search loop** (27 December 2026), by status and level of evidence, and what replaced each refuted one: [REGISTER.md](docs/elenchus/autoresearch/REGISTER.md), [CORRECTIONS.md](docs/elenchus/autoresearch/CORRECTIONS.md). See [the section below](#register-of-the-88-hypotheses-and-round-8-27-december-2026).
 
 ---
 
@@ -136,6 +137,19 @@ python3 tools/run_physics_intuition.py            # targets and three controls t
 python3 -m unittest tests.test_physics_intuition  # 31 tests
 ```
 
+## Register of the 88 hypotheses, and round 8 (27 December 2026)
+
+Written by an AI agent; no human review; no reading by a second model family; no claim of novelty.
+
+- **Register** (generated from the result files by [make_register.py](docs/elenchus/autoresearch/register/make_register.py)): [docs/elenchus/autoresearch/REGISTER.md](docs/elenchus/autoresearch/REGISTER.md). 88 hypotheses in eight rounds: 22 kept, 42 found in the literature, 18 false, 6 discarded. The kept ones are not of equal standing: 6 have a general statement proved in Lean, 8 are certified computations, 8 are exact finite checks.
+- **What replaced each refuted statement:** [docs/elenchus/autoresearch/CORRECTIONS.md](docs/elenchus/autoresearch/CORRECTIONS.md). 19 rows; 8 replaced by a statement with a new identifier, 3 without correction. A replacement is not a proof.
+- **Round 8, one hypothesis:** [H88](docs/elenchus/autoresearch/hypotheses/H88.md), kept. The tail of the asymptotic formula for the fifth-order mock theta function ψ₁ has the generating function cosh(3y)/(2cosh(10y) − 1): a certified check at eight points, two of them predicted in writing before the run. After the run the series was recognised as the expansion of a Mordell integral, and the main term of the resulting formula is the classical transformation of the fifth-order functions (Zwegers' thesis, Proposition 4.13). **H87 and H88 are therefore probably not new**; the comparison of the integral with Watson (1937) and Gordon and McIntosh (2003), who could not be read, is owed.
+- **Lean, compiled by hand on one machine, in no workflow:** [H61Coefficients.lean](dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean) (36 theorems: the law D(u)·D(−u/D(u)) = 1 is equivalent to an involution, for formal power series over any commutative ring; the affine solution; the coefficients of degree 2, 4, 6, 8 derived from the law), [H88Checks.lean](dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean) (7), [ThreeTierChecks2.lean](dualscale/lean/DualScale/Elenchus/Autoresearch/ThreeTierChecks2.lean) (7), [IntuitionOpen.lean](dualscale/lean/DualScale/Elenchus/Autoresearch/IntuitionOpen.lean) (6: statements that Mathlib cannot prove today, written as `Prop`). Exit code 0 and standard axioms only for each; `audit_lean.py` passes.
+- **Rust, a second computation of eight kept statements:** [dualscale/rust/elenchus_checks/](dualscale/rust/elenchus_checks/README.md). One run of 1084 s: 6 checks hold and 12 controls fail as they must. The exact part includes a sieve of the sums of squares of Loeschian numbers for n ≤ 10⁹ (0 disagreements with H76; 0 violations of the seven-squares hypothesis that the Lean reduction needs). The floating-point and multiprecision parts carry no error bound. Same author as the experiments: not an independent review.
+- **Programme** (statements proposed for the next rounds, each with its evidence and what is expected to be classical): [docs/elenchus/autoresearch/programme/PROGRAMME.md](docs/elenchus/autoresearch/programme/PROGRAMME.md).
+- **Article draft:** [docs/elenchus/autoresearch/paper_round8/](docs/elenchus/autoresearch/paper_round8/README.md). Not published. A Zenodo draft (deposit 25672457, state `unsubmitted`) holds a PDF built from a working tree (commit `3004c81` plus 20 paths not committed); its notes say that it is not for publication in that state. It has to be rebuilt from a pushed commit and refreshed before any publication.
+- **A second pasted specification** was reviewed: [docs/elenchus/intuition/REVIEW_4.md](docs/elenchus/intuition/REVIEW_4.md). It does not compile as given; the instructions it contains for agents (new package, branch, workflow, pull request) were not executed.
+
 ---
 
 ## Verification Commands (Zero-Token Local Gates)
@@ -171,6 +185,13 @@ cd dualscale/lean && lake env lean DualScale/Elenchus/Autoresearch/H76.lean
 
 # 9. Round-5 article (XeLaTeX): statements, counts and tables are generated from the files
 python3 docs/elenchus/autoresearch/paper_round5/build_paper.py
+
+# 10. Register of the hypotheses, round-8 article, Rust checks (build directory outside the repository)
+python3 docs/elenchus/autoresearch/register/make_register.py
+python3 docs/elenchus/autoresearch/paper_round8/build_paper.py
+export CARGO_TARGET_DIR=/path/outside/the/repository
+cargo build --release --manifest-path dualscale/rust/elenchus_checks/Cargo.toml
+$CARGO_TARGET_DIR/release/elenchus_checks 40000000 100000    # about 3 minutes; 10^9 and 10^6 take about 20
 ```
 
 ---
@@ -186,3 +207,4 @@ python3 docs/elenchus/autoresearch/paper_round5/build_paper.py
 - **OEIS Exact 30-Term Payload (54 Unique Sequences):** [docs/oeis_submission/oeis_batch.txt](docs/oeis_submission/oeis_batch.txt).
 - **Student books on Zenodo** (edition 6, same files as GitHub release v4.0; AI-made, not peer-reviewed): French [10.5281/zenodo.24689202](https://doi.org/10.5281/zenodo.24689202), English [10.5281/zenodo.24689203](https://doi.org/10.5281/zenodo.24689203).
 - **Round-5 article draft (not published):** [docs/elenchus/autoresearch/paper_round5/main.tex](docs/elenchus/autoresearch/paper_round5/main.tex), metadata in [zenodo.json](docs/elenchus/autoresearch/paper_round5/zenodo.json).
+- **Round-8 article draft (not published):** [docs/elenchus/autoresearch/paper_round8/main.tex](docs/elenchus/autoresearch/paper_round8/main.tex), metadata in [zenodo.json](docs/elenchus/autoresearch/paper_round8/zenodo.json).

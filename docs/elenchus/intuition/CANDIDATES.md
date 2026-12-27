@@ -326,3 +326,11 @@ No candidate changes status: all ten are still `INTUITION_OPEN`.
   **I10 is killed in its stated form**: the only character that fits c₀, c₁, c₂ predicts −921/2 for the next
   coefficient, and H87 finds −873/2 consistent at twelve points and −921/2 not. The sentence on I10 above ("one
   exact match") stays true of three coefficients and should not be read as support.
+
+- **Added after round 8 (2026-12-27).** I10, continued. H88 (kept, eight certified points) gives the tail of
+  p021-02 a generating function, cosh(3y)/(2cosh(10y) − 1), which is not a series of L-values of one character.
+  After the run it was recognised as the expansion of a Mordell integral, and an uncertified computation finds
+  an exact formula whose main term is the classical transformation of the fifth-order mock theta functions
+  (statement P1 of `../autoresearch/programme/PROGRAMME.md`). So the object behind I10 is classical; what I10
+  said about it was wrong. The statements behind I03, I04, I05 and I09 that cannot be proved with Mathlib today
+  are now written as `Prop` in `IntuitionOpen.lean`. No candidate changes status.

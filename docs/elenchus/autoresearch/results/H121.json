@@ -1,0 +1,77 @@
+{
+ "id": "H121",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "True for n <= 2000: c(n) = (4 r_A(n/4) - r_A(n))/3, c(1) = c(3) = -2, Dirichlet series 2 (4 X^2 - 1) zeta(s) L(s, chi_-3) with X = 2^(-s). The lab's two-layer rule predicts zeros at heights (2j+1) pi/ln 3; the actual off-critical zeros are at pi j/ln 2 on Re s = 1: an exactly solvable case where the rule fails, because the factor sits at the prime 2 while the first two layers are n = 1 and n = 3. After the run, RAMA (H143) returned the product theta_4(q) theta_4(q^3) for this series; the identity 4 a(q^4) - a(q) = 3 theta_4(q) theta_4(q^3) was then checked modulo q^2001 and is classical. Control K3 did not fail and is a design error: with charges (1, -1, 0) the sum is the same, because the two other classes have equal counts.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "enumeration, two of three controls false (the third perturbed statement is true)",
+  "N": "sublattice of index 4",
+  "V": "the identity is classical (cubic theta functions)",
+  "F": "needs the theta series of A2"
+ },
+ "statement": "Kagome sites: the (m, k) in Z^2 (norm m^2 + mk + k^2) that are not both even, charge omega^j with j = 0, 1, 2 for the parity classes (1,0), (0,1), (1,1).\nFor 1 <= n <= 2000 the sum, over the sites at squared distance n from the site (1, 0), of the real part of the charge ratio is c(n) = (4 r_A(n/4) - r_A(n))/3.\nConsequently c(1) = c(3) = -2 have the same sign while the Dirichlet series 2 (4 * 4^(-s) - 1) zeta(s) L(s, chi_-3) has its off-critical zeros at s = 1 + i pi j/ln 2:\nthe two-layer prediction (heights (2j+1) pi/ln 3) is not the right set.",
+ "frozen_statement_sha256": "95d6a1ee1b22b7c16091e078f4abac660ec2aad0d7b57fca9f663cbcb2e2c3e0",
+ "frozen_file_sha256": "6c98ba864c7f675acc69021e5a69bcbfd51afbf1a6b680ae4c8e5b28949f5f78",
+ "what_is_and_is_not_shown": "Shown: n <= 2000 and the form of the Dirichlet series on that range.",
+ "evidence": "see run_detail",
+ "controls": "ONLY 2 of 3 perturbed statements are false. K3 was badly designed (see the note); exit code 1 for that reason.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 2000,
+  "controls_failed": 2,
+  "controls_total": 3,
+  "id": "H121",
+  "ok": true,
+  "range": "1 <= n <= 2000",
+  "seconds": 0.1
+ },
+ "run_detail": {
+  "c(1) = c(3) = -2": true,
+  "c(1..16)": [
+   "-2",
+   "0",
+   "-2",
+   "6",
+   "0",
+   "0",
+   "-4",
+   "0",
+   "-2",
+   "0",
+   "0",
+   "6",
+   "-4",
+   "0",
+   "0",
+   "6"
+  ],
+  "c(3u)/c(u) = r_A(3u)/r_A(u) for u prime to 6": true,
+  "c(n) = -2 e(n) + 8 e(n/4)": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 c(n) = (3 r_A(n/3) - r_A(n))/2": false,
+   "K2 c(n) = (4 r_A(n/4) + r_A(n))/3": false,
+   "K3 the same c(n) with charges (1, -1, 0)": true
+  },
+  "formula": true,
+  "two-layer rule": "first layers n = 1, 3 with the same sign: predicted heights (2j+1) pi / ln 3; actual factor 8 X^2 - 2 = 2 (2X - 1)(2X + 1): heights pi j / ln 2 on Re s = 1"
+ },
+ "statements_tried": 1,
+ "novelty_search": "The identity is known; its reading as a counterexample to the lab's rule is recorded in H123. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Borwein cubic theta function a(q) = a(q^4) + 6 q psi(q^2) psi(q^6) theta_4(q) theta_4(q^3) kagome lattice sum' -> the literature on the cubic theta functions (Borwein-Borwein-Garvan, 'Some cubic modular identities of Ramanujan', Trans. AMS 1994; Chan-Wang); the identity was not visible in the snippets and is quoted from memory; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h121.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

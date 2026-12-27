@@ -1,0 +1,102 @@
+{
+ "id": "H131",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True: the pair-count formula holds for the six words, all k < L and all e <= 60 (1159 cases), and R_0 - R_1 has the generating function b(q) = prod (1 - q^j)^3/(1 - q^(3j)), positive on (0, 1). So for honeycomb layers with the three registries (graphite-type stackings) the Gaussian interlayer energy is a constant plus (b(q)/2) sum_k rho_k x^(k^2): the same word problem as for close-packed layers (H103, H104), with coupling b(q) in place of the triangular one. In particular rhombohedral ABC < Bernal AB < AA at the 19 scales tested, and by the written arguments of H103 and H104 at every scale.",
+ "score": 7,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "pair counts from coordinates against a separate enumeration of r_A, the product, three controls false, the consequence at 19 scales",
+  "N": "a short class-counting argument; the appearance of b(q) is not obvious beforehand",
+  "V": "not found in the snippets of one query",
+  "F": "days in Lean (finite class counting; positivity of a product)"
+ },
+ "statement": "A honeycomb layer of type t in {A, B, C} is the set of (m, k) in Z^2 (norm m^2 + mk + k^2) with m - k != t mod 3. For a cyclic word s of length L and\n0 <= k < L let P_s(k, e) be the number of ordered pairs (atom in layer i, atom in layer i + k) at in-plane squared distance e, summed over i, divided by the number 2L of atoms\nper cell and layer. Then for the words A, AB, ABC, ABAC, ABCACB, AAB, all k < L and all e <= 60: P_s(k, e) = R_0(e) + R_1(e) + (1 - rho_k(s)) (R_1(e) - R_0(e))/2,\nwhere R_0(e) = r_A(e/3) and R_1(e) = (r_A(e) - R_0(e))/2; and sum_e (R_0(e) - R_1(e)) q^e = prod (1 - q^j)^3/(1 - q^(3j)) > 0.\nSo the energy differences between graphite polytypes are b(q) times those of H103.",
+ "frozen_statement_sha256": "8f7af457b4496d29bc65ec01dc6e059bbe6492926eeba1e4d6868479d9314e21",
+ "frozen_file_sha256": "98ad1ee31159bcf250eb1240a98cf39946a30abe38fce42e6714929a7ccada15",
+ "what_is_and_is_not_shown": "Shown: the formula for six words and e <= 60; the order of A, AB, ABC at 19 scales. Not shown by computation: all e, all words (a class-counting argument gives them, not machine-checked). This is a statement about Gaussian pair energies of ideal layers, not about real graphite.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 1159,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H131",
+  "ok": true,
+  "range": "six words, all k < L, e <= 60",
+  "seconds": 0.1
+ },
+ "run_detail": {
+  "R_0 - R_1 (0..12)": [
+   "1",
+   "-3",
+   "0",
+   "6",
+   "-3",
+   "0",
+   "0",
+   "-6",
+   "0",
+   "6",
+   "0",
+   "0",
+   "6"
+  ],
+  "R_0(0..12)": [
+   1,
+   0,
+   0,
+   6,
+   0,
+   0,
+   0,
+   0,
+   0,
+   6,
+   0,
+   0,
+   6
+  ],
+  "R_1(0..12)": [
+   "0",
+   "3",
+   "0",
+   "0",
+   "3",
+   "0",
+   "0",
+   "6",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "consequence at x = j/20: D_AB > D_ABC and D_AA > D_AB (energy = const + (b(q)/2) * sum_k rho_k x^(k^2), b > 0)": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 the formula with rho_k and 1 - rho_k exchanged": false,
+   "K2 layers that are the full triangular lattice obey the same formula": false,
+   "K3 the product with (1 - q^j)^2": false
+  },
+  "pair formula": true,
+  "product": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found (one query). The general framework is Betermin-Petrache 2017. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'stacking sequences four registries layers theta function energy minimizer periodic stacking ABCD Gaussian interaction lattices layering' -> Betermin-Petrache, arXiv:1607.08716 (general finite group H of shifts; minimality of the period-|H| stackings under a condition on the scale); nothing specific on four or five registries, on honeycomb layers or on a square-layer case; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Days.",
+ "scripts": [
+  "experiments/h131.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

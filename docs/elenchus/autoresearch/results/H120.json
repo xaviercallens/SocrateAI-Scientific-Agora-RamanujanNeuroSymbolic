@@ -1,0 +1,73 @@
+{
+ "id": "H120",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "True for n <= 2000: the 120-degree order of the triangular lattice and the binary honeycomb crystal have the same sums, with generating function b(q) = prod (1 - q^j)^3/(1 - q^(3j)) and Dirichlet series 3 (3^(1-s) - 1) zeta(s) L(s, chi_-3); off-critical zeros at 1 + 2 pi i j/ln 3.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "enumeration, divisor formula and product agree; three controls false",
+  "N": "sublattice of index 3",
+  "V": "known (Borwein cubic theta function b; Zucker-Robertson for the honeycomb)",
+  "F": "needs the theta series of A2"
+ },
+ "statement": "For 1 <= n <= 2000: sum over (m, k) in Z^2 with m^2 + mk + k^2 = n of cos(2 pi (m - k)/3) = (3 r_A(n/3) - r_A(n))/2 = coefficient of q^n in\nprod_{j>=1} (1 - q^j)^3/(1 - q^(3j)), where r_A(n) = 6 sum_{d | n} chi_-3(d); the same number is the sum of the charges of the binary honeycomb crystal\n(points with m - k = 0 mod 3 charged +1, = 1 mod 3 charged -1, = 2 mod 3 absent) at squared distance n from a + site.\nSo the Dirichlet series is 3 (3^(1-s) - 1) zeta(s) L(s, chi_-3).",
+ "frozen_statement_sha256": "5f57e94729ec02ac7730cbbbd38a88bf040e2136a08222488dced5b53eace3d3",
+ "frozen_file_sha256": "e93302f3d8d3db4791b79bab8644e75c7832ee618075ac24324078b73b3df7ba",
+ "what_is_and_is_not_shown": "Shown: n <= 2000.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 6000,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H120",
+  "ok": true,
+  "range": "1 <= n <= 2000",
+  "seconds": 5.8
+ },
+ "run_detail": {
+  "S(1..12)": [
+   "-3",
+   "0",
+   "6",
+   "-3",
+   "0",
+   "0",
+   "-6",
+   "0",
+   "6",
+   "0",
+   "0",
+   "6"
+  ],
+  "S(n) = -3 e(n) + 9 e(n/3), e = r_A/6 (the series 3 (3^(1-s) - 1) zeta(s) L(s, chi_-3))": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 (3 r_A(n/3) + r_A(n))/2": false,
+   "K2 the product with (1 - q^(3j))^2 in the denominator": false,
+   "K3 honeycomb with charges +1, +1": false
+  },
+  "enumeration reproduces r_A = 6 sum chi_-3(d)": true,
+  "formula": true,
+  "honeycomb crystal from a + site": true,
+  "product": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Borwein cubic theta function a(q) = a(q^4) + 6 q psi(q^2) psi(q^6) theta_4(q) theta_4(q^3) kagome lattice sum' -> the literature on the cubic theta functions (Borwein-Borwein-Garvan, 'Some cubic modular identities of Ramanujan', Trans. AMS 1994; Chan-Wang); the identity was not visible in the snippets and is quoted from memory. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h120.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

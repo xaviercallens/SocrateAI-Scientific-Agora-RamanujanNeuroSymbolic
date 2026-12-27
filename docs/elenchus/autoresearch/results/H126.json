@@ -1,0 +1,83 @@
+{
+ "id": "H126",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "The two inequalities are certified: M_0(3.35) = 3.6414 < 4 < M_0(3.3) = 4.1234 (also M_0(3.4) = 3.2793, M_0(3.45) = 2.9973). So the Epstein zeta function of Z^6 has no zero with Re s >= 3.35, a smaller bound than the 3.48 of the charged sum (H101). The hand estimates written before the run were about 3 percent too high (3.76 against 3.64 at 3.35), on the safe side of the statement.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "certified enclosures at four abscissas, Jacobi's formula checked to n = 3000, two assembly checks at sigma = 5, exact sign checks, three controls false",
+  "N": "a short majorant argument, written by the agent, not reviewed",
+  "V": "no explicit bound for Z^6 found in the snippets; off-critical zeros of hypercubic Epstein zeta functions are known to exist (Travenec-Samaj, not read)",
+  "F": "days in Lean except the enclosures"
+ },
+ "statement": "Let M_0(sigma) = (1 + 4x)(1 - 4x) zeta(sigma - 2) L(sigma)/((1 - x)^2 zeta(sigma) L(sigma - 2)), x = 2^(-sigma). Then M_0(67/20) < 4 < M_0(33/10); consequently\nsum over v in Z^6, v != 0, of |v|^(-2s) has no zero with Re s >= 3.35.",
+ "frozen_statement_sha256": "fc5073d0f3cfbcb9c67a48ac1103e7bf445c0f7eb9226f3e888fffa1a1fecfb4",
+ "frozen_file_sha256": "471d3cb802f11879d723af4ac7a0e0de3738c9be091cc902c04190fdf3f7637c",
+ "what_is_and_is_not_shown": "Shown by computation: two inequalities and the checks listed. Shown only by a written argument: the implication. Not shown: where the zeros to the right of Re s = 3 are.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 4,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H126",
+  "ok": true,
+  "range": "sigma = 3.3, 3.35, 3.4, 3.45; assembly at 5",
+  "seconds": 14.8
+ },
+ "run_detail": {
+  "Jacobi's formula for r_6(n), n <= 3000": true,
+  "K3 value (display)": [
+   4.989227092845356,
+   4.989227094914761
+  ],
+  "M_0(3.3), M_0(3.35), M_0(3.4), M_0(3.45) (display of the enclosures)": [
+   [
+    4.1233643457732425,
+    4.123364348430255
+   ],
+   [
+    3.641373082737609,
+    3.641373084247958
+   ],
+   [
+    3.279310431608861,
+    3.279310432483647
+   ],
+   [
+    2.9972686353983877,
+    2.997268635912259
+   ]
+  ],
+  "assembly: Dirichlet series of r_6 at 5 overlaps 16 zeta(3) L(5) - 4 zeta(5) L(3)": true,
+  "assembly: M_0(5) overlaps its product form (p < 2000, tolerance 1e-6)": true,
+  "coefficients of g_p non-negative (p = 3 mod 4, p < 200, first 40)": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 M_0(3.3) < 4": false,
+   "K2 4 < M_0(3.45)": false,
+   "K3 M_0(3.35) < 4 with L(sigma)/zeta(sigma) inverted": false
+  },
+  "hand estimates written before the run": "M_0(3.4) about 3.35, M_0(3.35) about 3.76, M_0(3.3) about 4.23",
+  "non-vacuity: relative width of the enclosures below 1e-6": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found (one query, snippets). The natural reference (arXiv:1909.07112) was not read and may contain a bound. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'zeros Epstein zeta function sum of six squares real part greater than 3 zero-free half-plane' -> Travenec-Samaj (arXiv:1909.07112, off-critical zeros of hypercubic Epstein zeta functions), McPhedran et al. (arXiv:1601.01724), Strombergsson-Sodergren (arXiv:1305.1333, zero-free half-plane of a random Epstein zeta function); no explicit bound for Z^6 or for a stripe order of Z^4 in the snippets; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Days, as H101.",
+ "scripts": [
+  "experiments/h126.py",
+  "experiments/round10_lib.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

@@ -1,0 +1,70 @@
+{
+ "id": "H119",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True: by enumeration of E8 for m <= 10 and through (theta_4^2 theta_3^6 + theta_3^2 theta_4^6)/2 for m <= 2000, the sums of the root character are B(m) = 16 sigma_3(m) - 288 sigma_3(m/2) + 512 sigma_3(m/4), i.e. 16 (1 - 2X)(1 - 16X) zeta(s) zeta(s-3) with X = 2^(-s) (variable m). The orthogonality of the 256 characters of E8/2E8 (1 + 120 + 135) holds for m <= 10. Both charged E8 sums are single Euler products with one extra polynomial at the prime 2; their zeros off the critical line Re s = 2 lie on Re s = 4 and Re s = 1. The exact search of RAMA finds no infinite product with exponents of period at most 24 for this series (H143), unlike theta_4^8 for the D8 character.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "enumeration, series and a character-orthogonality check, three controls false",
+  "N": "follows from H118 and orthogonality, which is how it was predicted; not an obvious corollary",
+  "V": "not found in the snippets of one query",
+  "F": "needs the space of modular forms of weight 4 and level 4"
+ },
+ "statement": "With v = (1, 1, 0, ..., 0) and chi_v(x) = (-1)^(x.v): for 1 <= m <= 10 by enumeration of E8 and for m <= 2000 through the coefficient of q^(2m) in\n(theta_4(q)^2 theta_3(q)^6 + theta_3(q)^2 theta_4(q)^6)/2: sum over x in E8, |x|^2 = 2m, of chi_v(x) = 16 sigma_3(m) for m odd and\n-((96 * 8^k + 240)/7) sigma_3(u) for m = 2^k u, k >= 1, u odd.",
+ "frozen_statement_sha256": "baa98fab77b33f652ec8ebbc719e3239c82e2c3f903a0a1999fc5240bbdbf0a2",
+ "frozen_file_sha256": "96ae6e8f8e3b8240a8b4de5a16532482dbaf4ac5ab47f45a5e01c9c1f97e22c6",
+ "what_is_and_is_not_shown": "Shown: m <= 2000. Not shown: all m (no cusp form in weight 4, level 4: a cited fact, not checked here).",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "The plan wrote the orthogonality check with a wrong first term and right side; the script uses the correct identity and says so.",
+ "run": {
+  "cases": 2010,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H119",
+  "ok": true,
+  "range": "m <= 10 by enumeration; m <= 2000 through theta series",
+  "seconds": 0.2
+ },
+ "run_detail": {
+  "B(1..10) by enumeration": [
+   16,
+   -144,
+   448,
+   -912,
+   2016,
+   -4032,
+   5504,
+   -7056,
+   12112,
+   -18144
+  ],
+  "B(m) = 16 sigma_3(m) - 288 sigma_3(m/2) + 512 sigma_3(m/4), m <= 2000 (16 (1 - 2X)(1 - 16X) zeta(s) zeta(s-3), X = 2^(-s), variable m)": true,
+  "character orthogonality for m <= 10: N(m) + 120 B(m) + 135 A(m) = 256 * 240 sigma_3(m/4)": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 -16 sigma_3(m) for m odd": false,
+   "K2 (96 * 8^k - 240)": false,
+   "K3 v = (2,0,...,0) gives the same sums (m <= 10)": false
+  },
+  "enumeration = series, m <= 10": true,
+  "note": "The plan wrote the orthogonality check with '1' in place of the number of vectors N(m) = 240 sigma_3(m) and with the right side '256 #{x: |x|^2 = m/2}'; the line above is the correct identity (vectors of 2 E8 of norm 2m are twice vectors of norm m/2 = 2 (m/4))."
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found (one query). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'E8 lattice theta function with character E8/2E8 twisted theta series theta_4^8 sigma_3 alternating sum eight squares E8 D8 coset' -> string-theory papers with the D8 characters (theta_3^8 +- theta_4^8)/2; nothing on the root character; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None planned.",
+ "scripts": [
+  "experiments/h119.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

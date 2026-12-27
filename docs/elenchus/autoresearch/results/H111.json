@@ -1,0 +1,90 @@
+{
+ "id": "H111",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "Both parts hold: (i) for n <= 400 and (ii) modulo q^2001. The sublattice x + y + z = 0 mod 3 of Z^3 is A2 (scaled by sqrt 2) plus sqrt3 Z, so the tri3 function is (3 zeta of that sublattice - zeta of Z^3)/2. On the range, a_tri3(n) is never negative when 9 | n. One line of the plan (the 'positive control') was badly worded and is replaced in the script by the link it meant, which holds.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "two independent computations (enumeration and theta series), three controls false",
+  "N": "a sublattice decomposition",
+  "V": "known in substance (the cubic theta functions of the Borweins)",
+  "F": "days in Lean for (i); (ii) needs the theta series of A2"
+ },
+ "statement": "(i) For 1 <= n <= 400: a_tri3(n) = -r_3(n)/2 if n = 1 mod 3, r_3(n)/4 if n = 2 mod 3, and (9 r_3(n/9) - r_3(n))/8 if 3 | n.\n(ii) Modulo q^2001, with theta(q) = sum_{m in Z} q^(m^2) and a(q) = sum_{m,k in Z} q^(m^2 + mk + k^2):\ntheta(q)^3 + 2 ((3 theta(q^9) - theta(q))/2)^3 = 3 a(q^2) theta(q^3).",
+ "frozen_statement_sha256": "22a6287ebd01e44230b3f79f89d9b05b021d0d036169e156e537ff66b15133d4",
+ "frozen_file_sha256": "56a61b39944a9274cd59ef87967691986d124d972c390af1b2f3485c0205a2f4",
+ "what_is_and_is_not_shown": "Shown: finite checks. Not shown: (ii) for all powers of q (it follows from the sublattice decomposition, not machine-checked).",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "The plan's positive control ('u^3 has the coefficients a_tri3') was badly worded; the script tests the link theta^3 + 2 u^3 = 3 * (series of the sublattice) instead and says so.",
+ "run": {
+  "cases": 2401,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H111",
+  "ok": true,
+  "range": "n <= 400 (i); modulo q^2001 (ii)",
+  "seconds": 0.1
+ },
+ "run_detail": {
+  "(i) holds for n <= 400": true,
+  "(ii) holds modulo q^2001": true,
+  "a_tri3(1..12)": [
+   "-3",
+   "3",
+   "-1",
+   "-3",
+   "6",
+   "-3",
+   "0",
+   "3",
+   "3",
+   "-12",
+   "6",
+   "-1"
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 r_3(n)/2 for n = 2 mod 3": false,
+   "K2 the constant 3 replaced by 2 in front of theta(q^9)": false,
+   "K3 a(q) in place of a(q^2)": false
+  },
+  "link: theta^3 + 2 u^3 = 3 * (series of the v with x+y+z = 0 mod 3), n <= 400": true,
+  "note": "The plan's positive control ('u^3 has the coefficients a_tri3') was badly worded: the tested link is the line above, which is what (ii) means; a_tri3 = c_0 - (r_3 - c_0)/2.",
+  "r_3(1..12)": [
+   6,
+   12,
+   8,
+   6,
+   24,
+   24,
+   0,
+   12,
+   30,
+   24,
+   24,
+   8
+  ],
+  "sign of a_tri3(n) for 9 | n, n <= 400": [
+   0,
+   1
+  ]
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known in substance (Borwein cubic theta functions); what is useful to the lab is the consequence for the dominance threshold, H116. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Borwein cubic theta function a(q) = a(q^4) + 6 q psi(q^2) psi(q^6) theta_4(q) theta_4(q^3) kagome lattice sum' -> the literature on the cubic theta functions (Borwein-Borwein-Garvan, 'Some cubic modular identities of Ramanujan', Trans. AMS 1994; Chan-Wang); the identity was not visible in the snippets and is quoted from memory; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Days for (i).",
+ "scripts": [
+  "experiments/h111.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

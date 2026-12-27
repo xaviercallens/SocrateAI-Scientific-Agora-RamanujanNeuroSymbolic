@@ -1,0 +1,79 @@
+{
+ "id": "H113",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "Both parts hold. (i) Exactly 24 of the 124 vectors L give rational coefficients, those with entries 0, +-1, +-2 (this is already decided by n = 1). (ii) (5 theta(q^5)^2 - theta(q)^2)/4 = prod (1 - q^n)(1 - q^(4n))(1 + q^(10n-5)) modulo q^2001, and it is the generating function of the order cos(2 pi (x+2y)/5) on Z^2, whose Dirichlet series is therefore (5^(1-s) - 1) zeta(s) L(s, chi_-4).",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "enumeration and series, three controls false",
+  "N": "(i) is decided by the first layer; (ii) is a classical identity",
+  "V": "(ii) known (Ramanujan, second notebook, chapter 19; Berndt, Notebooks III), quoted from memory",
+  "F": "(i) hours; (ii) needs theta-function identities of level 20"
+ },
+ "statement": "(i) Among the 124 non-zero L in (Z/5)^3, the sequence c_1^L(n) - c_2^L(n), 1 <= n <= 200 (notation of H112), is identically zero exactly for the 24\nvectors L whose entries are 0, +-1, +-2 in some order. (ii) Modulo q^2001: (5 theta(q^5)^2 - theta(q)^2)/4 = prod_{n>=1} (1 - q^n)(1 - q^(4n))(1 + q^(10n-5)),\nand the left side is the generating function of sum over x^2 + y^2 = n of cos(2 pi (x + 2y)/5).",
+ "frozen_statement_sha256": "0dcecca4611574bcb3c00f282f84396de310e6e1470ad500f1a3784092ea4fb9",
+ "frozen_file_sha256": "235c7d9d94b6c42b6432f75a3eddcd96248872855a76241325a646f5815a85db",
+ "what_is_and_is_not_shown": "Shown: finite checks.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 4126,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H113",
+  "ok": true,
+  "range": "124 vectors L, n <= 200 (i); modulo q^2001 (ii)",
+  "seconds": 3.1
+ },
+ "run_detail": {
+  "(ii) generating function of the charged sums of Z^2, n <= 2000": true,
+  "(ii) product identity modulo q^2001": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 (i) with 'exactly the vectors with one zero entry'": false,
+   "K2 the product with (1 - q^(10n-5))": false,
+   "K3 the constant 5 replaced by 4": false
+  },
+  "number of L with c_1 = c_2 for all n <= 200": 24,
+  "product coefficients 0..12": [
+   1,
+   -1,
+   -1,
+   0,
+   -1,
+   3,
+   0,
+   0,
+   -1,
+   -1,
+   3,
+   0,
+   0
+  ],
+  "types of these L": [
+   [
+    0,
+    1,
+    2
+   ]
+  ]
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known (Ramanujan / Berndt for the product); not read today. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None planned.",
+ "scripts": [
+  "experiments/h113.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

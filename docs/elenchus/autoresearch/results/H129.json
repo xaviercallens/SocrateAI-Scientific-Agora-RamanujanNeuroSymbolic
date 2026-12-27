@@ -1,0 +1,67 @@
+{
+ "id": "H129",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "True for n <= 2000: Ramanujan's formula for 24 squares, as recalled from memory, with the constant 259. In r_24(1) = 48 the share of tau is 2072/2073.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact series, three controls false at n = 1 or 2",
+  "N": "classical",
+  "V": "known (Ramanujan 1916)",
+  "F": "needs modular forms of weight 12"
+ },
+ "statement": "For 1 <= n <= 2000: r_24(n) = (16/691) sigma*_11(n) + (128/691) ((-1)^(n-1) 259 tau(n) - 512 tau(n/2)), where sigma*_11(n) = sigma_11(n) for n odd and\n(sum of the 11th powers of the even divisors) - (sum of the 11th powers of the odd divisors) for n even. So the coefficient -48 of the first term of the alternating\nsum of Z^24 comes from tau for 33152/33168 of its value.",
+ "frozen_statement_sha256": "d72e64e1ce2c24b9c4435304e7854896c9d937279b3dc6a0dc6ea4838ccd7b37",
+ "frozen_file_sha256": "5487a0591f225bcb90968c485c55a598143a83c5b59dfd3ddcbc680055232825",
+ "what_is_and_is_not_shown": "Shown: n <= 2000.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 2000,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H129",
+  "ok": true,
+  "range": "1 <= n <= 2000",
+  "seconds": 0.2
+ },
+ "run_detail": {
+  "controls (True = perturbed statement still holds)": {
+   "K1 259 replaced by 258": false,
+   "K2 the term -512 tau(n/2) dropped": false,
+   "K3 sigma*_11 replaced by sigma_11": false
+  },
+  "first n where each control fails": {
+   "K1": 1,
+   "K2": 2,
+   "K3": 2
+  },
+  "r_24(1..5)": [
+   48,
+   1104,
+   16192,
+   170064,
+   1362336
+  ],
+  "share of tau in r_24(1) = 48": "2072/2073"
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h129.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

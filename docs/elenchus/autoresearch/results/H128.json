@@ -1,0 +1,83 @@
+{
+ "id": "H128",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "True for n <= 3000: r_12(n) = 8 sigma_5(n) - 512 sigma_5(n/4) + 16 c(n) with c the coefficients of q prod (1 - q^(2j))^12, which vanish at even n and are multiplicative on 5481 coprime pairs. So the alternating sum of Z^12, like that of Z^6 (H83), is a sum of two Euler products.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact series, three controls false",
+  "N": "classical",
+  "V": "known (Glaisher 1907; Ramanujan 1916)",
+  "F": "needs modular forms of weight 6"
+ },
+ "statement": "For 1 <= n <= 3000: r_12(n) = 8 sigma_5(n) - 512 sigma_5(n/4) + 16 c(n), where sum c(n) q^n = q prod_{j>=1} (1 - q^(2j))^12; c(n) = 0 for n even, and\nc(mn) = c(m) c(n) for coprime m, n <= 3000 with mn <= 3000. So sum (-1)^n r_12(n) n^(-s) is an Eisenstein series minus 16 L(c, s): two Euler products, as for Z^6.",
+ "frozen_statement_sha256": "4a670adf809fa18bf3f8eb677352fd0cf3750cb87eb4a36be8ade558f9deaff6",
+ "frozen_file_sha256": "5614367622fd6c18d85c3352cf10c2ec8938804dabe21baff629b1ee5a5aab68",
+ "what_is_and_is_not_shown": "Shown: n <= 3000.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 8481,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H128",
+  "ok": true,
+  "range": "1 <= n <= 3000",
+  "seconds": 0.4
+ },
+ "run_detail": {
+  "c multiplicative": true,
+  "c vanishes at even n": true,
+  "c(1..15)": [
+   1,
+   0,
+   -12,
+   0,
+   54,
+   0,
+   -88,
+   0,
+   -99,
+   0,
+   540,
+   0,
+   -418,
+   0,
+   -648
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 8 sigma_5(n) - 512 sigma_5(n/4) alone": false,
+   "K2 16 c(n) replaced by 16 times the coefficients of q prod (1 - q^j)^12": false,
+   "K3 r_12(n)/24 multiplicative on the same pairs": false
+  },
+  "coprime pairs tested": 5481,
+  "formula": true,
+  "r_12(1..6)": [
+   24,
+   264,
+   1760,
+   7944,
+   25872,
+   64416
+  ]
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h128.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

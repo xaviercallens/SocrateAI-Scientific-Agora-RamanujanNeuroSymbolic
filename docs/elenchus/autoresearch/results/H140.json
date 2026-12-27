@@ -1,0 +1,69 @@
+{
+ "id": "H140",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "True for 2 <= m <= 8 and p = j/20, with equality exactly for m = 2. A consequence of the Cohn-Kumar theorem in dimension 1. Control K3 did not fail and is a design error (the perturbed inequality is weaker than the statement).",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact, two of three controls false",
+  "N": "theorem",
+  "V": "known (Cohn-Kumar 2007)",
+  "F": "-"
+ },
+ "statement": "For 2 <= m <= 8 and p = j/20, j = 1..19: (m - 2) theta(p^((m-1)^2)) + theta(p^((m-1)^2 m^2)) >= (m - 1) theta(p^(m^2)), with equality exactly for m = 2\n(theta(q) = sum q^(n^2)).",
+ "frozen_statement_sha256": "4ae8ce45d90b500a8abb4679eba06809f2cfa14606a6488e45c371268a99cdbc",
+ "frozen_file_sha256": "11e947f2351f6f0e48afac87e1467b77521dd87b1f67c20000e088739457aae9",
+ "what_is_and_is_not_shown": "Shown: the range.",
+ "evidence": "see run_detail",
+ "controls": "ONLY 2 of 3 perturbed statements are false. K3 was badly designed (weaker statement).",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 133,
+  "controls_failed": 2,
+  "controls_total": 3,
+  "id": "H140",
+  "ok": true,
+  "range": "2 <= m <= 8, p = j/20",
+  "seconds": 1.2
+ },
+ "run_detail": {
+  "K3 comment": "K3 was badly designed: a smaller exponent makes theta larger, so the perturbed inequality is weaker than the statement and true. It is counted as a control that did not fail.",
+  "controls (True = perturbed statement still holds)": {
+   "K1 strict inequality for m = 2": false,
+   "K2 the reverse inequality for m = 3": false,
+   "K3 exponent (m-1) m^2 in place of (m-1)^2 m^2": true
+  },
+  "smallest certified margin (display; m, p)": [
+   2.1316282072803006e-63,
+   8,
+   "1/20"
+  ],
+  "strict by m": {
+   "2": false,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h140.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

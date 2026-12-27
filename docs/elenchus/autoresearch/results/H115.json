@@ -1,0 +1,87 @@
+{
+ "id": "H115",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True for n <= 400 at the three sites: b_A = 6 a_col - 2 a_nacl, b_B = 12 a_col + 4 a_nacl, b_O = 2 a_col + 2 a_nacl; the same from the second oxygen site; and sum b_O(n) q^n = 4 theta_4(q)^2 theta_3(q^4) - 4. So the three site sums of the ideal perovskite, which the lab computes as a new material (F47, floats), are combinations of two functions it has already certified; the layer function does not enter. With the charges (1, 5, -2) the relations fail (control).",
+ "score": 7,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 1,
+  "F": 3
+ },
+ "score_reasons": {
+  "E": "both sides by enumeration, a second oxygen site, a generating-function side check, three controls false",
+  "N": "parity classes in doubled coordinates (elementary once seen)",
+  "V": "not found in the snippets of one query (s7)",
+  "F": "hours in Lean"
+ },
+ "statement": "Ideal cubic perovskite in doubled coordinates: A (charge 2) at (2Z)^3, B (charge 4) at (2Z+1)^3, O (charge -2) at the points with exactly two odd coordinates.\nFor a site x let b_x(n) = sum of q_x q_y over the sites y != x with |y - x|^2 = n. For 1 <= n <= 400:\nb_A(n) = 6 a_col(n) - 2 a_nacl(n), b_B(n) = 12 a_col(n) + 4 a_nacl(n), b_O(n) = 2 a_col(n) + 2 a_nacl(n) (x = (0,0,0), (1,1,1), (1,1,0)).",
+ "frozen_statement_sha256": "bbae90a5558c5d27dbc5f3098b9823c68633f4dce7da725ff928a162e6f4d017",
+ "frozen_file_sha256": "4cd6dca5deee0b3aa5027770f75fe251088aba7dfefdde3da96040dde1029f30",
+ "what_is_and_is_not_shown": "Shown: n <= 400. The general statement follows from the weights by n mod 4 written in the Source section (not machine-checked). Nothing is shown about zeros.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 1200,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H115",
+  "ok": true,
+  "range": "1 <= n <= 400, three sites",
+  "seconds": 0.3
+ },
+ "run_detail": {
+  "b_A(1..8)": [
+   0,
+   -48,
+   64,
+   24,
+   0,
+   -96,
+   0,
+   48
+  ],
+  "b_B(1..8)": [
+   -48,
+   0,
+   64,
+   96,
+   -192,
+   0,
+   0,
+   192
+  ],
+  "b_O the same from the site (1,0,1)": true,
+  "b_O(1..8)": [
+   -16,
+   16,
+   0,
+   24,
+   -64,
+   32,
+   0,
+   48
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 the coefficients of b_A and b_B exchanged": false,
+   "K2 charges (1, 5, -2) with the same right sides": false,
+   "K3 b_O = 2 a_col - 2 a_nacl": false
+  },
+  "neutrality of the cell (2 + 4 - 6)": true,
+  "side prediction: sum b_O(n) q^n = 4 theta_4(q)^2 theta_3(q^4) - 4": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found (one query, snippets only). Elementary; could well be in the Madelung literature. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'perovskite Madelung constant expressed in terms of simple cubic lattice sums NaCl CsCl relation site potentials ABO3' -> arXiv:2512.18138 (pair-by-pair superposition, CaTiO3 among the examples), arXiv:2105.08922 (cuboidal lattices); no closed relation with the two simple cubic orders in the snippets; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Hours: weights by parity class.",
+ "scripts": [
+  "experiments/h115.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

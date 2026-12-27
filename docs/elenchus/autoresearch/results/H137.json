@@ -1,0 +1,102 @@
+{
+ "id": "H137",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True at the two points. With the four registries of the half lattice of Z^2 (not equivalent: three couplings), among the 802 classes of words of length <= 8: at (z, x) = (1/2, 1/2) the alternation of the two diagonal registries (0 3, body-centred stacking) is the only minimiser; at (1/100, 1/2) it is not, and the minimiser is the zigzag 4-cycle 0 3 1 2 (the printed word 0 1 2 3 is the same class), as predicted. The hand estimates written before the run (0.585, 0.607, 0.615; 0.0627, 0.0064, 0.0095, 0.0101) are reproduced. A frustrated case in the lab's sense: the best stacking depends on the scale.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "all words of length <= 8, exact rationals with explicit tails, three controls false, values predicted by hand",
+  "N": "three characters of Z2^2 that cannot all alternate; no general theory used",
+  "V": "nothing on this case in the snippets of one query",
+  "F": "two finite inequalities between theta values; a general statement is not formulated"
+ },
+ "statement": "For a cyclic word s over Z2^2 let E_s(z, x) = sum_{k>=1} x^(k^2) (1/L) sum_i T(s_(i+k) - s_i), with T(0,0) = theta_3(z^4)^2, T(1,0) = T(0,1) = theta_2(z^4) theta_3(z^4),\nT(1,1) = theta_2(z^4)^2 (theta_2(z^4) = 2 z (1 + z^8 + z^24 + ...)). Among the words of length <= 8: (a) at (z, x) = (1/2, 1/2) the minimum is attained exactly by the\nrepetitions of the word (0,0), (1,1); (b) at (z, x) = (1/100, 1/2) that word is not a minimiser: the zigzag cycle (0,0), (1,1), (1,0), (0,1) is strictly lower.",
+ "frozen_statement_sha256": "386b4d2bddd5177ac9fd2558e86bd139ec301a49a187d26d703ebe1ae220d851",
+ "frozen_file_sha256": "9de448c9a56b4ec17a119bfd8648095927167e584145e8167d2cd98c60381016",
+ "what_is_and_is_not_shown": "Shown: two points (z, x), words of length <= 8. Not shown: where the change happens, longer words.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 1604,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H137",
+  "ok": true,
+  "range": "words of length <= 8 over Z2^2, two points (z, x)",
+  "seconds": 3.1
+ },
+ "run_detail": {
+  "(a) every other class is above the word 0 3 at (1/2, 1/2)": true,
+  "(b) zigzag below 0 3 at (1/100, 1/2)": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 the word 0 3 is a minimiser at both points": false,
+   "K2 the zigzag is a minimiser at both points": false,
+   "K3 at (1/2, 1/2) the word 0 1 is lower than 0 3": false
+  },
+  "energies at (1/100, 1/2) (display), same words": [
+   [
+    0.06271604256614573,
+    0.06271604256614573
+   ],
+   [
+    0.006385181094338228,
+    0.006385181094338228
+   ],
+   [
+    0.009528331129045001,
+    0.009528331129045001
+   ],
+   [
+    0.010079322086506418,
+    0.010079322086506418
+   ]
+  ],
+  "energies at (1/2, 1/2) (display): 0 3, zigzag, 0 1 2 (three-cycle), 0 1 3 2 (square cycle)": [
+   [
+    0.5850075501605532,
+    0.5850075501605532
+   ],
+   [
+    0.6070088616525449,
+    0.6070088616525449
+   ],
+   [
+    0.6149908959791472,
+    0.6149908959791472
+   ],
+   [
+    0.6299271152550158,
+    0.6299271152550158
+   ]
+  ],
+  "hand estimates written before the run": "at (1/2, 1/2): 0.585, 0.607, 0.615; at (1/100, 1/2): 0.0627, 0.0064, 0.0095, 0.0101",
+  "it is the zigzag (side prediction)": true,
+  "lowest class at (1/100, 1/2) (a word of it)": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "lowest class certified below all classes that are not its repetitions": true,
+  "signature classes": 802
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found (one query). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'stacking sequences four registries layers theta function energy minimizer periodic stacking ABCD Gaussian interaction lattices layering' -> Betermin-Petrache, arXiv:1607.08716 (general finite group H of shifts; minimality of the period-|H| stackings under a condition on the scale); nothing specific on four or five registries, on honeycomb layers or on a square-layer case; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None planned.",
+ "scripts": [
+  "experiments/h137.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

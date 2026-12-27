@@ -1,0 +1,82 @@
+{
+ "id": "H118",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "True: by enumeration of E8 for m <= 10 (794,160 vectors) and through theta series for m <= 2000, the D8 character sums are (-1)^m r_8(m), i.e. the series theta_4^8; in the variable m the Dirichlet series is -16 (1 - 2^(4-s)) zeta(s) zeta(s-3).",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "enumeration and series agree, three controls false",
+  "N": "2 theta_D8 - theta_E8 = theta_4^8 at once",
+  "V": "known (Jacobi's eight squares)",
+  "F": "needs Jacobi's formula"
+ },
+ "statement": "Let E8 = D8 union (D8 + (1/2)^8) and chi(x) = +1 on D8, -1 on the other coset. For 1 <= m <= 10 by enumeration, and for m <= 2000 through\n2 theta_D8 - theta_E8 (with #{x in E8: |x|^2 = 2m} = 240 sigma_3(m)): sum over x in E8, |x|^2 = 2m, of chi(x) = (-1)^m r_8(m) = (16/7)(8^(k+1) - 15) sigma_3(u)\nfor m = 2^k u, u odd. So the Dirichlet series is -16 * 2^(-s) (1 - 2^(4-s)) zeta(s) zeta(s-3): no zero in Re s > 4, zeros on Re s = 4 at s = 4 + 2 pi i j / ln 2.",
+ "frozen_statement_sha256": "729b5850e7687b1c7289e4e22519dd9d090d679326beaf79e631bc843d59f818",
+ "frozen_file_sha256": "7ffe4c966eea48bb7a2759c242c06fbd8dc558fd6073b04a4c91839ccecce542",
+ "what_is_and_is_not_shown": "Shown: finite checks.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 2010,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H118",
+  "ok": true,
+  "range": "m <= 10 by enumeration; m <= 2000 through theta series",
+  "seconds": 0.2
+ },
+ "run_detail": {
+  "#E8 vectors = 240 sigma_3(m), m <= 10": true,
+  "A(1..10) by enumeration": [
+   -16,
+   112,
+   -448,
+   1136,
+   -2016,
+   3136,
+   -5504,
+   9328,
+   -12112,
+   14112
+  ],
+  "A(m) = -16 sigma_3(m) + 256 sigma_3(m/2), m <= 2000 (the Dirichlet series -16 (1 - 2^(4-s)) zeta(s) zeta(s-3) in the variable m)": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 A(m) = r_8(m) without the sign": false,
+   "K2 (8^(k+1) - 1) in place of (8^(k+1) - 15)": false,
+   "K3 the root character (-1)^(x_1 + x_2) gives the same sums (m <= 10)": false
+  },
+  "enumeration = series, m <= 10": true,
+  "note": "In the variable m the series is sum A(m) m^(-s) = -16 (1 - 16 * 2^(-s)) zeta(s) zeta(s-3); the factor 2^(-s) of the statement comes from writing norms 2m.",
+  "number of vectors, m = 1..10": [
+   240,
+   2160,
+   6720,
+   17520,
+   30240,
+   60480,
+   82560,
+   140400,
+   181680,
+   272160
+  ]
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'E8 lattice theta function with character E8/2E8 twisted theta series theta_4^8 sigma_3 alternating sum eight squares E8 D8 coset' -> string-theory papers with the D8 characters (theta_3^8 +- theta_4^8)/2; nothing on the root character. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h118.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

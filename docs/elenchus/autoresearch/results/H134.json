@@ -1,0 +1,72 @@
+{
+ "id": "H134",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "false",
+ "status_note": "FALSE. Among the 268 balanced words of length 12 with adjacent letters different (13 autocorrelation classes), the same class maximises D at x = 1/20, 1/2 and 19/20: ABABACACBCBC (blocks ABAB, ACAC, BCBC; hexagonality 2/3), certified at the three points. The guess that short and long range would pick different words was wrong: the word of largest hexagonality in W also has the most weight at the lowest frequency.",
+ "score": 0,
+ "score_breakdown": {
+  "E": 0,
+  "N": 0,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "refuted by exact rationals at the three points",
+  "N": "-",
+  "V": "-",
+  "F": "-"
+ },
+ "statement": "Let W be the set of cyclic words of length 12 over {A, B, C} with adjacent letters different (cyclically) and each letter exactly four times.\nNo word of W maximises D_s(x) over W at all three points x = 1/20, 1/2, 19/20.",
+ "frozen_statement_sha256": "d759956def10b5669dd307eaf109a2ad173dd5136ba4300c28addded9026d364",
+ "frozen_file_sha256": "e2ff81bc377c1a994ce6407de11c8d11e2f346b87c851c37664937b48a7cda32",
+ "what_is_and_is_not_shown": "Shown: a universal maximiser at three scales for period 12. Not shown: other scales, other periods.",
+ "evidence": "see run_detail",
+ "controls": "2 of 2 perturbed statements are false, as required. ",
+ "counterexample": "The word ABABACACBCBC maximises D_s(x) over W at x = 1/20, 1/2 and 19/20 (lower bound above the upper bounds of the 12 other classes at each point).",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 39,
+  "controls_failed": 2,
+  "controls_total": 2,
+  "id": "H134",
+  "ok": false,
+  "range": "balanced words of length 12, three scales",
+  "seconds": 0.6
+ },
+ "run_detail": {
+  "autocorrelation classes": 13,
+  "controls (True = perturbed statement still holds)": {
+   "K1 the minimiser over W changes between the three points": false,
+   "K2 the maximiser at 1/20 has hexagonality below 8/12": false
+  },
+  "maximiser at 1/20, 1/2, 19/20": [
+   "ABABACACBCBC",
+   "ABABACACBCBC",
+   "ABABACACBCBC"
+  ],
+  "maximisers certified": true,
+  "minimiser at the three points": [
+   "ABCABCABCABC",
+   "ABCABCABCABC",
+   "ABCABCABCABC"
+  ],
+  "the same class maximises at the three points": true,
+  "their hexagonality": [
+   "2/3",
+   "2/3",
+   "2/3"
+  ],
+  "words in W (first letter A)": 268
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not relevant (false). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h134.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

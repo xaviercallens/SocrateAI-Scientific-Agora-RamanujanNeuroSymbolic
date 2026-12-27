@@ -1,0 +1,86 @@
+{
+ "id": "H114",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "The four parts hold for n <= 1200: 2 a_zns - a_cscl = a_nacl(n/4), a_dia + a_zns = r_3(n/4) + a_nacl(n/4), and the two closed forms. Consequence for the lab: a zero of the NaCl function is a point where 2 Z_zns = Z_cscl. One control (K3) did not fail and is a design error: replacing 'n = 3 mod 8' by 'n = 3 mod 4' changes nothing because r_3(n) = 0 for n = 7 mod 8.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 3
+ },
+ "score_reasons": {
+  "E": "brute force in the lab's coordinates; two of three controls false, the third is equivalent to the statement",
+  "N": "parity classes",
+  "V": "linear relations between the Madelung constants of these structures are classical (Benson and van Zeggeren, quoted by Bukovszky 1965; Zucker 1975), not read",
+  "F": "hours in Lean"
+ },
+ "statement": "Let a_cscl(n) = #{v in (2Z)^3, |v|^2 = n} - #{v in (2Z+1)^3, |v|^2 = n}; a_zns(n) = #{v in 2 D3} - #{v in 2 D3 + (1,1,1)} and\na_dia(n) = #{v in 2 D3} + #{v in 2 D3 + (1,1,1)} (same norm condition; D3 = integer vectors with even coordinate sum). For 1 <= n <= 1200:\n2 a_zns(n) - a_cscl(n) = a_nacl(n/4) and a_dia(n) + a_zns(n) = r_3(n/4) + a_nacl(n/4) (both 0 unless 4 | n); moreover\na_cscl(n) = r_3(n/4) - [n = 3 mod 8] r_3(n) and a_zns(n) = [8 | n] r_3(n/4) - [n = 3 mod 8] r_3(n)/2.",
+ "frozen_statement_sha256": "fc1946c847dbf2bafe59eed46570488f615471c140321453fd9462ee4cb509e0",
+ "frozen_file_sha256": "3939d58a6415eb2c67f2cde2019d7c2cc1496cfc0fdeb1d86133473699e6c26d",
+ "what_is_and_is_not_shown": "Shown: the relations for n <= 1200. Not shown: that the published linear relations are these ones (the sources were not read).",
+ "evidence": "see run_detail",
+ "controls": "ONLY 2 of 3 perturbed statements are false. K3 was badly designed (see the note); the run exits with code 1 for that reason.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 4800,
+  "controls_failed": 2,
+  "controls_total": 3,
+  "id": "H114",
+  "ok": true,
+  "range": "1 <= n <= 1200",
+  "seconds": 0.5
+ },
+ "run_detail": {
+  "a_cscl at n = 3, 4, 8, 11, 12": [
+   -8,
+   6,
+   12,
+   -24,
+   8
+  ],
+  "a_dia at the same n": [
+   4,
+   0,
+   12,
+   12,
+   0
+  ],
+  "a_zns at the same n": [
+   -4,
+   0,
+   12,
+   -12,
+   0
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 a_zns - a_cscl = a_nacl(n/4)": false,
+   "K2 the factor 1/2 dropped in a_zns": false,
+   "K3 n = 3 mod 4 in place of 3 mod 8 in a_cscl": true
+  },
+  "non-zero coefficients (cscl, zns) (non-vacuity)": [
+   402,
+   289
+  ],
+  "the four parts": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "|a_dia(n)| = |a_zns(n)| for all n": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Counted as known. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Madelung constants linear relation CsCl NaCl ZnS zinc blende identity lattice sums Zucker' -> linear relations of Benson and van Zeggeren between the Madelung constants of the CaF2, ZnS, NaCl and CsCl types (quoted by Bukovszky 1965); Zucker, J. Phys. A 8 (1975) 1734; the relation itself was not visible; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Hours.",
+ "scripts": [
+  "experiments/h114.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

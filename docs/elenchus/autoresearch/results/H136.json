@@ -1,0 +1,155 @@
+{
+ "id": "H136",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "discard",
+ "status_note": "True on the range (831 classes of words of length <= 9 over five letters, 19 scales): the 5-cycle is the only minimiser; the closest word is ABCDABCDE. Discarded as a repetition of H135 with a shorter range, and because control K3 did not fail (the perturbed bound D >= x^16/9 is true on this range, so it tests nothing).",
+ "score": 5,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact, two of three controls false",
+  "N": "as H135",
+  "V": "as H135",
+  "F": "no proof"
+ },
+ "statement": "For every cyclic word s of length 1 <= L <= 9 over five letters and x = j/20, j = 1..19: sum_{k>=1} (rho_k(s) - [5 | k]) x^(k^2) >= 0, with equality exactly\nwhen s is a repetition of a word of length 5 with five different letters.",
+ "frozen_statement_sha256": "8529ea4c340ff240b8d10b0c1311d61c966353c796653669c84d45f41149cf5f",
+ "frozen_file_sha256": "bba9ff47c3d028f4435e363185b347dc13546b40a44f18e112338b4fb2909a34",
+ "what_is_and_is_not_shown": "Shown: length <= 9, 19 scales.",
+ "evidence": "see run_detail",
+ "controls": "ONLY 2 of 3 perturbed statements are false. K3 did not fail: the bound it perturbs is true on the range.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 15789,
+  "controls_failed": 2,
+  "controls_total": 3,
+  "id": "H136",
+  "ok": true,
+  "range": "words of length <= 9 over 5 letters, x = j/20",
+  "seconds": 13.7
+ },
+ "run_detail": {
+  "autocorrelation classes": 831,
+  "certified negative": [],
+  "classes of the 5-cycle (equality)": 1,
+  "controls (True = perturbed statement still holds)": {
+   "K1 the same statement with [4 | k]": false,
+   "K2 strict inequality for all words": false,
+   "K3 D >= x^16/9 for the other words": true
+  },
+  "least lower bound of D among the other classes (x, value, word)": [
+   [
+    "1/20",
+    6.781684027761221e-22,
+    "ABCDABCDE"
+   ],
+   [
+    "1/10",
+    4.444444438888889e-17,
+    "ABCDABCDE"
+   ],
+   [
+    "3/20",
+    2.919292462254794e-14,
+    "ABCDABCDE"
+   ],
+   [
+    "1/5",
+    2.912709246976e-12,
+    "ABCDABCDE"
+   ],
+   [
+    "1/4",
+    1.0347979263593111e-10,
+    "ABCDABCDE"
+   ],
+   [
+    "3/10",
+    1.9131405284105865e-09,
+    "ABCDABCDE"
+   ],
+   [
+    "7/20",
+    2.2535303057380692e-08,
+    "ABCDABCDE"
+   ],
+   [
+    "2/5",
+    1.908248853829532e-07,
+    "ABCDABCDE"
+   ],
+   [
+    "9/20",
+    1.255471129162481e-06,
+    "ABCDABCDE"
+   ],
+   [
+    "1/2",
+    6.765127182006836e-06,
+    "ABCDABCDE"
+   ],
+   [
+    "11/20",
+    3.09822663543709e-05,
+    "ABCDABCDE"
+   ],
+   [
+    "3/5",
+    0.00012380320210749387,
+    "ABCDABCDE"
+   ],
+   [
+    "13/20",
+    0.00043958132980099514,
+    "ABCDABCDE"
+   ],
+   [
+    "7/10",
+    0.0014025153245065876,
+    "ABCDABCDE"
+   ],
+   [
+    "3/4",
+    0.0040364073799359235,
+    "ABCDABCDE"
+   ],
+   [
+    "4/5",
+    0.010411183348048919,
+    "ABCDABCDE"
+   ],
+   [
+    "17/20",
+    0.023447974861284845,
+    "ABCDABCDE"
+   ],
+   [
+    "9/10",
+    0.04264330559694872,
+    "ABCDABCDE"
+   ],
+   [
+    "19/20",
+    0.05136147615005421,
+    "ABCDABCDE"
+   ]
+  ],
+  "not certified positive": []
+ },
+ "statements_tried": 1,
+ "novelty_search": "As H135. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'stacking sequences four registries layers theta function energy minimizer periodic stacking ABCD Gaussian interaction lattices layering' -> Betermin-Petrache, arXiv:1607.08716 (general finite group H of shifts; minimality of the period-|H| stackings under a condition on the scale); nothing specific on four or five registries, on honeycomb layers or on a square-layer case. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h136.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

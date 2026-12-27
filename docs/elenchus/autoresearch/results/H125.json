@@ -1,0 +1,91 @@
+{
+ "id": "H125",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "The two inequalities are certified: M_1(2.3) = 0.6374 < 1 < M_1(2.15) = 1.5555 (also M_1(2.2) = 1.0913, M_1(2.4) = 0.4194). With the majorant argument of the hypothesis file, the single-stripe sum of Z^4 has no zero with Re s >= 2.3; the method cannot go below the root of M_1 = 1, which lies between 2.2 and 2.3. The hand estimates written before the run (0.64, 1.09, 1.55) are reproduced. Control K3 did not fail and is a design error (it makes the bound smaller).",
+ "score": 6,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "certified enclosures at four abscissas, two assembly checks at sigma = 5 (Dirichlet series against the closed form; product form), exact sign checks; two of three controls false, the third was badly designed",
+  "N": "a short majorant argument, written by the agent, not reviewed",
+  "V": "this instance not found (one query on zeros of lattice sums)",
+  "F": "days in Lean except the enclosures"
+ },
+ "statement": "Let M_1(sigma) = 2 x^2 (1 + 4x)(1 - 2x) zeta(sigma) zeta(sigma - 1)/(L(sigma) L(sigma - 1)), x = 2^(-sigma), L = L(., chi_-4). Then M_1(23/10) < 1 < M_1(43/20);\nconsequently sum over v in Z^4, v != 0, of (-1)^(v_1) |v|^(-2s) has no zero with Re s >= 2.3.",
+ "frozen_statement_sha256": "da4acabb005d1dc1d04d09a2cd115653090e1851aee60e982341360d1e7cc1f0",
+ "frozen_file_sha256": "de6e271e1a096f6af2febab116cea60786d7025ff2b3a28fdbf36a73062fdf3b",
+ "what_is_and_is_not_shown": "Shown by computation: two inequalities, the signs of finitely many Taylor coefficients, two assembly checks. Shown only by a written argument: |R| <= M_1 and the implication. Not shown: that zeros exist to the right of Re s = 2 (not searched), nor the true supremum.",
+ "evidence": "see run_detail",
+ "controls": "ONLY 2 of 3 perturbed statements are false. K3 was badly designed: exchanging zeta and L at sigma - 1 makes the bound smaller; exit code 1 for that reason.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 4,
+  "controls_failed": 2,
+  "controls_total": 3,
+  "id": "H125",
+  "ok": true,
+  "range": "sigma = 2.15, 2.2, 2.3, 2.4; assembly at 5",
+  "seconds": 13.1
+ },
+ "run_detail": {
+  "Dirichlet series at 5 (display)": [
+   3.933386260310466,
+   3.933387760310466
+  ],
+  "K3 comment": "K3 was badly designed: exchanging zeta and L at sigma - 1 makes the bound smaller (compare the K3 value with M_1(2.3)), so the perturbed inequality is true for a trivial reason. It is counted as a control that did not fail.",
+  "K3 value (display)": [
+   0.0683425771228389,
+   0.06834257716687585
+  ],
+  "M_1(2.15), M_1(2.2), M_1(2.3), M_1(2.4) (display of the enclosures)": [
+   [
+    1.555498256933759,
+    1.555498260669077
+   ],
+   [
+    1.091288039097904,
+    1.0912880407901706
+   ],
+   [
+    0.6373568245886948,
+    0.6373568249993794
+   ],
+   [
+    0.41938232962757604,
+    0.4193823297394074
+   ]
+  ],
+  "assembly: Dirichlet series of a_1 at 5 (n <= 4000, tail 12/4000^2) overlaps the closed form": true,
+  "assembly: M_1(5) overlaps its product form (p < 2000, tolerance 1e-6)": true,
+  "closed form at 5 (display)": [
+   3.933387010310466,
+   3.9333870103104975
+  ],
+  "coefficients of h_p non-negative (p = 3 mod 4, p < 200, first 40)": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 M_1(2.15) < 1": false,
+   "K2 1 < M_1(2.4)": false,
+   "K3 M_1(2.3) < 1 with (1 + 2x) for (1 - 2x) and zeta, L exchanged at sigma - 1": true
+  },
+  "hand estimates written before the run": "M_1(2.3) about 0.64, M_1(2.2) about 1.09, M_1(2.15) about 1.55",
+  "non-vacuity: relative width of the enclosures below 1e-6": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found for this sum. Not read: Travenec-Samaj, McPhedran et al. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'zeros Epstein zeta function sum of six squares real part greater than 3 zero-free half-plane' -> Travenec-Samaj (arXiv:1909.07112, off-critical zeros of hypercubic Epstein zeta functions), McPhedran et al. (arXiv:1601.01724), Strombergsson-Sodergren (arXiv:1305.1333, zero-free half-plane of a random Epstein zeta function); no explicit bound for Z^6 or for a stripe order of Z^4 in the snippets; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Days: the majorant inequality; interval tactics for zeta(1.3) and L(1.3).",
+ "scripts": [
+  "experiments/h125.py",
+  "experiments/round10_lib.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

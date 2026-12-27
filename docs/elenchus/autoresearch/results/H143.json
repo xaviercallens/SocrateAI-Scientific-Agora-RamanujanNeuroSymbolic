@@ -1,0 +1,512 @@
+{
+ "id": "H143",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "false",
+ "status_note": "FALSE as stated: the search returned a product for 14 series, not 12. The 12 predicted products were all found and 10 of the 12 predicted absences were confirmed, but two series predicted to have no product have one: the kagome q = 0 order, eta(q)^2 eta(q^3)^2/(eta(q^2) eta(q^6)) = theta_4(q) theta_4(q^3), and the CuO2 plane seen from a copper, 4 eta(q)^2 eta(q^8)^5/(eta(q^2) eta(q^4)^2 eta(q^16)^2). All 14 candidates pass the batch gate (rebuilt on 160 coefficients, canary refused); the two unpredicted ones were then checked modulo q^2001 (h143_after_run.py), and the first is a classical identity of the cubic theta functions. The engine was right and the prediction wrong. Control K2 did not fail: with the period limited to 12 the sqrt5 order is still found, in the variable -q, where its exponents have period 10.",
+ "score": 0,
+ "score_breakdown": {
+  "E": 0,
+  "N": 0,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "refuted by the run (two products exist that the statement excludes)",
+  "N": "-",
+  "V": "-",
+  "F": "-"
+ },
+ "statement": "`rama_search.search` with 160 coefficients and maximal period 24 returns a candidate product exactly for these twelve series: Z^3, NaCl, col, lay, tri3,\nthe 120-degree order of A2, E8 with kernel D8, the checkerboard of Z^2, perovskite from O, the sqrt5 order of Z^2, the rational five-state order of Z^3 (L = (1, 2, 0)),\nthe single stripe of Z^4; and none for these twelve: FCC, BCC, CsCl, ZnS, diamond, A2, kagome q = 0, E8 with the root character, CuO2 from Cu, perovskite from A,\nperovskite from B, the rational trace of pent and pent2.",
+ "frozen_statement_sha256": "be3b6649b59f9c9503ed90e465408aac2c423fdb23f1f84df9505467ebad6148",
+ "frozen_file_sha256": "2c5e40e59c51cd302b6d9c8e5acb3d6279de10f8de8cbb7dfa3f50a1c464659a",
+ "what_is_and_is_not_shown": "Shown: on 160 coefficients, which of the 24 series have a product with exponents of period at most 24; two of them re-checked on 2001 coefficients. Not shown: that the ten others have no product at all (only: none with period <= 24 and exponents |a_n| <= 48 on this range); a candidate is not a proof.",
+ "evidence": "see run_detail",
+ "controls": "ONLY 1 of 2 perturbed statements are false. K2 did not fail (see the note): the period bound is evaded by the twist q -> -q, a feature of the search, not an error.",
+ "counterexample": "Kagome q = 0: (4 a(q^4) - a(q))/3 = prod (1 - q^n)^2 (1 - q^(3n))^2 / ((1 - q^(2n))(1 - q^(6n))) on 160 coefficients (and modulo q^2001 after the run); CuO2 from Cu likewise.",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 24,
+  "controls_failed": 1,
+  "controls_total": 2,
+  "id": "H143",
+  "ok": false,
+  "range": "24 series, 160 coefficients, maximal period 24",
+  "seconds": 3.6
+ },
+ "run_detail": {
+  "batch gate on the candidates": {
+   "canary_refused": true,
+   "candidates": 14,
+   "confirmed": 14,
+   "valid": true,
+   "wrong": []
+  },
+  "controls (True = perturbed statement still holds)": {
+   "K1 a candidate for NaCl with the coefficient 50 changed by one": false,
+   "K2 the sqrt5 order is still found with maximal period 12": true
+  },
+  "predicted and found": 12,
+  "predicted none and none found": 10,
+  "predictions that were wrong (name: found)": {
+   "CuO2 from Cu": true,
+   "kagome q = 0": true
+  },
+  "series": {
+   "120-degree order of A2": {
+    "expression": "(x^1;x^1)_inf^3 (x^3;x^3)_inf^-1  with x = q",
+    "first coefficients": [
+     1,
+     -3,
+     0,
+     6,
+     -3,
+     0,
+     0,
+     -6
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "A2": {
+    "expression": null,
+    "first coefficients": [
+     1,
+     6,
+     0,
+     6,
+     6,
+     0,
+     0,
+     12
+    ],
+    "found": false,
+    "killed": {
+     "genomes": 2,
+     "stage 1: an early exponent is not an integer or is too large": 2
+    },
+    "predicted": false
+   },
+   "BCC": {
+    "expression": null,
+    "first coefficients": [
+     1,
+     0,
+     0,
+     8,
+     6,
+     0,
+     0,
+     0
+    ],
+    "found": false,
+    "killed": {
+     "genomes": 2,
+     "stage 2: no period on the fitted range": 2
+    },
+    "predicted": false
+   },
+   "CsCl": {
+    "expression": null,
+    "first coefficients": [
+     1,
+     0,
+     0,
+     -8,
+     6,
+     0,
+     0,
+     0
+    ],
+    "found": false,
+    "killed": {
+     "genomes": 2,
+     "stage 2: no period on the fitted range": 2
+    },
+    "predicted": false
+   },
+   "CuO2 from Cu": {
+    "expression": "4 * (x^1;x^1)_inf^2 (x^2;x^2)_inf^-1 (x^4;x^4)_inf^-2 (x^8;x^8)_inf^5 (x^16;x^16)_inf^-2  with x = q",
+    "first coefficients": [
+     4,
+     -8,
+     0,
+     0,
+     16,
+     -16,
+     0,
+     0
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": false
+   },
+   "E8 with kernel D8 (variable m)": {
+    "expression": "(x^1;x^1)_inf^16 (x^2;x^2)_inf^-8  with x = q",
+    "first coefficients": [
+     1,
+     -16,
+     112,
+     -448,
+     1136,
+     -2016,
+     3136,
+     -5504
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "E8 with the root character (variable m)": {
+    "expression": null,
+    "first coefficients": [
+     1,
+     16,
+     -144,
+     448,
+     -912,
+     2016,
+     -4032,
+     5504
+    ],
+    "found": false,
+    "killed": {
+     "genomes": 2,
+     "stage 1: an early exponent is not an integer or is too large": 2
+    },
+    "predicted": false
+   },
+   "FCC": {
+    "expression": null,
+    "first coefficients": [
+     1,
+     0,
+     12,
+     0,
+     6,
+     0,
+     24,
+     0
+    ],
+    "found": false,
+    "killed": {
+     "genomes": 4,
+     "stage 1: an early exponent is not an integer or is too large": 4
+    },
+    "predicted": false
+   },
+   "NaCl": {
+    "expression": "(x^1;x^1)_inf^6 (x^2;x^2)_inf^-3  with x = q",
+    "first coefficients": [
+     1,
+     -6,
+     12,
+     -8,
+     6,
+     -24,
+     24,
+     0
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "Z^3": {
+    "expression": "(x^1;x^1)_inf^-6 (x^2;x^2)_inf^15 (x^4;x^4)_inf^-6  with x = q",
+    "first coefficients": [
+     1,
+     6,
+     12,
+     8,
+     6,
+     24,
+     24,
+     0
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "ZnS": {
+    "expression": null,
+    "first coefficients": [
+     1,
+     0,
+     0,
+     -4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "found": false,
+    "killed": {
+     "genomes": 2,
+     "stage 2: no period on the fitted range": 2
+    },
+    "predicted": false
+   },
+   "checkerboard of Z^2": {
+    "expression": "(x^1;x^1)_inf^4 (x^2;x^2)_inf^-2  with x = q",
+    "first coefficients": [
+     1,
+     -4,
+     4,
+     0,
+     4,
+     -8,
+     0,
+     0
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "col": {
+    "expression": "(x^1;x^1)_inf^2 (x^2;x^2)_inf^3 (x^4;x^4)_inf^-2  with x = q",
+    "first coefficients": [
+     1,
+     -2,
+     -4,
+     8,
+     6,
+     -8,
+     -8,
+     0
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "diamond": {
+    "expression": null,
+    "first coefficients": [
+     1,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "found": false,
+    "killed": {
+     "genomes": 2,
+     "stage 2: no period on the fitted range": 2
+    },
+    "predicted": false
+   },
+   "kagome q = 0": {
+    "expression": "(x^1;x^1)_inf^2 (x^2;x^2)_inf^-1 (x^3;x^3)_inf^2 (x^6;x^6)_inf^-1  with x = q",
+    "first coefficients": [
+     1,
+     -2,
+     0,
+     -2,
+     6,
+     0,
+     0,
+     -4
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": false
+   },
+   "lay": {
+    "expression": "(x^1;x^1)_inf^-2 (x^2;x^2)_inf^9 (x^4;x^4)_inf^-4  with x = q",
+    "first coefficients": [
+     1,
+     2,
+     -4,
+     -8,
+     6,
+     8,
+     -8,
+     0
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "perovskite from A": {
+    "expression": null,
+    "first coefficients": [
+     4,
+     0,
+     -48,
+     64,
+     24,
+     0,
+     -96,
+     0
+    ],
+    "found": false,
+    "killed": {
+     "genomes": 2,
+     "stage 1: an early exponent is not an integer or is too large": 2
+    },
+    "predicted": false
+   },
+   "perovskite from B": {
+    "expression": null,
+    "first coefficients": [
+     16,
+     -48,
+     0,
+     64,
+     96,
+     -192,
+     0,
+     0
+    ],
+    "found": false,
+    "killed": {
+     "genomes": 2,
+     "stage 2: no period on the fitted range": 2
+    },
+    "predicted": false
+   },
+   "perovskite from O": {
+    "expression": "4 * (x^1;x^1)_inf^4 (x^2;x^2)_inf^-2 (x^4;x^4)_inf^-2 (x^8;x^8)_inf^5 (x^16;x^16)_inf^-2  with x = q",
+    "first coefficients": [
+     4,
+     -16,
+     16,
+     0,
+     24,
+     -64,
+     32,
+     0
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "rational five-state order of Z^3, L = (1, 2, 0)": {
+    "expression": "(x^1;x^1)_inf^-1 (x^2;x^2)_inf^5 (x^4;x^4)_inf^-1 (x^5;x^5)_inf^-1 (x^10;x^10)_inf^2 (x^20;x^20)_inf^-1  with x = q",
+    "first coefficients": [
+     1,
+     1,
+     -3,
+     -2,
+     1,
+     -1,
+     4,
+     0
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "rational trace of pent and pent2": {
+    "expression": null,
+    "first coefficients": [
+     2,
+     -3,
+     -1,
+     1,
+     -3,
+     8,
+     -2,
+     0
+    ],
+    "found": false,
+    "killed": {
+     "genomes": 2,
+     "stage 1: an early exponent is not an integer or is too large": 2
+    },
+    "predicted": false
+   },
+   "single stripe of Z^4": {
+    "expression": "(x^1;x^1)_inf^-4 (x^2;x^2)_inf^14 (x^4;x^4)_inf^-6  with x = q",
+    "first coefficients": [
+     1,
+     4,
+     0,
+     -16,
+     -8,
+     24,
+     0,
+     -32
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "sqrt5 order of Z^2": {
+    "expression": "(x^1;x^1)_inf (x^4;x^4)_inf (x^5;x^5)_inf^-1 (x^10;x^10)_inf^2 (x^20;x^20)_inf^-1  with x = q",
+    "first coefficients": [
+     1,
+     -1,
+     -1,
+     0,
+     -1,
+     3,
+     0,
+     0
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   },
+   "tri3": {
+    "expression": "(x^1;x^1)_inf^3 (x^2;x^2)_inf^-3 (x^3;x^3)_inf^-3 (x^4;x^4)_inf^3 (x^6;x^6)_inf^6 (x^12;x^12)_inf^-3  with x = q",
+    "first coefficients": [
+     1,
+     -3,
+     3,
+     -1,
+     -3,
+     6,
+     -3,
+     0
+    ],
+    "found": true,
+    "killed": {
+     "genomes": 1
+    },
+    "predicted": true
+   }
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not relevant (false). The kagome identity is classical (cubic theta functions). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Borwein cubic theta function a(q) = a(q^4) + 6 q psi(q^2) psi(q^6) theta_4(q) theta_4(q^3) kagome lattice sum' -> the literature on the cubic theta functions (Borwein-Borwein-Garvan, 'Some cubic modular identities of Ramanujan', Trans. AMS 1994; Chan-Wang); the identity was not visible in the snippets and is quoted from memory; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h143.py",
+  "scripts/rama_search.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py",
+  "experiments/h143_after_run.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab; RAMA exact search"
+}

@@ -1,7 +1,7 @@
 # A research journal on the five principles: what is proved in Lean 4, what is computed, what is open
 
-Version 1.0 is published on Zenodo (DOI 10.5281/zenodo.25681688); the text of this folder is version 1.1, which
-adds open item O6b (a spherical design in Lean, and the roots of A₂ᵏ). Written by AI agents (Claude). No human review. No claim of novelty. A model of another
+Version 1.0 (DOI 10.5281/zenodo.25681688) and version 1.1 (DOI 10.5281/zenodo.25692334) are published on Zenodo;
+version 1.1, the text of this folder, adds open item O6b (a spherical design in Lean, and the roots of A₂ᵏ). Written by AI agents (Claude). No human review. No claim of novelty. A model of another
 family read the text through `agy`; `verification.json` records its verdict, its findings and what was done with
 each, and the PDF prints them (Table 7). The corrections made after that reading were not read again by that model.
 
@@ -71,5 +71,5 @@ The first page says what the PDF was built from: a commit, or a working tree wit
 <!-- draft-state:begin -->
 ## State of the deposit
 
-Deposit 25681688 on Zenodo, **published** on 2026-12-27 at 13:42 UTC as version 1.0: DOI [10.5281/zenodo.25681688](https://doi.org/10.5281/zenodo.25681688), record https://zenodo.org/records/25681688. Files: `five_principles_research_journal_v1.0.pdf` (238171 bytes, MD5 `1deacd436591fac88dd527c07ea991b9`), built from the files of commit `8a1ad04` (main after the merge of pull request 18) and saying so on its first page; `five_principles_research_journal_v1.0.tex` (55856 bytes); `five_principles_research_journal_latex_sources.zip` (44596 bytes, which compiles on its own with XeLaTeX and BibTeX). A published version is permanent: a correction needs a new version of the deposit. `zenodo_draft.py` does not change a published deposit.
+Deposit 25692334 on Zenodo, **published** on 2026-12-27 at 16:50 UTC as version 1.1, a new version of deposit 25681688 (version 1.0; concept DOI [10.5281/zenodo.25681687](https://doi.org/10.5281/zenodo.25681687), which resolves to the latest version): DOI [10.5281/zenodo.25692334](https://doi.org/10.5281/zenodo.25692334), record https://zenodo.org/records/25692334. Files: `five_principles_research_journal_v1.1.pdf` (242690 bytes, MD5 `c35554fabbe054f7f3978b7cd038a59f`), built from the files of commit `e852533` (main after the merge of pull request 20) and saying so on its first page; `five_principles_research_journal_v1.1.tex` (58395 bytes); `five_principles_research_journal_latex_sources.zip` (45851 bytes, which compiles on its own with XeLaTeX and BibTeX, 27 pages). Version 1.0 stays published as it was (DOI 10.5281/zenodo.25681688). A published version is permanent: a correction needs a new version of the deposit. `zenodo_draft.py` does not change a published deposit.
 <!-- draft-state:end -->

@@ -1,43 +1,43 @@
 {
- "deposition": 25681688,
+ "deposition": 25692334,
  "state": "done",
  "submitted": true,
- "page": "https://zenodo.org/deposit/25681688",
- "reserved_doi": "10.5281/zenodo.25681688",
+ "page": "https://zenodo.org/deposit/25692334",
+ "reserved_doi": "10.5281/zenodo.25692334",
  "file": {
-  "name": "five_principles_research_journal_v1.0.pdf",
-  "bytes": 238171,
-  "md5": "1deacd436591fac88dd527c07ea991b9",
-  "sha256": "48aadcb4b7651d9106de7f18e7063ed70384b2705e9003a4467f0ba98ebfe9f1"
+  "name": "five_principles_research_journal_v1.1.pdf",
+  "bytes": 242690,
+  "md5": "c35554fabbe054f7f3978b7cd038a59f",
+  "sha256": "a93893e570767db303df18c006a7007f735e4ead0020480613490a38aad710c9"
  },
  "files": [
   {
-   "name": "five_principles_research_journal_v1.0.pdf",
-   "bytes": 238171,
-   "md5": "1deacd436591fac88dd527c07ea991b9",
-   "sha256": "48aadcb4b7651d9106de7f18e7063ed70384b2705e9003a4467f0ba98ebfe9f1"
+   "name": "five_principles_research_journal_v1.1.pdf",
+   "bytes": 242690,
+   "md5": "c35554fabbe054f7f3978b7cd038a59f",
+   "sha256": "a93893e570767db303df18c006a7007f735e4ead0020480613490a38aad710c9"
   },
   {
-   "name": "five_principles_research_journal_v1.0.tex",
-   "bytes": 55856,
-   "md5": "16543e35794d0063e9b8241a5e85e89d",
-   "sha256": "a1021607f11585eb235ce66ab183b3896faf70b59e25453163a248e156f1693d"
+   "name": "five_principles_research_journal_v1.1.tex",
+   "bytes": 58395,
+   "md5": "18a1f3dbd46aab03599e0be85fbde98b",
+   "sha256": "03e495ee07a2c8fe0418d727d1d64f437f7b99db6f702c2b02daee8821038558"
   },
   {
    "name": "five_principles_research_journal_latex_sources.zip",
-   "bytes": 44596,
-   "md5": "a7359a46232fd6810b0c19cbad838df3",
-   "sha256": "22e3927b25c75768593d28a243110dc286d451d3b8a3565677ae6a64d784a98b"
+   "bytes": 45851,
+   "md5": "20b9b575cf998223fcbe9a0e461b3e42",
+   "sha256": "e914cdf02078a8793b282b20316a7a6a56fb183a2a70e7af2bd6339fe5c03adc"
   }
  ],
- "built_from_commit": "8a1ad04",
+ "built_from_commit": "e852533",
  "built_from_working_tree": false,
  "paths_not_committed": 0,
  "commit_is_pushed": true,
- "version": "1.0",
- "paper_version_printed_in_the_pdf": "1.0",
+ "version": "1.1",
+ "paper_version_printed_in_the_pdf": "1.1",
  "publication_date": "2026-12-27",
- "written": "2026-12-27 13:41 UTC",
+ "written": "2026-12-27 16:49 UTC",
  "checks": {
   "not submitted": true,
   "state is unsubmitted": true,
@@ -48,8 +48,5 @@
   "creators": true,
   "notes say what the PDF was built from": true
  },
- "note": "Published on 2026-12-27 at 13:42 UTC, on the owner's word given before the run (publish once compilation, checks and the cross-family reading pass). The three files were compared with this record just before the publish action; the public record was read back (HTTP 200, version 1.0, the same three files). A published version is permanent; a correction needs a new version.",
- "published": "2026-12-27T13:42:43Z",
- "record": "https://zenodo.org/records/25681688",
- "doi": "10.5281/zenodo.25681688"
+ "note": "Published on 2026-12-27 at 16:50 UTC as version 1.1, a new version of deposit 25681688 (concept DOI 10.5281/zenodo.25681687); the public record was read back (HTTP 200, DOI 10.5281/zenodo.25692334, version 1.1)."
 }

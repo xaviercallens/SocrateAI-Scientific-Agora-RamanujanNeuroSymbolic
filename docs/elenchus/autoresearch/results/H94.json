@@ -1,0 +1,70 @@
+{
+ "id": "H94",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True for 2 <= n <= 2000 (exact integers): a(n)^2 > a(n-1) a(n+1); the smallest ratio is 1.0000085 at n = 2000 and n^(3/2) (ratio - 1) is 0.69, 0.74, 0.75, 0.76 at n = 100, 500, 1000, 2000, the behaviour expected from an asymptotic formula of the type n^(-b) exp(c sqrt n). It fails at n = 1 only.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "1999 exact cases, far beyond the 13 checked by hand; three controls false (K3 is redundant with the statement)",
+  "N": "expected from asymptotics, but an effective proof needs an exact formula with explicit error as in Bridges-Bringmann",
+  "V": "not found: the search gives log-concavity theorems for other mixed mock modular sequences, none for phi_0(-q)/phi(-q)",
+  "F": "general statement (all n >= 2) needs the circle method, absent from Mathlib"
+ },
+ "statement": "The coefficients a(n) of sum_{n>=0} q^n/((q;q)_n (q;q^2)_n) satisfy a(n)^2 > a(n-1) a(n+1) for every 2 <= n <= 2000.",
+ "frozen_statement_sha256": "52c3cee5c093b30831a254215fdafabdb47c0188975b03c9adec6ef129b9fccf",
+ "frozen_file_sha256": "4b2ddd4970405dedb435900b80a66e493ce0be042137309c1802fedfff93dfdc",
+ "what_is_and_is_not_shown": "Shown: the inequality for 2 <= n <= 2000. Not shown: for all n >= 2.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 1999,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H94",
+  "ok": true,
+  "range": "2 <= n <= 2000",
+  "seconds": 3.4
+ },
+ "run_detail": {
+  "comparison sequence b(n) of H92: n in 1..2000 where it is not strictly log-concave": [
+   1,
+   4
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 the inequality at n = 1": false,
+   "K2 a(n)^2 > (1 + 1/n) a(n-1) a(n+1) for all 2 <= n <= 2000": false,
+   "K3 reversed inequality at some n in the range": false
+  },
+  "ledger coefficients reproduced": true,
+  "n where the statement fails": [],
+  "n^(3/2) (ratio - 1) at n = 100, 500, 1000, 2000 (display only)": {
+   "100": 0.6925598646011664,
+   "500": 0.7425301070529244,
+   "1000": 0.7547905921207316,
+   "2000": 0.7635855952389127
+  },
+  "smallest ratio a(n)^2/(a(n-1)a(n+1)) and its n (display only)": [
+   1.000008537146488,
+   2000
+  ]
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found for this sequence; the method that would prove it exists (Bridges-Bringmann, Mauth). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'log-concavity coefficients mock theta function quotient fifth order phi_0 overpartitions' -> Bridges-Bringmann (unimodal sequences, arXiv:2307.05120), Mauth (partitions without sequences), results on overpartitions; nothing on this quotient. Absence of a hit is not novelty.",
+ "lean_plan": "Finite range by decide on a table is possible; the general statement is out of reach of Mathlib.",
+ "scripts": [
+  "experiments/h94.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "lost notebook"
+}

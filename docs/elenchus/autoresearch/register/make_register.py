@@ -33,11 +33,11 @@ THEMES: dict[str, str] = {
 THEME_OF: dict[str, str] = {}
 for theme, ids in {
     "A": [1, 6, 7, 10, 14, 31, 34, 35, 36, 39, 40, 41, 47],
-    "B": [2, 3, 4, 5, 22, 23, 24, 25, 26, 27, 28, 29, 30, 61, 63, 75],
-    "C": [8, 9, 11, 12, 13, 15, 42, 43, 44, 45, 46, 68, 86, 87, 88],
-    "D": [16, 17, 21, 38, 48, 53, 54, 56, 62, 65, 66, 67, 72, 79, 82],
-    "E": [57, 58, 59, 60, 69, 70, 71, 73, 74, 77, 78, 80, 81, 83, 84, 85],
-    "F": [18, 19, 20, 32, 33, 37, 49, 50, 51, 52, 55, 64, 76],
+    "B": [2, 3, 4, 5, 22, 23, 24, 25, 26, 27, 28, 29, 30, 61, 63, 75, 99],
+    "C": [8, 9, 11, 12, 13, 15, 42, 43, 44, 45, 46, 68, 86, 87, 88, 89, 90, 91, 92, 94],
+    "D": [16, 17, 21, 38, 48, 53, 54, 56, 62, 65, 66, 67, 72, 79, 82, 97, 98, 100],
+    "E": [57, 58, 59, 60, 69, 70, 71, 73, 74, 77, 78, 80, 81, 83, 84, 85, 95, 96, 101, 102, 103, 104, 105, 106],
+    "F": [18, 19, 20, 32, 33, 37, 49, 50, 51, 52, 55, 64, 76, 93, 107, 108, 109],
 }.items():
     for i in ids:
         THEME_OF[f"H{i:02d}"] = theme
@@ -81,6 +81,18 @@ LEVEL_OF: dict[str, tuple[str, str]] = {
     "H88": ("C", "eight points, two of them predicted in writing; the arithmetic of the coefficients is in Lean "
                  "(`H88Checks.lean`). After the run the series was recognised as the expansion of a Mordell "
                  "integral, probably of a classical transformation formula: see `programme/PROGRAMME.md`, P1"),
+    # round 9
+    "H89": ('C', 'five points; the sister of H88 for psi_0, integrand cosh(9y)/(2cosh(10y) - 1), predicted before any value was computed'),
+    "H90": ('F', '601 coefficients; companion (phi_1) of the lost-notebook entry p025-05; very probably in Andrews-Berndt Part V, which could not be read'),
+    "H94": ('F', '2 <= n <= 2000; coefficients of the lost-notebook series p025-05; a proof would need an effective asymptotic formula'),
+    "H97": ('F', '400 <= n <= 2997; the eta quotient typed in the dual-scale paper; the period was predicted from the cusps before the run; it has negative coefficients from n = 1'),
+    "H101": ('C', 'two certified inequalities for the majorant M; the zero-free half-plane Re s >= 3.48 follows by a five-line argument that is written, not machine-checked'),
+    "H102": ('C', 'one certified zero at 3.3877 + 208.4800 i (Rouche on rational Taylor models); with H83 and H101 the supremum of the real parts is in [3.3877, 3.48)'),
+    "H103": ('C', '19 points, words of length <= 12; for every x and every period by a written Jensen argument (not machine-checked). Nearest published theorem: Betermin-Petrache 2017, with a condition on the scale'),
+    "H104": ('C', '19 points, words of length <= 12; for every x and every period by the chord bound (written, not machine-checked)'),
+    "H105": ('F', 'two exact inequalities; the sign change of 9R against dhcp lies between x = 0.900 and 0.901'),
+    "H107": ('F', 'n <= 10^7; squares of sums of two squares: six suffice, and only 15, 39, 60, 63, 78, 159, 240 need six'),
+    "H109": ('F', 'n <= 10^7; squares of the norms of Q(sqrt -7): eight suffice and only 47 needs eight'),
 }
 LEAN_FILES: dict[str, list[str]] = {
     "H04": [LEAN + "H04.lean"], "H06": [LEAN + "H06.lean"], "H07": [LEAN + "H07.lean"], "H14": [LEAN + "H14.lean"],
@@ -131,6 +143,9 @@ CORRECTIONS: dict[str, tuple[str, str, str]] = {
     "H86": ("Not false but too weak, and its reason (one real character, next coefficient -921/2) is contradicted. "
             "The coefficient is -873/2 (H87) and the whole tail is consistent with the generating function "
             "cosh(3y)/(2cosh(10y) - 1) (H88).", "H87 (keep), H88 (keep)", "certified computation at 12 and 8 points; not a proof of an expansion"),
+    # round 9
+    "H98": ('The growth rate of the prediction is right (cusp of denominator 3, as H97 confirms); its constant is too large by about 10^6. The exact values are in the result file.', 'results/H98.json', 'no corrected statement; the constant of the leading term was not re-derived'),
+    "H108": ('Five elements suffice for n <= 10^7, and the numbers that need five and are divisible by 4 are 59 * 4^a, 286 * 4^a and 466 * 4^a (a >= 1), not 71 * 4^a.', 'results/H108.json', 'observation from the same exact table; not re-tested under a new id'),
 }
 CANDIDATES: list[tuple[str, str, str, str]] = [
     ("I08", "the factor 1/(3 eta^2) of the first reading", "the corrected matrix statements",
@@ -142,7 +157,7 @@ CANDIDATES: list[tuple[str, str, str, str]] = [
 
 def load() -> list[dict]:
     rows: list[dict] = []
-    for p in sorted((AR / "results").glob("H*.json")):
+    for p in sorted((AR / "results").glob("H*.json"), key=lambda q: int(q.stem[1:])):
         d = json.loads(p.read_text(encoding="utf-8"))
         title = (AR / "hypotheses" / f"{p.stem}.md").read_text(encoding="utf-8").splitlines()[0]
         title = re.sub(r"^#\s*H\d+[:.]?\s*", "", title).strip()
@@ -241,7 +256,7 @@ def main() -> None:
     cor.append("| id | refuted statement | counterexample (from the result file) | what replaces it | where | standing of the replacement |")
     cor.append("|---|---|---|---|---|---|")
     by_id = {r["id"]: r for r in rows}
-    for hid in sorted(CORRECTIONS):
+    for hid in sorted(CORRECTIONS, key=lambda h: int(h[1:])):
         r = by_id[hid]
         ce = r["counterexample"]
         ce_txt = ce if isinstance(ce, str) else ("see the result file" if ce is None else json.dumps(ce, ensure_ascii=False))

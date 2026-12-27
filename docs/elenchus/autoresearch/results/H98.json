@@ -1,0 +1,76 @@
+{
+ "id": "H98",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "false",
+ "status_note": "FALSE. max(|a(999)|, |a(1000)|, |a(1001)|) = |a(999)| = 2.487... * 10^75, outside the predicted window [10^81, 4 * 10^82] by a factor 4 * 10^5. The three controls are false too (maxima 7.0 * 10^70 near 900 and 8.1 * 10^79 near 1100). After-run diagnostic (floats, tier X): the leading term as I wrote it, evaluated by machine, gives 10^77.2, 10^81.5, 10^85.7 at n = 900, 1000, 1100, against 10^70.8, 10^75.4, 10^79.9 observed: the growth agrees (4.3 to 4.5 decades per 100) but the constant is too large by about 10^6. So the hand arithmetic was right and the formula is wrong in its constant (the factor B_3, the multiplier or the power of the width; not located). No corrected statement is proposed: it would be a new id.",
+ "score": 0,
+ "score_breakdown": {
+  "E": 0,
+  "N": 0,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "refuted by exact integers",
+  "N": "-",
+  "V": "-",
+  "F": "-"
+ },
+ "statement": "With a(n) as in H97, 10^81 <= max(|a(999)|, |a(1000)|, |a(1001)|) <= 4 * 10^82.",
+ "frozen_statement_sha256": "8a49d63e1acc9a50a763338dc59410394bc4e464b9cb3e9c2116399e86f30b07",
+ "frozen_file_sha256": "85de3ab576c994d6b7aebffa5582ac4bcb45af27537c82ead57acab70ccdd072",
+ "what_is_and_is_not_shown": "Shown: the size prediction is wrong by a factor of about 10^6. Not shown: which constant of the leading term is wrong.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": "a(999) = 2487253785824591215698749554948693829672484419720797347489492430204799101492 (76 digits), a(1000) = -1337797356057279176571192749862801319731173555081608815515476129401506520227, a(1001) = -1576176832465381505795086217328008431632340326123481268431160061034639187278: the maximum of the absolute values is below 10^81.",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 3,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H98",
+  "ok": false,
+  "range": "n = 999, 1000, 1001",
+  "seconds": 1.4
+ },
+ "run_detail": {
+  "a(999), a(1000), a(1001)": [
+   "2487253785824591215698749554948693829672484419720797347489492430204799101492",
+   "-1337797356057279176571192749862801319731173555081608815515476129401506520227",
+   "-1576176832465381505795086217328008431632340326123481268431160061034639187278"
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 same window at n = 899..901": false,
+   "K2 same window at n = 1099..1101": false,
+   "K3 window [10^60, 4*10^61] at n = 999..1001": false
+  },
+  "max as mantissa and decimal exponent": {
+   "900": [
+    "701063",
+    70
+   ],
+   "1000": [
+    "248725",
+    75
+   ],
+   "1100": [
+    "810952",
+    79
+   ]
+  },
+  "positive control p(100), p(200)": true,
+  "predicted before the run": "about 6e81 (10^81.8)",
+  "second method equal for n <= 300": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not relevant (false). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'sign pattern coefficients eta quotient periodic sign changes negative weight circle method' -> an active subject: Bringmann-Han-Heim-Kane (arXiv:2409.07164, 2410.11318), Schlosser-Zhou (theta quotients, circle method), proofs of their conjectures (arXiv:2609.35893, 2610.41569); specific quotients, not this one. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h98.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "dual scale"
+}

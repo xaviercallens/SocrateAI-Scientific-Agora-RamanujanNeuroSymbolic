@@ -1,0 +1,107 @@
+{
+ "id": "H96",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "True and certified with exact integers: 2184 vertices, 6-regular, connected, bipartite, and S_500 = n W_1000 - 2*6^1000 <= 20^500, so every eigenvalue other than 6 and -6 is at most 2 sqrt 5 in absolute value (the certificate gives the bound 4.2693; floating value 4.2497, tier X). Known: it is the theorem of Lubotzky, Phillips and Sarnak for p = 5, q = 13. It gives the dual-scale programme one true exact spectral certificate, about a graph that has nothing to do with triads.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "exact certificate, two controls refuted (bound 4; circulant on 2184 vertices), structure checks",
+  "N": "an instance of a theorem",
+  "V": "known",
+  "F": "the instance is a finite computation; feasible in Lean in days with a verified trace bound"
+ },
+ "statement": "The Cayley graph of PGL_2(F_13) with the six generators [[a0 + 5 a1, a2 + 5 a3], [-a2 + 5 a3, a0 - 5 a1]], (a0, a1, a2, a3) running over\n(1, +-2, 0, 0), (1, 0, +-2, 0), (1, 0, 0, +-2), is connected, 6-regular and bipartite on 2184 vertices, and every eigenvalue other than 6 and -6 has\nabsolute value at most 2 sqrt 5.",
+ "frozen_statement_sha256": "fd43c00498b00711482216166fa64dfae9a60475e12cc60f840c4bd968f9450d",
+ "frozen_file_sha256": "1eb3657d9e134d89a8bf7bdd6fa028cdb4eb51002ed77e820cf09e2ad08f0d7d",
+ "what_is_and_is_not_shown": "Shown: this one graph is Ramanujan. Not shown: any link between this graph and the triad-interaction graph of the paper's conjecture, which remains undefined.",
+ "evidence": "see run_detail",
+ "controls": "2 of 2 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 1,
+  "controls_failed": 2,
+  "controls_total": 2,
+  "id": "H96",
+  "ok": true,
+  "range": "X^(5,13), closed walks of length 2m",
+  "seconds": 13.2
+ },
+ "run_detail": {
+  "2 sqrt 5 (display only)": 4.47213595499958,
+  "K1 refuted at m (S_m > (n-2) 16^m)": {
+   "500": true
+  },
+  "K2 refuted (circulant, m = 500)": true,
+  "S_m^(1/2m) (display only; upper bound of the non-trivial eigenvalues)": {
+   "500": 4.2692144366507865
+  },
+  "bipartite": true,
+  "certified at m": 500,
+  "checkpoints tried": [
+   500
+  ],
+  "closed under inverse, six distinct, norms 5": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 bound 4": false,
+   "K2 circulant passes the certificate": false
+  },
+  "float second eigenvalue, tier X, information only": 4.249720849060805,
+  "generators (normalised matrices)": [
+   [
+    1,
+    0,
+    0,
+    11
+   ],
+   [
+    1,
+    0,
+    0,
+    6
+   ],
+   [
+    1,
+    2,
+    11,
+    1
+   ],
+   [
+    1,
+    11,
+    2,
+    1
+   ],
+   [
+    1,
+    10,
+    10,
+    1
+   ],
+   [
+    1,
+    3,
+    3,
+    1
+   ]
+  ],
+  "inconclusive": false,
+  "vertices": 2184
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known: A. Lubotzky, R. Phillips, P. Sarnak, Ramanujan graphs, Combinatorica 8 (1988) (cited from memory; no web query). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H88) and the frustrated-optimality lab notes (read-only greps): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "A finite certificate (closed-walk count) could be checked in Lean; days.",
+ "scripts": [
+  "experiments/h96.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "dual scale"
+}

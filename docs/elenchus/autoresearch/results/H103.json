@@ -1,0 +1,82 @@
+{
+ "id": "H103",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True at the 19 points x = j/20 for the 1365 cyclic words of length <= 12 (exact rationals, rigorous tail, no undecided case): D_s(x) > 0 for every word that is not a repetition of ABC, and D = 0 identically for ABC. Smallest certified D_s(x)/x^4: 0.00255, word ABACBC at x = 19/20. For every x the statement follows from the paper argument of the hypothesis file (spectral measure of the stacking, convexity of the theta product in u = cos 2 pi f, Jensen), which holds for every length L, not only L <= 12; that argument is written, not machine-checked, and not reviewed. In words: among stackings of triangular layers in which adjacent layers differ (the Barlow packings), the cubic one has the least Gaussian energy at every scale.",
+ "score": 7,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "25935 exact cases, three controls false, both inputs of the argument checked for every word, and an assembly check against brute-force enumeration of the points of four stackings through z^150",
+  "N": "a short derivation exists (it was written before the run); not an obvious corollary of the published theorem, which carries a condition on the Gaussian parameter because it allows equal adjacent layers",
+  "V": "not found as stated: Betermin-Petrache (arXiv:1607.08716, Theorem 1.1) prove optimality among all periodic stackings only for alpha >= 1/(2 pi t^2), and for all alpha only for small periods; a 2026 preprint reports the Lennard-Jones analogue numerically. The paper was read in part (six pages); a remark covering the restricted class may exist elsewhere in it",
+  "F": "feasible in Lean in days: Jacobi triple product is in Mathlib; the convexity and the Jensen step are elementary"
+ },
+ "statement": "For every cyclic word s of length L <= 12 over {A, B, C} with consecutive letters different (also s_L and s_1) and every x in (0, 1),\nsum_{k>=1} (rho_k(s) - [3 | k]) x^(k^2) >= 0, where rho_k(s) = #{i : s_i = s_(i+k)}/L, with equality exactly when s is a repetition of ABC or of ACB.",
+ "frozen_statement_sha256": "fc9b474172eae6e00daeabe7aae38248fceaaa8eb4391249c1e25b0efc3d2506",
+ "frozen_file_sha256": "75a621af6e70bc77098570dc217af8eb5f7040b3ac4e66b90cb4c8dbea2399f5",
+ "what_is_and_is_not_shown": "Shown by computation: 19 points, words of length <= 12. Shown by a paper argument only: every x in (0, 1) and every period. Not shown: anything for potentials that are not Gaussian mixtures; the identification of D_s with the energy difference uses the formula E_s = c theta_3 + (a - c) sum rho_k x^(k^2), checked only through the neighbour counts of four stackings.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "The run took more than the 300 s budget of program.md (384.0 s): exact rationals with denominators 20^3600 for 1365 words at 19 points. Not re-run with a faster evaluator; the statement, the points and the controls are those of the plan.",
+ "run": {
+  "cases": 25935,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H103",
+  "ok": true,
+  "range": "words of length <= 12, x = j/20",
+  "seconds": 384.0
+ },
+ "run_detail": {
+  "assembly: enumeration of points equals the formula through z^150": {
+   "AB": true,
+   "ABAC": true,
+   "ABC": true,
+   "ABCBCACAB": true
+  },
+  "controls (True = perturbed statement still holds)": {
+   "K1 AB is the minimiser": false,
+   "K2 strict inequality for all words including ABC": false,
+   "K3 D_s(x) >= x^4/2 for every other word": false
+  },
+  "inputs of the argument for every word (rho_1 = 0, sum f^2 >= 1/3)": true,
+  "shell counts (12 at 1 and 6 at 2 for both; 2 at 8/3 for AB only)": true,
+  "smallest certified D_s(x)/x^4 over non-cubic words: value (display), word, x": [
+   0.0025476083921251824,
+   "ABACBC",
+   "19/20"
+  ],
+  "undecided cases": 0,
+  "violations": [],
+  "words (up to renaming), by length": {
+   "2": 1,
+   "3": 1,
+   "4": 3,
+   "5": 5,
+   "6": 11,
+   "7": 21,
+   "8": 43,
+   "9": 85,
+   "10": 171,
+   "11": 341,
+   "12": 683
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Nearest result: L. Betermin and M. Petrache, Dimension reduction techniques for the minimization of theta functions on lattices, J. Math. Phys. 58 (2017), arXiv:1607.08716. Not found as stated for the class with adjacent layers different and all scales. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'fcc hcp stacking sequences Gaussian potential energy theta function minimizer among all stackings' -> Betermin-Petrache, arXiv:1607.08716 (read through alphaXiv, pages 1-3, 13, 17, 19): Theorem 1.1 proves that the period-|H| stackings minimise the theta function among all periodic stackings when alpha >= 1/(2 pi t^2) (t the layer distance), and for all alpha only among stackings of period at most |H|; theta_FCC < theta_HCP for all alpha; 'Barlow packings stacking sequences theta function energy fcc minimizer hcp maximizer among close-packed stackings' -> arXiv:1607.08716 again; a 2026 preprint (arXiv:2611.07197) reports NUMERICALLY, for Lennard-Jones (n, m) potentials, that the cohesive energies of all Barlow packings lie between those of hcp and fcc; no proof for all Gaussian parameters found. Absence of a hit is not novelty.",
+ "lean_plan": "Days: positive-definite autocorrelation, convexity of a product of positive increasing affine functions, Jensen; the triple product is available.",
+ "scripts": [
+  "experiments/h103.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated optimisation; lattices"
+}

@@ -1,0 +1,110 @@
+{
+ "id": "H93",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "discard",
+ "status_note": "True (exact integers): the ten coefficients of page 48 are those of the formal zero of the Rogers-Ramanujan numerator; the approximant agrees through a^-7 and gives -1265, 5275, -22431 next; for k <= 59 the signs alternate and the ratios |c_(k+1)/c_k| increase, from 1 to 4.905 at k = 59. Observation not in the statement: the ratios seem to tend to 5, the branch point a = -5 of Ramanujan's approximant. Below the cut (score 4).",
+ "score": 4,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "60 coefficients (six times the ten printed), four controls false, a second evaluation by direct rational substitution at a = 1000",
+  "N": "the ten values are Ramanujan's; the sign and ratio pattern has no derivation here but is what a nearest singularity at a = -5 would give",
+  "V": "the pattern to 60 terms was not found in the searched sources; the expansion itself is Ramanujan's (Andrews-Berndt Part I per the ledger)",
+  "F": "finite check"
+ },
+ "statement": "Let x(a) = sum_{k>=1} c_k a^(-k) be the formal solution with c_1 = 1 of sum_{n>=0} (-a)^n x^(n^2)/(x;x)_n = 0; then\n(c_1, ..., c_10) = (1, -1, 2, -6, 21, -79, 311, -1266, 5289, -22553), the expansion of 2/(a - 1 + sqrt((a+1)(a+5))) in powers of 1/a agrees with it\nthrough a^(-7) and has -1265, 5275, -22431 at a^(-8), a^(-9), a^(-10), and for 1 <= k <= 59 the signs alternate (c_k c_(k+1) < 0) while\n|c_(k+1)/c_k| < |c_(k+2)/c_(k+1)| for 1 <= k <= 58.",
+ "frozen_statement_sha256": "ace7a62765930d132d3615cdfb924753c755026bb7cfac15b84c088cbbdc0d92",
+ "frozen_file_sha256": "ed81501403cef3688c08d27f512c350e32e752e25dfc5ed5802b7d7cba6f22a8",
+ "what_is_and_is_not_shown": "Shown: 60 exact coefficients and the stated finite properties. Not shown: alternation or monotone ratios for all k; the limit 5 is a guess from six displayed values.",
+ "evidence": "see run_detail",
+ "controls": "4 of 4 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 60,
+  "controls_failed": 4,
+  "controls_total": 4,
+  "id": "H93",
+  "ok": true,
+  "range": "c_1..c_60",
+  "seconds": 0.8
+ },
+ "run_detail": {
+  "approximant a^(-1)..a^(-12)": [
+   "1",
+   "-1",
+   "2",
+   "-6",
+   "21",
+   "-79",
+   "311",
+   "-1265",
+   "5275",
+   "-22431",
+   "96900",
+   "-424068"
+  ],
+  "c_1..c_14": [
+   1,
+   -1,
+   2,
+   -6,
+   21,
+   -79,
+   311,
+   -1266,
+   5289,
+   -22553,
+   97763,
+   -429527,
+   1908452,
+   -8560532
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 approximant agrees through a^(-8)": false,
+   "K2 c_8 = -1265": false,
+   "K3 equation with (+a)^n gives the ten values": false,
+   "K4 ratios at most 4.2 for all k <= 59": false
+  },
+  "digits of c_60": 39,
+  "parts (ten values, approximant, signs, ratios)": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "ratio |c_(k+1)/c_k| at k = 9, 19, 29, 39, 49, 59 (display only)": [
+   4.264133106447344,
+   4.650536501681876,
+   4.778120640017142,
+   4.841658360601514,
+   4.8796958054563495,
+   4.905017810712063
+  ],
+  "second check: the 60-term series cancels E through u^59": true,
+  "solution of the control equation, first terms": [
+   -1,
+   -1,
+   -2,
+   -6,
+   -21,
+   -79
+  ],
+  "third check: |E(1000, x_60)| < 1e-120 < |E(1000, x_30)| by direct rational evaluation": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "The ten coefficients are on page 48 (identified in the ledger with Andrews-Berndt Part I); nothing found on further coefficients. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Ramanujan lost notebook page 48 asymptotic expansion zero Rogers-Ramanujan continued fraction 1/a - 1/a^2 + 2/a^3 - 6/a^4' -> surveys of the Rogers-Ramanujan continued fraction (Berndt et al. 2025) and of Ramanujan's q-continued fractions; the page-48 expansion itself was not in the snippets. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h93.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "lost notebook"
+}

@@ -1,0 +1,80 @@
+{
+ "id": "H90",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True modulo q^601 (exact integers); the three controls fail at q^1 or q^2. Kept by the rubric, with a strong caveat: it is the companion of the lost-notebook entry p025-05 and is very probably in the Andrews-Berndt volumes, which could not be read.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "601 coefficients, about 100 times the hand check, three controls false, positive control p025-05",
+  "N": "not an obvious corollary of p025-05; a short proof by the same method as for phi_0 is expected",
+  "V": "one query, snippets only: not found; the natural reference could not be read, so this is weak",
+  "F": "a q-series identity between a Hecke-type sum and a quotient; needs machinery absent from Mathlib"
+ },
+ "statement": "Modulo q^601, sum_{n>=0} q^(n+1)/((q;q)_n (q;q^2)_(n+1)) = - phi_1(-q)/phi(-q), where phi_1(q) = sum_{n>=0} q^((n+1)^2) (-q;q^2)_n\nand phi(-q) = sum_{n in Z} (-1)^n q^(n^2).",
+ "frozen_statement_sha256": "3c62e1e841413b345347e23b374ec72a1d4b6abb8af02a730476b21ddbfb6faa",
+ "frozen_file_sha256": "54d5eb3811a4a4112d0a05aaabeee57d83a3a81dbf526b03f999c223ef2da523",
+ "what_is_and_is_not_shown": "Shown: equality of the first 601 coefficients. Not shown: the identity for all coefficients.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 601,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H90",
+  "ok": true,
+  "range": "exponents 0..600",
+  "seconds": 0.5
+ },
+ "run_detail": {
+  "coefficient of q^600": "485516347560159995436178745632",
+  "controls (True = perturbed statement still holds)": {
+   "K1 (q;q^2)_n": false,
+   "K2 + phi_1(-q)": false,
+   "K3 phi_1(q)": false
+  },
+  "first coefficients of the left side": [
+   0,
+   1,
+   2,
+   4,
+   7,
+   13,
+   22,
+   36,
+   58,
+   91,
+   139,
+   210,
+   311,
+   455,
+   658,
+   940
+  ],
+  "first failing exponent of each control": {
+   "K1": 2,
+   "K2": 1,
+   "K3": 1
+  },
+  "non-vacuity (all coefficients positive, hand values)": true,
+  "positive control p025-05 modulo q^601": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found in the snippets; expected to be in Andrews-Berndt, Ramanujan's Lost Notebook, Part V (not readable from here). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Ramanujan lost notebook identity sum q^n/((q;q)_n (q;q^2)_n) = phi_0(-q)/phi(-q) fifth order mock theta phi_1 companion' -> nothing specific in the snippets (Andrews-Berndt volumes are not readable from here); 'Watson mock theta functions (2) fifth order psi_0 psi_1 identities ... lost notebook page 21 Andrews Berndt Part V' -> Andrews-Berndt, Ramanujan's Lost Notebook Part V (Springer 2018), chapters 'Fifth Order Mock Theta Functions: Elementary Identities' and 'Proof of the Mock Theta Conjectures'; the page-21 identities were not visible in the snippets. Absence of a hit is not novelty.",
+ "lean_plan": "None planned (finite check by decide is possible but says little).",
+ "scripts": [
+  "experiments/h90.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "lost notebook"
+}

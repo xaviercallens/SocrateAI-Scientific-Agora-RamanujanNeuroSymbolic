@@ -1,0 +1,74 @@
+{
+ "id": "H100",
+ "round": 9,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "True for the 167 primes 3 <= p < 1000 (exact integers): A((p-1)/2) = a(p) modulo p^2; never modulo p^3 on this range; the zeta(2) numbers satisfy it for no prime. Known: Beukers' conjecture, theorem of Ahlgren and Ono (2000). The sequence of the mock certificate 'S12_vs_K3' is Apery's, and this is an exact statement that links it to a modular form of weight 4 (the K3 family of Beukers-Peters); it says nothing about the paper's 'transport operator'.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "167 primes, three controls false, second method for A",
+  "N": "theorem",
+  "V": "known",
+  "F": "the proof uses Gaussian hypergeometric series; absent from Mathlib"
+ },
+ "statement": "For every prime 3 <= p < 1000, A((p-1)/2) = a(p) modulo p^2, where A(n) = sum_k C(n,k)^2 C(n+k,k)^2 and sum_n a(n) q^n =\nq prod_{n>=1} (1 - q^(2n))^4 (1 - q^(4n))^4.",
+ "frozen_statement_sha256": "9a30200371777117ef5edf2701b239b2fe673f9f9db266be375de0a8cfae7e67",
+ "frozen_file_sha256": "eb2f884853612721ee09703f3f314a89ae5f4c3c4a6dcbb7d334cf07080dbf8b",
+ "what_is_and_is_not_shown": "Shown: a finite check of a known theorem. Not shown: any statement of the dual-scale paper.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 167,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H100",
+  "ok": true,
+  "range": "primes 3 <= p < 1000",
+  "seconds": 12.5
+ },
+ "run_detail": {
+  "a(1..12)": [
+   1,
+   0,
+   -4,
+   0,
+   -2,
+   0,
+   24,
+   0,
+   -11,
+   0,
+   -44,
+   0
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 modulo p^3 for all these p": false,
+   "K2 with the Apery numbers of zeta(2)": false,
+   "K3 with A((p+1)/2)": false
+  },
+  "number of primes where zeta(2) numbers satisfy the congruence": 0,
+  "positive control (A(0..5) as in the certificate, a(1..7))": true,
+  "primes tested": 167,
+  "primes where it also holds modulo p^3": [],
+  "primes where the statement fails": [],
+  "second method (Apery recurrence) for A": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Known: S. Ahlgren and K. Ono, J. reine angew. Math. 518 (2000) 187-212; F. Beukers 1987. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Ahlgren Ono Gaussian hypergeometric series evaluation and Apery number congruences Beukers conjecture' -> Ahlgren-Ono, J. reine angew. Math. 518 (2000) 187-212 proves A((p-1)/2) = a(p) mod p^2 with eta(2z)^4 eta(4z)^4; Ahlgren-Ekhad-Ono-Zeilberger 1998 (arXiv:math/9806040). Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h100.py",
+  "experiments/round9_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "dual scale"
+}

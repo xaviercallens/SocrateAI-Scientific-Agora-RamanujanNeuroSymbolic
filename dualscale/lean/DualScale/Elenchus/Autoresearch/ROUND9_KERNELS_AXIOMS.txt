@@ -1,0 +1,45 @@
+# Axioms of the 20 theorems of Round9Kernels.lean (the elementary steps of the two hand proofs of round 9).
+# Standard output of Lean v4.34.0-rc2 for DualScale/Elenchus/Autoresearch/Round9KernelsAudit.lean, 27 December 2026,
+# with the module compiled by `lean -o` against the built package (not by `lake build`: no workflow builds it yet).
+# Compared with ../../../../lean-niemeier/check_axioms.py.
+# Lines that start with '#' are comments; every other line is part of an entry, exactly as Lean prints it.
+'DualScale.Elenchus.Autoresearch.Round9Kernels.sum_sq_ge_third' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.convex_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.sum_le_of_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.sum_ge_of_mass_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.factor_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.partialProduct_convex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.f2Coeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.f2Coeff_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.f2Coeff_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.f2Coeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.gCoeff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.gCoeff_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.gCoeff_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.gCoeff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.norm_sum_le_of_nonneg_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.three_pow_ne_two_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.no_common_period_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.no_common_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.zero_iff_quotient_eq_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.Round9Kernels.ne_four_of_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

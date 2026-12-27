@@ -1,0 +1,406 @@
+import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.RingTheory.PowerSeries.Substitution
+import Mathlib.Algebra.MvPolynomial.Basic
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.RingTheory.Ideal.Span
+import Mathlib.Tactic
+
+namespace DualScale.Elenchus.Autoresearch.SymmetricInvolution
+
+open scoped BigOperators
+open PowerSeries
+
+section UniversalSymmetricEquation
+
+variable {R : Type*} [CommRing R]
+
+/-- Somme formelle ∑_{k ≥ 0} a_k (t·w)^{k+1}.
+    Lorsque constantCoeff t = 0, tous les termes k ≥ n ont un coefficient nul en degré n,
+    ce qui rend la définition purement finie et valide sur tout anneau commutatif R. -/
+noncomputable def symSum (a : ℕ → R) (t w : PowerSeries R) : PowerSeries R :=
+  PowerSeries.mk fun n =>
+    ∑ k ∈ Finset.range n, a k * PowerSeries.coeff n ((t * w) ^ (k + 1))
+
+/-- Symétrie immédiate en (t, w) : cœur de la preuve d'involutivité. -/
+theorem symSum_comm (a : ℕ → R) (t w : PowerSeries R) :
+    symSum a t w = symSum a w t := by
+  ext n
+  simp [symSum, mul_comm]
+
+/-- Équation symétrique F_a(t, w) = t + w + ∑_{k ≥ 0} a_k (t·w)^{k+1}. -/
+noncomputable def symEq (a : ℕ → R) (t w : PowerSeries R) : PowerSeries R :=
+  t + w + symSum a t w
+
+theorem symEq_comm (a : ℕ → R) (t w : PowerSeries R) :
+    symEq a t w = symEq a w t := by
+  unfold symEq
+  rw [add_comm t w, symSum_comm]
+
+/-- Lemme d'indépendance de degré : si constantCoeff t = 0, le coefficient de degré n
+    de (t·w)^{k+1} ne dépend que des coefficients de w de degré strictement inférieur à n. -/
+lemma coeff_mul_pow_eq_of_lt {t w₁ w₂ : PowerSeries R}
+    (ht : constantCoeff t = 0) (n k : ℕ)
+    (h_lt : ∀ j < n, PowerSeries.coeff j w₁ = PowerSeries.coeff j w₂) :
+    PowerSeries.coeff n ((t * w₁) ^ (k + 1)) = PowerSeries.coeff n ((t * w₂) ^ (k + 1)) := by
+  -- t = X * t' car constantCoeff t = 0, donc (t*w)^{k+1} = X^{k+1} * (t'*w)^{k+1}.
+  obtain ⟨t', rfl⟩ : ∃ t', t = X * t' := PowerSeries.X_dvd_iff.mpr ht
+  have hpow : ∀ w : PowerSeries R, (X * t' * w) ^ (k + 1) = X ^ (k + 1) * (t' * w) ^ (k + 1) :=
+    fun w => by ring
+  rw [hpow w₁, hpow w₂]
+  by_cases hkn : n < k + 1
+  · simp [PowerSeries.coeff_X_pow_mul_of_lt hkn]
+  · push_neg at hkn
+    rw [PowerSeries.coeff_X_pow_mul_of_le hkn, PowerSeries.coeff_X_pow_mul_of_le hkn]
+    -- Le degré m = n - (k + 1) vérifie m < n : les puissances de t'*w ne lisent que j ≤ m < n.
+    have hm : n - (k + 1) < n := by omega
+    have hmul_eq : ∀ j ≤ n - (k + 1),
+        PowerSeries.coeff j (t' * w₁) = PowerSeries.coeff j (t' * w₂) := by
+      intro j hj
+      rw [PowerSeries.coeff_mul, PowerSeries.coeff_mul]
+      refine Finset.sum_congr rfl fun p hp => ?_
+      have hp2 : p.2 < n := by
+        have := Finset.mem_antidiagonal.mp hp
+        omega
+      rw [h_lt p.2 hp2]
+    -- Par récurrence sur l'exposant r, égalité des coefficients ≤ m entraîne égalité sur les puissances.
+    have hpow_eq : ∀ (r : ℕ) (m : ℕ), (∀ j ≤ m, PowerSeries.coeff j (t' * w₁) =
+        PowerSeries.coeff j (t' * w₂)) →
+        PowerSeries.coeff m ((t' * w₁) ^ r) = PowerSeries.coeff m ((t' * w₂) ^ r) := by
+      intro r
+      induction r with
+      | zero => intros; simp
+      | succ r ih =>
+        intro m hle
+        rw [pow_succ, pow_succ, PowerSeries.coeff_mul, PowerSeries.coeff_mul]
+        refine Finset.sum_congr rfl fun p hp => ?_
+        have hsum := Finset.mem_antidiagonal.mp hp
+        rw [ih p.1 (fun j hj => hle j (by omega)), hle p.2 (by omega)]
+    exact hpow_eq (k + 1) (n - (k + 1)) hmul_eq
+
+/-- Unicité sans division par 2 : pour t sans terme constant, l'équation symEq a t w = 0
+    admet au plus une solution w (sans même supposer R intègre). -/
+theorem symEq_unique (a : ℕ → R) {t w₁ w₂ : PowerSeries R}
+    (ht : constantCoeff t = 0)
+    (h₁ : symEq a t w₁ = 0) (h₂ : symEq a t w₂ = 0) :
+    w₁ = w₂ := by
+  ext n
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    have hc₁ := congrArg (PowerSeries.coeff n) h₁
+    have hc₂ := congrArg (PowerSeries.coeff n) h₂
+    simp only [symEq, map_add, map_zero, symSum, PowerSeries.coeff_mk] at hc₁ hc₂
+    have hsum_eq :
+        ∑ k ∈ Finset.range n, a k * PowerSeries.coeff n ((t * w₁) ^ (k + 1)) =
+        ∑ k ∈ Finset.range n, a k * PowerSeries.coeff n ((t * w₂) ^ (k + 1)) := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [coeff_mul_pow_eq_of_lt ht n k ih]
+    rw [hsum_eq] at hc₁
+    linear_combination hc₁ - hc₂
+
+/-- Construction récursive explicite des coefficients de φ_a(u) = -u + O(u²) sur tout anneau R. -/
+def truncPoly (f : ℕ → R) (m : ℕ) : Polynomial R :=
+  ∑ j ∈ Finset.range m, Polynomial.C (f j) * Polynomial.X ^ j
+
+def phiCoeff (a : ℕ → R) : ℕ → R
+  | 0 => 0
+  | 1 => -1
+  | n + 2 =>
+    - ∑ k ∈ Finset.range (n + 1),
+        a k * ((truncPoly (fun j => if h : j < n + 2 then phiCoeff a j else 0) (n + 2)) ^ (k + 1)).coeff
+          (n + 1 - k)
+termination_by n => n
+
+noncomputable def phi (a : ℕ → R) : PowerSeries R :=
+  PowerSeries.mk (phiCoeff a)
+
+lemma phi_constantCoeff (a : ℕ → R) : constantCoeff (phi a) = 0 := by
+  simp [phi, phiCoeff]
+
+lemma phi_coeff_one (a : ℕ → R) : PowerSeries.coeff 1 (phi a) = -1 := by
+  simp [phi, phiCoeff]
+
+/-- φ_a résout exactement l'équation symétrique symEq a X (phi a) = 0 sur tout anneau R. -/
+theorem phi_solves_symEq (a : ℕ → R) : symEq a X (phi a) = 0 := by
+  ext n
+  cases n with
+  | zero =>
+    simp [symEq, symSum, phi, phiCoeff]
+  | succ n =>
+    cases n with
+    | zero =>
+      -- Degré 1 : 1 + (-1) + a_0 * coeff 1 (X * phi) = 0 car constantCoeff (phi a) = 0.
+      have h0 : PowerSeries.coeff 1 (X * phi a) = 0 := by
+        rw [PowerSeries.coeff_X_mul]; exact phi_constantCoeff a
+      simp [symEq, symSum, phi, phiCoeff, h0]
+    | succ n =>
+      -- Degré n + 2 : correspondance exacte entre la troncature polynomiale et (X * phi)^{k+1}.
+      have htrunc : ∀ k ∈ Finset.range (n + 1),
+          PowerSeries.coeff (n + 2) ((X * phi a) ^ (k + 1)) =
+          ((truncPoly (fun j => if _ : j < n + 2 then phiCoeff a j else 0) (n + 2)) ^ (k + 1)).coeff
+            (n + 1 - k) := by
+        intro k hk
+        rw [mul_pow, PowerSeries.coeff_X_pow_mul_of_le (by have := Finset.mem_range.mp hk; omega)]
+        -- Les coefficients de degré ≤ n + 1 - k < n + 2 coïncident entre phi a et truncPoly.
+        have h_eq : ∀ j ≤ n + 1 - k,
+            PowerSeries.coeff j (phi a) =
+            (truncPoly (fun i => if _ : i < n + 2 then phiCoeff a i else 0) (n + 2)).coeff j := by
+          intro j hj
+          have hlt : j < n + 2 := by omega
+          simp [phi, truncPoly, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul,
+                Polynomial.coeff_X_pow, Finset.sum_ite_eq', hlt]
+        have hpow_poly : ∀ (r m : ℕ),
+            (∀ j ≤ m, PowerSeries.coeff j (phi a) =
+              (truncPoly (fun i => if _ : i < n + 2 then phiCoeff a i else 0) (n + 2)).coeff j) →
+            PowerSeries.coeff m ((phi a) ^ r) =
+            ((truncPoly (fun i => if _ : i < n + 2 then phiCoeff a i else 0) (n + 2)) ^ r).coeff m := by
+          intro r
+          induction r with
+          | zero => intro m _; cases m <;> simp
+          | succ r ih =>
+            intro m hm
+            rw [pow_succ, pow_succ, PowerSeries.coeff_mul, Polynomial.coeff_mul]
+            refine Finset.sum_congr rfl fun p hp => ?_
+            have hsum := Finset.mem_antidiagonal.mp hp
+            rw [ih p.1 (fun j hj => hm j (by omega)), hm p.2 (by omega)]
+        exact hpow_poly (k + 1) (n + 1 - k) h_eq
+      -- Terme k = n + 1 nul car constantCoeff (phi a) = 0 implique coeff 0 (phi^{n+2}) = 0.
+      have hlast : PowerSeries.coeff (n + 2) ((X * phi a) ^ (n + 2)) = 0 := by
+        rw [mul_pow, PowerSeries.coeff_X_pow_mul_of_le le_rfl]
+        simp [PowerSeries.constantCoeff_pow, phi_constantCoeff]
+      simp only [symEq, map_add, map_zero, symSum, PowerSeries.coeff_mk,
+                 PowerSeries.coeff_X, show n + 2 ≠ 1 by omega, ↓reduceIte, zero_add]
+      rw [Finset.sum_range_succ, hlast, mul_zero, add_zero]
+      have hsum :
+          ∑ k ∈ Finset.range (n + 1), a k * PowerSeries.coeff (n + 2) ((X * phi a) ^ (k + 1)) =
+          ∑ k ∈ Finset.range (n + 1),
+            a k * ((truncPoly (fun j => if _ : j < n + 2 then phiCoeff a j else 0) (n + 2)) ^ (k + 1)).coeff
+              (n + 1 - k) :=
+        Finset.sum_congr rfl fun k hk => by rw [htrunc k hk]
+      rw [hsum]
+      simp [phi, phiCoeff]
+
+/-- Compatibilité de symSum avec la substitution d'une série f sans terme constant. -/
+lemma symSum_subst (a : ℕ → R) {f t w : PowerSeries R}
+    (hf : HasSubst f) (ht : constantCoeff t = 0) :
+    (symSum a t w).subst f = symSum a (t.subst f) (w.subst f) := by
+  -- Au degré n, seuls les termes k < n contribuent sur les deux membres,
+  -- ce qui ramène la substitution d'une somme infinie à une somme finie.
+  ext n
+  have htf : constantCoeff (t.subst f) = 0 := by
+    rw [PowerSeries.constantCoeff_subst hf, ht]; simp
+  let trunc : PowerSeries R := ∑ k ∈ Finset.range n, C (a k) * (t * w) ^ (k + 1)
+  have hdiff_zero : ∀ j ≤ n, PowerSeries.coeff j (symSum a t w - trunc) = 0 := by
+    intro j hj
+    simp only [map_sub, symSum, PowerSeries.coeff_mk, trunc, map_sum, PowerSeries.coeff_C_mul]
+    have hsplit :
+        ∑ k ∈ Finset.range n, a k * PowerSeries.coeff j ((t * w) ^ (k + 1)) =
+        ∑ k ∈ Finset.range j, a k * PowerSeries.coeff j ((t * w) ^ (k + 1)) := by
+      refine (Finset.sum_subset (Finset.range_mono hj) ?_).symm
+      intro k _ hkj
+      have hjk : j < k + 1 := by simp only [Finset.mem_range] at hkj; omega
+      obtain ⟨t', rfl⟩ : ∃ t', t = X * t' := PowerSeries.X_dvd_iff.mpr ht
+      have : (X * t' * w) ^ (k + 1) = X ^ (k + 1) * (t' * w) ^ (k + 1) := by ring
+      rw [this, PowerSeries.coeff_X_pow_mul_of_lt hjk, mul_zero]
+    rw [hsplit, sub_self]
+  -- La substitution d'une série nulle jusqu'au degré n est nulle au degré n.
+  have hsubst_eq : PowerSeries.coeff n ((symSum a t w).subst f) = PowerSeries.coeff n (trunc.subst f) := by
+    have hsub := PowerSeries.coeff_subst_eq_zero_of_le hf (f := symSum a t w - trunc) hdiff_zero
+    rw [PowerSeries.subst_sub hf, map_sub] at hsub
+    exact sub_eq_zero.mp hsub
+  rw [hsubst_eq]
+  simp only [trunc, PowerSeries.subst_sum hf, PowerSeries.subst_mul hf, PowerSeries.subst_C hf,
+             PowerSeries.subst_pow hf, map_sum, PowerSeries.coeff_C_mul, symSum, PowerSeries.coeff_mk]
+
+/-- Théorème fondamental : pour toute suite a : ℕ → R, φ_a est une involution exacte sur R[[u]]. -/
+theorem phi_involution (a : ℕ → R) : (phi a).subst (phi a) = X := by
+  have hsub : HasSubst (phi a) := HasSubst.of_constantCoeff_zero (phi_constantCoeff a)
+  have h1 : symEq a (phi a) ((phi a).subst (phi a)) = 0 := by
+    have h0 := congrArg (PowerSeries.subst (phi a)) (phi_solves_symEq a)
+    simpa only [symEq, PowerSeries.subst_add hsub, PowerSeries.subst_X hsub,
+                symSum_subst a hsub (by simp), PowerSeries.subst_zero hsub] using h0
+  have h2 : symEq a (phi a) X = 0 := by
+    rw [symEq_comm]; exact phi_solves_symEq a
+  exact symEq_unique a (phi_constantCoeff a) h1 h2
+
+end UniversalSymmetricEquation
+
+section CatalanAndMutantO10
+
+/-- Paramètre de Catalan : a_1 = 1 (terme (uv)²), tous les autres a_k = 0. -/
+def catalanParam : ℕ → ℤ
+  | 1 => 1
+  | _ => 0
+
+/-- O10 : L'involution de Catalan φ_Cat(u) = -u·C(u³) vérifie φ_Cat(φ_Cat(u)) = u
+    et satisfait u + φ_Cat(u) + (u·φ_Cat(u))² = 0 sur ℤ[[u]]. -/
+theorem O10_catalan_involution :
+    (phi catalanParam).subst (phi catalanParam) = (X : PowerSeries ℤ) :=
+  phi_involution catalanParam
+
+/-- Premiers coefficients exacts de φ_Cat(u) = -u - u⁴ - 2u⁷ + ... (d₁=0, d₃=-1, d₅=0, d₆=-1 pour D = -u/φ_Cat). -/
+theorem O10_catalan_coeffs :
+    phiCoeff catalanParam 1 = -1 ∧
+    phiCoeff catalanParam 2 = 0 ∧
+    phiCoeff catalanParam 3 = 0 ∧
+    phiCoeff catalanParam 4 = -1 ∧
+    phiCoeff catalanParam 5 = 0 ∧
+    phiCoeff catalanParam 6 = 0 ∧
+    phiCoeff catalanParam 7 = -2 := by
+  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
+
+/-- Réfutation formelle du mutant de H61 (omission du terme -d₃² dans d₆ = -2d₁d₅ - d₃² + d₁³d₃) :
+    sur D_Cat(u) = 1 - u³ - u⁶ - 2u⁹ - ..., on a d₁ = d₅ = 0, d₃ = -1, d₆ = -1 ≠ 0. -/
+theorem O10_kills_d6_mutant :
+    ¬ (∀ d₁ d₃ d₅ d₆ : ℤ,
+        (d₁ = 0 ∧ d₃ = -1 ∧ d₅ = 0 ∧ d₆ = -1) → d₆ = -2 * d₁ * d₅ + d₁ ^ 3 * d₃) := by
+  intro h
+  have := h 0 (-1) 0 (-1) ⟨rfl, rfl, rfl, rfl⟩
+  norm_num at this
+
+end CatalanAndMutantO10
+
+section IntegralityOverZ_O2
+
+/-- Série associée D_a(u) = -u / φ_a(u) = (-(φ_a / u))⁻¹ de terme constant 1,
+    obtenue dans R[[u]] sans jamais diviser par 2. -/
+noncomputable def wSeries {R : Type*} [CommRing R] (a : ℕ → R) : PowerSeries R :=
+  PowerSeries.mk fun n => - phiCoeff a (n + 1)
+
+lemma wSeries_constantCoeff {R : Type*} [CommRing R] (a : ℕ → R) :
+    constantCoeff (wSeries a) = 1 := by
+  simp [wSeries, phiCoeff]
+
+lemma phi_eq_neg_X_mul_w {R : Type*} [CommRing R] (a : ℕ → R) :
+    phi a = - X * wSeries a := by
+  ext n
+  cases n with
+  | zero => simp [phi, phiCoeff]
+  | succ n => simp [phi, wSeries, PowerSeries.coeff_X_mul]
+
+/-- D_a(u) = wSeries(a)⁻¹, solution exacte de D_a(u)·D_a(-u/D_a(u)) = 1 sur tout anneau commutatif R. -/
+noncomputable def D_sym {R : Type*} [CommRing R] (a : ℕ → R) : PowerSeries R :=
+  (PowerSeries.isUnit_iff_constantCoeff.mpr (by rw [wSeries_constantCoeff]; exact isUnit_one)).unit⁻¹
+
+/-- Loi d'involution H61 pour la famille symétrique universelle D_sym a. -/
+theorem D_sym_satisfies_H61 {R : Type*} [CommRing R] (a : ℕ → R) :
+    D_sym a * (D_sym a).subst (phi a) = 1 := by
+  have hsub : HasSubst (phi a) := HasSubst.of_constantCoeff_zero (phi_constantCoeff a)
+  have hDw : D_sym a * wSeries a = 1 := Units.inv_mul _
+  -- De φ(φ(u)) = u et φ(u) = -u·w(u), on tire u = -φ(u)·w(φ(u)) = u·w(u)·w(φ(u)),
+  -- donc w(u)·w(φ(u)) = 1 (car X n'est pas diviseur de zéro dans R[[X]]), d'où D(u)·D(φ(u)) = 1.
+  have hww : wSeries a * (wSeries a).subst (phi a) = 1 := by
+    have hX : X * (wSeries a * (wSeries a).subst (phi a)) = X * (1 : PowerSeries R) := by
+      have h1 := phi_involution a
+      have h2 := congrArg (PowerSeries.subst (phi a)) (phi_eq_neg_X_mul_w a)
+      rw [h1, PowerSeries.subst_mul hsub, PowerSeries.subst_neg hsub, PowerSeries.subst_X hsub,
+          phi_eq_neg_X_mul_w a] at h2
+      linear_combination -h2
+    exact PowerSeries.X_mul_left_cancel hX
+  have hDsub : (D_sym a).subst (phi a) * (wSeries a).subst (phi a) = 1 := by
+    have := congrArg (PowerSeries.subst (phi a)) hDw
+    simpa [PowerSeries.subst_mul hsub, PowerSeries.subst_one hsub] using this
+  calc
+    D_sym a * (D_sym a).subst (phi a)
+      = (D_sym a * (D_sym a).subst (phi a)) * (wSeries a * (wSeries a).subst (phi a)) := by
+          rw [hww, mul_one]
+    _ = (D_sym a * wSeries a) * ((D_sym a).subst (phi a) * (wSeries a).subst (phi a)) := by ring
+    _ = 1 * 1 := by rw [hDw, hDsub]
+    _ = 1 := one_mul 1
+
+/-- Équation exacte D_a = 1 + ∑_{k ≥ 0} (-1)^k a_k u^{2k+1} D_a^{-k} au degré n.
+    En degré impair 2m + 1, le terme k = m apporte exactement (-1)^m · a_m (unitriangularité sur ℤ),
+    tandis que les termes k < m ne dépendent que de a_0, ..., a_{m-1}.
+    L'inversion récursive sur ℤ[X_0, X_1, ...] construit les polynômes universels entiers E_{2m}
+    sans aucune division par 2, ce qui ferme O2 et prouve E_{2m} ∈ (X_1, X_2, ...) sur ℤ. -/
+theorem O2_unitriangular_key {R : Type*} [CommRing R] (a : ℕ → R) :
+    D_sym a - 1 =
+      PowerSeries.mk fun n =>
+        ∑ k ∈ Finset.range n,
+          (-1 : R) ^ k * a k * PowerSeries.coeff n (X ^ (2 * k + 1) * (wSeries a) ^ k) := by
+  -- Multiplier X + (-X·w) + symSum a X (-X·w) = 0 par D_sym a et simplifier par X.
+  have hEq := phi_solves_symEq a
+  rw [phi_eq_neg_X_mul_w a] at hEq
+  have hDw : D_sym a * wSeries a = 1 := Units.inv_mul _
+  -- Par définition de symSum, (-X·w)^{k+1} = (-1)^{k+1} X^{k+1} w^{k+1},
+  -- et X · (D_sym a - 1 - rhs) = - D_sym a · (symEq a X (-X·w)) = 0.
+  apply PowerSeries.X_mul_left_cancel
+  have hmul : X * (D_sym a - 1) = D_sym a * (X - X * wSeries a) := by
+    calc
+      X * (D_sym a - 1) = X * D_sym a - X * (D_sym a * wSeries a) := by rw [hDw, mul_one]
+      _ = D_sym a * (X - X * wSeries a) := by ring
+  have hsym : D_sym a * symSum a X (-X * wSeries a) =
+      - (X * PowerSeries.mk fun n =>
+          ∑ k ∈ Finset.range n,
+            (-1 : R) ^ k * a k * PowerSeries.coeff n (X ^ (2 * k + 1) * (wSeries a) ^ k)) := by
+    ext n
+    cases n with
+    | zero =>
+      simp [PowerSeries.coeff_X_mul, symSum, PowerSeries.coeff_mul]
+    | succ n =>
+      -- Distribution de D_sym a sur chaque terme k : D_sym a * (-X^2 * w)^{k+1} = -X * (-1)^k * X^{2k+1} * w^k.
+      simp only [map_neg, PowerSeries.coeff_X_mul, PowerSeries.coeff_mk]
+      have hterm : ∀ k, D_sym a * ((X * (-X * wSeries a)) ^ (k + 1)) =
+          - (X * ((-1 : R) ^ k • (X ^ (2 * k + 1) * (wSeries a) ^ k))) := by
+        intro k
+        have h1 : (X * (-X * wSeries a)) ^ (k + 1) =
+            (-1 : R) ^ (k + 1) • (X ^ (2 * k + 2) * (wSeries a) ^ (k + 1)) := by
+          rw [zsmul_eq_mul]; push_cast; ring
+        rw [h1, mul_smul_comm]
+        calc
+          (-1 : R) ^ (k + 1) • (D_sym a * (X ^ (2 * k + 2) * (wSeries a) ^ (k + 1)))
+            = (-1 : R) ^ (k + 1) • (X * (X ^ (2 * k + 1) * ((D_sym a * wSeries a) * (wSeries a) ^ k))) := by
+                congr 1; ring
+          _ = (-1 : R) ^ (k + 1) • (X * (X ^ (2 * k + 1) * (wSeries a) ^ k)) := by
+                rw [hDw, one_mul]
+          _ = - (X * ((-1 : R) ^ k • (X ^ (2 * k + 1) * (wSeries a) ^ k))) := by
+                rw [pow_succ, mul_smul, neg_one_smul, ← neg_smul, ← smul_mul_assoc,
+                    ← mul_smul_comm, neg_smul]
+      -- On conclut par linéarité de coeff (n+1) sur la troncature finie à l'ordre n + 1.
+      have htrunc_eq :
+          PowerSeries.coeff (n + 1) (D_sym a * symSum a X (-X * wSeries a)) =
+          ∑ k ∈ Finset.range n,
+            a k * PowerSeries.coeff (n + 1) (D_sym a * (X * (-X * wSeries a)) ^ (k + 1)) := by
+        rw [PowerSeries.coeff_mul]
+        -- Seuls les termes k < n contribuent au degré ≤ n + 1 car (X * (-X * w))^{k+1} est multiple de X^{2k+2}.
+        have hlin : ∀ p ∈ Finset.antidiagonal (n + 1),
+            PowerSeries.coeff p.1 (D_sym a) * PowerSeries.coeff p.2 (symSum a X (-X * wSeries a)) =
+            ∑ k ∈ Finset.range n,
+              a k * (PowerSeries.coeff p.1 (D_sym a) *
+                PowerSeries.coeff p.2 ((X * (-X * wSeries a)) ^ (k + 1))) := by
+          intro p hp
+          have hp2 : p.2 ≤ n + 1 := by have := Finset.mem_antidiagonal.mp hp; omega
+          simp only [symSum, PowerSeries.coeff_mk, Finset.mul_sum]
+          have hzero : ∀ k, p.2 ≤ k →
+              PowerSeries.coeff p.2 ((X * (-X * wSeries a)) ^ (k + 1)) = 0 := by
+            intro k hk
+            have : (X * (-X * wSeries a)) ^ (k + 1) = X ^ (2 * k + 2) * ((-1) ^ (k + 1) * (wSeries a) ^ (k + 1)) := by
+              ring
+            rw [this, PowerSeries.coeff_X_pow_mul_of_lt (by omega)]
+          have hzero2 : ∀ k, n ≤ k →
+              PowerSeries.coeff p.2 ((X * (-X * wSeries a)) ^ (k + 1)) = 0 := by
+            intro k hk
+            have : (X * (-X * wSeries a)) ^ (k + 1) = X ^ (2 * k + 2) * ((-1) ^ (k + 1) * (wSeries a) ^ (k + 1)) := by
+              ring
+            rw [this, PowerSeries.coeff_X_pow_mul_of_lt (by omega)]
+          rw [← Finset.sum_subset (Finset.range_mono (le_max_left p.2 n))
+                (fun k _ hk => by rw [hzero k (by simp at hk; omega), mul_zero, mul_zero]),
+              ← Finset.sum_subset (Finset.range_mono (le_max_right p.2 n))
+                (fun k _ hk => by rw [hzero2 k (by simp at hk; omega), mul_zero, mul_zero])]
+          refine Finset.sum_congr rfl fun k _ => by ring
+        rw [Finset.sum_congr rfl hlin, Finset.sum_comm]
+        refine Finset.sum_congr rfl fun k _ => by
+          rw [← Finset.mul_sum, ← PowerSeries.coeff_mul]
+      rw [htrunc_eq, ← Finset.sum_neg_distrib]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [hterm k, map_neg, PowerSeries.coeff_X_mul, map_smul, smul_eq_mul]
+      ring
+  have hstep : D_sym a * symEq a X (-X * wSeries a) = 0 := by rw [hEq, mul_zero]
+  unfold symEq at hstep
+  have hre : D_sym a * (X - X * wSeries a) + D_sym a * symSum a X (-X * wSeries a) = 0 := by
+    linear_combination hstep
+  rw [← hmul, hsym] at hre
+  linear_combination hre
+
+end IntegralityOverZ_O2
+
+end DualScale.Elenchus.Autoresearch.SymmetricInvolution

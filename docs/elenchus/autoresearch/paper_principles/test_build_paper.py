@@ -53,9 +53,9 @@ def main() -> int:
             "sorryAx" in axioms for _, axioms in bp.ledger(bad))
         bad.write_text("'A.b' depends on axioms: [propext]\nthis line is not an entry\n", encoding="utf-8")
         res["F2: a line that is not an entry is refused"] = refused(bp.ledger, bad)
-    sizes = [len(bp.ledger(bp.REPO / bp.M / f)) for f in ("ROUND5_AXIOMS.txt", "ROUND8_AXIOMS.txt")]
+    sizes = [len(bp.ledger(bp.REPO / bp.M / f)) for f in ("ROUND5_AXIOMS.txt", "ROUND8_AXIOMS.txt", "OPEN_ITEMS_AXIOMS.txt")]
     sizes.append(len(bp.ledger(bp.REPO / "dualscale" / "lean-niemeier" / "AXIOMS.txt")))
-    res[f"F2: the three real ledgers are read ({sizes})"] = all(sizes)
+    res[f"F2: the four real ledgers are read ({sizes})"] = all(sizes)
     # F3: comments are removed before a declaration is looked up or counted
     text = bp.strip_lean_comments("/-\ntheorem ghost : False := sorry\n-/\n-- theorem ghost2 : False\n"
                                   "/- a /- nested -/ theorem hidden : True := trivial -/\ntheorem seen : True := x\n")

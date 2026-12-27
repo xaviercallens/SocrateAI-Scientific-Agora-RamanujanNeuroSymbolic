@@ -1,0 +1,126 @@
+SymmetricInvolution_pasted.lean:51:10: error(lean.unknownIdentifier): Unknown constant `PowerSeries.coeff_X_pow_mul_of_lt`
+SymmetricInvolution_pasted.lean:51:4: error: `simp` made no progress
+SymmetricInvolution_pasted.lean:52:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+SymmetricInvolution_pasted.lean:53:8: error(lean.unknownIdentifier): Unknown constant `PowerSeries.coeff_X_pow_mul_of_le`
+SymmetricInvolution_pasted.lean:101:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Polynomial.semiring', which is 'noncomputable'
+SymmetricInvolution_pasted.lean:104:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Polynomial.semiring', which is 'noncomputable'
+SymmetricInvolution_pasted.lean:133:12: error(lean.unknownIdentifier): Unknown constant `PowerSeries.coeff_X_mul`
+SymmetricInvolution_pasted.lean:142:21: error(lean.unknownIdentifier): Unknown constant `PowerSeries.coeff_X_pow_mul_of_le`
+SymmetricInvolution_pasted.lean:168:21: error(lean.unknownIdentifier): Unknown constant `PowerSeries.coeff_X_pow_mul_of_le`
+SymmetricInvolution_pasted.lean:134:42: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [symEq, symSum, phi, phiCoeff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SymmetricInvolution_pasted.lean:190:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  MvPowerSeries.constantCoeff (subst f ?f)
+in the target expression
+  constantCoeff (subst f t) = 0
+
+R : Type u_1
+inst✝ : CommRing R
+a : ℕ → R
+f t w : R⟦X⟧
+hf : HasSubst f
+ht : constantCoeff t = 0
+n : ℕ
+⊢ constantCoeff (subst f t) = 0
+SymmetricInvolution_pasted.lean:203:16: error(lean.unknownIdentifier): Unknown constant `PowerSeries.coeff_X_pow_mul_of_lt`
+SymmetricInvolution_pasted.lean:207:17: error(lean.unknownIdentifier): Unknown constant `PowerSeries.coeff_subst_eq_zero_of_le`
+SymmetricInvolution_pasted.lean:211:20: error(lean.unknownIdentifier): Unknown constant `PowerSeries.subst_sum`
+SymmetricInvolution_pasted.lean:211:92: error: Application type mismatch: The argument
+  hf
+has type
+  HasSubst f
+of sort `Prop` but is expected to have type
+  ?m.347
+of sort `Type ?u.236` in the application
+  subst_C hf
+SymmetricInvolution_pasted.lean:185:65: error: unsolved goals
+R : Type u_1
+inst✝ : CommRing R
+a : ℕ → R
+f t w : R⟦X⟧
+hf : HasSubst f
+ht : constantCoeff t = 0
+n : ℕ
+htf : constantCoeff (subst f t) = 0
+trunc : R⟦X⟧ := ∑ k ∈ Finset.range n, C (a k) * (t * w) ^ (k + 1)
+hdiff_zero : ∀ j ≤ n, (coeff j) (symSum a t w - trunc) = 0
+hsubst_eq : (coeff n) (subst f (symSum a t w)) = (coeff n) (subst f trunc)
+⊢ (coeff n) (subst f (∑ k ∈ Finset.range n, C (a k) * (t * w) ^ (k + 1))) =
+    ∑ k ∈ Finset.range n, a k * (coeff n) ((subst f t * subst f w) ^ (k + 1))
+SymmetricInvolution_pasted.lean:211:46: warning: This simp argument is unused:
+  PowerSeries.subst_mul hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [trunc, PowerSeries.subst_sum hf, PowerSeries.subst_C hf, PowerSeries.subst_pow hf, map_sum,
+    PowerSeries.coeff_C_mul, symSum, PowerSeries.coeff_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SymmetricInvolution_pasted.lean:212:13: warning: This simp argument is unused:
+  PowerSeries.subst_pow hf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [trunc, PowerSeries.subst_sum hf, PowerSeries.subst_mul hf, PowerSeries.subst_C hf, map_sum,
+    PowerSeries.coeff_C_mul, symSum, PowerSeries.coeff_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SymmetricInvolution_pasted.lean:212:39: warning: This simp argument is unused:
+  map_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [trunc, PowerSeries.subst_sum hf, PowerSeries.subst_mul hf, PowerSeries.subst_C hf,
+    PowerSeries.subst_pow hf, PowerSeries.coeff_C_mul, symSum, PowerSeries.coeff_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SymmetricInvolution_pasted.lean:212:48: warning: This simp argument is unused:
+  PowerSeries.coeff_C_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [trunc, PowerSeries.subst_sum hf, PowerSeries.subst_mul hf, PowerSeries.subst_C hf,
+    PowerSeries.subst_pow hf, map_sum, symSum, PowerSeries.coeff_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SymmetricInvolution_pasted.lean:220:40: error: `simp` made no progress
+SymmetricInvolution_pasted.lean:220:47: error(lean.unknownIdentifier): Unknown constant `PowerSeries.subst_zero`
+SymmetricInvolution_pasted.lean:219:4: error: Type mismatch: After simplification, term
+  h0
+ has type
+  phi a + subst (phi a) (phi a) + subst (phi a) (symSum a X (phi a)) = subst (phi a) 0
+but is expected to have type
+  phi a + subst (phi a) (phi a) + symSum a (phi a) (subst (phi a) (phi a)) = 0
+SymmetricInvolution_pasted.lean:249:10: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.60 = ?m.60
+but is expected to have type
+  phiCoeff catalanParam 1 = -1
+in the application
+  And.intro rfl
+SymmetricInvolution_pasted.lean:278:34: error(lean.unknownIdentifier): Unknown constant `PowerSeries.coeff_X_mul`
+SymmetricInvolution_pasted.lean:282:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Inv R⟦X⟧
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+SymmetricInvolution_pasted.lean:282:3: error(lean.unknownIdentifier): Unknown constant `PowerSeries.isUnit_iff_constantCoeff.mpr`
+SymmetricInvolution_pasted.lean:288:40: error: Type mismatch
+  Units.inv_mul ?m.47
+has type
+  ↑?m.47⁻¹ * ↑?m.47 = 1
+but is expected to have type
+  D_sym a * wSeries a = 1
+SymmetricInvolution_pasted.lean:323:40: error: Type mismatch
+  Units.inv_mul ?m.112
+has type
+  ↑?m.112⁻¹ * ↑?m.112 = 1
+but is expected to have type
+  D_sym a * wSeries a = 1

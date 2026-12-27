@@ -1,0 +1,334 @@
+# Axioms of the 145 theorems and lemmas of SymmetricInvolution.lean, CatalanInvolution.lean, OddDetermination.lean,
+# OddDeterminationChecks.lean, OddDescent.lean and A2Design.lean (open items O2, O5, O6 and O10 of the principles).
+# Standard output of `lake lean DualScale/Elenchus/Autoresearch/OpenItemsAudit.lean` (Lean v4.34.0-rc2), 27 December 2026.
+# The workflow lean-autoresearch compares what Lean prints with this file: ../../../../lean-niemeier/check_axioms.py.
+# Lines that start with '#' are comments; every other line is part of an entry, exactly as Lean prints it.
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.substHom_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.substHom_X' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.substHom_C' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.eq_zero_of_X_mul_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.eq_of_forall_X_pow_dvd_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.subst_sub_subst_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.exists_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.fixed_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.fixed_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.SymEq.symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.contracts_sym' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.SymEq.unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.SymEq.constantCoeff_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.SymEq.subst_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.SymEq.involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.exists_unique_symEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.law_of_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.involution_of_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.law_iff_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.unitOf_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.unitOf_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.contracts_fix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.exists_isFix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.IsFix.unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.IsFix.mul_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.IsFix.constantCoeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.IsFix.symEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.IsFix.involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.IsFix.law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.family_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SymmetricInvolution.family_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.coeff_cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.cat_eq_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.cat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.hasSubst_X3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.cat3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.coeff_cat3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.isFix_cat3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catalan_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catalan_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.Dcat_mul_cat3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catalan_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catUnit_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catUnit_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.coeff_Dcat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.constantCoeff_Dcat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catalan_coeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catalan_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.d6_mutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.d6_mutant_direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.coeff_mul_of_X_pow_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.X_pow_succ_dvd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.constantCoeff_subst_of_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.subst_X_pow_mul_lead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.inv_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.X_pow_dvd_inv_sub_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.X_pow_dvd_sub_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.eq_of_odd_coeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.even_coeff_determined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.param_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.isFix_Wfam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.Aseq_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.coeff_Dfam_Aseq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.exists_odd_coeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.exists_law_with_odd_coeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.map_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.coeff_mem_subring' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.Duniv_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.even_coeff_eq_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.even_coeff_eq_aeval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.even_coeff_eq_eval₂' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.two_mul_eq_zero_mvPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.sub_map_mem_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.coeff_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.exists_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.E_mem_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDetermination.even_coeff_mem_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.two_mul_eq_zero_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.map_eq_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_truncate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.map_mem_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_mem_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_coeff_pure_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.O2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.mod_four_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.mod_four_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.one_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.two_torsion_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.coeff_two_mod_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_zero_not_mem_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_two_not_mem_span_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.truncation_not_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.affine_of_odd_coeffs_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.rogersRamanujan_even_coeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.even_coords' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.IsValue.four_of_even' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.IsValue.four_mul' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.OddDescent.sq_mod_eight_of_odd' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.odd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.all_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.terms_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.quarter' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.sum_sq_map_four' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.OddDescent.descent_odd_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.descent_odd_c_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.small_values_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.count_small' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.not_four_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.four_496' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.OddDescent.even_c_mutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.dot3_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.plane_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.plane_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.plane_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.dot_rootAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.moment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.moment_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.moment_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.moment_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.moment_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.moment_four_rank_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.w0_sum' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.A2Design.w0_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.inSpan_blockVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.sum_blockVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.dot_blockVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.sum_sq_blockVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.not_four_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.w1_sum' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.A2Design.w1_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.w2_sum' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.A2Design.w2_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.inSpan_twoBlocks' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.A2Design.sum_twoBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.dot_twoBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.sum_sq_twoBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.moment_four_not_radial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.moment_four_not_radial_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.not_four_design_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.A2Design.not_four_design_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

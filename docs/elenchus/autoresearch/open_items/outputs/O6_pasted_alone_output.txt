@@ -1,0 +1,3 @@
+'DualScale.Elenchus.Autoresearch.O5_O6.O6_a2k_not_four_design' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

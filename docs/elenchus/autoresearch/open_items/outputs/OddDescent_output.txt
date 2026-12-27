@@ -1,0 +1,16 @@
+'DualScale.Elenchus.Autoresearch.OddDescent.even_coords' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.IsValue.four_of_even' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.sq_mod_eight_of_odd' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.odd_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.all_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.terms_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.quarter' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.descent_odd_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.descent_odd_c_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.small_values_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.count_small' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.not_four_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDescent.four_496' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.OddDescent.even_c_mutant' depends on axioms: [propext, Classical.choice, Quot.sound]

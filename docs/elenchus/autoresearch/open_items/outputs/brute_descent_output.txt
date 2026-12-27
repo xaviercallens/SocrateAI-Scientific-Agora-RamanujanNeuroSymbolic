@@ -1,0 +1,63 @@
+c=1 k=1: n <= 400, failures of the equivalence: 0
+c=1 k=2: n <= 400, failures of the equivalence: 0
+c=1 k=3: n <= 400, failures of the equivalence: 0
+c=1 k=4: n <= 400, failures of the equivalence: 0
+c=1 k=5: n <= 400, failures of the equivalence: 0
+c=1 k=6: n <= 400, failures of the equivalence: 0
+c=1 k=7: n <= 400, failures of the equivalence: 0
+c=1 k=8: failures: [137]
+c=3 k=1: n <= 400, failures of the equivalence: 0
+c=3 k=2: n <= 400, failures of the equivalence: 0
+c=3 k=3: n <= 400, failures of the equivalence: 0
+c=3 k=4: n <= 400, failures of the equivalence: 0
+c=3 k=5: n <= 400, failures of the equivalence: 0
+c=3 k=6: n <= 400, failures of the equivalence: 0
+c=3 k=7: n <= 400, failures of the equivalence: 0
+c=3 k=8: failures: []
+c=5 k=1: n <= 400, failures of the equivalence: 0
+c=5 k=2: n <= 400, failures of the equivalence: 0
+c=5 k=3: n <= 400, failures of the equivalence: 0
+c=5 k=4: n <= 400, failures of the equivalence: 0
+c=5 k=5: n <= 400, failures of the equivalence: 0
+c=5 k=6: n <= 400, failures of the equivalence: 0
+c=5 k=7: n <= 400, failures of the equivalence: 0
+c=5 k=8: failures: [10, 11, 12, 13, 14, 15]
+c=7 k=1: n <= 400, failures of the equivalence: 0
+c=7 k=2: n <= 400, failures of the equivalence: 0
+c=7 k=3: n <= 400, failures of the equivalence: 0
+c=7 k=4: n <= 400, failures of the equivalence: 0
+c=7 k=5: n <= 400, failures of the equivalence: 0
+c=7 k=6: n <= 400, failures of the equivalence: 0
+c=7 k=7: n <= 400, failures of the equivalence: 0
+c=7 k=8: failures: [11, 14, 24, 25, 26, 27]
+c=11 k=1: n <= 400, failures of the equivalence: 0
+c=11 k=2: n <= 400, failures of the equivalence: 0
+c=11 k=3: n <= 400, failures of the equivalence: 0
+c=11 k=4: n <= 400, failures of the equivalence: 0
+c=11 k=5: n <= 400, failures of the equivalence: 0
+c=11 k=6: n <= 400, failures of the equivalence: 0
+c=11 k=7: n <= 400, failures of the equivalence: 0
+c=11 k=8: failures: [11, 13, 26, 28, 29, 31]
+c=2 k=1: failures: 0 first: []
+c=2 k=2: failures: 0 first: []
+c=2 k=3: failures: 0 first: []
+c=2 k=4: failures: 19 first: [31, 41, 43, 45, 63]
+c=2 k=5: failures: 21 first: [30, 31, 39, 42, 43]
+c=2 k=6: failures: 5 first: [31, 43, 46, 47, 79]
+c=2 k=7: failures: 1 first: [47]
+c=4 k=1: failures: 0 first: []
+c=4 k=2: failures: 0 first: []
+c=4 k=3: failures: 0 first: []
+c=4 k=4: failures: 21 first: [9, 13, 21, 25, 79]
+c=4 k=5: failures: 82 first: [9, 10, 13, 14, 21]
+c=4 k=6: failures: 63 first: [9, 10, 11, 13, 14]
+c=4 k=7: failures: 39 first: [9, 10, 11, 12, 13]
+c=6 k=1: failures: 3 first: [4, 9, 169]
+c=6 k=2: failures: 31 first: [4, 5, 8, 9, 10]
+c=6 k=3: failures: 119 first: [4, 5, 6, 8, 9]
+c=6 k=4: failures: 185 first: [5, 6, 7, 8, 9]
+c=6 k=5: failures: 135 first: [6, 7, 8, 9, 10]
+c=6 k=6: failures: 76 first: [7, 8, 9, 10, 11]
+c=6 k=7: failures: 42 first: [8, 9, 10, 11, 12]
+values of a^2+ab+2b^2 below 6: [0, 1, 2, 4]
+OK

@@ -1,0 +1,195 @@
+diff --git a/docs/elenchus/autoresearch/paper_principles/main.tex b/docs/elenchus/autoresearch/paper_principles/main.tex
+index e3b392d..1ed8897 100644
+--- a/docs/elenchus/autoresearch/paper_principles/main.tex
++++ b/docs/elenchus/autoresearch/paper_principles/main.tex
+@@ -73,7 +73,7 @@ involution with an ideal of anomalies; an inert prime that makes a descent work
+ reduced to one hypothesis and a finite check) and three rules of method. This research journal writes each
+ principle as precise statements and records, for each, what is proved in Lean~4 (kernel-checked, standard axioms
+ only), what is certified by exact or interval computation, what is read in the literature, what is wrong as
+-written, and what is open. Version~0.1 ended on ten open statements; five of them (O2, O3, O5, O6 in the form of the fourth moment, O10) are now proved in Lean, O1 is narrowed to a relation without integral, and six remain open; the section on round~9 adds eight more (N1 to N8). Made precise, each principle is a classical fact,
++written, and what is open. Version~0.1 ended on ten open statements, O6 in two parts O6 and O6b; five of them (O2, O3, O5, O6 in the form of the fourth moment, O10) and the part of O6b on the roots of $A_2^k$ are now proved in Lean, O1 is narrowed to a relation without integral, and six remain open, O6b reduced to the statement on $E_8$; the section on round~9 adds eight more (N1 to N8). Made precise, each principle is a classical fact,
+ an elementary lemma or a reading, and none is a new theory. What the programme adds is narrower: its instances are
+ machine-checked, its failures are kept with what replaced them, its open parts are written as statements. Among the
+ instances: for formal power series over any commutative ring, the law $D(u)\,D(-u/D(u)) = 1$ is equivalent to an
+@@ -189,11 +189,16 @@ every scale (Proposition~\ref{prop:stacking}), and the real parts of the zeros o
+ $\Z^6$ have an explicit supremum, between $3.46$ and $3.48$ (Proposition~\ref{prop:zsix}). The pull request of
+ the round was merged the same day. Section~\ref{sec:round9} was added to this text afterwards.
+ 
+-\paragraph{27 December 2026, later: this version.} Version~0.1 of this text ended on ten open statements. Seven
++\paragraph{27 December 2026, later: version 1.0.} Version~0.1 of this text ended on ten open statements. Seven
+ Lean modules written afterwards settle five of them, O2, O3, O5, O6 and O10, in the form given in
+ Section~\ref{sec:open}; their index is \nolinkurl{PrinciplesOpenItems.lean}. A reading of the law of Gordon and
+ McIntosh narrows O1 (Section~\ref{sec:p1}).
+ 
++\paragraph{27 December 2026, evening: this version (1.1).} Two more modules, \nolinkurl{SphericalDesign.lean} and
++\nolinkurl{A2SphericalDesign.lean}, define a spherical design in Lean and settle the part of O6b on the roots of
++$A_2^k$ (Section~\ref{sec:p4}); the statement on $E_8$ stays open. The rest of the text is that of version~1.0,
++with the counts brought up to date.
++
+ \section{Principle 1: descent to a minimal level}\label{sec:p1}
+ 
+ \emph{The text:} an object of higher level (the group $\Gamma_0(2)$ in H62, the cubic characters of the $A_2$
+@@ -588,10 +593,22 @@ $\sum_i |x_i|^4$, $x_i$ the projections on the $k$ planes, and not of $|x|^4$),
+ contains $A_2^4$ with index~9, form a 7-design. This was checked in floating point in version~0.1 (O6). In Lean now,
+ over every commutative ring in which $72 \ne 0$ (\nolinkurl{A2Design.lean}, \st{A}): on the span of the roots of
+ $A_2^k$ the fourth moment $\sum_\alpha (x\cdot\alpha)^4$ equals $9\sum_j |x_j|^4$, and for $k \ge 2$ it is no constant
+-multiple of $|x|^4$, which a spherical 4-design would need. The definition of a spherical design, the 3-design
+-property and the statement on $E_8$ are not in Lean.
++multiple of $|x|^4$, which a spherical 4-design would need.
+ \leaninput{o6}
+ 
++Since version~1.1 the definition is in Lean too (\nolinkurl{SphericalDesign.lean}): a finite non-empty set of unit
++vectors of a Euclidean space is a spherical $t$-design when every polynomial function of degree at most $t$ has on
++it the average it has on the unit sphere, for the surface measure of Mathlib. The definition goes back to
++\cite{DelsarteGoethalsSeidel1977}; the one read here, Definition~1.1 of \cite{Nossek2013}, allows any radius and
++says nothing on the empty set, while the Lean one asks for unit vectors and a non-empty set. For a set equal to its
++opposite, the criteria at strengths 3 and 5 are two cases of the theorem of \cite{Venkov2001} as \cite{Nossek2013}
++quotes it (with the constants of its Lemma~3.1); they are proved in the file. Of these three texts only
++\cite{Nossek2013} was opened. With it (\nolinkurl{A2SphericalDesign.lean}, \st{A}): for $k \ge 2$ the $6k$ roots of $A_2^k$, divided by
++their norm, form a spherical 3-design and not a 4-design on the sphere of the space of dimension $2k$ that they
++span; for every $k$ and $t$ they form a $t$-design exactly when $k = 1$ and $t \le 5$ (the regular hexagon) or
++$k \ge 2$ and $t \le 3$. The statement on $E_8$ is not in Lean.
++\leaninput{o6b}
++
+ \section{Principle 5: an analytic part reduced to one hypothesis and a finite check}\label{sec:p5}
+ 
+ \begin{theorem}\label{thm:reduction}
+@@ -696,8 +713,8 @@ files, the workflow \lean{lean-autoresearch} (1)~checks that \NLedgers{} audit f
+ the \NModulesCI{} modules one by one; (3)~searches the build log for \lean{sorry}; (4)~prints the axioms of the
+ \NLedgerCI{} theorems and lemmas and compares the output, line by line, with the ledgers
+ \nolinkurl{ROUND5_AXIOMS.txt} (\NLedgerFive{} names), \nolinkurl{ROUND8_AXIOMS.txt} (\NLedgerEight{} names),
+-\nolinkurl{OPEN_ITEMS_AXIOMS.txt} (\NLedgerOpen{} names) and \nolinkurl{JOURNAL_V1_AXIOMS.txt} (\NLedgerJournal{}
+-names),
++\nolinkurl{OPEN_ITEMS_AXIOMS.txt} (\NLedgerOpen{} names), \nolinkurl{JOURNAL_V1_AXIOMS.txt} (\NLedgerJournal{}
++names) and \nolinkurl{SPHERICAL_DESIGN_AXIOMS.txt} (\NLedgerSphere{} names),
+ through a script that accepts no axiom other than \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound};
+ (5)~replays the modules in the kernel with \lean{leanchecker}, without \lean{--fresh}, so Mathlib itself is not
+ replayed. Section~\ref{sec:verif} records a run on a hosted runner.
+@@ -744,7 +761,7 @@ Table~\ref{tab:certified} and for the exact programs; \st{X} for the exploration
+ \section{Open statements}\label{sec:open}
+ 
+ Version~0.1 of this text ended on ten open statements, O1 to O10. Table~\ref{tab:settled} lists the five that are
+-now proved in Lean, in the form proved, with their index in \nolinkurl{PrinciplesOpenItems.lean};
++now proved in Lean, and the part of O6b that is, in the form proved, with their index in \nolinkurl{PrinciplesOpenItems.lean};
+ Table~\ref{tab:open} lists what is open now. The new modules were built by the producer on one machine;
+ Section~\ref{sec:verif} says what else checked them. No human has read them.
+ 
+@@ -765,6 +782,11 @@ O5 & The descent of Proposition~\ref{prop:descent} for every odd $c$. & \nolinku
+ O6 & On the span of the roots of $A_2^k$, $\sum_\alpha (x\cdot\alpha)^4 = 9\sum_j |x_j|^4$, and for $k \ge 2$ it is no
+ constant multiple of $|x|^4$ (over a ring in which $72 \ne 0$). & \nolinkurl{A2Design.lean};
+ \lean{principle4\_O6\_moment\_four}, \lean{principle4\_O6} \\ \addlinespace[1mm]
++O6b & (Part, version~1.1.) A spherical design is defined in Lean. For $k \ge 2$ the roots of $A_2^k$, divided by their
++norm, form a spherical 3-design and not a 4-design; they form a 4-design exactly when $k = 1$; for every $k$ and $t$,
++a $t$-design exactly when $k = 1$ and $t \le 5$, or $k \ge 2$ and $t \le 3$. & \nolinkurl{SphericalDesign.lean},
++\nolinkurl{A2SphericalDesign.lean}; \lean{principle4\_O6b}, \lean{principle4\_O6b\_four\_iff},
++\lean{principle4\_O6b\_classification} \\ \addlinespace[1mm]
+ O10 & The law of Proposition~\ref{prop:catalan} and the closed formula of its coefficients (numerals in Lean up
+ to $d_{12}$), and the killing of the text's mutant of $d_6$. &
+ \nolinkurl{CatalanInvolution.lean}; \lean{principle3\_O10}, \lean{principle3\_O10\_d6\_mutant} \\
+@@ -783,8 +805,9 @@ with that of the law of Gordon and McIntosh, through \cite{McIntosh2012HK}. & a
+ \cite{GordonMcIntosh2003} and \cite{Watson1937} \\ \addlinespace[1mm]
+ O4 & An explicit $M_7$ in Theorem~\ref{thm:reduction}: every $M > M_7$ with $M \not\equiv 0, 8 \pmod{16}$ is a sum
+ of $7$ squares of Loeschian numbers. & analytic number theory \\ \addlinespace[1mm]
+-O6b & A spherical design in Lean: the definition, the 3-design property of the roots of $A_2^k$, and ``not a
+-4-design'' as one statement; the statement on $E_8$. & Lean; Mathlib has no spherical designs \\ \addlinespace[1mm]
++O6b & (Revised.) The 240 roots of $E_8$, divided by their norm, form a spherical 7-design, in Lean, with the
++definition of \nolinkurl{SphericalDesign.lean}. & Lean; needs the roots of $E_8$ and a criterion for strength 7 \\
++\addlinespace[1mm]
+ O7 & Uniqueness of the real zero in $(9, 12)$ for $h \ge 4$ (H81) and its absence for $h \le 3$ (H78), in Lean. &
+ Lean, needs $\zeta$ and $L(\Delta, s)$ on the real line, with bounds \\ \addlinespace[1mm]
+ O8 & The mass formula for the Niemeier lattices and the bound \lean{AtMost} 24, in Lean. & out of reach today \\
+@@ -798,11 +821,12 @@ O9 & Jacobi's six-square formula; Poisson summation for the hexagonal lattice, i
+ 
+ \paragraph{Machines.} The ten modules of version~0.1 were built on the author's workstation on 27 December 2026
+ with the steps of the workflow (build, search for \lean{sorry}, the two ledgers then in use, \lean{leanchecker}),
+-every step with exit code~0, before the commit that extended the workflow. Of the eight modules added since, the six
+-of O2, O5, O6 and O10 were built there with \lean{lake}, compared with their ledger and replayed by
+-\lean{leanchecker} (without \lean{--fresh}); \nolinkurl{GenocchiCoefficient.lean} and
+-\nolinkurl{PrinciplesOpenItems.lean} were compiled there file by file against the built package and compared with
+-their ledger, without \lean{leanchecker}. \CISentence
++every step with exit code~0, before the commit that extended the workflow. Of the ten modules added since, the six
++of O2, O5, O6 and O10 and the two of O6b were built there with \lean{lake}, by the session that wrote them,
++compared with their ledger and replayed by \lean{leanchecker} (without \lean{--fresh});
++\nolinkurl{GenocchiCoefficient.lean} and \nolinkurl{PrinciplesOpenItems.lean} were compiled there file by file
++against the built package and compared with their ledger, without \lean{leanchecker}. For version~1.1 the producer of
++this text compiled the two modules of O6b again, file by file, and compared their axioms with their ledger. \CISentence
+ 
+ \paragraph{A second model family.} \VSentence
+ 
+diff --git a/docs/elenchus/autoresearch/paper_principles/zenodo.json b/docs/elenchus/autoresearch/paper_principles/zenodo.json
+index c4196b8..099f99a 100644
+--- a/docs/elenchus/autoresearch/paper_principles/zenodo.json
++++ b/docs/elenchus/autoresearch/paper_principles/zenodo.json
+@@ -9,7 +9,7 @@
+     "affiliation": "SocrateAI Lab"
+    }
+   ],
+-  "description": "<p><strong>Status.</strong> This text, its proofs, and the Lean 4 files and programs it cites were written by AI agents (Claude, Anthropic) working for the author, starting from a text on 'five principles' written by another AI system. <strong>No human mathematician has reviewed any of it, it is not peer-reviewed, and no claim of novelty is made.</strong> VERIFICATION_SENTENCE The Lean kernel checked the Lean statements that the text quotes or names, and nothing else.</p><p>The search loop of a Lean 4 formalisation project around Ramanujan's work has frozen 109 statements in nine rounds (33 kept, 47 found in the literature, 20 refuted, 9 discarded). A text written by another AI system proposed to read these results with five principles: descent to a minimal level; a rational threshold closed by a total mass; an involution with an ideal of anomalies; an inert prime that makes a descent work and then break; an analytic part reduced to one hypothesis and a finite check. This research journal writes each principle as precise statements and records what is proved in Lean 4 (kernel-checked, axioms propext, Classical.choice and Quot.sound only), what is certified by exact or interval computation, what is read in the literature, what is wrong as written, and what is open. Made precise, each principle is a classical fact, an elementary lemma or a reading; none is a new theory.</p><p>Among the instances proved in Lean: for formal power series over any commutative ring, the law D(u) D(-u/D(u)) = 1 is equivalent to an involution; when 2 is not a zero divisor it forces each even coefficient from the odd ones through integer polynomials, in every degree, which lie in the ideal generated by d_3, d_5, ...; for n &ge; 2 the coefficient of d_1^(2n-3) d_3 in d_(2n) is the Genocchi number G_(2n-2); the Catalan numbers give a solution with d_3 = -1; the descent from 16n to n for sums of at most seven squares of values of x^2 + xy + cy^2 holds for every odd c; for every c &ge; 11 the number 79 is a sum of 19 such squares and of no fewer. The correction integral of an exact formula for the fifth-order mock theta function psi_1 is identified with the integral term of the transformation law of Gordon and McIntosh. A section on the ninth round adds two written proofs that are not in Lean. The Lean development is described module by module: one workflow builds eighteen modules, compares the axioms of their 439 theorems and lemmas with four ledgers and replays them in the kernel. Version 0.1 ended on ten open statements; five are now proved in Lean, one is narrowed, and six remain open.</p>",
++  "description": "<p><strong>Status.</strong> This text, its proofs, and the Lean 4 files and programs it cites were written by AI agents (Claude, Anthropic) working for the author, starting from a text on 'five principles' written by another AI system. <strong>No human mathematician has reviewed any of it, it is not peer-reviewed, and no claim of novelty is made.</strong> VERIFICATION_SENTENCE The Lean kernel checked the Lean statements that the text quotes or names, and nothing else.</p><p>The search loop of a Lean 4 formalisation project around Ramanujan's work has frozen 109 statements in nine rounds (33 kept, 47 found in the literature, 20 refuted, 9 discarded). A text written by another AI system proposed to read these results with five principles: descent to a minimal level; a rational threshold closed by a total mass; an involution with an ideal of anomalies; an inert prime that makes a descent work and then break; an analytic part reduced to one hypothesis and a finite check. This research journal writes each principle as precise statements and records what is proved in Lean 4 (kernel-checked, axioms propext, Classical.choice and Quot.sound only), what is certified by exact or interval computation, what is read in the literature, what is wrong as written, and what is open. Made precise, each principle is a classical fact, an elementary lemma or a reading; none is a new theory.</p><p>Among the instances proved in Lean: for formal power series over any commutative ring, the law D(u) D(-u/D(u)) = 1 is equivalent to an involution; when 2 is not a zero divisor it forces each even coefficient from the odd ones through integer polynomials, in every degree, which lie in the ideal generated by d_3, d_5, ...; for n &ge; 2 the coefficient of d_1^(2n-3) d_3 in d_(2n) is the Genocchi number G_(2n-2); the Catalan numbers give a solution with d_3 = -1; with a definition of spherical designs written in Lean, the roots of A_2^k, divided by their norm, form a spherical 3-design and, for k &ge; 2, not a 4-design; the descent from 16n to n for sums of at most seven squares of values of x^2 + xy + cy^2 holds for every odd c; for every c &ge; 11 the number 79 is a sum of 19 such squares and of no fewer. The correction integral of an exact formula for the fifth-order mock theta function psi_1 is identified with the integral term of the transformation law of Gordon and McIntosh. A section on the ninth round adds two written proofs that are not in Lean. The Lean development is described module by module: one workflow builds twenty modules, compares the axioms of their 547 theorems and lemmas with five ledgers and replays them in the kernel. Version 0.1 ended on ten open statements; five are now proved in Lean, and the part on A_2^k of a sixth (O6b); one is narrowed, and six remain open, O6b reduced to the statement on E_8. Version 1.1 adds O6b to version 1.0.</p>",
+   "keywords": [
+    "Ramanujan",
+    "lost notebook",
+@@ -27,7 +27,7 @@
+   ],
+   "license": "cc-by-sa-4.0",
+   "language": "eng",
+-  "version": "1.0",
++  "version": "1.1",
+   "notes": "AI-made, not peer-reviewed, no human review. Built with build_paper.py; the statements, counts and tables of the PDF are generated from the repository files. VERIFICATION_NOTE",
+   "related_identifiers": [
+    {
+diff --git a/docs/elenchus/autoresearch/programme/PRINCIPLES.md b/docs/elenchus/autoresearch/programme/PRINCIPLES.md
+index 580b242..e6efb0d 100644
+--- a/docs/elenchus/autoresearch/programme/PRINCIPLES.md
++++ b/docs/elenchus/autoresearch/programme/PRINCIPLES.md
+@@ -254,7 +254,8 @@ on the k planes), not of |x|⁴. The 240 roots of E₈, a lattice that contains
+ 7-design (classical). Degrees 2 and 4 for A₂² and A₂⁴, and 2, 4, 6 for E₈, were checked here in floating point.
+ 
+ Since the revision the moments of the roots of A₂ᵏ are in Lean, exactly and over any commutative ring
+-(`A2Design.lean`). The definition of a spherical design is not, and nothing on E₈ is.
++(`A2Design.lean`). The definition of a spherical design is too since version 1.1 of the research journal
++(`SphericalDesign.lean`, `A2SphericalDesign.lean`, open item O6b); nothing on E₈ is.
+ 
+ | Instance | Standing | Where |
+ |---|---|---|
+@@ -357,7 +358,7 @@ the test; it proves nothing about the mutants not written.
+ | Descent | e₂(X) = e₃(f)·e₁(f), and the recurrence G_{k+3} = 3Q G_{k+2} − 4R² Gₖ on q-expansions (A); the I08, I09 matrices (A); the P1 constants (A) | the modular reason is cited, not formalised; the correction term of P1 is not compared with its sources |
+ | Threshold and saturation | sign of 24h − 65520/691 and of the zeta function at 9 (A); a real zero for h ≥ 4 (A); the saturation lemma (A) | uniqueness and absence are certified computations; the mass formula and the classification are not in Lean |
+ | Involution and ideal | law ⟺ involution (A); degrees 2 to 8 and the ideal to degree 8 (A); linearisation (A); since the revision, every degree with integer polynomials and the ideal, when 2 is not a zero divisor (A), and the Catalan involution (A) | Genocchi in every degree; no closed formula for the polynomials; no physics statement |
+-| Inertia and breaking | residues for every odd c (A); descent for every odd c and its failure at 8 terms (A); 137 and the families (A); 79 needs 19 for c ≥ 11 (A); since the revision, the moments of the roots of A₂ᵏ (A) | the seven-squares hypothesis beyond 10⁹; on glue vectors nothing beyond those moments, and no spherical design in Lean |
++| Inertia and breaking | residues for every odd c (A); descent for every odd c and its failure at 8 terms (A); 137 and the families (A); 79 needs 19 for c ≥ 11 (A); since the revision, the moments of the roots of A₂ᵏ (A) | the seven-squares hypothesis beyond 10⁹; on glue vectors, since version 1.1 of the journal, the design strengths of A₂ᵏ in Lean (O6b) and nothing on E₈ |
+ | Reduction to a finite check | the reduction of H76 (A); H71's analytic bounds (A) | the hypothesis of the reduction is open |
+ 
+ ## Open, as statements
+@@ -366,7 +367,7 @@ the test; it proves nothing about the mutants not written.
+ |---|---|---|
+ | O1 (revised) | The relation without integral that remains once the correction term of P1 is identified with the integral term of the Gordon–McIntosh law: q^(11/60)[ψ₁(q) − q³M(q⁴, q¹⁰)] in terms of φ₀, φ₁ and McIntosh's N at the dual base (see below) | a proof, or a source; read Gordon–McIntosh 2003 and Watson 1937 |
+ | O4 | An explicit M₇ for the seven-squares hypothesis | analytic number theory; open here (P3a) |
+-| O6b | A spherical design in Lean: the definition, and the two steps of section 4 that are written and not formalised, so that "the roots of A₂ᵏ are a 3-design and, for k ≥ 2, not a 4-design" is one Lean statement | Lean; no source file of the Mathlib revision used here contains the words "spherical design" |
++| O6b (revised) | The 240 roots of E₈, divided by their norm, are a spherical 7-design, as a Lean statement with the definition of `SphericalDesign.lean`. The part on A₂ᵏ is settled (see below) | Lean; needs the roots of E₈ and a criterion for strength 7 |
+ | O7 | Uniqueness of the real zero (H81) and its absence for h ≤ 3 (H78) | Lean, needs monotonicity bounds |
+ | O8 | The mass formula and `AtMost 24` | out of reach today |
+ | O9 | Jacobi's six squares; Poisson summation for the hexagonal lattice | Mathlib (P4) |
+@@ -383,7 +384,7 @@ proposed Lean code for the same four statements. That code did not compile as gi
+ |---|---|---|---|
+ | O2 | The even coefficients of the tower of H61 are integer polynomials in the odd ones, in every degree; hence the ideal of anomalies over ℤ | `OddDeterminationChecks.O2`: polynomials Eₙ in ℤ[x₀, …, xₙ₋₁], in the ideal generated by x₁, x₂, … when n ≥ 1, with d₂ₙ = Eₙ(d₁, d₃, …) for every solution of the law over every commutative ring where 2 is not a zero divisor; `E_low`: E₁ to E₄ are the polynomials of `coeff_tower` | a closed formula for the Eₙ; the Genocchi statement (O3) |
+ | O5 | The descent of section 4 (b) for every odd c | `OddDescent.descent_odd_c`, with the definition `IsSumOfNormSq` of `Principles.lean` | nothing |
+-| O6 | The roots of A₂ᵏ, k ≥ 2, are not a 4-design | `A2Design.moment_four`, `not_four_design`, `moment_four_not_radial`: the fourth moment is 9 Σᵢ \|xᵢ\|⁴ and, for k ≥ 2, it is not a function of \|x\| | the definition of a spherical design is not in Lean: O6b |
++| O6 | The roots of A₂ᵏ, k ≥ 2, are not a 4-design | `A2Design.moment_four`, `not_four_design`, `moment_four_not_radial`: the fourth moment is 9 Σᵢ \|xᵢ\|⁴ and, for k ≥ 2, it is not a function of \|x\| | the definition of a spherical design was not in Lean then: O6b, settled for A₂ᵏ by version 1.1 of the journal (below) |
+ | O10 | The Catalan involution in Lean: C = 1 + tC² from the recursion of the Catalan numbers; v = −uC(u³) solves u + v + u²v² = 0; w = φ(φ(u)) and u both solve the relation with φ(u), and their difference times the unit 1 + φ(u)²(w + u) is zero, so w = u; then d₃ = −1, and `coeff_tower` kills the mutant | `CatalanInvolution.cat_eq`, `catalan_relation`, `catalan_involution`, `catalan_law`, `catalan_coeffs`, `d6_mutant` | nothing. The involution is proved from the uniqueness of the solution of a symmetric relation (`SymmetricInvolution.SymEq.involution`), not by the argument of the first version |
+ 
+ ## Settled or narrowed by version 1 of the research journal (2026-12-27)
+@@ -393,8 +394,12 @@ proposed Lean code for the same four statements. That code did not compile as gi
+ | O3 | For n ≥ 2 the coefficient of x₀^(2n−3) x₁ in Eₙ (of d₁^(2n−3) d₃ in d₂ₙ) is the Genocchi number G₂ₙ₋₂ = 2(1 − 2^(2n−2)) B₂ₙ₋₂; the generating function 2t/(eᵗ + 1) is proved | `GenocchiCoefficient.genocchi_coeff`, `genocchiSeries_mul`; index `PrinciplesOpenItems.principle3_O3` | a closed formula for the other coefficients of Eₙ |
+ | O1 | The correction integral of P1 is the integral term of the Gordon–McIntosh law for M(q^r, q) at r = 2/5, α = 10t (law read in McIntosh 2012, Section 4; a written change of variables); both formulas hold in 100-digit interval arithmetic at five new points | [o1_mordell/](o1_mordell/) | the relation without integral (O1 revised, above) |
+ 
+-The index `PrinciplesOpenItems.lean` restates O2, O3, O5, O6 and O10; its axioms and those of
++| O6b | A spherical design is defined in Lean (`SphericalDesign.IsSphericalDesign`: unit vectors, not empty, and every polynomial function of degree ≤ t has the average it has on the unit sphere, for Mathlib's surface measure). For k ≥ 2 the 6k roots of A₂ᵏ, divided by √2, are a 3-design and not a 4-design in the space of dimension 2k they span; for every k and t they are a t-design exactly when k = 1 and t ≤ 5, or k ≥ 2 and t ≤ 3 (version 1.1) | `SphericalDesign.lean`, `A2SphericalDesign.lean` (`unitRoots_three_not_four`, `isSphericalDesign_unitRoots_classification`); index `PrinciplesOpenItems.principle4_O6b`, `principle4_O6b_four_iff`, `principle4_O6b_classification`; checks in [../open_item_o6b/](../open_item_o6b/) | the statement on E₈ (O6b revised, above) |
++
++The index `PrinciplesOpenItems.lean` restates O2, O3, O5, O6, O6b and O10; its axioms and those of
+ `GenocchiCoefficient.lean` are in a fourth ledger, `JOURNAL_V1_AXIOMS.txt` (`dualscale/ci/journal_v1_audit.py`).
++The axioms of `SphericalDesign.lean` and `A2SphericalDesign.lean` are in a fifth, `SPHERICAL_DESIGN_AXIOMS.txt`
++(`dualscale/ci/spherical_design_audit.py`).
+ 
+ ## How to check
+ 

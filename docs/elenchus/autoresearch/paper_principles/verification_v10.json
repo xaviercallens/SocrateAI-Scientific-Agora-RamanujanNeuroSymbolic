@@ -1,0 +1,87 @@
+{
+ "model": "Gemini Carbon (High)",
+ "commit": "9d0f9f1",
+ "date": "2026-12-27",
+ "text_state": "version 1 of this text (an earlier reading of version 0.1, at commit f07b163, gave 13 findings, all handled; its record is verification_v01.json)",
+ "verdict": "PASS WITH NOTES",
+ "findings": [
+  {
+   "level": "ERROR",
+   "finding": "Round 9, H99: the convergents of the Rogers-Ramanujan continued fraction were said to be multiplied every m steps by a number of modulus the golden ratio or its inverse; the multiplier is `-P_(m-1)^2`, of modulus the square of the golden ratio or its inverse.",
+   "action": "Confirmed by a computation in floating point of the convergents at m = 5, 10, 15 (ratio 2.618034). Corrected in `round9.tex`."
+  },
+  {
+   "level": "ERROR",
+   "finding": "Round 9, H104: the smallest value of `-U_s(x)/x^4` at x = 1/20 was printed as the fraction 1/6, obtained by rounding a float; the value is (1/6)(1 + x^12 + x^32 + ...), more than 1/6.",
+   "action": "Confirmed in exact rationals (excess 4.07e-17). `round9_facts.py` now prints five decimals, and the text says the value exceeds its limit 1/6."
+  },
+  {
+   "level": "ERROR",
+   "finding": "The title page printed version 0.1 while the text speaks of version 0.1 in the past.",
+   "action": "Already corrected when the report arrived: `paper.json` gives version 1.0."
+  },
+  {
+   "level": "ERROR",
+   "finding": "Section 11 said that the new modules were built by the workflow, while the workflow had not run on that commit.",
+   "action": "Corrected: the sentence now refers to the section Who checked what, which says what checked what, from the recorded run."
+  },
+  {
+   "level": "ERROR",
+   "finding": "The paragraph on round 8 used the current counts (109 hypotheses, 20 refuted, 21 corrections, 18 modules) for the state at release v4.2.",
+   "action": "Confirmed (the workflow of v4.2 lists ten modules). The paragraph now names H1 to H88 and ten modules, and gives the current counts as such."
+  },
+  {
+   "level": "ERROR",
+   "finding": "The paragraph Machines spoke of the two ledgers next to eighteen modules.",
+   "action": "Corrected: it now says how the ten modules of version 0.1, the six of O2, O5, O6, O10 and the two of the journal were each checked on the workstation."
+  },
+  {
+   "level": "GAP",
+   "finding": "Proposition on the Catalan involution: the numerals are evaluated in Lean up to d_12 only, not up to d_15.",
+   "action": "Confirmed by reading `catalan_coeffs`. The text and row O10 now say: law and closed formula in Lean, numerals up to d_12, and d_13 to d_15 from the formula."
+  },
+  {
+   "level": "GAP",
+   "finding": "Written proof of O3: the degree m = 0 has a^(-1), m = 1 is omitted, and odd m needs the recursion and not only G_m = 0.",
+   "action": "Confirmed. The proof now treats degrees 0 to 2, uses the recursion sum C(m,k) G_k + G_m = 2[m = 1] (checked exactly for m < 20) and handles odd m."
+  },
+  {
+   "level": "GAP",
+   "finding": "O1: the integral J(t) was not defined in the text, and the letter J was used for two integrals.",
+   "action": "Corrected: J(t) is displayed with w = sqrt(t/15); McIntosh's integral is called J_McI."
+  },
+  {
+   "level": "NIT",
+   "finding": "The index restates `catalan_law` and not `catUnit_law`.",
+   "action": "Not changed: the module proves both; the text now speaks of the law for this D."
+  },
+  {
+   "level": "NIT",
+   "finding": "Rows O2, O6 and O10 of the table of settled statements name one index theorem for two statements.",
+   "action": "Corrected: each row names both."
+  },
+  {
+   "level": "NIT",
+   "finding": "Written proof of O3: the pronoun its, the implicit hypotheses, and two changes of route against one in the Lean file.",
+   "action": "Corrected."
+  },
+  {
+   "level": "NIT",
+   "finding": "O1: the factor e^(11t/60) and the dual base p of the remaining relation were left implicit.",
+   "action": "Corrected: the text multiplies by q^(11/60) and states the factor and the base."
+  },
+  {
+   "level": "NIT",
+   "finding": "Round 9 still described O1 as in version 0.1; the paragraph on the Lean quotations did not name `PrinciplesOpenItems.lean`; the builder did not read the output of the O1 program.",
+   "action": "Corrected; the builder now reads `o1_check_output.txt` and writes the points and the bound of the text."
+  }
+ ],
+ "not_covered": [
+  "The six modules of O2, O5, O6 and O10 were read at the level of their statements and loaded from compiled files; `leanchecker` was not run by the reader.",
+  "The XeLaTeX build and the PDF; the literature was judged from the model's own knowledge, without network.",
+  "The scripts of round 9 and the Rust sieve were not run; their outputs were read and small cases checked by hand.",
+  "Everything changed after the report: the corrections this table lists, the builder's reading of the O1 output, the version number and the DOI on the title page, and the Zenodo files."
+ ],
+ "reread_after_corrections": false,
+ "report": "docs/elenchus/autoresearch/verification/journal_v1/REPORT.md"
+}

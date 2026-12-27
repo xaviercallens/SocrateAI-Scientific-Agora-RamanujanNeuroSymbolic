@@ -1,0 +1,66 @@
+=== k = 1 (|X| = 6, n = dim(rootSpace 1) = 2) ===
+  v1 = (1, -1/3, -2/3): |a|^2 = 14/9
+    unit-root moments j=1..6: ['0', '14/3', '0', '49/9', '0', '3287/486']
+    2nd target (|X|/n)|a|^2 = 14/3 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 49/9 (actual=49/9, match=True)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 1715/243 (actual=3287/486, unnorm=13148/243)
+  v2 = (3/2, -1/2, -1): |a|^2 = 7/2
+    unit-root moments j=1..6: ['0', '21/2', '0', '441/16', '0', '9861/128']
+    2nd target (|X|/n)|a|^2 = 21/2 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 441/16 (actual=441/16, match=True)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 5145/64 (actual=9861/128, unnorm=9861/16)
+  hex_x = (7, -7, 0): |a|^2 = 98
+    unit-root moments j=1..6: ['0', '294', '0', '21609', '0', '3882417/2']
+    2nd target (|X|/n)|a|^2 = 294 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 21609 (actual=21609, match=True)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 1764735 (actual=3882417/2, unnorm=15529668)
+  hex_y = (8, -5, -3): |a|^2 = 98
+    unit-root moments j=1..6: ['0', '294', '0', '21609', '0', '3299217/2']
+    2nd target (|X|/n)|a|^2 = 294 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 21609 (actual=21609, match=True)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 1764735 (actual=3299217/2, unnorm=13196868)
+
+=== k = 2 (|X| = 12, n = dim(rootSpace 2) = 4) ===
+  u1 = (1, -1/2, -1/2) + (1/3, 2/3, -1): |a|^2 = 55/18
+    unit-root moments j=1..6: ['0', '55/6', '0', '1513/144', '0', '387515/31104']
+    2nd target (|X|/n)|a|^2 = 55/6 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 3025/216 (actual=1513/144, match=False)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 831875/31104 (actual=387515/31104, unnorm=387515/3888)
+  u2 = (3/5, -1/5, -2/5) + (0, 0, 0): |a|^2 = 14/25
+    unit-root moments j=1..6: ['0', '42/25', '0', '441/625', '0', '9861/31250']
+    2nd target (|X|/n)|a|^2 = 42/25 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 294/625 (actual=441/625, match=False)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 1029/6250 (actual=9861/31250, unnorm=39444/15625)
+  o6_x = (1, -1, 0) + (1, 1, -2): |a|^2 = 8
+    unit-root moments j=1..6: ['0', '24', '0', '90', '0', '381']
+    2nd target (|X|/n)|a|^2 = 24 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 96 (actual=90, match=False)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 480 (actual=381, unnorm=3048)
+  o6_y = (2, -2, 0) + (0, 0, 0): |a|^2 = 8
+    unit-root moments j=1..6: ['0', '24', '0', '144', '0', '1056']
+    2nd target (|X|/n)|a|^2 = 24 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 96 (actual=144, match=False)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 480 (actual=1056, unnorm=8448)
+
+=== k = 3 (|X| = 18, n = dim(rootSpace 3) = 6) ===
+  w1 = (1, -1, 0) + (1/2, 1/2, -1) + (1/3, -2/3, 1/3): |a|^2 = 25/6
+    unit-root moments j=1..6: ['0', '25/2', '0', '241/16', '0', '2905/128']
+    2nd target (|X|/n)|a|^2 = 25/2 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 625/32 (actual=241/16, match=False)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 15625/384 (actual=2905/128, unnorm=2905/16)
+  w2 = (2, -1, -1) + (0, 0, 0) + (0, 0, 0): |a|^2 = 6
+    unit-root moments j=1..6: ['0', '18', '0', '81', '0', '729/2']
+    2nd target (|X|/n)|a|^2 = 18 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 81/2 (actual=81, match=False)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 243/2 (actual=729/2, unnorm=2916)
+  w3 = (1, -1, 0) + (1, -1, 0) + (1, -1, 0): |a|^2 = 6
+    unit-root moments j=1..6: ['0', '18', '0', '27', '0', '99/2']
+    2nd target (|X|/n)|a|^2 = 18 (match=True)
+    4th target 3|X|/(n(n+2))|a|^4 = 81/2 (actual=27, match=False)
+    6th sphere target 15|X|/(n(n+2)(n+4))|a|^6 = 243/2 (actual=99/2, unnorm=396)
+
+moment_six_not_radial check (k=1, |a|^2 = 98):
+  unnormalized moment 6 of 7(e0 - e1)      = 15529668 (unit-root sum = 3882417/2)
+  unnormalized moment 6 of 8e0 - 5e1 - 3e2 = 13196868 (unit-root sum = 3299217/2)
+  difference (unnormalized) = 2332800, (unit-root) = 291600
+ALL STEP 3 CHECKS PASSED.

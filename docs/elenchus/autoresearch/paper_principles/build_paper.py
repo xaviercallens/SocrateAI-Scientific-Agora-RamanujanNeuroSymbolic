@@ -83,7 +83,7 @@ SELECTION: list[tuple[str, str, list[str]]] = [
     ("o3", OPEN_INDEX, ["principle3_O3", "principle3_O3_generating_function"]),
     ("o5", OPEN_INDEX, ["principle4_O5"]),
     ("o6", OPEN_INDEX, ["principle4_O6_moment_four", "principle4_O6"]),
-    ("o6b", OPEN_INDEX, ["principle4_O6b", "principle4_O6b_four_iff"]),
+    ("o6b", OPEN_INDEX, ["principle4_O6b", "principle4_O6b_four_iff", "principle4_O6b_classification"]),
     ("o10", OPEN_INDEX, ["principle3_O10", "principle3_O10_d6_mutant"]),
 ]
 # Lean files of the other package that the principles cite (counted, not quoted)

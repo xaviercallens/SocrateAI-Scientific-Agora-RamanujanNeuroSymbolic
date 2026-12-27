@@ -1,0 +1,6 @@
+/mnt/data/xdev-cache/agora-wt/agy-journal-v11-out/lean/O6bMutant2.lean:80:2: error: Type mismatch
+  A2SphericalDesign.isSphericalDesign_unitRoots_classification k t
+has type
+  SphericalDesign.IsSphericalDesign t (A2SphericalDesign.unitRoots k) ↔ k = 1 ∧ t ≤ 5 ∨ 2 ≤ k ∧ t ≤ 3
+but is expected to have type
+  SphericalDesign.IsSphericalDesign t (A2SphericalDesign.unitRoots k) ↔ k = 1 ∧ t ≤ 6 ∨ 2 ≤ k ∧ t ≤ 3

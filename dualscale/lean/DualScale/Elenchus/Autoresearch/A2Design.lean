@@ -18,13 +18,14 @@ What the kernel checks:
   * `moment_four_not_radial`: for `k ≥ 2` two vectors of the span with the same norm have different fourth
     moments (360 and 576 for `|x|² = 8`).
 
-What is NOT in Lean: the definition of a spherical design (the average over the finite set equals the average
+What is NOT in this file (both are in `SphericalDesign.lean` and `A2SphericalDesign.lean` since version 1.1 of
+the research journal, 27 December 2026): the definition of a spherical design (the average over the finite set equals the average
 over the sphere, for every polynomial of degree at most `t`) and its link with these moments.
   * "Not a 4-design" needs only the easy direction. If `X` is a 4-design, then for every `x` the sum
     `Σ_{α ∈ X} (x·α)⁴` is `|X|` times the average of `u ↦ (x·u)⁴` over the sphere, and that average does not
     change when `x` is rotated; so the sum depends only on `|x|` (and is then `C |x|⁴`, by homogeneity).
     `moment_four_not_radial_real` and `not_four_design_real` contradict this for `k ≥ 2`. That argument is
-    written here, not formalised.
+    written here; it is formalised in `A2SphericalDesign.not_isSphericalDesign_four_unitRoots`.
   * "A 3-design" needs the converse criterion, taken from the literature (Delsarte, Goethals and Seidel 1977;
     Venkov 2001): an antipodal finite set `X` on a sphere of `ℝᵈ` with `Σ_{α ∈ X} (x·α)² = (|X| |α|² / d) |x|²`
     is a 3-design. Here `d = 2k`, `|X| = 6k`, `|α|² = 2`, so the constant is 6, which is `moment_two`.

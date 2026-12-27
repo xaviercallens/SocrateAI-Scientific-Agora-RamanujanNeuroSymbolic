@@ -125,5 +125,7 @@ statement P2a.
 
 No reading by a human or by a model of another family was obtained, so the standing above is all that can be
 said. `leanchecker --fresh` was not run. The definition of a spherical design was not formalised (O6b in
-PRINCIPLES.md). The register of hypotheses, the index `Principles.lean`, the article in `../paper_principles/` and
+PRINCIPLES.md). *Note added later on 27 December 2026:* it is now, with the two steps above, in
+`SphericalDesign.lean` and `A2SphericalDesign.lean` (folder [../open_item_o6b/](../open_item_o6b/)); this
+README is left as it was written otherwise. The register of hypotheses, the index `Principles.lean`, the article in `../paper_principles/` and
 the README of the repository are outside this integration.

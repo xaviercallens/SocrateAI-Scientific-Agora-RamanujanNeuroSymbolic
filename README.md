@@ -1,4 +1,4 @@
-# Ramanujan Neuro-Symbolic Mathematics: Dual-Scale Geometry & $K3 \times T^2$ (release v4.1; Elenchus Canon v3.3)
+# Ramanujan Neuro-Symbolic Mathematics: Dual-Scale Geometry & $K3 \times T^2$ (release v4.2; Elenchus Canon v3.3)
 
 Welcome to the **Ramanujan Neuro-Symbolic Mathematics** pipeline (`SocrateAI-Scientific-RajMathRecovery`). This repository implements an auditable neuro-symbolic verification program connecting Srinivasa Ramanujan's complete mathematical works ($q$-series, partitions, continued fractions, mock modular forms, $\tau(n)$, $1/\pi$ series, Ramanujan sums, highly composite numbers), $K3 \times T^2$ dual-scale geometry, and regularized hydrodynamic models under strict Lean 4.33.1 kernel verification, ChromaDB RAG grounding, and the **Socratic Elenchus** prover–skeptic–negative-control methodology.
 
@@ -6,8 +6,8 @@ Welcome to the **Ramanujan Neuro-Symbolic Mathematics** pipeline (`SocrateAI-Sci
 
 ## Status at a glance (27 December 2026)
 
-- **Latest release:** [v4.1](https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic/releases/tag/v4.1) (26 December 2026). The sections from "Epistemic Protocol" to "Verification Commands" below describe the state at v3.3 (27 November 2026) and are kept as they were; what came after is in ["Since v3.3"](#since-v33-releases-v34-to-v41) and the sections that follow it.
-- **Open pull request:** [#13](https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic/pull/13), Ramanujan's τ congruences modulo 27, 25, 49 and 125, zeros of Niemeier lattice sums, autoresearch round 5 and five proofs (H61, H62, H65, H71, H76). Not merged.
+- **Latest release:** [v4.2](https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic/releases/tag/v4.2) (27 December 2026). The sections from "Epistemic Protocol" to "Verification Commands" below describe the state at v3.3 (27 November 2026) and are kept as they were; what came after is in ["Since v3.3"](#since-v33-releases-v34-to-v42) and the sections that follow it.
+- **Pull request [#13](https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic/pull/13)**, merged into `main` on 27 December 2026 (release v4.2): Ramanujan's τ congruences modulo 27, 25, 49 and 125, zeros of Niemeier lattice sums, autoresearch rounds 5 to 8, five proofs (H61, H62, H65, H71, H76) and the five principles made precise.
 - **Who wrote this:** the mathematics, the Lean files and the documents of the releases after v3.3 were written by AI agents working for the owner. **No human mathematician has reviewed them.** A Lean theorem is checked by the kernel for the statement it states and for nothing else. **No claim of novelty is made** anywhere in this repository; where a literature check was done, it found the results known or could not conclude.
 - **Not proved**, among the things the documents talk about: τ(n) modulo 2¹¹; Niemeier's classification (the list of 24 is complete only under an explicit hypothesis); any zero of the lattice sum of A₂¹²; the converse half of H76; that the coefficients forced by the law of H61 are integral in every degree (the law itself is in Lean since round 6, [H61Full.lean](dualscale/lean/DualScale/Elenchus/Autoresearch/H61Full.lean)); the asymptotic expansion behind H87 and H88. Each document has its own "what is not proved" section.
 - **Register of the 88 hypotheses of the search loop** (27 December 2026), by status and level of evidence, and what replaced each refuted one: [REGISTER.md](docs/elenchus/autoresearch/REGISTER.md), [CORRECTIONS.md](docs/elenchus/autoresearch/CORRECTIONS.md). See [the section below](#register-of-the-88-hypotheses-and-round-8-27-december-2026).
@@ -72,7 +72,7 @@ Campaign v2 and Wave 4 regenerated the entire Ramanujan manuscript extraction an
 
 ---
 
-## Since v3.3: releases v3.4 to v4.1
+## Since v3.3: releases v3.4 to v4.2
 
 | Release | Date | Content, as titled on GitHub |
 |---|---|---|
@@ -84,6 +84,7 @@ Campaign v2 and Wave 4 regenerated the entire Ramanujan manuscript extraction an
 | v3.9 | 30 Nov 2026 | Student books edition 5: Rogers–Ramanujan in Lean, real-data figures, treasure-hunt interludes |
 | v4.0 | 30 Nov 2026 | Jacobi cube and Ramanujan congruences mod 5 and 7 in Lean; autoresearch (55 hypotheses); books with Appendix J |
 | v4.1 | 26 Dec 2026 | Ramanujan τ congruences (mod 5, 7, 36, 691) and Niemeier lattice shells in Lean; autoresearch round 4 |
+| v4.2 | 27 Dec 2026 | Ramanujan τ congruences (mod 27, 25, 49, 125), zeros of Niemeier lattice sums and five proofs in Lean; autoresearch rounds 5 to 8 |
 
 Where to read:
 
@@ -107,6 +108,8 @@ Continuous integration has three workflows:
 The workflow `lean-niemeier` ran for the first time on pull request #13 (run 51957673105, GitHub-hosted runner, 26 December 2026): success in 23 min 35 s. Its log has the lines `Build completed successfully (19590 jobs).`, `PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom` and `Audit passed on 15 file(s).` It ran again on commit `9af16db`, with the controls of `check_axioms.py` as its first step (run 51991368280): success in 5 min 34 s, the build restored from the cache of an earlier run, the same three lines in its log, and `controls: 90 cases (9 that must pass, 81 that must be rejected); 61 altered copies of the script`.
 
 The workflow `lean-autoresearch` was added on 26 December 2026, after those runs. It ran for the first time on commit `37d0a7f` (run 52000334424, GitHub-hosted runner, 26 December 2026): the 12 steps succeeded in 4 min 17 s, with `Build completed successfully (3032 jobs).` after each of the three modules, `PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom`, and the replay of the three modules. So H61, H65 and H76 are now compiled on a hosted runner as well. Before that, its steps were run on the author's workstation on 26 December 2026 ([lean_autoresearch_local_run.sh](docs/elenchus/autoresearch/verification/round5/producer_checks/lean_autoresearch_local_run.sh), outputs in [raw/lean_autoresearch_local_first_run.txt](docs/elenchus/autoresearch/verification/round5/producer_checks/raw/lean_autoresearch_local_first_run.txt) and [raw/lean_autoresearch_local_run.txt](docs/elenchus/autoresearch/verification/round5/producer_checks/raw/lean_autoresearch_local_run.txt)): Lake built the three modules (160 s, 265 s, 28 s), `PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom`, the script refused a ledger with one entry removed and an output with `sorryAx` added, and `leanchecker` ended with exit code 0 on each module.
+
+On 27 December 2026 the workflow was extended to ten modules (H61, H65, H76 and H61Full, H61Coefficients, ThreeTierChecks, ThreeTierChecks2, IntuitionChecks, H88Checks, Principles) and a second ledger, [ROUND8_AXIOMS.txt](dualscale/lean/DualScale/Elenchus/Autoresearch/ROUND8_AXIOMS.txt). It ran on commit `8d79184` (run 52071732847, GitHub-hosted runner, 27 December 2026): the 12 steps succeeded, the job in 7 min 57 s, with 10 lines `Build completed successfully` (one per module), `PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom`, `PASS: 175 entries, identical to the ledger; 175 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom`, and the replay of the ten modules.
 
 ## Autoresearch round 5: five statements with proofs
 

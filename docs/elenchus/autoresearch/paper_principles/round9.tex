@@ -1,0 +1,354 @@
+% Section of round 9 (H89 to H109). Read by main.tex through generated/round9.tex, a copy that build_paper.py
+% writes. Every number printed through a macro \Nine... comes from the result files (round9_facts.py); the build
+% stops when a result file no longer says what this text says in words.
+\section{Round 9: the lost notebook, the dual scale, frustrated optimisation, lattices}\label{sec:round9}
+
+\paragraph{The round.} The owner asked for a new run of the loop on four sources: the entries read from the lost
+notebook, the project's texts on a ``dual scale'', its notes on frustrated optimisation, and lattices; and for
+\NineAll{} new statements. They are H89 to H109. Each was written to a file and frozen before its first run; the
+SHA-256 of each frozen text is in \nolinkurl{docs/elenchus/autoresearch/round9_frozen_sha256.tsv} and is repeated
+in the result file. \NineKeep{} were kept, \NineKnown{} were found in the literature, \NineDiscard{} were discarded
+and \NineFalse{} are false (Table~\ref{tab:round9}). The known ones are used below as calibrations of the
+project's own texts and transcriptions; the kept ones as computed statements. Two of the kept families come with
+a short argument that proves more than the run tested; these arguments are written here as
+Propositions~\ref{prop:stacking} and~\ref{prop:zsix}, with proofs. They are not in Lean and no human has read
+them.
+
+{\small
+\begin{longtable}{@{}llp{0.38\textwidth}lrrr@{}}
+\toprule
+id & source & title of the hypothesis file & status & cases & controls & seconds \\
+\midrule
+\endhead
+\RoundNineRows
+\bottomrule
+\caption{The \NineAll{} statements of round~9. ``Controls'': perturbed statements found false, out of those
+written in the falsification plan before the run. Sources: LN, the lost notebook; DS, the dual-scale texts; FO, the notes on frustrated
+optimisation; LA, lattices. Generated from the result files.}\label{tab:round9}
+\end{longtable}}
+
+\subsection{What the known statements calibrate}
+
+\emph{The transcription of page~21.} Three identities read from page~21 of the facsimile \cite{Narosa1988}, which
+write the fifth-order functions $\psi_0$ and $\psi_1$ as the triangular theta series times a $q$-series, hold
+modulo $q^{601}$ in exact integer arithmetic, and three altered readings fail before $q^4$ (H91, \st{B} for the
+finite check). The identities are Ramanujan's (\st{L}); the fifth-order identities of the lost notebook are the
+subject of \cite{AndrewsBerndtV}, of which only chapter titles were seen. What the run adds is that the ledger of
+readings is right on that page.
+
+\emph{A Ramanujan graph.} The dual-scale texts conjecture that a ``triad-interaction graph'' is asymptotically
+Ramanujan; the repository holds no such graph, and the circulant graphs on 100 vertices of its certificates are
+not Ramanujan (H95, discarded as elementary: a circulant of fixed degree is Ramanujan only up to an explicit
+small number of vertices). H96 gives one exact certificate of the property for a graph that is known to have it:
+the Cayley graph $X^{5,13}$ of Lubotzky, Phillips and Sarnak \cite{LubotzkyPhillipsSarnak1988} on the 2184
+elements of $\mathrm{PGL}_2(\mathbb{F}_{13})$ is 6-regular, connected and bipartite, and an exact count of closed
+walks of length 1000 bounds every eigenvalue other than $\pm 6$ by $2\sqrt 5$ (\st{L} for the theorem, \st{B} for
+this instance). The graph has nothing to do with triads.
+
+\emph{Limit states of a continued fraction.} The same texts speak of ``finitely many non-communicating states
+indexed by continued-fraction limit classes''. For the Rogers--Ramanujan continued fraction at a primitive $m$-th
+root of unity with $5 \mid m$, the classical statement is Schur's divergence theorem
+\cite{Schur1917,BowmanMcLaughlin2004} (\st{L}). H99 checks its exact form in $\Z[x]/\Phi_m$ for
+$m = 5, 10, \dots, 100$ (\NineSchurCases{} exact identities): with $P_n$, $Q_n$ the numerators and denominators of the
+convergents, $P_{m-2} = 0$, $Q_{m-1} = 0$, $P_{m-1}Q_{m-2} = -1$, and $N = P_{m-1}(x)P_{m-1}(x^{-1})$ satisfies
+$N^2 - 3N + 1 = 0$ (\st{B}). So the convergents are multiplied by a number of modulus the golden ratio or its
+inverse every $m$ steps: two limit states, $0$ and $\infty$.
+
+\emph{Ap\'ery numbers.} A certificate of the dual-scale folder, marked as failed and as a placeholder, lists the
+numbers $1, 5, 73, 1445, 33001, 819005$: they are Ap\'ery's $A(n) = \sum_k \binom nk^2\binom{n+k}k^2$. An exact
+statement that links them to a modular form exists: $A((p-1)/2) \equiv a(p) \pmod{p^2}$, where
+$\sum a(n)q^n = q\prod_n (1-q^{2n})^4(1-q^{4n})^4$, conjectured by Beukers \cite{Beukers1987} and proved by
+Ahlgren and Ono \cite{AhlgrenOno2000} (\st{L}). H100 checks it for the \NineAperyCases{} primes $3 \le p < 1000$;
+on that range the congruence never holds modulo $p^3$ (\st{B}).
+
+\emph{Dimensions 4 and 8.} With alternating charges, the lattice sums of $\Z^4$ and $\Z^8$ are single Euler
+products, $-8(1-2^{1-s})(1-2^{2-s})\zeta(s)\zeta(s-1)$ and $-16(1-2^{4-s})\zeta(s)\zeta(s-3)$, by Jacobi's four-
+and eight-square formulas (\st{L}; H106 checks the coefficients for $n \le 3000$, \st{B}). In dimension~6 the
+normalised coefficients are not multiplicative. This is the contrast behind Section~\ref{sec:zsix}.
+
+\subsection{The lost notebook: a second tail, a companion identity, a log-concavity}
+
+\emph{The tail for $\psi_0$.} H88 tested, for $\psi_1$, an asymptotic formula as $q = e^{-t} \to 1$ whose
+correction is a power series in $t$ with rational coefficients computed from an integrand
+$\cosh(3y)/(2\cosh(10y)-1)$; open statement O1 asks whether that correction is the Mordell integral of
+\cite{Watson1937,GordonMcIntosh2003}. H89 is the sister statement for $\psi_0$. Let
+$G_0(t) = \sum_{n \ge 0} q^{(n+1)(n+2)/2}(-q;q)_n$,
+$M_0(t) = \bigl(2/(5+\sqrt5)\bigr)^{1/2}(\pi/t)^{1/2}\exp(\pi^2/(60t) - t/60)$, let the integers $g'_k$ be
+defined by $g'_k + 2\sum_{j=1}^k \binom{2k}{2j}100^j g'_{k-j} = 81^k$ (so that
+$\sum_k g'_k y^{2k}/(2k)! = \cosh(9y)/(2\cosh(10y)-1)$) and $c'_k = \sum_{j \le k} (-1/60)^{k-j} g'_j/((k-j)!\,60^j j!)$; the first values are
+$c'_0, \dots, c'_3 = \NineCPrime$. At the \NinePsiPoints{} points $t = 1/(10\cdot 2^j)$, $6 \le j \le 10$, certified
+interval arithmetic shows that $(M_0 - G_0 - \sum_{k \le 5} c'_k t^k)/t^6$ is $c'_6$ to within $2|c'_7|t$ and
+$c'_6 + c'_7 t$ to within $2|c'_8|t^2$; five altered statements (another integrand, another shift, another
+constant, $c'_6$ changed by one part in a thousand) fail (\st{B} for these inequalities). That $M_0 - G_0$ has
+this expansion is a conjecture (\st{C}). The integrand was recalled from memory by the agent and tested only
+through these points and through the case of $\psi_1$; O1 stays open, now for both functions.
+
+\emph{A companion of an entry of page~25.} The ledger reads on page~25 the identity
+$\sum_n q^n/((q;q)_n(q;q^2)_n) = \phi_0(-q)/\varphi(-q)$, where $\varphi(-q) = \sum_{n \in \Z} (-1)^n q^{n^2}$.
+H90 is the same with $\phi_1(q) = \sum_{n \ge 0} q^{(n+1)^2}(-q;q^2)_n$:
+\[ \sum_{n \ge 0} \frac{q^{n+1}}{(q;q)_n\,(q;q^2)_{n+1}} = -\,\frac{\phi_1(-q)}{\varphi(-q)} . \]
+It holds modulo $q^{601}$ (\st{B}); as an identity it is \st{C} here, and very probably a known one: the place to
+look is \cite{AndrewsBerndtV}, which could not be read.
+
+\emph{Log-concavity.} The coefficients $a(n)$ of the series of page~25 satisfy $a(n)^2 > a(n-1)a(n+1)$ for the
+\NineLogCases{} values $2 \le n \le 2000$ and not for $n = 1$ (H94, \st{B}); the smallest value
+of $a(n)^2/(a(n-1)a(n+1))$ on that range is \NineLogMin, at $n = \NineLogAt$. For every $n \ge 2$ it is a conjecture
+(\st{C}); for the partition function the analogous statement is a theorem \cite{DeSalvoPak2015}.
+
+\subsection{Stackings of triangular layers}\label{sec:stacking}
+
+A close packing of equal spheres built from triangular layers is described by a word in the letters $A$, $B$,
+$C$ (the three positions of a layer above the first one) in which consecutive letters differ; $ABC$ repeated is
+the cubic packing, $AB$ repeated the hexagonal one. For a periodic stacking, write $s$ for one period, a map
+from $\Z/L$ to $\{A, B, C\}$, and let
+\[ \rho_k(s) = \frac{1}{L}\,\#\{\, i \in \Z/L : s_i = s_{i+k} \,\}, \qquad k \in \Z, \]
+the proportion of layers that have a layer of the same letter $k$ steps above. H103 and H104 were frozen with
+the paper argument that follows and tested the two inequalities at 19 values of $x$ for every word of period at
+most 12.
+
+\begin{proposition}\label{prop:stacking}
+Let $L \ge 2$, let $s \colon \Z/L \to \{A, B, C\}$ with $s_i \ne s_{i+1}$ for every $i$, and let $0 < x < 1$. Then
+\[ \sum_{k \ge 1} \bigl(\rho_k(s) - [3 \mid k]\bigr)\,x^{k^2} \;\ge\; 0
+\qquad\text{and}\qquad
+\sum_{k \ge 1} \bigl(\rho_k(s) - [2 \mid k]\bigr)\,x^{k^2} \;\le\; 0, \]
+where $[d \mid k]$ is $1$ when $d$ divides $k$ and $0$ otherwise. The first is an equality exactly when
+$s_{i+3} = s_i$ for every $i$ (the cubic stacking), the second exactly when $s_{i+2} = s_i$ for every $i$ (the
+hexagonal one).
+\end{proposition}
+
+\begin{proof}
+\emph{A spectral measure.} For a letter $a$ let $f_a$ be the indicator function of $\{i : s_i = a\}$ on $\Z/L$ and
+$\hat f_a(j) = \sum_i f_a(i)e^{-2\pi\mathrm{i}\,ij/L}$. Fourier inversion on $\Z/L$ gives
+$\sum_i f_a(i)f_a(i+k) = L^{-1}\sum_j |\hat f_a(j)|^2 e^{2\pi\mathrm{i}\,jk/L}$, so that, with
+$w_j = L^{-2}\sum_a |\hat f_a(j)|^2 \ge 0$ and $w_{-j} = w_j$,
+\[ \rho_k(s) = \sum_{j \in \Z/L} w_j \cos(2\pi jk/L) \qquad (k \in \Z). \]
+Three facts follow. The total mass is $\sum_j w_j = \rho_0 = 1$. The mass at $j = 0$ is
+$w_0 = \sum_a (\#\{i : s_i = a\}/L)^2 \ge 1/3$, by the Cauchy--Schwarz inequality for three numbers of sum~$1$.
+And $\sum_j w_j\cos(2\pi j/L) = \rho_1 = 0$, because consecutive letters differ.
+
+\emph{A convex function.} By Jacobi's triple product, for $u = \cos\theta$,
+\[ \sum_{k \in \Z} x^{k^2}\cos(k\theta) = \Theta(u), \qquad
+\Theta(u) = \prod_{n \ge 1} (1 - x^{2n})\,(1 + 2x^{2n-1}u + x^{4n-2}) . \]
+Each factor is an affine function of $u$ with positive slope, and it is positive on $[-1, 1]$, where it is at
+least $(1 - x^{2n-1})^2$. A product of two functions that are positive, non-decreasing and convex on an interval
+is positive, non-decreasing and convex there, since $(fg)'' = f''g + 2f'g' + fg''$; so every partial product is
+convex on $[-1, 1]$, and so is the limit $\Theta$, which is analytic in $u$. Moreover $\Theta = fg$ with $f$ the
+product of the first two factors, a quadratic polynomial with positive leading coefficient, and $g$ the product
+of the others, positive, non-decreasing and convex: $\Theta'' \ge f''g > 0$, and $\Theta$ is strictly convex.
+
+\emph{The sum as an integral.} Put $u_j = \cos(2\pi j/L)$ and
+$S(s) = \sum_{k \in \Z} \rho_k(s)x^{k^2}$. The two displays give $S(s) = \sum_j w_j\Theta(u_j)$: the sum of
+$\Theta$ against a probability measure $w$ on $[-1, 1]$ of mean $0$, with mass at least $1/3$ at the point $1$
+(only $j = 0$ has $u_j = 1$).
+
+\emph{Lower bound.} Write $w = \tfrac13\delta_1 + \tfrac23\nu$. Then $\nu$ is a probability measure on $[-1, 1]$,
+non-negative because $w_0 \ge 1/3$, and its mean is $\tfrac32(0 - \tfrac13) = -\tfrac12$. Jensen's inequality
+gives $\int\Theta\,d\nu \ge \Theta(-\tfrac12)$, hence
+$S(s) \ge \tfrac13\Theta(1) + \tfrac23\Theta(-\tfrac12)$. The right side is $S$ of the word $ABC$: there $L = 3$,
+$w_0 = w_1 = w_2 = \tfrac13$ and $u_1 = u_2 = -\tfrac12$; and $\rho_k(ABC) = [3 \mid k]$. Since $\rho_0 = 1$ for
+every word and $\rho_{-k} = \rho_k$, the difference of the two sides is twice the first sum of the statement. If
+equality holds, strict convexity forces $\nu = \delta_{-1/2}$, so $w$ is carried by the $j$ with
+$u_j \in \{1, -\tfrac12\}$, that is $j = 0$ and $j = \pm L/3$, with masses $\tfrac13$ and $\tfrac23$; then
+$\rho_k = \tfrac13 + \tfrac23\cos(2\pi k/3) = [3 \mid k]$, and $\rho_3 = 1$ says $s_{i+3} = s_i$ for every $i$.
+Conversely, if $s_{i+3} = s_i$ for every $i$ then $s_1, s_2, s_3$ are distinct (because $s_3 \ne s_4 = s_1$), so
+$\rho_k = [3 \mid k]$ and the sum is zero.
+
+\emph{Upper bound.} For a convex function, $\Theta(u) \le \tfrac{1+u}{2}\Theta(1) + \tfrac{1-u}{2}\Theta(-1)$ on
+$[-1, 1]$. Integrating against $w$, of mean $0$: $S(s) \le \tfrac12\Theta(1) + \tfrac12\Theta(-1)$, which is
+$\sum_{k \text{ even}} x^{k^2}$, the value of $S$ for the word $AB$, where $\rho_k = [2 \mid k]$. If equality
+holds, strict convexity forces $w$ to be carried by $u = \pm 1$, with masses $\tfrac12$ and $\tfrac12$ since the
+mean is $0$; then $L$ is even, $\rho_k = [2 \mid k]$, and $\rho_2 = 1$ says $s_{i+2} = s_i$. The converse is
+immediate.
+\end{proof}
+
+\begin{remark}[What it says about energies]\label{rem:energy}
+Let $\Lambda$ be the triangular lattice, $\tau$ the shift between two positions of a layer, $h$ the distance
+between layers, and $\theta_v(\alpha) = \sum_{\lambda \in \Lambda} e^{-\alpha|\lambda + v|^2}$. Averaged over the
+points of a period, the energy of the stacking $s$ for the pair potential $e^{-\alpha r^2}$ is
+\[ E_s(\alpha) = \theta_\tau(\alpha)\sum_{k \in \Z} x^{k^2}
++ \bigl(\theta_0(\alpha) - \theta_\tau(\alpha)\bigr)\sum_{k \in \Z} \rho_k(s)\,x^{k^2} - 1, \qquad x = e^{-\alpha h^2}, \]
+and $\theta_0 > \theta_\tau$, because the Poisson summation formula writes $\theta_v$ as a series with positive
+coefficients in the characters of $v$ (\st{L}, not in Lean: O9). With Proposition~\ref{prop:stacking}: for every
+$\alpha > 0$ and every $h > 0$, among the periodic stackings in which consecutive layers differ, the cubic one
+has the least energy and the hexagonal one the greatest. By Bernstein's theorem the same holds for every pair
+potential that is a completely monotone function of the squared distance, when the sums converge. The run
+checked the formula for $E_s$ only through the numbers of neighbours of four stackings, counted by enumeration of
+points (\st{B} for that check). The nearest result found is a theorem of B\'etermin and Petrache
+\cite{BeterminPetrache2017}, of which six pages were read: for stackings of a general layer lattice it gives the
+minimiser among all periodic stackings when $\alpha$ is large enough in terms of the layer distance, for every
+$\alpha$ among stackings of bounded period, and the cubic packing below the hexagonal one for every $\alpha$.
+Whether the statement above, for the class with consecutive layers different and every $\alpha$, follows from
+that paper or from another one was not established: \emph{no claim of novelty}.
+\end{remark}
+
+\emph{What the run adds} (\st{B}). For the \NineWords{} words of period at most~12, up to renaming of the
+letters, and $x = j/20$, $1 \le j \le 19$ (\NineWordCases{} cases, exact rationals with a rigorous bound of the
+tail), the first sum of Proposition~\ref{prop:stacking} is positive for every word that is not cubic, its
+smallest value divided by $x^4$ being \NineCubicMin{} (word \textsf{\NineCubicWord}, $x = \NineCubicX$); the
+second is negative for every word that is not hexagonal, its smallest absolute value divided by $x^4$ being
+$\NineHexMin$ (word \textsf{\NineHexWord}, $x = \NineHexX$). Three altered statements fail in each case. The run
+is an independent check of the proposition on these cases; the proposition covers every period and every $x$.
+
+\emph{No universal order in between} (H105, \st{B}). For the stackings $ABCBCACAB$ and $ABAC$, the sums
+$\sum_{k \ge 1}\rho_k x^{k^2}$ are in one order at $x = 1/2$ and in the other at $x = 99/100$; their difference
+changes sign between $x = \NineCrossLo$ and $x = \NineCrossHi$. Between the two extremes of
+Proposition~\ref{prop:stacking}, which stacking is lower depends on the scale.
+
+\subsection{The charged sum of \texorpdfstring{$\Z^6$}{Z6}: the exact supremum of the real parts of its
+zeros}\label{sec:zsix}
+
+Section~\ref{sec:p2} recalled that the lattice sum of $\Z^6$ with alternating charges has a zero to the right of
+the line $\operatorname{Re} s = 3$ (H83). With Jacobi's six-square formula (\st{L}, not in Lean: O9), for
+$\operatorname{Re} s > 3$,
+\begin{align*}
+F(s) &= \sum_{0 \ne v \in \Z^6} \frac{(-1)^{v_1 + \dots + v_6}}{|v|^{2s}} \\
+&= -16\,(1 - 2^{3-s})\,L(s, \chi_{-4})\,\zeta(s-2) + 4\,(1 - 2^{1-s})\,\zeta(s)\,L(s-2, \chi_{-4}) .
+\end{align*}
+For real $\sigma > 3$ put
+\[ M(\sigma) = \frac{(1 - 2^{1-\sigma})\,(1 - 2^{2-\sigma})^2\,\zeta(\sigma-2)\,L(\sigma, \chi_{-4})}
+{(1 - 2^{3-\sigma})\,(1 - 2^{-\sigma})^2\,L(\sigma-2, \chi_{-4})\,\zeta(\sigma)} . \]
+
+\begin{proposition}\label{prop:zsix}
+The function $M$ is continuous and strictly decreasing on $(3, \infty)$, from $+\infty$ to $1$; let $\sigma^*$
+be the solution of $M(\sigma) = 4$. Then $F$ has no zero with $\operatorname{Re} s \ge \sigma^*$, and for every
+$\varepsilon > 0$ it has a zero with $\operatorname{Re} s > \sigma^* - \varepsilon$. So $\sigma^*$ is the supremum
+of the real parts of the zeros of $F$, and it is not attained.
+\end{proposition}
+
+\begin{proof}
+\emph{A quotient of Euler products.} For $\operatorname{Re} s > 3$ the factor
+$(1 - 2^{3-s})L(s, \chi_{-4})\zeta(s-2)$ does not vanish, so $F(s) = 0$ exactly when $Q(s) = 4$, where
+\[ Q(s) = \frac{(1 - 2^{1-s})\,\zeta(s)\,L(s-2, \chi_{-4})}{(1 - 2^{3-s})\,L(s, \chi_{-4})\,\zeta(s-2)} . \]
+In the Euler products, the factors at a prime $p \equiv 1 \pmod 4$ cancel. At $2$ the character vanishes, and
+the factors of the two zeta functions, with those written in front, give $f_2(2^{-s})$; at $p \equiv 3 \pmod 4$
+they give $g_p(-p^{-s})$, where
+\begin{align*}
+f_2(z) &= \frac{(1-2z)(1-4z)}{(1-8z)(1-z)} = 1 + \sum_{n \ge 1} \frac{3\,(8^n - 1)}{7}\,z^n, \\
+g_p(y) &= \frac{(1-y)(1+p^2y)}{(1+y)(1-p^2y)} = 1 + 2(p^2-1)\sum_{n \ge 1} \frac{p^{2n} - (-1)^n}{p^2+1}\,y^n .
+\end{align*}
+(The first expansion: $1/((1-8z)(1-z)) = \sum_n \tfrac{8^{n+1}-1}{7}z^n$, multiplied by $1 - 6z + 8z^2$. The
+second: the numerator minus the denominator is $2(p^2-1)y$, and
+$1/((1+y)(1-p^2y)) = \sum_n \tfrac{p^{2n+2} + (-1)^n}{p^2+1}y^n$.) So
+$Q(s) = f_2(2^{-s})\prod_{p \equiv 3\,(4)} g_p(-p^{-s})$, every coefficient of $f_2$ and of the $g_p$ beyond the
+constant term is positive, the series converge for $|z| < 1/8$ and $|y| < p^{-2}$, and the product converges
+absolutely for $\operatorname{Re} s > 3$, where $g_p(p^{-\sigma}) - 1 = O(p^{2-\sigma})$.
+
+\emph{The majorant.} Hence $|Q(\sigma + \mathrm{i}t)| \le f_2(2^{-\sigma})\prod_p g_p(p^{-\sigma})$, and the same
+computation of Euler factors, read backwards, shows that the right side is $M(\sigma)$. Each factor is a
+continuous, strictly decreasing function of $\sigma$ that tends to $1$, and the product converges uniformly on
+$[\sigma_0, \infty)$ for every $\sigma_0 > 3$; so $M$ is continuous and strictly decreasing with limit $1$ at
+infinity, and $M(\sigma) \ge f_2(2^{-\sigma}) \to +\infty$ as $\sigma \to 3$. This gives $\sigma^*$, and
+$|Q(s)| \le M(\operatorname{Re} s) < 4$ when $\operatorname{Re} s > \sigma^*$.
+
+\emph{The line $\operatorname{Re} s = \sigma^*$.} There $|Q(s)| \le 4$, and $Q(s) = 4$ would require equality in
+the triangle inequality for each factor: $2^{-\mathrm{i}t} = 1$ and $p^{-\mathrm{i}t} = -1$ for every
+$p \equiv 3 \pmod 4$, since all coefficients are positive. The first gives $t\log 2 = 2\pi a$, the second
+$t\log 3 = (2b+1)\pi$, with integers $a$, $b$; then $t \ne 0$ and $3^{2a} = 2^{2b+1}$, which is impossible.
+
+\emph{Zeros near $\sigma^*$.} Let $Q^*(s) = f_2(2^{-s})\prod_p g_p(p^{-s})$, holomorphic for
+$\operatorname{Re} s > 3$, equal to $M$ on the real axis, not constant, with $Q^*(\sigma^*) = 4$. Fix a closed
+disk $D$ centred at $\sigma^*$, of radius less than $\varepsilon$, contained in $\operatorname{Re} s > 3$, on whose
+boundary $Q^* - 4$ does not vanish, and let $\eta > 0$ be the minimum of $|Q^* - 4|$ on that boundary. The
+numbers $\log 2$ and $\log p$, for the primes $p \equiv 3 \pmod 4$ below a bound $P$, are linearly independent
+over $\Q$, so by Kronecker's theorem there is, for every $\delta > 0$, a real $T$ with
+$|2^{-\mathrm{i}T} - 1| < \delta$ and $|p^{-\mathrm{i}T} + 1| < \delta$ for all these $p$. On $D$ the factors with
+$p > P$ of $Q(s + \mathrm{i}T)$ and of $Q^*(s)$ are within $O(\sum_{p > P} p^{2-\sigma_0})$ of $1$, uniformly in
+$T$, where $\sigma_0 > 3$ is the least real part on $D$; the finitely many other factors of
+$Q(s + \mathrm{i}T)$ tend to those of $Q^*(s)$ uniformly on $D$ as $\delta \to 0$. Choosing $P$ and then $\delta$,
+$|Q(s + \mathrm{i}T) - Q^*(s)| < \eta$ on the boundary of $D$, and Rouch\'e's theorem gives a zero of
+$Q(s + \mathrm{i}T) - 4$ in $D$: a zero of $F$ with real part greater than $\sigma^* - \varepsilon$.
+\end{proof}
+
+\emph{The numbers} (\st{B}). Rational interval arithmetic gives $M(3.48) = \NineMlo\ldots < 4 <
+M(3.46) = \NineMhi\ldots$ (H101, with three altered statements that fail, the positivity of the first
+coefficients of $f_2$ and of the $g_p$ checked exactly, and the product form of $M$ compared with its closed
+form at $\sigma = 5$). So
+\[ 3.46 < \sigma^* < 3.48 , \]
+and, in the notation of Section~\ref{sec:p2}, $\delta = \sigma^* - 3$ lies between $0.46$ and $0.48$ for this
+function. H101 was frozen with the first two steps of the proof and claimed only the zero-free half-plane
+$\operatorname{Re} s \ge 3.48$; the last step was written for this text, after the round, and no computation
+tests it beyond what follows.
+
+\emph{A zero further right than the one of H83} (H102, \st{B}). The proof says where to look: at heights where
+$2^{-\mathrm{i}t}$ is near $1$ and $3^{-\mathrm{i}t}$, $7^{-\mathrm{i}t}$, $11^{-\mathrm{i}t}$ are near $-1$. Near
+$t = 2\pi\cdot 23/\log 2$ a prediction was written before any value of $F$ was computed at that height (a zero
+of real part between $3.36$ and $3.40$); a floating-point search then gave one candidate, of real part
+\NineZeroFloat{} (\st{X}), and a Rouch\'e count on a Taylor model with rational interval coefficients certifies
+exactly one zero of $F$ in the disk of radius $\NineZeroRadius$ centred at
+$\NineZeroRe + \NineZeroIm\,\mathrm{i}$ (margin \NineZeroMargin; the same count with other parameters; two
+altered statements have count~$0$). Its real part is greater than $\NineZeroLower$, against $3.3149$ for the zero
+of H83.
+
+\subsection{Three claims of the dual-scale texts, tested on the objects they name}
+
+\emph{``Without ghost states''.} A text of the dual-scale folder names a ``Deep Burn candidate'', the product
+$\prod_{d=1}^{12}\prod_{m \ge 1}(1 - q^{dm})^{e_d}$ with $e = (24, 23, -14, -24, \dots, -24)$, and says that
+$\sum_d e_d/d > 0$ ensures a spectrum ``without ghost states''. In exact integers, its coefficient of $q$ is
+$\NineSignFirst$, and \NineSignNeg{} of its coefficients $a(0), \dots, a(3000)$ are negative. If the phrase
+means non-negative multiplicities, the claim is wrong for the object typed in that text (\st{W}). The signs are
+regular: for $400 \le n \le 2997$, $a(n)$ is positive when $3 \mid n$ and negative otherwise (H97, \st{B}), and
+the rule holds from $n = \NineSignFrom$ on; that it holds for every larger $n$ is a conjecture (\st{C}), which
+the cusp of denominator~3 of the circle method makes plausible. Nothing is said here about the physics.
+
+\emph{A wrong constant, kept} (H98, false). The agent predicted the size of $a(1000)$ from a leading term of the
+circle method computed by hand, with a window of a factor~6 on each side. The largest of
+$|a(999)|, |a(1000)|, |a(1001)|$ is $\NineSizeSeen$, below the window by a factor of about $\NineSizeFactor$: the
+rate of growth of the formula agrees with the exact values and its constant does not. The error was not
+located; a corrected statement would be a new hypothesis.
+
+\emph{The other two claims} are those of the calibrations above: the Ramanujan property (H95, H96) and the
+limit states of a continued fraction (H99).
+
+\subsection{Squares of norms: three other rings}
+
+Principle~4 (Section~\ref{sec:p4}) rests on sums of squares of values of $x^2 + xy + y^2$ (H76). Round~9 asked
+the same question for three other norm forms, by exact dynamic programming up to $10^7$, with a second program
+up to $20000$.
+
+\emph{The Gaussian integers} (H107, \st{B}). Every $n \le 10^7$ is a sum of at most six elements of
+$\{(a^2+b^2)^2\}$, and exactly \NineSixCount{} numbers need six: \NineSixList. Five-term numbers do not stop:
+there are \NineFiveGauss, the largest \NineFiveGaussMax. Conjecture (\st{C}): every $n > 240$ is a sum of five.
+
+\emph{The integers of $\Q(\sqrt{-7})$} (H109, \st{B}). Every $n \le 10^7$ is a sum of at most eight elements of
+$\{(a^2+ab+2b^2)^2\}$; only $47$ needs eight, and only \NineSevenList{} need seven. Conjecture (\st{C}): every
+$n > 79$ is a sum of six. As for the number $137$ of H76, one small number carries the maximum.
+
+\emph{$\Z[\sqrt{-2}]$, and a descent that fails} (H108, false). Five elements of $\{(a^2+2b^2)^2\}$ suffice up
+to $10^7$, as stated, and \NineFiveTwo{} numbers need five. The second half of the statement was that
+$71 \cdot 4^a$ needs five for every $a$, by a descent written by hand; the numbers of terms for
+$a = 0, 1, \dots, 8$ are \NineDescent: already $284 = 11^2 + 9^2 + 9^2 + 1^2$ with $11 = 3^2 + 2\cdot 1^2$. The
+hand argument forgot that four odd squares can sum to a number that is $4$ modulo~$8$. Principle~4 says that a
+descent works until it breaks; here it breaks at the first step, and the run found it. \NineFiveTwoOdd{} of the
+numbers that need five are not divisible by~4, the largest being \NineFiveTwoOddMax.
+
+\subsection{What round 9 leaves open, and who checked it}
+
+\begin{longtable}{@{}lp{0.62\textwidth}p{0.23\textwidth}@{}}
+\toprule
+id & statement & kind of work \\
+\midrule
+\endhead
+N1 & $M_0(t) - G_0(t) \sim \sum_k c'_k t^k$ as $t \to 0^+$ (H89), and the same for $\psi_1$ (H88); with O1. &
+read two sources, then a proof \\ \addlinespace[1mm]
+N2 & The identity of H90 for every exponent. & read \cite{AndrewsBerndtV} \\ \addlinespace[1mm]
+N3 & $a(n)^2 > a(n-1)a(n+1)$ for every $n \ge 2$ (H94). & asymptotics with explicit error \\ \addlinespace[1mm]
+N4 & The sign rule of H97 for every $n \ge \NineSignFrom$, and the right constant in place of that of H98. &
+circle method \\ \addlinespace[1mm]
+N5 & Proposition~\ref{prop:stacking} in Lean. & Lean: Fourier analysis on $\Z/L$, the triple product, Jensen \\
+\addlinespace[1mm]
+N6 & Proposition~\ref{prop:zsix} in Lean, given Jacobi's formula as a hypothesis. & Lean: Euler products,
+Kronecker, Rouch\'e \\ \addlinespace[1mm]
+N7 & Whether the statement of Remark~\ref{rem:energy} is in \cite{BeterminPetrache2017} or elsewhere. & read
+the paper \\ \addlinespace[1mm]
+N8 & Every $n > 240$ is a sum of five elements of $\{(a^2+b^2)^2\}$; every $n > 79$ is a sum of six elements
+of $\{(a^2+ab+2b^2)^2\}$. & analytic number theory \\
+\bottomrule
+\caption{Open statements of round~9.}\label{tab:open9}
+\end{longtable}
+
+\paragraph{Who checked this section.} One AI agent (Claude) wrote the \NineAll{} statements, the programs that
+tested them, the two proofs above and this section. No second model family has read any of it: the reading
+recorded in Section~\ref{sec:verif} was made before round~9 and does not cover it. Nothing of round~9 is in
+Lean. Two runs took longer than the limit of 300 seconds that the loop sets (\NineOverBudget) and were kept
+as they were; three programs were corrected after a first launch, with the statements unchanged, and each
+correction is recorded in its result file. No human has read this section.

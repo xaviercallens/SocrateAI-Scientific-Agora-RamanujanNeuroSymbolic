@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Controls of the checks of build_paper.py that the cross-family reading of 27 December 2026 found too weak
-(findings F1 to F4): each bad input must be refused, and the real files must pass. Exit code 1 if a control fails.
+(findings F1 to F4), and of the checks added with the section of round 9 (R9): each bad input must be refused, and
+the real files must pass. Exit code 1 if a control fails.
 
     python3 test_build_paper.py
 """
 from __future__ import annotations
 
 import contextlib
+import copy
 import importlib.util
 import io
 import sys
@@ -73,6 +75,32 @@ def main() -> int:
     res["F4: a commented-out proof is refused"] = refused(bp.check_source, source[:last] + "% " + source[last:])
     res["F4: a proof that follows no statement is refused"] = refused(bp.check_source, "\\begin{proof}x\\end{proof}")
     res["F4: the real main.tex passes"] = not refused(bp.check_source, source)
+    # round 9: the section round9.tex is checked with main.tex, and its words are checked against the result files
+    full = bp.paper_source()
+    cut = full.rindex("\\begin{proof}", 0, full.index("\\label{rem:energy}"))
+    res["R9: the two files together pass"] = not refused(bp.check_source, full)
+    res["R9: a commented-out proof in round9.tex is refused"] = refused(bp.check_source, full[:cut] + "% " + full[cut:])
+    r9, good = bp.r9, bp.r9.load()
+
+    def altered(hid: str, change) -> dict:  # noqa: ANN001
+        bad = copy.deepcopy(good)
+        change(bad[hid])
+        return bad
+
+    res["R9: the real result files pass"] = not refused(r9.check, good)
+    res["R9: a status that is not the one of the text is refused"] = refused(
+        r9.check, altered("H103", lambda d: d.update(status="known")))
+    res["R9: a control that did not fail is refused"] = refused(
+        r9.check, altered("H97", lambda d: d["run_detail"]["controls (True = perturbed statement still holds)"].update(
+            {"K1 period 2": True})))
+    res["R9: a violation in H104 is refused"] = refused(
+        r9.check, altered("H104", lambda d: d["run_detail"].update(violations=[["AB", "1/2"]])))
+    res["R9: a Rouche count of 2 is refused"] = refused(
+        r9.check, altered("H102", lambda d: d["run_detail"]["certificate"].update({"count 1": 2})))
+    res["R9: an enclosure of M(3.48) that reaches 4 is refused"] = refused(
+        r9.check, altered("H101", lambda d: d["run_detail"]["M(3.44), M(3.46), M(3.48), M(3.50) (display of the enclosures)"]
+                          .__setitem__(2, [3.9, 4.0])))
+    res["R9: an enclosure too wide for the decimals printed is refused"] = refused(r9.decimals, 3.9112, 3.9113, 4)
     for name, ok in res.items():
         print(("ok    " if ok else "WRONG ") + name)
     print(f"{sum(res.values())} of {len(res)} controls pass")

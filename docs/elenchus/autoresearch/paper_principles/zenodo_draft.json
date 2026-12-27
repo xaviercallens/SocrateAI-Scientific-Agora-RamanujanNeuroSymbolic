@@ -6,22 +6,42 @@
  "reserved_doi": "10.5281/zenodo.25681688",
  "file": {
   "name": "five_principles_research_journal_draft.pdf",
-  "bytes": 172167,
-  "md5": "597a4b1b4cd5b8c5e23d747b2120cc15",
-  "sha256": "e887dae8c93fa30dbba04a86160d32cfd33cb2839a73fbc926719f3fd4f16417"
+  "bytes": 172169,
+  "md5": "cc0e98f7d10ed5cac0dbdde72d81288b",
+  "sha256": "d2224745d941aa92dc315f308bf2656ad8f89c201dc2978ceb80e157583c1134"
  },
- "built_from_commit": "fc84fc8",
+ "files": [
+  {
+   "name": "five_principles_research_journal_draft.pdf",
+   "bytes": 172169,
+   "md5": "cc0e98f7d10ed5cac0dbdde72d81288b",
+   "sha256": "d2224745d941aa92dc315f308bf2656ad8f89c201dc2978ceb80e157583c1134"
+  },
+  {
+   "name": "five_principles_research_journal_draft.tex",
+   "bytes": 45872,
+   "md5": "bf59dce9fd486d9ee8cd7f32df47487f",
+   "sha256": "dfe8bc7dd20d3c9ee56b21b531cf505dc21ea4618aff0dd20aed4c9cf778b44d"
+  },
+  {
+   "name": "five_principles_research_journal_latex_sources.zip",
+   "bytes": 25523,
+   "md5": "915419a696904645f34bfbba930c9a5a",
+   "sha256": "20d5deb79a1c70a1c13ce48f1ca4f9b067b672ed2526f235ec47b9e6fc8fc9c7"
+  }
+ ],
+ "built_from_commit": "bd67ede",
  "built_from_working_tree": false,
  "paths_not_committed": 0,
  "commit_is_pushed": true,
  "version": "0.1",
  "paper_version_printed_in_the_pdf": "0.1, draft, not published",
  "publication_date": "2026-12-27",
- "written": "2026-12-27 09:25 UTC",
+ "written": "2026-12-27 10:01 UTC",
  "checks": {
   "not submitted": true,
   "state is unsubmitted": true,
-  "one file, same name, MD5 and size": true,
+  "the files, same names, MD5 and sizes, and no other": true,
   "title": true,
   "version": true,
   "licence": true,

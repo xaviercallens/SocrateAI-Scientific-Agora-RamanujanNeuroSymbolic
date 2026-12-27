@@ -63,5 +63,5 @@ The first page says what the PDF was built from: a commit, or a working tree wit
 <!-- draft-state:begin -->
 ## State of the draft
 
-Deposit 25681688 on Zenodo, state `unsubmitted` (a draft: visible to the owner of the account only; the reserved DOI 10.5281/zenodo.25681688 does not resolve until publication). Written on 2026-12-27 09:25 UTC: the PDF it holds (172167 bytes, MD5 `597a4b1b4cd5b8c5e23d747b2120cc15`) was built from the files of commit `fc84fc8`, which is pushed, and says so on its first page. The version printed is "0.1, draft, not published". This paragraph is written by `zenodo_draft.py` from `zenodo_draft.json`.
+Deposit 25681688 on Zenodo, state `unsubmitted` (a draft: visible to the owner of the account only; the reserved DOI 10.5281/zenodo.25681688 does not resolve until publication). Written on 2026-12-27 10:01 UTC: the PDF it holds (172169 bytes, MD5 `cc0e98f7d10ed5cac0dbdde72d81288b`) was built from the files of commit `bd67ede`, which is pushed, and says so on its first page. The version printed is "0.1, draft, not published". With it: `five_principles_research_journal_draft.tex` (45872 bytes), `five_principles_research_journal_latex_sources.zip` (25523 bytes) (the LaTeX source, and the zip with which it compiles). This paragraph is written by `zenodo_draft.py` from `zenodo_draft.json`.
 <!-- draft-state:end -->

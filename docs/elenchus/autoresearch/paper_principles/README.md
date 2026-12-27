@@ -14,7 +14,7 @@ each, and the PDF prints them (Table 7). The corrections made after that reading
 | `ci_run.json` | that run: id, commit, conclusion, duration, the steps, the `PASS` lines of the two axiom ledgers |
 | `verification.json` | the cross-family reading: model, commit, verdict, findings and what was done with each (written by the producer after reading the verifier's report) |
 | `generated/` | Lean statements copied verbatim, the tables, the facts, the bibliography entries. Written by the builder; not committed. |
-| `zenodo.json`, `zenodo_draft.py`, `zenodo_draft.json` | metadata of the deposit; the script that creates or refreshes a Zenodo **draft** (it holds no call to the publish action); what the draft holds, as read back |
+| `zenodo.json`, `zenodo_draft.py`, `zenodo_draft.json` | metadata of the deposit; the script that creates or refreshes a Zenodo **draft** with three files, the PDF, `main.tex` and a zip of the LaTeX sources (`main.tex` and `generated/`, which compile without the repository); it holds no call to the publish action; what the draft holds, as read back |
 
 ## Build
 

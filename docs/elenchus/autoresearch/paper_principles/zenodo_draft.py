@@ -3,8 +3,11 @@
 script cannot publish:
 it holds no call to the publish action, on purpose. Publishing is done by the owner, or on the owner's word.
 
-    python3 zenodo_draft.py                    create a draft, upload main.pdf, set the metadata, read it back
-    python3 zenodo_draft.py --deposition ID    upload main.pdf again to that draft and set the metadata again
+    python3 zenodo_draft.py                    create a draft, upload the files, set the metadata, read it back
+    python3 zenodo_draft.py --deposition ID    upload the files again to that draft and set the metadata again
+
+The files: main.pdf; main.tex; and a zip of the LaTeX sources (main.tex and generated/, the files that the
+builder writes), with which the .tex compiles under XeLaTeX without the repository.
     python3 zenodo_draft.py --working-tree     the same from files that are not committed or not pushed (see below)
 
 What it checks before it sends anything:
@@ -15,7 +18,8 @@ With --working-tree the first check is replaced by three others: the PDF itself 
 working tree (the builder writes that sentence on the first page), the printed version must contain the word
 "draft", and the notes of the deposit say in capitals that the draft is not for publication in this state. A draft
 made that way has to be refreshed with --deposition, without --working-tree, after a commit and a push.
-What it checks after: the deposit is not submitted, holds the file with the same MD5 and size, and the title.
+What it checks after: the deposit is not submitted, holds exactly these files with the same MD5 and size, and the
+title.
 The sentence of the description and of the notes on the reading by a second model family is written from
 verification.json (or says that no such reading exists): zenodo.json holds only the places VERIFICATION_SENTENCE
 and VERIFICATION_NOTE, and the script refuses to send metadata in which one is left.
@@ -35,6 +39,8 @@ import subprocess
 import sys
 import time
 import urllib.parse
+import zipfile
+import io
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -66,6 +72,8 @@ def main() -> None:
                         help="allow files that are not committed or not pushed; the draft is marked as such")
     parser.add_argument("--token-file", type=Path, default=Path.home() / ".config" / "zenodo" / "token")
     parser.add_argument("--file-name", default="five_principles_research_journal_draft.pdf")
+    parser.add_argument("--tex-name", default="five_principles_research_journal_draft.tex")
+    parser.add_argument("--zip-name", default="five_principles_research_journal_latex_sources.zip")
     args = parser.parse_args()
 
     # --- checks before anything is sent ---------------------------------------------------------------
@@ -138,6 +146,7 @@ def main() -> None:
     metadata["publication_date"] = date
     data = PDF.read_bytes()
     md5, sha256 = hashlib.md5(data).hexdigest(), hashlib.sha256(data).hexdigest()
+    payload = {args.file_name: data, args.tex_name: (HERE / "main.tex").read_bytes(), args.zip_name: latex_zip()}
     token = args.token_file.read_text(encoding="utf-8").strip()
     if not token:
         fail("the token file is empty")
@@ -162,19 +171,19 @@ def main() -> None:
     ident = deposit["id"]
     bucket = deposit["links"]["bucket"]
 
-    wanted = (args.file_name, md5, len(data))
-    held = held_files(deposit)
-    if wanted in held:
-        print(f"draft {ident} holds the file already (same name, MD5 and size): not sent again")
-    else:
-        status, sent = call("PUT", bucket + "/" + urllib.parse.quote(args.file_name), token, data,
-                            "application/octet-stream")
+    wanted_all = sorted((name, hashlib.md5(blob).hexdigest(), len(blob)) for name, blob in payload.items())
+    for (name, blob), wanted in ((item, (item[0], hashlib.md5(item[1]).hexdigest(), len(item[1])))
+                                 for item in payload.items()):
+        if wanted in held_files(deposit):
+            print(f"draft {ident} holds {name} already (same name, MD5 and size): not sent again")
+            continue
+        status, sent = call("PUT", bucket + "/" + urllib.parse.quote(name), token, blob, "application/octet-stream")
         if status not in (200, 201):
             time.sleep(15)  # the server can answer 504 after it has stored the file: look before giving up
             again, deposit = call("GET", f"{API}/{ident}", token)
             if again != 200 or wanted not in held_files(deposit):
-                fail(f"uploading the file to draft {ident}: HTTP {status}: {str(sent)[:120]}")
-            print(f"upload answered HTTP {status}, but draft {ident} holds the file with the same MD5 and size")
+                fail(f"uploading {name} to draft {ident}: HTTP {status}: {str(sent)[:120]}")
+            print(f"upload answered HTTP {status}, but draft {ident} holds {name} with the same MD5 and size")
     status, answer = call("PUT", f"{API}/{ident}", token,
                           json.dumps({"metadata": metadata}).encode("utf-8"), "application/json")
     if status != 200:
@@ -188,7 +197,7 @@ def main() -> None:
     checks = {
         "not submitted": back.get("submitted") is False,
         "state is unsubmitted": back.get("state") == "unsubmitted",
-        "one file, same name, MD5 and size": files == [wanted],
+        "the files, same names, MD5 and sizes, and no other": sorted(files) == wanted_all,
         "title": back.get("metadata", {}).get("title") == metadata["title"],
         "version": back.get("metadata", {}).get("version") == metadata["version"],
         "licence": str(back.get("metadata", {}).get("license", "")).lower() == metadata["license"],
@@ -203,6 +212,8 @@ def main() -> None:
         "page": back.get("links", {}).get("html"),
         "reserved_doi": back.get("metadata", {}).get("prereserve_doi", {}).get("doi"),
         "file": {"name": args.file_name, "bytes": len(data), "md5": md5, "sha256": sha256},
+        "files": [{"name": n, "bytes": len(b), "md5": hashlib.md5(b).hexdigest(),
+                   "sha256": hashlib.sha256(b).hexdigest()} for n, b in payload.items()],
         "built_from_commit": head[:7],
         "built_from_working_tree": bool(args.working_tree),
         "paths_not_committed": len(dirty),
@@ -223,8 +234,9 @@ def main() -> None:
     (HERE / "zenodo_draft.json").write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for name, ok in checks.items():
         print(("ok    " if ok else "WRONG ") + name)
-    print(f"draft {ident}: state {result['state']}, submitted {result['submitted']}, file {len(data)} bytes, "
-          f"MD5 {md5}, reserved DOI {result['reserved_doi']}")
+    print(f"draft {ident}: state {result['state']}, submitted {result['submitted']}, files "
+          + ", ".join(f"{f['name']} ({f['bytes']} bytes)" for f in result["files"])
+          + f", reserved DOI {result['reserved_doi']}")
     if not all(checks.values()):
         fail("the draft read back differs from what was sent")
     # the README states what the draft holds: written here, from the result, never typed
@@ -241,6 +253,20 @@ def main() -> None:
     print("RESULT: draft written and read back; nothing is published")
 
 
+def latex_zip() -> bytes:
+    """main.tex and generated/, the files XeLaTeX and BibTeX read; fixed dates, so the same files give the same zip."""
+    names = ["main.tex"] + sorted(f"generated/{p.name}" for p in (HERE / "generated").iterdir() if p.is_file())
+    if len(names) < 5:
+        fail("generated/ is missing or incomplete: run build_paper.py")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for name in names:
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 27, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, (HERE / name).read_bytes())
+    return buf.getvalue()
+
+
 def readme_state(result: dict) -> str:
     """The paragraph of README.md on the draft, from the content of zenodo_draft.json."""
     if result["built_from_working_tree"]:
@@ -254,8 +280,10 @@ def readme_state(result: dict) -> str:
             f"the account only; the reserved DOI {result['reserved_doi']} does not resolve until publication). "
             f"Written on {result['written']}: the PDF it holds ({result['file']['bytes']} bytes, MD5 "
             f"`{result['file']['md5']}`) was built from {built}. The version printed is "
-            f"\"{result['paper_version_printed_in_the_pdf']}\". This paragraph is written by `zenodo_draft.py` from "
-            "`zenodo_draft.json`.\n")
+            f"\"{result['paper_version_printed_in_the_pdf']}\". With it: "
+            + ", ".join(f"`{f['name']}` ({f['bytes']} bytes)" for f in result.get("files", [])[1:])
+            + " (the LaTeX source, and the zip with which it compiles). This paragraph is written by "
+            "`zenodo_draft.py` from `zenodo_draft.json`.\n")
 
 
 if __name__ == "__main__":

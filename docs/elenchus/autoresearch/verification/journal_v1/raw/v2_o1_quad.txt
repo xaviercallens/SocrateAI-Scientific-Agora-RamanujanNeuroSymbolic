@@ -1,0 +1,14 @@
+V2 independent O1 check (mp.dps = 60)
+Point t = 11/7 (alpha = 10t = 15.7142857143):
+  J(t) [tan + Gauss-Legendre]          = 0.3887042537624493867445057590193729359827675529589418
+  sqrt(3a/2pi)*J_McI(2/5,a) [TanhSinh] = 0.3887042537624493867445057590193729359827675529589418
+  |J(t) - sqrt(3a/2pi)*J_McI(2/5,a)|   = 0.0
+  |F residual (psi_1)|                 = 4.66726e-61
+  |L residual (Gordon-McIntosh)|       = 6.19871e-62
+Point t = 2/9 (alpha = 10t = 2.22222222222):
+  J(t) [tan + Gauss-Legendre]          = 0.7022084191970589206271120232067242827348169645064323
+  sqrt(3a/2pi)*J_McI(2/5,a) [TanhSinh] = 0.7022084191970589206271120232067242827348169645064323
+  |J(t) - sqrt(3a/2pi)*J_McI(2/5,a)|   = 0.0
+  |F residual (psi_1)|                 = 6.22302e-61
+  |L residual (Gordon-McIntosh)|       = 0.0
+STATUS: PASS

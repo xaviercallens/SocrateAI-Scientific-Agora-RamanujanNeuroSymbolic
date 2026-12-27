@@ -1,0 +1,39 @@
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.cat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.cat3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.coeff_cat3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.isFix_cat3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catalan_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catalan_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.Dcat_mul_cat3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catalan_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catUnit_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.coeff_Dcat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.constantCoeff_Dcat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catalan_coeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.catalan_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.d6_mutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.CatalanInvolution.d6_mutant_direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

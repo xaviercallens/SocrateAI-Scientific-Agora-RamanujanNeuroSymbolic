@@ -1,0 +1,43 @@
+O5_O6_pasted.lean:18:18: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+O5_O6_pasted.lean:18:18: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+O5_O6_pasted.lean:39:62: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+O5_O6_pasted.lean:39:62: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+O5_O6_pasted.lean:79:66: error: unsolved goals
+c : ℤ
+hc : c % 2 = 1
+k : ℕ
+hk : k ≤ 7
+n : ℤ
+a b : Fin k → ℤ
+hsum : ∑ i, quadNorm c (a i) (b i) ^ 2 = 16 * n
+oddSet : Finset (Fin k) := {i | quadNorm c (a i) (b i) % 2 = 1}
+hmod8 : (∑ i, quadNorm c (a i) (b i) ^ 2) % 8 = ↑oddSet.card % 8
+hzero8 : ↑oddSet.card % 8 = 0
+hle7 : oddSet.card ≤ 7
+hcard0 : oddSet.card = 0
+hall_even : ∀ (i : Fin k), quadNorm c (a i) (b i) % 2 = 0
+i : Fin k
+x✝ : i ∈ Finset.univ
+ha : a i % 2 = 0
+hb : b i % 2 = 0
+ha' : a i = 2 * (a i / 2)
+hb' : b i = 2 * (b i / 2)
+⊢ a i / 2 * (b i / 2) ^ 3 * c * 32 + (a i / 2) ^ 2 * (b i / 2) ^ 2 * 16 + (a i / 2) ^ 2 * (b i / 2) ^ 2 * c * 32 +
+          (a i / 2) ^ 3 * (b i / 2) * 32 +
+        (a i / 2) ^ 4 * 16 +
+      (b i / 2) ^ 4 * c ^ 2 * 16 =
+    c * (a i / 2 * 2 / 2) * (b i / 2 * 2 / 2) ^ 3 * 32 + c * (a i / 2 * 2 / 2) ^ 2 * (b i / 2 * 2 / 2) ^ 2 * 32 +
+            c ^ 2 * (b i / 2 * 2 / 2) ^ 4 * 16 +
+          (a i / 2 * 2 / 2) ^ 2 * (b i / 2 * 2 / 2) ^ 2 * 16 +
+        (a i / 2 * 2 / 2) ^ 3 * (b i / 2 * 2 / 2) * 32 +
+      (a i / 2 * 2 / 2) ^ 4 * 16

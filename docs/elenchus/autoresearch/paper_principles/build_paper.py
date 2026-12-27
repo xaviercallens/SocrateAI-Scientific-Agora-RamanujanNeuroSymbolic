@@ -6,7 +6,7 @@ repository files; nothing there is typed.
   python3 build_paper.py --no-tex   generate and check only
 
 Sources: the Lean files of dualscale/lean/DualScale/Elenchus/Autoresearch and dualscale/lean-niemeier/Niemeier
-(statements copied verbatim, counts, hashes); the two axiom ledgers of the workflow lean-autoresearch and the ledger
+(statements copied verbatim, counts, hashes); the four axiom ledgers of the workflow lean-autoresearch and the ledger
 of lean-niemeier; the workflow file (the modules it builds); the result files and logs of the loop (through
 ../register/make_register.py); the outputs of the programs of ../programme/ and of dualscale/rust/elenchus_checks;
 ci_run.json (one run of the workflow on a hosted runner, written by record_ci_run.py); verification.json (the
@@ -21,6 +21,7 @@ import datetime
 import hashlib
 import importlib.util
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -44,6 +45,8 @@ REPO: Path = ls.REPO
 sys.path.insert(0, str(REPO / "dualscale" / "ci"))
 import round5_audit  # noqa: E402
 import round8_audit  # noqa: E402
+import open_items_audit  # noqa: E402
+import journal_v1_audit  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("check_axioms", REPO / "dualscale" / "lean-niemeier" / "check_axioms.py")
 check_axioms = importlib.util.module_from_spec(_spec)
@@ -58,6 +61,12 @@ N: str = ls.LEAN_NIEM
 WORKFLOW: Path = REPO / ".github" / "workflows" / "lean_autoresearch.yml"
 STANDARD: set[str] = {"propext", "Classical.choice", "Quot.sound"}
 INDEX: str = M + "Principles.lean"
+OPEN_INDEX: str = M + "PrinciplesOpenItems.lean"
+# the audit files of the workflow lean-autoresearch: key -> (script that writes it, audit file, ledger)
+AUDITS: dict = {"ROUND5": (round5_audit, "Round5Audit.lean", "ROUND5_AXIOMS.txt"),
+                "ROUND8": (round8_audit, "Round8Audit.lean", "ROUND8_AXIOMS.txt"),
+                "OPEN": (open_items_audit, "OpenItemsAudit.lean", "OPEN_ITEMS_AXIOMS.txt"),
+                "JOURNAL": (journal_v1_audit, "JournalV1Audit.lean", "JOURNAL_V1_AXIOMS.txt")}
 
 # (output name, file, [declaration names]): statements copied verbatim into the text
 SELECTION: list[tuple[str, str, list[str]]] = [
@@ -68,6 +77,11 @@ SELECTION: list[tuple[str, str, list[str]]] = [
     ("p3ideal", INDEX, ["anomaly_ideal"]),
     ("p4", INDEX, ["inert_residues", "descent", "descent_eight_mutant", "IsSumOfNormSq", "seventy_nine_exactly"]),
     ("p5", INDEX, ["reduction"]),
+    ("o2", OPEN_INDEX, ["principle3_O2", "principle3_O2_two_needed"]),
+    ("o3", OPEN_INDEX, ["principle3_O3", "principle3_O3_generating_function"]),
+    ("o5", OPEN_INDEX, ["principle4_O5"]),
+    ("o6", OPEN_INDEX, ["principle4_O6_moment_four", "principle4_O6"]),
+    ("o10", OPEN_INDEX, ["principle3_O10", "principle3_O10_d6_mutant"]),
 ]
 # Lean files of the other package that the principles cite (counted, not quoted)
 NIEMEIER_FILES: list[tuple[str, str]] = [  # (file, use in LaTeX)
@@ -370,27 +384,27 @@ def generate() -> dict[str, object]:
         raise SystemExit("index: the two ways of counting declarations disagree")
     workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     modules = workflow["jobs"]["build"]["env"]["MODULES"].split()
-    if set(modules) != set(round5_audit.FILES) | set(round8_audit.FILES):
-        raise SystemExit("the workflow builds other modules than the two audit files list")
-    ledgers = {"ROUND5_AXIOMS.txt": ledger(REPO / M / "ROUND5_AXIOMS.txt"),
-               "ROUND8_AXIOMS.txt": ledger(REPO / M / "ROUND8_AXIOMS.txt")}
+    if set(modules) != set().union(*(a.FILES for a, _, _ in AUDITS.values())):
+        raise SystemExit("the workflow builds other modules than the audit files list")
+    ledgers = {led: ledger(REPO / M / led) for _, _, led in AUDITS.values()}
     niemeier = ledger(REPO / "dualscale/lean-niemeier/AXIOMS.txt")
     for name, entries in list(ledgers.items()) + [("AXIOMS.txt", niemeier)]:
         bad = [n for n, ax in entries if not set(ax) <= STANDARD]
         if bad:
             raise SystemExit(f"{name}: non-standard axioms in {bad[:3]}")
-    blocks = {"ROUND5": audit_blocks(REPO / M / "Round5Audit.lean"), "ROUND8": audit_blocks(REPO / M / "Round8Audit.lean")}
-    for led, blk in blocks.items():
+    blocks = {key: audit_blocks(REPO / M / audit_file) for key, (_, audit_file, _) in AUDITS.items()}
+    for key, blk in blocks.items():
         # the ledger is the output of the audit file: the same names, in the same order
-        if [n for names in blk.values() for n in names] != [n for n, _ in ledgers[f"{led}_AXIOMS.txt"]]:
-            raise SystemExit(f"{led}_AXIOMS.txt does not list the names of the audit file in its order")
+        led_name = AUDITS[key][2]
+        if [n for names in blk.values() for n in names] != [n for n, _ in ledgers[led_name]]:
+            raise SystemExit(f"{led_name} does not list the names of the audit file in its order")
     lrows = []
     for mod in modules:
         path = REPO / M / f"{mod}.lean"
         data = path.read_bytes()
         text = data.decode("utf-8")
         n = len(round5_audit.names(path))
-        led = "ROUND5" if mod in round5_audit.FILES else "ROUND8"
+        led = next(key for key, (a, _, _) in AUDITS.items() if mod in a.FILES)
         listed = len(blocks[led].get(mod, []))
         if listed != n:
             raise SystemExit(f"{mod}: {n} declarations in the source, {listed} in the audit file and the ledger")
@@ -414,6 +428,15 @@ def generate() -> dict[str, object]:
         raise SystemExit("involution_tower_output.txt: ok is false")
     explore = [float(m.group(1)) for m in re.finditer(r"difference =\s*(\S+)",
                                                        (PROG / "explore_mordell5_output.txt").read_text(encoding="utf-8"))]
+    o1_text = (PROG / "o1_mordell" / "o1_check_output.txt").read_text(encoding="utf-8")
+    if o1_text.strip().splitlines()[-2:] != ["RESULT: all checks pass and all controls fail", "exit code 0"]:
+        raise SystemExit("o1_check_output.txt: it does not end with the RESULT line of a run that passed and exit code 0")
+    o1_points = re.findall(r"^t = (\S+)", o1_text, re.M)
+    o1_bounds = [float(x) for x in re.findall(r"^\s+[FL]: .*\|diff\| <=\s+(\S+)\s+PASS$", o1_text, re.M)]
+    if len(o1_bounds) != 2 * len(o1_points) or o1_text.count("control fails as required") != 4 * len(o1_points) + 4:
+        raise SystemExit("o1_check_output.txt: not two bounds and four failed controls per point, plus four")
+    o1_exp = math.floor(math.log10(max(o1_bounds)))
+    o1_mant = math.ceil(max(o1_bounds) / 10 ** o1_exp * 10) / 10  # rounded up: the printed bound is a bound
     rust = jsonl(RUST / "OUTPUT.jsonl")
     if not rust[-1].get("all_checks_hold_and_all_controls_fail"):
         raise SystemExit("the Rust output does not end with all_checks_hold_and_all_controls_fail: true")
@@ -447,10 +470,9 @@ def generate() -> dict[str, object]:
     ci = json.loads(ci_path.read_text(encoding="utf-8")) if ci_path.is_file() else None
     ver = json.loads(v_path.read_text(encoding="utf-8")) if v_path.is_file() else None
     if ci is not None:
-        if ci["conclusion"] != "success" or len(ci["pass_lines"]) != 2:
-            raise SystemExit("ci_run.json: the run did not succeed or the two PASS lines are missing")
-        paths = [M + f"{m}.lean" for m in modules] + [M + f for f in ("ROUND5_AXIOMS.txt", "ROUND8_AXIOMS.txt",
-                                                                      "Round5Audit.lean", "Round8Audit.lean")]
+        if ci["conclusion"] != "success" or len(ci["pass_lines"]) != len(AUDITS):
+            raise SystemExit(f"ci_run.json: the run did not succeed or the {len(AUDITS)} PASS lines are missing")
+        paths = [M + f"{m}.lean" for m in modules] + [M + f for _, a, led in AUDITS.values() for f in (a, led)]
         paths.append(str(WORKFLOW.relative_to(REPO)))
         # the files the run checked must be those of the tree this text is built from (working tree included)
         if subprocess.run(["git", "-C", str(REPO), "diff", "--quiet", ci["commit"], "--", *paths]).returncode != 0:
@@ -461,8 +483,10 @@ def generate() -> dict[str, object]:
         ci_sentence = (f"It ran on a GitHub-hosted runner on commit \\lean{{{ci['commit'][:7]}}} (run {ci['run']}, "
                        f"event \\lean{{{tex(ci['event'])}}}, {tex(day(ci['started'][:10]))}): conclusion "
                        f"\\lean{{{tex(ci['conclusion'])}}} in {tex(ci['duration'])}, "
-                       f"{ci['build_lines']} lines \\lean{{Build completed successfully}} in its log, and the two "
-                       f"lines \\lean{{{tex(ci['pass_lines'][0])}}} and \\lean{{{tex(ci['pass_lines'][1])}}}.")
+                       f"{ci['build_lines']} lines \\lean{{Build completed successfully}} in its log, and the "
+                       f"{len(ci['pass_lines'])} lines "
+                       + ", ".join(f"\\lean{{{tex(x)}}}" for x in ci["pass_lines"][:-1])
+                       + f" and \\lean{{{tex(ci['pass_lines'][-1])}}}.")
     else:
         ci_sentence = "It has not yet run on a hosted runner for the commit this text was built from."
     if ver is not None:
@@ -497,7 +521,7 @@ def generate() -> dict[str, object]:
     r5_v2 = next(c for c in r5["checks"] if c["check"] == "Cross-family verification (V2)")
     facts = {
         "RFiveCommit": r5["reviewed_commit"], "RFiveVerdict": r5_v2["result"],
-        "PaperDate": paper["paper_date"], "PaperVersion": paper["paper_version"], "TreeState": tree,
+        "PaperDate": paper["paper_date"], "PaperVersion": paper["paper_version"], "PaperDOI": paper["doi"], "TreeState": tree,
         "BaseCommit": head[:7],
         "ToolchainMain": "Lean " + (REPO / "dualscale/lean/lean-toolchain").read_text().strip().split(":")[-1],
         "ToolchainNiemeier": "Lean " + (REPO / "dualscale/lean-niemeier/lean-toolchain").read_text().strip().split(":")[-1],
@@ -508,18 +532,21 @@ def generate() -> dict[str, object]:
         "NIndex": len(stats["all"]), "NRestated": len(stats["restated"]), "NNew": len(stats["new"]),
         "NNewMutants": len(stats["new_mutants"]), "NOldMutants": len(OLD_MUTANTS),
         "NModulesCI": len(modules), "NLedgerFive": len(ledgers["ROUND5_AXIOMS.txt"]),
-        "NLedgerEight": len(ledgers["ROUND8_AXIOMS.txt"]),
-        "NLedgerCI": len(ledgers["ROUND5_AXIOMS.txt"]) + len(ledgers["ROUND8_AXIOMS.txt"]),
+        "NLedgerEight": len(ledgers["ROUND8_AXIOMS.txt"]), "NLedgerOpen": len(ledgers["OPEN_ITEMS_AXIOMS.txt"]),
+        "NLedgerJournal": len(ledgers["JOURNAL_V1_AXIOMS.txt"]),
+        "NLedgers": {2: "two", 3: "three", 4: "four"}[len(ledgers)], "NLedgerCI": sum(len(v) for v in ledgers.values()),
         "NNiemeier": len(niemeier),
         "CatalanCoeffs": ", ".join(str(x) for x in catalan["D_coefficients"]),
-        "TowerMax": tower["nmax"], "ExplorePoints": len(explore), "ExploreGap": f"{max(abs(x) for x in explore):.1e}",
+        "TowerMax": tower["nmax"], "ExplorePoints": len(explore),
+        "OonePoints": ", ".join(o1_points), "OoneCount": len(o1_points),
+        "OoneBound": f"{o1_mant:.1f}\\cdot 10^{{{o1_exp}}}", "ExploreGap": f"{max(abs(x) for x in explore):.1e}",
         "RustWall": f"{round(float(meta['wall_seconds']))}", "RustChecks": len(rchecks),
         "RustIds": " and ".join(", ".join(ids).rsplit(", ", 1)) if (ids := sorted({h for r in rchecks
                                                                               for h in re.findall(r"H\d\d", r["check"])}))
         else "",
         "CISentence": ci_sentence, "VSentence": v_sentence,
     }
-    raw = {"CatalanCoeffs", "CISentence", "VSentence", "TreeState"} | set(nine_facts)
+    raw = {"CatalanCoeffs", "CISentence", "VSentence", "TreeState", "OoneBound"} | set(nine_facts)
     facts.update(nine_facts)
     (GEN / "facts.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v if k in raw else tex(v)}}}\n"
                                            for k, v in facts.items()), encoding="utf-8")

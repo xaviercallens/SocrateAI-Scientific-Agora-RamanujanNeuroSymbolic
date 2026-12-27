@@ -157,7 +157,7 @@ def facts(results: dict[str, dict]) -> dict[str, str]:
         "NineZeroFloat": f"{stage1[0][0]:.4f}",
         "NineWords": num(sum(words.values())), "NineWordCases": num(results["H103"]["run"]["cases"]),
         "NineCubicMin": f"{d103[0]:.5f}", "NineCubicWord": d103[1], "NineCubicX": d103[2],
-        "NineHexMin": frac(str(Fraction(d104[0]).limit_denominator(1000))), "NineHexWord": d104[1], "NineHexX": d104[2],
+        "NineHexMin": f"{d104[0]:.5f}", "NineHexWord": d104[1], "NineHexX": d104[2],
         "NineCrossLo": cross[0], "NineCrossHi": cross[1],
         "NineSixList": ", ".join(str(n) for n in six[1]), "NineSixCount": str(six[0]),
         "NineFiveGauss": str(five7[0]), "NineFiveGaussMax": num(five7[2]),
@@ -165,8 +165,6 @@ def facts(results: dict[str, dict]) -> dict[str, str]:
         "NineFiveTwo": str(five8[0]), "NineFiveTwoOdd": str(odd8[0]), "NineFiveTwoOddMax": num(odd8[2]),
         "NineDescent": ", ".join(str(g) for g in det["H108"]["g(71 * 4^a), a = 0..8"]),
     }
-    if abs(Fraction(d104[0]).limit_denominator(1000) - Fraction(d104[0])) > Fraction(1, 10 ** 12):
-        raise SystemExit("H104: the smallest value is not the fraction printed")
     if six[0] != len(six[1]) or seven[0] != len(seven[1]):
         raise SystemExit("H107 or H109: a list is cut")
     return out

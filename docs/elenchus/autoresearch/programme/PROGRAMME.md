@@ -21,7 +21,7 @@ written, and the open statements (those of this programme, plus a few short Lean
 | | statement | evidence today | what I expect | next step |
 |---|---|---|---|---|
 | P1 | The tail of H87 and H88 is a Mordell integral and the formula for ψ₁ closes exactly with φ₀ and φ₁ | X: 8 points to 124 digits; f64 probe in Rust at 9 points, 3 controls fail | classical: the main term is the transformation of Zwegers' thesis, Proposition 4.13 (read); the form of the correction term in Watson or Gordon and McIntosh was not read | compare the correction term with the sources; then a certified run on fresh points |
-| P2a | The even coefficients forced by the law of H61 are polynomials with integer coefficients in the odd ones, in every degree | A to degree 8; B (exact) to degree 18 | the dependence is known over a field; integrality not found in the one source read | prove it for every degree |
+| P2a | The even coefficients forced by the law of H61 are polynomials with integer coefficients in the odd ones, in every degree | A in every degree since the revision of 2026-12-27 (`OddDeterminationChecks.O2`, compiled by its producer and read by nobody else); before that, A to degree 8 and B (exact) to degree 18 | the dependence is known over a field; integrality not found in the one source read | a reading by a human or by a second model family; a closed formula |
 | P2b | The coefficient of d₁^(2n−3) d₃ in d₂ₙ is the Genocchi number G₂ₙ₋₂ | B (exact) for n = 2..9; a written proof for every n, read by nobody | a short consequence of the linearised law; no source searched | have the proof read; Lean |
 | P3a | Every n > 137 outside the classes 0 and 8 modulo 16 is a sum of at most seven squares of Loeschian numbers | B: exact sieve to 10⁹ (Rust) | open here; no source found in the earlier searches | a proof, or a larger sieve |
 | P3b | For x² + xy + cy² with c ≥ 11, the number of squares of norms needed is exactly 19 | A for the lower bound; L for the upper bound (g(4) = 19) | a remark, true given the literature theorem | write it in the notes; nothing to test |
@@ -114,6 +114,12 @@ D(u) D(−u/D(u)) = 1. Proved in Lean for every commutative ring (`H61Coefficien
 Checked for n ≤ 9: the division by 2 is exact each time; E₁₈ has 45 monomials, the largest coefficient is
 3318870.
 
+Revision of 2026-12-27, after this programme was written: P2a is proved in Lean, in every degree
+(`OddDeterminationChecks.O2`, in `dualscale/lean/DualScale/Elenchus/Autoresearch/`; see section 3 of
+[PRINCIPLES.md](PRINCIPLES.md) and its table "Closed by the revision"). The proof does not divide by 2: it builds,
+over ℤ[x₀, x₁, …], a solution of the law whose odd coefficients are the variables. It was compiled by its producer
+and read by nobody else.
+
 **Statement P2b (Genocchi numbers).** The coefficient of d₁^(2n−3) d₃ in E₂ₙ is the Genocchi number G₂ₙ₋₂,
 where 2t/(e^t + 1) = Σ G_n t^n/n! (so G₂, G₄, ... = −1, 1, −3, 17, −155, 2073, −38227, 929569). Checked for
 n = 2..9. The coefficient of d₁ d₂ₙ₋₁ is −(n − 1), checked on the same range.
@@ -131,7 +137,8 @@ by the odd ones. Take a = 1 and δ with odd part u³. The Genocchi numbers satis
 by u² gives exactly the linearised equation for δ(u) = u³ + u² γ_e(u). The coefficient of d₁ d₂ₙ₋₁ comes from
 the same equation at order 2n with odd part u^(2n−1). The step from the linearised equation to the
 coefficient of E₂ₙ uses that E₂ₙ is isobaric and that the odd coefficients are free over the rationals (see
-the prior art below). The script checks the linearised equation modulo u¹⁹ with Genocchi numbers computed
+the prior art below; since the revision of 2026-12-27 the freeness is in Lean, over every commutative ring:
+`OddDetermination.exists_law_with_odd_coeffs`; that E₂ₙ is isobaric is not in Lean). The script checks the linearised equation modulo u¹⁹ with Genocchi numbers computed
 from Bernoulli numbers, independently of this argument.
 
 Prior art. That an involution with linear term −u is determined by half of its coefficients is known: A.
@@ -214,4 +221,4 @@ P1 and the two Mordell entries need the same missing piece: a Lean development o
 | `explore_mordell5.py`, `explore_mordell5_output.txt` | the two sides of P1 at eight points, 130-digit decimals |
 | `involution_tower.py`, `involution_tower_output.txt` | E₂ to E₁₈, integrality, Genocchi coefficients, linearised law |
 | `PRINCIPLES.md` | the five pasted principles and three rules of method, made precise; index in Lean: `Principles.lean` |
-| `catalan_involution.py`, `catalan_involution_output.txt` | a solution of the law of H61 with d₃ ≠ 0 (exact, modulo u³⁰); it kills the mutant that drops d₃² from d₆ |
+| `catalan_involution.py`, `catalan_involution_output.txt` | a solution of the law of H61 with d₃ ≠ 0 (exact, modulo u³⁰); it kills the mutant that drops d₃² from d₆; in Lean since the revision of 2026-12-27 (`CatalanInvolution.lean`) |

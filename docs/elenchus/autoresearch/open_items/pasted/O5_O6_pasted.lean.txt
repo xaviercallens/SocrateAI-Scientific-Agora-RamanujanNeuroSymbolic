@@ -1,0 +1,176 @@
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic
+
+namespace DualScale.Elenchus.Autoresearch.O5_O6
+
+open scoped BigOperators
+
+/-! ### O5 : Descente dyadique 16·n ↔ n pour tout c impair et tout k ≤ 7 -/
+
+def quadNorm (c a b : ℤ) : ℤ := a ^ 2 + a * b + c * b ^ 2
+
+def IsSumOfQuadNormSq (c : ℤ) (k : ℕ) (n : ℤ) : Prop :=
+  ∃ a b : Fin k → ℤ, ∑ i : Fin k, (quadNorm c (a i) (b i)) ^ 2 = n
+
+lemma quadNorm_even_coords {c a b : ℤ} (hc : c % 2 = 1)
+    (he : quadNorm c a b % 2 = 0) : a % 2 = 0 ∧ b % 2 = 0 := by
+  unfold quadNorm at he
+  constructor <;> omega
+
+lemma quadNorm_sq_mod8 {c a b : ℤ} (hc : c % 2 = 1) :
+    (quadNorm c a b % 2 = 0 ∧ (quadNorm c a b) ^ 2 % 8 = 0) ∨
+    (quadNorm c a b % 2 = 1 ∧ (quadNorm c a b) ^ 2 % 8 = 1) := by
+  set m := quadNorm c a b
+  by_cases h : m % 2 = 0
+  · left
+    have ⟨ha, hb⟩ := quadNorm_even_coords hc h
+    obtain ⟨a', rfl⟩ : ∃ a', a = 2 * a' := ⟨a / 2, by omega⟩
+    obtain ⟨b', rfl⟩ : ∃ b', b = 2 * b' := ⟨b / 2, by omega⟩
+    have hm : m = 4 * quadNorm c a' b' := by unfold m quadNorm; ring
+    refine ⟨h, ?_⟩
+    rw [hm]; have : (4 * quadNorm c a' b') ^ 2 = 16 * (quadNorm c a' b') ^ 2 := by ring
+    omega
+  · right
+    have hm1 : m % 2 = 1 := by omega
+    obtain ⟨q, hq⟩ : ∃ q, m = 2 * q + 1 := ⟨m / 2, by omega⟩
+    refine ⟨hm1, ?_⟩
+    have h4 : (2 * q + 1) ^ 2 = 4 * (q * (q + 1)) + 1 := by ring
+    have heven : (q * (q + 1)) % 2 = 0 := by
+      rcases Int.emod_two_eq_zero_or_one q with hq0 | hq1 <;> omega
+    rw [hq, h4]; omega
+
+/-- O5 : Pour tout c impair et tout k ≤ 7, 16·n est somme de k carrés de valeurs de x²+xy+cy²
+    si et seulement si n l'est. -/
+theorem O5_descent_odd_c {c : ℤ} (hc : c % 2 = 1) {k : ℕ} (hk : k ≤ 7) (n : ℤ) :
+    IsSumOfQuadNormSq c k (16 * n) ↔ IsSumOfQuadNormSq c k n := by
+  constructor
+  · rintro ⟨a, b, hsum⟩
+    -- Modulo 8, chaque terme vaut 0 (pair) ou 1 (impair) : la somme des parités est ≤ k ≤ 7 et ≡ 0 (mod 8).
+    let oddSet : Finset (Fin k) := Finset.univ.filter (fun i => quadNorm c (a i) (b i) % 2 = 1)
+    have hmod8 : (∑ i : Fin k, (quadNorm c (a i) (b i)) ^ 2) % 8 = (oddSet.card : ℤ) % 8 := by
+      have hcongr : ∀ i : Fin k,
+          (quadNorm c (a i) (b i)) ^ 2 % 8 =
+            if quadNorm c (a i) (b i) % 2 = 1 then (1 : ℤ) else 0 := by
+        intro i
+        rcases quadNorm_sq_mod8 (a := a i) (b := b i) hc with ⟨h0, h8⟩ | ⟨h1, h8⟩
+        · simp [h0, h8]
+        · simp [h1, h8]
+      calc
+        (∑ i : Fin k, (quadNorm c (a i) (b i)) ^ 2) % 8
+          = (∑ i : Fin k, ((quadNorm c (a i) (b i)) ^ 2 % 8)) % 8 := by
+              rw [Finset.sum_int_mod]
+        _ = (∑ i : Fin k, if quadNorm c (a i) (b i) % 2 = 1 then (1 : ℤ) else 0) % 8 := by
+              congr 1; exact Finset.sum_congr rfl fun i _ => hcongr i
+        _ = (oddSet.card : ℤ) % 8 := by
+              simp [oddSet, Finset.sum_boole]
+    have hzero8 : (oddSet.card : ℤ) % 8 = 0 := by rw [← hmod8, hsum]; omega
+    have hle7 : oddSet.card ≤ 7 := (Finset.card_le_univ oddSet).trans (by simpa using hk)
+    have hcard0 : oddSet.card = 0 := by omega
+    have hall_even : ∀ i : Fin k, quadNorm c (a i) (b i) % 2 = 0 := by
+      intro i
+      rcases quadNorm_sq_mod8 (a := a i) (b := b i) hc with ⟨h0, _⟩ | ⟨h1, _⟩
+      · exact h0
+      · exfalso
+        have hmem : i ∈ oddSet := Finset.mem_filter.mpr ⟨Finset.mem_univ i, h1⟩
+        have := Finset.card_pos.mpr ⟨i, hmem⟩
+        omega
+    refine ⟨fun i => a i / 2, fun i => b i / 2, ?_⟩
+    have hscale : ∑ i : Fin k, (quadNorm c (a i) (b i)) ^ 2 =
+        16 * ∑ i : Fin k, (quadNorm c (a i / 2) (b i / 2)) ^ 2 := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have ⟨ha, hb⟩ := quadNorm_even_coords hc (hall_even i)
+      have ha' : a i = 2 * (a i / 2) := by omega
+      have hb' : b i = 2 * (b i / 2) := by omega
+      unfold quadNorm
+      rw [ha', hb']
+      ring
+    linarith
+  · rintro ⟨a, b, hsum⟩
+    refine ⟨fun i => 2 * a i, fun i => 2 * b i, ?_⟩
+    calc
+      ∑ i : Fin k, (quadNorm c (2 * a i) (2 * b i)) ^ 2
+        = ∑ i : Fin k, 16 * (quadNorm c (a i) (b i)) ^ 2 := by
+            refine Finset.sum_congr rfl fun i _ => by unfold quadNorm; ring
+      _ = 16 * ∑ i : Fin k, (quadNorm c (a i) (b i)) ^ 2 := by rw [← Finset.mul_sum]
+      _ = 16 * n := by rw [hsum]
+
+/-! ### O6 : Pour k ≥ 2, les racines de A₂^k ne forment pas un 4-design sphérique -/
+
+def a2Root : Fin 6 → Fin 3 → ℤ
+  | 0 => ![1, -1, 0]
+  | 1 => ![-1, 1, 0]
+  | 2 => ![1, 0, -1]
+  | 3 => ![-1, 0, 1]
+  | 4 => ![0, 1, -1]
+  | 5 => ![0, -1, 1]
+
+def dot3 (u v : Fin 3 → ℤ) : ℤ := ∑ t : Fin 3, u t * v t
+
+def normSqA2k (k : ℕ) (x : Fin k → Fin 3 → ℤ) : ℤ :=
+  ∑ j : Fin k, dot3 (x j) (x j)
+
+def sumFourthA2k (k : ℕ) (x : Fin k → Fin 3 → ℤ) : ℤ :=
+  ∑ j : Fin k, ∑ r : Fin 6, (dot3 (x j) (a2Root r)) ^ 4
+
+/-- O6 : Pour tout k ≥ 2, la somme quartique ∑_{α ∈ Φ(A₂^k)} (x·α)⁴ n'est pas proportionnelle à |x|⁴
+    (rapport 576 ≠ 288 entre un vecteur supporté sur 1 plan vs 2 plans). -/
+theorem O6_a2k_not_four_design {k : ℕ} (hk : 2 ≤ k) :
+    ¬ (∃ C_num C_den : ℤ, C_den ≠ 0 ∧
+        ∀ x : Fin k → Fin 3 → ℤ,
+          (∀ j, x j 0 + x j 1 + x j 2 = 0) →
+          C_den * sumFourthA2k k x = C_num * (normSqA2k k x) ^ 2) := by
+  rintro ⟨Cn, Cd, hCd, hdesign⟩
+  let i0 : Fin k := ⟨0, by omega⟩
+  let i1 : Fin k := ⟨1, by omega⟩
+  have hne : i0 ≠ i1 := by simp [i0, i1, Fin.ext_iff]
+  let w : Fin 3 → ℤ := ![1, -1, 0]
+  let u : Fin k → Fin 3 → ℤ := fun j => if j = i0 then w else 0
+  let v : Fin k → Fin 3 → ℤ := fun j => if j = i0 ∨ j = i1 then w else 0
+  have hwu : ∀ j, u j 0 + u j 1 + u j 2 = 0 := by
+    intro j; by_cases hj : j = i0 <;> simp [u, w, hj]
+  have hwv : ∀ j, v j 0 + v j 1 + v j 2 = 0 := by
+    intro j; by_cases hj : j = i0 ∨ j = i1 <;> simp [v, w, hj]
+  have hdw : dot3 w w = 2 := by decide
+  have hfw : ∑ r : Fin 6, (dot3 w (a2Root r)) ^ 4 = 36 := by decide
+  have hnu : normSqA2k k u = 2 := by
+    unfold normSqA2k
+    rw [Finset.sum_eq_single i0]
+    · simp [u, hdw]
+    · intro j _ hj; simp [u, hj, dot3]
+    · intro h; exact absurd (Finset.mem_univ i0) h
+  have hfu : sumFourthA2k k u = 36 := by
+    unfold sumFourthA2k
+    rw [Finset.sum_eq_single i0]
+    · simp [u, hfw]
+    · intro j _ hj; simp [u, hj, dot3]
+    · intro h; exact absurd (Finset.mem_univ i0) h
+  have hnv : normSqA2k k v = 4 := by
+    unfold normSqA2k
+    have hpair : ∑ j : Fin k, dot3 (v j) (v j) =
+        ∑ j ∈ ({i0, i1} : Finset (Fin k)), dot3 (v j) (v j) := by
+      refine (Finset.sum_subset (Finset.subset_univ _) ?_).symm
+      intro j _ hj
+      have hnot : ¬ (j = i0 ∨ j = i1) := by simpa [Finset.mem_insert, Finset.mem_singleton] using hj
+      simp [v, hnot, dot3]
+    rw [hpair, Finset.sum_pair hne]
+    simp [v, hdw]
+  have hfv : sumFourthA2k k v = 72 := by
+    unfold sumFourthA2k
+    have hpair : ∑ j : Fin k, ∑ r : Fin 6, (dot3 (v j) (a2Root r)) ^ 4 =
+        ∑ j ∈ ({i0, i1} : Finset (Fin k)), ∑ r : Fin 6, (dot3 (v j) (a2Root r)) ^ 4 := by
+      refine (Finset.sum_subset (Finset.subset_univ _) ?_).symm
+      intro j _ hj
+      have hnot : ¬ (j = i0 ∨ j = i1) := by simpa [Finset.mem_insert, Finset.mem_singleton] using hj
+      simp [v, hnot, dot3]
+    rw [hpair, Finset.sum_pair hne]
+    simp [v, hfw]
+  have hu := hdesign u hwu
+  have hv := hdesign v hwv
+  rw [hnu, hfu] at hu
+  rw [hnv, hfv] at hv
+  -- De Cd * 36 = Cn * 4 et Cd * 72 = Cn * 16, on tire 72 * Cd = 0, contradiction avec Cd ≠ 0.
+  have h72 : 72 * Cd = 0 := by linarith
+  exact hCd (by omega)
+
+end DualScale.Elenchus.Autoresearch.O5_O6

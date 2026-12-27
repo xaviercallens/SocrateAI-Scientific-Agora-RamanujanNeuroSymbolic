@@ -1,0 +1,39 @@
+# first run, at nice 10: stopped by hand during the fifth module, the machine being loaded by a job of another session
+lake build SymmetricInvolution rc=0 seconds=55 run=1
+lake build CatalanInvolution rc=0 seconds=44 run=1
+lake build OddDetermination rc=0 seconds=83 run=1
+lake build OddDeterminationChecks rc=0 seconds=142 run=1
+# second run, at normal priority: lake build called again for the six modules; a module built by the first run is up to date
+lake build SymmetricInvolution rc=0 seconds=17 run=2
+lake build CatalanInvolution rc=0 seconds=7 run=2
+lake build OddDetermination rc=0 seconds=7 run=2
+lake build OddDeterminationChecks rc=0 seconds=8 run=2
+lake build OddDescent rc=0 seconds=817 run=2
+lake build A2Design rc=0 seconds=98 run=2
+build log: 1805 lines (both runs), none mentions sorry
+lake lean Round5Audit rc=0 seconds=20 stdout_lines=76 stderr_lines=0
+check_axioms ROUND5_AXIOMS.txt rc=0: PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom
+lake lean Round8Audit rc=0 seconds=266 stdout_lines=301 stderr_lines=268
+check_axioms ROUND8_AXIOMS.txt rc=0: PASS: 175 entries, identical to the ledger; 175 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom
+lake lean OpenItemsAudit rc=0 seconds=252 stdout_lines=329 stderr_lines=537
+leanchecker SymmetricInvolution rc=0 seconds=49
+leanchecker CatalanInvolution rc=0 seconds=24
+leanchecker OddDetermination rc=0 seconds=22
+leanchecker OddDeterminationChecks rc=0 seconds=19
+leanchecker OddDescent rc=0 seconds=155
+leanchecker A2Design rc=0 seconds=47
+leanchecker H61 rc=0 seconds=22
+leanchecker H65 rc=0 seconds=77
+leanchecker H76 rc=0 seconds=32
+leanchecker H61Full rc=0 seconds=21
+leanchecker H61Coefficients rc=0 seconds=23
+leanchecker ThreeTierChecks rc=0 seconds=209
+leanchecker ThreeTierChecks2 rc=0 seconds=263
+leanchecker IntuitionChecks rc=0 seconds=228
+leanchecker H88Checks rc=0 seconds=249
+leanchecker Principles rc=0 seconds=288
+check_axioms OPEN_ITEMS_AXIOMS.txt rc=0: PASS: 145 entries, identical to the ledger; 145 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom
+control sorry_axiom rc=1 expected=1: FAIL: 2 problem(s) DualScale.Elenchus.Autoresearch.SymmetricInvolution.substHom_apply: non-standard axiom(s) sorryAx
+control missing_entry rc=1 expected=1: FAIL: 1 problem(s) DualScale.Elenchus.Autoresearch.A2Design.not_four_design_int: in the ledger, not printed by the audit
+control extra_line rc=1 expected=1: FAIL: 1 problem(s) out_extra.txt: 1 line(s) that are neither an entry, nor empty, nor a status line (line 330)
+control swapped_order rc=1 expected=1: FAIL: 1 problem(s) same entries, different order

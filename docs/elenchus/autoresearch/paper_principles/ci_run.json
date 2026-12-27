@@ -1,13 +1,13 @@
 {
- "run": 52072864427,
+ "run": 52110608183,
  "workflow": "lean-autoresearch",
- "commit": "bd053c993dc189e8873a38de8e4dd444e2356f36",
+ "commit": "9d0f9f1df5e093190a8735368188975eb91f56ff",
  "event": "pull_request",
  "conclusion": "success",
- "started": "2026-12-27T07:06:35Z",
- "ended": "2026-12-27T07:13:59Z",
+ "started": "2026-12-27T12:45:59Z",
+ "ended": "2026-12-27T12:53:53Z",
  "job": "Autoresearch Lean files (build, axiom ledgers, kernel replay)",
- "duration": "7 min 17 s",
+ "duration": "7 min 44 s",
  "steps": [
   [
    "Set up job",
@@ -34,7 +34,7 @@
    "success"
   ],
   [
-   "Build the ten modules",
+   "Build the eighteen modules",
    "success"
   ],
   [
@@ -42,11 +42,11 @@
    "success"
   ],
   [
-   "Axioms of the theorems, against ROUND5_AXIOMS.txt and ROUND8_AXIOMS.txt",
+   "Axioms of the theorems, against the four ledgers",
    "success"
   ],
   [
-   "Kernel replay of the ten modules (leanchecker, imports not replayed)",
+   "Kernel replay of the eighteen modules (leanchecker, imports not replayed)",
    "success"
   ],
   [
@@ -58,10 +58,12 @@
    "success"
   ]
  ],
- "build_lines": 10,
+ "build_lines": 18,
  "pass_lines": [
   "PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
-  "PASS: 175 entries, identical to the ledger; 175 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom"
+  "PASS: 175 entries, identical to the ledger; 175 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+  "PASS: 145 entries, identical to the ledger; 145 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+  "PASS: 51 entries, identical to the ledger; 51 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom"
  ],
  "source": "gh run view --json and gh run view --log, read by record_ci_run.py"
 }

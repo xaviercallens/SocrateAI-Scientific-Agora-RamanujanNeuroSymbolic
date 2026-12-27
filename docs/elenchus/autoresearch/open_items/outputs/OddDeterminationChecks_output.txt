@@ -1,0 +1,58 @@
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.two_mul_eq_zero_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.map_eq_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_truncate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.map_mem_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_mem_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_coeff_pure_power' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.O2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.mod_four_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.mod_four_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.one_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.two_torsion_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.coeff_two_mod_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_zero_not_mem_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.E_two_not_mem_span_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.truncation_not_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.affine_of_odd_coeffs_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.OddDeterminationChecks.rogersRamanujan_even_coeffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

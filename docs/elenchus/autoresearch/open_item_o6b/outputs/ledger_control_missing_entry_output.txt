@@ -1,0 +1,2 @@
+FAIL: 1 problem(s)
+  DualScale.Elenchus.Autoresearch.SphericalDesign.prodForm_nil: in the ledger, not printed by the audit

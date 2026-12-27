@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write, or check, the Lean file that prints the axioms of every theorem and lemma of the two Lean files added for
 version 1 of the research journal `docs/elenchus/autoresearch/paper_principles/`: GenocchiCoefficient.lean (open
-item O3) and PrinciplesOpenItems.lean (the index of the open items O2, O3, O5, O6, O10). A copy of
+item O3) and PrinciplesOpenItems.lean (the index of the open items O2, O3, O5, O6, O6b, O10). A copy of
 `open_items_audit.py` with another list and another target, so that the ledger of the six files of O2, O5, O6, O10
 (`OPEN_ITEMS_AXIOMS.txt`, 145 entries) and the record of its run stay as they are.
 
@@ -34,7 +34,7 @@ def text() -> str:
     lines = [
         "/-",
         "Axioms of every theorem and lemma of the two Lean files added for version 1 of the research journal",
-        "(open item O3, and the index of the open items O2, O3, O5, O6, O10):",
+        "(open item O3, and the index of the open items O2, O3, O5, O6, O6b, O10):",
         f"{', '.join(n + '.lean' for n in FILES)}.",
         f"{total} names. Written by `dualscale/ci/journal_v1_audit.py`; do not edit by hand.",
         "",

@@ -1,0 +1,61 @@
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/journal-v11-o6b/docs/elenchus/autoresearch:
+total 408
+drwxrwxr-x 13 xavkal xavkal  4096 Dec 27 16:57 .
+drwxrwxr-x  6 xavkal xavkal  4096 Dec 27 16:57 ..
+-rw-rw-r--  1 xavkal xavkal  8217 Dec 27 16:57 CORRECTIONS.md
+-rw-rw-r--  1 xavkal xavkal 72772 Dec 27 16:57 DISCOVERIES.md
+-rw-rw-r--  1 xavkal xavkal  4991 Dec 27 16:57 JEPA_RETEST.md
+-rw-rw-r--  1 xavkal xavkal 15091 Dec 27 16:57 LITERATURE_REVIEW.md
+-rw-rw-r--  1 xavkal xavkal 22888 Dec 27 16:57 REGISTER.md
+-rw-rw-r--  1 xavkal xavkal 12922 Dec 27 16:57 REPORT.md
+-rw-rw-r--  1 xavkal xavkal 19306 Dec 27 16:57 SELECTION_FINAL.md
+-rw-rw-r--  1 xavkal xavkal  7188 Dec 27 16:57 SELECTION_ROUND1.md
+-rw-rw-r--  1 xavkal xavkal  9583 Dec 27 16:57 SELECTION_ROUND3.md
+drwxrwxr-x  2 xavkal xavkal  4096 Dec 27 16:57 deep
+drwxrwxr-x  4 xavkal xavkal  4096 Dec 27 16:57 experiments
+drwxrwxr-x  2 xavkal xavkal  4096 Dec 27 16:57 hypotheses
+-rw-rw-r--  1 xavkal xavkal 13518 Dec 27 16:57 jepa_retest.json
+-rw-rw-r--  1 xavkal xavkal 35761 Dec 27 16:57 literature_modular.md
+-rw-rw-r--  1 xavkal xavkal 20960 Dec 27 16:57 literature_other.md
+-rw-rw-r--  1 xavkal xavkal 17654 Dec 27 16:57 literature_qseries.md
+-rw-rw-r--  1 xavkal xavkal  1937 Dec 27 16:57 log_round1_0.tsv
+-rw-rw-r--  1 xavkal xavkal  1881 Dec 27 16:57 log_round1_1.tsv
+-rw-rw-r--  1 xavkal xavkal  1837 Dec 27 16:57 log_round1_2.tsv
+-rw-rw-r--  1 xavkal xavkal  1224 Dec 27 16:57 log_round3_A.tsv
+-rw-rw-r--  1 xavkal xavkal  1139 Dec 27 16:57 log_round3_B.tsv
+-rw-rw-r--  1 xavkal xavkal   859 Dec 27 16:57 log_round3_C.tsv
+-rw-rw-r--  1 xavkal xavkal  2959 Dec 27 16:57 log_round3_D.tsv
+-rw-rw-r--  1 xavkal xavkal  4150 Dec 27 16:57 log_round4.tsv
+-rw-rw-r--  1 xavkal xavkal  2454 Dec 27 16:57 log_round5.tsv
+-rw-rw-r--  1 xavkal xavkal  1436 Dec 27 16:57 log_round6.tsv
+-rw-rw-r--  1 xavkal xavkal  1992 Dec 27 16:57 log_round7.tsv
+-rw-rw-r--  1 xavkal xavkal   704 Dec 27 16:57 log_round8.tsv
+-rw-rw-r--  1 xavkal xavkal  3587 Dec 27 16:57 log_round9.tsv
+drwxrwxr-x  4 xavkal xavkal  4096 Dec 27 16:57 open_items
+drwxrwxr-x  3 xavkal xavkal  4096 Dec 27 17:06 paper_principles
+drwxrwxr-x  2 xavkal xavkal  4096 Dec 27 16:57 paper_round5
+drwxrwxr-x  2 xavkal xavkal  4096 Dec 27 16:57 paper_round8
+-rw-rw-r--  1 xavkal xavkal 12108 Dec 27 16:57 program.md
+drwxrwxr-x  3 xavkal xavkal  4096 Dec 27 16:57 programme
+drwxrwxr-x  2 xavkal xavkal  4096 Dec 27 16:57 register
+drwxrwxr-x  2 xavkal xavkal  4096 Dec 27 16:57 results
+-rw-rw-r--  1 xavkal xavkal  2871 Dec 27 16:57 round9_frozen_sha256.tsv
+drwxrwxr-x  4 xavkal xavkal  4096 Dec 27 16:57 verification
+
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/journal-v11-o6b/docs/elenchus/autoresearch/programme:
+total 124
+drwxrwxr-x  3 xavkal xavkal  4096 Dec 27 16:57 .
+drwxrwxr-x 13 xavkal xavkal  4096 Dec 27 16:57 ..
+-rw-rw-r--  1 xavkal xavkal 43774 Dec 27 16:57 PRINCIPLES.md
+-rw-rw-r--  1 xavkal xavkal 18284 Dec 27 16:57 PROGRAMME.md
+-rw-rw-r--  1 xavkal xavkal  3531 Dec 27 16:57 catalan_involution.py
+-rw-rw-r--  1 xavkal xavkal   512 Dec 27 16:57 catalan_involution_output.txt
+-rw-rw-r--  1 xavkal xavkal  1818 Dec 27 16:57 explore_mordell.py
+-rw-rw-r--  1 xavkal xavkal   823 Dec 27 16:57 explore_mordell2.py
+-rw-rw-r--  1 xavkal xavkal   782 Dec 27 16:57 explore_mordell3.py
+-rw-rw-r--  1 xavkal xavkal   885 Dec 27 16:57 explore_mordell4.py
+-rw-rw-r--  1 xavkal xavkal  1726 Dec 27 16:57 explore_mordell5.py
+-rw-rw-r--  1 xavkal xavkal  1031 Dec 27 16:57 explore_mordell5_output.txt
+-rw-rw-r--  1 xavkal xavkal  6561 Dec 27 16:57 involution_tower.py
+-rw-rw-r--  1 xavkal xavkal  4404 Dec 27 16:57 involution_tower_output.txt
+drwxrwxr-x  2 xavkal xavkal  4096 Dec 27 16:57 o1_mordell

@@ -1,0 +1,10 @@
+total 72
+drwxrwxr-x  4 xavkal xavkal  4096 Dec 27 16:57 .
+drwxrwxr-x 13 xavkal xavkal  4096 Dec 27 16:57 ..
+-rw-rw-r--  1 xavkal xavkal  9548 Dec 27 16:57 README.md
+-rw-rw-r--  1 xavkal xavkal  9498 Dec 27 16:57 RESULTS.md
+-rw-rw-r--  1 xavkal xavkal  2020 Dec 27 16:57 brute_descent.py
+-rw-rw-r--  1 xavkal xavkal 14813 Dec 27 16:57 make_report.py
+-rw-rw-r--  1 xavkal xavkal  8861 Dec 27 16:57 mutants.py
+drwxrwxr-x  2 xavkal xavkal  4096 Dec 27 16:57 outputs
+drwxrwxr-x  2 xavkal xavkal  4096 Dec 27 16:57 pasted

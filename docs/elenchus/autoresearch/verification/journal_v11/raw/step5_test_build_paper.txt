@@ -1,0 +1,28 @@
+ok    F1: n ≠ 137 → True is not a negation
+ok    F1: ∀ m, m ≠ 137 → m = m is not a negation
+ok    F1: ¬ p ∧ q is not a negation
+ok    F1: (a ≠ b) ↔ c is not a negation
+ok    F1: ¬ ¬ p → False is a negation
+ok    F1: ¬ ∀ n, P n → Q n is a negation
+ok    F1: the 12 mutants and controls of the text are negations
+ok    F1: seventy_nine_exactly and reduction are not
+ok    F2: a ledger whose primed entry carries sorryAx is not read as clean
+ok    F2: a line that is not an entry is refused
+ok    F2: the six real ledgers are read ([68, 175, 145, 54, 105, 169])
+ok    F3: declarations inside comments are not found
+ok    F3: a declaration after a nested comment is found
+ok    F3: line numbers are kept
+ok    E1 scan: a string literal is dropped, the code after it is kept
+ok    F4: a commented-out proof is refused
+ok    F4: a proof that follows no statement is refused
+ok    F4: the real main.tex passes
+ok    R9: the two files together pass
+ok    R9: a commented-out proof in round9.tex is refused
+ok    R9: the real result files pass
+ok    R9: a status that is not the one of the text is refused
+ok    R9: a control that did not fail is refused
+ok    R9: a violation in H104 is refused
+ok    R9: a Rouche count of 2 is refused
+ok    R9: an enclosure of M(3.48) that reaches 4 is refused
+ok    R9: an enclosure too wide for the decimals printed is refused
+27 of 27 controls pass

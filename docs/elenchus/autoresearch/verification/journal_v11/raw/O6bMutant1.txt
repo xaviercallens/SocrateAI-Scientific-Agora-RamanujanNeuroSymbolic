@@ -1,0 +1,8 @@
+/mnt/data/xdev-cache/agora-wt/agy-journal-v11-out/lean/O6bMutant1.lean:71:45: error: Application type mismatch: The argument
+  hk
+has type
+  1 ≤ k
+but is expected to have type
+  2 ≤ k
+in the application
+  A2SphericalDesign.unitRoots_three_not_four hk

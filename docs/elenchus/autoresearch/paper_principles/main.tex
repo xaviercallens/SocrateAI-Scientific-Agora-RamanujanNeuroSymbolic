@@ -73,7 +73,7 @@ involution with an ideal of anomalies; an inert prime that makes a descent work 
 reduced to one hypothesis and a finite check) and three rules of method. This research journal writes each
 principle as precise statements and records, for each, what is proved in Lean~4 (kernel-checked, standard axioms
 only), what is certified by exact or interval computation, what is read in the literature, what is wrong as
-written, and what is open. Version~0.1 ended on ten open statements; five of them (O2, O3, O5, O6 in the form of the fourth moment, O10) are now proved in Lean, O1 is narrowed to a relation without integral, and six remain open; the section on round~9 adds eight more (N1 to N8). Made precise, each principle is a classical fact,
+written, and what is open. Version~0.1 ended on ten open statements, O6 in two parts O6 and O6b; five of them (O2, O3, O5, O6 in the form of the fourth moment, O10) and the part of O6b on the roots of $A_2^k$ are now proved in Lean, O1 is narrowed to a relation without integral, and six remain open, O6b reduced to the statement on $E_8$; the section on round~9 adds eight more (N1 to N8). Made precise, each principle is a classical fact,
 an elementary lemma or a reading, and none is a new theory. What the programme adds is narrower: its instances are
 machine-checked, its failures are kept with what replaced them, its open parts are written as statements. Among the
 instances: for formal power series over any commutative ring, the law $D(u)\,D(-u/D(u)) = 1$ is equivalent to an
@@ -125,9 +125,10 @@ exploration (floating point without error bounds). \st{R}: no statement attached
 written; a corrected form is given. A written proof in this text that is not in Lean is said to be one, and it has
 been read by no human.
 
-\paragraph{The Lean quotations.} The ruled boxes copy statements verbatim from \nolinkurl{Principles.lean} (and,
-for the five open statements settled since version~0.1, from \nolinkurl{PrinciplesOpenItems.lean})
-(namespace \lean{DualScale.Elenchus.Autoresearch.Principles}), the index of this text: \NIndex{} statements, of
+\paragraph{The Lean quotations.} The ruled boxes copy statements verbatim from \nolinkurl{Principles.lean}
+(namespace \lean{DualScale.Elenchus.Autoresearch.Principles}) and, for the five open statements settled since
+version~0.1 and the part of O6b, from \nolinkurl{PrinciplesOpenItems.lean} (namespace
+\nolinkurl{DualScale.Elenchus.Autoresearch.PrinciplesOpenItems}). \nolinkurl{Principles.lean} is the index of this text: \NIndex{} statements, of
 which \NRestated{} restate theorems proved in other files (the kernel checks that the statement written in the
 index is the one proved there) and \NNew{} are new, \NNewMutants{} of them mutants proved false. In the boxes,
 \lean{K} and \lean{S} are commutative rings; \lean{𝔅} is a local notation for \lean{PowerSeries (PowerSeries S)}:
@@ -189,10 +190,15 @@ every scale (Proposition~\ref{prop:stacking}), and the real parts of the zeros o
 $\Z^6$ have an explicit supremum, between $3.46$ and $3.48$ (Proposition~\ref{prop:zsix}). The pull request of
 the round was merged the same day. Section~\ref{sec:round9} was added to this text afterwards.
 
-\paragraph{27 December 2026, later: this version.} Version~0.1 of this text ended on ten open statements. Seven
+\paragraph{27 December 2026, later: version 1.0.} Version~0.1 of this text ended on ten open statements. Seven
 Lean modules written afterwards settle five of them, O2, O3, O5, O6 and O10, in the form given in
 Section~\ref{sec:open}; their index is \nolinkurl{PrinciplesOpenItems.lean}. A reading of the law of Gordon and
 McIntosh narrows O1 (Section~\ref{sec:p1}).
+
+\paragraph{27 December 2026, evening: this version (1.1).} Two more modules, \nolinkurl{SphericalDesign.lean} and
+\nolinkurl{A2SphericalDesign.lean}, define a spherical design in Lean and settle the part of O6b on the roots of
+$A_2^k$ (Section~\ref{sec:p4}); the statement on $E_8$ stays open. The rest of the text is that of version~1.0,
+with the counts brought up to date.
 
 \section{Principle 1: descent to a minimal level}\label{sec:p1}
 
@@ -588,9 +594,21 @@ $\sum_i |x_i|^4$, $x_i$ the projections on the $k$ planes, and not of $|x|^4$), 
 contains $A_2^4$ with index~9, form a 7-design. This was checked in floating point in version~0.1 (O6). In Lean now,
 over every commutative ring in which $72 \ne 0$ (\nolinkurl{A2Design.lean}, \st{A}): on the span of the roots of
 $A_2^k$ the fourth moment $\sum_\alpha (x\cdot\alpha)^4$ equals $9\sum_j |x_j|^4$, and for $k \ge 2$ it is no constant
-multiple of $|x|^4$, which a spherical 4-design would need. The definition of a spherical design, the 3-design
-property and the statement on $E_8$ are not in Lean.
+multiple of $|x|^4$, which a spherical 4-design would need.
 \leaninput{o6}
+
+Since version~1.1 the definition is in Lean too (\nolinkurl{SphericalDesign.lean}): a finite non-empty set of unit
+vectors of a Euclidean space is a spherical $t$-design when every polynomial function of degree at most $t$ has on
+it the average it has on the unit sphere, for the surface measure of Mathlib. The definition goes back to
+\cite{DelsarteGoethalsSeidel1977}; the one read here, Definition~1.1 of \cite{Nossek2013}, allows any radius and
+says nothing on the empty set, while the Lean one asks for unit vectors and a non-empty set. For a set equal to its
+opposite, the criteria at strengths 3 and 5 are two cases of the theorem of \cite{Venkov2001} as \cite{Nossek2013}
+quotes it (with the constants of its Lemma~3.1); they are proved in the file. Of these three texts only
+\cite{Nossek2013} was opened. With it (\nolinkurl{A2SphericalDesign.lean}, \st{A}): for $k \ge 2$ the $6k$ roots of $A_2^k$, divided by
+their norm, form a spherical 3-design and not a 4-design on the sphere of the space of dimension $2k$ that they
+span; for every $k$ and $t$ they form a $t$-design exactly when $k = 1$ and $t \le 5$ (the regular hexagon) or
+$k \ge 2$ and $t \le 3$. The statement on $E_8$ is not in Lean.
+\leaninput{o6b}
 
 \section{Principle 5: an analytic part reduced to one hypothesis and a finite check}\label{sec:p5}
 
@@ -696,8 +714,8 @@ files, the workflow \lean{lean-autoresearch} (1)~checks that \NLedgers{} audit f
 the \NModulesCI{} modules one by one; (3)~searches the build log for \lean{sorry}; (4)~prints the axioms of the
 \NLedgerCI{} theorems and lemmas and compares the output, line by line, with the ledgers
 \nolinkurl{ROUND5_AXIOMS.txt} (\NLedgerFive{} names), \nolinkurl{ROUND8_AXIOMS.txt} (\NLedgerEight{} names),
-\nolinkurl{OPEN_ITEMS_AXIOMS.txt} (\NLedgerOpen{} names) and \nolinkurl{JOURNAL_V1_AXIOMS.txt} (\NLedgerJournal{}
-names),
+\nolinkurl{OPEN_ITEMS_AXIOMS.txt} (\NLedgerOpen{} names), \nolinkurl{JOURNAL_V1_AXIOMS.txt} (\NLedgerJournal{}
+names) and \nolinkurl{SPHERICAL_DESIGN_AXIOMS.txt} (\NLedgerSphere{} names),
 through a script that accepts no axiom other than \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound};
 (5)~replays the modules in the kernel with \lean{leanchecker}, without \lean{--fresh}, so Mathlib itself is not
 replayed. Section~\ref{sec:verif} records a run on a hosted runner.
@@ -744,7 +762,7 @@ Table~\ref{tab:certified} and for the exact programs; \st{X} for the exploration
 \section{Open statements}\label{sec:open}
 
 Version~0.1 of this text ended on ten open statements, O1 to O10. Table~\ref{tab:settled} lists the five that are
-now proved in Lean, in the form proved, with their index in \nolinkurl{PrinciplesOpenItems.lean};
+now proved in Lean, and the part of O6b that is, in the form proved, with their index in \nolinkurl{PrinciplesOpenItems.lean};
 Table~\ref{tab:open} lists what is open now. The new modules were built by the producer on one machine;
 Section~\ref{sec:verif} says what else checked them. No human has read them.
 
@@ -765,6 +783,11 @@ O5 & The descent of Proposition~\ref{prop:descent} for every odd $c$. & \nolinku
 O6 & On the span of the roots of $A_2^k$, $\sum_\alpha (x\cdot\alpha)^4 = 9\sum_j |x_j|^4$, and for $k \ge 2$ it is no
 constant multiple of $|x|^4$ (over a ring in which $72 \ne 0$). & \nolinkurl{A2Design.lean};
 \lean{principle4\_O6\_moment\_four}, \lean{principle4\_O6} \\ \addlinespace[1mm]
+O6b & (Part, version~1.1.) A spherical design is defined in Lean. For $k \ge 2$ the roots of $A_2^k$, divided by their
+norm, form a spherical 3-design and not a 4-design; they form a 4-design exactly when $k = 1$; for every $k$ and $t$,
+a $t$-design exactly when $k = 1$ and $t \le 5$, or $k \ge 2$ and $t \le 3$. & \nolinkurl{SphericalDesign.lean},
+\nolinkurl{A2SphericalDesign.lean}; \lean{principle4\_O6b}, \lean{principle4\_O6b\_four\_iff},
+\lean{principle4\_O6b\_classification} \\ \addlinespace[1mm]
 O10 & The law of Proposition~\ref{prop:catalan} and the closed formula of its coefficients (numerals in Lean up
 to $d_{12}$), and the killing of the text's mutant of $d_6$. &
 \nolinkurl{CatalanInvolution.lean}; \lean{principle3\_O10}, \lean{principle3\_O10\_d6\_mutant} \\
@@ -783,8 +806,9 @@ with that of the law of Gordon and McIntosh, through \cite{McIntosh2012HK}. & a 
 \cite{GordonMcIntosh2003} and \cite{Watson1937} \\ \addlinespace[1mm]
 O4 & An explicit $M_7$ in Theorem~\ref{thm:reduction}: every $M > M_7$ with $M \not\equiv 0, 8 \pmod{16}$ is a sum
 of $7$ squares of Loeschian numbers. & analytic number theory \\ \addlinespace[1mm]
-O6b & A spherical design in Lean: the definition, the 3-design property of the roots of $A_2^k$, and ``not a
-4-design'' as one statement; the statement on $E_8$. & Lean; Mathlib has no spherical designs \\ \addlinespace[1mm]
+O6b & (Revised.) The 240 roots of $E_8$, divided by their norm, form a spherical 7-design, in Lean, with the
+definition of \nolinkurl{SphericalDesign.lean}. & Lean; needs the roots of $E_8$ and a criterion for strength 7 \\
+\addlinespace[1mm]
 O7 & Uniqueness of the real zero in $(9, 12)$ for $h \ge 4$ (H81) and its absence for $h \le 3$ (H78), in Lean. &
 Lean, needs $\zeta$ and $L(\Delta, s)$ on the real line, with bounds \\ \addlinespace[1mm]
 O8 & The mass formula for the Niemeier lattices and the bound \lean{AtMost} 24, in Lean. & out of reach today \\
@@ -798,11 +822,12 @@ O9 & Jacobi's six-square formula; Poisson summation for the hexagonal lattice, i
 
 \paragraph{Machines.} The ten modules of version~0.1 were built on the author's workstation on 27 December 2026
 with the steps of the workflow (build, search for \lean{sorry}, the two ledgers then in use, \lean{leanchecker}),
-every step with exit code~0, before the commit that extended the workflow. Of the eight modules added since, the six
-of O2, O5, O6 and O10 were built there with \lean{lake}, compared with their ledger and replayed by
-\lean{leanchecker} (without \lean{--fresh}); \nolinkurl{GenocchiCoefficient.lean} and
-\nolinkurl{PrinciplesOpenItems.lean} were compiled there file by file against the built package and compared with
-their ledger, without \lean{leanchecker}. \CISentence
+every step with exit code~0, before the commit that extended the workflow. Of the ten modules added since, the six
+of O2, O5, O6 and O10 and the two of O6b were built there with \lean{lake}, by the session that wrote them,
+compared with their ledger and replayed by \lean{leanchecker} (without \lean{--fresh});
+\nolinkurl{GenocchiCoefficient.lean} and \nolinkurl{PrinciplesOpenItems.lean} were compiled there file by file
+against the built package and compared with their ledger, without \lean{leanchecker}. For version~1.1 the producer of
+this text compiled the two modules of O6b again, file by file, and compared their axioms with their ledger. \CISentence
 
 \paragraph{A second model family.} \VSentence
 

@@ -1,0 +1,1 @@
+ok: SphericalDesignAudit.lean lists 105 names, those of the sources

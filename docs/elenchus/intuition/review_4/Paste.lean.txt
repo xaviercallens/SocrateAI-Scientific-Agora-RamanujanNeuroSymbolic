@@ -1,0 +1,556 @@
+import Mathlib
+
+/- The Lean code of the pasted specification (second version, 26 December 2026), in one file and in the order of
+the text. Nothing is changed inside the seven parts; the import lines of each part are replaced by the single
+`import Mathlib` above. Not written by this repository; kept as the object of REVIEW_4.md. -/
+
+-- ===== Tier1/LevelTwoTrace.lean (lines 77 to 179 of the pasted text) =====
+namespace ThreeTierMath.Tier1
+
+section LevelTwoTrace
+
+variable {K : Type*} [CommRing K]
+
+/-- Formes d'Eisenstein holomorphes de poids 2 en niveau 2 (multipliées par 2
+pour travailler dans tout anneau commutatif sans division par 2). -/
+def fInf (z2 x : K) : K := -(z2 * (2 - x))
+def fZero (z2 x : K) : K := z2 * (1 - 2 * x)
+def fOne (z2 x : K) : K := z2 * (1 + x)
+
+/-- Formes modulaires de niveau 1 : Q = E₄ et 2R = 2·E₆ sur le paramétrage thêta (z², x). -/
+def Q_poly (z2 x : K) : K := z2 ^ 2 * (1 - x + x ^ 2)
+def twoR_poly (z2 x : K) : K := z2 ^ 3 * (1 + x) * (1 - 2 * x) * (2 - x)
+
+/-- Les trois conjugués holomorphes de poids 4 sous S₃ = SL₂(ℤ)/Γ(2) :
+X_i = (2R) / (2 f_i) = -∏_{j ≠ i} f_j. -/
+def XInf (z2 x : K) : K := -(fZero z2 x * fOne z2 x)
+def XZero (z2 x : K) : K := -(fInf z2 x * fOne z2 x)
+def XOne (z2 x : K) : K := -(fInf z2 x * fZero z2 x)
+
+/-- Sommes de puissances G_k = X_∞^k + X_0^k + X_1^k (trace galoisienne du niveau 2 au niveau 1). -/
+def G (z2 x : K) (k : ℕ) : K :=
+(XInf z2 x) ^ k + (XZero z2 x) ^ k + (XOne z2 x) ^ k
+
+/-- Trace nulle en poids 2 (traduction algébrique de dim M₂(SL₂(ℤ)) = 0). -/
+theorem trace_weight_two_zero (z2 x : K) :
+fInf z2 x + fZero z2 x + fOne z2 x = 0 := by
+unfold fInf fZero fOne
+ring
+
+/-- Norme en poids 6 : le produit des trois conjugués vaut -2R. -/
+theorem prod_conj_eq_neg_twoR (z2 x : K) :
+fInf z2 x * fZero z2 x * fOne z2 x = -(twoR_poly z2 x) := by
+unfold fInf fZero fOne twoR_poly
+ring
+
+/-- Relations de Viète : e₁(X) = 3Q, e₂(X) = 0, e₃(X) = -(2R)² = -4R². -/
+theorem vieta_e1 (z2 x : K) :
+XInf z2 x + XZero z2 x + XOne z2 x = 3 * Q_poly z2 x := by
+unfold XInf XZero XOne fInf fZero fOne Q_poly
+ring
+
+theorem vieta_e2 (z2 x : K) :
+XInf z2 x * XZero z2 x + XZero z2 x * XOne z2 x + XOne z2 x * XInf z2 x = 0 := by
+unfold XInf XZero XOne fInf fZero fOne
+ring
+
+theorem vieta_e3 (z2 x : K) :
+XInf z2 x * XZero z2 x * XOne z2 x = -((twoR_poly z2 x) ^ 2) := by
+unfold XInf XZero XOne fInf fZero fOne twoR_poly
+ring
+
+/-- Polynôme caractéristique commun aux trois conjugués : X³ - 3Q·X² + (2R)² = 0. -/
+lemma charpoly_XInf (z2 x : K) :
+(XInf z2 x) ^ 3 = 3 * Q_poly z2 x * (XInf z2 x) ^ 2 - (twoR_poly z2 x) ^ 2 := by
+unfold XInf fInf fZero fOne Q_poly twoR_poly
+ring
+
+lemma charpoly_XZero (z2 x : K) :
+(XZero z2 x) ^ 3 = 3 * Q_poly z2 x * (XZero z2 x) ^ 2 - (twoR_poly z2 x) ^ 2 := by
+unfold XZero fInf fZero fOne Q_poly twoR_poly
+ring
+
+lemma charpoly_XOne (z2 x : K) :
+(XOne z2 x) ^ 3 = 3 * Q_poly z2 x * (XOne z2 x) ^ 2 - (twoR_poly z2 x) ^ 2 := by
+unfold XOne fInf fZero fOne Q_poly twoR_poly
+ring
+
+/-- Conditions initiales et récurrence complète de H62 pour tout k ∈ ℕ. -/
+theorem h62_G_zero (z2 x : K) : G z2 x 0 = 3 := by
+unfold G
+ring
+
+theorem h62_G_one (z2 x : K) : G z2 x 1 = 3 * Q_poly z2 x := by
+simpa [G] using vieta_e1 z2 x
+
+theorem h62_G_two (z2 x : K) : G z2 x 2 = 9 * (Q_poly z2 x) ^ 2 := by
+unfold G XInf XZero XOne fInf fZero fOne Q_poly
+ring
+
+theorem h62_trace_recurrence (z2 x : K) (k : ℕ) :
+G z2 x (k + 3) =
+3 * Q_poly z2 x * G z2 x (k + 2) - (twoR_poly z2 x) ^ 2 * G z2 x k := by
+unfold G
+have h1 := congrArg (· * (XInf z2 x) ^ k) (charpoly_XInf z2 x)
+have h2 := congrArg (· * (XZero z2 x) ^ k) (charpoly_XZero z2 x)
+have h3 := congrArg (· * (XOne z2 x) ^ k) (charpoly_XOne z2 x)
+calc
+XInf z2 x ^ (k + 3) + XZero z2 x ^ (k + 3) + XOne z2 x ^ (k + 3)
+= XInf z2 x ^ 3 * XInf z2 x ^ k + XZero z2 x ^ 3 * XZero z2 x ^ k
++ XOne z2 x ^ 3 * XOne z2 x ^ k := by ring
+_ = (3 * Q_poly z2 x * XInf z2 x ^ 2 - twoR_poly z2 x ^ 2) * XInf z2 x ^ k
++ (3 * Q_poly z2 x * XZero z2 x ^ 2 - twoR_poly z2 x ^ 2) * XZero z2 x ^ k
++ (3 * Q_poly z2 x * XOne z2 x ^ 2 - twoR_poly z2 x ^ 2) * XOne z2 x ^ k := by
+rw [h1, h2, h3]
+_ = 3 * Q_poly z2 x * (XInf z2 x ^ (k + 2) + XZero z2 x ^ (k + 2) + XOne z2 x ^ (k + 2))
+- twoR_poly z2 x ^ 2 * (XInf z2 x ^ k + XZero z2 x ^ k + XOne z2 x ^ k) := by ring
+
+end LevelTwoTrace
+
+end ThreeTierMath.Tier1
+
+-- ===== Tier1/CubicThetaModular.lean (lines 190 to 230 of the pasted text) =====
+namespace ThreeTierMath.Tier1
+
+/-- Action modulaire S : τ ↦ -1/τ sur les caractères cubiques (a, c) du tore A₂. -/
+noncomputable def S_a (a c : ℝ) : ℝ := (a + 2 * c) / Real.sqrt 3
+noncomputable def S_c (a c : ℝ) : ℝ := (a - c) / Real.sqrt 3
+
+theorem S_involution_a (a c : ℝ) : S_a (S_a a c) (S_c a c) = a := by
+  unfold S_a S_c
+  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have hne : Real.sqrt 3 ≠ 0 := by positivity
+  field_simp [hne]
+  nlinarith [h3]
+
+theorem S_involution_c (a c : ℝ) : S_c (S_a a c) (S_c a c) = c := by
+  unfold S_a S_c
+  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
+  have hne : Real.sqrt 3 ≠ 0 := by positivity
+  field_simp [hne]
+  nlinarith [h3]
+
+/-- Invariance exacte de la forme quadratique |a|² + 2|c|² (version corrigée de I08). -/
+theorem a2_partition_S_invariant (a c : ℝ) :
+    (S_a a c) ^ 2 + 2 * (S_c a c) ^ 2 = a ^ 2 + 2 * c ^ 2 := by
+  unfold S_a S_c
+  have h3 : (Real.sqrt 3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hne : Real.sqrt 3 ≠ 0 := by positivity
+  field_simp [hne]
+  nlinarith [h3]
+
+/-- Contrôle négatif Elenchus : le facteur erroné c/3 dans l'énoncé initial I08
+    brise l'invariance modulaire dès (a, c) = (1, 0). -/
+theorem i08_wrong_factor_refuted :
+    (S_a 1 0) ^ 2 + 2 * (S_c 1 0 / 3) ^ 2 ≠ (1 : ℝ) ^ 2 + 2 * (0 / 3) ^ 2 := by
+  unfold S_a S_c
+  have h3 : (Real.sqrt 3) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hne : Real.sqrt 3 ≠ 0 := by positivity
+  intro h
+  field_simp [hne] at h
+  nlinarith [h3]
+
+end ThreeTierMath.Tier1
+
+-- ===== Tier2/NiemeierSpectralBridge.lean (lines 238 to 317 of the pasted text) =====
+namespace ThreeTierMath.Tier2
+
+/-- Coefficient de L(Δ, s) dans la fonction zêta d'Epstein d'un réseau de Niemeier
+de nombre de Coxeter h : c(h) = 24·(691·h - 2730) / 691. -/
+def cuspCoeff (h : ℕ) : ℝ := (24 : ℝ) * (691 * (h : ℝ) - 2730) / 691
+
+/-- Ratio cible pour l'équation Z_{Λ_h}(s) = 0 : F(s) = (691·h - 2730) / 2730. -/
+def targetRatio (h : ℕ) : ℝ := (691 * (h : ℝ) - 2730) / 2730
+
+/-- Seuil critique exact h* = 2730/691 ≈ 3.9508 : c(h) > 0 ⟺ h ≥ 4. -/
+theorem cuspCoeff_pos_iff (h : ℕ) : 0 < cuspCoeff h ↔ 4 ≤ h := by
+unfold cuspCoeff
+constructor
+· intro hp
+have h1 : (2730 : ℝ) < 691 * (h : ℝ) := by linarith
+have h2 : (3 : ℝ) < (h : ℝ) := by linarith
+exact_mod_cast (by linarith : (3 : ℤ) < (h : ℤ))
+· intro hge
+have h1 : (4 : ℝ) ≤ (h : ℝ) := by exact_mod_cast hge
+linarith
+
+/-- Pour Leech (h = 0), A₁²⁴ (h = 2) et A₂¹² (h = 3), le coefficient parabolique est négatif. -/
+theorem cuspCoeff_neg_of_le_three {h : ℕ} (hh : h ≤ 3) : cuspCoeff h < 0 := by
+unfold cuspCoeff
+have h1 : (h : ℝ) ≤ 3 := by exact_mod_cast hh
+linarith
+
+/-- Interface analytique explicite (Tier L / certificats Arb) sur l'intervalle ouvert (9, 12). -/
+structure NiemeierAnalyticData where
+zeta : ℝ → ℝ
+L_delta : ℝ → ℝ
+zeta_pos : ∀ s, 9 < s → s < 12 → 0 < zeta s
+zeta_shift_neg : ∀ s, 9 < s → s < 12 → zeta (s - 11) < 0
+L_delta_pos : ∀ s, 9 < s → s < 12 → 0 < L_delta s
+/-- Monotonie stricte de F(s) = -ζ(s)·ζ(s - 11) / L(Δ, s) sur (9, 12). -/
+ratio_strictMono :
+StrictMonoOn (fun s => -(zeta s * zeta (s - 11)) / L_delta s) (Set.Ioo 9 12)
+
+/-- Fonction zêta d'Epstein d'un réseau de Niemeier de nombre de Coxeter h. -/
+def Z_niemeier (D : NiemeierAnalyticData) (h : ℕ) (s : ℝ) : ℝ :=
+(65520 / 691 : ℝ) * D.zeta s * D.zeta (s - 11) + cuspCoeff h * D.L_delta s
+
+/-- Caractérisation algébrique de Z_{Λ_h}(s) = 0 sur (9, 12). -/
+lemma Z_niemeier_eq_zero_iff (D : NiemeierAnalyticData) (h : ℕ) {s : ℝ}
+(hs1 : 9 < s) (hs2 : s < 12) :
+Z_niemeier D h s = 0 ↔
+-(D.zeta s * D.zeta (s - 11)) / D.L_delta s = targetRatio h := by
+have hL : D.L_delta s ≠ 0 := ne_of_gt (D.L_delta_pos s hs1 hs2)
+unfold Z_niemeier cuspCoeff targetRatio
+constructor
+· intro hz
+field_simp [hL]
+linarith
+· intro hr
+field_simp [hL] at hr
+linarith
+
+/-- Unicité stricte du zéro réel sur (9, 12) pour les 21 réseaux de Niemeier (h ≥ 4). -/
+theorem niemeier_real_zero_unique (D : NiemeierAnalyticData) (h : ℕ)
+{s₁ s₂ : ℝ} (hs₁ : s₁ ∈ Set.Ioo 9 12) (hs₂ : s₂ ∈ Set.Ioo 9 12)
+(hz₁ : Z_niemeier D h s₁ = 0) (hz₂ : Z_niemeier D h s₂ = 0) :
+s₁ = s₂ := by
+have h1 := (Z_niemeier_eq_zero_iff D h hs₁.1 hs₁.2).mp hz₁
+have h2 := (Z_niemeier_eq_zero_iff D h hs₂.1 hs₂.2).mp hz₂
+exact D.ratio_strictMono.injOn hs₁ hs₂ (h1.trans h2.symm)
+
+/-- Absence totale de zéro réel sur (9, 12) pour Leech (h = 0), A₁²⁴ (h = 2) et A₂¹² (h = 3). -/
+theorem niemeier_no_real_zero_le_three (D : NiemeierAnalyticData) {h : ℕ} (hh : h ≤ 3)
+{s : ℝ} (hs1 : 9 < s) (hs2 : s < 12) :
+Z_niemeier D h s < 0 := by
+unfold Z_niemeier
+have h1 : (65520 / 691 : ℝ) * D.zeta s * D.zeta (s - 11) < 0 := by
+have hz := D.zeta_pos s hs1 hs2
+have hzs := D.zeta_shift_neg s hs1 hs2
+nlinarith
+have h2 : cuspCoeff h * D.L_delta s < 0 :=
+mul_neg_of_neg_of_pos (cuspCoeff_neg_of_le_three hh) (D.L_delta_pos s hs1 hs2)
+linarith
+
+end ThreeTierMath.Tier2
+
+-- ===== Tier2/MassCompleteness.lean (lines 327 to 357 of the pasted text) =====
+namespace ThreeTierMath.Tier2
+
+open scoped BigOperators
+
+/-- Verrou de complétude de Minkowski–Siegel (H74) :
+    si un sous-ensemble `known` de classes d'isomorphie sature déjà la masse totale,
+    alors toute classe d'isomorphie appartient à `known` (décharge `AtMost 24`). -/
+theorem mass_saturation_implies_complete
+    {ι : Type*} [DecidableEq ι] (all known : Finset ι)
+    (hsub : known ⊆ all)
+    (autOrder : ι → ℚ)
+    (hpos : ∀ i ∈ all, 0 < autOrder i)
+    (h_mass_eq : ∑ i ∈ known, (1 / autOrder i) = ∑ i ∈ all, (1 / autOrder i)) :
+    all = known := by
+  by_contra hne
+  have hssub : known ⊂ all := ssubset_iff_subset_ne.mpr ⟨hsub, fun h => hne h.symm⟩
+  obtain ⟨x, hx_all, hx_not_known⟩ := Finset.exists_of_ssubset hssub
+  have hsplit :
+      ∑ i ∈ all, (1 / autOrder i) =
+        ∑ i ∈ known, (1 / autOrder i) + ∑ i ∈ all \ known, (1 / autOrder i) := by
+    rw [← Finset.sum_union Finset.disjoint_sdiff, Finset.union_sdiff_of_subset hsub]
+  have hsdiff_zero : ∑ i ∈ all \ known, (1 / autOrder i) = 0 := by linarith
+  have h_nonneg : ∀ i ∈ all \ known, (0 : ℚ) ≤ 1 / autOrder i := fun i hi =>
+    le_of_lt (one_div_pos.mpr (hpos i (Finset.mem_sdiff.mp hi).1))
+  have hx_mem : x ∈ all \ known := Finset.mem_sdiff.mpr ⟨hx_all, hx_not_known⟩
+  have hx_zero : 1 / autOrder x = 0 :=
+    (Finset.sum_eq_zero_iff_of_nonneg h_nonneg).mp hsdiff_zero x hx_mem
+  have hx_pos : (0 : ℚ) < 1 / autOrder x := one_div_pos.mpr (hpos x hx_all)
+  linarith
+
+end ThreeTierMath.Tier2
+
+-- ===== Tier3/H61Involution.lean (lines 362 to 466 of the pasted text) =====
+namespace ThreeTierMath.Tier3
+
+section FormalInvolutionCore
+
+/-- Modèle abstrait d'un germe de série formelle inversible D(u) à l'origine,
+    séparant la structure d'involution de la topologie adique. -/
+structure InvolutionGerm (R : Type*) [CommRing R] where
+  D : R → R
+  D_inv : R → R
+  D_mul_inv : ∀ u, D u * D_inv u = 1
+
+/-- Application spectrale associée h(u) = -u / D(u). -/
+def spectralMap {R : Type*} [CommRing R] (G : InvolutionGerm R) (u : R) : R :=
+  -u * G.D_inv u
+
+/-- Théorème H61 : si D(u)·D(-u/D(u)) = 1, alors h(h(u)) = u (involution exacte). -/
+theorem h61_functional_eq_implies_involution {R : Type*} [CommRing R]
+    (G : InvolutionGerm R)
+    (h_eq : ∀ u, G.D u * G.D (spectralMap G u) = 1) (u : R) :
+    spectralMap G (spectralMap G u) = u := by
+  unfold spectralMap
+  have h1 : G.D_inv u * G.D_inv (-u * G.D_inv u) = 1 := by
+    have hmul : (G.D u * G.D (-u * G.D_inv u)) *
+        (G.D_inv u * G.D_inv (-u * G.D_inv u)) = 1 := by
+      calc
+        (G.D u * G.D (-u * G.D_inv u)) * (G.D_inv u * G.D_inv (-u * G.D_inv u))
+          = (G.D u * G.D_inv u) * (G.D (-u * G.D_inv u) * G.D_inv (-u * G.D_inv u)) := by ring
+        _ = 1 * 1 := by rw [G.D_mul_inv, G.D_mul_inv]
+        _ = 1 := one_mul 1
+    rw [h_eq u, one_mul] at hmul
+    exact hmul
+  calc
+    -(-u * G.D_inv u) * G.D_inv (-u * G.D_inv u)
+      = u * (G.D_inv u * G.D_inv (-u * G.D_inv u)) := by ring
+    _ = u * 1 := by rw [h1]
+    _ = u := mul_one u
+
+/-- Réciproque : si h(h(u)) = u dans un anneau intègre pour u non nul, alors D(u)·D(h(u)) = 1. -/
+theorem h61_involution_implies_functional_eq {R : Type*} [CommRing R] [IsDomain R]
+    (G : InvolutionGerm R) (u : R) (hu : u ≠ 0)
+    (h_inv : spectralMap G (spectralMap G u) = u) :
+    G.D u * G.D (spectralMap G u) = 1 := by
+  unfold spectralMap at h_inv ⊢
+  have hprod_inv : G.D_inv u * G.D_inv (-u * G.D_inv u) = 1 := by
+    have h1 : u * (G.D_inv u * G.D_inv (-u * G.D_inv u) - 1) = 0 := by
+      linear_combination h_inv
+    exact sub_eq_zero.mp ((mul_eq_zero.mp h1).resolve_left hu)
+  calc
+    G.D u * G.D (-u * G.D_inv u)
+      = (G.D u * G.D (-u * G.D_inv u)) * 1 := (mul_one _).symm
+    _ = (G.D u * G.D (-u * G.D_inv u)) * (G.D_inv u * G.D_inv (-u * G.D_inv u)) := by
+          rw [hprod_inv]
+    _ = (G.D u * G.D_inv u) * (G.D (-u * G.D_inv u) * G.D_inv (-u * G.D_inv u)) := by ring
+    _ = 1 * 1 := by rw [G.D_mul_inv, G.D_mul_inv]
+    _ = 1 := one_mul 1
+
+/-- Branche affine exacte D₀(u) = 1 - y₁·u (origine de l'idéal des anomalies impaires) :
+    (1 - y₁·u) · (1 - y₁·(-u / (1 - y₁·u))) = 1. -/
+theorem h61_affine_branch_exact {K : Type*} [Field K] (y₁ u : K) (h : 1 - y₁ * u ≠ 0) :
+    (1 - y₁ * u) * (1 - y₁ * (-u / (1 - y₁ * u))) = 1 := by
+  field_simp [h]
+  ring
+
+end FormalInvolutionCore
+
+section CoefficientExtraction
+
+/-- Théorème H61 (degrés 2, 4, 6, 8 — 0 sorry, tout anneau commutatif intègre où 2 ≠ 0) :
+    Dans la convention de signe de Ramanujan D(u) = 1 - ∑_{k ≥ 1} y_k u^k,
+    les relations aux degrés pairs de D(u)·D(-u/D(u)) = 1 fixent de façon unique
+    y₂, y₄, y₆ et y₈ en fonction des seuls coefficients impairs (y₁, y₃, y₅, y₇). -/
+theorem h61_direct_y2_y4_y6_y8 {K : Type*} [CommRing K] [NoZeroDivisors K] (h2 : (2 : K) ≠ 0)
+    (y₁ y₂ y₃ y₄ y₅ y₆ y₇ y₈ : K)
+    -- Équations d'annulation des coefficients u², u⁴, u⁶, u⁸ de D(u)·D(-u/D(u)) - 1 = 0 :
+    (heq₂ : -2 * y₂ = 0)
+    (heq₄ : -2 * y₄ + 2 * y₁ * y₃ + y₂ * (y₂ + 2 * y₁ ^ 2) = 0)
+    (heq₆ : -2 * y₆ + 4 * y₁ * y₅ + 2 * y₃ ^ 2 - 2 * y₁ ^ 3 * y₃ = 0)
+    (heq₈ : -2 * y₈ + 6 * y₁ * y₇ + 6 * y₃ * y₅ - 10 * y₁ ^ 3 * y₅
+            - 12 * y₁ ^ 2 * y₃ ^ 2 + 6 * y₁ ^ 5 * y₃ = 0) :
+    y₂ = 0 ∧
+    y₄ = y₁ * y₃ ∧
+    y₆ = 2 * y₁ * y₅ + y₃ ^ 2 - y₁ ^ 3 * y₃ ∧
+    y₈ = 3 * y₁ * y₇ + 3 * y₃ * y₅ - 5 * y₁ ^ 3 * y₅ - 6 * y₁ ^ 2 * y₃ ^ 2 + 3 * y₁ ^ 5 * y₃ := by
+  have hy₂ : y₂ = 0 := by
+    have : 2 * y₂ = 0 := by linear_combination -heq₂
+    exact (mul_eq_zero.mp this).resolve_left h2
+  subst hy₂
+  have hy₄ : y₄ = y₁ * y₃ := by
+    have : 2 * (y₄ - y₁ * y₃) = 0 := by linear_combination -heq₄
+    exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left h2)
+  have hy₆ : y₆ = 2 * y₁ * y₅ + y₃ ^ 2 - y₁ ^ 3 * y₃ := by
+    have : 2 * (y₆ - (2 * y₁ * y₅ + y₃ ^ 2 - y₁ ^ 3 * y₃)) = 0 := by
+      linear_combination -heq₆
+    exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left h2)
+  have hy₈ :
+      y₈ = 3 * y₁ * y₇ + 3 * y₃ * y₅ - 5 * y₁ ^ 3 * y₅ - 6 * y₁ ^ 2 * y₃ ^ 2 + 3 * y₁ ^ 5 * y₃ := by
+    have : 2 * (y₈ - (3 * y₁ * y₇ + 3 * y₃ * y₅ - 5 * y₁ ^ 3 * y₅
+                      - 6 * y₁ ^ 2 * y₃ ^ 2 + 3 * y₁ ^ 5 * y₃)) = 0 := by
+      linear_combination -heq₈
+    exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left h2)
+  exact ⟨rfl, hy₄, hy₆, hy₈⟩
+
+end CoefficientExtraction
+
+end ThreeTierMath.Tier3
+
+-- ===== Tier3/H76HeegnerReduction.lean (lines 471 to 624 of the pasted text) =====
+namespace ThreeTierMath.Tier3
+
+open scoped BigOperators
+
+/-- Forme norme de l'anneau d'entiers de ℚ(√-d) pour d ≡ 3 (mod 8),
+    paramétrée par c = (d + 1) / 4 impair : N_c(a, b) = a² + a·b + c·b². -/
+def quadNorm (c : ℤ) (a b : ℤ) : ℤ := a ^ 2 + a * b + c * b ^ 2
+
+/-- Prédicat : x ∈ ℕ est un nombre de Loesch (cas c = 1, d = 3, réseau A₂). -/
+def IsLoesch (x : ℕ) : Prop :=
+  ∃ a b : ℤ, (x : ℤ) = quadNorm 1 a b
+
+/-- Prédicat : N est somme d'au plus k carrés de nombres de Loesch. -/
+def IsSumOfLoeschSq (k N : ℕ) : Prop :=
+  ∃ f : Fin k → ℕ, (∀ i, IsLoesch (f i)) ∧ (∑ i : Fin k, (f i) ^ 2) = N
+
+/-- Obstruction dyadique universelle pour tout d ≡ 3 (mod 8) (c impair) :
+    si 2 ∣ N_c(a, b), alors 4 ∣ N_c(a, b). -/
+theorem quadNorm_even_imp_dvd_four {c a b : ℤ} (hc : c % 2 = 1)
+    (heven : quadNorm c a b % 2 = 0) :
+    quadNorm c a b % 4 = 0 := by
+  unfold quadNorm at *
+  have ha : a % 2 = 0 := by omega
+  have hb : b % 2 = 0 := by omega
+  obtain ⟨a', rfl⟩ : ∃ a', a = 2 * a' := ⟨a / 2, by omega⟩
+  obtain ⟨b', rfl⟩ : ∃ b', b = 2 * b' := ⟨b / 2, by omega⟩
+  have hfac : (2 * a') ^ 2 + 2 * a' * (2 * b') + c * (2 * b') ^ 2 =
+      4 * (a' ^ 2 + a' * b' + c * b' ^ 2) := by ring
+  rw [hfac]
+  omega
+
+/-- Théorème universel sur les 6 corps de Heegner à 2 inerte (d ∈ {3, 11, 19, 43, 67, 163}) :
+    tout carré de norme appartient à {0, 1, 9} (mod 16) — le résidu 4 est interdit. -/
+theorem quadNorm_sq_mod_16 {c a b : ℤ} (hc : c % 2 = 1) :
+    (quadNorm c a b) ^ 2 % 16 = 0 ∨
+    (quadNorm c a b) ^ 2 % 16 = 1 ∨
+    (quadNorm c a b) ^ 2 % 16 = 9 := by
+  set n := quadNorm c a b
+  by_cases h2 : n % 2 = 0
+  · left
+    have h4 : n % 4 = 0 := quadNorm_even_imp_dvd_four hc h2
+    obtain ⟨m, hm⟩ : ∃ m, n = 4 * m := ⟨n / 4, by omega⟩
+    rw [hm]
+    have : (4 * m) ^ 2 = 16 * (m ^ 2) := by ring
+    rw [this]; omega
+  · right
+    have hmod8 : n % 8 = 1 ∨ n % 8 = 3 ∨ n % 8 = 5 ∨ n % 8 = 7 := by omega
+    rcases hmod8 with h | h | h | h
+    · left; obtain ⟨q, hq⟩ : ∃ q, n = 8 * q + 1 := ⟨n / 8, by omega⟩
+      rw [hq]; have : (8 * q + 1) ^ 2 = 16 * (4 * q ^ 2 + q) + 1 := by ring; omega
+    · right; obtain ⟨q, hq⟩ : ∃ q, n = 8 * q + 3 := ⟨n / 8, by omega⟩
+      rw [hq]; have : (8 * q + 3) ^ 2 = 16 * (4 * q ^ 2 + 3 * q) + 9 := by ring; omega
+    · right; obtain ⟨q, hq⟩ : ∃ q, n = 8 * q + 5 := ⟨n / 8, by omega⟩
+      rw [hq]; have : (8 * q + 5) ^ 2 = 16 * (4 * q ^ 2 + 5 * q + 1) + 9 := by ring; omega
+    · left; obtain ⟨q, hq⟩ : ∃ q, n = 8 * q + 7 := ⟨n / 8, by omega⟩
+      rw [hq]; have : (8 * q + 7) ^ 2 = 16 * (4 * q ^ 2 + 7 * q + 3) + 1 := by ring; omega
+
+/-- Contrôle négatif Elenchus : lorsque c est pair (ex. d = 7, c = 2), 2 est norme
+    et son carré vaut 4 (mod 16), brisant l'obstruction dyadique. -/
+theorem quadNorm_even_c_breaks_obstruction :
+    (quadNorm 2 0 1) ^ 2 % 16 = 4 := by
+  unfold quadNorm
+  norm_num
+
+/-- Stabilité des nombres de Loesch par multiplication par 4 = 2². -/
+lemma isLoesch_mul_four {x : ℕ} (hx : IsLoesch x) : IsLoesch (4 * x) := by
+  rcases hx with ⟨a, b, hab⟩
+  refine ⟨2 * a, 2 * b, ?_⟩
+  unfold quadNorm at *
+  push_cast
+  linarith [show (2 * a) ^ 2 + 2 * a * (2 * b) + 1 * (2 * b) ^ 2 =
+      4 * (a ^ 2 + a * b + 1 * b ^ 2) by ring]
+
+/-- Stabilité des sommes de k carrés de Loesch par multiplication par 16 = 4². -/
+lemma isSumOfLoeschSq_mul_sixteen {k N : ℕ} (h : IsSumOfLoeschSq k N) :
+    IsSumOfLoeschSq k (16 * N) := by
+  rcases h with ⟨f, hf, hsum⟩
+  refine ⟨fun i => 4 * f i, fun i => isLoesch_mul_four (hf i), ?_⟩
+  calc
+    ∑ i : Fin k, (4 * f i) ^ 2 = ∑ i : Fin k, 16 * (f i) ^ 2 := by
+      refine Finset.sum_congr rfl fun i _ => by ring
+    _ = 16 * ∑ i : Fin k, (f i) ^ 2 := by rw [← Finset.mul_sum]
+    _ = 16 * N := by rw [hsum]
+
+/-- Monotonie en k : 7 carrés de Loesch impliquent 8 carrés (ajout de 0²). -/
+lemma isSumOfLoeschSq_seven_to_eight {N : ℕ} (h : IsSumOfLoeschSq 7 N) :
+    IsSumOfLoeschSq 8 N := by
+  rcases h with ⟨f, hf, hsum⟩
+  refine ⟨Fin.snoc f 0, ?_, ?_⟩
+  · intro i
+    refine Fin.lastCases ?_ (fun j => by simpa using hf j) i
+    exact ⟨0, 0, by unfold quadNorm; norm_num⟩
+  · rw [Fin.sum_univ_castSucc]
+    simp [Fin.snoc, hsum]
+
+/-- Ajout de 1² = 1 : si N est somme de 7 carrés de Loesch, N + 1 l'est de 8. -/
+lemma isSumOfLoeschSq_add_one {N : ℕ} (h : IsSumOfLoeschSq 7 N) :
+    IsSumOfLoeschSq 8 (N + 1) := by
+  rcases h with ⟨f, hf, hsum⟩
+  refine ⟨Fin.snoc f 1, ?_, ?_⟩
+  · intro i
+    refine Fin.lastCases ?_ (fun j => by simpa using hf j) i
+    exact ⟨1, 0, by unfold quadNorm; norm_num⟩
+  · rw [Fin.sum_univ_castSucc]
+    simp [Fin.snoc, hsum]
+
+/-- Témoin explicite à 8 carrés de Loesch pour 16 × 137 = 2192 :
+    2192 = 43² + 13² + 9² + 9² + 3² + 1² + 1² + 1². -/
+theorem witness_2192_eight_loesch : IsSumOfLoeschSq 8 (16 * 137) := by
+  refine ⟨![43, 13, 9, 9, 3, 1, 1, 1], ?_, by decide⟩
+  intro i
+  fin_cases i
+  · exact ⟨6, 1, by unfold quadNorm; norm_num⟩
+  · exact ⟨3, 1, by unfold quadNorm; norm_num⟩
+  · exact ⟨3, 0, by unfold quadNorm; norm_num⟩
+  · exact ⟨3, 0, by unfold quadNorm; norm_num⟩
+  · exact ⟨1, 1, by unfold quadNorm; norm_num⟩
+  · exact ⟨1, 0, by unfold quadNorm; norm_num⟩
+  · exact ⟨1, 0, by unfold quadNorm; norm_num⟩
+  · exact ⟨1, 0, by unfold quadNorm; norm_num⟩
+
+/-- Lemme de réduction formelle de H76 au seuil M₇ :
+    si tout M > M₇ avec M ≢ 0, 8 (mod 16) est somme de 7 carrés de Loesch,
+    et si tout N ≤ max (M₇ + 1) 2192 différent de 137 est somme de 8 carrés de Loesch,
+    alors TOUT N ≠ 137 est somme de 8 carrés de Loesch (G_L(2) = 8, g_L(2) = 9). -/
+theorem h76_reduction_from_M7 (M₇ : ℕ)
+    (h_seven : ∀ M, M₇ < M → M % 16 ≠ 0 → M % 16 ≠ 8 → IsSumOfLoeschSq 7 M)
+    (h_base : ∀ N, N ≤ max (M₇ + 1) 2192 → N ≠ 137 → IsSumOfLoeschSq 8 N) :
+    ∀ N, N ≠ 137 → IsSumOfLoeschSq 8 N := by
+  intro N
+  induction N using Nat.strong_induction_on with
+  | h N ih =>
+    intro hne137
+    by_cases hle : N ≤ max (M₇ + 1) 2192
+    · exact h_base N hle hne137
+    · push_neg at hle
+      have hgtM : M₇ + 1 < N := lt_of_le_of_lt (le_max_left _ _) hle
+      by_cases h16 : N % 16 = 0
+      · have hpos : 0 < N := by omega
+        have hlt : N / 16 < N := Nat.div_lt_self hpos (by norm_num)
+        have hEq : N = 16 * (N / 16) := by omega
+        by_cases hq137 : N / 16 = 137
+        · rw [hEq, hq137]; exact witness_2192_eight_loesch
+        · rw [hEq]; exact isSumOfLoeschSq_mul_sixteen (ih (N / 16) hlt hq137)
+      · by_cases h8 : N % 16 = 8
+        · have hsub : M₇ < N - 1 := by omega
+          have hm0 : (N - 1) % 16 ≠ 0 := by omega
+          have hm8 : (N - 1) % 16 ≠ 8 := by omega
+          have h7 := h_seven (N - 1) hsub hm0 hm8
+          have hadd := isSumOfLoeschSq_add_one h7
+          rwa [Nat.sub_add_cancel (by omega)] at hadd
+        · exact isSumOfLoeschSq_seven_to_eight (h_seven N (by omega) h16 h8)
+
+end ThreeTierMath.Tier3
+
+-- ===== Master/ThreeTierUnification.lean (lines 633 to 654 of the pasted text) =====
+namespace ThreeTierMath.Master
+
+-- Registre des théorèmes exportés sur les 3 étages :
+-- Seuls propext, Classical.choice et Quot.sound sont tolérés par check_axioms.py.
+#print axioms Tier1.trace_weight_two_zero
+#print axioms Tier1.h62_trace_recurrence
+#print axioms Tier1.a2_partition_S_invariant
+#print axioms Tier1.i08_wrong_factor_refuted
+#print axioms Tier2.cuspCoeff_pos_iff
+#print axioms Tier2.niemeier_real_zero_unique
+#print axioms Tier2.niemeier_no_real_zero_le_three
+#print axioms Tier2.mass_saturation_implies_complete
+#print axioms Tier3.h61_functional_eq_implies_involution
+#print axioms Tier3.h61_involution_implies_functional_eq
+#print axioms Tier3.h61_affine_branch_exact
+#print axioms Tier3.h61_direct_y2_y4_y6_y8
+#print axioms Tier3.quadNorm_sq_mod_16
+#print axioms Tier3.quadNorm_even_c_breaks_obstruction
+#print axioms Tier3.witness_2192_eight_loesch
+#print axioms Tier3.h76_reduction_from_M7
+
+end ThreeTierMath.Master
+

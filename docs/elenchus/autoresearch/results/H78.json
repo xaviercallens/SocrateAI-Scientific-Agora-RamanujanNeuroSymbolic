@@ -1,0 +1,261 @@
+{
+ "id": "H78",
+ "status": "keep",
+ "status_note": "True on the certified computation: (a) L(Delta, s) > 0 on [6, 12] (a theorem from the Mellin integral of Delta(iy) > 0, with certified numerical lower bounds >= 0.565 on each unit interval); (b) K zeta(s) zeta(s-11) <= 1 on [7, 9] (largest upper enclosure 0.986) and (24h - K) L(Delta, s) <= -16.68 <= -11 on [7, 9] for h = 0, 2, 3; (c) zeta <= 0 on [-5, -4] and on [-2, 1). Hence Z_h < 0 on [6, 12) for h = 0, 2, 3 and, by the functional equation, no zero in (0, 12).",
+ "score": 7,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "interval enclosures on whole intervals (222 leaves), 3 controls refuted by certified counterexamples, independent second computations (Dirichlet sums against Mellin closed forms; functional equation of zeta at three half-integers; exact Bernoulli values)",
+  "N": "a short deduction from classical facts; not an obvious corollary",
+  "V": "not found in the searched snippets; not a claim of novelty",
+  "F": "a general statement; in Lean it needs the Mellin representation of L(Delta, s) and bounds of zeta at negative reals: days at least"
+ },
+ "statement": "For h in {0, 2, 3} and Z_h(s) = (65520/691) zeta(s) zeta(s-11) + (24h - 65520/691) L(Delta, s), continued to the real line: (a) L(Delta, s) > 0 for every real s in [6, 12]; (b) (65520/691) zeta(s) zeta(s-11) <= 1 and (24h - 65520/691) L(Delta, s) <= -11 for every real s in [7, 9]; (c) zeta(s-11) <= 0 for every real s in [6, 7] and in [9, 12); hence Z_h(s) < 0 for every real s in [6, 12), and, by the functional equation (2 pi)^(-s) Gamma(s) Z_h(s) = (2 pi)^(s-12) Gamma(12-s) Z_h(12-s), Z_h has no zero in the real interval (0, 12).",
+ "what_is_and_is_not_shown": "Certified with integer-endpoint interval arithmetic and outward rounding. (a): for each integer k = 6..11, L(Delta, s) >= Lambda(k)/max(G(k), G(k+1)) on [k, k+1], with Lambda(k) from closed forms; the bounds are 0.792, 0.788, 0.731, 0.672, 0.616, 0.565. (b): 83 leaves for the product on [7, 9]; the second part from the bounds of L on [7, 8] and [8, 9]. (c): zeta < 0 on [-5, -65/16] (36 leaves), zeta' > 0 on [-65/16, -4] with zeta(-4) = 0 exactly, zeta' < 0 on [-2, -31/16] with zeta(-2) = 0 exactly, (u-1) zeta(u) > 0 on [-31/16, 1] (95 leaves). The step from (a), (b), (c) to 'Z_h < 0 on [6, 12)' and the use of the functional equation on (0, 6] are logic written in the docstring, not computations. Analytic inputs not proved here: the Mellin representation of Lambda(s) and the positivity of Delta(iy) (product formula), log-convexity of Gamma, Hecke's bound for tau (in Lean in the trust base), Euler-Maclaurin for zeta with Lehmer's bound, the functional equation of Z_h. NOT shown: a Lean proof; the statement for s <= 0 (not part of the hypothesis).",
+ "evidence": "One run of experiments/h78.py: ok = True, range 's in [6, 12) (and (0, 6] by the functional equation); h = 0, 2, 3', 222 cases, 3.5 s. True on the certified computation: (a) L(Delta, s) > 0 on [6, 12] (a theorem from the Mellin integral of Delta(iy) > 0, with certified numerical lower bounds >= 0.565 on each unit interval); (b) K zeta(s) zeta(s-11) <= 1 on [7, 9] (largest upper enclosure 0.986) and (24h - K) L(Delta, s) <= -16.68 <= -11 on [7, 9] for h = 0, 2, 3; (c) zeta <= 0 on [-5, -4] and on [-2, 1). Hence Z_h < 0 on [6, 12) for h = 0, 2, 3 and, by the functional equation, no zero in (0, 12).",
+ "controls": "3 of 3 perturbed statements are false, as required. (b) with -30 at h = 3: c_3 L(Delta, 8) = -21.24 > -30. Z_4 < 0 on [6, 12): Z_4(9) = 1.136 > 0. (c) on [7, 9]: zeta(-3) = 1/120 > 0.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "none; first run.",
+ "run": {
+  "cases": 222,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H78",
+  "ok": true,
+  "range": "s in [6, 12) (and (0, 6] by the functional equation); h = 0, 2, 3",
+  "seconds": 3.5
+ },
+ "run_detail": {
+  "(a) L(Delta, k) from the Mellin closed forms (display)": {
+   "10": [
+    0.9798090882512205,
+    0.9798090882512205
+   ],
+   "11": [
+    0.9894329131003377,
+    0.9894329131003377
+   ],
+   "6": [
+    0.7921228386460306,
+    0.7921228386460306
+   ],
+   "7": [
+    0.8773541253886609,
+    0.8773541253886609
+   ],
+   "8": [
+    0.9307070302981261,
+    0.9307070302981261
+   ],
+   "9": [
+    0.9621264596944259,
+    0.9621264596944259
+   ]
+  },
+  "(a) L(Delta, s) > 0 on [6, 12] (theorem from M1, M2; plus the bounds below)": true,
+  "(a) certified lower bound of L(Delta, s) on [k, k+1] (display)": {
+   "[10, 11]": 0.6156322067141096,
+   "[11, 12]": 0.5651627583665398,
+   "[6, 7]": 0.7921228386460306,
+   "[7, 8]": 0.7875112214050616,
+   "[8, 9]": 0.7309755922572415,
+   "[9, 10]": 0.6716909816889699
+  },
+  "(b) (24h - K) L <= -11 on [7, 9], from the lower bounds of L on [7, 8] and [8, 9]": {
+   "0": true,
+   "2": true,
+   "3": true
+  },
+  "(b) K zeta(s) zeta(s-11) <= 1 on [7, 9] [ok, leaves, smallest width, failing interval]": [
+   true,
+   83,
+   0.015625,
+   null
+  ],
+  "(b) certified": true,
+  "(b) largest upper end of K zeta(s) zeta(s-11) over the leaves (display)": 0.9858928771757351,
+  "(b) upper bounds of (24h - K) L on [7, 8] and [8, 9] (display)": {
+   "0": [
+    -74.67110741889961,
+    -69.31044978971703
+   ],
+   "2": [
+    -36.87056879145666,
+    -34.22362136136943
+   ],
+   "3": [
+    -17.970299477735182,
+    -16.680207147195635
+   ]
+  },
+  "(c) (u-1) zeta(u) > 0 on [-31/16, 1]": [
+   true,
+   95,
+   0.015625,
+   null
+  ],
+  "(c) certified: zeta <= 0 on [-5, -4] and on [-2, 1)": true,
+  "(c) zeta < 0 on [-5, -65/16] [ok, leaves, smallest width, failing interval]": [
+   true,
+   36,
+   0.0078125,
+   null
+  ],
+  "(c) zeta' < 0 on [-2, -31/16]": [
+   true,
+   4,
+   0.015625,
+   null
+  ],
+  "(c) zeta' > 0 on [-65/16, -4]": [
+   true,
+   4,
+   0.015625,
+   null
+  ],
+  "(c) zeta(-2) = 0 and zeta(-4) = 0 exactly from Euler-Maclaurin": [
+   true,
+   true
+  ],
+  "24h - K < 0 for h = 0, 2, 3": true,
+  "Hecke bound checked for n <= NL": [
+   true,
+   300
+  ],
+  "conclusion: Z_h < 0 on [6, 12) for h = 0, 2, 3, hence no zero in (0, 12)": true,
+  "control enclosures (display)": {
+   "Z_4(9)": [
+    1.1361724907534754,
+    1.1361724907534754
+   ],
+   "c_3 L(Delta, 8)": [
+    -21.23789935418358,
+    -21.23789935418358
+   ],
+   "zeta(-3)": [
+    0.008333333333333333,
+    0.008333333333333333
+   ]
+  },
+  "controls_hold(should be false)": {
+   "(b) with -30 in place of -11 at h = 3 [refuted at s = 8 when c_3 L(Delta, 8) > -30]": false,
+   "(c) on [7, 9]: zeta(s-11) <= 0 [refuted at s = 8 when the enclosure of zeta(-3) is positive]": false,
+   "Z_4(s) < 0 on [6, 12) [refuted at s = 9 when the enclosure of Z_4(9) is positive]": false
+  },
+  "independent computations": {
+   "L >= 11/|c_3| on [8, 9] by Dirichlet sums [ok, leaves]": [
+    true,
+    8
+   ],
+   "L(Delta, 10)": {
+    "Dirichlet": [
+     0.9798090734305182,
+     0.9798091030601478
+    ],
+    "Mellin": [
+     0.9798090882512205,
+     0.9798090882512205
+    ],
+    "overlap": true
+   },
+   "L(Delta, 11)": {
+    "Dirichlet": [
+     0.9894329130632808,
+     0.9894329131373549
+    ],
+    "Mellin": [
+     0.9894329131003377,
+     0.9894329131003377
+    ],
+    "overlap": true
+   },
+   "L(Delta, 8)": {
+    "Dirichlet": [
+     0.9267065035635333,
+     0.9347065035635334
+    ],
+    "Mellin": [
+     0.9307070302981261,
+     0.9307070302981261
+    ],
+    "overlap": true
+   },
+   "L(Delta, 9)": {
+    "Dirichlet": [
+     0.9621197912665558,
+     0.9621331245998892
+    ],
+    "Mellin": [
+     0.9621264596944259,
+     0.9621264596944259
+    ],
+    "overlap": true
+   },
+   "zeta(-1) = -1/12 inside both enclosures": true,
+   "zeta(-3) = 1/120 inside both enclosures": true,
+   "zeta(-5) = -1/252 inside both enclosures": true,
+   "zeta(-5/2)": {
+    "Euler-Maclaurin N=1,3": [
+     0.008516928740631518,
+     0.0085169288472477
+    ],
+    "Euler-Maclaurin N=8": [
+     0.008516928777850331,
+     0.008516928777850331
+    ],
+    "functional equation": [
+     0.008516927835929567,
+     0.00851692878079874
+    ],
+    "overlap": true
+   },
+   "zeta(-7/2)": {
+    "Euler-Maclaurin N=1,3": [
+     0.00444101127368257,
+     0.004441011371027781
+    ],
+    "Euler-Maclaurin N=8": [
+     0.0044410113354794315,
+     0.004441011335479432
+    ],
+    "functional equation": [
+     0.0044410113345436575,
+     0.004441011335483536
+    ],
+    "overlap": true
+   },
+   "zeta(-9/2)": {
+    "Euler-Maclaurin N=1,3": [
+     -0.003091669294946591,
+     -0.0030916691697884624
+    ],
+    "Euler-Maclaurin N=8": [
+     -0.0030916692472158346,
+     -0.003091669247215832
+    ],
+    "functional equation": [
+     -0.003091669247215841,
+     -0.0030916692472145323
+    ],
+    "overlap": true
+   }
+  },
+  "independent computations agree": true,
+  "statements_tried": 7
+ },
+ "statements_tried": 7,
+ "novelty_search": "Web search of 2026-12-26, mathematics-only query: 'real zeros Epstein zeta function even unimodular lattice dimension 24 Leech lattice zeros off critical line zeta(s)zeta(s-11) Ramanujan L-function linear combination'. Read as titles and snippets only. Found: Sarnak-Strombergsson on minima of Epstein zeta functions, Davenport-Heilbronn and Voronin on zeros off the critical line for class number > 1, Lee on the number of such zeros; nothing on real zeros of the 24 lattices. 'Not found in snippets' is not a claim of novelty.",
+ "lean_plan": "Statement: for h in {0, 2, 3} and real s in (0, 12), zExt h s != 0 (extend Niemeier/RealZeroIntervals.lean). Lemmas: (1) L(Delta, s) > 0 for real s > 0 from the Mellin transform of Delta(iy) > 0 (Mathlib has the Mellin transform and ModularForm.eta/Delta product positivity only in part); (2) lower bounds of L on [7, 8], [8, 9] from Lambda(7), Lambda(8) and convexity of (2 pi)^-s Gamma(s) (Real.Gamma log-convexity is in Mathlib: Real.convexOn_log_Gamma); (3) zeta <= 0 on [-5, -4] and [-2, 1), zeta <= 1/96 on [-4, -2] from the functional equation or Euler-Maclaurin; (4) the functional equation of zExt. Days to weeks.",
+ "scripts": [
+  "experiments/h78.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 6,
+ "date": "2026-12-26"
+}

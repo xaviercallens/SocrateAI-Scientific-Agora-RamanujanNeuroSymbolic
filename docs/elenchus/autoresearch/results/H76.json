@@ -1,0 +1,104 @@
+{
+ "id": "H76",
+ "status": "keep",
+ "status_note": "True for 1 <= n <= 4 * 10^7: every n except 137 is a sum of at most 8 squares of Loeschian numbers, 137 is a sum of 9, and at least 8 are needed exactly for n = 16^j m with m = 8 (mod 16), m = 121 or m = 137. No violation among the 3 * 10^7 new values (1999998 members of the families there).",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "statement": "For 1 <= n <= 4 * 10^7, the least number of squares of Loeschian numbers (numbers mu^2 + mu nu + nu^2) with sum n is at most 8, except for n = 137 where it is 9; and it is at least 8 exactly when n = 16^j m with j >= 0 and m = 8 (mod 16), m = 121 or m = 137.",
+ "what_is_and_is_not_shown": "Shown: exact minimal numbers of terms on the range. Proved by a short argument (in the hypothesis file): if n needs at least 8 terms then so does 16 n, so the three families are infinite. Not shown: that there is no fourth family. Consequence under 2(a^2+ab+b^2)^2 = a^4 + b^4 + (a+b)^4: on the range, 2n is a sum of 21 fourth powers when n is outside the families, 24 otherwise (27 for n = 137, which is far from sharp).",
+ "evidence": "One run of experiments/h76.py: ok = True, range '1 <= n <= 40000000 (out-of-sample part: n > 10000000)', 40000000 cases, 120.9 s. True for 1 <= n <= 4 * 10^7: every n except 137 is a sum of at most 8 squares of Loeschian numbers, 137 is a sum of 9, and at least 8 are needed exactly for n = 16^j m with m = 8 (mod 16), m = 121 or m = 137. No violation among the 3 * 10^7 new values (1999998 members of the families there).",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": null,
+ "run": {
+  "cases": 40000000,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H76",
+  "ok": true,
+  "range": "1 <= n <= 40000000 (out-of-sample part: n > 10000000)",
+  "seconds": 120.9
+ },
+ "run_detail": {
+  "N": 40000000,
+  "at least 7: symmetric difference with 16^j {7, 8 mod 16} (count, first 30)": [
+   2666680,
+   [
+    15,
+    31,
+    47,
+    63,
+    79,
+    95,
+    105,
+    111,
+    121,
+    127,
+    137,
+    143,
+    159,
+    175,
+    191,
+    207,
+    223,
+    239,
+    240,
+    255,
+    271,
+    287,
+    303,
+    319,
+    335,
+    351,
+    367,
+    383,
+    399,
+    415
+   ]
+  ],
+  "at least 8 needed exactly on the three families": true,
+  "controls_hold(should be false)": {
+   "H64: at least 8 needed iff n = 16^j (16t + 8)": false,
+   "at least 7 needed iff n = 16^j m, m = 7 or 8 (mod 16)": false,
+   "exceptional m = 121 only": false
+  },
+  "every n is a sum of 9": true,
+  "in the families but 7 suffice (first 30)": [],
+  "new range (10^7, 4*10^7]: violations": [],
+  "numbers needing at least 8, total and in the new range": [
+   2666676,
+   1999998
+  ],
+  "outside the families but needing 8 (first 30)": [],
+  "sporadic members of the families up to N": [
+   121,
+   1936,
+   30976,
+   495616,
+   7929856,
+   137,
+   2192,
+   35072,
+   561152,
+   8978432
+  ],
+  "squares used": 1496,
+  "statements_tried": 6,
+  "the only n that is not a sum of 8": [
+   137
+  ]
+ },
+ "statements_tried": 6,
+ "novelty_search": "Same searches as H64: nothing found on sums of squares of Loeschian numbers. Ramanujan's letter (lost notebook pp. 93-96) asks for the least s for which all large coefficients of the s-th power are positive and says 'I don't think the value of s will be so high as 10'; on this range s = 8 works beyond 137 and s = 7 fails on an infinite family. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": "The propagation lemma (16 n) and the two finite facts (121 needs 8, 137 needs 9) are provable by decide and ZMod 16 arithmetic in hours. The range 4 * 10^7 is not a Lean target.",
+ "scripts": [
+  "experiments/h76.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

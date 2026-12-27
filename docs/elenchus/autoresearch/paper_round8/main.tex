@@ -1,0 +1,604 @@
+% A register of 88 machine-tested statements; an involution law in Lean 4; a tail that is a Mordell integral.
+% Built by build_paper.py (XeLaTeX). Everything under generated/ is written by that script from the
+% repository files: Lean statements, counts, hashes, tables. Nothing there is typed.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+\setmathfont{TeX Gyre DejaVu Math}
+\newfontfamily\fallbackfont{STIX Two Math}[Scale=0.85]
+\usepackage{newunicodechar}
+\newunicodechar{𝔅}{{\fallbackfont 𝔅}}
+\usepackage{fvextra}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers]{natbib}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{leanfact}[theorem]{Statement checked by the Lean kernel}
+\newtheorem{observation}[theorem]{Observation (computation, not a theorem)}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\DeclareRobustCommand{\lean}[1]{{\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\newcommand{\leaninput}[1]{\VerbatimInput[fontsize=\small,frame=leftline,framesep=3mm,xleftmargin=4mm,breaklines=true,breakindent=6mm]{generated/#1.lean}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\emergencystretch=2.5em
+\setlist{itemsep=0.1em,topsep=0.2em}
+\setlength{\LTcapwidth}{\textwidth}
+
+\input{generated/facts.tex}
+\input{generated/tables.tex}
+
+\title{Eighty-eight machine-tested statements around Ramanujan's lost notebook\\[2mm]
+\large A register, an involution law proved in Lean~4 with its tower of coefficients,\\
+and an asymptotic tail that turns out to be a Mordell integral}
+\author{Xavier Callens\\ \small SocrateAI Lab}
+\date{\PaperDate\quad (version \PaperVersion)}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small
+\textbf{Status of this text.} The statements were found by an automated search; the proofs, the Lean files, the
+programs and this text were written by AI agents (Claude, Anthropic) working for the author. \textbf{No human
+mathematician has reviewed any of it, and no second model family has read the material of this version.} The Lean
+kernel checked the formal statements quoted in the ruled boxes and nothing else. \textbf{No claim of novelty is
+made}; Section~\ref{sec:tail} explains why the formula it reaches is classical in its main term. This PDF was built
+from \TreeState. Section~\ref{sec:open} lists what is not proved.}}
+\end{center}
+
+\begin{abstract}
+A hypothesis loop run on a Lean~4 formalisation project around Ramanujan's work has produced \NHyp{} statements in
+eight rounds. Each was written and frozen before its first test and tested in exact or interval arithmetic:
+\NKeep{} were kept, \NKnown{} were found in the literature, \NFalse{} were refuted and \NDiscard{} discarded. This
+text (1)~gives the register of the kept statements by level of evidence and says what replaced each refuted one;
+(2)~proves in Lean~4, for formal power series over any commutative ring, that the law $D(u)\,D(-u/D(u)) = 1$
+satisfied by the series attached to the zeros of Ramanujan's entire Rogers--Ramanujan function is equivalent to
+$\varphi\circ\varphi = \mathrm{id}$ for $\varphi(u) = -u/D(u)$, and that it forces the coefficients of degree
+$2, 4, 6, 8$ of $D$; an exact computation continues to degree~\TowerMax, and a written proof identifies one
+family of coefficients with the Genocchi numbers; (3)~records a certified computation at eight points of the tail
+of an asymptotic formula for the fifth-order mock theta function $\psi_1$, whose coefficients are those of
+$\cosh 3y\,\cosh 5y/\cosh 15y$, and an uncertified computation to more than 120 digits of an exact formula in
+which this tail is a Mordell integral; its main term is the classical transformation formula of the fifth-order
+functions, and the comparison of the integral with the literature is owed; (4)~reports a second
+computation of eight kept statements by a program in Rust, including an exact sieve to $10^9$ for sums of squares
+of Loeschian numbers.
+\end{abstract}
+
+\section{Introduction}
+
+\paragraph{The loop.} The repository
+\begin{center}
+\url{https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic}
+\end{center}
+formalises parts of Ramanujan's work in Lean~4, among them statements read by AI agents from the facsimile of the
+lost notebook \cite{Narosa1988}. Its search loop (file \nolinkurl{docs/elenchus/autoresearch/program.md}) works
+as follows. A hypothesis is written to a file and frozen before its first test. It is tested in exact integer,
+rational or interval arithmetic, with perturbed statements that must fail. A statement that fails is recorded as
+false; a changed statement receives a new identifier. A statement is \emph{kept} when it survives its test and is
+not found in the sources searched, which is weaker than ``new'' and much weaker than ``proved''.
+
+\paragraph{What this text adds to the text on round~5.} The earlier text (folder
+\nolinkurl{docs/elenchus/autoresearch/paper_round5} of the repository) gave Lean proofs for five statements. Since then:
+the law of H61 has been proved in Lean for full formal power series (round~6); rounds 6 to 8 added twelve
+hypotheses; the files of Section~\ref{sec:lean} are new. Tables~\ref{tab:themes} to~\ref{tab:corr} are the
+register.
+
+\section{The register}\label{sec:register}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.50\textwidth}rrrrr@{}}
+\toprule
+Theme & all & kept & known & false & discarded \\
+\midrule
+\ThemeRows
+\bottomrule
+\end{tabular}
+\caption{The \NHyp{} hypotheses by theme and status. Generated from the result files.}\label{tab:themes}
+\end{table}
+
+\paragraph{Levels of evidence.} The \NKeep{} kept statements are not of equal standing. In
+Table~\ref{tab:kept}, L (\NLevelL{} statements) means that a general statement is proved in Lean and the last
+column says which one; C (\NLevelC) means a certified computation in rational or interval arithmetic about a
+continuum, about all $n$, or about an analytic quantity at finitely many points, sometimes given a classical
+formula taken as known; F (\NLevelF) means an exact finite check and nothing more.
+
+\begin{small}
+\begin{longtable}{@{}lccp{0.35\textwidth}p{0.39\textwidth}@{}}
+\caption{The kept statements. The fourth column is the title of the frozen hypothesis file; the fifth was written
+for the register (\lean{register/make\_register.py}).}\label{tab:kept}\\
+\toprule
+Id & Level & Score & Statement in short & What is established \\
+\midrule
+\endfirsthead
+\toprule
+Id & Level & Score & Statement in short & What is established \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\KeptRows
+\end{longtable}
+\end{small}
+
+\paragraph{The refuted statements.} \NFalse{} statements are false and one, H86, was discarded as too weak with
+a reason that the next round contradicted. Of these \NCorr, \NCorrNew{} were replaced by a statement with a new
+identifier, \NCorrNone{} have no correction, and for the others the result file records what does hold, without a
+new test. Table~\ref{tab:corr} is the list. A replacement is not a proof: the last column says what it rests on.
+
+\begin{small}
+\begin{longtable}{@{}lp{0.44\textwidth}p{0.17\textwidth}p{0.25\textwidth}@{}}
+\caption{What replaced each refuted statement. The counterexamples are in
+\lean{docs/elenchus/autoresearch/CORRECTIONS.md}.}\label{tab:corr}\\
+\toprule
+Id & What replaces it & Where & Standing of the replacement \\
+\midrule
+\endfirsthead
+\toprule
+Id & What replaces it & Where & Standing of the replacement \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\CorrectionRows
+\end{longtable}
+\end{small}
+
+\section{The involution law and its tower}\label{sec:h61}
+
+Let $S$ be a commutative ring and $\mathfrak{B} = S[[q]][[u]]$. On page~57 of the lost notebook Ramanujan considers
+the zeros of the entire function $\sum_n q^{n^2} z^n/(q;q)_n$ \cite{Andrews2005LN8}. Hypothesis H61 attaches to
+them a series $D \in \mathfrak{B}$ with constant term~1, defined as the unique solution of an explicit equation
+(\lean{Gsum qpochInv D X = 0} in the Lean file, where \lean{X} is the variable $u$), and states that it
+satisfies $D(u)\,D(-u/D(u)) = 1$. The definition is long and is not repeated here; it is in the earlier text and in
+\lean{H61Full.lean}.
+
+\begin{leanfact}[H61, file \lean{H61Full.lean}]\label{fact:h61}
+For every commutative ring $S$, with \lean{𝔅} the ring $S[[q]][[u]]$ and \lean{X} its variable $u$:
+\leaninput{h61_law}
+\end{leanfact}
+
+The written proof is in \lean{docs/elenchus/autoresearch/deep/H61.md}. What follows does not use the origin of
+$D$: it concerns any unit $D$ of $\mathfrak{B}$.
+
+\begin{proposition}[the law is an involution]\label{prop:inv}
+Let $D \in \mathfrak{B}$ be invertible and $\varphi(u) = -u/D(u)$. Then $D(u)\,D(\varphi(u)) = 1$ if and only if
+$\varphi(\varphi(u)) = u$.
+\end{proposition}
+
+\begin{proof}
+Put $E = 1/D$, so that $\varphi = -uE$. Substitution of $\varphi$ for $u$ is a ring homomorphism of
+$\mathfrak{B}$, written $f \mapsto f\circ\varphi$; it sends $u$ to $\varphi$, hence
+$\varphi\circ\varphi = -\varphi\cdot(E\circ\varphi) = u\,E\,(E\circ\varphi)$, and
+$(D\circ\varphi)(E\circ\varphi) = 1$. If $D\,(D\circ\varphi) = 1$ then $E\circ\varphi = D$ and
+$\varphi\circ\varphi = u\,E\,D = u$. Conversely, if $\varphi\circ\varphi = u$ then
+$u\,(E\,(E\circ\varphi) - 1) = 0$; multiplication by $u$ is injective on power series, so
+$E\,(E\circ\varphi) = 1$, and taking inverses gives $D\,(D\circ\varphi) = 1$.
+\end{proof}
+
+\begin{proposition}[the affine branch]\label{prop:affine}
+For every $y \in S[[q]]$ the series $D = 1 - yu$ satisfies $D(u)\,D(-u/D(u)) = 1$.
+\end{proposition}
+
+\begin{proof}
+$D(\varphi(u)) = 1 + yu/D(u) = (D(u) + yu)/D(u) = 1/D(u)$.
+\end{proof}
+
+The Lean statements of Propositions~\ref{prop:inv} and~\ref{prop:affine}, for every commutative ring $S$:
+\leaninput{h61_inv}
+
+\begin{theorem}[the even coefficients of degree at most 8; Lean]\label{thm:tower}
+Let $D = 1 + \sum_{k\ge1} d_k u^k \in \mathfrak{B}$ satisfy $D(u)\,D(-u/D(u)) = 1$, and assume that $2r = 0$
+implies $r = 0$ in $S[[q]]$. Then
+\TowerPolys
+\end{theorem}
+
+\begin{proof}
+Since $D(\varphi(u)) = \sum_{k\ge0} d_k (-u)^k D^{-k}$ with $d_0 = 1$, multiplying the law by $D^N$ gives, for
+every $N \ge 1$,
+\[ D^{N+1} - D^{N} + \sum_{k=1}^{N} (-1)^k d_k\, u^k D^{N+1-k} \equiv 0 \pmod{u^{N+1}} . \tag{$\ast$} \]
+The left side is a polynomial in $d_1, \dots, d_N$ and $u$. In its coefficient of $u^N$ the variable $d_N$ occurs
+linearly, with coefficient $(N+1) - N$ from the first two terms and $(-1)^N$ from the term $k = N$. For even $N$
+the coefficient of $u^N$ is therefore $2d_N + R_N(d_1, \dots, d_{N-1})$ with an explicit polynomial $R_N$ with
+integer coefficients. One finds $R_2 = 0$, hence $d_2 = 0$; then $R_4 = 2d_1d_3$ once $d_2 = 0$ is used; then
+$R_6 = 2d_3^2 + 4d_1d_5 - 2d_1^3d_3$ once $d_4 = -d_1d_3$ is used; then
+$R_8 = 6d_3d_5 + 6d_1d_7 - 12d_1^2d_3^2 - 10d_1^3d_5 + 6d_1^5d_3$ once the three earlier relations are used.
+Each division by 2 is
+allowed by the hypothesis. The computation of the $R_N$ is mechanical. In Lean, for $N \le 8$, the coefficient of
+$u^N$ in $(\ast)$ is read from a table of the coefficients of the powers of the truncation of $D$, each entry being
+one polynomial identity checked by the kernel (theorems \lean{rel4}, \lean{rel6}, \lean{rel8}, \lean{coeff\_tower}).
+\end{proof}
+
+The Lean statement covers $d_2$, $d_4$, $d_6$ and $d_8$:
+\leaninput{h61_tower}
+
+\paragraph{Beyond degree 8.} The script \lean{programme/involution\_tower.py} carries out the same elimination
+in exact rational arithmetic up to degree~\TowerMax. Write $E_{2n}$ for the polynomial in $d_1, d_3, \dots,
+d_{2n-1}$ such that the law forces $d_{2n} = E_{2n}$. Table~\ref{tab:tower} records, for each degree, that all the
+coefficients of $E_{2n}$ are integers (the division by 2 is exact), and two of its coefficients. The first
+polynomial that is not in Lean is
+\TowerPolyTen
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$2n$ & monomials of $E_{2n}$ & largest $|$coefficient$|$ & coefficient of $d_1^{2n-3}d_3$ & coefficient of
+$d_1 d_{2n-1}$ \\
+\midrule
+\TowerRows
+\bottomrule
+\end{tabular}
+\caption{The polynomials $E_{2n}$, exact computation. Every $E_{2n}$ in the table has integer coefficients and no
+monomial that is a pure power of $d_1$. For $2n = 4$ the two coefficients are the same one.}\label{tab:tower}
+\end{table}
+
+The fourth column is the sequence of Genocchi numbers $G_2, G_4, \dots$ defined by
+$2t/(e^t+1) = \sum_n G_n t^n/n!$. This is a theorem:
+
+\begin{proposition}[Genocchi numbers]\label{prop:genocchi}
+Work over $\Q$. For every $n \ge 2$ the coefficient of $d_1^{2n-3} d_3$ in $E_{2n}$ is $G_{2n-2}$, and $E_{2n}$ has
+no monomial $d_1^{2n}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (linearisation).} Let $A$ be a commutative $\Q$-algebra, $a \in A$, and $\varepsilon$ with
+$\varepsilon^2 = 0$. Put $D_0 = 1 + au$, $\varphi_0 = -u/D_0$ and $D = D_0 + \varepsilon\delta$ with
+$\delta \in u^2A[[u]]$. Then $\varphi = -u/D = \varphi_0 + \varepsilon\,u\delta/D_0^2$. As $D_0$ is affine,
+$D_0(\varphi) = D_0(\varphi_0) + a\varepsilon\,u\delta/D_0^2$, and $D_0(\varphi_0) = 1/D_0$ by
+Proposition~\ref{prop:affine}. Hence
+\[ D(u)\,D(\varphi(u)) = (D_0 + \varepsilon\delta)\Bigl(\frac{1}{D_0} + \varepsilon\,\frac{au\,\delta}{D_0^2}
+ + \varepsilon\,\delta(\varphi_0)\Bigr) = 1 + \varepsilon\,\bigl(\delta(u) + (1+au)\,\delta(\varphi_0(u))\bigr). \]
+So $D$ satisfies the law if and only if
+\[ \delta(u) + (1+au)\,\delta\!\Bigl(\frac{-u}{1+au}\Bigr) = 0 . \tag{$\ast\ast$} \]
+
+\emph{Step 2 (the Genocchi series solves it for $a=1$).} From $(e^t+1)\sum_n G_n t^n/n! = 2t$ one gets
+$\sum_k \binom{n}{k} G_k + G_n = 2[n=1]$ for all $n \ge 0$. Let $\gamma(u) = \sum_{n\ge0} G_n u^n$, a formal series.
+Since $\sum_{n\ge k}\binom{n}{k}u^n = u^k/(1-u)^{k+1}$, the relation says
+$\gamma\bigl(u/(1-u)\bigr)/(1-u) + \gamma(u) = 2u$. Now $G_0 = 0$, $G_1 = 1$ and $G_n = 0$ for odd $n \ge 3$, so
+$\gamma(u) = u + \gamma_e(u)$ with $\gamma_e$ even. Replacing $u$ by $-u$ and writing $v = -u/(1+u)$,
+\[ \frac{v + \gamma_e(v)}{1+u} - u + \gamma_e(u) = -2u, \qquad\text{that is}\qquad
+ u + \gamma_e(u) - \frac{u}{(1+u)^2} + \frac{\gamma_e(v)}{1+u} = 0 . \]
+Multiplying by $u^2$ and using $v^2 = u^2/(1+u)^2$, $v^3 = -u^3/(1+u)^3$, this is $(\ast\ast)$ with $a = 1$ for
+\[ \delta_1(u) = u^3 + u^2\gamma_e(u) = u^3 + \sum_{n\ge2} G_{2n-2}\,u^{2n} . \]
+For general $a$, the series $\delta(u) = a^{-3}\delta_1(au) = u^3 + \sum_{n\ge2} G_{2n-2}\,a^{2n-3}u^{2n}$ has
+polynomial coefficients in $a$ and satisfies $(\ast\ast)$, first over $\Q(a)$ by the change of variable
+$u \mapsto au$, hence over $\Q[a]$.
+
+\emph{Step 3 (comparison).} Take $A = \Q[a][\varepsilon]/(\varepsilon^2)$ and
+$D = 1 + au + \varepsilon\delta(u)$ with $\delta$ as in Step~2. By Steps 1 and 2, $D$ satisfies the law. Its
+coefficients are $d_1 = a$, $d_3 = \varepsilon$, $d_{2k+1} = 0$ for $k \ge 2$, and
+$d_{2n} = \varepsilon\,G_{2n-2}a^{2n-3}$. The argument of Theorem~\ref{thm:tower} applies to every even $N$ in
+every $\Q$-algebra, so $d_{2n} = E_{2n}(d_1, d_3, \dots)$. The polynomial $R_N$ is the coefficient of $u^N$ in an
+expression in which each $d_k$ comes with $u^k$; so $E_{2n}$ is isobaric of weight $2n$ when $d_k$ has weight
+$k$, and $E_{2n}(a, \varepsilon, 0, \dots) = e_0\,a^{2n} + \varepsilon\,e_1\,a^{2n-3}$, where $e_0$ and $e_1$
+are the coefficients of $d_1^{2n}$ and of $d_1^{2n-3}d_3$. Comparing with $\varepsilon\,G_{2n-2}a^{2n-3}$ in
+$\Q[a][\varepsilon]/(\varepsilon^2)$ gives $e_0 = 0$ and $e_1 = G_{2n-2}$.
+\end{proof}
+
+\begin{remark}
+This proof was written in the session that produced this text and has been read by nobody else. Independently of
+it, the script computes the Genocchi numbers from Bernoulli numbers, compares them with the coefficients of
+$E_4, \dots, E_{\TowerMax}$, and checks $(\ast\ast)$ for $\delta_1$ modulo $u^{\TowerMaxPlusOne}$; all agree. The last
+column of Table~\ref{tab:tower} is elementary: in the coefficient of $u^N$ of $(\ast)$ the monomial
+$d_1d_{N-1}$ has coefficient $(N+1)N - N(N-1) = 2N$ from $D^{N+1} - D^N$, $-N$ from the term $k=1$ and $-2$ from
+the term $k = N-1$, so $2d_N + (N-2)\,d_1d_{N-1} + \dots = 0$, and the earlier relations do not involve
+$d_{N-1}$.
+\end{remark}
+
+\begin{remark}[prior art]
+That a formal involution with linear term $-u$ is determined by half of its coefficients is known;
+\cite{Schreiber2024} proves it over a field of characteristic zero with partial Bell polynomials, in the
+exponential normalisation, where denominators appear. As far as an AI agent could read that paper, it does not
+discuss integrality nor involutions of the form $-u/D(u)$. Nothing else was searched. The inverse series of a
+formal group law over $\Z$ is an integral involution of this kind, so the integrality observed in
+Table~\ref{tab:tower} is plausibly a known fact in that language. It is stated here as a question: \emph{is
+$E_{2n}$ in $\Z[d_1, d_3, \dots, d_{2n-1}]$ for every $n$?} It holds for $n \le \TowerHalf$.
+\end{remark}
+
+\section{The tail of an asymptotic formula for \texorpdfstring{$\psi_1$}{psi\_1}}\label{sec:tail}
+
+Let $G(t) = \psi_1(e^{-t})$, where $\psi_1(q) = \sum_{n\ge0} q^{n(n+1)/2}(-q;q)_n$ is one of Ramanujan's fifth-order
+mock theta functions, and
+\[ M(t) = \Bigl(\frac{2}{5-\sqrt5}\Bigr)^{1/2}\Bigl(\frac{\pi}{t}\Bigr)^{1/2}
+ \exp\Bigl(\frac{\pi^2}{60t} + \frac{11t}{60}\Bigr). \]
+An intuition candidate of the project claimed that $M - G$ has an expansion in powers of $t$ governed by one real
+character. Round~7 discarded that claim (H86) and found the value $-873/2$ for the coefficient of $t^3$ consistent with
+certified values at twelve points (H87). Round~8
+tested a generating function for all coefficients.
+
+\subsection{The coefficients}
+
+Define integers $g_k$ and rationals $c_k$ by
+\[ \sum_{k\ge0} g_k\frac{y^{2k}}{(2k)!} = \frac{\cosh 3y}{2\cosh 10y - 1}, \qquad
+ \sum_{k\ge0} c_k t^k = e^{11t/60}\sum_{k\ge0} g_k\frac{(t/60)^k}{k!} . \]
+
+\begin{lemma}\label{lem:kernel}
+For real $y$, $\cosh 15y = \cosh 5y\,(2\cosh 10y - 1)$; hence
+$\cosh 3y/(2\cosh 10y - 1) = \cosh 3y\,\cosh 5y/\cosh 15y$.
+\end{lemma}
+
+\begin{proof}
+$\cosh 3x = 4\cosh^3 x - 3\cosh x = \cosh x\,(4\cosh^2 x - 3) = \cosh x\,(2\cosh 2x - 1)$; take $x = 5y$. The
+second statement follows because $\cosh 5y$ and $\cosh 15y$ do not vanish.
+\end{proof}
+
+\begin{lemma}\label{lem:rec}
+For every $k \ge 0$, $\;g_k + 2\sum_{j=1}^{k}\binom{2k}{2j}\,100^j\,g_{k-j} = 9^k$.
+\end{lemma}
+
+\begin{proof}
+Multiply $\sum_k g_k y^{2k}/(2k)!$ by $2\cosh 10y - 1 = 1 + 2\sum_{j\ge1}100^j y^{2j}/(2j)!$ and compare the
+coefficient of $y^{2k}/(2k)!$ with that of $\cosh 3y$, which is $9^k$.
+\end{proof}
+
+The recurrence gives the integers $g_k$ of Table~\ref{tab:coeff}, and then the rationals $c_k$. In Lean,
+Lemma~\ref{lem:kernel} is proved for all real $y$, and the recurrence and the nine values $c_k$ are checked for
+the listed numbers ($k < 9$), not for all $k$:
+\leaninput{h88_lean}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$k$ & $g_k$ & $c_k$ \\
+\midrule
+\CoeffRows
+\bottomrule
+\end{tabular}
+\caption{The first coefficients, recomputed by the builder of this text from the recurrence of
+Lemma~\ref{lem:rec} and compared with the lists of the Lean file.}\label{tab:coeff}
+\end{table}
+
+\subsection{The certified computation (H88)}
+
+Let $T_5(t) = \sum_{k\le5} c_k t^k$, $t_j = 1/(10\cdot2^j)$ and $R_j = (M(t_j) - G(t_j) - T_5(t_j))/t_j^6$. The
+frozen statement of H88 is: for $j = 6, \dots, 13$, (a) $|R_j - c_6| \le 2|c_7|t_j$ and (b)
+$|R_j - c_6 - c_7t_j| \le 2|c_8|t_j^2$. It was written, with two numerical predictions for $j = 12, 13$, before any
+computation at these two points.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+$j$ & $t_j$ & bits & $R_j$ & $R_j - c_6 - c_7t_j$ & $c_8t_j^2$ & ratio \\
+\midrule
+\HRows
+\bottomrule
+\end{tabular}
+\caption{H88. $R_j$ is enclosed by rational interval arithmetic; the two ends of each enclosure agree to the six
+decimals printed. Generated from \lean{results/H88.json}.}\label{tab:h88}
+\end{table}
+
+Both (a) and (b) hold at the eight points; four perturbed statements fail, as required. The run took \HSeconds~s,
+above the budget of 300~s that the protocol sets, after a first launch that was stopped for being too slow; the
+statement was not changed between the launches. Score \HScore{} in the scale of the loop, after \HTried{} written
+variants of this tail over two rounds. The generating function itself came from an exact search over about
+$1.4$ million combinations fitted on four coefficients; that search is exploration, and the evidence is the data
+it did not use: $c_4$ and the two predicted points. \emph{This is a finite check at eight points. It does not
+show that $M - G$ has an asymptotic expansion.}
+
+\subsection{The tail is a Mordell integral}
+
+Since $\int_{\R} e^{-x^2}x^{2k}\,dx = \sqrt\pi\,(2k)!/(4^k k!)$, the series $\sum_k g_k (t/60)^k/k!$ is, term by
+term, the expansion of
+\[ J(t) = \frac{1}{\sqrt\pi}\int_{\R} e^{-x^2}\,\frac{\cosh 3wx}{2\cosh 10wx - 1}\,dx, \qquad w = (t/15)^{1/2} . \]
+Comparing $M - G$ with $e^{11t/60}J(t)$ itself, after the run of H88, led to the following.
+
+\begin{observation}\label{obs:p1}
+Let $\varphi_0(q) = \sum_{n\ge0} q^{n^2}(-q;q^2)_n$ and $\varphi_1(q) = \sum_{n\ge0} q^{(n+1)^2}(-q;q^2)_n$, two
+other fifth-order mock theta functions, and $p = e^{-\pi^2/t}$. Numerically, for the values of $t$ of
+Tables~\ref{tab:explore} and~\ref{tab:probe},
+\[ \psi_1(e^{-t}) = M(t)\,\Bigl[\varphi_0(-p^2) + \frac{\sqrt5-1}{2}\,p^{-4/5}\,\varphi_1(-p^2)\Bigr]
+ - e^{11t/60}J(t) . \]
+\end{observation}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+$t$ & $p^2$ & $\psi_1(e^{-t})$ & left side minus right side \\
+\midrule
+\ExploreRows
+\bottomrule
+\end{tabular}
+\caption{Observation~\ref{obs:p1} with 130-digit decimal arithmetic (\lean{programme/explore\_mordell5.py}). The
+integral is a trapezoid sum whose error is estimated, not bounded. Largest difference \ExploreGap.}
+\label{tab:explore}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$t$ & $\psi_1(e^{-t})$ & right side & relative gap \\
+\midrule
+\ProbeRows
+\bottomrule
+\end{tabular}
+\caption{The same comparison in double precision by a second program, in Rust (\lean{mordell\_probe}). The gap is
+relative to the sum of the sizes of the three terms; for large $t$ the two terms of the right side are much
+larger than $\psi_1$ and nearly cancel, which is why the right side shows fewer digits there. \ProbeControls{}
+perturbed formulas break.}\label{tab:probe}
+\end{table}
+
+\paragraph{What this is.} Nothing in Observation~\ref{obs:p1} is certified: Table~\ref{tab:explore} has no error
+bound and Table~\ref{tab:probe} is floating point. At $t = 64$ one has $p^2 \approx 0.73$, so about thirty terms of
+$\varphi_0$ and $\varphi_1$ contribute at that precision; an accidental agreement to 120 digits at eight points
+is not a serious possibility, and a wrong constant would show.
+
+\paragraph{It is the classical transformation.} The main term is the behaviour of the fifth-order functions under
+$\tau \mapsto -1/\tau$. In Zwegers' thesis \cite{Zwegers2002}, the vector $F_{5,2}$ has second component
+$2q^{11/60}\psi_1(q)$, and Proposition~4.13 sends it, up to a non-holomorphic part, to
+\[ \sqrt{-i\tau}\;\frac{2}{\sqrt5}\Bigl(\sqrt2\,\sin\frac{2\pi}{5}\;q^{-1/240}\varphi_0(-q^{1/2})
+ + \sqrt2\,\sin\frac{\pi}{5}\;q^{-49/240}\varphi_1(-q^{1/2})\Bigr). \]
+With $e^{-t}$ as the first nome, the second is $q = p^4$, and $\sqrt{-i\tau} = (2\pi/t)^{1/2}$. Then
+$\tfrac12(2\pi/t)^{1/2}\,\tfrac{2}{\sqrt5}\,\sqrt2\,\sin\tfrac{2\pi}{5} = (2/(5-\sqrt5))^{1/2}(\pi/t)^{1/2}$ because
+$\sin^2\tfrac{2\pi}{5} = (5+\sqrt5)/8$; the ratio of the two entries is
+$\sin\tfrac{\pi}{5}/\sin\tfrac{2\pi}{5} = (\sqrt5-1)/2$; and $q^{-1/240} = p^{-1/60}$,
+$q^{-49/240} = p^{-1/60}p^{-4/5}$. These are the constant of $M$, the ratio and the exponents of
+Observation~\ref{obs:p1}, which the exploration had found by fitting. (The pages of the thesis were read through a
+tool that returns the text of the arXiv PDF; the three equalities of this paragraph were checked by hand and in
+floating point, not in Lean.) The thesis does not write the correction term for the fifth order; it says that such
+a term can be given with Mordell's integral. Transformation formulas with explicit Mordell integrals are
+attributed to Watson \cite{Watson1937} and to Gordon and McIntosh \cite{GordonMcIntosh2003,GordonMcIntosh2012};
+\textbf{these three sources could not be read while this text was written.} So the comparison of $J$ with the
+classical correction term is owed. The honest reading is: \emph{the loop found, without knowing it, the Mordell
+integral of a classical transformation formula; H87 and H88 are numerical confirmations of its expansion and are
+probably not new.} If $J$ is the classical term, then by Watson's lemma the expansion of H88 holds to all orders,
+and the error of $M$ as an approximation of $\psi_1$ is that divergent series plus terms of size $M\,p^{6/5}$.
+
+\section{Sums of squares of norms}\label{sec:norms}
+
+A Loeschian number is a value of $a^2 + ab + b^2$. H76 states that the numbers which are not a sum of seven
+squares of Loeschian numbers are $16^jm$ with $m \equiv 8 \pmod{16}$, $m = 121$ or $m = 137$, and that only $137$
+is not a sum of eight. Lean has the descent from $16n$ to $n$ and the three families (\lean{H76.lean}), and the
+following reduction of the remaining direction:
+\leaninput{norms_reduction}
+
+Its first hypothesis, \emph{every $n > 137$ outside the classes $0$ and $8$ modulo $16$ is a sum of at most seven
+squares of Loeschian numbers}, is open. The Rust program of Section~\ref{sec:rust} checks it, and the whole of
+H76, by an exact sieve for $n \le \LoeschRange$: \LoeschSquares{} squares of Loeschian numbers in the range,
+\LoeschNeedEight{} numbers that need at least eight, \LoeschMismatch{} disagreements with the family,
+\LoeschSevenFail{} violations of the seven-squares hypothesis.
+
+For the forms of larger discriminant the question has a short answer.
+
+\begin{proposition}\label{prop:nineteen}
+Let $c \ge 11$ be an integer and $N_c(a,b) = a^2 + ab + cb^2$. Then $79$ is not a sum of fewer than $19$ squares of
+values of $N_c$.
+\end{proposition}
+
+\begin{proof}
+If $b \ne 0$ then $N_c(a,b) = (a + b/2)^2 + (c - \tfrac14)b^2 \ge c - \tfrac14 > 9$. So the values of $N_c$ below
+$9$ are the squares $0, 1, 4$, and the squares of values of $N_c$ that are at most $79$ are $0$, $1$ and $16$. If
+$79 = x + 16y$ with $x$ ones and $y$ sixteens, then $y \le 4$ and $x + y = 79 - 15y \ge 19$.
+\end{proof}
+
+\leaninput{norms_lower}
+
+\begin{remark}
+Every fourth power $a^4 = N_c(a,0)^2$ is a square of a value of $N_c$. So, \emph{given} the theorem that every
+positive integer is a sum of $19$ fourth powers (Balasubramanian, Deshouillers and Dress; see
+\cite{DeshouillersDress1993}), which is not formalised, the largest number of squares of values of $N_c$ needed is
+exactly $19$ for every $c \ge 11$; this covers the discriminants $-43$, $-67$ and $-163$. For $c = 1$ the
+answer stated by H76 is $9$, reached at $137$ only, and checked up to $\LoeschRange$. The cases $c = 2, 3, 5$ were
+not computed.
+\end{remark}
+
+\section{A second computation in Rust}\label{sec:rust}
+
+The crate \lean{dualscale/rust/elenchus\_checks} has no dependency and shares no code with the Python experiments.
+One run (\RustCompiler; \RustWall~s on eight cores) recomputes the numerical content of eight kept statements:
+\RustChecks{} checks and \RustControls{} controls, every check holds and every control fails.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.34\textwidth}lp{0.21\textwidth}cr@{}}
+\toprule
+Check & Kind & Range & Controls & Seconds \\
+\midrule
+\RustRows
+\bottomrule
+\end{tabular}
+\caption{The run of the Rust program. ``Controls'' counts the perturbed statements that fail, as they must.
+Generated from \lean{OUTPUT.jsonl}.}\label{tab:rust}
+\end{table}
+
+The three kinds are not worth the same. \lean{EXACT} is integer arithmetic on a finite range: a proof by
+computation inside the range, to the extent that the program is right. \lean{MULTIPRECISION} is the program's own
+truncating binary arithmetic with guard bits and no error bound: it reproduces the digits of
+Table~\ref{tab:h88} (largest relative gap \TailGap) and does not certify them; it sums the same series for $G$ as
+the Python certificate. \lean{FLOAT} is double precision on grids: it can catch a wrong statement and cannot
+prove a right one. For H83~(b) the exact check covers $n \le \SixRange$ with \SixMismatch{} mismatches.
+The program was written by the same AI agent as the experiments it recomputes. It is a second computation, not an
+independent review.
+
+\section{The Lean files}\label{sec:lean}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrp{0.33\textwidth}l@{}}
+\toprule
+File & thm. & ax. & Content & SHA-256 (12) \\
+\midrule
+\LeanRows
+\bottomrule
+\end{tabular}
+\caption{Files of \lean{dualscale/lean/DualScale/Elenchus/Autoresearch/} used in this text. ``thm.'' counts
+\lean{theorem} and \lean{lemma}; ``ax.'' counts the \lean{\#print axioms} lines of the file; the last column is the
+beginning of the SHA-256 of the file.}
+\label{tab:lean}
+\end{table}
+
+Each file was compiled on one machine with \lean{lake env lean} in the package \lean{dualscale/lean}
+(\lean{\ToolchainMain}, Mathlib), with exit code 0; every \lean{\#print axioms} line lists only \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}, or fewer. No file contains \lean{sorry}, \lean{admit} or an
+\lean{axiom} declaration. \textbf{No continuous-integration workflow compiles these files}, no independent kernel
+replay was run, and no mutant of a statement was tested. The relation tables of \lean{H61Coefficients.lean} were
+generated by a script and are checked by the kernel; the script is not in the repository.
+
+\section{What is not proved}\label{sec:open}
+
+\begin{itemize}
+\item \textbf{H61.} The tower beyond degree~8 in Lean; integrality of $E_{2n}$ for all $n$; the link between $D$
+and the Euler expansion of Ramanujan's function. Proposition~\ref{prop:genocchi} has a written proof that nobody
+has read.
+\item \textbf{H87, H88.} That $M - G$ has an asymptotic expansion, and the value of any coefficient as a limit.
+Observation~\ref{obs:p1} is uncertified, and the comparison of its integral with
+\cite{Watson1937,GordonMcIntosh2003} is owed. In
+Lean there is only the arithmetic of the coefficients.
+\item \textbf{H76.} The seven-squares hypothesis beyond $\LoeschRange$. The upper bound $19$ of
+Section~\ref{sec:norms} rests on a theorem of the literature that is not formalised.
+\item \textbf{The other kept statements.} Those of level~C are certified computations, not Lean proofs: Jacobi's
+six-square theorem and Poisson summation for the hexagonal lattice are not in Mathlib, and the statements that
+depend on them are written in Lean as open propositions (\lean{IntuitionOpen.lean}). Those of level~F are finite
+checks.
+\item \textbf{Novelty.} None is claimed. The searches were short: titles and abstracts, a few pages read by
+agents.
+\item \textbf{Review.} No human has read the statements, the proofs, the Lean files, the programs or this text.
+Unlike the files of the round-5 text, nothing here has been read by a second model family.
+\end{itemize}
+
+\section{How to reproduce}
+
+\begin{Verbatim}[fontsize=\small]
+git clone https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic
+# the register and the table of corrections
+python3 docs/elenchus/autoresearch/register/make_register.py
+# Lean (v4.34.0-rc2), one file at a time; H61Coefficients imports H61Full
+cd dualscale/lean && lake exe cache get
+lake build DualScale.Elenchus.Autoresearch.H61Full
+lake env lean DualScale/Elenchus/Autoresearch/H61Coefficients.lean
+lake env lean DualScale/Elenchus/Autoresearch/H88Checks.lean
+# H88 (Python standard library; about eight minutes)
+cd ../.. && python3 docs/elenchus/autoresearch/experiments/h88.py
+# the tower to degree 18, and the exploration of Section 4.3
+python3 docs/elenchus/autoresearch/programme/involution_tower.py
+python3 docs/elenchus/autoresearch/programme/explore_mordell5.py
+# Rust (no dependency; about twenty minutes on eight cores)
+export CARGO_TARGET_DIR=/path/outside/the/repository
+cargo build --release --manifest-path dualscale/rust/elenchus_checks/Cargo.toml
+$CARGO_TARGET_DIR/release/elenchus_checks 1000000000 1000000
+$CARGO_TARGET_DIR/release/mordell_probe
+\end{Verbatim}
+
+\bibliographystyle{plainnat}
+\bibliography{generated/refs}
+\end{document}

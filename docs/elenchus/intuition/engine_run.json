@@ -1,0 +1,925 @@
+{
+ "n_total": 160,
+ "n_fit": 40,
+ "seed": 20261226,
+ "all_as_declared": true,
+ "results": [
+  {
+   "key": "Z2_alt",
+   "description": "Z^2, alternating charges",
+   "rank": 2,
+   "candidate": "I01",
+   "source": "classical (Jacobi); pattern of p117-01",
+   "hook": "FrustratedOptimality (charged lattice sums, frustration index)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "1",
+    "S[1,chi4;0](q^1)",
+    "S[1,chi4;0](q^2)",
+    "S[1,chi4;0](q^4)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,chi4;0](q^1)",
+     "S[1,chi4;0](q^2)"
+    ],
+    "unmatched": 0,
+    "cost": 3,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,chi4;0](q^1)",
+     "S[1,chi4;0](q^2)"
+    ],
+    "unmatched": 0,
+    "cost": 3
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "1": "1",
+    "S[1,chi4;0](q^1)": "-4",
+    "S[1,chi4;0](q^2)": "8"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": true,
+    "l_products": [
+     "zeta(s) L(s,chi4)"
+    ],
+    "elementary_factor": "(-4) + (8)*2^(-s)",
+    "zero_lines": [
+     "1"
+    ],
+    "critical_abscissa": "1",
+    "reading": "one product; the elementary factor has zeros on Re s = rank/2: frustration index exactly 0"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "Z4_alt",
+   "description": "Z^4, alternating charges",
+   "rank": 4,
+   "candidate": "I01",
+   "source": "classical (Jacobi); pattern of p117-01",
+   "hook": "FrustratedOptimality (charged lattice sums, frustration index)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "1",
+    "S[1,1;1](q^1)",
+    "S[1,1;1](q^2)",
+    "S[1,1;1](q^4)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,1;1](q^1)",
+     "S[1,1;1](q^2)",
+     "S[1,1;1](q^4)"
+    ],
+    "unmatched": 0,
+    "cost": 5,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,1;1](q^1)",
+     "S[1,1;1](q^2)",
+     "S[1,1;1](q^4)"
+    ],
+    "unmatched": 0,
+    "cost": 5
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "1": "1",
+    "S[1,1;1](q^1)": "-8",
+    "S[1,1;1](q^2)": "48",
+    "S[1,1;1](q^4)": "-64"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": true,
+    "l_products": [
+     "zeta(s) zeta(s-1)"
+    ],
+    "elementary_factor": "(-8) + (48)*2^(-s) + (-64)*2^(-2s)",
+    "zero_lines": [
+     "1",
+     "2"
+    ],
+    "critical_abscissa": "2",
+    "reading": "one product; the elementary factor has zeros on Re s = rank/2: frustration index exactly 0"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "Z8_alt",
+   "description": "Z^8, alternating charges (also E8 charged by D8)",
+   "rank": 8,
+   "candidate": "I01",
+   "source": "lost notebook p117-01",
+   "hook": "FrustratedOptimality (charged lattice sums, frustration index)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "1",
+    "S[1,1;3](q^1)",
+    "S[1,1;3](q^2)",
+    "S[1,1;3](q^4)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,1;3](q^1)",
+     "S[1,1;3](q^2)"
+    ],
+    "unmatched": 0,
+    "cost": 3,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,1;3](q^1)",
+     "S[1,1;3](q^2)"
+    ],
+    "unmatched": 0,
+    "cost": 3
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "1": "1",
+    "S[1,1;3](q^1)": "-16",
+    "S[1,1;3](q^2)": "256"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": true,
+    "l_products": [
+     "zeta(s) zeta(s-3)"
+    ],
+    "elementary_factor": "(-16) + (256)*2^(-s)",
+    "zero_lines": [
+     "4"
+    ],
+    "critical_abscissa": "4",
+    "reading": "one product; the elementary factor has zeros on Re s = rank/2: frustration index exactly 0"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "Z8",
+   "description": "Z^8, no charge",
+   "rank": 8,
+   "candidate": "I01 (companion)",
+   "source": "classical",
+   "hook": "FrustratedOptimality (charged lattice sums, frustration index)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "1",
+    "S[1,1;3](q^1)",
+    "S[1,1;3](q^2)",
+    "S[1,1;3](q^4)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,1;3](q^1)",
+     "S[1,1;3](q^2)",
+     "S[1,1;3](q^4)"
+    ],
+    "unmatched": 0,
+    "cost": 5,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,1;3](q^1)",
+     "S[1,1;3](q^2)",
+     "S[1,1;3](q^4)"
+    ],
+    "unmatched": 0,
+    "cost": 5
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "1": "1",
+    "S[1,1;3](q^1)": "16",
+    "S[1,1;3](q^2)": "-32",
+    "S[1,1;3](q^4)": "256"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": true,
+    "l_products": [
+     "zeta(s) zeta(s-3)"
+    ],
+    "elementary_factor": "(16) + (-32)*2^(-s) + (256)*2^(-2s)",
+    "zero_lines": [
+     "2"
+    ],
+    "critical_abscissa": "4",
+    "reading": "one product; elementary zeros left of rank/2: frustration index at most 0, equal to -1/2 if the L-functions satisfy the Riemann hypothesis"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "Z8_half",
+   "description": "(Z + 1/2)^8, the other half of E8 by |v|^2/2",
+   "rank": 8,
+   "candidate": "I01 (companion)",
+   "source": "lost notebook p117-02",
+   "hook": "FrustratedOptimality (charged lattice sums, frustration index)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "1",
+    "S[1,1;3](q^1)",
+    "S[1,1;3](q^2)",
+    "S[1,1;3](q^4)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "S[1,1;3](q^1)",
+     "S[1,1;3](q^2)"
+    ],
+    "unmatched": 0,
+    "cost": 3,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "S[1,1;3](q^1)",
+     "S[1,1;3](q^2)"
+    ],
+    "unmatched": 0,
+    "cost": 3
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "S[1,1;3](q^1)": "256",
+    "S[1,1;3](q^2)": "-256"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": true,
+    "l_products": [
+     "zeta(s) zeta(s-3)"
+    ],
+    "elementary_factor": "(256) + (-256)*2^(-s)",
+    "zero_lines": [
+     "0"
+    ],
+    "critical_abscissa": "4",
+    "reading": "one product; elementary zeros left of rank/2: frustration index at most 0, equal to -1/2 if the L-functions satisfy the Riemann hypothesis"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "Z6_alt",
+   "description": "Z^6, alternating charges",
+   "rank": 6,
+   "candidate": "I03",
+   "source": "classical (Jacobi)",
+   "hook": "FrustratedOptimality (charged lattice sums, frustration index)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "1",
+    "S[chi4,1;2](q^1)",
+    "S[1,chi4;2](q^1)",
+    "S[chi4,1;2](q^2)",
+    "S[1,chi4;2](q^2)",
+    "S[chi4,1;2](q^4)",
+    "S[1,chi4;2](q^4)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[chi4,1;2](q^1)",
+     "S[1,chi4;2](q^1)",
+     "S[chi4,1;2](q^2)",
+     "S[1,chi4;2](q^2)"
+    ],
+    "unmatched": 0,
+    "cost": 6,
+    "subsets_evaluated": 84
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[chi4,1;2](q^1)",
+     "S[1,chi4;2](q^1)",
+     "S[chi4,1;2](q^2)",
+     "S[1,chi4;2](q^2)"
+    ],
+    "unmatched": 0,
+    "cost": 6
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "1": "1",
+    "S[chi4,1;2](q^1)": "-16",
+    "S[1,chi4;2](q^1)": "4",
+    "S[chi4,1;2](q^2)": "128",
+    "S[1,chi4;2](q^2)": "-8"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": false,
+    "l_products": [
+     "L(s,chi4) zeta(s-2)",
+     "zeta(s) L(s-2,chi4)"
+    ],
+    "elementary_factor": "",
+    "zero_lines": [],
+    "critical_abscissa": "3",
+    "reading": "sum of several products of L-functions: zeros not determined by this decomposition"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "A2",
+   "description": "triangular lattice, no charge",
+   "rank": 2,
+   "candidate": "I02 (companion)",
+   "source": "classical; lost notebook p054-13",
+   "hook": "FrustratedOptimality (charged lattice sums, frustration index)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "1",
+    "S[1,chi3;0](q^1)",
+    "S[1,chi3;0](q^3)",
+    "S[1,chi3;0](q^9)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,chi3;0](q^1)"
+    ],
+    "unmatched": 0,
+    "cost": 1,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,chi3;0](q^1)"
+    ],
+    "unmatched": 0,
+    "cost": 1
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "1": "1",
+    "S[1,chi3;0](q^1)": "6"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": true,
+    "l_products": [
+     "zeta(s) L(s,chi3)"
+    ],
+    "elementary_factor": "(6)",
+    "zero_lines": [],
+    "critical_abscissa": "1",
+    "reading": "one product; elementary zeros left of rank/2: frustration index at most 0, equal to -1/2 if the L-functions satisfy the Riemann hypothesis"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "A2_z3",
+   "description": "triangular lattice, three charges 1, w, w^2",
+   "rank": 2,
+   "candidate": "I02",
+   "source": "lost notebook p054-13, p047-01",
+   "hook": "FrustratedOptimality (charged lattice sums, frustration index)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "1",
+    "S[1,chi3;0](q^1)",
+    "S[1,chi3;0](q^3)",
+    "S[1,chi3;0](q^9)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,chi3;0](q^1)",
+     "S[1,chi3;0](q^3)"
+    ],
+    "unmatched": 0,
+    "cost": 3,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,chi3;0](q^1)",
+     "S[1,chi3;0](q^3)"
+    ],
+    "unmatched": 0,
+    "cost": 3
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "1": "1",
+    "S[1,chi3;0](q^1)": "-3",
+    "S[1,chi3;0](q^3)": "9"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": true,
+    "l_products": [
+     "zeta(s) L(s,chi3)"
+    ],
+    "elementary_factor": "(-3) + (9)*3^(-s)",
+    "zero_lines": [
+     "1"
+    ],
+    "critical_abscissa": "1",
+    "reading": "one product; the elementary factor has zeros on Re s = rank/2: frustration index exactly 0"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "A2xA2",
+   "description": "two copies of the triangular lattice",
+   "rank": 4,
+   "candidate": "I02 (companion)",
+   "source": "classical",
+   "hook": "FrustratedOptimality (charged lattice sums, frustration index)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "1",
+    "S[1,1;1](q^1)",
+    "S[1,1;1](q^3)",
+    "S[1,1;1](q^9)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,1;1](q^1)",
+     "S[1,1;1](q^3)"
+    ],
+    "unmatched": 0,
+    "cost": 3,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,1;1](q^1)",
+     "S[1,1;1](q^3)"
+    ],
+    "unmatched": 0,
+    "cost": 3
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "1": "1",
+    "S[1,1;1](q^1)": "12",
+    "S[1,1;1](q^3)": "-36"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": true,
+    "l_products": [
+     "zeta(s) zeta(s-1)"
+    ],
+    "elementary_factor": "(12) + (-36)*3^(-s)",
+    "zero_lines": [
+     "1"
+    ],
+    "critical_abscissa": "2",
+    "reading": "one product; elementary zeros left of rank/2: frustration index at most 0, equal to -1/2 if the L-functions satisfy the Riemann hypothesis"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "A2_cosets",
+   "description": "a(q) from its sublattice of index 3 and the hole translate",
+   "rank": 2,
+   "candidate": "I08 (i)",
+   "source": "lost notebook p054-13, p047-01",
+   "hook": "StringTheoryFormalization (characters of the A2 torus)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "a(q^3)",
+    "q*hole(q^3)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "a(q^3)",
+     "q*hole(q^3)"
+    ],
+    "unmatched": 0,
+    "cost": 4,
+    "subsets_evaluated": 4
+   },
+   "exhaustive_control": {
+    "support": [
+     "a(q^3)",
+     "q*hole(q^3)"
+    ],
+    "unmatched": 0,
+    "cost": 4
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "a(q^3)": "1",
+    "q*hole(q^3)": "2"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": false,
+    "l_products": [],
+    "elementary_factor": "",
+    "zero_lines": [],
+    "critical_abscissa": "1",
+    "reading": "uses atoms without a known Dirichlet series: not read"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "A2_z3_redundant",
+   "description": "b(q) in a dictionary with several exact answers",
+   "rank": 2,
+   "candidate": "I02, I08 (ii)",
+   "source": "lost notebook p054-13, p047-01",
+   "hook": "FrustratedOptimality (charged lattice sums, frustration index)",
+   "is_control": false,
+   "expect_exact": true,
+   "atoms": [
+    "1",
+    "S[1,chi3;0](q^1)",
+    "S[1,chi3;0](q^3)",
+    "S[1,chi3;0](q^9)",
+    "a(q)",
+    "a(q^3)",
+    "q*hole(q^3)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 40,
+    "n_fit": 40,
+    "unique": false
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,chi3;0](q^1)",
+     "q*hole(q^3)"
+    ],
+    "unmatched": 0,
+    "cost": 3,
+    "subsets_evaluated": 92
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,chi3;0](q^1)",
+     "q*hole(q^3)"
+    ],
+    "unmatched": 0,
+    "cost": 3
+   },
+   "genetic_equals_control": true,
+   "exact": true,
+   "combination": {
+    "1": "1",
+    "S[1,chi3;0](q^1)": "6",
+    "q*hole(q^3)": "-3"
+   },
+   "unique_on_support": true,
+   "held_out": {
+    "from": 40,
+    "to": 160,
+    "first_disagreement": null
+   },
+   "epstein": {
+    "factorised": false,
+    "l_products": [],
+    "elementary_factor": "",
+    "zero_lines": [],
+    "critical_abscissa": "1",
+    "reading": "uses atoms without a known Dirichlet series: not read"
+   },
+   "behaves_as_declared": true
+  },
+  {
+   "key": "NaCl",
+   "description": "Z^3, alternating charges (rock salt)",
+   "rank": 3,
+   "candidate": "none",
+   "source": "none",
+   "hook": "FrustratedOptimality (NaCl); expected negative: no atom of weight 3/2 in the dictionary",
+   "is_control": false,
+   "expect_exact": false,
+   "atoms": [
+    "1",
+    "S[1,chi4;0](q^1)",
+    "S[1,1;1](q^1)",
+    "S[1,chi4;0](q^2)",
+    "S[1,1;1](q^2)",
+    "S[1,chi4;0](q^4)",
+    "S[1,1;1](q^4)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 5,
+    "n_fit": 40,
+    "unique": false
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,chi4;0](q^1)",
+     "S[1,1;1](q^1)",
+     "S[1,1;1](q^2)",
+     "S[1,1;1](q^4)"
+    ],
+    "unmatched": 35,
+    "cost": 6,
+    "subsets_evaluated": 92
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,chi4;0](q^1)",
+     "S[1,1;1](q^1)",
+     "S[1,1;1](q^2)",
+     "S[1,1;1](q^4)"
+    ],
+    "unmatched": 35,
+    "cost": 6
+   },
+   "genetic_equals_control": true,
+   "exact": false,
+   "behaves_as_declared": true
+  },
+  {
+   "key": "CONTROL_mutated",
+   "description": "Z^8 alternating with one coefficient changed by 1",
+   "rank": 8,
+   "candidate": "control",
+   "source": "control",
+   "hook": "must fail",
+   "is_control": true,
+   "expect_exact": false,
+   "atoms": [
+    "1",
+    "S[1,1;3](q^1)",
+    "S[1,1;3](q^2)",
+    "S[1,1;3](q^4)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 7,
+    "n_fit": 40,
+    "unique": true
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,1;3](q^1)",
+     "S[1,1;3](q^2)"
+    ],
+    "unmatched": 33,
+    "cost": 3,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,1;3](q^1)",
+     "S[1,1;3](q^2)"
+    ],
+    "unmatched": 33,
+    "cost": 3
+   },
+   "genetic_equals_control": true,
+   "exact": false,
+   "behaves_as_declared": true
+  },
+  {
+   "key": "CONTROL_wrong_character",
+   "description": "triangular lattice in the dictionary of the character mod 4",
+   "rank": 2,
+   "candidate": "control",
+   "source": "control",
+   "hook": "must fail",
+   "is_control": true,
+   "expect_exact": false,
+   "atoms": [
+    "1",
+    "S[1,chi4;0](q^1)",
+    "S[1,chi4;0](q^2)",
+    "S[1,chi4;0](q^4)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 3,
+    "n_fit": 40,
+    "unique": false
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,chi4;0](q^1)",
+     "S[1,chi4;0](q^2)"
+    ],
+    "unmatched": 37,
+    "cost": 3,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,chi4;0](q^1)",
+     "S[1,chi4;0](q^2)"
+    ],
+    "unmatched": 37,
+    "cost": 3
+   },
+   "genetic_equals_control": true,
+   "exact": false,
+   "behaves_as_declared": true
+  },
+  {
+   "key": "CONTROL_shuffled",
+   "description": "Z^4 alternating with coefficients 3 and 5 exchanged",
+   "rank": 4,
+   "candidate": "control",
+   "source": "control",
+   "hook": "must fail",
+   "is_control": true,
+   "expect_exact": false,
+   "atoms": [
+    "1",
+    "S[1,1;1](q^1)",
+    "S[1,1;1](q^2)",
+    "S[1,1;1](q^4)"
+   ],
+   "full_dictionary": {
+    "matched_prefix": 3,
+    "n_fit": 40,
+    "unique": false
+   },
+   "genetic": {
+    "seed": 20261226,
+    "support": [
+     "1",
+     "S[1,1;1](q^1)",
+     "S[1,1;1](q^2)"
+    ],
+    "unmatched": 37,
+    "cost": 3,
+    "subsets_evaluated": 16
+   },
+   "exhaustive_control": {
+    "support": [
+     "1",
+     "S[1,1;1](q^1)",
+     "S[1,1;1](q^2)"
+    ],
+    "unmatched": 37,
+    "cost": 3
+   },
+   "genetic_equals_control": true,
+   "exact": false,
+   "behaves_as_declared": true
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "id": "H85",
+ "status": "keep",
+ "status_note": "True on the certified computation, given the Poisson formula for a. (i) D(p)/p^3 >= 44/25 = 1.7600 > 0 for every p in (0, 1/2] (explicit rational bound, decreasing in p). (ii) for every p in [9/20, 1): y <= 3/10 and B(y)/y >= 136729/1893458 = 0.0722 > 0, so D > 0 (Poisson formula taken as known). Since 9/20 < 1/2, (i) and (ii) cover (0, 1). (iii) independently of the Poisson formula, D > 0 on [2/5, 17/20] by 336 cells, smallest certified lower bound 3.726e-05, smallest cell width 6.061e-05.",
+ "score": 7,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "bounds valid at every point of (0, p0] and of [p1, 1), not at sample points; a second certificate by cells on the middle range that does not use the Poisson formula; 2 controls refuted by certified points; the Poisson identity and the two forms of D compared by enclosures at several points",
+  "N": "a short derivation from the Poisson formula and r(k) <= 6k (it is the proof given here); not an obvious corollary of Montgomery's theorem, since the comparison is not between two lattices",
+  "V": "not found in the searched snippets; not a claim of novelty",
+  "F": "a general statement; in Lean the range (i) is elementary once the theta series is summable with r(k) <= 6k; the range (ii) needs the Poisson formula for a (Mathlib has the one-dimensional Jacobi theta transformation; a(q) = theta_3(q) theta_3(q^3) + theta_2(q) theta_2(q^3) would have to be proved): days"
+ },
+ "statement": "With a(x) = sum over integers m, n of x^(m^2 + mn + n^2), the inequality 2 a(p^3) + a(p^12) - 3 a(p^4) > 0 holds for every real p with 0 < p < 1.",
+ "what_is_and_is_not_shown": "Shown, with exact rational arithmetic and integer-endpoint intervals: the three range certificates of the status note, for EVERY p of each range (monotone bounds; no sampling). Analytic inputs not proved here: the Poisson formula a(e^-u) = (2 pi/(sqrt 3 u)) a(e^(-4 pi^2/(3u))) (TAKEN AS KNOWN; compared numerically at u = 1/2, 1, 2, 7/2, which is a cross-check and not a proof); r(k) <= 6k (elementary, argument in the docstring of round7_lib; checked exactly for k <= 6000). Without the Poisson formula, what is certified is D > 0 on (0, max(p0, m1)] only: (0, 17/20]. NOT shown: the Poisson formula for a (taken as known; the certificate on [p1, 1) depends on it); a Lean proof; any statement about energies of non-lattice configurations other than this one comparison.",
+ "evidence": "One launch of experiments/h85.py: ok = True, 338 cases, 0.4 s, exit code 0. True on the certified computation, given the Poisson formula for a. (i) D(p)/p^3 >= 44/25 = 1.7600 > 0 for every p in (0, 1/2] (explicit rational bound, decreasing in p). (ii) for every p in [9/20, 1): y <= 3/10 and B(y)/y >= 136729/1893458 = 0.0722 > 0, so D > 0 (Poisson formula taken as known). Since 9/20 < 1/2, (i) and (ii) cover (0, 1). (iii) independently of the Poisson formula, D > 0 on [2/5, 17/20] by 336 cells, smallest certified lower bound 3.726e-05, smallest cell width 6.061e-05.",
+ "controls": "2 of 2 perturbed statements are false, as required. 'D(p) > 2 p^3 on (0, 1)': refuted at p = 3/5 (value -0.0564 < 0), and the cell certificate applied to it fails. 'the inequality with a(p^13) in place of a(p^12) on [p1, 1)': the combination equals -0.2196 < 0 at p = 9/10. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "none; first launch.",
+ "run": {
+  "cases": 338,
+  "controls_failed": 2,
+  "controls_total": 2,
+  "id": "H85",
+  "ok": true,
+  "range": "p in (0, 1): (0, 1/2] series bound, [9/20, 1) Poisson side, [2/5, 17/20] cells",
+  "seconds": 0.4
+ },
+ "run_detail": {
+  "D direct against Poisson side": {
+   "1/2": {
+    "Poisson side": [
+     0.3981742412288362,
+     0.3981742412288362
+    ],
+    "direct": [
+     0.3981742412288362,
+     0.3981742412288362
+    ],
+    "overlap and bounds respected": true
+   },
+   "17/20": {
+    "Poisson side": [
+     0.013098102687926029,
+     0.013098102687926029
+    ],
+    "direct": [
+     0.013098102687926029,
+     0.013098102687926029
+    ],
+    "overlap and bounds respected": true
+   },
+   "3/4": {
+    "Poisson side": [
+     0.13884153401322907,
+     0.13884153401322907
+    ],
+    "direct": [
+     0.13884153401322907,
+     0.13884153401322907
+    ],
+    "overlap and bounds respected": true
+   },
+   "3/5": {
+    "Poisson side": [
+     0.3755710688451996,
+     0.3755710688451996
+    ],
+    "direct": [
+     0.3755710688451996,
+     0.3755710688451996
+    ],
+    "overlap and bounds respected": true
+   },
+   "9/20": {
+    "Poisson side": [
+     0.3644180233734209,
+     0.3644180233734209
+    ],
+    "direct": [
+     0.3644180233734209,
+     0.3644180233734209
+    ],
+    "overlap and bounds respected": true
+   }
+  },
+  "Poisson identity, both sides enclosed (cross-check, not a proof)": {
+   "1": {
+    "Poisson side": 3.6276406738534166,
+    "a(e^-u)": 3.6276406738534166,
+    "overlap": true
+   },
+   "1/2": {
+    "Poisson side": 7.255197457098541,
+    "a(e^-u)": 7.255197457098541,
+    "overlap": true
+   },
+   "2": {
+    "Poisson side": 1.8289070582594906,
+    "a(e^-u)": 1.8289070582594906,
+    "overlap": true
+   },
+   "7/2": {
+    "Poisson side": 1.1813545086772175,
+    "a(e^-u)": 1.1813545086772175,
+    "overlap": true
+   }
+  },
+  "certified: D(p) > 0 for every p in (0, 1)": true,
+  "control: cell certificate of D - kappa p^m on range (iii) [ok, cells, width, failing interval]": [
+   false,
+   0,
+   0.45,
+   [
+    0.849939385775862,
+    0.85
+   ]
+  ],
+  "control: point refuting D > kappa p^m": [
+   "3/5",
+   [
+    -0.056428931154800424,
+    -0.056428931154800424
+   ]
+  ],
+  "control: value of the swapped combination at ctl_point": [
+   "9/10",
+   [
+    -0.2196392603321609,
+    -0.2196392603321609
+   ]
+  ],
+  "controls_hold(should be false)": {
+   "D(p) > 2 p^3 on (0, 1) [refuted by a certified point; the cell certificate must also fail]": false,
+   "the inequality with a(p^13) in place of a(p^12) on [p1, 1) [refuted at p = 9/10 >= p1]": false
+  },
+  "cross-checks ok": true,
+  "non-vacuity ok": true,
+  "non-vacuity: g(9/10) < 0 and G(9/10) < 0 (the analytic bounds are not always positive)": [
+   -124.97795018585455,
+   -49.131677128579405
+  ],
+  "r(k) <= 6k for 1 <= k <= 6000 and r(0) = 1 (exact counts)": true,
+  "r(k) = 6 sum_{d|k} chi_-3(d) for k <= 600": true,
+  "range (i) certified": true,
+  "range (i): certified lower bound g(p0) of D(p)/p^e_min on (0, p0] (exact)": [
+   "44/25",
+   1.76
+  ],
+  "range (i): p0": "1/2",
+  "range (ii) certified (Poisson formula taken as known)": true,
+  "range (ii): certified lower bound G(y1) of B(y)/y on (0, y1] (exact)": [
+   "136729/1893458",
+   0.07221126637084108
+  ],
+  "range (ii): enclosure of y(p1), and y(p1) <= y1": [
+   [
+    0.25325960997223307,
+    0.25325960997223307
+   ],
+   true
+  ],
+  "range (ii): p1, y1": [
+   "9/20",
+   "3/10"
+  ],
+  "range (iii): [m0, m1]": [
+   "2/5",
+   "17/20"
+  ],
+  "range (iii): [ok, cells, smallest cell width, failing interval]": [
+   true,
+   336,
+   6.0614224137931034e-05,
+   null
+  ],
+  "range (iii): enclosure evaluations (cells and refused cells)": 643,
+  "range (iii): smallest certified lower bound of D over the cells": 3.725674500413047e-05,
+  "ranges (i) and (ii) overlap by themselves (p1 <= p0)": true,
+  "statements_tried": 3,
+  "terms (c_i, e_i)": [
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    -3,
+    4
+   ]
+  ],
+  "the ranges cover (0, 1): m0 <= p0 and p1 <= m1, or p1 <= p0": true
+ },
+ "statements_tried": 3,
+ "novelty_search": "Web search of 2026-12-26, one mathematics-only query: 'honeycomb versus triangular lattice Gaussian energy same density theta function inequality proof Montgomery Betermin'. Read as titles and snippets only. Found: Montgomery's theorem (triangular lattice minimal among Bravais lattices), Betermin 'Minimal soft lattice theta functions' (honeycomb theta as an average of two translated triangular theta functions), Betermin-Faulhuber-Steinerberger, a 2025 note on polarization of the honeycomb. No statement of this exact inequality was seen; no paper was opened. 'Not found in snippets' is not a claim of novelty: the comparison may well follow from published results.",
+ "lean_plan": "Statement: for 0 < p < 1, the tsum form of the inequality with a(x) = sum' over Z^2 of x^(m^2+mn+n^2). Lemmas: (1) summability and a(x) - 1 <= 6x/(1-x)^2 from r(k) <= 6k; (2) range (i) by the rational bound; (3) the Poisson formula for a, from Real.tsum_exp_neg_mul_int_sq / jacobiTheta_S_smul (Mathlib names to be checked) applied to the two one-dimensional theta factors; (4) range (ii) by the rational bound and y(p1) <= y1 (one numerical inequality on pi and log). Days.",
+ "scripts": [
+  "experiments/h85.py",
+  "experiments/round7_lib.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 7,
+ "date": "2026-12-26"
+}

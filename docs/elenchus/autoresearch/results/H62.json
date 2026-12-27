@@ -1,0 +1,163 @@
+{
+ "id": "H62",
+ "status": "keep",
+ "status_note": "True for 0 <= n <= 200: (i) and (ii) hold, and for k = 3..6 the combination is G_k/R^k with G_3 = 27 Q^3 - 12 R^2, G_4 = 81 Q^4 - 48 Q R^2, G_5 = 243 Q^5 - 180 Q^2 R^2, G_6 = 729 Q^6 - 648 Q^3 R^2 + 48 R^4 (coefficients fitted on the first 2 or 3 values of n, then verified on 198 or 199 more).",
+ "score": 5,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "statement": "With Q = 1 + 240 sum k^3 x^k/(1-x^k), R = 1 - 504 sum k^5 x^k/(1-x^k) and phi = 1 + 24 sum_{k odd} k x^k/(1-x^k), for every n >= 0: (i) 3 [x^n](Q/R) + [x^n](1/phi) = 4 [x^(2n)](1/phi); (ii) 9 [x^n](Q^2/R^2) = [x^n](1/phi^2) + 8 [x^(2n)](1/phi^2); (iii) for k = 3, 4, 5, 6 there is G_k in the Q-span of the monomials Q^a R^b with 4a + 6b = 4k such that (-1)^k [x^n] phi^(-k) + 2^(k+1) [x^(2n)] phi^(-k) = [x^n](G_k/R^k).",
+ "what_is_and_is_not_shown": "Shown: equality of integer sequences for n <= 200, one method only (no second computation: E = 2). Not shown: all n. Expected reason, not checked: the trace from Gamma_0(2) to level 1 of the meromorphic form phi^-k of weight -2k.",
+ "evidence": "One run of experiments/h62.py: ok = True, range '0 <= n <= 200 (series to x^401), k = 1..6', 1206 cases, 12.6 s. True for 0 <= n <= 200: (i) and (ii) hold, and for k = 3..6 the combination is G_k/R^k with G_3 = 27 Q^3 - 12 R^2, G_4 = 81 Q^4 - 48 Q R^2, G_5 = 243 Q^5 - 180 Q^2 R^2, G_6 = 729 Q^6 - 648 Q^3 R^2 + 48 R^4 (coefficients fitted on the first 2 or 3 values of n, then verified on 198 or 199 more).",
+ "controls": "5 of 5 perturbed statements are false, as required.",
+ "counterexample": null,
+ "run": {
+  "cases": 1206,
+  "controls_failed": 5,
+  "controls_total": 5,
+  "id": "H62",
+  "ok": true,
+  "range": "0 <= n <= 200 (series to x^401), k = 1..6",
+  "seconds": 12.6
+ },
+ "run_detail": {
+  "(i) holds for n <= N": true,
+  "(ii) holds for n <= N": true,
+  "(iii)": {
+   "1": {
+    "coefficients": [
+     "3"
+    ],
+    "fitted_on_n": [
+     0
+    ],
+    "holds": true,
+    "monomials": [
+     "Q^1 R^0"
+    ],
+    "verified_n": 200
+   },
+   "2": {
+    "coefficients": [
+     "9"
+    ],
+    "fitted_on_n": [
+     0
+    ],
+    "holds": true,
+    "monomials": [
+     "Q^2 R^0"
+    ],
+    "verified_n": 200
+   },
+   "3": {
+    "coefficients": [
+     "27",
+     "-12"
+    ],
+    "fitted_on_n": [
+     0,
+     1
+    ],
+    "holds": true,
+    "monomials": [
+     "Q^3 R^0",
+     "Q^0 R^2"
+    ],
+    "verified_n": 199
+   },
+   "4": {
+    "coefficients": [
+     "81",
+     "-48"
+    ],
+    "fitted_on_n": [
+     0,
+     1
+    ],
+    "holds": true,
+    "monomials": [
+     "Q^4 R^0",
+     "Q^1 R^2"
+    ],
+    "verified_n": 199
+   },
+   "5": {
+    "coefficients": [
+     "243",
+     "-180"
+    ],
+    "fitted_on_n": [
+     0,
+     1
+    ],
+    "holds": true,
+    "monomials": [
+     "Q^5 R^0",
+     "Q^2 R^2"
+    ],
+    "verified_n": 199
+   },
+   "6": {
+    "coefficients": [
+     "729",
+     "-648",
+     "48"
+    ],
+    "fitted_on_n": [
+     0,
+     1,
+     2
+    ],
+    "holds": true,
+    "monomials": [
+     "Q^6 R^0",
+     "Q^3 R^2",
+     "Q^0 R^4"
+    ],
+    "verified_n": 198
+   }
+  },
+  "[x^n] Q/R, n <= 4": [
+   1,
+   744,
+   393768,
+   210962976,
+   112966533672
+  ],
+  "b_n = [x^n] 1/phi, n <= 6": [
+   1,
+   -24,
+   552,
+   -12768,
+   295464,
+   -6837264,
+   158219040
+  ],
+  "calibration k = 1, 2 gives G_1 = 3 Q, G_2 = 9 Q^2": true,
+  "controls_hold(should be false)": {
+   "(i) with 4 replaced by 2": false,
+   "(i) with [x^(2n+1)]": false,
+   "(i) with phi replaced by E2": false,
+   "(i) with the sign of [x^n](1/phi) flipped": false,
+   "(iii) k = 3 with 2^k in place of 2^(k+1)": false
+  },
+  "first_failure_n": {
+   "(i) with 4 replaced by 2": 0,
+   "(i) with [x^(2n+1)]": 0
+  },
+  "statements_tried": 11
+ },
+ "statements_tried": 11,
+ "novelty_search": "Query: 'Berndt Bialek power series coefficients quotients of Eisenstein series 1/B(q) Q/R coefficients relation'. Found: Berndt-Bialek (2005), Berndt-Bialek-Yee (2002) and the chapter of Andrews-Berndt on these coefficients; no snippet states a linear relation between the coefficients of 1/B(q) and of Q/R. The papers could NOT be read. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": "Statement (i): 3 [x^n](Q/R) + [x^n](1/phi) = 4 [x^(2n)](1/phi). Needs the U_2 operator and the trace on Gamma_0(2) for meromorphic forms, absent from Mathlib: weeks. A PowerSeries proof through an algebraic relation between phi(q), phi(q^2), Q, R might exist; not attempted.",
+ "scripts": [
+  "experiments/h62.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

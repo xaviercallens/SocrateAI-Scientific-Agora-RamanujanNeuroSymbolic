@@ -1,0 +1,558 @@
+{
+ "files": [
+  {
+   "source": "REPORT.md",
+   "kept_as": "REPORT.md",
+   "source_bytes": 32175,
+   "source_sha256": "69d28d22e39873acb33c6cdec5852edf82fe880be213b73c462875e3437a499c",
+   "home_replacements": 0
+  },
+  {
+   "source": "REPORT_run1_skeleton.md",
+   "kept_as": "run1/REPORT_run1_skeleton.md",
+   "source_bytes": 699,
+   "source_sha256": "705bc244415468ccb956e32da2e0e39a511f0d629641adb83625ff1e4677229d",
+   "home_replacements": 0
+  },
+  {
+   "source": "brief.md",
+   "kept_as": "brief_run1.md",
+   "source_bytes": 10588,
+   "source_sha256": "0374a3be8c6003882a65369b23bb1943bac072efa6eed443edf9b102ccea157e",
+   "home_replacements": 1
+  },
+  {
+   "source": "brief2.md",
+   "kept_as": "brief_run2.md",
+   "source_bytes": 3616,
+   "source_sha256": "ddeb55ac34b9392adf54ae8f5abd1183f805c058984737e0bed58770c5d56a72",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean_main.sh",
+   "kept_as": "wrappers/lean_main.sh",
+   "source_bytes": 603,
+   "source_sha256": "489f6c1c220b449ac3c36603820732b7e46a82c7fb3a352ed1c319e1b53103ab",
+   "home_replacements": 1
+  },
+  {
+   "source": "lean_niemeier.py",
+   "kept_as": "wrappers/lean_niemeier.py",
+   "source_bytes": 1846,
+   "source_sha256": "7405016b6d0b08ee06ac8e90eb9639e63d0a671faf8352c6e097fa426efafdcc",
+   "home_replacements": 1
+  },
+  {
+   "source": "stdout_run1.txt",
+   "kept_as": "run1/stdout.txt",
+   "source_bytes": 2322,
+   "source_sha256": "1ee39e19e0fdef74098df7dbb2bc1b2bf437186b31ae2529476513df07fad7a3",
+   "home_replacements": 0
+  },
+  {
+   "source": "stderr_run1.txt",
+   "kept_as": "run1/stderr.txt",
+   "source_bytes": 1502,
+   "source_sha256": "cdc58fa7a26648d2e21340b984ce078810a1332f3a6336f2039fb929588d5a9e",
+   "home_replacements": 1
+  },
+  {
+   "source": "run1_times.txt",
+   "kept_as": "run1/times.txt",
+   "source_bytes": 51,
+   "source_sha256": "2a2a723d4b43660f56f91bc493d630ed627f99d0fbcec47d8bbbd10720c00c5f",
+   "home_replacements": 0
+  },
+  {
+   "source": "stdout.txt",
+   "kept_as": "run2/stdout.txt",
+   "source_bytes": 5308,
+   "source_sha256": "38b517d6ec45f31bf73fd75af6799a62c5c0af96124f272028e70e7216fb622d",
+   "home_replacements": 0
+  },
+  {
+   "source": "stderr.txt",
+   "kept_as": "run2/stderr.txt",
+   "source_bytes": 62,
+   "source_sha256": "a6ee3fdbe0bb703c9ceded5ff869a6954e35b07af3091a468a225cf417d50ba0",
+   "home_replacements": 0
+  },
+  {
+   "source": "run2_times.txt",
+   "kept_as": "run2/times.txt",
+   "source_bytes": 51,
+   "source_sha256": "fde2a21f677a31d24142e098b76737bb25ed14c107aff8945707e9949c4c730c",
+   "home_replacements": 0
+  },
+  {
+   "source": "scripts/fix_remaining_mutants.py",
+   "kept_as": "scripts/fix_remaining_mutants.py",
+   "source_bytes": 2681,
+   "source_sha256": "7436c8c49c10e3ac50f0b1e61d71efceb78e49fd04cfa496c1dda1de15ac04e8",
+   "home_replacements": 0
+  },
+  {
+   "source": "scripts/make_axiom_files.py",
+   "kept_as": "scripts/make_axiom_files.py",
+   "source_bytes": 3914,
+   "source_sha256": "bafe363dfac05c0f59ef4f6cc4a3123af87312a1874ad0a088794b353600eee3",
+   "home_replacements": 0
+  },
+  {
+   "source": "scripts/make_mutants.py",
+   "kept_as": "scripts/make_mutants.py",
+   "source_bytes": 7936,
+   "source_sha256": "3095a0d403455ce7849e54c138d29e69cfd258e48b7f782f19f37aaf298166ff",
+   "home_replacements": 0
+  },
+  {
+   "source": "scripts/run_remaining_mutants.sh",
+   "kept_as": "scripts/run_remaining_mutants.sh",
+   "source_bytes": 754,
+   "source_sha256": "05daf567abcbe0d1d69195655a7a3e53100aa99a0cea0b9c632c8bb2b13053e1",
+   "home_replacements": 0
+  },
+  {
+   "source": "scripts/v2_check_axioms_test.py",
+   "kept_as": "scripts/v2_check_axioms_test.py",
+   "source_bytes": 2972,
+   "source_sha256": "4b022fb11be1c4bf0e5600729cf0191dafd597a9151197ff941c7ff8779d0d26",
+   "home_replacements": 0
+  },
+  {
+   "source": "scripts/v2_independent_recompute.py",
+   "kept_as": "scripts/v2_independent_recompute.py",
+   "source_bytes": 32165,
+   "source_sha256": "f6616173437b327fea87abccc302c5b0e8d2d39e9c4a1d10c87a233efaf92486",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/axioms_AuditCopy.txt",
+   "kept_as": "raw/axioms_AuditCopy.txt",
+   "source_bytes": 17142,
+   "source_sha256": "5c8f0465c080a4baa874e267c17ecb8ce07b308c2e82d29fe04550d327bf7b48",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/axioms_H61.txt",
+   "kept_as": "raw/axioms_H61.txt",
+   "source_bytes": 850,
+   "source_sha256": "88bdf0bd0931813056ae5634f42ffff4ef6c0c35b8724ed680e9a068b49b7a83",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/axioms_H65.txt",
+   "kept_as": "raw/axioms_H65.txt",
+   "source_bytes": 3059,
+   "source_sha256": "6f3e8d129fc9e16fc3f6b8be2ac3382400cc56b62a607e827e2c5f7df3a29121",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/axioms_H76.txt",
+   "kept_as": "raw/axioms_H76.txt",
+   "source_bytes": 3264,
+   "source_sha256": "069b53c8666d5a3f86a00211603101ad170d113eb2a6e47115aacdeb89d63008",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/axioms_ToolchainB_all.txt",
+   "kept_as": "raw/axioms_ToolchainB_all.txt",
+   "source_bytes": 10642,
+   "source_sha256": "dacca3e3690252a7e2c1002a7158e13355b290ce874c24da6a6c9de1218ebb79",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/check_axioms_audit.txt",
+   "kept_as": "raw/check_axioms_audit.txt",
+   "source_bytes": 128,
+   "source_sha256": "4f75ce304badad2a30108b18bb47d174fa72d9bcb4b7e91bbc5a1e8db3efacb3",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/ci_mut1_sorry_existing.txt",
+   "kept_as": "raw/ci_mut1_sorry_existing.txt",
+   "source_bytes": 17106,
+   "source_sha256": "22672994c16a52b7ee92448775a8bdba67a9a6cba52cf0d00816869d9be1fa95",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/ci_mut2_primed_sorry_audit.txt",
+   "kept_as": "raw/ci_mut2_primed_sorry_audit.txt",
+   "source_bytes": 17202,
+   "source_sha256": "bccffaeb329fe16d3c7efd8a218ec6e93fe8fb3e56fb3eb245dc188ab1f94796",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/ci_mut3_buildlog_other_file_sorry.txt",
+   "kept_as": "raw/ci_mut3_buildlog_other_file_sorry.txt",
+   "source_bytes": 22706,
+   "source_sha256": "4dc272fc6e963240e1908c1bf7378e5ffab450d8376d4d3a29dd4d31f057cb84",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/compile_H61.txt",
+   "kept_as": "raw/compile_H61.txt",
+   "source_bytes": 0,
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/compile_H62_LevelTwoTrace.txt",
+   "kept_as": "raw/compile_H62_LevelTwoTrace.txt",
+   "source_bytes": 1896,
+   "source_sha256": "cf08fea6ffdac02bf7501aa83ac2b8a1d2c29c8a388a25a33bf4a3cffaa5c2ff",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/compile_H65.txt",
+   "kept_as": "raw/compile_H65.txt",
+   "source_bytes": 0,
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/compile_H71_RealZeroIntervals.txt",
+   "kept_as": "raw/compile_H71_RealZeroIntervals.txt",
+   "source_bytes": 2172,
+   "source_sha256": "f4e3bc95ecfe48a030e72856be630faa2d973029fddc4e03af2a69c0e5a8bc8b",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/compile_H76.txt",
+   "kept_as": "raw/compile_H76.txt",
+   "source_bytes": 0,
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/fix_remaining_mutants.txt",
+   "kept_as": "raw/fix_remaining_mutants.txt",
+   "source_bytes": 55,
+   "source_sha256": "503c4ceac6cacb6f1c4f37c635c05c5499fc7ae3e0d89cfd0740aa486a923976",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/make_axiom_files.txt",
+   "kept_as": "raw/make_axiom_files.txt",
+   "source_bytes": 205,
+   "source_sha256": "72db5e3109ffaf2393ec8cfca46438a90bc147f29d9eb4ed8729e9993682e59f",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/make_axiom_files_v2.txt",
+   "kept_as": "raw/make_axiom_files_v2.txt",
+   "source_bytes": 205,
+   "source_sha256": "72db5e3109ffaf2393ec8cfca46438a90bc147f29d9eb4ed8729e9993682e59f",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/make_mutants.txt",
+   "kept_as": "raw/make_mutants.txt",
+   "source_bytes": 38,
+   "source_sha256": "397bc8bb258a1ffce2530a4a25698b803cea0690e9da193c9a46c1a52d4a0ce0",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/make_mutants_v2.txt",
+   "kept_as": "raw/make_mutants_v2.txt",
+   "source_bytes": 38,
+   "source_sha256": "397bc8bb258a1ffce2530a4a25698b803cea0690e9da193c9a46c1a52d4a0ce0",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H61_1.txt",
+   "kept_as": "raw/mut_H61_1.txt",
+   "source_bytes": 542,
+   "source_sha256": "550790556306ef4114f742d33a81098b498f0eba866d8095ff2d25b96333519b",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H61_2.txt",
+   "kept_as": "raw/mut_H61_2.txt",
+   "source_bytes": 626,
+   "source_sha256": "4fd44520c2ac50f7acd842d23827187b975ba88af6f951a18e4a16c083d952b7",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H61_3.txt",
+   "kept_as": "raw/mut_H61_3.txt",
+   "source_bytes": 532,
+   "source_sha256": "0a947e77b11907df14efab1dec240d68d3b55db5326cfc08e88089f86012b34d",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H62_1.txt",
+   "kept_as": "raw/mut_H62_1.txt",
+   "source_bytes": 343,
+   "source_sha256": "7ca4a0380abf05143dfcab7172084847961549129462501d707a5035a8fc9826",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H62_2.txt",
+   "kept_as": "raw/mut_H62_2.txt",
+   "source_bytes": 536,
+   "source_sha256": "795dab97ada96f219465e76585a084add31807d41056778cbe1d5705e0ecc5b9",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H62_3.txt",
+   "kept_as": "raw/mut_H62_3.txt",
+   "source_bytes": 323,
+   "source_sha256": "dd6ab164653df606c3b3db9a497cbe9fa1436d4f0d0cb1c5a756ecdafd3ea7ec",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H65_1.txt",
+   "kept_as": "raw/mut_H65_1.txt",
+   "source_bytes": 0,
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H65_1_run2.txt",
+   "kept_as": "raw/mut_H65_1_run2.txt",
+   "source_bytes": 8572,
+   "source_sha256": "13f2e682300c7de269e6f844a00d7923c47d11e8339156313e846b0415094777",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H65_2.txt",
+   "kept_as": "raw/mut_H65_2.txt",
+   "source_bytes": 1381,
+   "source_sha256": "aeda5e780df2efc79cec50150c27acedddd5798c1334b7a18f160728be2a76ff",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H65_2_run2.txt",
+   "kept_as": "raw/mut_H65_2_run2.txt",
+   "source_bytes": 2009,
+   "source_sha256": "837a8b960e6de84326cb1d1f5e63ad049dd761dae27c14fbbad2c2418ffbc67d",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H65_3.txt",
+   "kept_as": "raw/mut_H65_3.txt",
+   "source_bytes": 31402,
+   "source_sha256": "490c74fee4e346b24ce75dd91213d1df70f90750ca1522eef7780842a5906769",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H65_3_run2.txt",
+   "kept_as": "raw/mut_H65_3_run2.txt",
+   "source_bytes": 2008,
+   "source_sha256": "0ef82f77cfc0bb3480464cc7cfa282a62aee1e353e1a85c02c0ba734f96805b0",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H71_1.txt",
+   "kept_as": "raw/mut_H71_1.txt",
+   "source_bytes": 319,
+   "source_sha256": "03f77ccffea42303392709c9f624bed8ddabf0512e1920ff698ecac37bee8d1a",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H71_1_run2.txt",
+   "kept_as": "raw/mut_H71_1_run2.txt",
+   "source_bytes": 0,
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H71_2.txt",
+   "kept_as": "raw/mut_H71_2.txt",
+   "source_bytes": 369,
+   "source_sha256": "6986aee784ed2dca5a203e7ba05e2a4ddd67202ecfaa29571c21c29df8b88364",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H71_2_run2.txt",
+   "kept_as": "raw/mut_H71_2_run2.txt",
+   "source_bytes": 238,
+   "source_sha256": "cb0315d37aa82136f37665121592842ccfff49b94aee7c4d780b51013dab663c",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H71_3.txt",
+   "kept_as": "raw/mut_H71_3.txt",
+   "source_bytes": 251,
+   "source_sha256": "464e8c2d15b5f1144dfebd62f0e656a896888e5979281ea3954ae9811f60a534",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H76_1.txt",
+   "kept_as": "raw/mut_H76_1.txt",
+   "source_bytes": 426,
+   "source_sha256": "ff2d11c761fac3f010c0e6a021a52701a65b221f7b4e12b554cb6fed5e8b20f1",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H76_2.txt",
+   "kept_as": "raw/mut_H76_2.txt",
+   "source_bytes": 1328,
+   "source_sha256": "37e6711f95169763a5ccd89256caafab339feb96ff5c8851f903abd191d243e1",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/mut_H76_3.txt",
+   "kept_as": "raw/mut_H76_3.txt",
+   "source_bytes": 243,
+   "source_sha256": "5e46f365dbed2a261887aedc740db7a6dce45ad1d431f79eca2005d0e947f396",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/run2_mutants_timings.txt",
+   "kept_as": "raw/run2_mutants_timings.txt",
+   "source_bytes": 399,
+   "source_sha256": "580fe59d47adef2de11e17cd2b77a6a651d55f875d02aced06f4adff2b3849d9",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/v2_check_axioms_test.txt",
+   "kept_as": "raw/v2_check_axioms_test.txt",
+   "source_bytes": 479,
+   "source_sha256": "1f2565e84e1ab1b2f23c9932388c360edf6c3a1e97ae5696c6b8aed182f6adc3",
+   "home_replacements": 0
+  },
+  {
+   "source": "raw/v2_independent_recompute.txt",
+   "kept_as": "raw/v2_independent_recompute.txt",
+   "source_bytes": 887,
+   "source_sha256": "fd166df4497821a005b54542a0e0b1523d0608fac8511782b8ab032f0dc62a07",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/AuditToolchainBAll.lean",
+   "kept_as": "lean/AuditToolchainBAll.lean.txt",
+   "source_bytes": 5830,
+   "source_sha256": "3d8236f4d05093720476717c1bd3df7639d19e249f3428c42ac845431f8076c7",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H61_1.lean",
+   "kept_as": "lean/mut_H61_1.lean.txt",
+   "source_bytes": 8261,
+   "source_sha256": "aa9e0b308e019b78dd5f877da79539e5c6a92c846313e26f67bb288580a7cfc7",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H61_2.lean",
+   "kept_as": "lean/mut_H61_2.lean.txt",
+   "source_bytes": 8261,
+   "source_sha256": "35512fe1cd82756eec5e2b19987fcacdde5904de3b249d316cb2964563d7e4bd",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H61_3.lean",
+   "kept_as": "lean/mut_H61_3.lean.txt",
+   "source_bytes": 8261,
+   "source_sha256": "119620ea683c1e3e11a5e5d3ec6724f5f1eb3d41924306d9ff32eebd7dadf1b2",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H62_1.lean",
+   "kept_as": "lean/mut_H62_1.lean.txt",
+   "source_bytes": 425,
+   "source_sha256": "a89b047c813954c5e4878d238597ca2bee27134c69dc4bece752d4482b21088e",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H62_2.lean",
+   "kept_as": "lean/mut_H62_2.lean.txt",
+   "source_bytes": 325,
+   "source_sha256": "f5f4d74166c56fc901eebecd3ab62c963a383866aadb1b61125784492e80a0c0",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H62_3.lean",
+   "kept_as": "lean/mut_H62_3.lean.txt",
+   "source_bytes": 572,
+   "source_sha256": "1bb733b5669b87629445e475b01f0f547cf00caf92da2ffe6322107f901e91b8",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H65_1.lean",
+   "kept_as": "lean/mut_H65_1.lean.txt",
+   "source_bytes": 6485,
+   "source_sha256": "dc9bd835b284cdf91190408a1549bf1e8b5fdf1ef7167694fb0201938c0bfce0",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H65_2.lean",
+   "kept_as": "lean/mut_H65_2.lean.txt",
+   "source_bytes": 6492,
+   "source_sha256": "1563a0b8978320d3822a61cb4087d5d9db1058e962aad7ada2d633bc6d997581",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H65_3.lean",
+   "kept_as": "lean/mut_H65_3.lean.txt",
+   "source_bytes": 7438,
+   "source_sha256": "6d8d4d86ff1a71e89c7afbdfef3ce3b470c932ec327ced2928a050e50019d41c",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H71_1.lean",
+   "kept_as": "lean/mut_H71_1.lean.txt",
+   "source_bytes": 656,
+   "source_sha256": "d4d0fcf84becd07965cfa9f22762f6b4cf4280e66274db1fac715a0b3525e186",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H71_2.lean",
+   "kept_as": "lean/mut_H71_2.lean.txt",
+   "source_bytes": 363,
+   "source_sha256": "e101c18e3f42ca2ef7b80f4e9df7522f9efd8230e3fe74e7c744e75b7e3dca1f",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H71_3.lean",
+   "kept_as": "lean/mut_H71_3.lean.txt",
+   "source_bytes": 365,
+   "source_sha256": "4ce594b94023e1fccfbcc25e86cbe81050780eee730caf345e746769310c96e4",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H76_1.lean",
+   "kept_as": "lean/mut_H76_1.lean.txt",
+   "source_bytes": 16703,
+   "source_sha256": "688c5c8c311c1e68e11ef472525093523d4b8e410758769a56c5f29200d3b433",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H76_2.lean",
+   "kept_as": "lean/mut_H76_2.lean.txt",
+   "source_bytes": 16703,
+   "source_sha256": "6b959153dfc8a811b740f145e4f17cafcce2a7a4e0c2366bf8276fc8779fb4a5",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/mut_H76_3.lean",
+   "kept_as": "lean/mut_H76_3.lean.txt",
+   "source_bytes": 16703,
+   "source_sha256": "b3f357b8ace9f730fba7c85f31cf8664462b09b0168d3f5b9791481e54a65497",
+   "home_replacements": 0
+  },
+  {
+   "source": "lean/probe.lean",
+   "kept_as": "lean/probe.lean.txt",
+   "source_bytes": 86,
+   "source_sha256": "e25d09e729592801b4ada5e39676d38f1235c6f1521a480a147d96e11bf0a49d",
+   "home_replacements": 0
+  }
+ ],
+ "not_kept": [
+  "lean/AuditCopy.lean",
+  "lean/H61_axioms.lean",
+  "lean/H65_axioms.lean",
+  "lean/H76_axioms.lean",
+  "lean/LevelTwoTraceCopy.lean",
+  "lean/RealZeroIntervalsCopy.lean"
+ ],
+ "not_copied": [
+  "agy.log",
+  "agy_run2.log",
+  "gateway_audit/",
+  "amcp/",
+  ".scratchpad/"
+ ]
+}

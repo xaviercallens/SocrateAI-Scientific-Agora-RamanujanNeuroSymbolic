@@ -1,0 +1,27 @@
+H61: 8 declarations at 3a4377e (7 theorem, 1 lemma), 8 with an entry, 0 with a non-standard axiom
+H65: 28 declarations at 3a4377e (26 theorem, 2 lemma), 28 with an entry, 0 with a non-standard axiom
+H76: 32 declarations at 3a4377e (32 theorem, 0 lemma), 32 with an entry, 0 with a non-standard axiom
+H62: 73 declarations at 3a4377e (14 theorem, 59 lemma), 73 with an entry, 0 with a non-standard axiom
+H71: 34 declarations at 3a4377e (30 theorem, 4 lemma), 34 with an entry, 0 with a non-standard axiom
+declarations in the five files: 175
+
+mut_H61_1: 1 error(s); first at line 136: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+mut_H61_2: 1 error(s); first at line 131: error: unsolved goals
+mut_H61_3: 1 error(s); first at line 152: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+mut_H62_1: 1 error(s); first at line 12: error: linarith failed to find a contradiction
+mut_H62_2: 1 error(s); first at line 7: error: unsolved goals
+mut_H62_3: 1 error(s); first at line 9: error: unsolved goals
+mut_H65_1: empty output (not evidence)
+mut_H65_1_run2: 4 error(s); first at line 109: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+mut_H65_2: 3 error(s); first at line 3: error: unexpected token ','; expected identifier
+mut_H65_2_run2: 3 error(s); first at line 109: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+mut_H65_3: 101 error(s); first at line 3: error: unexpected token ','; expected identifier
+mut_H65_3_run2: 3 error(s); first at line 106: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+mut_H71_1: 2 error(s); first at line 11: error: mod_cast has type
+mut_H71_1_run2: empty output (not evidence)
+mut_H71_2: 1 error(s); first at line 6: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been rea
+mut_H71_2_run2: 1 error(s); first at line 8: error: linarith failed to find a contradiction
+mut_H71_3: 1 error(s); first at line 8: error: Application type mismatch: The argument
+mut_H76_1: 2 error(s); first at line 233: error: omega could not prove the goal:
+mut_H76_2: 4 error(s); first at line 296: error: omega could not prove the goal:
+mut_H76_3: 1 error(s); first at line 342: error: Application type mismatch: The argument

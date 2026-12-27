@@ -1,0 +1,94 @@
+{
+ "id": "H68",
+ "status": "keep",
+ "status_note": "True on the range: the five lists at the 8th root of unity are complete for 1 <= n <= 5000 (with 214 added to the list of -1, as the ledger had found), the three lists at the 6th root and the two zeros {14, 17} at the cube root are complete for 1 <= n <= 10000. Beyond the last members the values grow: least |norm| 4 for 303 <= n <= 5000 at the 8th root, least |value| 2 for 131 <= n <= 10000 at the 6th root.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "statement": "With lambda_n the coefficient of q^n in prod (1-q^k)/((1-xq^k)(1-q^k/x)): for 1 <= n <= 5000 the value of lambda_n in Z[r]/(r^2-2) (r = x + 1/x, x^4 = -1) equals 0, 1, -1, r-1, 1-r exactly for n in the five lists of p061-01, -02, -03-corr, -04, -05b (largest members 206, 266, 302, 159, 155); for 1 <= n <= 10000 the value at a primitive 6th root of unity equals 1, -1, 0 exactly for n in the lists p061-06, -07, -08b (largest members 109, 130, 82); and for 1 <= n <= 10000 it vanishes at a primitive cube root of unity exactly for n = 14, 17.",
+ "what_is_and_is_not_shown": "Shown: exact values on a finite range (15 to 75 times past the last listed member), the 8th-root values by two methods for n <= 400. Not shown: completeness for all n (needs an asymptotic lower bound).",
+ "evidence": "One run of experiments/h68.py: ok = True, range '8th root: 1 <= n <= 5000; 6th and cube roots: 1 <= n <= 10000', 25000 cases, 20.6 s. True on the range: the five lists at the 8th root of unity are complete for 1 <= n <= 5000 (with 214 added to the list of -1, as the ledger had found), the three lists at the 6th root and the two zeros {14, 17} at the cube root are complete for 1 <= n <= 10000. Beyond the last members the values grow: least |norm| 4 for 303 <= n <= 5000 at the 8th root, least |value| 2 for 131 <= n <= 10000 at the 6th root.",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": null,
+ "run": {
+  "cases": 25000,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H68",
+  "ok": true,
+  "range": "8th root: 1 <= n <= 5000; 6th and cube roots: 1 <= n <= 10000",
+  "seconds": 20.6
+ },
+ "run_detail": {
+  "6th root, largest member of each computed list": {
+   "-1": 130,
+   "0": 82,
+   "1": 109
+  },
+  "6th root, least |lambda_n| for 131 <= n <= 10000": 2,
+  "6th root, lists complete for 1 <= n <= 10000": {
+   "-1": true,
+   "0": true,
+   "1": true
+  },
+  "8th root, independent long division agrees for n <= 400": true,
+  "8th root, largest member of each computed list": {
+   "-1": 302,
+   "0": 206,
+   "1": 266,
+   "1-r": 155,
+   "r-1": 159
+  },
+  "8th root, least |norm| of lambda_n for 303 <= n <= 5000": 4,
+  "8th root, lists complete for 1 <= n <= 5000": {
+   "-1": true,
+   "0": true,
+   "1": true,
+   "1-r": true,
+   "r-1": true
+  },
+  "8th root, sizes": {
+   "-1": 27,
+   "0": 47,
+   "1": 27,
+   "1-r": 23,
+   "r-1": 22
+  },
+  "controls_hold(should be false)": {
+   "no n > 250 has value 1 or -1 at the 8th root": false,
+   "the cube-root zeros are {14, 17, 21, 24}": false,
+   "the list p061-03 as written on the page (without 214) is complete": false
+  },
+  "cube root, least |lambda_n| for 18 <= n <= 10000": 1,
+  "cube root, zeros for 1 <= n <= 10000": [
+   14,
+   17
+  ],
+  "differences (computed minus page), 8th root": {
+   "-1": [],
+   "0": [],
+   "1": [],
+   "1-r": [],
+   "r-1": []
+  },
+  "differences, 6th root": {
+   "-1": [],
+   "0": [],
+   "1": []
+  },
+  "statements_tried": 12
+ },
+ "statements_tried": 12,
+ "novelty_search": "Query: 'Berndt Chan Chan Liaw Cranks really the final problem lost notebook tables page 61 complete'; one page read through a fetch agent (Saikia, 'A study of the crank function in Ramanujan's Lost Notebook', arXiv 1406.3299). Verbatim there: 'O.-Y. Chan has verified all the tables of Ramanujan', and the table sizes 47, 27, 27, 22, 23 and 19, 26, 26 agree with ours (so the published table has 27 values for -1, as we found). That completeness of one table is 'a challenging problem' comes from a machine summary of the end of that page and is NOT verified. Not reconciled: that source describes a table of 22 values modulo a + 1 + 1/a, where page 61 has only 14 and 17. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": "Finite part: decide on a PowerSeries truncation, heavy. General part: needs the circle method. Not planned.",
+ "scripts": [
+  "experiments/h68.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

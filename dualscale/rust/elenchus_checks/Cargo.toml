@@ -1,0 +1,12 @@
+[package]
+name = "elenchus_checks"
+version = "0.1.0"
+edition = "2021"
+description = "Independent numerical re-computation of statements kept by the autoresearch loop (no dependency)"
+license = "MIT"
+publish = false
+
+[profile.release]
+opt-level = 3
+debug = false
+overflow-checks = true

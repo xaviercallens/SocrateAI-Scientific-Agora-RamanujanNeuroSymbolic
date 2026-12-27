@@ -1,0 +1,53 @@
+[SW01] [HOLDS] exp=0 obs=0 (0.101s) @ check_axioms.py:8-9 (single-module build_local.py)
+  Probe: `build_local.py Niemeier.Audit` stdout when imports are already built (`overlay`, `plan: 1`, `=== Niemeier.Audit`, 169 entries, `built 1/1`)
+  Msg:   PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[SW02] [QUALIFIED / EDGE MISMATCH] exp=0 obs=1 (0.092s) @ check_axioms.py:8-9 (multi-module build_local.py when a dependency is stale)
+  Probe: `build_local.py Niemeier.Audit` stdout when `Niemeier.Bridge` is stale (`plan: 2` .. `built 2/2`, printing `Bridge`'s 10 `#print axioms` lines before `Audit`'s 169)
+  Msg:   FAIL: 1 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw02.out: a name is printed twice
+[SW03] [HOLDS] exp=1 obs=1 (0.106s) @ check_axioms.py:9-10
+  Probe: Clean entries preceded by `info: Niemeier/Audit.lean:27:0: ` on line 1 and `warning: unused variable` on line 2
+  Msg:   FAIL: 1 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw03.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2)
+[SW04] [HOLDS] exp=1 obs=1 (0.091s) @ check_axioms.py:18-19 (trailing text / leading space)
+  Probe: Trailing space after `]` on line 1 of output (`[propext, Classical.choice, Quot.sound] `)
+  Msg:   FAIL: 2 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw04.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[SW05] [QUALIFIED / EDGE MISMATCH] exp=1 obs=0 (0.108s) @ check_axioms.py:18-19 (bare CR at EOF with no LF)
+  Probe: Final entry ending with bare `\r` at EOF and NO line feed `\n` (`clean[:-1] + '\r'`)
+  Msg:   PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[SW06] [HOLDS] exp=1 obs=1 (0.089s) @ check_axioms.py:19
+  Probe: Two spaces after colon (`depends on axioms:  [propext, ...]`) in output
+  Msg:   FAIL: 2 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw06.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[SW07] [HOLDS] exp=0 obs=0 (0.086s) @ check_axioms.py:19-22
+  Probe: 1-axiom entry + 3-space wrapped entry in both files
+  Msg:   PASS: 171 entries, identical to the ledger; 170 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+[SW08] [HOLDS] exp=1 obs=1 (0.086s) @ check_axioms.py:22-25 (empty name `''`)
+  Probe: Empty name `'' does not depend on any axioms` in both files
+  Msg:   FAIL: 2 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw08.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)
+[SW09] [HOLDS] exp=1 obs=1 (0.090s) @ check_axioms.py:22-25 (newline inside guillemets)
+  Probe: Line feed `\n` inside guillemets `'DualScale.«line1\nline2»' does not depend on any axioms` in both files
+  Msg:   FAIL: 2 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw09.out: 2 line(s) that are neither an entry, nor empty, nor a status line (line 174, 175)
+[SW10] [HOLDS] exp=1 obs=1 (0.102s) @ check_axioms.py:25 (`2. An empty line.`)
+  Probe: Tab-only line `\t\n` between entries in output
+  Msg:   FAIL: 1 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw10.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[SW11] [HOLDS] exp=1 obs=1 (0.089s) @ check_axioms.py:26-28 (`3. A status line of build_local.py`)
+  Probe: `built 1/2` (different numbers) in output
+  Msg:   FAIL: 1 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw11.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)
+[SW12] [HOLDS] exp=1 obs=1 (0.100s) @ check_axioms.py:29 (`4. In the ledger only: a comment, which is a line that starts with #.`)
+  Probe: `# comment` line in output (`rc=1` expected) vs `# comment` line in ledger
+  Msg:   FAIL: 1 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw12.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+[SW13] [HOLDS] exp=1 obs=1 (0.098s) @ check_axioms.py:34-35 (whole-word standard axiom check)
+  Probe: Suffix lookalike `Evil.propext` in both files
+  Msg:   FAIL: 1 problem(s) | DualScale.Niemeier.representationNumber_two_mul: non-standard axiom(s) Evil.propext
+[SW14] [HOLDS] exp=1 obs=1 (0.085s) @ check_axioms.py:36 (no entry in output or ledger)
+  Probe: Output containing ONLY valid status lines (`=== Niemeier.Audit [Niemeier/Audit.lean]: rc=0 1s\nbuilt 1/1\n`) and zero entries
+  Msg:   FAIL: 170 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw14.out: no `#print axioms` entry found
+[SW15] [HOLDS] exp=1 obs=1 (0.090s) @ check_axioms.py:37-38 (duplicate in ledger & order difference)
+  Probe: Middle entries 1 and 2 swapped in output against unaltered ledger
+  Msg:   FAIL: 1 problem(s) | same entries, different order
+[SW16] [QUALIFIED / EDGE MISMATCH] exp=1 obs=0 (0.091s) @ README_lean_niemeier_paragraph.md:17-20 & DISCOVERIES_ix2_first_item.md:5
+  Probe: Non-Lean identifier `'«»' does not depend on any axioms` (empty guillemets) in both files
+  Msg:   PASS: 170 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 2 with no axiom
+[SW17] [HOLDS] exp=1 obs=1 (0.097s) @ README_lean_niemeier_paragraph.md:31-32
+  Probe: Lake job progress line `⚠ [19584/19587] Replayed Niemeier.LevelTwoTrace` on line 1 of `audit.out`
+  Msg:   FAIL: 1 problem(s) | /mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-delta4/out/raw/step4_wording_inputs/sw17.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+==============================================================================================================
+Summary: 14/17 held unconditionally; 3 exposed minor qualifications.

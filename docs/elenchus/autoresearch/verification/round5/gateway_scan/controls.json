@@ -1,0 +1,33 @@
+[
+ {
+  "case": "unaltered piece (must pass)",
+  "passed": true,
+  "signature_preserved": true,
+  "forbidden_tokens": [],
+  "semantic_drift_flags": [],
+  "physical_vacuity_flags": [],
+  "disallowed_axioms": []
+ },
+ {
+  "case": "CONTROL sorry appended (must fail)",
+  "passed": false,
+  "signature_preserved": true,
+  "forbidden_tokens": [
+   "sorry"
+  ],
+  "semantic_drift_flags": [],
+  "physical_vacuity_flags": [],
+  "disallowed_axioms": []
+ },
+ {
+  "case": "CONTROL axiom appended (must fail)",
+  "passed": false,
+  "signature_preserved": true,
+  "forbidden_tokens": [
+   "axiom"
+  ],
+  "semantic_drift_flags": [],
+  "physical_vacuity_flags": [],
+  "disallowed_axioms": []
+ }
+]

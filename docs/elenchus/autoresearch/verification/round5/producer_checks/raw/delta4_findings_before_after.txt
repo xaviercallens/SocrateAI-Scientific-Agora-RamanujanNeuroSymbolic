@@ -1,0 +1,19 @@
+input | kind | checker read by the verifier | current checker | finding
+status lines with digits of another script and a second group of brackets | bad | rc=0 | rc=1 | 3
+carriage return at the very end of the output, in place of the line feed | bad | rc=0 | rc=1 | 3
+output that is not valid UTF-8 (two bytes added) | bad | rc=1 with a Python traceback | rc=1 | 3
+comment of the ledger with a carriage return, then an entry with sorryAx | bad (ledger altered) | rc=0 | rc=1 | 4
+line separator U+2028 inside a name between guillemets, in both files | bad (ledger altered) | rc=0 | rc=1 | 4
+empty name between guillemets, in both files | bad (ledger altered) | rc=0 | rc=1 | 4
+name made of two primes, in both files | bad (ledger altered) | rc=0 | rc=1 | 4
+output of build_local.py when it also compiles one import | refused on purpose | rc=1 | rc=1 | 2
+the ledger given as the output | refused on purpose | rc=1 | rc=1 | (step 2 of the report)
+unaltered output | clean | rc=0 | rc=0 | (producer)
+output of build_local.py when the imports are built | clean | rc=0 | rc=0 | (producer)
+unaltered output and ledger with CRLF line ends | clean | rc=0 | rc=0 | (producer)
+cases read by the verifier, on its checker with `an axiom accepted when its name ends like a standard one`: rc=0 (OK) | finding 1
+cases read by the verifier, on its checker with `any line that ends with a carriage return accepted`: rc=0 (OK) | finding 1
+cases read by the verifier, on its checker with `order compared on the first two and the last two entries only`: rc=0 (OK) | finding 1
+cases read by the verifier, on its checker with `indented comments accepted in the ledger`: rc=0 (OK) | finding 1
+current controls on the current checker: rc=0 (controls: 90 cases (9 that must pass, 81 that must be rejected); 61 altered copies of the script | Ran 4 tests in 41.539s | OK)
+RESULT: as expected

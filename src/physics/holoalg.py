@@ -89,14 +89,18 @@ class SupersymmetryOperator(HermitianOperator):
 class CentralChargeOperator(HermitianOperator):
     """
     Central Charge Operator (Ĉ): Extracts thermodynamic degrees of freedom.
-    Ĉ |Ω_r⟩ = c_eff |Ω_r⟩, where c_eff = ∑ (r_d / d).
+    Ĉ |Ω_r⟩ = c_eff |Ω_r⟩, where c_eff = −∑ (r_d / d).
+
+    Sign convention (the one of src/math_engine/exact_qseries.py and of query_db.py):
+    1/η, one free boson, has c_eff = +1.  Until 2026-12-26 this method returned
+    +∑ r_d / d, which gave −1 for 1/η.
     """
     name: str = "Central Charge Operator"
     symbol: str = "Ĉ"
     latex_symbol: str = "\\hat{\\mathcal{C}}"
 
     def act(self, state: RamanujanState) -> float:
-        return sum(float(r) / float(d) for d, r in state.exponents.items())
+        return -sum(float(r) / float(d) for d, r in state.exponents.items())
 
     def is_unitary(self, state: RamanujanState) -> bool:
         return self.act(state) > 0.0

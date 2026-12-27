@@ -1,0 +1,20 @@
+# Second local run, same day, with the checker and its two controls: lean_autoresearch_local_run.sh.
+# The modules were built by the first run, so `lake build` only checks that they are up to date here.
+toolchain: leanprover/lean4:v4.34.0-rc2; Lake version 5.0.0-src+6a10ac8 (Lean version 4.34.0-rc2)
+ok: Round5Audit.lean lists 68 names, those of the sources
+lake build DualScale.Elenchus.Autoresearch.H61: exit code 0, 8 s
+  last line: Build completed successfully (3032 jobs).; lines that mention sorry or warning: 0
+lake build DualScale.Elenchus.Autoresearch.H65: exit code 0, 5 s
+  last line: Build completed successfully (3032 jobs).; lines that mention sorry or warning: 0
+lake build DualScale.Elenchus.Autoresearch.H76: exit code 0, 4 s
+  last line: Build completed successfully (3032 jobs).; lines that mention sorry or warning: 0
+lake lean Round5Audit.lean: exit code 0, 12 s
+  standard output: 76 lines; standard error: 0 lines
+PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom
+check_axioms.py, output against the ledger: exit code 0, 0 s
+control, ledger without the entry of H61.G_symm: exit code 1 (must be 1)
+control, output with sorryAx added to one entry: exit code 1 (must be 1)
+leanchecker -v DualScale.Elenchus.Autoresearch.H61: exit code 0, 17 s
+leanchecker -v DualScale.Elenchus.Autoresearch.H65: exit code 0, 59 s
+leanchecker -v DualScale.Elenchus.Autoresearch.H76: exit code 0, 24 s
+RESULT: every step passed and both controls were refused

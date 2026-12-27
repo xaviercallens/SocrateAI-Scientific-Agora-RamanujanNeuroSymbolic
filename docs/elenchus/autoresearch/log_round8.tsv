@@ -1,0 +1,3 @@
+id	iter	change	metric	kept|discarded
+H88	1	new id after H86 (discarded) and H87 (kept): generating function cosh(3y)/(2cosh(10y) - 1), eight points, two of them fresh, statement and two numerical predictions written before the run; 32768 bits for every point; 4 controls; 6 statements tried	no JSON line; stopped by the agent after 20 minutes without output (the script was too slow: 113564 terms of G at 32768 bits); not scored	kept (design error of the script)
+H88	2	iteration 2: precision chosen per point, three products per term of G, terms kept as mantissa times a power of two; statement unchanged	ok=True; 8 cases; controls false 4/4; 488.0 s (above the 300 s budget); score 6 (E3 N1 V1 F1)	kept

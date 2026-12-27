@@ -1,0 +1,8 @@
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H76_3.lean:342:33: error: Application type mismatch: The argument
+  hm
+has type
+  m % 16 = 4
+but is expected to have type
+  m % 16 = 8
+in the application
+  not_seven_of_mod_sixteen hm

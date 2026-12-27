@@ -1,0 +1,69 @@
+test_check_axioms.py subprocess: rc=0, time=15.532s
+stderr tail: ['Ran 4 tests in 15.276s', '', 'OK']
+stdout last 5 lines:
+  altered copy `axioms compared with the ledger after sorting`: caught by 1 case(s), first: axioms in another order than in the ledger
+  altered copy `another order accepted`: caught by 2 case(s), first: first two one-line entries swapped
+  altered copy `order compared on the first two entries only`: caught by 1 case(s), first: last two entries swapped
+  altered copy `always PASS`: caught by 51 case(s), first: sorryAx in an existing entry
+  controls: 60 cases (9 that must pass, 51 that must be rejected); 34 altered copies of the script
+==============================================================================================================
+[WM01] [SURVIVED (0/59)] (0.386s) -- Only the first four axioms of an entry checked (`entry.axioms[:4]`)
+  Real-weakening proof (5-axiom entry `[propext, Classical.choice, Quot.sound, propext, sorryAx]` in both files): orig rc=1 vs mutant rc=0
+[WM02] [SURVIVED (0/59)] (0.407s) -- An axiom accepted when its name ends with a standard axiom name (`endswith`)
+  Real-weakening proof (Non-standard suffix-matching axioms `[Evil.propext, Fake.Classical.choice, Bad_Quot.sound]` in both files): orig rc=1 vs mutant rc=0
+[WM03] [SURVIVED (0/59)] (0.461s) -- Leading spaces or tabs accepted before an entry (`^[ \t]*'`)
+  Real-weakening proof (Kind (a) output-only: 4 leading spaces before first entry against unaltered `AXIOMS.txt`): orig rc=1 vs mutant rc=0
+[WM04] [SURVIVED (0/59)] (0.574s) -- Line breaks (`\r`, `\n`) accepted inside guillemet names (`«[^»]*»`)
+  Real-weakening proof (Multi-line guillemet swallowing a `[sorryAx]` line across `\n`, in both files): orig rc=1 vs mutant rc=0
+[WM05] [SURVIVED (0/59)] (0.591s) -- Any non-entry line ending in `\r\n` (CRLF) treated as empty and ignored (`line.endswith('\r')`)
+  Real-weakening proof (Kind (a) output-only: `warning: ... declaration uses 'sorry'\r\n` + `'Evil.thm' depends on axioms: [sorryAx] \r\n` prepended to clean output): orig rc=1 vs mutant rc=0
+[WM06] [SURVIVED (0/59)] (0.467s) -- Multiple spaces accepted after a comma on the same line (`SEPARATOR = r",(?: +|\r?\n +)"`)
+  Real-weakening proof (Kind (a) output-only: `[propext,    Classical.choice,   Quot.sound]` against unaltered `AXIOMS.txt`): orig rc=1 vs mutant rc=0
+[WM07] [SURVIVED (0/59)] (0.447s) -- Multiple spaces accepted after `depends on axioms:` (`depends on axioms: +\[`)
+  Real-weakening proof (Kind (a) output-only: `depends on axioms:    [propext, Classical.choice, Quot.sound]` against unaltered `AXIOMS.txt`): orig rc=1 vs mutant rc=0
+[WM08] [SURVIVED (0/59)] (0.441s) -- Order of entries checked only on the first 2 and last 2 entries (`(got[:2], got[-2:])`)
+  Real-weakening proof (Kind (a) output-only: middle entries 10 and 11 swapped in `audit.out` against unaltered `AXIOMS.txt`): orig rc=1 vs mutant rc=0
+[WM09] [SURVIVED (0/59)] (0.396s) -- `STATUS` `===` rule accepts spaces and arbitrary text (`=== .+ \[.+\]: rc=0 \d+s`)
+  Real-weakening proof (Kind (a) output-only: `=== warning: declaration uses 'sorry' [RealZeros.lean]: rc=0 0s` in `audit.out`): orig rc=1 vs mutant rc=0
+[WM10] [SURVIVED (0/59)] (0.378s) -- Indented `#` comments accepted in the ledger (`line.lstrip().startswith('#')`)
+  Real-weakening proof (Indented comment `   # 'Evil.thm' depends on axioms: [sorryAx]` in `AXIOMS.txt`): orig rc=1 vs mutant rc=0
+[WM11] [CAUGHT by 1 (space at the end of an entry)] (0.529s) -- Trailing spaces/tabs accepted at the end of an entry (`[ \t]*\r?$`)
+  Real-weakening proof (Kind (a) output-only: trailing space at end of first entry): orig rc=1 vs mutant rc=0
+==============================================================================================================
+NEEDLE / WRONG-REASON PROBES:
+{
+  "probe_A_space_and_zwsp_compound_case": {
+    "case_name": "space before an entry, and a zero-width space in the words",
+    "holds_when_leading_space_IS_allowed_WM03": [
+      true,
+      "exit code 1: FAIL: 1 problem(s)\n  /mnt/data/xdev-cache/tmp/tmpbl8q301z/audit.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)\n  (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)\n"
+    ],
+    "holds_when_zwsp_IS_stripped": [
+      true,
+      "exit code 1: FAIL: 1 problem(s)\n  /mnt/data/xdev-cache/tmp/tmpbl8q301z/audit.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)\n  (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)\n"
+    ]
+  },
+  "probe_B_cut_entry_same_line_compound_case": {
+    "case_name": "cut entry, custom axiom and another entry on one line, in both files",
+    "holds_when_spaces_allowed_in_NAME": [
+      true,
+      "exit code 1: FAIL: 2 problem(s)\n  /mnt/data/xdev-cache/tmp/tmpbl8q301z/audit.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)\n  /mnt/data/xdev-cache/tmp/tmpbl8q301z/AXIOMS.txt: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)\n  (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)\n"
+    ],
+    "holds_when_brackets_allowed_in_NAME": [
+      true,
+      "exit code 1: FAIL: 2 problem(s)\n  /mnt/data/xdev-cache/tmp/tmpbl8q301z/audit.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)\n  /mnt/data/xdev-cache/tmp/tmpbl8q301z/AXIOMS.txt: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)\n  (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)\n"
+    ]
+  },
+  "probe_C_passing_needle_ignores_no_axiom_counts": {
+    "all_59_controls_hold_when_no_axiom_hardcoded_to_0": true
+  },
+  "probe_D_multiline_custom_axiom_second_problem_unchecked": {
+    "case_name": "custom axiom in an entry printed on several lines",
+    "needles": [
+      "FAIL: 2 problem(s)",
+      "DualScale.Niemeier.Congruences.tauSeries_sub_theta_sigma_nine: non-standard axiom(s) myAxiom"
+    ]
+  }
+}
+==============================================================================================================
+Summary: 10/11 new real-weakening copies SURVIVED all 60 controls.

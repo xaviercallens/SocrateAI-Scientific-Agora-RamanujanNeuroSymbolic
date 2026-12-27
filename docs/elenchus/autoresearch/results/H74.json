@@ -1,0 +1,75 @@
+{
+ "id": "H74",
+ "status": "known",
+ "status_note": "True: with (|G1|, |G2|) = (2, 4) for A7^2 D5^2 the mass formula holds exactly, and so does the independent identity for the coefficient of q (mean of h equal to 2730/691) and for the coefficients up to q^50. A wrong repair that restores the mass formula (rescaling Aut(A1^24)) is rejected by the second identity.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "statement": "With |Aut N| = |W(R)| |G1| |G2| and the pairs (|G1|, |G2|) of H69 except (2, 4) for A7^2 D5^2, and |Aut Leech| = 8315553613086720000: sum_N 1/|Aut N| = (|B_12|/24) prod_{j=1}^{11} |B_2j|/(4j) = 1027637932586061520960267/129477933340026851560636148613120000000, sum_N 24 h_N/|Aut N| = (65520/691) sum_N 1/|Aut N|, and the mass-weighted mean of a_h(m) = (65520/691) sigma_11(m) + (24h - 65520/691) tau(m) over the 24 lattices is (65520/691) sigma_11(m) for 1 <= m <= 50.",
+ "what_is_and_is_not_shown": "Shown: exact rational identities. This is a correction made AFTER seeing H69 fail; it scores no novelty. 91 % of the mass is carried by A3^8, A2^12 and A4^6; the Leech lattice carries 0.0015 %.",
+ "evidence": "One run of experiments/h74.py: ok = True, range '24 lattices of rank 24; coefficients m <= 50', 74 cases, 0.1 s. True: with (|G1|, |G2|) = (2, 4) for A7^2 D5^2 the mass formula holds exactly, and so does the independent identity for the coefficient of q (mean of h equal to 2730/691) and for the coefficients up to q^50. A wrong repair that restores the mass formula (rescaling Aut(A1^24)) is rejected by the second identity.",
+ "controls": "5 of 5 perturbed statements are false, as required.",
+ "counterexample": null,
+ "run": {
+  "cases": 74,
+  "controls_failed": 5,
+  "controls_total": 5,
+  "id": "H74",
+  "ok": true,
+  "range": "24 lattices of rank 24; coefficients m <= 50",
+  "seconds": 0.1
+ },
+ "run_detail": {
+  "H69 excess": "1/47943914618880000",
+  "controls_hold(should be false)": {
+   "mass formula with |G2(A6^4)| = 6": false,
+   "mass formula without the Leech lattice": false,
+   "q-coefficient with 65520/693": false,
+   "repair on A1^24 instead (mass restored) also satisfies the q-coefficient identity": false,
+   "the table of H69 as frozen satisfies the mass formula": false
+  },
+  "largest shares of the mass": [
+   [
+    "A3^8",
+    0.4258301759770693
+   ],
+   [
+    "A2^12",
+    0.30451185448595913
+   ],
+   [
+    "A4^6",
+    0.17581540040084925
+   ],
+   [
+    "A5^4D4",
+    0.050872511690060546
+   ],
+   [
+    "A1^24",
+    0.03067492077937584
+   ]
+  ],
+  "mass equals the stated fraction": true,
+  "mass-weighted mean of h (2730/691 expected)": "2730/691",
+  "mean of a_h(m) = (65520/691) sigma_11(m), m <= 50": true,
+  "share of the Leech lattice": 1.5151808198775796e-05,
+  "statements_tried": 8,
+  "sum 1/|Aut| = Bernoulli mass": true,
+  "sum 24 h/|Aut| = (65520/691) mass": true,
+  "wrong repair on A1^24: mass formula restored": true
+ },
+ "statements_tried": 8,
+ "novelty_search": "Classical (Minkowski-Siegel; Conway-Sloane, Chapter 16). The value (2, 4) was not confirmed verbatim in a source this round (see H69). Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": "As a numeral identity only (norm_num on 24 fractions): one hour, but the orders of the automorphism groups would be hypotheses, not theorems.",
+ "scripts": [
+  "experiments/h74.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

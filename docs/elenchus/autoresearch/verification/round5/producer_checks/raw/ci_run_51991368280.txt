@@ -1,0 +1,11 @@
+workflow: lean-niemeier | run 51991368280 | event pull_request | commit 9af16db | completed, success
+job: lake build and axiom ledger | success | started 2026-12-26T18:40:33Z | ended 2026-12-26T18:46:07Z | 5 min 34 s
+steps: 14, of which not successful: 0
+controls step | Ran 4 tests in 13.285s | OK
+controls step | controls: 90 cases (9 that must pass, 81 that must be rejected); 61 altered copies of the script
+restore step | cache restored from the key of an earlier run (restore-key)
+build step | Build completed successfully (19590 jobs). | job lines: 31 Replayed, 1 Built | built: Niemeier.Audit
+axioms step, log (standard error of `lake lean`, then the line of check_axioms.py) | 364 lines | job lines of Lake: 31 Replayed, 17 Ran, 0 Built | lines that start with `warning: `: 109 | lines that start with `info: `: 175, of which `#print axioms` messages of other files: 174 | lines that start with a prime (an entry without prefix): 0
+axioms step | PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+static audit step | Audit passed on 15 file(s).
+RESULT: the run succeeded; on this runner the standard output of `lake lean` passed check_axioms.py, and Lake's own messages and those of the other files are in the log of the step, that is, on the standard error

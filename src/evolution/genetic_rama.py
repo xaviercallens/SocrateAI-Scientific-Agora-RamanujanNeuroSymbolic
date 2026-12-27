@@ -3,7 +3,8 @@ Project NAMAGIRI — Genetic RAMA Engine (WS-7)
 Replaces single-trajectory simulated annealing with population-based evolutionary search.
 """
 import logging
-from typing import List, Tuple, Any
+import random
+from typing import Any, List, Optional, Sequence, Tuple
 
 from src.evolution.population import PopulationManager
 from src.evolution.fitness import FitnessEvaluator
@@ -12,12 +13,24 @@ from src.evolution.fitness import FitnessEvaluator
 class GeneticRAMAEngine:
     """Evolutionary intuition engine driving combinatorial discovery."""
     
-    def __init__(self, target_coeffs, pop_size=50, max_generations=15, lean_gated=False):
+    def __init__(
+        self,
+        target_coeffs: Sequence[float],
+        pop_size: int = 50,
+        max_generations: int = 15,
+        lean_gated: bool = False,
+        seed: Optional[int] = None,
+    ) -> None:
         self.pop_size = pop_size
         self.max_generations = max_generations
         self.lean_gated = lean_gated
-        
-        self.pop_manager = PopulationManager(d_max=12)
+        # seed=None keeps the old behaviour (a different run each time); an integer makes the run repeatable.
+        self.seed = seed
+        self.rng = random.Random(seed)
+        # Number of leading target coefficients that the returned state reproduces exactly; set by run().
+        self.last_exact_prefix: Optional[int] = None
+
+        self.pop_manager = PopulationManager(d_max=12, rng=self.rng)
         self.fitness = FitnessEvaluator(target_coeffs)
 
     def run(self) -> Tuple[Any, List[dict]]:
@@ -45,7 +58,7 @@ class GeneticRAMAEngine:
                 best_overall_state = scored_pop[0][1]
                 
             # Calculate Diversity (unique exponent sets)
-            unique_configs = len(set(str(s.exponents) for _, s, _, _, _ in scored_pop))
+            unique_configs = len(set(tuple(sorted(s.exponents.items())) for _, s, _, _, _ in scored_pop))
             
             # Log generation stats
             logging.info(f"  [GeneticRAMA] Gen {gen+1}/{self.max_generations} | Best E: {scored_pop[0][0]:.4f} | Diversity: {unique_configs}/{self.pop_size}")
@@ -94,11 +107,15 @@ class GeneticRAMAEngine:
             population = next_gen
             
         logging.info(f"  [GeneticRAMA] Evolution complete. Global Best Energy: {best_overall_energy:.4f}")
+        # The energy is a float; this integer says what the state really reproduces.
+        self.last_exact_prefix = self.fitness.exact_matched_prefix(best_overall_state)
+        logging.info(
+            f"  [GeneticRAMA] Exact check: {self.last_exact_prefix}/{self.fitness.track_a.N} leading coefficients reproduced."
+        )
         return best_overall_state, history
 
-    def _tournament_select(self, scored_pop, k=3):
-        import random
+    def _tournament_select(self, scored_pop: List[Tuple[float, Any, float, float, float]], k: int = 3) -> Any:
         # Select k random individuals, return the one with lowest energy
-        contestants = random.sample(scored_pop, min(k, len(scored_pop)))
+        contestants = self.rng.sample(scored_pop, min(k, len(scored_pop)))
         contestants.sort(key=lambda x: x[0])
         return contestants[0][1]

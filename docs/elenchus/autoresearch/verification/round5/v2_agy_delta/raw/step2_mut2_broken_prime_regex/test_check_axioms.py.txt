@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Controls for `check_axioms.py`: the unaltered output passes, every altered copy is rejected.
+
+The copies are built from the committed ledger `AXIOMS.txt`, so no Lean build is needed.
+Usage:  python3 test_check_axioms.py
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LEDGER = HERE / "AXIOMS.txt"
+STANDARD_LIST = "[propext, Classical.choice, Quot.sound]"
+
+
+def clean_output() -> str:
+    """What `lake lean Niemeier/Audit.lean` prints when it agrees with the ledger."""
+    lines = LEDGER.read_text(encoding="utf-8").splitlines()
+    return "\n".join(l for l in lines if not l.startswith("#") and not l.startswith("===")) + "\n"
+
+
+def number_of_entries(text: str) -> int:
+    """Counted without the parser under test."""
+    return text.count("depends on axioms:") + text.count("does not depend on any axioms")
+
+
+def as_build_log(text: str) -> str:
+    """Give every entry the prefix that `lake build` prints for the audit file."""
+    return "\n".join(
+        f"info: ././Niemeier/Audit.lean:{i + 1}:0: {line}" if line.startswith("'") else line
+        for i, line in enumerate(text.splitlines())
+    ) + "\n"
+
+
+class CheckAxiomsControls(unittest.TestCase):
+    def run_check(self, output: str, ledger: str | None = None) -> tuple[int, str]:
+        with tempfile.TemporaryDirectory() as folder:
+            out_path = Path(folder) / "audit.out"
+            out_path.write_text(output, encoding="utf-8")
+            ledger_path = LEDGER
+            if ledger is not None:
+                ledger_path = Path(folder) / "AXIOMS.txt"
+                ledger_path.write_text(ledger, encoding="utf-8")
+            done = subprocess.run(
+                [sys.executable, str(HERE / "check_axioms.py"), str(out_path), str(ledger_path)],
+                capture_output=True, text=True, check=False,
+            )
+            return done.returncode, done.stdout
+
+    def assert_rejected(self, output: str, needle: str, ledger: str | None = None) -> None:
+        code, text = self.run_check(output, ledger)
+        self.assertEqual(code, 1, text)
+        self.assertIn(needle, text)
+
+    def setUp(self) -> None:
+        self.clean = clean_output()
+        self.lines = self.clean.splitlines()
+
+    def test_unaltered_output_passes_with_every_entry_read(self) -> None:
+        code, text = self.run_check(self.clean)
+        self.assertEqual(code, 0, text)
+        self.assertIn(f"PASS: {number_of_entries(self.clean)} entries", text)
+
+    def test_sorry_in_an_existing_entry(self) -> None:
+        self.assertIn(STANDARD_LIST, self.clean)
+        self.assert_rejected(self.clean.replace(STANDARD_LIST, "[propext, sorryAx]", 1), "sorryAx")
+
+    def test_custom_axiom_in_an_entry_printed_on_several_lines(self) -> None:
+        wrapped = "[propext,\n Classical.choice,\n Quot.sound]"
+        self.assertIn(wrapped, self.clean)
+        self.assert_rejected(self.clean.replace(wrapped, "[propext,\n myAxiom,\n Quot.sound]", 1), "myAxiom")
+
+    def test_missing_entry(self) -> None:
+        first = next(i for i, line in enumerate(self.lines) if line.endswith(STANDARD_LIST))
+        self.assert_rejected("\n".join(self.lines[:first] + self.lines[first + 1:]) + "\n", "not printed by the audit")
+
+    def test_new_entry(self) -> None:
+        self.assert_rejected(self.clean + f"'Some.new_theorem' depends on axioms: {STANDARD_LIST}\n", "not in the ledger")
+
+    def test_two_entries_swapped(self) -> None:
+        idx = [i for i, line in enumerate(self.lines) if line.endswith(STANDARD_LIST)][:2]
+        lines = list(self.lines)
+        lines[idx[0]], lines[idx[1]] = lines[idx[1]], lines[idx[0]]
+        self.assert_rejected("\n".join(lines) + "\n", "different order")
+
+    def test_empty_output(self) -> None:
+        self.assert_rejected("", "no `#print axioms` entry found")
+
+    def test_primed_name_with_sorry(self) -> None:
+        # Found by the cross-family verifier: this passed until 2026-12-26.
+        self.assert_rejected(self.clean + "'Some.Name.with_prime'' depends on axioms: [sorryAx]\n", "sorryAx")
+
+    def test_primed_name_not_in_the_ledger(self) -> None:
+        self.assert_rejected(self.clean + f"'Some.Name.with_prime'' depends on axioms: {STANDARD_LIST}\n", "Some.Name.with_prime'")
+
+    def test_primed_name_in_both_files_passes(self) -> None:
+        extra = f"'Some.Name.with_prime'' depends on axioms: {STANDARD_LIST}\n"
+        code, text = self.run_check(self.clean + extra, self.clean + extra)
+        self.assertEqual(code, 0, text)
+        self.assertIn(f"PASS: {number_of_entries(self.clean) + 1} entries", text)
+
+    def test_build_log_passes_and_ignores_standard_entries_of_other_files(self) -> None:
+        log = (f"info: ././Niemeier/LevelTwoTrace.lean:680:0: 'Other.fine_thm' depends on axioms: {STANDARD_LIST}\n"
+               + as_build_log(self.clean))
+        code, text = self.run_check(log)
+        self.assertEqual(code, 0, text)
+        self.assertIn(f"PASS: {number_of_entries(self.clean)} entries", text)
+
+    def test_build_log_where_another_file_prints_sorry(self) -> None:
+        # Found by the cross-family verifier: this passed until 2026-12-26.
+        log = ("info: ././Niemeier/LevelTwoTrace.lean:680:0: 'Other.bad_thm' depends on axioms: [sorryAx]\n"
+               + as_build_log(self.clean))
+        self.assert_rejected(log, "Other.bad_thm")
+
+    def test_entry_that_cannot_be_read_is_not_skipped(self) -> None:
+        self.assert_rejected(self.clean + "Some.name_without_quotes depends on axioms: [propext]\n", "could not be read")
+
+    def test_sorry_text_outside_any_entry(self) -> None:
+        self.assert_rejected(self.clean + "warning: declaration uses sorryAx\n", "sorryAx")
+
+
+if __name__ == "__main__":
+    unittest.main()

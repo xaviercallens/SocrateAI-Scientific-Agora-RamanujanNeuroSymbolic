@@ -1,0 +1,59 @@
+{
+ "verifier": "the same: agy with Gemini Carbon (High). It was given the third version of `check_axioms.py` and of its controls, the two paragraphs of the documents about them, the workflow file, two real outputs of Lean and the two streams of one real run of `lake lean Niemeier/Audit.lean`, in a folder outside the repository, and its earlier reports. No Lean, no network, no right to write outside its output folder. The brief named the choices made on purpose (build logs refused).",
+ "runs": [
+  {
+   "name": "Run",
+   "started": "2026-12-26T17:30:09Z",
+   "ended": "2026-12-26T17:47:24Z",
+   "exit_code": 0,
+   "note": "One run with an 18-minute limit. The brief is `v2_agy_delta4/brief.md`."
+  }
+ ],
+ "producer_edit": "none to the text of the report. `import_agy_delta.py` copied the files; the files that the verifier read are kept under `reviewed/` (scripts and the workflow file with the suffix `.txt`), except the ledger, identical to the file of the repository. Two of its inputs are not UTF-8 on purpose and were not copied (listed in the manifest).",
+ "producer_checks": [
+  {
+   "level": "GAP",
+   "finding": "Ten of eleven altered copies of the script written by the verifier are seen by no case of the 60 (among them: any line that ends with a carriage return ignored; spaces before an entry); two cases mix two defects, so that one rule can be taken out unseen; the cases that must pass check only the start of the PASS line.",
+   "confirmed": "Yes for four copies written again by the producer (`delta4_findings_before_after.txt`): the table of cases read by the verifier passes on each. The others and the remarks on the mixed cases were read, not run again.",
+   "action": "Cases added: one defect each (space before an entry; zero-width space; space, bracket, comma in a name), lines that are not entries in a CRLF file, a custom axiom in the tenth place, names that end like a standard axiom, two spaces after a comma and after the colon, two middle entries swapped, status lines, indented comment; the cases that must pass now compare the whole PASS line. Altered copies added for each. Of the verifier's eleven copies, eight apply as written to the current script and three have a copy of the same rule in the controls; each is caught (`verifier_altered_copies_on_current_version.txt`). The altered copies remain examples."
+  },
+  {
+   "level": "NIT",
+   "finding": "The docstring names `build_local.py Niemeier.Audit` as a source of the output without saying that the imports must already be built: when that script also compiles an import, it prints its messages too and the check fails.",
+   "confirmed": "Yes, with the producer's own input (same file): refused by both versions; `build_local.py` prints the standard output and the standard error of every module that it compiles.",
+   "action": "Docstring reworded. The script is unchanged on this point: the check fails, it does not pass wrongly."
+  },
+  {
+   "level": "NIT",
+   "finding": "Against the real ledger: status lines are accepted with digits of another script and with a second group of brackets; a carriage return at the very end of the file, with no line feed, is accepted; a file that is not UTF-8 ends with a Python traceback (exit code 1).",
+   "confirmed": "Yes, same file (three inputs).",
+   "action": "Status lines now take ASCII digits and a module and a file made of letters, digits, `_`, `.`, `/`; `built 0/0` is refused; a carriage return that is not right before a line feed is a failure anywhere; a file that is not UTF-8 gives `FAIL` with a message. Cases and altered copies added."
+  },
+  {
+   "level": "NIT",
+   "finding": "With an altered ledger: a comment line that holds a carriage return hides what follows it on that line; a name between guillemets may hold a Unicode line separator; the names `«»` and `''` are accepted.",
+   "confirmed": "Yes, same file (four inputs).",
+   "action": "A comment that holds a carriage return before its end is no longer a comment; control characters and Unicode line separators are refused in names; a name between guillemets is not empty; a name does not start with a prime. Cases and altered copies added."
+  },
+  {
+   "level": "NIT",
+   "finding": "The copy of `lake_streams.py` given to the verifier looks for a folder `raw/` that the folder it was given did not hold.",
+   "confirmed": "Yes: the producer copied the script next to its two input files instead of keeping them in `raw/`.",
+   "action": "None in the repository, where the script sits next to its `raw/` folder (`producer_checks/lake_streams.py`); its output there is quoted below. The verifier checked the claim against the two stream files with its own script."
+  }
+ ],
+ "quoted_outputs": [
+  "producer_checks/raw/delta4_findings_before_after.txt",
+  "producer_checks/raw/verifier_inputs_on_current_version_summary.txt",
+  "producer_checks/raw/verifier_altered_copies_on_current_version.txt",
+  "producer_checks/raw/lake_streams.txt"
+ ],
+ "quoted_last_lines": {},
+ "report_inaccuracies": [],
+ "not_covered": [
+  "What was changed after this report: the tightening of `check_axioms.py` listed in the table above, the cases and altered copies added to its controls, the docstring, and the two paragraphs of the documents. No second family has read them.",
+  "Lean and lake were not run in this look. The verifier notes what the two stream files do not show: a warning of `Niemeier/Audit.lean` itself (Lean would print it on the standard output, and the check would fail), a build that is not replayed from a cache, the hosted runner.",
+  "One input of the brief was wrong: the producer listed \"the real ledger given as the output\" among the inputs that must pass; the script refuses it on purpose (comments are accepted in the ledger only), and the verifier says so.",
+  "The run of the workflow on a hosted runner (the producer read one afterwards: `producer_checks/raw/ci_run_51991368280.txt`), and whether `Niemeier/Audit.lean` names every theorem of the package."
+ ]
+}

@@ -1,0 +1,17 @@
+id	iter	change	metric	kept|discarded
+H61	1	single design, first run; 4 controls; 11 statements tried	ok=True; 5040 cases; controls false 4/4; 1.1 s; score 6 (E3 N1 V1 F1)	kept
+H62	1	single design, first run; 5 controls; 11 statements tried	ok=True; 1206 cases; controls false 5/5; 12.6 s; score 5 (E2 N1 V1 F1)	kept
+H63	1	single design, first run; 5 controls; 29 statements tried	ok=False; 24 cases; controls false 5/5; 12.6 s; score 4 (E3 N1 V0 F0)	discarded (false)
+H64	1	single design, first run; 3 controls; 5 statements tried	ok=False; 10000000 cases; controls false 3/3; 33.9 s; score 4 (E3 N1 V0 F0)	discarded (false)
+H65	1	single design; second run after a display-only fix (decimal values computed from 60-digit rationals); results identical; 3 controls; 12 statements tried	ok=True; 6 cases; controls false 3/3; 0.0 s; score 7 (E3 N1 V1 F2)	kept
+H66	1	single design, first run; 3 controls; 27 statements tried	ok=False; 24 cases; controls false 3/3; 4.1 s; score 4 (E3 N1 V0 F0)	discarded (false)
+H67	1	single design, first run; 3 controls; 5 statements tried	ok=True; 108 cases; controls false 3/3; 0.2 s; score 4 (E3 N0 V0 F1)	kept (known)
+H68	1	single design, first run; 3 controls; 12 statements tried	ok=True; 25000 cases; controls false 3/3; 20.6 s; score 6 (E3 N1 V1 F1)	kept
+H69	1	single design, first run; 4 controls; 13 statements tried	ok=False; 79 cases; controls false 4/4; 0.0 s; score 3 (E3 N0 V0 F0)	discarded (false)
+H70	1	single design, first run; 3 controls; 7 statements tried	ok=True; 10506 cases; controls false 3/3; 7.3 s; score 5 (E3 N0 V0 F2)	kept (known)
+H71	1	single design, first run; 4 controls; 8 statements tried	ok=True; 76 cases; controls false 4/4; 0.1 s; score 7 (E3 N1 V1 F2)	kept
+H72	1	single design, first run; 13 controls; 39 statements tried	ok=True; 61595 cases; controls false 13/13; 2.9 s; score 4 (E3 N0 V0 F1)	kept (known)
+H73	1	single design, first run; 3 controls; 5 statements tried	ok=True; 1012799 cases; controls false 3/3; 16.8 s; score 4 (E3 N0 V0 F1)	kept (known)
+H74	1	single design, first run; 5 controls; 8 statements tried	ok=True; 74 cases; controls false 5/5; 0.1 s; score 4 (E3 N0 V0 F1)	kept (known)
+H75	1	single design, first run; 7 controls; 46 statements tried	ok=True; 38 cases; controls false 7/7; 10.3 s; score 5 (E3 N1 V1 F0)	kept
+H76	1	single design, first run; 3 controls; 6 statements tried	ok=True; 40000000 cases; controls false 3/3; 120.9 s; score 6 (E3 N1 V1 F1)	kept

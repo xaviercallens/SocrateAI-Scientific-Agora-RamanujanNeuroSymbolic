@@ -1,0 +1,23 @@
+NM01 | ledger comment stripping removed completely | text rewritten since; the producer's copy `comments of the ledger not removed` run instead: caught by 64 case(s), first: unaltered output
+NM02 | only the first two axioms of each entry checked against STANDARD | applied as written: caught by 4 case(s), first: custom axiom in the fourth place, in both files
+NM03 | STANDARD check weakened from exact membership to prefix match | applied as written: caught by 1 case(s), first: axioms whose names start like standard ones, in both files
+NM04 | `does not depend` and singular `depend on axiom` removed from MENTIONS_AXIOMS | not run: its text occurs 0 time(s) in the current script and the rule was removed
+NM05 | Lake/Lean prefix removed from LOOKS_LIKE_A_START | not run: its text occurs 0 time(s) in the current script and the rule was removed
+NM06 | direct `lean` CLI `<file>:<line>:<col>: info: ` format removed from PREFIX | not run: its text occurs 0 time(s) in the current script and the rule was removed
+NM07 | SORRY warning restricted to single quotes only | not run: its text occurs 0 time(s) in the current script and the rule was removed
+NM08 | AUDIT_FILE directory prefix `Niemeier/` removed | not run: its text occurs 0 time(s) in the current script and the rule was removed
+NM09 | order comparison restricted to the first two entries only | applied as written: caught by 2 case(s), first: last two entries swapped
+NM10 | CRLF `\r?` support removed from END_OF_LINE | text rewritten since; the producer's copy `no carriage return accepted at the end of a line` run instead: caught by 4 case(s), first: CRLF line ends in both files
+WM01 | Only the first four axioms of an entry checked (`entry.axioms[:4]`) | applied as written: caught by 1 case(s), first: custom axiom in the tenth place, in both files
+WM02 | An axiom accepted when its name ends with a standard axiom name (`endswith`) | applied as written: caught by 1 case(s), first: axioms whose names end like standard ones, in both files
+WM03 | Leading spaces or tabs accepted before an entry (`^[ \t]*'`) | text rewritten since; the producer's copy `spaces and tabs accepted before an entry` run instead: caught by 2 case(s), first: space before an entry
+WM04 | Line breaks (`\r`, `\n`) accepted inside guillemet names (`«[^»]*»`) | text rewritten since; the producer's copy `line ends and control characters accepted between guillemets` run instead: caught by 2 case(s), first: line separator inside a name between guillemets, in both files
+WM05 | Any non-entry line ending in `\r\n` (CRLF) treated as empty and ignored (`line.endswith('\r')`) | applied as written: caught by 2 case(s), first: warning in an output with CRLF line ends
+WM06 | Multiple spaces accepted after a comma on the same line (`SEPARATOR = r",(?: +|\r?\n +)"`) | applied as written: caught by 1 case(s), first: two spaces after a comma
+WM07 | Multiple spaces accepted after `depends on axioms:` (`depends on axioms: +\[`) | applied as written: caught by 1 case(s), first: two spaces after the colon
+WM08 | Order of entries checked only on the first 2 and last 2 entries (`(got[:2], got[-2:])`) | applied as written: caught by 1 case(s), first: two entries in the middle swapped
+WM09 | `STATUS` `===` rule accepts spaces and arbitrary text (`=== .+ \[.+\]: rc=0 \d+s`) | text rewritten since; the producer's copy `any text accepted in the status line of a module` run instead: caught by 2 case(s), first: status line with a warning in the place of the module
+WM10 | Indented `#` comments accepted in the ledger (`line.lstrip().startswith('#')`) | applied as written: caught by 1 case(s), first: indented comment in the ledger
+WM11 | Trailing spaces/tabs accepted at the end of an entry (`[ \t]*\r?$`) | applied as written: caught by 2 case(s), first: entry with sorryAx and a space at its end, CRLF line ends
+altered copies of the verifier: 21; applied as written: 11; replaced by a copy of the same rule: 5; rule removed, not run: 5; caught by no case: 0
+RESULT: as expected

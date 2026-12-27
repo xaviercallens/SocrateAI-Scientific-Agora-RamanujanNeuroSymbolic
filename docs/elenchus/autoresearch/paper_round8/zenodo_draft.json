@@ -1,0 +1,32 @@
+{
+ "deposition": 25672457,
+ "state": "unsubmitted",
+ "submitted": false,
+ "page": "https://zenodo.org/deposit/25672457",
+ "reserved_doi": "10.5281/zenodo.25672457",
+ "file": {
+  "name": "register_involution_mordell_round8_draft.pdf",
+  "bytes": 136668,
+  "md5": "38af4eecb46a74fe6800224ba0202f6e",
+  "sha256": "d7d7ca52463896374c07d2f2fe8d43e824e07d446b829948fbcfe5d891c9b193"
+ },
+ "built_from_commit": "c7bc10f",
+ "built_from_working_tree": false,
+ "paths_not_committed": 0,
+ "commit_is_pushed": true,
+ "version": "0.1",
+ "paper_version_printed_in_the_pdf": "0.1, draft, not published",
+ "publication_date": "2026-12-27",
+ "written": "2026-12-27 06:00 UTC",
+ "checks": {
+  "not submitted": true,
+  "state is unsubmitted": true,
+  "one file, same name, MD5 and size": true,
+  "title": true,
+  "version": true,
+  "licence": true,
+  "creators": true,
+  "notes say what the PDF was built from": true
+ },
+ "note": "A draft. The reserved DOI does not resolve until the deposit is published. The PDF says 'draft, not published' on its first page: set the final version, commit, push, rebuild and run this script again with --deposition before any publication."
+}

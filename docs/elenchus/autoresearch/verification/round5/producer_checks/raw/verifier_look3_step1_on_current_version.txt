@@ -1,0 +1,231 @@
+Checker under test: <workspace>/after/dualscale/lean-niemeier/check_axioms.py
+Default ledger:     <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+Total cases:        19 (14 BAD, 5 CLEAN)
+====================================================================================================
+[B01] [BAD] [OK] (0.096s)
+  Desc:     Empty axiom list `depends on axioms: []` replacing `does not depend on any axioms` in audit.out
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad01_empty_brackets_audit.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              <workspace>/out/raw/step1_inputs/bad01_empty_brackets_audit.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 125)
+              DualScale.Niemeier.RootSystems.row_components: in the ledger, not printed by the audit
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[B02] [BAD] [OK] (0.090s)
+  Desc:     Empty axiom list `depends on axioms: []` in an entry of another file in build.log
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad02_empty_brackets_other_file.log <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 171 problem(s)
+              <workspace>/out/raw/step1_inputs/bad02_empty_brackets_other_file.log: 176 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+              <workspace>/out/raw/step1_inputs/bad02_empty_brackets_other_file.log: no `#print axioms` entry found
+              DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+              DualScale.Niemeier.representationNumber_sub_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_representationNumber: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_sub_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_mod_five: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_mod_seven: in the ledger, not printed by the audit
+              DualScale.Niemeier.isNiemeierTheta: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_isNiemeierTheta: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_four: in the ledger, not printed by the audit
+              ... and 159 more
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[B03] [BAD] [OK] (0.097s)
+  Desc:     Blanked comma slot `[propext, , Classical.choice, Quot.sound]` in first entry
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad03_blank_comma_slot.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              <workspace>/out/raw/step1_inputs/bad03_blank_comma_slot.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+              DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[B04] [BAD] [OK] (0.097s)
+  Desc:     Entry cut in the middle at `'DualScale.Niemeier.LevelTwo.cut_entry' depends on axioms` (no colon)
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad04_cut_in_middle_depends_no_colon.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              <workspace>/out/raw/step1_inputs/bad04_cut_in_middle_depends_no_colon.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[B05] [BAD] [OK] (0.139s)
+  Desc:     Entry cut in the middle at `'DualScale.Niemeier.LevelTwo.cut_entry' does not depend on any axiom`
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad05_cut_in_middle_does_not_depend.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              <workspace>/out/raw/step1_inputs/bad05_cut_in_middle_does_not_depend.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 174)
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[B06] [BAD] [OK] (0.093s)
+  Desc:     Premature closing bracket with trailing custom axiom `[propext, Classical.choice, Quot.sound], myCustomAxiom]`
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad06_trailing_custom_axiom_after_bracket.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              <workspace>/out/raw/step1_inputs/bad06_trailing_custom_axiom_after_bracket.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 1)
+              DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[B07] [BAD] [OK] (0.095s)
+  Desc:     Missing closing bracket `]` on the final entry
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad07_missing_closing_bracket.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              <workspace>/out/raw/step1_inputs/bad07_missing_closing_bracket.out: 1 line(s) that are neither an entry, nor empty, nor a status line (line 173)
+              DualScale.Niemeier.LevelTwo.neg_ctrl_i: in the ledger, not printed by the audit
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[B08] [BAD] [OK] (0.094s)
+  Desc:     `sorryAx` in a primed entry `'DualScale.Niemeier.LevelTwo.bad_lemma''` of another file in build.log
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad08_sorry_other_file_buildlog.log <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 171 problem(s)
+              <workspace>/out/raw/step1_inputs/bad08_sorry_other_file_buildlog.log: 176 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+              <workspace>/out/raw/step1_inputs/bad08_sorry_other_file_buildlog.log: no `#print axioms` entry found
+              DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+              DualScale.Niemeier.representationNumber_sub_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_representationNumber: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_sub_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_mod_five: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_mod_seven: in the ledger, not printed by the audit
+              DualScale.Niemeier.isNiemeierTheta: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_isNiemeierTheta: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_four: in the ledger, not printed by the audit
+              ... and 159 more
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[B09] [BAD] [OK] (0.090s)
+  Desc:     Non-standard axiom `myCustomAxiom` wrapped over 3 lines in guillemet entry of another file in build.log
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad09_custom_axiom_other_file_buildlog.log <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 171 problem(s)
+              <workspace>/out/raw/step1_inputs/bad09_custom_axiom_other_file_buildlog.log: 178 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+              <workspace>/out/raw/step1_inputs/bad09_custom_axiom_other_file_buildlog.log: no `#print axioms` entry found
+              DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+              DualScale.Niemeier.representationNumber_sub_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_representationNumber: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_sub_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_mod_five: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_mod_seven: in the ledger, not printed by the audit
+              DualScale.Niemeier.isNiemeierTheta: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_isNiemeierTheta: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_four: in the ledger, not printed by the audit
+              ... and 159 more
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[B10] [BAD] [OK] (0.110s)
+  Desc:     Duplicated entry (`representationNumber_two_mul` printed twice)
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad10_duplicated_entry.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              <workspace>/out/raw/step1_inputs/bad10_duplicated_entry.out: a name is printed twice
+----------------------------------------------------------------------------------------------------
+[B11] [BAD] [OK] (0.101s)
+  Desc:     Final entry removed and replaced by `'DualScale.Niemeier.LevelTwo.replacement_thm'` (count stays 169)
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad11_removed_one_added_one.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              DualScale.Niemeier.LevelTwo.neg_ctrl_i: in the ledger, not printed by the audit
+              DualScale.Niemeier.LevelTwo.replacement_thm: printed by the audit, not in the ledger
+----------------------------------------------------------------------------------------------------
+[B12] [BAD] [OK] (0.096s)
+  Desc:     Output says `does not depend on any axioms` for `representationNumber_two_mul` (listed with 3 axioms in ledger)
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad12_no_axioms_for_ledger_with_axioms.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              DualScale.Niemeier.representationNumber_two_mul: ledger says [propext, Classical.choice, Quot.sound], audit says []
+----------------------------------------------------------------------------------------------------
+[B13] [BAD] [OK] (0.089s)
+  Desc:     Appended entry `'DualScale.Niemeier.«τ's_thm.»''` (Unicode, quote, dot, guillemets, prime) with `[myCustomAxiom]`
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad13_primed_guillemet_quote_custom_axiom.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 2 problem(s)
+              DualScale.Niemeier.«τ's_thm.»': non-standard axiom(s) myCustomAxiom
+              DualScale.Niemeier.«τ's_thm.»': printed by the audit, not in the ledger
+----------------------------------------------------------------------------------------------------
+[B14] [BAD] [OK] (0.090s)
+  Desc:     Permuted axiom list `[Classical.choice, propext, Quot.sound]` vs ledger `[propext, Classical.choice, Quot.sound]`
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/bad14_axiom_order_changed.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: REJECT (rc!=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 1 problem(s)
+              DualScale.Niemeier.representationNumber_two_mul: ledger says [propext, Classical.choice, Quot.sound], audit says [Classical.choice, propext, Quot.sound]
+----------------------------------------------------------------------------------------------------
+[C01] [CLEAN] [OK] (0.093s)
+  Desc:     CRLF (`\r\n`) line endings in both output and ledger
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/clean01_crlf.out <workspace>/out/raw/step1_inputs/clean01_crlf.ledger
+  Expected: ACCEPT (rc=0)
+  Observed: PASS (rc=0)
+  Stdout:   PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+----------------------------------------------------------------------------------------------------
+[C02] [CLEAN] [MISMATCH] (0.095s)
+  Desc:     10 entries wrapped over 3-5 lines (newlines after `:` and inside `[...]`) against unmodified ledger
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/clean02_wrapped_multiline.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: ACCEPT (rc=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 11 problem(s)
+              <workspace>/out/raw/step1_inputs/clean02_wrapped_multiline.out: 45 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+              DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+              DualScale.Niemeier.representationNumber_sub_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_representationNumber: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_sub_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_mod_five: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_mod_seven: in the ledger, not printed by the audit
+              DualScale.Niemeier.isNiemeierTheta: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_isNiemeierTheta: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_four: in the ledger, not printed by the audit
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[C03] [CLEAN] [OK] (0.092s)
+  Desc:     4 added valid entries (trailing prime, double prime + Unicode `τ_φ`, guillemets with quote/space, guillemets with trailing dot) in both files
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/clean03_special_names.out <workspace>/out/raw/step1_inputs/clean03_special_names.ledger
+  Expected: ACCEPT (rc=0)
+  Observed: PASS (rc=0)
+  Stdout:   PASS: 173 entries, identical to the ledger; 171 with no axiom other than propext, Classical.choice, Quot.sound; 2 with no axiom
+----------------------------------------------------------------------------------------------------
+[C04] [CLEAN] [MISMATCH] (0.106s)
+  Desc:     Build log with mixed Lake `info:` prefixes and standard-axiom primed/Unicode/guillemet/wrapped entries from other files
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/clean04_buildlog_mixed_prefixes.log <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: ACCEPT (rc=0)
+  Observed: FAIL (rc=1)
+  Stdout:   FAIL: 171 problem(s)
+              <workspace>/out/raw/step1_inputs/clean04_buildlog_mixed_prefixes.log: 179 line(s) that are neither an entry, nor empty, nor a status line (line 1, 2, 3, 4, 5, 6, 7, 8 ...)
+              <workspace>/out/raw/step1_inputs/clean04_buildlog_mixed_prefixes.log: no `#print axioms` entry found
+              DualScale.Niemeier.representationNumber_two_mul: in the ledger, not printed by the audit
+              DualScale.Niemeier.representationNumber_sub_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_representationNumber: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_sub_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_mod_five: in the ledger, not printed by the audit
+              DualScale.Niemeier.int_mod_seven: in the ledger, not printed by the audit
+              DualScale.Niemeier.isNiemeierTheta: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_isNiemeierTheta: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_dvd: in the ledger, not printed by the audit
+              DualScale.Niemeier.leech_four: in the ledger, not printed by the audit
+              ... and 159 more
+              (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)
+----------------------------------------------------------------------------------------------------
+[C05] [CLEAN] [OK] (0.096s)
+  Desc:     `build_local.py` output with `=== Niemeier.Audit` header and `built 2/2` footer against unmodified AXIOMS.txt
+  Command:  python3 <workspace>/after/dualscale/lean-niemeier/check_axioms.py <workspace>/out/raw/step1_inputs/clean05_build_local_format.out <workspace>/after/dualscale/lean-niemeier/AXIOMS.txt
+  Expected: ACCEPT (rc=0)
+  Observed: PASS (rc=0)
+  Stdout:   PASS: 169 entries, identical to the ledger; 168 with no axiom other than propext, Classical.choice, Quot.sound; 1 with no axiom
+----------------------------------------------------------------------------------------------------
+Summary: 17/19 matched sound expectation; 2 mismatch(es).
+  MISMATCH: C02 (CLEAN): expected ACCEPT (rc=0), observed FAIL (rc=1) -- 10 entries wrapped over 3-5 lines (newlines after `:` and inside `[...]`) against unmodified ledger
+  MISMATCH: C04 (CLEAN): expected ACCEPT (rc=0), observed FAIL (rc=1) -- Build log with mixed Lake `info:` prefixes and standard-axiom primed/Unicode/guillemet/wrapped entries from other files

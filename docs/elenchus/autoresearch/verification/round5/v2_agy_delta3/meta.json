@@ -1,0 +1,62 @@
+{
+ "verifier": "the same: agy with Gemini Carbon (High). It was given the second version of `check_axioms.py` and of its controls, the two paragraphs of the documents about them, the workflow file and two real outputs of Lean, in a folder outside the repository, and its two earlier reports. No Lean, no network, no right to write outside its output folder.",
+ "runs": [
+  {
+   "name": "Run",
+   "started": "2026-12-26T16:57:15Z",
+   "ended": "2026-12-26T17:13:18Z",
+   "exit_code": 0,
+   "note": "One run with an 18-minute limit. The brief is `v2_agy_delta3/brief.md`."
+  }
+ ],
+ "producer_edit": "none to the text of the report. `import_agy_delta.py` copied the files; the files that the verifier read are kept under `reviewed/` (scripts and the workflow file with the suffix `.txt`), except the ledger, identical to the file of the repository.",
+ "producer_checks": [
+  {
+   "level": "ERROR",
+   "finding": "The name of an entry may hold any text, so a cut entry, `[myCustomAxiom]` and a second entry on one line are read as one clean entry; a carriage return alone hides a custom axiom the same way.",
+   "confirmed": "Yes, with the producer's own inputs (`delta3_findings_before_after.txt`, two inputs, exit code 0 on the version read).",
+   "action": "Third version: outside guillemets a name holds no white space, square bracket or comma; a carriage return alone is not a line end, so the line is not an entry and fails. Cases and altered copies in the controls."
+  },
+  {
+   "level": "ERROR",
+   "finding": "The search for Lean's warning for `sorry` misses the warning printed on two lines or with colour codes, and no line of the ledger is searched: `DualScale.Niemeier.unquoted_bad: [sorryAx]` in the ledger passes.",
+   "confirmed": "Yes, same file (three inputs).",
+   "action": "Third version: nothing is searched. Every line of both files must be an entry, an empty line, a status line of `build_local.py` or, in the ledger, a comment; a warning, in any shape, is none of these. Build logs are no longer read."
+  },
+  {
+   "level": "ERROR",
+   "finding": "White space in the grammar accepts line breaks and empty lines after the name and inside the list, joins two cut lines into one entry, and accepts spacing that Lean does not print; a file named `././FakeNiemeier/Audit.lean` counts as the audit file; the prefix `info:` may be doubled or absent.",
+   "confirmed": "Yes, same file (four inputs).",
+   "action": "Third version: one space after the name and after the colon; a line break only after a comma of the list; no prefix and no file name are read any more."
+  },
+  {
+   "level": "ERROR",
+   "finding": "Clean inputs are refused (a build log whose path holds a space, a warning that holds the words `does not depend`, a name between guillemets that holds these words) and bad ones pass (a space before the quote with a zero-width space in the words, lines of the ledger that are not entries).",
+   "confirmed": "Yes, same file (five inputs, one of them shared with finding 2).",
+   "action": "Third version: the name between guillemets is accepted and the bad inputs are refused. The two build logs are still refused, on purpose: a build log is no longer an input of the script (list of the verifier's inputs refused on purpose below)."
+  },
+  {
+   "level": "GAP",
+   "finding": "Nine of ten altered copies of the script written by the verifier are seen by no case of the 38; several expected words can be produced for another reason than the one in the name of the case.",
+   "confirmed": "Yes for three of the nine, written again by the producer (only the first two axioms checked; an axiom accepted when its name starts like a standard one; order compared on two entries): the table of cases passes on each. The other six and the remark on the expected words were read, not run again.",
+   "action": "Controls rewritten: each case that must be refused names the number of problems, the file and the line number or the name; altered copies of the same kind as the nine are in the list. The numbers are printed by `test_check_axioms.py`."
+  },
+  {
+   "level": "NIT",
+   "finding": "Sentences of the docstring and of the two paragraphs say more than the script enforces (table sentence by sentence in the report).",
+   "confirmed": "Yes, by the inputs of findings 1 to 4.",
+   "action": "Docstring and both paragraphs rewritten for the third version, with a section on what the script does not do."
+  }
+ ],
+ "quoted_outputs": [
+  "producer_checks/raw/delta3_findings_before_after.txt"
+ ],
+ "quoted_last_lines": {},
+ "report_inaccuracies": [],
+ "not_covered": [
+  "The third version of `check_axioms.py` and of its controls, written after this report: read in the fourth look (next section).",
+  "Lean and lake were not run in this look. Whether Lake writes warnings to the standard output was left open by the verifier; the producer looked at the two streams of one local run (`lake_streams.txt`), not at a hosted runner. A hosted run was read after the fourth look (`producer_checks/raw/ci_run_51991368280.txt`).",
+  "The verifier's inputs and altered copies of this look, run again on the current version: see the outputs quoted in the next section.",
+  "Documents outside the two paragraphs it was given, and the run of the workflow on a hosted runner."
+ ]
+}

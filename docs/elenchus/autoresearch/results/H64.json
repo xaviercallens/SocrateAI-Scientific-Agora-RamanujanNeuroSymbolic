@@ -1,0 +1,80 @@
+{
+ "id": "H64",
+ "status": "false",
+ "status_note": "FALSE as stated. 137 is not a sum of 8 squares of Loeschian numbers (it needs 9), and 121 * 16^j (j = 0..4), 137 * 16^j (j = 1..4) need exactly 8 without being in the class 16^j (16t + 8). No other exception up to 10^7. Replaced by H76.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 0
+ },
+ "statement": "Every integer 1 <= n <= 10^7 is a sum of at most 8 squares of Loeschian numbers (numbers mu^2 + mu nu + nu^2), and exactly 8 are needed if and only if n = 16^j m with j >= 0 and m = 8 (mod 16).",
+ "what_is_and_is_not_shown": "Shown: exact minimal number of terms for every n <= 10^7. In the class, 8 are always needed (0 exceptions among 666668).",
+ "evidence": "One run of experiments/h64.py: ok = False, range '1 <= n <= 10000000', 10000000 cases, 33.9 s. FALSE as stated. 137 is not a sum of 8 squares of Loeschian numbers (it needs 9), and 121 * 16^j (j = 0..4), 137 * 16^j (j = 1..4) need exactly 8 without being in the class 16^j (16t + 8). No other exception up to 10^7. Replaced by H76.",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": "n = 137 needs 9 terms (squares available: 1, 9, 16, 49, 81). n = 121 = 7 * 16 + 9 needs 8 and is 9 (mod 16).",
+ "run": {
+  "cases": 10000000,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H64",
+  "ok": false,
+  "range": "1 <= n <= 10000000",
+  "seconds": 33.9
+ },
+ "run_detail": {
+  "8 needed but not in class (first 40)": [
+   121,
+   1936,
+   2192,
+   30976,
+   35072,
+   495616,
+   561152,
+   7929856,
+   8978432
+  ],
+  "N": 10000000,
+  "all n <= N are sums of at most 8": false,
+  "controls_hold(should be false)": {
+   "7 squares suffice for all n <= N": false,
+   "exactly 8 needed iff n = 8 (mod 16)": false,
+   "same class for squares of sums of two squares": false
+  },
+  "exactly 8 needed iff n in the class": false,
+  "exactly k needed, k = 1..8 (counts)": [
+   788,
+   226671,
+   3694676,
+   1411002,
+   1333506,
+   1333342,
+   1333337,
+   666677
+  ],
+  "in class but fewer than 8 suffice (first 40)": [],
+  "largest n needing exactly 7": 9999999,
+  "loeschian_numbers_up_to_sqrt_N": 788,
+  "not representable with 8 (first 40)": [
+   137
+  ],
+  "size of the class 16^j (16t+8) up to N": 666668,
+  "statements_tried": 5,
+  "two-squares variant": {
+   "all n are sums of at most 8": true,
+   "first": [],
+   "not representable with 8 (count)": 0,
+   "numbers needing exactly 8": 0
+  }
+ },
+ "statements_tried": 5,
+ "novelty_search": "Queries: 'sums of squares of numbers of the form x^2+xy+y^2 Waring fourth powers 2(a^2+ab+b^2)^2 Ramanujan letter Hardy'; 'Ramanujan letter to Hardy lost notebook 33 fourth powers'. Nothing found on this additive problem. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h64.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

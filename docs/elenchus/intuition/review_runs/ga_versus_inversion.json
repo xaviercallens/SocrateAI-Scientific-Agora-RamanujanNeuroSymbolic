@@ -1,0 +1,69 @@
+{
+ "coefficients": 20,
+ "seeds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "rows": [
+  {
+   "target": "partitions 1/eta",
+   "inversion_recovers": true,
+   "genetic_exact_prefix_by_seed": [
+    1,
+    1,
+    20,
+    1
+   ],
+   "genetic_recoveries": 1
+  },
+  {
+   "target": "eta^24 without its q",
+   "inversion_recovers": true,
+   "genetic_exact_prefix_by_seed": [
+    9,
+    12,
+    20,
+    1
+   ],
+   "genetic_recoveries": 1
+  },
+  {
+   "target": "theta_4 = eta(q)^2/eta(q^2)",
+   "inversion_recovers": true,
+   "genetic_exact_prefix_by_seed": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "genetic_recoveries": 0
+  },
+  {
+   "target": "theta_3 = eta(q^2)^5/(eta(q)^2 eta(q^4)^2)",
+   "inversion_recovers": true,
+   "genetic_exact_prefix_by_seed": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "genetic_recoveries": 0
+  },
+  {
+   "target": "b(q) = eta(q)^3/eta(q^3)",
+   "inversion_recovers": true,
+   "genetic_exact_prefix_by_seed": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "genetic_recoveries": 0
+  }
+ ],
+ "genetic_recoveries_total": 2,
+ "genetic_runs_total": 20,
+ "inversion_recoveries_total": 5
+}

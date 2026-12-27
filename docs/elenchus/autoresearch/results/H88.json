@@ -1,0 +1,218 @@
+{
+ "id": "H88",
+ "round": 8,
+ "date": "2026-12-27",
+ "status": "keep",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "eight certified points; the two smallest t had never been computed when the statement and two numerical predictions were written, and both agree to eight digits; c_4 = 74555/8 was predicted by the formula and not used in the search (Richardson on H87 data gives 9319.37); 4 controls false; positive control against H87. There is no second method for G: the same recurrence as in H87, with a different representation of the terms. E = 3 is the generous reading",
+  "N": "not an obvious corollary; I expect a derivation from the classical transformation formulas of the fifth-order mock theta functions, which I have not opened",
+  "V": "not found in the titles and snippets of two web queries (mathematics only); not a claim of novelty",
+  "F": "a general statement exists (an asymptotic expansion with an explicit generating function); its proof needs the Mordell-integral theory of mock theta functions, absent from Mathlib. The arithmetic of the coefficients and the identity cosh(15y) = cosh(5y)(2cosh(10y) - 1) are in Lean (H88Checks.lean)"
+ },
+ "statement": "Let G(t) = sum_{n >= 0} q^(n(n+1)/2) (-q; q)_n with q = e^(-t) and M(t) = (2 / (5 - sqrt 5))^(1/2) (pi / t)^(1/2) exp(pi^2 / (60 t) + 11 t / 60), as in H86. Define integers g_k by g_k + 2 sum_{j=1}^{k} C(2k, 2j) 100^j g_(k-j) = 9^k (so that sum g_k y^(2k)/(2k)! = cosh(3y) / (2 cosh(10y) - 1)), and rationals c_k = sum_{j=0}^{k} (11/60)^(k-j) / (k-j)! * g_j / (60^j j!) (so that sum c_k t^k = e^(11t/60) sum g_k (t/60)^k / k!). Then c_0, ..., c_8 = 1, -3, 57/2, -873/2, 74555/8, -10217361/40, 684086113/80, -189382318291/560, 41472649672847/2688, and with T_5(t) = sum_{k=0}^{5} c_k t^k, t_j = 1/(10 * 2^j) and R_j = (M(t_j) - G(t_j) - T_5(t_j)) / t_j^6:\n(a) |R_j - c_6| <= 2 |c_7| t_j for j = 6, ..., 13;\n(b) |R_j - c_6 - c_7 t_j| <= 2 |c_8| t_j^2 for j = 6, ..., 13.\n\nPrediction for the two points never computed (c_6 + c_7 t + c_8 t^2): R_12 near 8542829.2 and R_13 near 8546950.5.",
+ "frozen_statement_sha256": "aa9112c191ff6c32cb6da365c288c897ade1dd93730d91cde0e3ca1cf40cff82",
+ "status_note": "True on the certified computation (eight points, a finite check). (a) R_j - c_6 = -493535.3, -255152.2, -129794.9, -65468.6, -32879.3, -16476.1, -8247.2, -4125.9 at t = 1/640, ..., 1/81920, each inside the window 2|c_7| t (1056821, 528410, 264205, 132103, 66051, 33026, 16513, 8256). (b) R_j - c_6 - c_7 t_j = 34875.190230, 9053.009905, 2307.753772, 582.685849, 146.401931, 36.692560, 9.184698, 2.297622, each inside the window 2|c_8| t^2 (75336.001574, 18834.000393, 4708.500098, 1177.125025, 294.281256, 73.570314, 18.392579, 4.598145); the ratio to c_8 t^2 is 0.92586, 0.96135, 0.98025, 0.99002, 0.99498, 0.99748, 0.99874, 0.99937, so the residual approaches c_8 t^2. The two points never computed before the statement was fixed: R_12 = 8542829.18335 (c_6 + c_7 t + c_8 t^2 = 8542829.194941; written in H88.md: near 8542829.2) and R_13 = 8546950.503198 (value 8546950.504648; written: near 8546950.5). The two ends of every enclosure of R_j agree to the six decimals printed.",
+ "evidence": "Second launch of experiments/h88.py: ok = True, 8 cases, 488.0 s under the lock, exit code 0. True on the certified computation (eight points, a finite check). (a) R_j - c_6 = -493535.3, -255152.2, -129794.9, -65468.6, -32879.3, -16476.1, -8247.2, -4125.9 at t = 1/640, ..., 1/81920, each inside the window 2|c_7| t (1056821, 528410, 264205, 132103, 66051, 33026, 16513, 8256). (b) R_j - c_6 - c_7 t_j = 34875.190230, 9053.009905, 2307.753772, 582.685849, 146.401931, 36.692560, 9.184698, 2.297622, each inside the window 2|c_8| t^2 (75336.001574, 18834.000393, 4708.500098, 1177.125025, 294.281256, 73.570314, 18.392579, 4.598145); the ratio to c_8 t^2 is 0.92586, 0.96135, 0.98025, 0.99002, 0.99498, 0.99748, 0.99874, 0.99937, so the residual approaches c_8 t^2. The two points never computed before the statement was fixed: R_12 = 8542829.18335 (c_6 + c_7 t + c_8 t^2 = 8542829.194941; written in H88.md: near 8542829.2) and R_13 = 8546950.503198 (value 8546950.504648; written: near 8546950.5). The two ends of every enclosure of R_j agree to the six decimals printed.",
+ "controls": "4 of 4 perturbed statements are false, as required: K1: c_4 = 223713/24 (best single cosh(rho y)/cosh(y)); K2: c_5 = -30663603/120 (same single function); K3: c_6 (1 + 1/1000) in the windows; K4: cosh(y) in place of cosh(3y). Positive control: with T_3 and division by t^4 the script reproduces the six values stored in results/H87.json (t = 1/640, ..., 1/20480) to the nine digits printed.",
+ "counterexample": null,
+ "what_is_and_is_not_shown": "Shown: the two finite claims at eight points, by integer interval arithmetic written inside h88.py (the formulas of h87.py, precision chosen per point from 1024 to 20224 bits). NOT shown: that M - G has an asymptotic expansion; that its coefficients are the c_k for every k (eight points constrain c_6, c_7 and, through the ratio above, c_8; nothing beyond); a proof for any single coefficient; the identification of G with Ramanujan's fifth-order function psi_1 beyond the definition of the series; any relation with L-values (the function cosh(3y)/(2cosh(10y) - 1) is not attached to one real character: its expansion in exponentials is supported on the classes 7, 13, 17, 23 and 37, 43, 47, 53 modulo 60, observed on the expansion, not proved). The interval code has been read by nobody else.",
+ "bug_fixes_after_first_run": "One, of the script; the statement was not changed. Launch 1 (one precision of 32768 bits for every point, four products per term of G) was stopped by me after 20 minutes without any output: no value had been printed. Launch 2 chooses the precision per point (about log2 M(t_j) + 700 bits), uses three products per term and keeps each term as a mantissa times a power of two. It is the recorded one.",
+ "protocol_deviations": "The run took 488.0 s, above the 300 s budget of program.md (the point t = 1/81920 needs 113566 terms at 20224 bits). The falsification plan of H88.md says 32768 bits for every point; the recorded launch uses less at the larger t, with the non-vacuity check (every enclosure narrower than 1) unchanged and passed.",
+ "exploration_not_evidence": "The generating function was found by an exact search in scratch scripts (tier X): about 1.4 million combinations of [w cosh(a y) + (1 - w) cosh(b y)]/cosh(y), a scale and a shift, fitted on the four coefficients 1, -3, 57/2, -873/2; one hit. The test on data not used by the search is c_4 (Richardson on H87 values) and the two fresh points of this run. A search of that size finds something by chance more easily than a single guess does; the fresh points are the answer to that, and they are two points.",
+ "statements_tried": 6,
+ "statements_tried_note": "written statement variants of this tail over rounds 7 and 8 (H86, H87, H88 and the control variants), not counting the 1.4 million parameter combinations of the exploratory search",
+ "novelty_search": "Two web queries on 2026-12-27, mathematics only, titles and snippets: asymptotic expansions of mock theta functions near q = 1 and radial limits; fifth-order mock theta functions and Mordell integrals. The general setting was found (Watson; the survey of Gordon and McIntosh; radial limits of mock theta functions; asymptotic expansions of partial and false theta functions), not this generating function. No paper was opened in full. Not a claim of novelty: the statement is the kind that follows from the classical transformation formulas.",
+ "lean_plan": "Done, arithmetic only (dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean): the recurrence for g_0..g_8, the values c_0..c_8, and cosh(15y) = cosh(5y)(2cosh(10y) - 1). The asymptotic statement itself is not within reach of Mathlib.",
+ "post_run_note": "After the run, on the same day: the series of H88 is term by term the expansion of e^(11t/60) J(t), where J(t) = pi^(-1/2) int e^(-x^2) cosh(3wx)/(2cosh(10wx) - 1) dx and w = (t/15)^(1/2), a Mordell integral. An exploration (130-digit decimals at eight points, not certified) and a double-precision probe in Rust then find psi1(e^(-t)) = M(t) [phi0(-p^2) + ((sqrt 5 - 1)/2) p^(-4/5) phi1(-p^2)] - e^(11t/60) J(t) with p = e^(-pi^2/t), where phi0 and phi1 are two other fifth-order mock theta functions. Read afterwards: the main term is the classical transformation under tau -> -1/tau (thesis of Zwegers, arXiv:0807.4834, Proposition 4.13, second component: same constant, same ratio sin(pi/5)/sin(2pi/5), same exponents). The thesis omits the correction term for the fifth order and says it can be given with the integral of Mordell; Watson 1937 and Gordon and McIntosh 2003, where it should be written, were not read. So the novelty of H88 is probably nil; with N = 0 the score would be 5. The status and the score recorded here are those of the run and are not changed; the comparison with the literature is owed. See programme/PROGRAMME.md, statement P1.",
+ "run": {
+  "id": "H88",
+  "ok": true,
+  "range": "t = 1/(10 * 2^j), j = 6..13",
+  "cases": 8,
+  "controls_failed": 4,
+  "controls_total": 4,
+  "seconds": 488.0
+ },
+ "run_detail": {
+  "(a) failing j": [],
+  "(b) failing j": [],
+  "G: number of terms": {
+   "1/10240": 14196,
+   "1/1280": 1775,
+   "1/20480": 28392,
+   "1/2560": 3549,
+   "1/40960": 56783,
+   "1/5120": 7098,
+   "1/640": 919,
+   "1/81920": 113566
+  },
+  "R_j - c_6 (rounded)": {
+   "1/10240": -32879.253463,
+   "1/1280": -255152.233246,
+   "1/20480": -16476.135137,
+   "1/2560": -129794.867804,
+   "1/40960": -8247.22915,
+   "1/5120": -65468.624939,
+   "1/640": -493535.296073,
+   "1/81920": -4125.909302
+  },
+  "R_j - c_6 - c_7 t_j (rounded)": {
+   "1/10240": 146.401931,
+   "1/1280": 9053.009905,
+   "1/20480": 36.69256,
+   "1/2560": 2307.753772,
+   "1/40960": 9.184698,
+   "1/5120": 582.685849,
+   "1/640": 34875.19023,
+   "1/81920": 2.297622
+  },
+  "R_j enclosures (rounded to 1e-6)": {
+   "1/10240": [
+    8518197.159037,
+    8518197.159037
+   ],
+   "1/1280": [
+    8295924.179254,
+    8295924.179254
+   ],
+   "1/20480": [
+    8534600.277363,
+    8534600.277363
+   ],
+   "1/2560": [
+    8421281.544696,
+    8421281.544696
+   ],
+   "1/40960": [
+    8542829.18335,
+    8542829.18335
+   ],
+   "1/5120": [
+    8485607.787561,
+    8485607.787561
+   ],
+   "1/640": [
+    8057541.116427,
+    8057541.116427
+   ],
+   "1/81920": [
+    8546950.503198,
+    8546950.503198
+   ]
+  },
+  "c_8 t_j^2, for comparison with the line above": {
+   "1/10240": 147.140628,
+   "1/1280": 9417.000197,
+   "1/20480": 36.785157,
+   "1/2560": 2354.250049,
+   "1/40960": 9.196289,
+   "1/5120": 588.562512,
+   "1/640": 37668.000787,
+   "1/81920": 2.299072
+  },
+  "c_k": [
+   "1",
+   "-3",
+   "57/2",
+   "-873/2",
+   "74555/8",
+   "-10217361/40",
+   "684086113/80",
+   "-189382318291/560",
+   "41472649672847/2688"
+  ],
+  "coefficients c_0..c_8 equal the stated ones": true,
+  "controls_hold(should be false)": {
+   "K1: c_4 = 223713/24 (best single cosh(rho y)/cosh(y))": false,
+   "K2: c_5 = -30663603/120 (same single function)": false,
+   "K3: c_6 (1 + 1/1000) in the windows": false,
+   "K4: cosh(y) in place of cosh(3y)": false
+  },
+  "fresh points (j = 12, 13): R_j and the value c_6 + c_7 t + c_8 t^2 written in H88.md": {
+   "1/40960": [
+    8542829.18335,
+    8542829.194941
+   ],
+   "1/81920": [
+    8546950.503198,
+    8546950.504648
+   ]
+  },
+  "non-vacuity ok (all widths < 1)": true,
+  "positive control against results/H87.json": {
+   "1/10240": {
+    "H87": 9294.51150685462,
+    "agree": true,
+    "here": 9294.511507
+   },
+   "1/1280": {
+    "H87": 9124.88059825394,
+    "agree": true,
+    "here": 9124.880598
+   },
+   "1/20480": {
+    "H87": 9306.92298357076,
+    "agree": true,
+    "here": 9306.922984
+   },
+   "1/2560": {
+    "H87": 9220.881069571638,
+    "agree": true,
+    "here": 9220.88107
+   },
+   "1/5120": {
+    "H87": 9269.809242240432,
+    "agree": true,
+    "here": 9269.809242
+   },
+   "1/640": {
+    "H87": 8939.931067178775,
+    "agree": true,
+    "here": 8939.931067
+   }
+  },
+  "positive control ok": true,
+  "precision in bits": {
+   "1/10240": 3328,
+   "1/1280": 1024,
+   "1/20480": 5632,
+   "1/2560": 1536,
+   "1/40960": 10496,
+   "1/5120": 2048,
+   "1/640": 1024,
+   "1/81920": 20224
+  },
+  "statements_tried": 6,
+  "window of (a): 2 |c_7| t_j": {
+   "1/10240": 66051.310788,
+   "1/1280": 528410.486303,
+   "1/20480": 33025.655394,
+   "1/2560": 264205.243152,
+   "1/40960": 16512.827697,
+   "1/5120": 132102.621576,
+   "1/640": 1056820.972606,
+   "1/81920": 8256.413848
+  },
+  "window of (b): 2 |c_8| t_j^2": {
+   "1/10240": 294.281256,
+   "1/1280": 18834.000393,
+   "1/20480": 73.570314,
+   "1/2560": 4708.500098,
+   "1/40960": 18.392579,
+   "1/5120": 1177.125025,
+   "1/640": 75336.001574,
+   "1/81920": 4.598145
+  }
+ },
+ "scripts": [
+  "experiments/h88.py",
+  "experiments/round5_lib.py"
+ ]
+}

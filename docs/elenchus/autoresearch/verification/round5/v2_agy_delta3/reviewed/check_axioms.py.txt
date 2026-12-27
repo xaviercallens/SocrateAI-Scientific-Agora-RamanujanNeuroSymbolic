@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Compare the output of `Niemeier/Audit.lean` with the committed ledger `AXIOMS.txt`.
+
+Usage:
+  lake lean Niemeier/Audit.lean > audit.out
+  python3 check_axioms.py audit.out AXIOMS.txt
+
+An entry is what Lean prints for `#print axioms`, and nothing else: at the start of a line,
+
+  'Name' depends on axioms: [a, b, c]        (one axiom or more; line breaks are allowed around the
+                                              brackets and after the commas)
+  'Name' does not depend on any axioms
+
+with nothing after it on the line. Lake's prefix `info: <file>:<line>:<col>: ` is accepted, so a build
+log can be read as well; then only the entries printed by `Niemeier/Audit.lean` are compared with the
+ledger, and the entries printed by other files are still checked for non-standard axioms.
+
+The check fails (exit code 1) if
+
+* the output contains no entry at all;
+* any entry of the output, whatever file printed it, depends on an axiom other than `propext`,
+  `Classical.choice`, `Quot.sound` (this covers `sorryAx`);
+* the text `sorryAx`, or Lean's warning `declaration uses 'sorry'` (with any quoting of the last
+  word), occurs anywhere in the output;
+* the output or the ledger holds something that looks like an entry and is not one: a line that
+  starts with a quote (after Lake's prefix, if any) and is not the start of an entry, or the words
+  "depends on axiom" / "does not depend" (in any case) outside an entry or inside a name. An empty
+  list `[]`, an empty place between two commas, text after the closing bracket, two entries on one
+  line and an entry cut in the middle all fall under this rule;
+* the entries of the output and those of the ledger differ: a name that is missing, a name that is
+  new, a name printed twice, a different order, or a different list of axioms for the same name.
+
+Lines of the ledger that start with `#` or `===` are comments. Both files are read as a whole, not line
+by line. A name may hold primes (Lean prints `'foo''` for `foo'`).
+
+What the rule on unread places does not see: a cut that leaves neither a quote at the start of a line
+nor one of the two phrases. The comparison with the ledger still sees a missing audited name.
+
+History, 2026-12-26. Until that day an entry whose name holds a prime was not read at all, and an entry
+printed by another file was dropped before its axioms were looked at: found by a verifier of another
+model family. Its second look at the corrected script found that an empty list, an empty place between
+commas, text after the closing bracket and two kinds of cut entries still passed; hence the strict
+form above. Both reports are in docs/elenchus/autoresearch/verification/round5. The controls, and the
+altered copies of this script that they must catch, are in `test_check_axioms.py`.
+"""
+from __future__ import annotations
+
+import re
+import sys
+from typing import NamedTuple
+
+STANDARD: frozenset[str] = frozenset({"propext", "Classical.choice", "Quot.sound"})
+AUDIT_FILE = "Niemeier/Audit.lean"
+
+PREFIX = r"(?:(?:info: )?(?P<file>[^\s:']+\.lean):\d+:\d+: (?:info: )?)?"
+NAME = r"'(?P<name>[^\n]+?)'"
+AXIOM = r"[^\s,\[\]]+"
+AXIOM_LIST = AXIOM + r"(?:,\s*" + AXIOM + r")*"
+END_OF_LINE = r"[ \t]*\r?$"
+ENTRY = re.compile(
+    r"^" + PREFIX + NAME + r"\s+"
+    r"(?:depends on axioms:\s*\[\s*(?P<axioms>" + AXIOM_LIST + r")\s*\]|(?P<none>does not depend on any axioms))"
+    + END_OF_LINE,
+    re.MULTILINE,
+)
+LOOKS_LIKE_A_START = re.compile(r"^" + PREFIX.replace("?P<file>", "?:") + r"'", re.MULTILINE)
+MENTIONS_AXIOMS = re.compile(r"depends?\s+on\s+(?:any\s+)?axiom|does\s+not\s+depend", re.IGNORECASE)
+SORRY = re.compile(r"sorryAx|declaration uses\W{0,3}sorry")
+
+
+class Entry(NamedTuple):
+    name: str
+    axioms: tuple[str, ...]
+    file: str | None
+
+
+def parse(text: str) -> tuple[list[Entry], list[int]]:
+    """Return the entries of `text`, in order, and the line numbers of the places that look like an
+    entry (a quote at the start of a line, or words about axioms) and were not read as one."""
+    entries: list[Entry] = []
+    spans: list[tuple[int, int]] = []
+    for match in ENTRY.finditer(text):
+        if MENTIONS_AXIOMS.search(match.group("name")):
+            continue  # two entries on one line would be read as one long name: left unread, hence a failure
+        if match.group("none") is not None:
+            axioms: tuple[str, ...] = ()
+        else:
+            axioms = tuple(a.strip() for a in match.group("axioms").split(","))
+        entries.append(Entry(match.group("name"), axioms, match.group("file")))
+        spans.append(match.span())
+    starts = {start for start, _ in spans}
+    unread = [m.start() for m in LOOKS_LIKE_A_START.finditer(text) if m.start() not in starts]
+    unread += [
+        m.start() for m in MENTIONS_AXIOMS.finditer(text)
+        if not any(start <= m.start() and m.end() <= end for start, end in spans)
+    ]
+    return entries, sorted({text.count("\n", 0, position) + 1 for position in unread})
+
+
+def strip_comments(text: str) -> str:
+    """Blank the comment lines of the ledger (the line numbers stay those of the file)."""
+    return "\n".join(
+        "" if line.startswith("#") or line.startswith("===") else line for line in text.split("\n")
+    )
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 2:
+        print(__doc__)
+        return 2
+    with open(argv[0], encoding="utf-8", newline="") as handle:
+        output = handle.read()
+    with open(argv[1], encoding="utf-8", newline="") as handle:
+        ledger = strip_comments(handle.read())
+    printed, unread_output = parse(output)
+    listed, unread_ledger = parse(ledger)
+    checked = printed
+    got = [(e.name, e.axioms) for e in printed if e.file is None or e.file.endswith(AUDIT_FILE)]
+    want = [(e.name, e.axioms) for e in listed]
+
+    failures: list[str] = []
+    if not got:
+        failures.append(f"{argv[0]}: no `#print axioms` entry found")
+    if not want:
+        failures.append(f"{argv[1]}: no entry found in the ledger")
+    for label, unread in ((argv[0], unread_output), (argv[1], unread_ledger)):
+        if unread:
+            shown = ", ".join(str(n) for n in unread[:8]) + (" ..." if len(unread) > 8 else "")
+            failures.append(f"{label}: {len(unread)} line(s) look like an entry and could not be read as one (line {shown})")
+    for entry in checked:
+        extra = [a for a in entry.axioms if a not in STANDARD]
+        if extra:
+            where = f" (printed by {entry.file})" if entry.file else ""
+            failures.append(f"{entry.name}{where}: non-standard axiom(s) {', '.join(extra)}")
+    found = SORRY.search(output)
+    if found:
+        failures.append(f"{argv[0]}: the text `{found.group(0)}` occurs in the output")
+    got_map = dict(got)
+    want_map = dict(want)
+    if len(got_map) != len(got):
+        failures.append(f"{argv[0]}: a name is printed twice")
+    if len(want_map) != len(want):
+        failures.append(f"{argv[1]}: a name is listed twice")
+    for name in want_map:
+        if name not in got_map:
+            failures.append(f"{name}: in the ledger, not printed by the audit")
+    for name, axioms in got_map.items():
+        if name not in want_map:
+            failures.append(f"{name}: printed by the audit, not in the ledger")
+        elif want_map[name] != axioms:
+            failures.append(
+                f"{name}: ledger says [{', '.join(want_map[name])}], audit says [{', '.join(axioms)}]"
+            )
+    if not failures and [n for n, _ in got] != [n for n, _ in want]:
+        failures.append("same entries, different order")
+
+    if failures:
+        print(f"FAIL: {len(failures)} problem(s)")
+        for line in failures[:12]:
+            print("  " + line)
+        if len(failures) > 12:
+            print(f"  ... and {len(failures) - 12} more")
+        return 1
+    no_axiom = sum(1 for _, axioms in got if not axioms)
+    print(
+        f"PASS: {len(got)} entries, identical to the ledger; "
+        f"{len(got) - no_axiom} with no axiom other than propext, Classical.choice, Quot.sound; "
+        f"{no_axiom} with no axiom"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

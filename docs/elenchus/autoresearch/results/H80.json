@@ -1,0 +1,166 @@
+{
+ "id": "H80",
+ "status": "keep",
+ "status_note": "True on the certified computation (iteration 2): Part A, no zero of Z_3 with Re s >= 12.2 at any height (zeta(2.4)/zeta(1.2) >= 0.24739 > 0.24206 >= kappa zeta(12.2) A(12.2)); Part B, no zero in [12.001, 12.2] x [-1000, 1000], by a covering with 2000 boxes of size 0.199 x 0.5 (2196 sub-boxes excluded by interval enclosures of zeta(w) - kappa, and the box next to the pole w = 1 by an explicit bound). The first run (iteration 1) certified 1999 of the 2000 boxes and was inconclusive.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "rigorous interval covering of the whole stated region, 3 controls that fail as required (two on zeros certified in Lean), cross-checks of the fast coefficient path against a direct interval computation; but the covering needed a second iteration and there is no fully independent second rigorous computation, so not 3",
+  "N": "a finite computation with a short analytic frame (Euler product bound); not an obvious corollary",
+  "V": "not found in the searched snippets; not a claim of novelty",
+  "F": "a general statement, but a Lean proof needs certified enclosures of zeta on 2000 complex boxes: not realistic in days"
+ },
+ "statement": "Z_3(s) = (65520/691) zeta(s) zeta(s-11) - (15768/691) L(Delta, s) has no zero in the region 12.001 <= Re s, |Im s| <= 1000; moreover every zero with Re s > 12 has Re s < 12.2.",
+ "what_is_and_is_not_shown": "Certified with integer interval arithmetic and outward rounding (P = 128 bits). Part A: for Re s >= 12.2, |K zeta(s) zeta(s-11)| > |c L(Delta, s)|, from the Euler-product bound |zeta(w)| >= zeta(2x)/zeta(x), monotone in x. Part B: (B1) |L(Delta,s)/zeta(s) - 1| <= 0.0066948 for Re s >= 12, so a zero needs |zeta(w) - 219/910| <= 0.0016112; (B2)-(B3) on each box, zeta(w) = Taylor polynomial of degree 18 of the Dirichlet sum to N = 800 + N^-w (1/2 + N/(w-1)) + bounded Euler-Maclaurin terms, enclosed by the mean-value form on sub-boxes; total exclusion radius about 0.00177 at height 1000; (B4) the box [1.001, 1.2] x [0, 1/2] by zeta(w) = 1/(w-1) + 1/2 + w/12 + R. The lower half plane by conjugation. Cross-checks inside the run: the Taylor coefficients of the fast path (integer midpoints, phases by rotation with a proved error bound) lie inside a direct interval computation at t_c = 168.75; the phases at the last centre agree with a direct computation; the box machinery reproduces zeta(11/10); the box [168.5, 169] is excluded for Z_3 with the direct coefficients too. Analytic inputs not proved here: Euler-Maclaurin for complex w with Lehmer's bound, the Euler product bound, Hecke's bound for tau (in Lean in the trust base), Taylor remainders of exp, cos, sin, Machin's formula. NOT shown: anything for 12 < Re s < 12.001; anything for |Im s| > 1000 with Re s < 12.2; the height of the first zero; a Lean proof. The interval code is new and was read by nobody else.",
+ "evidence": "One run of experiments/h80.py: ok = True, range 'Re s >= 12.2 (all heights); [12.001, 12.2] x [-1000.0, 1000.0]', 2197 cases, 23.7 s. True on the certified computation (iteration 2): Part A, no zero of Z_3 with Re s >= 12.2 at any height (zeta(2.4)/zeta(1.2) >= 0.24739 > 0.24206 >= kappa zeta(12.2) A(12.2)); Part B, no zero in [12.001, 12.2] x [-1000, 1000], by a covering with 2000 boxes of size 0.199 x 0.5 (2196 sub-boxes excluded by interval enclosures of zeta(w) - kappa, and the box next to the pole w = 1 by an explicit bound). The first run (iteration 1) certified 1999 of the 2000 boxes and was inconclusive.",
+ "controls": "3 of 3 perturbed statements are false, as required. The exclusion with kappa_2 (A1^24) fails on [12.3, 12.45] x [13.75, 14.25] and on [12.001, 12.2] x [168.5, 169.0]; in both cases the sub-box that cannot be excluded is within 0.01 of the zero certified in Lean. The Euler-product argument at 12.05 fails (0.0758 < 0.2422): this is a control of the method; it does not show a zero with Re s >= 12.05.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "One design correction between iteration 1 and iteration 2, statement unchanged: in iteration 1 the sub-box [1.001, 1.0072] x [0, 0.0039] at the pole of zeta could not be excluded at the maximal depth (the rectangle enclosure of 1/(w-1) is too wide there), so 1999 of 2000 boxes were certified and the run was inconclusive. Iteration 2 treats the box [1.001, 1.2] x [0, 1/2] by the bound (B4) and changes nothing else in the rigorous part. Before iteration 1, two edits without a run: the tolerance 0.01 in the location test of the controls, and the removal of an unused call. After iteration 2 the exploration program was embedded in the file (flag --explore) and the rigorous run was repeated with identical result (23.7 s).",
+ "run": {
+  "cases": 2197,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H80",
+  "ok": true,
+  "range": "Re s >= 12.2 (all heights); [12.001, 12.2] x [-1000.0, 1000.0]",
+  "seconds": 23.7
+ },
+ "run_detail": {
+  "(B1) d = sup |L/zeta - 1| bound, eps0 = kappa d (display)": [
+   0.006694792675294906,
+   0.0016111643910874554
+  ],
+  "Hecke bound checked for n <= NL": [
+   true,
+   300
+  ],
+  "Part A certified: no zero with Re s >= 12.2 (all heights)": true,
+  "Part A: zeta(2.4)/zeta(1.2) (lower) and kappa zeta(12.2) A(12.2) (upper) (display)": [
+   0.24739738229619174,
+   0.24205077310672474
+  ],
+  "Part B certified: no zero in [12.001, 12.2] x [-1000, 1000]": true,
+  "Part B: boxes [t1, t2] not certified (with the sub-box that failed)": [],
+  "Part B: centres certified / total": [
+   2000,
+   2000
+  ],
+  "Part B: certified up to |Im s| <=": 1000.0,
+  "Part B: number of boxes not certified": 0,
+  "Part B: pole box [1.001, 1.2] x [0, 1/2] by (B4) [ok, bound of the other terms, lower bound of 1/|w-1| (display)]": [
+   true,
+   0.9751873915971886,
+   1.8569533817705186
+  ],
+  "Part B: stopped by the time budget at height": null,
+  "Part B: sub-box evaluations, leaves": [
+   2394,
+   2197
+  ],
+  "control: Part A at 12.05: zeta(2.1)/zeta(1.05) (upper) and right side (lower) (display)": [
+   0.0758091607227669,
+   0.24221238582264037
+  ],
+  "controls: sub-boxes that could not be excluded (w-plane: s1, s2, t1, t2)": {
+   "Z_2 near 14.008: box that could not be excluded": [
+    1.365625,
+    1.3703125,
+    14.015625,
+    14.01953125
+   ],
+   "Z_2 near 168.991: box that could not be excluded": [
+    1.10671875,
+    1.1129375,
+    168.99609375,
+    169.0
+   ]
+  },
+  "controls: the non-excluded sub-box is within 0.01 of the certified zero": true,
+  "controls_hold(should be false)": {
+   "exclusion for Z_2 on [12.001, 12.2] x [168.5, 169.0] (contains the certified zero near 12.100399 + 168.991008 i)": false,
+   "exclusion for Z_2 on [12.3, 12.45] x [13.75, 14.25] (contains the certified zero near 12.366224 + 14.008193 i)": false,
+   "the Euler-product argument of Part A proves 'Re s < 12.05' (method-level control)": false
+  },
+  "cross-checks": {
+   "Z_3 on [12.001, 12.2] x [168.5, 169.0] excluded again with the direct coefficients": true,
+   "coefficients at t_c = 168.75: fast path inside the direct interval enclosures": true,
+   "phases at the last centre: recurrence inside the direct enclosures (n = 2, 3, 5, 7, 101, 499, 799)": true,
+   "zeta(11/10) from the real evaluator inside the box enclosure near 11/10 + 0 i": true
+  },
+  "cross-checks ok": true,
+  "exclusion radius at the last centre: eps0, Taylor remainder, coefficient error, Euler-Maclaurin bound (display)": [
+   0.0016111643910874554,
+   6.020795432636092e-13,
+   1.5141023340762975e-30,
+   0.00015436259983482364
+  ],
+  "iteration": 2,
+  "parameters": {
+   "N": 800,
+   "P bits": 128,
+   "Taylor degree": 18,
+   "box": "0.199 x 0.5",
+   "max depth": 12
+  },
+  "phase error bound E_OM (display)": 1.0821448179404372e-32,
+  "smallest certified margin  dist(0, enclosure of zeta(w) - kappa) - radius  over the leaves, at w = (display)": [
+   0.00039927153714185967,
+   1.05075,
+   2.53125
+  ],
+  "statements_tried": 5
+ },
+ "first_run": {
+  "ok": false,
+  "cases": 2223,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "seconds": 24.4,
+  "range": "Re s >= 12.2 (all heights); [12.001, 12.2] x [-1000.0, 1000.0]",
+  "Part B: centres certified / total": [
+   1999,
+   2000
+  ],
+  "Part B: boxes not certified": [
+   [
+    0.0,
+    0.5,
+    [
+     1.001,
+     1.00721875,
+     0.0,
+     0.00390625
+    ]
+   ]
+  ],
+  "Part A certified": true
+ },
+ "exploration_not_evidence": {
+  "tier": "X (double precision floating point); NOT evidence",
+  "pre_registration": "written before any scan; sha256 bb4fd3273c3da9354578e89d09ce1c8e48d82aeaa3db1ab1e1a1f21432970451 (text reproduced in hypotheses/H80.md, section Result)",
+  "program": "C source embedded in experiments/h80.py (ZSCAN_C, sha256 9576d33df383a112b284d7900a3a685ce55e020a9aa2c8740cf366ab613e3e1b), run with: python3 h80.py --explore <dir>",
+  "window": "line Re s = 12.001, 0 < Im s <= 100000, step 1/64; negative control on Re s = 12.2, Im s <= 10000",
+  "evaluator_validation": "zeta(2), zeta(-1), first zero of zeta, tau(2..7); |f_2| < 2e-12 at the two zeros of A1^24 certified in Lean; Newton from 12.36+14.0i and 12.10+169.0i returns 12.366224027678+14.008192766625i and 12.100399082435+168.991008299452i",
+  "result_A2_12": "no event |u_3| >= 1 on the line for 0 < t <= 10^5; winding number of 1 - u_3 along the line 0.013 (0 zeros to the right of the line, heuristically); min |zeta(1.001+it)| = 0.259094 at t = 7563.5625 (the threshold for a zero is about 0.2423); min |1 - u_3| = 0.0977 at t = 7563.67",
+  "result_A1_24_positive_control": "8036 events, winding number -6359.97; events at t in [13.52, 14.69] and [168.875, 169.8125] contain the two certified zeros",
+  "negative_control": "on Re s = 12.2, t <= 10^4: no event for kappa_3, min |1 - u_3| = 0.3666",
+  "comparison_with_prediction": "The prediction of H80.md (first zero with Re s > 12 at height > 10^4) is not contradicted: nothing was seen up to 10^5 on Re s >= 12.001. The secondary prediction written in the pre-registration (min |zeta(1.001+it)| between 0.26 and 0.36 on the window) FAILED by a small margin: the minimum is 0.2591.",
+  "by_product": "Newton started near the minimum converges to a candidate zero of Z_3 at 11.957647311966 + 7563.665439056 i (|residual| about 2e-13), i.e. with Re s < 12, outside the region of H80; tier X, not certified, not searched systematically.",
+  "limits": "A line scan can miss a zero whose island |u| >= 1 does not reach the line; the winding number argument assumes |u| < 1 on the horizontal edges; the step 1/64 is not proved sufficient; the strip 12 < Re s < 12.001 is not scanned."
+ },
+ "statements_tried": 5,
+ "novelty_search": "Web search of 2026-12-26, mathematics-only query: 'real zeros Epstein zeta function even unimodular lattice dimension 24 Leech lattice zeros off critical line zeta(s)zeta(s-11) Ramanujan L-function linear combination'. Read as titles and snippets only. Found: Sarnak-Strombergsson on minima of Epstein zeta functions, Davenport-Heilbronn and Voronin on zeros off the critical line for class number > 1, Lee on the number of such zeros; nothing on the zeros of the zeta function of A2^12. 'Not found in snippets' is not a claim of novelty.",
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h80.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 6,
+ "date": "2026-12-26"
+}

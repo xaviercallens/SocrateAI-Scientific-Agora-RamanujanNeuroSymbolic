@@ -1,0 +1,1 @@
+'DualScale.Elenchus.Autoresearch.H61.two_mul_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]

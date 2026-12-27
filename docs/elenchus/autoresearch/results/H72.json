@@ -1,0 +1,183 @@
+{
+ "id": "H72",
+ "status": "known",
+ "status_note": "True and classical for 1 <= n <= 20000: the whole table (2^11, 2^13, 2^12, 2^14; 3^6, 3^7; 5^3; 7, 7^2; the 23-rule) holds, every stated exponent is exact on the range, and the forms proved in Lean this session agree with the classical ones modulo 27 and 125. The 13 perturbed statements fail.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "statement": "For 1 <= n <= 20000: tau(n) = sigma_11(n) mod 2^11 (n = 1 mod 8), 1217 sigma_11(n) mod 2^13 (n = 3 mod 8), 1537 sigma_11(n) mod 2^12 (n = 5 mod 8), 705 sigma_11(n) mod 2^14 (n = 7 mod 8); tau(n) = n^(-610) sigma_1231(n) mod 3^6 (n = 1 mod 3) and mod 3^7 (n = 2 mod 3); tau(n) = n^(-30) sigma_71(n) mod 5^3 (5 not dividing n); tau(n) = n sigma_9(n) mod 7 (n = 0, 1, 2, 4 mod 7) and mod 7^2 (n = 3, 5, 6 mod 7); for primes p other than 23, tau(p) = 0 mod 23 if p is a non-residue, sigma_11(p) mod 23^2 if p = a^2 + 23 b^2, and -1 mod 23 otherwise; in each class the stated power is the exact power of the prime dividing the gcd of the differences on the range; and the forms proved in Lean agree with the classical ones: n^2 sigma_7(n) = n^(-610) sigma_1231(n) mod 27 for 3 not dividing n, and 5 n^2 sigma_7(n) - 4 n sigma_9(n) = n^(-30) sigma_71(n) mod 125 for 5 not dividing n.",
+ "what_is_and_is_not_shown": "Shown: a finite range. The table says what is proved in Lean (27, 25, 49 on non-residues, 125 for 5 not dividing n, 691, 5, 7, 36) and what is not (every class modulo powers of 2, 3^6 and 3^7, the 23-rule).",
+ "evidence": "One run of experiments/h72.py: ok = True, range '1 <= n <= 20000', 61595 cases, 2.9 s. True and classical for 1 <= n <= 20000: the whole table (2^11, 2^13, 2^12, 2^14; 3^6, 3^7; 5^3; 7, 7^2; the 23-rule) holds, every stated exponent is exact on the range, and the forms proved in Lean this session agree with the classical ones modulo 27 and 125. The 13 perturbed statements fail.",
+ "controls": "13 of 13 perturbed statements are false, as required.",
+ "counterexample": null,
+ "run": {
+  "cases": 61595,
+  "controls_failed": 13,
+  "controls_total": 13,
+  "id": "H72",
+  "ok": true,
+  "range": "1 <= n <= 20000",
+  "seconds": 2.9
+ },
+ "run_detail": {
+  "Lean form = classical form mod 125 (5 not dividing n)": true,
+  "Lean form = classical form mod 27 (3 not dividing n)": true,
+  "classes": {
+   "23: tau(p) = -1, other residues": {
+    "cases": 762,
+    "exact": 1,
+    "n_min": 2,
+    "stated": 1
+   },
+   "23: tau(p) = 0, p a non-residue": {
+    "cases": 1133,
+    "exact": 1,
+    "n_min": 5,
+    "stated": 1
+   },
+   "23^2: tau(p) = sigma_11(p), p = a^2 + 23 b^2": {
+    "cases": 366,
+    "exact": 2,
+    "n_min": 59,
+    "stated": 2
+   },
+   "2^11: tau = 1 sigma_11, n = 1 mod 8": {
+    "cases": 2500,
+    "exact": 11,
+    "n_min": 9,
+    "stated": 11
+   },
+   "2^12: tau = 1537 sigma_11, n = 5 mod 8": {
+    "cases": 2500,
+    "exact": 12,
+    "n_min": 5,
+    "stated": 12
+   },
+   "2^13: tau = 1217 sigma_11, n = 3 mod 8": {
+    "cases": 2500,
+    "exact": 13,
+    "n_min": 3,
+    "stated": 13
+   },
+   "2^14: tau = 705 sigma_11, n = 7 mod 8": {
+    "cases": 2500,
+    "exact": 14,
+    "n_min": 15,
+    "stated": 14
+   },
+   "3^6: tau = n^-610 sigma_1231, n = 1 mod 3": {
+    "cases": 6667,
+    "exact": 6,
+    "n_min": 7,
+    "stated": 6
+   },
+   "3^7: tau = n^-610 sigma_1231, n = 2 mod 3": {
+    "cases": 6667,
+    "exact": 7,
+    "n_min": 2,
+    "stated": 7
+   },
+   "5^3: tau = n^-30 sigma_71, 5 not dividing n": {
+    "cases": 16000,
+    "exact": 3,
+    "n_min": 3,
+    "stated": 3
+   },
+   "7^1: tau = n sigma_9, n = (0, 1, 2, 4) mod 7": {
+    "cases": 11429,
+    "exact": 1,
+    "n_min": 2,
+    "stated": 1
+   },
+   "7^2: tau = n sigma_9, n = (3, 5, 6) mod 7": {
+    "cases": 8571,
+    "exact": 2,
+    "n_min": 3,
+    "stated": 2
+   }
+  },
+  "congruence holds": {
+   "23: tau(p) = -1, other residues": true,
+   "23: tau(p) = 0, p a non-residue": true,
+   "23^2: tau(p) = sigma_11(p), p = a^2 + 23 b^2": true,
+   "2^11: tau = 1 sigma_11, n = 1 mod 8": true,
+   "2^12: tau = 1537 sigma_11, n = 5 mod 8": true,
+   "2^13: tau = 1217 sigma_11, n = 3 mod 8": true,
+   "2^14: tau = 705 sigma_11, n = 7 mod 8": true,
+   "3^6: tau = n^-610 sigma_1231, n = 1 mod 3": true,
+   "3^7: tau = n^-610 sigma_1231, n = 2 mod 3": true,
+   "5^3: tau = n^-30 sigma_71, 5 not dividing n": true,
+   "7^1: tau = n sigma_9, n = (0, 1, 2, 4) mod 7": true,
+   "7^2: tau = n sigma_9, n = (3, 5, 6) mod 7": true
+  },
+  "controls_hold(should be false)": {
+   "1217 replaced by 1219 (mod 2^13, n = 3 mod 8)": false,
+   "23-rule with the two quadratic forms exchanged": false,
+   "exponent + 1 in [23^2: tau(p) = sigma_11(p), p = a^2 + 23 b^2]": false,
+   "exponent + 1 in [2^11: tau = 1 sigma_11, n = 1 mod 8]": false,
+   "exponent + 1 in [2^12: tau = 1537 sigma_11, n = 5 mod 8]": false,
+   "exponent + 1 in [2^13: tau = 1217 sigma_11, n = 3 mod 8]": false,
+   "exponent + 1 in [2^14: tau = 705 sigma_11, n = 7 mod 8]": false,
+   "exponent + 1 in [3^6: tau = n^-610 sigma_1231, n = 1 mod 3]": false,
+   "exponent + 1 in [3^7: tau = n^-610 sigma_1231, n = 2 mod 3]": false,
+   "exponent + 1 in [5^3: tau = n^-30 sigma_71, 5 not dividing n]": false,
+   "exponent + 1 in [7^1: tau = n sigma_9, n = (0, 1, 2, 4) mod 7]": false,
+   "exponent + 1 in [7^2: tau = n sigma_9, n = (3, 5, 6) mod 7]": false,
+   "n^-30 replaced by n^-29 (mod 5^3)": false
+  },
+  "forms proved in Lean, checked directly on the range": {
+   "tau = 5 n^2 sigma_7 - 4 n sigma_9 mod 125, 5 not dividing n": true,
+   "tau = n sigma_9 mod 25, all n": true,
+   "tau = n^2 sigma_7 mod 27, all n": true
+  },
+  "not proved in Lean": [
+   "every class modulo powers of 2",
+   "3^6 and 3^7",
+   "the 23-rule"
+  ],
+  "primes: non-residues, a^2+23b^2, others": [
+   1133,
+   366,
+   762
+  ],
+  "proved in Lean (lean-niemeier)": [
+   "mod 27 (n^2 sigma_7)",
+   "mod 25 (n sigma_9)",
+   "mod 49 on non-residues",
+   "mod 125 for 5 not dividing n",
+   "mod 691",
+   "mod 5, 7, 36"
+  ],
+  "stated exponent is exact": {
+   "23: tau(p) = -1, other residues": true,
+   "23: tau(p) = 0, p a non-residue": true,
+   "23^2: tau(p) = sigma_11(p), p = a^2 + 23 b^2": true,
+   "2^11: tau = 1 sigma_11, n = 1 mod 8": true,
+   "2^12: tau = 1537 sigma_11, n = 5 mod 8": true,
+   "2^13: tau = 1217 sigma_11, n = 3 mod 8": true,
+   "2^14: tau = 705 sigma_11, n = 7 mod 8": true,
+   "3^6: tau = n^-610 sigma_1231, n = 1 mod 3": true,
+   "3^7: tau = n^-610 sigma_1231, n = 2 mod 3": true,
+   "5^3: tau = n^-30 sigma_71, 5 not dividing n": true,
+   "7^1: tau = n sigma_9, n = (0, 1, 2, 4) mod 7": true,
+   "7^2: tau = n sigma_9, n = (3, 5, 6) mod 7": true
+  },
+  "statements_tried": 39,
+  "the other residues are exactly the primes 2a^2+ab+3b^2": true,
+  "valuation with 1219": 3,
+  "valuation with n^-29": 0
+ },
+ "statements_tried": 39,
+ "novelty_search": "Not searched: Swinnerton-Dyer's table (1973), Kolberg, Lahiri, Wilton, recalled from memory. V = 0. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": "2^11: needs a level-2 argument or Kolberg's identities in theta-functions, not the level-one derivation ring used in Congruences.lean. 3^6: needs sigma_1231, i.e. a weight far outside what E2, E4, E6 identities of small weight give. Both open in this package.",
+ "scripts": [
+  "experiments/h72.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

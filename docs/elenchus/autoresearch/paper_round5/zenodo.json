@@ -1,0 +1,43 @@
+{
+ "metadata": {
+  "title": "Lean 4 proofs for five statements found by an automated search: level-2 trace identities, a degree-9 identity of Ramanujan's lost notebook, real zeros of Niemeier zeta functions, sums of squares of Loeschian numbers, and an involution law for the Rogers-Ramanujan zeros",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+   {
+    "name": "Callens, Xavier",
+    "affiliation": "SocrateAI Lab"
+   }
+  ],
+  "description": "<p><strong>Status.</strong> The statements were found by an automated search; the proofs, the Lean 4 files and the text were written by AI agents (Claude, Anthropic) working for the author. <strong>No human mathematician has reviewed any of it, it is not peer-reviewed, and no claim of novelty is made.</strong> The Lean kernel checked the formal statements quoted in the text and nothing else.</p><p>Five statements from round 5 of a hypothesis loop run on a Lean 4 formalisation project around Ramanujan's work are recorded, with what has been proved about each. (1) For &phi; = 2P(x&sup2;) &minus; P(x), the coefficients of &phi;<sup>&minus;k</sup> at n and 2n are tied to those of G<sub>k</sub>(Q,R)/R<sup>k</sup>, for every k and n: proved in Lean. (2) Two identities from page 52 of the lost notebook, of the shape &alpha;(1&minus;&alpha;) = (1/5)((c&minus;1)/(c&sup2;+1))<sup>8</sup> with c&sup3; = 2, hold in every field of characteristic 0, and another reading of the handwriting gives a false identity: proved in Lean. (3) For the 21 Niemeier lattices with Coxeter number h &ge; 4, the continued Epstein zeta function has a real zero in an explicit interval of length 1: proved in Lean, existence only. (4) Sums of squares of Loeschian numbers: a descent 16n &rarr; n for at most seven squares and three infinite families that need eight squares are proved in Lean; the converse is open. (5) The formal root D(u) attached to the zeros of Ramanujan's entire function of page 57 satisfies D(u) D(&minus;u/D(u)) = 1: written proof; Lean has one step only.</p><p>All Lean proofs use only the axioms propext, Classical.choice and Quot.sound. The text contains a verification record (who checked what, including a check by a model of another family) and a list of what is not proved. Source files, written proofs and outputs are in the linked GitHub repository.</p>",
+  "keywords": [
+   "Ramanujan",
+   "lost notebook",
+   "Lean 4",
+   "Mathlib",
+   "formal verification",
+   "Eisenstein series",
+   "Niemeier lattices",
+   "Epstein zeta function",
+   "Rogers-Ramanujan",
+   "Loeschian numbers",
+   "AI-written mathematics"
+  ],
+  "license": "cc-by-sa-4.0",
+  "language": "eng",
+  "version": "0.1",
+  "notes": "AI-made, not peer-reviewed, no human review. The five Lean files are those of commit 3a4377e of the repository, the commit read by the verifier of another model family. The corrections made after that reading were read again by the same verifier in three later looks; the last changes to the audit script check_axioms.py and to its controls, and the text of this article, were read by no second model family. Built with build_paper.py; the statements, counts and tables of the PDF are generated from the repository files.",
+  "related_identifiers": [
+   {
+    "identifier": "https://github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic",
+    "relation": "isSupplementTo",
+    "scheme": "url"
+   },
+   {
+    "identifier": "10.5281/zenodo.24689203",
+    "relation": "references",
+    "scheme": "doi"
+   }
+  ]
+ }
+}

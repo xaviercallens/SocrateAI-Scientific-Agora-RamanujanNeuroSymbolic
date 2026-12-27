@@ -1,0 +1,21 @@
+33:14: error: Tactic `unfold` failed to unfold `fInf` in
+36:20: error: Tactic `unfold` failed to unfold `fZero` in
+39:25: error: Tactic `unfold` failed to unfold `fOne` in
+71:2: error: linarith failed to find a contradiction
+77:2: error: linarith failed to find a contradiction
+96:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+97:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+104:23: error: linarith failed to find a contradiction
+120:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+198:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+237:28: error: omega could not prove the goal:
+238:28: error: omega could not prove the goal:
+262:77: error: No goals to be solved
+261:4: error: unsolved goals
+264:81: error: No goals to be solved
+263:4: error: unsolved goals
+266:85: error: No goals to be solved
+265:4: error: unsolved goals
+268:85: error: No goals to be solved
+267:4: error: unsolved goals
+325:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.

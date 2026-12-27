@@ -1,0 +1,164 @@
+{
+ "id": "H61",
+ "status": "keep",
+ "status_note": "True on the whole tested range: the functional equation D(u) D(-u/D(u)) = 1 holds modulo (u^9, x^80); it contains Ramanujan's y2 = 0 and y4 = y1 y3 and gives y6 = 2 y1 y5 + y3^2 - y1^3 y3. An independent Newton computation of the 10th and 11th zeros agrees to x^90 and x^91.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "statement": "Let D(u) = 1 - sum_{k>=1} y_k u^k, with y_k in Z[[x]], be the solution with D(0) = 1 of G(D,u) := sum_{j in Z} (-D)^j x^(j(j+1)) (u x^(j+1); x)_inf = 0; then D(u) * D(-u/D(u)) = 1 as formal series in u, in particular y_2 = 0, y_4 = y_1 y_3 and y_6 = 2 y_1 y_5 + y_3^2 - y_1^3 y_3, the series y_1 and y_3 are Ramanujan's closed forms, and for every n >= 1 the series D(x^n) is the solution D_n = 1 + O(x) of sum_{k>=0} (-D_n)^k x^((k-n)(k-n+1))/(x;x)_k = 0 (so a_n = -D(x^n) x^(-(2n-1)) is a zero in a of sum_k a^k x^(k^2)/(x;x)_k).",
+ "what_is_and_is_not_shown": "Shown: equality of integer power series modulo (u^9, x^80), and two zeros by a second method. Not shown: the identity to all orders. A derivation was found while designing the experiment (not checked by a second reader): the exponent e(j,k) = j(j+1) + k(j+1) + k(k-1)/2 is invariant under j -> -1-j-k, which gives G(D,u) = -D^-1 G(1/D, -u/D) for the bilateral double series G, and uniqueness of the root with constant term 1 gives the involution. So N = 1, not 2.",
+ "evidence": "One run of experiments/h61.py: ok = True, range 'u^0..u^8, x^0..x^79; zeros n = 10, 11 to x^90, x^91', 5040 cases, 1.1 s. True on the whole tested range: the functional equation D(u) D(-u/D(u)) = 1 holds modulo (u^9, x^80); it contains Ramanujan's y2 = 0 and y4 = y1 y3 and gives y6 = 2 y1 y5 + y3^2 - y1^3 y3. An independent Newton computation of the 10th and 11th zeros agrees to x^90 and x^91.",
+ "controls": "4 of 4 perturbed statements are false, as required.",
+ "counterexample": null,
+ "run": {
+  "cases": 5040,
+  "controls_failed": 4,
+  "controls_total": 4,
+  "id": "H61",
+  "ok": true,
+  "range": "u^0..u^8, x^0..x^79; zeros n = 10, 11 to x^90, x^91",
+  "seconds": 1.1
+ },
+ "run_detail": {
+  "A00_is_zero_and_A01_is_minus_Jacobi": true,
+  "controls_hold(should be false)": {
+   "D(u) D(+u/D(u)) = 1": false,
+   "y4 = 2 y1 y3": false,
+   "y6 = 2 y1 y5 + y3^2": false,
+   "y6 = y1 y5 + y3^2 - y1^3 y3": false
+  },
+  "independent": {
+   "10": {
+    "T": 90,
+    "agree": true
+   },
+   "11": {
+    "T": 91,
+    "agree": true
+   }
+  },
+  "precision": {
+   "u": 8,
+   "x": 80
+  },
+  "residual_zero_mod_u9_x80": true,
+  "statements_tried": 11,
+  "tests": {
+   "D(u) D(-u/D(u)) = 1 mod u^9": true,
+   "D(x^n) is the n-th zero, n = 10, 11 (independent Newton iteration)": true,
+   "y1 = 1/((1-x) psi^2)": true,
+   "y2 = 0": true,
+   "y3 = Ramanujan's closed form": true,
+   "y4 = y1 y3": true,
+   "y6 = 2 y1 y5 + y3^2 - y1^3 y3": true
+  },
+  "y8 = 0 ?": false,
+  "y_k first 8 coefficients": {
+   "1": [
+    1,
+    -1,
+    2,
+    -4,
+    7,
+    -11,
+    17,
+    -27
+   ],
+   "2": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0,
+    1,
+    -6,
+    22,
+    -65,
+    172,
+    -424
+   ],
+   "4": [
+    0,
+    0,
+    1,
+    -7,
+    30,
+    -103,
+    312,
+    -867
+   ],
+   "5": [
+    0,
+    0,
+    1,
+    -9,
+    50,
+    -217,
+    807,
+    -2692
+   ],
+   "6": [
+    0,
+    0,
+    1,
+    -11,
+    74,
+    -380,
+    1636,
+    -6208
+   ],
+   "7": [
+    0,
+    0,
+    1,
+    -13,
+    103,
+    -616,
+    3049,
+    -13143
+   ],
+   "8": [
+    0,
+    0,
+    1,
+    -15,
+    137,
+    -938,
+    5265,
+    -25488
+   ]
+  },
+  "y_k x-order": {
+   "1": 0,
+   "2": null,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 2,
+   "7": 2,
+   "8": 2
+  }
+ },
+ "statements_tried": 11,
+ "novelty_search": "Queries: 'Andrews Ramanujan's lost notebook VIII entire Rogers-Ramanujan function zeros'; 'Huber zeros of generalized Rogers-Ramanujan series y_2 = 0 y_4 = y_1 y_3'; 'zeros of Ramanujan function A_q(z) n-th zero expansion in powers of q^n'. Found: Andrews (2005) proves Ramanujan's product by Stieltjes-Wigert polynomials; Hayman's expansion of the n-th zero in powers of q^n; Huber's thesis (2007) on zeros of generalized Rogers-Ramanujan series. The involution was not found in any snippet. Andrews' paper and Huber's thesis could NOT be read; a human must check them before any wording stronger than 'not found'. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": "Statement: for the unique power series D(u) = 1 - sum y_k u^k over Z[[x]] with G(D(u), u) = 0, D(u) * D(-u/D(u)) = 1. Lemmas: (1) e(-1-j-k, k) = e(j, k) (ring); (2) reindexing of the bilateral sum (Equiv.subRight on Int); (3) uniqueness of the root with constant term 1 (the coefficient of w is -(x^2;x^2)_inf^3, a unit). Needs PowerSeries in two variables and an x-adically convergent bilateral sum: days, not hours.",
+ "scripts": [
+  "experiments/h61.py",
+  "experiments/round5_lib.py",
+  "experiments/h61_consequences.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26",
+ "formal_consequences": "Formal consequences (experiments/h61_consequences.py, generic y_k, exact): order by order the involution is equivalent to y2 = 0, y4 = y1 y3, y6 = y3^2 + 2 y1 y5 - y1^3 y3, y8 = 3 y3 y5 + 3 y1 y7 - 6 y1^2 y3^2 - 5 y1^3 y5 + 3 y1^5 y3; the odd orders are identically satisfied. So the law determines every even-indexed y_k from the odd-indexed ones; the y8 relation is covered by the run (modulo u^9)."
+}

@@ -1,0 +1,250 @@
+{
+ "id": "H66",
+ "status": "false",
+ "status_note": "FALSE as stated in one of 23 entries: the rank for n = 46 is 7 on the 16 x 14 table, not 8. The other 22 predicted ranks are exact: rank 1 for {2,4,6,8,12,24}, 2 for {10,14,16,18,20,36,48}, 3 for {28,30,32}, 4 for {22,26,40,42,44}, 6 for {34,38}.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 0
+ },
+ "statement": "For even n let c_n(m) be the coefficient of q^m in q^(n/g) prod_{k>=1} (1 - q^(24k/g))^n, g = gcd(n,24); let P1 = {5, 11, 17, 23, 31, 41, 47, 59, 67, 73, 83, 97} and P2 = {7, 13, 19, 29, 37, 43, 53, 61, 71, 79, 89} (alternate primes from 5 to 97), A and B the integers <= 100 all of whose prime factors lie in P1, respectively P2 (1 included); then the rank r(n) over Q of the matrix (c_n(ab)), a in A, b in B, is 1 for n in {2, 4, 6, 8, 12, 24}, 2 for {10, 14, 16, 18, 20, 36, 48}, 3 for {28, 30, 32}, 4 for {22, 26, 40, 42, 44}, 6 for {34, 38} and 8 for {46}.",
+ "what_is_and_is_not_shown": "Shown: ranks over Q of the tables c_n(ab), a in A, b in B, a, b <= 100, confirmed modulo two large primes. The rank on a finite table is a lower bound for the rank on all coprime pairs, so 'r(46) = 8' for the infinite table is NOT refuted; the statement about the 100 x 100 window is. Ramanujan's list {10,14,16,18,20,22,28,30,32,36,48} has ranks 2,2,2,2,2,4,3,3,3,2,2: none is 1, so none of these is a single Euler product on these classes, and each is consistent with a combination of 2, 3 or 4 Euler products.",
+ "evidence": "One run of experiments/h66.py: ok = False, range 'n even in 2..48 (23 values), a, b <= 100, m <= 10000', 24 cases, 4.1 s. FALSE as stated in one of 23 entries: the rank for n = 46 is 7 on the 16 x 14 table, not 8. The other 22 predicted ranks are exact: rank 1 for {2,4,6,8,12,24}, 2 for {10,14,16,18,20,36,48}, 3 for {28,30,32}, 4 for {22,26,40,42,44}, 6 for {34,38}.",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": "n = 46: rank 7, predicted 8.",
+ "run": {
+  "cases": 24,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H66",
+  "ok": false,
+  "range": "n even in 2..48 (23 values), a, b <= 100, m <= 10000",
+  "seconds": 4.1
+ },
+ "run_detail": {
+  "A": [
+   1,
+   5,
+   11,
+   17,
+   23,
+   25,
+   31,
+   41,
+   47,
+   55,
+   59,
+   67,
+   73,
+   83,
+   85,
+   97
+  ],
+  "B": [
+   1,
+   7,
+   13,
+   19,
+   29,
+   37,
+   43,
+   49,
+   53,
+   61,
+   71,
+   79,
+   89,
+   91
+  ],
+  "Mordell's list": {
+   "12": 1,
+   "2": 1,
+   "24": 1,
+   "4": 1,
+   "6": 1,
+   "8": 1
+  },
+  "Ramanujan's conjectured list": {
+   "10": 2,
+   "14": 2,
+   "16": 2,
+   "18": 2,
+   "20": 2,
+   "22": 4,
+   "28": 3,
+   "30": 3,
+   "32": 3,
+   "36": 2,
+   "48": 2
+  },
+  "control ranks": {
+   "n = 24 on A x A": 15,
+   "random, pattern of 46": 12
+  },
+  "controls_hold(should be false)": {
+   "r(10) = 1": false,
+   "rank 1 for n = 24 on pairs (a, a') that are not coprime": false,
+   "rank <= 8 for a pseudo-random matrix with the zero pattern of n = 46": false
+  },
+  "even n <= 48 not on the page": {
+   "26": 4,
+   "34": 6,
+   "38": 6,
+   "40": 4,
+   "42": 4,
+   "44": 4,
+   "46": 7
+  },
+  "matrix_shape": [
+   16,
+   14
+  ],
+  "measured_by_rank": {
+   "1": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    24
+   ],
+   "2": [
+    10,
+    14,
+    16,
+    18,
+    20,
+    36,
+    48
+   ],
+   "3": [
+    28,
+    30,
+    32
+   ],
+   "4": [
+    22,
+    26,
+    40,
+    42,
+    44
+   ],
+   "6": [
+    34,
+    38
+   ],
+   "7": [
+    46
+   ]
+  },
+  "measured_rank": {
+   "10": 2,
+   "12": 1,
+   "14": 2,
+   "16": 2,
+   "18": 2,
+   "2": 1,
+   "20": 2,
+   "22": 4,
+   "24": 1,
+   "26": 4,
+   "28": 3,
+   "30": 3,
+   "32": 3,
+   "34": 6,
+   "36": 2,
+   "38": 6,
+   "4": 1,
+   "40": 4,
+   "42": 4,
+   "44": 4,
+   "46": 7,
+   "48": 2,
+   "6": 1,
+   "8": 1
+  },
+  "predicted": {
+   "1": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    24
+   ],
+   "2": [
+    10,
+    14,
+    16,
+    18,
+    20,
+    36,
+    48
+   ],
+   "3": [
+    28,
+    30,
+    32
+   ],
+   "4": [
+    22,
+    26,
+    40,
+    42,
+    44
+   ],
+   "6": [
+    34,
+    38
+   ],
+   "8": [
+    46
+   ]
+  },
+  "prediction_correct": {
+   "10": true,
+   "12": true,
+   "14": true,
+   "16": true,
+   "18": true,
+   "2": true,
+   "20": true,
+   "22": true,
+   "24": true,
+   "26": true,
+   "28": true,
+   "30": true,
+   "32": true,
+   "34": true,
+   "36": true,
+   "38": true,
+   "4": true,
+   "40": true,
+   "42": true,
+   "44": true,
+   "46": false,
+   "48": true,
+   "6": true,
+   "8": true
+  },
+  "rank over Q equals rank modulo 2^61-1 and 2^89-1": true,
+  "statements_tried": 27,
+  "wrong_predictions": {
+   "46": {
+    "measured": 7,
+    "predicted": 8
+   }
+  }
+ },
+ "statements_tried": 27,
+ "novelty_search": "Query: 'Rangachari Ramanujan and Dirichlet series with Euler products eta powers'. Found: Rangachari (1982), Berndt-Kim-Williams, 'Euler products in Ramanujan's lost notebook' (2013), and reports that some of Ramanujan's and Rangachari's formulas are wrong. The decomposition of eta^n into Hecke eigenforms is classical; the rank table itself was not looked for. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": null,
+ "scripts": [
+  "experiments/h66.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

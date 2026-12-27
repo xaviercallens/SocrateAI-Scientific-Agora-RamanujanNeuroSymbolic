@@ -1,0 +1,5 @@
+H61_axioms.lean: 7 theorems, 1 lemmas
+H65_axioms.lean: 26 theorems, 2 lemmas
+H76_axioms.lean: 32 theorems, 0 lemmas
+LevelTwoTrace.lean: 14 theorems, 59 lemmas
+RealZeroIntervals.lean: 30 theorems, 4 lemmas

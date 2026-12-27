@@ -1,0 +1,15 @@
+/mnt/data/xdev-cache/agora-wt/agy-ram-h61-h76-out/lean/mut_H61_1.lean:136:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -↑D * Gam x p (-D) (-u) K M
+in the target expression
+  Gam x p (-D⁻¹) (-(-u * ↑D⁻¹)) K M = ↑D * Gam x p (-D) (-u) K M
+
+R : Type u_1
+inst✝ : CommRing R
+x : R
+p : ℕ → R
+D : Rˣ
+u : R
+K M : ℕ
+h : Gam x p (-D⁻¹) (-u * -↑D⁻¹) K M = -↑D * Gam x p (-D) (-u) K M
+hinv : (-D)⁻¹ = -D⁻¹
+⊢ Gam x p (-D⁻¹) (-(-u * ↑D⁻¹)) K M = ↑D * Gam x p (-D) (-u) K M

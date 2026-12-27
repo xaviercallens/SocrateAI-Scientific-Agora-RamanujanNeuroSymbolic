@@ -1,0 +1,159 @@
+{
+ "id": "H70",
+ "status": "known",
+ "status_note": "True and classical: the bilinear identity holds for A1..A24, D4..D24, E6, E7, E8 with explicit roots; among the 10458 ADE root systems of rank 24 exactly 23 have equal Coxeter numbers, the rows of the Niemeier table; none of the 23 satisfies the degree-4 identity; E8 does in rank 8.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 2
+ },
+ "statement": "For every irreducible ADE root system of rank at most 24 with roots of norm 2, sum_alpha (alpha,x)(alpha,y) = 2h (x,y) on its span with h = (number of roots)/rank; consequently, among all ADE root systems of total rank 24, the identity sum_alpha (alpha,x)^2 = c (x,x) for all x holds for exactly 23, the rows of the Niemeier table, and for none of these 23 does the degree-4 identity sum_alpha (alpha,x)^4 = (3 |R| * 4/(24*26)) (x,x)^2 hold.",
+ "what_is_and_is_not_shown": "Shown: (a) on explicit roots for the 48 irreducible types; the identity in the 24-dimensional span for the 23 systems and its failure for three controls. For the other 10435 multisets the script compares Coxeter numbers, which decides the identity given (a); it does not build their roots.",
+ "evidence": "One run of experiments/h70.py: ok = True, range '48 irreducible types; all ADE multisets of rank 24', 10506 cases, 7.3 s. True and classical: the bilinear identity holds for A1..A24, D4..D24, E6, E7, E8 with explicit roots; among the 10458 ADE root systems of rank 24 exactly 23 have equal Coxeter numbers, the rows of the Niemeier table; none of the 23 satisfies the degree-4 identity; E8 does in rank 8.",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": null,
+ "run": {
+  "cases": 10506,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H70",
+  "ok": true,
+  "range": "48 irreducible types; all ADE multisets of rank 24",
+  "seconds": 7.3
+ },
+ "run_detail": {
+  "(a) bilinear identity for A1..A24, D4..D24, E6, E7, E8": true,
+  "(a) failures": [],
+  "(b) explicit identity in the 24-dimensional span, 23 systems": true,
+  "(b) number of ADE multisets of rank 24": 10458,
+  "(b) number with all Coxeter numbers equal": 23,
+  "(b) these are the 23 rows of the Niemeier table": true,
+  "(c) degree-4 identity on the two test vectors, per system": {
+   "A11 D7 E6": [
+    false,
+    false
+   ],
+   "A12^2": [
+    false,
+    false
+   ],
+   "A15 D9": [
+    false,
+    false
+   ],
+   "A17 E7": [
+    false,
+    false
+   ],
+   "A1^24": [
+    false,
+    false
+   ],
+   "A24": [
+    false,
+    false
+   ],
+   "A2^12": [
+    false,
+    false
+   ],
+   "A3^8": [
+    false,
+    false
+   ],
+   "A4^6": [
+    false,
+    false
+   ],
+   "A5^4 D4": [
+    false,
+    false
+   ],
+   "A6^4": [
+    false,
+    false
+   ],
+   "A7^2 D5^2": [
+    false,
+    false
+   ],
+   "A8^3": [
+    false,
+    false
+   ],
+   "A9^2 D6": [
+    false,
+    false
+   ],
+   "D10 E7^2": [
+    false,
+    false
+   ],
+   "D12^2": [
+    false,
+    false
+   ],
+   "D16 E8": [
+    false,
+    false
+   ],
+   "D24": [
+    false,
+    false
+   ],
+   "D4^6": [
+    false,
+    false
+   ],
+   "D6^4": [
+    false,
+    false
+   ],
+   "D8^3": [
+    false,
+    false
+   ],
+   "E6^4": [
+    false,
+    false
+   ],
+   "E8^3": [
+    false,
+    false
+   ]
+  },
+  "(c) none of the 23 satisfies it on both vectors": true,
+  "calibration: E8 satisfies the degree-4 identity (36 test vectors)": true,
+  "controls_hold(should be false)": {
+   "A1^8 A2^8 satisfies the degree-2 identity": false,
+   "A23 A1 satisfies the degree-2 identity": false,
+   "D8^2 E8 satisfies the degree-2 identity": false
+  },
+  "roots and Coxeter numbers of the exceptional types": {
+   "E6": [
+    72,
+    12
+   ],
+   "E7": [
+    126,
+    18
+   ],
+   "E8": [
+    240,
+    30
+   ]
+  },
+  "statements_tried": 7
+ },
+ "statements_tried": 7,
+ "novelty_search": "Not searched: Venkov (1978), Conway-Sloane Chapter 18, recalled from memory. V = 0. Web search of 2026-12-26, mathematics-only queries, results read as titles, abstracts and snippets. No full text was read: the two papers most likely to contain H61 and H62 (Andrews, Adv. Math. 191 (2005) 393-407; Berndt-Bialek, Trans. AMS 357 (2005) 4379-4412) returned HTTP 403 to the fetch tool. 'Not found' therefore means 'not found in snippets'; it is not a claim of novelty.",
+ "lean_plan": "Statement: for an irreducible simply-laced root system R of rank n, sum_{alpha in R} (alpha,x)(alpha,y) = 2h (x,y). With RootSystems.lean (this session) it would turn 'numRoots = rank * h for every component' into a consequence of the 2-design property. The 2-design property of the roots of a Niemeier lattice is Venkov's lemma and needs harmonic theta series: not in Mathlib.",
+ "scripts": [
+  "experiments/h70.py",
+  "experiments/round5_lib.py"
+ ],
+ "round": 5,
+ "date": "2026-12-26"
+}

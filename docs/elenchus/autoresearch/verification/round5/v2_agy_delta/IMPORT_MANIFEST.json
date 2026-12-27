@@ -1,0 +1,360 @@
+{
+ "files": [
+  {
+   "source": "brief.md",
+   "kept_as": "brief.md",
+   "source_bytes": 5049,
+   "source_sha256": "d85aca37dcebab563e4d60c897f018b0c874639d35529f042c7c5198fb9d5ab9",
+   "home_replacements": 0
+  },
+  {
+   "source": "delta.patch",
+   "kept_as": "delta.patch",
+   "source_bytes": 30723,
+   "source_sha256": "9b6e449bc4c58e0b748d1b47ba072cff5b7d79bb7e9a3b55d5c7e2d982734855",
+   "home_replacements": 0
+  },
+  {
+   "source": "times.txt",
+   "kept_as": "times.txt",
+   "source_bytes": 61,
+   "source_sha256": "a61df97a8c7266e45c24f9212b4049cc269ac5f60c7e0d76402942def8c8d257",
+   "home_replacements": 0
+  },
+  {
+   "source": "stdout.txt",
+   "kept_as": "stdout.txt",
+   "source_bytes": 8470,
+   "source_sha256": "27a47003adcf42640d6fa7d117983e7439603ceb57bf6a7c6f95e6cd50c73711",
+   "home_replacements": 0
+  },
+  {
+   "source": "stderr.txt",
+   "kept_as": "stderr.txt",
+   "source_bytes": 0,
+   "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "home_replacements": 0
+  },
+  {
+   "source": "after/dualscale/lean-niemeier/check_axioms.py",
+   "kept_as": "reviewed/check_axioms.py.txt",
+   "source_bytes": 5989,
+   "source_sha256": "6b45fcf3f88c7164c38d12e7759d5d2e4b839799a6a512315aa0ed427d4b7250",
+   "home_replacements": 0
+  },
+  {
+   "source": "after/dualscale/lean-niemeier/test_check_axioms.py",
+   "kept_as": "reviewed/test_check_axioms.py.txt",
+   "source_bytes": 5832,
+   "source_sha256": "472044a18e645a172f98041f3e7d506d66e4c1f4be0fbd40823762c9f2e0b158",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/DELTA_REPORT.md",
+   "kept_as": "DELTA_REPORT.md",
+   "source_bytes": 32193,
+   "source_sha256": "552a93b6f42e6e49db0e1b9ac77eea10a6973c51a264fce695d5d0856cbdb551",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_attack_check_axioms.txt",
+   "kept_as": "raw/step1_attack_check_axioms.txt",
+   "source_bytes": 16118,
+   "source_sha256": "50790100f9f8367bb7ed617d310ccef336d4d32bcbd33125afea6104b8c152ab",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad01_empty_brackets_audit.out",
+   "kept_as": "raw/step1_inputs/bad01_empty_brackets_audit.out",
+   "source_bytes": 17109,
+   "source_sha256": "51bf6d9b65d617690e28c06c39d41009ba792700f0c3b2de99885854256c0a03",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad02_empty_brackets_other_file.log",
+   "kept_as": "raw/step1_inputs/bad02_empty_brackets_other_file.log",
+   "source_bytes": 23449,
+   "source_sha256": "9ddf4467a70d057fcd5fd4de1deb46a77ff6292c4398a1ea448ad56ebe85ef6a",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad03_blank_comma_slot.out",
+   "kept_as": "raw/step1_inputs/bad03_blank_comma_slot.out",
+   "source_bytes": 17119,
+   "source_sha256": "34db9a2ed668e6e31ce5df04fb0b135c4711b48775f658e0d2f8eb1137be5109",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad04_cut_in_middle_depends_no_colon.out",
+   "kept_as": "raw/step1_inputs/bad04_cut_in_middle_depends_no_colon.out",
+   "source_bytes": 17175,
+   "source_sha256": "c278ec5c1f30d10c7f1fa644d355d2546bdea41cd32a0c72312dd697f9f52196",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad05_cut_in_middle_does_not_depend.out",
+   "kept_as": "raw/step1_inputs/bad05_cut_in_middle_does_not_depend.out",
+   "source_bytes": 17186,
+   "source_sha256": "dcb9da08015f10ec4a29636d18a248910a6e628ea9477c56dd1a3f1ea79a7fee",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad06_trailing_custom_axiom_after_bracket.out",
+   "kept_as": "raw/step1_inputs/bad06_trailing_custom_axiom_after_bracket.out",
+   "source_bytes": 17133,
+   "source_sha256": "435948947b3ddf19d9a113e1b0cb9ff7217fe94b1070abec1c88a6d2b45adccf",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad07_missing_closing_bracket.out",
+   "kept_as": "raw/step1_inputs/bad07_missing_closing_bracket.out",
+   "source_bytes": 17116,
+   "source_sha256": "fbf568d652d8f94c5461ad1c2eb721908c8a0d78b18a9fbf0eb92a2dd86e01d7",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad08_sorry_other_file_buildlog.log",
+   "kept_as": "raw/step1_inputs/bad08_sorry_other_file_buildlog.log",
+   "source_bytes": 23469,
+   "source_sha256": "56c8dbde53c9d664e6f13dc7551c7b40b6a9d8ca0afb9c7e7301d5a3524c7915",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad09_custom_axiom_other_file_buildlog.log",
+   "kept_as": "raw/step1_inputs/bad09_custom_axiom_other_file_buildlog.log",
+   "source_bytes": 23492,
+   "source_sha256": "5e1a2b38a63919f31d7d132d7fb1df4ed297a19d8e01efcecb2ef09df3604477",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad10_duplicated_entry.out",
+   "kept_as": "raw/step1_inputs/bad10_duplicated_entry.out",
+   "source_bytes": 17226,
+   "source_sha256": "6409d67379aad6f648e72990991a0f86e179cf13e0dfb1e5fc9e41bd40770129",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad11_removed_one_added_one.out",
+   "kept_as": "raw/step1_inputs/bad11_removed_one_added_one.out",
+   "source_bytes": 17122,
+   "source_sha256": "172e0ba8d25c69703712b21444d2ddbc12d6469ec2856bf825303195b1f18dca",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad12_no_axioms_for_ledger_with_axioms.out",
+   "kept_as": "raw/step1_inputs/bad12_no_axioms_for_ledger_with_axioms.out",
+   "source_bytes": 17088,
+   "source_sha256": "6b487ea71cd6e1eade8b55e6331db6b819c9dd211e711267ab7a839482cddf4b",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad13_primed_guillemet_quote_custom_axiom.out",
+   "kept_as": "raw/step1_inputs/bad13_primed_guillemet_quote_custom_axiom.out",
+   "source_bytes": 17188,
+   "source_sha256": "f7bcb4ac5eed1088949d0d46538fe8b7b46bcb7dbbad66e2065670b62a8dbb9a",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/bad14_axiom_order_changed.out",
+   "kept_as": "raw/step1_inputs/bad14_axiom_order_changed.out",
+   "source_bytes": 17117,
+   "source_sha256": "a65cbbf7636e5cc281fb0af81aafc731a5d09dc025bc741220d01eb989d89362",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean01_crlf.ledger",
+   "kept_as": "raw/step1_inputs/clean01_crlf.ledger",
+   "source_bytes": 17946,
+   "source_sha256": "f246d640aa8c4522f826488a1bb9e903a4410f04cae16fecfc38cf98eb3209a7",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean01_crlf.out",
+   "kept_as": "raw/step1_inputs/clean01_crlf.out",
+   "source_bytes": 17290,
+   "source_sha256": "76360912cef32f4eb68d9ac98bc493bc8b1c1ca7f279f7ee37e288b152ae408c",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean02_wrapped_multiline.out",
+   "kept_as": "raw/step1_inputs/clean02_wrapped_multiline.out",
+   "source_bytes": 17197,
+   "source_sha256": "6545ce7d1126e71481e7f880118b5c8308020c9570221224a0f139f5517ffb2a",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean03_special_names.ledger",
+   "kept_as": "raw/step1_inputs/clean03_special_names.ledger",
+   "source_bytes": 18140,
+   "source_sha256": "794788cde8a5dd3842e94f760d04c8f56f41f867e9b68ed05983397c75c680a6",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean03_special_names.out",
+   "kept_as": "raw/step1_inputs/clean03_special_names.out",
+   "source_bytes": 17493,
+   "source_sha256": "d5f43fed9d7f69f5af9aa4cb21a361a19e6535ef14e7f9cd46c5e98cfd10e6b8",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean04_buildlog_mixed_prefixes.log",
+   "kept_as": "raw/step1_inputs/clean04_buildlog_mixed_prefixes.log",
+   "source_bytes": 23268,
+   "source_sha256": "d2244e1523324b29857fc52a94d2818bbb57bbf78359539333b2b823759d0e71",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step1_inputs/clean05_build_local_format.out",
+   "kept_as": "raw/step1_inputs/clean05_build_local_format.out",
+   "source_bytes": 17178,
+   "source_sha256": "60bc0774aa3847fe716e2955ff890de08b97a24e1c462bd88369b78aa01bc26b",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_audit_test_controls.txt",
+   "kept_as": "raw/step2_audit_test_controls.txt",
+   "source_bytes": 17557,
+   "source_sha256": "4fed5fb81e51a7b67b7c16af26b5f593c2dca867690bf06d82b40950e36a2774",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_mut1_allow_custom_axioms/AXIOMS.txt",
+   "kept_as": "raw/step2_mut1_allow_custom_axioms/AXIOMS.txt",
+   "source_bytes": 17764,
+   "source_sha256": "d0ac851a5f2d029c29c4507747a12f8e691fe5f0d0f555d32d564959357e75fa",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_mut1_allow_custom_axioms/check_axioms.py",
+   "kept_as": "raw/step2_mut1_allow_custom_axioms/check_axioms.py.txt",
+   "source_bytes": 5986,
+   "source_sha256": "0bb927c8ca7896ef410935d50ee1c3adb79848ba381848950dbde084a1a18ec8",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_mut1_allow_custom_axioms/test_check_axioms.py",
+   "kept_as": "raw/step2_mut1_allow_custom_axioms/test_check_axioms.py.txt",
+   "source_bytes": 5832,
+   "source_sha256": "472044a18e645a172f98041f3e7d506d66e4c1f4be0fbd40823762c9f2e0b158",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_mut2_broken_prime_regex/AXIOMS.txt",
+   "kept_as": "raw/step2_mut2_broken_prime_regex/AXIOMS.txt",
+   "source_bytes": 17764,
+   "source_sha256": "d0ac851a5f2d029c29c4507747a12f8e691fe5f0d0f555d32d564959357e75fa",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_mut2_broken_prime_regex/check_axioms.py",
+   "kept_as": "raw/step2_mut2_broken_prime_regex/check_axioms.py.txt",
+   "source_bytes": 5950,
+   "source_sha256": "6a0931e4bc07c117807d04272279b46d7f510542f407f6d8dd08d6a0ce70045e",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_mut2_broken_prime_regex/test_check_axioms.py",
+   "kept_as": "raw/step2_mut2_broken_prime_regex/test_check_axioms.py.txt",
+   "source_bytes": 5832,
+   "source_sha256": "472044a18e645a172f98041f3e7d506d66e4c1f4be0fbd40823762c9f2e0b158",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_new/AXIOMS.txt",
+   "kept_as": "raw/step2_new/AXIOMS.txt",
+   "source_bytes": 17764,
+   "source_sha256": "d0ac851a5f2d029c29c4507747a12f8e691fe5f0d0f555d32d564959357e75fa",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_new/check_axioms.py",
+   "kept_as": "raw/step2_new/check_axioms.py.txt",
+   "source_bytes": 5989,
+   "source_sha256": "6b45fcf3f88c7164c38d12e7759d5d2e4b839799a6a512315aa0ed427d4b7250",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_new/test_check_axioms.py",
+   "kept_as": "raw/step2_new/test_check_axioms.py.txt",
+   "source_bytes": 5832,
+   "source_sha256": "472044a18e645a172f98041f3e7d506d66e4c1f4be0fbd40823762c9f2e0b158",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_old/AXIOMS.txt",
+   "kept_as": "raw/step2_old/AXIOMS.txt",
+   "source_bytes": 17764,
+   "source_sha256": "d0ac851a5f2d029c29c4507747a12f8e691fe5f0d0f555d32d564959357e75fa",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_old/check_axioms.py",
+   "kept_as": "raw/step2_old/check_axioms.py.txt",
+   "source_bytes": 4295,
+   "source_sha256": "1030a4db44e35964680e6e39162afab40e33bd34d3116eb7e17b6b16bb1be7b5",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_old/test_check_axioms.py",
+   "kept_as": "raw/step2_old/test_check_axioms.py.txt",
+   "source_bytes": 5832,
+   "source_sha256": "472044a18e645a172f98041f3e7d506d66e4c1f4be0fbd40823762c9f2e0b158",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step2_real_lean_sorry_warning.out",
+   "kept_as": "raw/step2_real_lean_sorry_warning.out",
+   "source_bytes": 17199,
+   "source_sha256": "c7505de73a3791a2d3b358c3afefb9be900f75261b6a1645baa731f5ca051bd5",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step3_h61_vanishing_check.txt",
+   "kept_as": "raw/step3_h61_vanishing_check.txt",
+   "source_bytes": 3162,
+   "source_sha256": "652418f39d1df207e3bf89806af8594c96efd76dac7d68a269b293493b56fa54",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/raw/step4_counts_and_wording.txt",
+   "kept_as": "raw/step4_counts_and_wording.txt",
+   "source_bytes": 2830,
+   "source_sha256": "48dd33741c3f0f4f182d1bd9e3e7e350c5fc965ce2cb879be1ad8adee3fef997",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/scripts/step1_attack_check_axioms.py",
+   "kept_as": "scripts/step1_attack_check_axioms.py",
+   "source_bytes": 14914,
+   "source_sha256": "985c36e1f90f3868f9d0297d9df9117794096087c565b4f6b96a37a977555609",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/scripts/step2_audit_test_controls.py",
+   "kept_as": "scripts/step2_audit_test_controls.py",
+   "source_bytes": 8024,
+   "source_sha256": "095310b1ed0a2d6eb7477f1acae2a7bd6ef9ffec5a740791b5328f52167a4fa1",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/scripts/step3_h61_vanishing_check.py",
+   "kept_as": "scripts/step3_h61_vanishing_check.py",
+   "source_bytes": 10264,
+   "source_sha256": "52d3575486241ff2c9dee56c3440573d233b5e1806e8ab015446f4a2f8cf3ccc",
+   "home_replacements": 0
+  },
+  {
+   "source": "out/scripts/step4_counts_and_wording.py",
+   "kept_as": "scripts/step4_counts_and_wording.py",
+   "source_bytes": 7009,
+   "source_sha256": "ef92b457412bccfc497499e94021f316cf8b8085d6c1a7ec822b3c4dcdf1c4d2",
+   "home_replacements": 0
+  }
+ ],
+ "not_text_not_copied": [],
+ "not_copied": [
+  "agy.log",
+  "after/",
+  "started_at.txt"
+ ]
+}

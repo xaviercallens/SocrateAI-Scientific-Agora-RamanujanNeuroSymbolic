@@ -73,7 +73,7 @@ involution with an ideal of anomalies; an inert prime that makes a descent work 
 reduced to one hypothesis and a finite check) and three rules of method. This research journal writes each
 principle as precise statements and records, for each, what is proved in Lean~4 (kernel-checked, standard axioms
 only), what is certified by exact or interval computation, what is read in the literature, what is wrong as
-written, and what is open. Version~0.1 ended on ten open statements; five of them (O2, O3, O5, O6 in the form of the fourth moment, O10) are now proved in Lean, O1 is narrowed to a relation without integral, and six statements remain open. Made precise, each principle is a classical fact,
+written, and what is open. Version~0.1 ended on ten open statements; five of them (O2, O3, O5, O6 in the form of the fourth moment, O10) are now proved in Lean, O1 is narrowed to a relation without integral, and six remain open; the section on round~9 adds eight more (N1 to N8). Made precise, each principle is a classical fact,
 an elementary lemma or a reading, and none is a new theory. What the programme adds is narrower: its instances are
 machine-checked, its failures are kept with what replaced them, its open parts are written as statements. Among the
 instances: for formal power series over any commutative ring, the law $D(u)\,D(-u/D(u)) = 1$ is equivalent to an
@@ -681,8 +681,9 @@ numbers of theorems and lemmas. The workflow \lean{lean-niemeier} builds the pac
 files, the workflow \lean{lean-autoresearch} (1)~checks that \NLedgers{} audit files list every theorem and lemma of their sources; (2)~builds
 the \NModulesCI{} modules one by one; (3)~searches the build log for \lean{sorry}; (4)~prints the axioms of the
 \NLedgerCI{} theorems and lemmas and compares the output, line by line, with the ledgers
-\nolinkurl{ROUND5_AXIOMS.txt} (\NLedgerFive{} names), \nolinkurl{ROUND8_AXIOMS.txt} (\NLedgerEight{} names) and
-\nolinkurl{OPEN_ITEMS_AXIOMS.txt} (\NLedgerOpen{} names),
+\nolinkurl{ROUND5_AXIOMS.txt} (\NLedgerFive{} names), \nolinkurl{ROUND8_AXIOMS.txt} (\NLedgerEight{} names),
+\nolinkurl{OPEN_ITEMS_AXIOMS.txt} (\NLedgerOpen{} names) and \nolinkurl{JOURNAL_V1_AXIOMS.txt} (\NLedgerJournal{}
+names),
 through a script that accepts no axiom other than \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound};
 (5)~replays the modules in the kernel with \lean{leanchecker}, without \lean{--fresh}, so Mathlib itself is not
 replayed. Section~\ref{sec:verif} records a run on a hosted runner.

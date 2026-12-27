@@ -1,0 +1,138 @@
+# Axioms of the 51 theorems and lemmas of GenocchiCoefficient.lean (open item O3) and PrinciplesOpenItems.lean (the index of
+# the open items O2, O3, O5, O6, O10), added for version 1 of the research journal.
+# Standard output of `lake lean DualScale/Elenchus/Autoresearch/JournalV1Audit.lean` (Lean v4.34.0-rc2), 27 December 2026.
+# The workflow lean-autoresearch compares what Lean prints with this file: ../../../../lean-niemeier/check_axioms.py.
+# Lines that start with '#' are comments; every other line is part of an entry, exactly as Lean prints it.
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchiSeries_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchiSeries_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_rec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_star' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.W0_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.coeff_W0_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.hasSubst_phi0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.coeff_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.coeff_T_mon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.coeff_delta_add_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.term_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.delta_star' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.eps_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.eps_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.π_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.π_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.snd_eps_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.two_torsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.series_eps_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.W0_mul_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.Ceps_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.Dd_mul_Wd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.map_pi_Wd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.law_Dd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.constantCoeff_Dd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.coeff_Dd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.evalA_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.coeff_evalA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.E_coeff_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.fst_eps_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.E_coeff_x0_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.E_coeff_x0_pow_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_coeff_two_check' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.genocchi_coeff_mutant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.GenocchiCoefficient.bernoulli_mutant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O2_two_needed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O2_odd_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O3_generating_function' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6_moment_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle4_O6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.PrinciplesOpenItems.principle3_O10_d6_mutant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

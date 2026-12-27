@@ -15,7 +15,8 @@ name: lean-autoresearch
 # Autoresearch are compiled by no workflow.
 #
 # After the build: the axioms of their theorems and lemmas against the committed ledgers
-# ROUND5_AXIOMS.txt, ROUND8_AXIOMS.txt and OPEN_ITEMS_AXIOMS.txt, then a kernel replay of the eighteen
+# ROUND5_AXIOMS.txt, ROUND8_AXIOMS.txt, OPEN_ITEMS_AXIOMS.txt and JOURNAL_V1_AXIOMS.txt, then a kernel
+# replay of the eighteen
 # modules with leanchecker.
 # The replay does not replay Mathlib (no --fresh).
 
@@ -46,12 +47,15 @@ on:
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/GenocchiCoefficient.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/PrinciplesOpenItems.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/OPEN_ITEMS_AXIOMS.txt'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/JournalV1Audit.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/JOURNAL_V1_AXIOMS.txt'
       - 'dualscale/lean/lean-toolchain'
       - 'dualscale/lean/lake-manifest.json'
       - 'dualscale/lean/lakefile.lean'
       - 'dualscale/ci/round5_audit.py'
       - 'dualscale/ci/round8_audit.py'
       - 'dualscale/ci/open_items_audit.py'
+      - 'dualscale/ci/journal_v1_audit.py'
       - 'dualscale/lean-niemeier/check_axioms.py'
       - '.github/workflows/lean_autoresearch.yml'
   push:
@@ -81,12 +85,15 @@ on:
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/GenocchiCoefficient.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/PrinciplesOpenItems.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/OPEN_ITEMS_AXIOMS.txt'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/JournalV1Audit.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/JOURNAL_V1_AXIOMS.txt'
       - 'dualscale/lean/lean-toolchain'
       - 'dualscale/lean/lake-manifest.json'
       - 'dualscale/lean/lakefile.lean'
       - 'dualscale/ci/round5_audit.py'
       - 'dualscale/ci/round8_audit.py'
       - 'dualscale/ci/open_items_audit.py'
+      - 'dualscale/ci/journal_v1_audit.py'
       - 'dualscale/lean-niemeier/check_axioms.py'
       - '.github/workflows/lean_autoresearch.yml'
   workflow_dispatch:
@@ -124,6 +131,7 @@ jobs:
           python3 dualscale/ci/round5_audit.py --check
           python3 dualscale/ci/round8_audit.py --check
           python3 dualscale/ci/open_items_audit.py --check
+          python3 dualscale/ci/journal_v1_audit.py --check
 
       - name: Free disk space (Mathlib's build is about 7 GB)
         working-directory: /
@@ -165,7 +173,7 @@ jobs:
 
       # check_axioms.py is the script of the other package: it takes any output of `#print axioms`
       # and any ledger, and refuses every line that is not part of an entry.
-      - name: Axioms of the theorems, against ROUND5_AXIOMS.txt, ROUND8_AXIOMS.txt and OPEN_ITEMS_AXIOMS.txt
+      - name: Axioms of the theorems, against the four ledgers
         run: |
           lake lean DualScale/Elenchus/Autoresearch/Round5Audit.lean > "$RUNNER_TEMP/audit5.out"
           python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit5.out" DualScale/Elenchus/Autoresearch/ROUND5_AXIOMS.txt
@@ -173,6 +181,8 @@ jobs:
           python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit8.out" DualScale/Elenchus/Autoresearch/ROUND8_AXIOMS.txt
           lake lean DualScale/Elenchus/Autoresearch/OpenItemsAudit.lean > "$RUNNER_TEMP/audit_open.out"
           python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit_open.out" DualScale/Elenchus/Autoresearch/OPEN_ITEMS_AXIOMS.txt
+          lake lean DualScale/Elenchus/Autoresearch/JournalV1Audit.lean > "$RUNNER_TEMP/audit_journal.out"
+          python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit_journal.out" DualScale/Elenchus/Autoresearch/JOURNAL_V1_AXIOMS.txt
 
       - name: Kernel replay of the eighteen modules (leanchecker, imports not replayed)
         run: |

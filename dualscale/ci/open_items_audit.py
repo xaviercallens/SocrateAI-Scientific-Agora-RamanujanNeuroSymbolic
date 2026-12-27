@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from round5_audit import FOLDER, names  # noqa: E402
 
 FILES = ["SymmetricInvolution", "CatalanInvolution", "OddDetermination", "OddDeterminationChecks", "OddDescent",
-         "A2Design", "GenocchiCoefficient", "PrinciplesOpenItems"]
+         "A2Design"]
 TARGET = FOLDER / "OpenItemsAudit.lean"
 
 

@@ -6,7 +6,7 @@ repository files; nothing there is typed.
   python3 build_paper.py --no-tex   generate and check only
 
 Sources: the Lean files of dualscale/lean/DualScale/Elenchus/Autoresearch and dualscale/lean-niemeier/Niemeier
-(statements copied verbatim, counts, hashes); the three axiom ledgers of the workflow lean-autoresearch and the ledger
+(statements copied verbatim, counts, hashes); the four axiom ledgers of the workflow lean-autoresearch and the ledger
 of lean-niemeier; the workflow file (the modules it builds); the result files and logs of the loop (through
 ../register/make_register.py); the outputs of the programs of ../programme/ and of dualscale/rust/elenchus_checks;
 ci_run.json (one run of the workflow on a hosted runner, written by record_ci_run.py); verification.json (the
@@ -45,6 +45,7 @@ sys.path.insert(0, str(REPO / "dualscale" / "ci"))
 import round5_audit  # noqa: E402
 import round8_audit  # noqa: E402
 import open_items_audit  # noqa: E402
+import journal_v1_audit  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("check_axioms", REPO / "dualscale" / "lean-niemeier" / "check_axioms.py")
 check_axioms = importlib.util.module_from_spec(_spec)
@@ -63,7 +64,8 @@ OPEN_INDEX: str = M + "PrinciplesOpenItems.lean"
 # the audit files of the workflow lean-autoresearch: key -> (script that writes it, audit file, ledger)
 AUDITS: dict = {"ROUND5": (round5_audit, "Round5Audit.lean", "ROUND5_AXIOMS.txt"),
                 "ROUND8": (round8_audit, "Round8Audit.lean", "ROUND8_AXIOMS.txt"),
-                "OPEN": (open_items_audit, "OpenItemsAudit.lean", "OPEN_ITEMS_AXIOMS.txt")}
+                "OPEN": (open_items_audit, "OpenItemsAudit.lean", "OPEN_ITEMS_AXIOMS.txt"),
+                "JOURNAL": (journal_v1_audit, "JournalV1Audit.lean", "JOURNAL_V1_AXIOMS.txt")}
 
 # (output name, file, [declaration names]): statements copied verbatim into the text
 SELECTION: list[tuple[str, str, list[str]]] = [
@@ -521,6 +523,7 @@ def generate() -> dict[str, object]:
         "NNewMutants": len(stats["new_mutants"]), "NOldMutants": len(OLD_MUTANTS),
         "NModulesCI": len(modules), "NLedgerFive": len(ledgers["ROUND5_AXIOMS.txt"]),
         "NLedgerEight": len(ledgers["ROUND8_AXIOMS.txt"]), "NLedgerOpen": len(ledgers["OPEN_ITEMS_AXIOMS.txt"]),
+        "NLedgerJournal": len(ledgers["JOURNAL_V1_AXIOMS.txt"]),
         "NLedgers": {2: "two", 3: "three", 4: "four"}[len(ledgers)], "NLedgerCI": sum(len(v) for v in ledgers.values()),
         "NNiemeier": len(niemeier),
         "CatalanCoeffs": ", ".join(str(x) for x in catalan["D_coefficients"]),

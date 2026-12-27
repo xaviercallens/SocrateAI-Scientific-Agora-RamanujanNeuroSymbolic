@@ -63,5 +63,5 @@ The first page says what the PDF was built from: a commit, or a working tree wit
 <!-- draft-state:begin -->
 ## State of the draft
 
-Deposit 25681688 on Zenodo, state `unsubmitted` (a draft: visible to the owner of the account only; the reserved DOI 10.5281/zenodo.25681688 does not resolve until publication). Written on 2026-12-27 09:09 UTC: the PDF it holds (172206 bytes, MD5 `af7e1c3925a5a34c7f6f7c6ff5a1f714`) was built from a working tree (commit `bd053c9` with 1 path not committed) and says so on its first page; the notes of the deposit say that it is not for publication in that state. The version printed is "0.1, draft, not published". This paragraph is written by `zenodo_draft.py` from `zenodo_draft.json`.
+Deposit 25681688 on Zenodo, state `unsubmitted` (a draft: visible to the owner of the account only; the reserved DOI 10.5281/zenodo.25681688 does not resolve until publication). Written on 2026-12-27 09:25 UTC: the PDF it holds (172167 bytes, MD5 `597a4b1b4cd5b8c5e23d747b2120cc15`) was built from the files of commit `fc84fc8`, which is pushed, and says so on its first page. The version printed is "0.1, draft, not published". This paragraph is written by `zenodo_draft.py` from `zenodo_draft.json`.
 <!-- draft-state:end -->

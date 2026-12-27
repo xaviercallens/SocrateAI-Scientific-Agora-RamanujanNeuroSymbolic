@@ -63,10 +63,10 @@ The first page says what the PDF was built from: a commit, or a working tree wit
 3. `python3 zenodo_draft.py --deposition ID` to refresh the draft. The script refuses a tree that is not clean or
    not pushed, except with `--working-tree`, which writes in the notes of the deposit, in capitals, that the draft is
    not for publication in that state.
-4. Publishing is a separate act, done by the owner on Zenodo. A published version is permanent.
+4. Publishing is a separate act, done by the owner on Zenodo or on the owner's word. A published version is permanent.
 
 <!-- draft-state:begin -->
-## State of the draft
+## State of the deposit
 
-Deposit 25681688 on Zenodo, state `unsubmitted` (a draft: visible to the owner of the account only; the reserved DOI 10.5281/zenodo.25681688 does not resolve until publication). Written on 2026-12-27 10:01 UTC: the PDF it holds (172169 bytes, MD5 `cc0e98f7d10ed5cac0dbdde72d81288b`) was built from the files of commit `bd67ede`, which is pushed, and says so on its first page. The version printed is "0.1, draft, not published". With it: `five_principles_research_journal_draft.tex` (45872 bytes), `five_principles_research_journal_latex_sources.zip` (25523 bytes) (the LaTeX source, and the zip with which it compiles). This paragraph is written by `zenodo_draft.py` from `zenodo_draft.json`.
+Deposit 25681688 on Zenodo, **published** on 2026-12-27 at 13:42 UTC as version 1.0: DOI [10.5281/zenodo.25681688](https://doi.org/10.5281/zenodo.25681688), record https://zenodo.org/records/25681688. Files: `five_principles_research_journal_v1.0.pdf` (238171 bytes, MD5 `1deacd436591fac88dd527c07ea991b9`), built from the files of commit `8a1ad04` (main after the merge of pull request 18) and saying so on its first page; `five_principles_research_journal_v1.0.tex` (55856 bytes); `five_principles_research_journal_latex_sources.zip` (44596 bytes, which compiles on its own with XeLaTeX and BibTeX). A published version is permanent: a correction needs a new version of the deposit. `zenodo_draft.py` does not change a published deposit.
 <!-- draft-state:end -->

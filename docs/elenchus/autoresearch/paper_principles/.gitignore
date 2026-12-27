@@ -1,0 +1,9 @@
+generated/
+main.bbl
+main.blg
+main.log
+main.aux
+main.out
+main.toc
+main.pdf
+__pycache__/

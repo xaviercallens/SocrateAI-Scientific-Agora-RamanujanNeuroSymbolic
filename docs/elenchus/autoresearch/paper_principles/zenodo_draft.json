@@ -1,0 +1,32 @@
+{
+ "deposition": 25681688,
+ "state": "unsubmitted",
+ "submitted": false,
+ "page": "https://zenodo.org/deposit/25681688",
+ "reserved_doi": "10.5281/zenodo.25681688",
+ "file": {
+  "name": "five_principles_research_journal_draft.pdf",
+  "bytes": 172206,
+  "md5": "af7e1c3925a5a34c7f6f7c6ff5a1f714",
+  "sha256": "ec1dc72796f1157634452918326c5a5d3ddcfff4434a01bf908aff9028858514"
+ },
+ "built_from_commit": "bd053c9",
+ "built_from_working_tree": true,
+ "paths_not_committed": 1,
+ "commit_is_pushed": true,
+ "version": "0.1",
+ "paper_version_printed_in_the_pdf": "0.1, draft, not published",
+ "publication_date": "2026-12-27",
+ "written": "2026-12-27 09:09 UTC",
+ "checks": {
+  "not submitted": true,
+  "state is unsubmitted": true,
+  "one file, same name, MD5 and size": true,
+  "title": true,
+  "version": true,
+  "licence": true,
+  "creators": true,
+  "notes say what the PDF was built from": true
+ },
+ "note": "A draft. The reserved DOI does not resolve until the deposit is published. The PDF says 'draft, not published' on its first page and that it was built from a working tree: commit, push, rebuild and run this script again with --deposition and without --working-tree before any publication."
+}

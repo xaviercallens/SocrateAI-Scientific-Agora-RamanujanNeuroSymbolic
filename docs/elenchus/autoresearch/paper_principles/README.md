@@ -1,0 +1,67 @@
+# A research journal on the five principles: what is proved in Lean 4, what is computed, what is open
+
+Draft, not published. Written by AI agents (Claude). No human review. No claim of novelty. A model of another
+family read the text through `agy`; `verification.json` records its verdict, its findings and what was done with
+each, and the PDF prints them (Table 7). The corrections made after that reading were not read again by that model.
+
+| file | content |
+|---|---|
+| `main.tex` | the text (XeLaTeX). Every theorem, proposition, lemma and corollary has a proof environment. |
+| `build_paper.py` | writes `generated/` from repository files, checks them and the source, compiles. Prints `BUILD OK` or `BUILD FAILED`. |
+| `test_build_paper.py` | controls of the checks of the builder that the cross-family reading found too weak: inputs that must be refused (a `≠` in a hypothesis of a "mutant", a ledger line that is not an entry, a theorem inside a comment, a commented-out proof) and the real files, which must pass. Exit code 1 if a control fails. |
+| `paper.json` | date and version printed on the first page |
+| `record_ci_run.py` | reads one run of the workflow `lean-autoresearch` with `gh` and writes `ci_run.json` |
+| `ci_run.json` | that run: id, commit, conclusion, duration, the steps, the `PASS` lines of the two axiom ledgers |
+| `verification.json` | the cross-family reading: model, commit, verdict, findings and what was done with each (written by the producer after reading the verifier's report) |
+| `generated/` | Lean statements copied verbatim, the tables, the facts, the bibliography entries. Written by the builder; not committed. |
+| `zenodo.json`, `zenodo_draft.py`, `zenodo_draft.json` | metadata of the deposit; the script that creates or refreshes a Zenodo **draft** (it holds no call to the publish action); what the draft holds, as read back |
+
+## Build
+
+```bash
+python3 docs/elenchus/autoresearch/paper_principles/build_paper.py
+```
+
+```bash
+python3 docs/elenchus/autoresearch/paper_principles/test_build_paper.py
+```
+
+The builder reads the Lean files of `dualscale/lean/DualScale/Elenchus/Autoresearch/` (the index
+`Principles.lean` above all) and of `dualscale/lean-niemeier/Niemeier/`, the two axiom ledgers of the workflow
+`lean-autoresearch`, the ledger of `lean-niemeier`, the workflow file, the result files and logs of the loop
+(through `../register/make_register.py`), the outputs of `../programme/` and of `dualscale/rust/elenchus_checks`,
+`ci_run.json`, `verification.json` and the bibliography `dualscale/refs/bib/dualscale.bib`. It stops when:
+
+- the workflow builds other modules than the two audit files list, or an audit file, its ledger and the Lean source
+  of a module disagree on the theorems and lemmas of that module;
+- a ledger has a line that is neither an entry, nor a comment, nor a known status line (the grammar of
+  `dualscale/lean-niemeier/check_axioms.py`), or holds an axiom other than `propext`, `Classical.choice`,
+  `Quot.sound`;
+- a Lean file of either package, comments and strings removed, contains `sorry`, `admit` or `native_decide`, or
+  declares an `axiom` (rule E1 of the text);
+- an output of a program says that a check is false or that a control did not fail, or the coefficients of the
+  Catalan involution differ from an independent computation;
+- a kept statement of Table 4 has a run that is not `ok`, a control that did not fail, or a status other than `keep`;
+- `ci_run.json` is not a successful run, its `PASS` lines do not match the ledgers, or one of the files it checked
+  (the ten modules, the ledgers, the audit files, the workflow) differs from that run's commit;
+- a name that `main.tex` sets in code font is not declared in the Lean sources (comments removed), or a theorem the
+  text calls a mutant or a control does not conclude with a negation;
+- a statement environment is not followed by its own proof before the next statement (LaTeX comments removed), or
+  XeLaTeX reports a missing glyph, an undefined reference or an overfull line wider than 15 pt.
+
+The first page says what the PDF was built from: a commit, or a working tree with paths that are not committed.
+
+## Before a deposit
+
+1. Commit and push this folder.
+2. Run `build_paper.py` again: the first page then names the commit.
+3. `python3 zenodo_draft.py --deposition ID` to refresh the draft. The script refuses a tree that is not clean or
+   not pushed, except with `--working-tree`, which writes in the notes of the deposit, in capitals, that the draft is
+   not for publication in that state.
+4. Publishing is a separate act, done by the owner on Zenodo. A published version is permanent.
+
+<!-- draft-state:begin -->
+## State of the draft
+
+Deposit 25681688 on Zenodo, state `unsubmitted` (a draft: visible to the owner of the account only; the reserved DOI 10.5281/zenodo.25681688 does not resolve until publication). Written on 2026-12-27 09:09 UTC: the PDF it holds (172206 bytes, MD5 `af7e1c3925a5a34c7f6f7c6ff5a1f714`) was built from a working tree (commit `bd053c9` with 1 path not committed) and says so on its first page; the notes of the deposit say that it is not for publication in that state. The version printed is "0.1, draft, not published". This paragraph is written by `zenodo_draft.py` from `zenodo_draft.json`.
+<!-- draft-state:end -->

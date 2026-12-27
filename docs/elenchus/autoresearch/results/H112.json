@@ -1,0 +1,128 @@
+{
+ "id": "H112",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "discard",
+ "status_note": "True for n <= 400: the counts of pent and pent2 are exchanged (c_1 <-> c_2), because 2 (1,2,3) = (2,-1,1) mod 5 is a signed permutation of (1,1,2). So the two five-state orders of the lab have coefficients in Q(sqrt 5) that are Galois conjugates, their sum (5 c_0 - r_3)/2 is rational, and c_1 != c_2 for 258 of the 400 values of n. Discarded by the rubric (a one-line reason, no literature search), but it is a fact the lab's tables do not state: pent and pent2 are one object over Q.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 3
+ },
+ "score_reasons": {
+  "E": "exact counts, three controls false",
+  "N": "a one-line reason (multiplication by 2 modulo 5)",
+  "V": "no literature search made",
+  "F": "hours in Lean"
+ },
+ "statement": "For L = (1, 2, 3) and L' = (1, 1, 2) let c_j(n), c'_j(n) (j = 0, 1, 2) be the numbers of v in Z^3 with |v|^2 = n and L.v = +-j mod 5 (resp. L'.v).\nFor 1 <= n <= 400: c_0 = c'_0, c_1 = c'_2, c_2 = c'_1; consequently a_pent(n) + a_pent2(n) = (5 c_0(n) - r_3(n))/2 is rational and\na_pent(n) - a_pent2(n) = (c_1(n) - c_2(n)) sqrt(5)/2; and c_1(n) != c_2(n) for at least one n <= 10.",
+ "frozen_statement_sha256": "42222a2d480d93a954382325a11b5d0ca01507dcd78a626f4b32fe97aebac592",
+ "frozen_file_sha256": "a6c6b7696d3643f04f1bbf9a3617bafca78d7b7d8a90218456a70ab6ba54cff7",
+ "what_is_and_is_not_shown": "Shown: the three equalities of counts for n <= 400. The reason gives them for all n.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 400,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H112",
+  "ok": true,
+  "range": "1 <= n <= 400",
+  "seconds": 0.1
+ },
+ "run_detail": {
+  "(c_0, c_1, c_2) for pent, n = 1..6": [
+   [
+    0,
+    2,
+    4
+   ],
+   [
+    2,
+    6,
+    4
+   ],
+   [
+    2,
+    4,
+    2
+   ],
+   [
+    0,
+    4,
+    2
+   ],
+   [
+    8,
+    8,
+    8
+   ],
+   [
+    4,
+    6,
+    14
+   ]
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 c_1 = c'_1 for all n": false,
+   "K2 the three equalities with L' = (1, 1, 1)": false,
+   "K3 a_pent + a_pent2 = (5 c_0 - r_3)/4": false
+  },
+  "for pent2": [
+   [
+    0,
+    4,
+    2
+   ],
+   [
+    2,
+    4,
+    6
+   ],
+   [
+    2,
+    2,
+    4
+   ],
+   [
+    0,
+    2,
+    4
+   ],
+   [
+    8,
+    8,
+    8
+   ],
+   [
+    4,
+    14,
+    6
+   ]
+  ],
+  "n <= 10 with c_1 != c_2": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   9
+  ],
+  "number of n <= 400 with c_1 != c_2": 258
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not searched outside the lab's files. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Hours.",
+ "scripts": [
+  "experiments/h112.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

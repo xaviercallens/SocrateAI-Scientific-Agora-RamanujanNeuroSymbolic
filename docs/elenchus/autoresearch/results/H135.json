@@ -1,0 +1,160 @@
+{
+ "id": "H135",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True on the range: for the 2000 autocorrelation classes of words of length <= 10 over four letters, D > 0 at the 19 scales except for the repetitions of a 4-cycle (2 classes, lengths 4 and 8), where it is 0. The closest word is ABCADBCD. The Jensen bound is not attained (at x = 1/2 it is -0.0191, negative, against a least value 1.53e-05), so the proof of H103 does not transfer: with four registries the minimality of the cycle is an observation, not a theorem.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "all words up to renaming, exact rationals with tails, three controls false, a positive control (three letters) by the same code",
+  "N": "the three-letter proof fails here (the Jensen bound is not attained); no derivation found",
+  "V": "nothing on four registries in the snippets; the general theorem of Betermin-Petrache (2017) may cover part of the scales and was not re-read for this case",
+  "F": "no proof known to us"
+ },
+ "statement": "For every cyclic word s of length 1 <= L <= 10 over four letters and x = j/20, j = 1..19: sum_{k>=1} (rho_k(s) - [4 | k]) x^(k^2) >= 0, with equality exactly\nwhen s is a repetition of a word of length 4 with four different letters.",
+ "frozen_statement_sha256": "cae762d1bd4fad6eea1df91e7fcd37f7236024fb0473e41c1aee33565ce09413",
+ "frozen_file_sha256": "2fe98409665a1f9524888d3963e2f97213320479048528a380529bce4b826e83",
+ "what_is_and_is_not_shown": "Shown: length <= 10, 19 scales. Not shown: longer periods, other scales, any proof.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 38000,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H135",
+  "ok": true,
+  "range": "words of length <= 10 over 4 letters, x = j/20",
+  "seconds": 27.5
+ },
+ "run_detail": {
+  "Jensen bound at 1/2 (display) and least sum_k rho_k x^(k^2) over the words": [
+   -0.019091020387161498,
+   1.5258789062500054e-05
+  ],
+  "autocorrelation classes": 2000,
+  "certified negative": [],
+  "classes of the 4-cycle (equality)": 2,
+  "controls (True = perturbed statement still holds)": {
+   "K1 the Jensen bound is attained by a word at x = 1/2": false,
+   "K2 the same statement with [2 | k]": false,
+   "K3 D >= x^9/10 for the other words": false
+  },
+  "least lower bound of D among the other classes (x, value, word)": [
+   [
+    "1/20",
+    4.882812492370605e-13,
+    "ABCADBCD"
+   ],
+   [
+    "1/10",
+    2.4999995e-10,
+    "ABCADBCD"
+   ],
+   [
+    "3/20",
+    9.610807001708853e-09,
+    "ABCADBCD"
+   ],
+   [
+    "1/5",
+    1.2799672320083885e-07,
+    "ABCADBCD"
+   ],
+   [
+    "1/4",
+    9.535579013064677e-07,
+    "ABCADBCD"
+   ],
+   [
+    "3/10",
+    4.918597685132215e-06,
+    "ABCADBCD"
+   ],
+   [
+    "7/20",
+    1.967855595326822e-05,
+    "ABCADBCD"
+   ],
+   [
+    "2/5",
+    6.532127978269767e-05,
+    "ABCADBCD"
+   ],
+   [
+    "9/20",
+    0.0001877569533107008,
+    "ABCADBCD"
+   ],
+   [
+    "1/2",
+    0.0004806593060493469,
+    "ABCADBCD"
+   ],
+   [
+    "11/20",
+    0.0011163655090726137,
+    "ABCADBCD"
+   ],
+   [
+    "3/5",
+    0.0023790792618279483,
+    "ABCADBCD"
+   ],
+   [
+    "13/20",
+    0.00467556306071622,
+    "ABCADBCD"
+   ],
+   [
+    "7/10",
+    0.00846028193701155,
+    "ABCADBCD"
+   ],
+   [
+    "3/4",
+    0.013948009555556386,
+    "ABCADBCD"
+   ],
+   [
+    "4/5",
+    0.020425156461505303,
+    "ABCADBCD"
+   ],
+   [
+    "17/20",
+    0.025078146602309056,
+    "ABCADBCD"
+   ],
+   [
+    "9/10",
+    0.022152164910326223,
+    "ABCADBCD"
+   ],
+   [
+    "19/20",
+    0.007083603068455034,
+    "ABCADBCD"
+   ]
+  ],
+  "not certified positive": [],
+  "positive control (three letters, length <= 8: ABC)": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found (one query). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'stacking sequences four registries layers theta function energy minimizer periodic stacking ABCD Gaussian interaction lattices layering' -> Betermin-Petrache, arXiv:1607.08716 (general finite group H of shifts; minimality of the period-|H| stackings under a condition on the scale); nothing specific on four or five registries, on honeycomb layers or on a square-layer case; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None planned.",
+ "scripts": [
+  "experiments/h135.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

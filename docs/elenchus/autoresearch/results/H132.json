@@ -1,0 +1,169 @@
+{
+ "id": "H132",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True on the range: for the 888 autocorrelation classes of words of length <= 10 over three letters, without any adjacency constraint, D_s(x) > 0 at the 19 scales except for the repetitions of ABC, where it is 0. The word closest to ABC is ABACBACABC for x <= 17/20 (ABACBACBC at 9/10, ABACBC at 19/20).",
+ "score": 6,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 2
+ },
+ "score_reasons": {
+  "E": "all words up to renaming, exact rationals with tails, three controls false",
+  "N": "the Jensen argument of H103 extends (written in the hypothesis file); not checked by a second reader",
+  "V": "nearest theorem: Betermin-Petrache 2017, with a condition on the scale",
+  "F": "days in Lean for the Jensen step given the convexity of the theta kernel"
+ },
+ "statement": "For every cyclic word s of length 1 <= L <= 10 over {A, B, C} (no constraint) and x = j/20, j = 1..19:\nsum_{k>=1} (rho_k(s) - [3 | k]) x^(k^2) >= 0, with equality exactly for the repetitions of ABC and ACB.",
+ "frozen_statement_sha256": "b95e7f7694ef004389de5bb95bf5a1a4c9fdf7e3d1a2968eac29f4a7ede2d441",
+ "frozen_file_sha256": "984433d5f6e7a1226c288c4d50d89e50dd4525d40cf8129913f905324c41d301",
+ "what_is_and_is_not_shown": "Shown: length <= 10, 19 scales. Not shown: all lengths and all scales (written argument only).",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 16872,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H132",
+  "ok": true,
+  "range": "words of length <= 10 over 3 letters, x = j/20",
+  "seconds": 10.2
+ },
+ "run_detail": {
+  "K2: first words below AB": [
+   [
+    "ABC",
+    "1/20"
+   ],
+   [
+    "ABAC",
+    "1/20"
+   ],
+   [
+    "ABABC",
+    "1/20"
+   ]
+  ],
+  "autocorrelation classes": 888,
+  "certified negative": [],
+  "classes of the ABC cycle (equality)": 3,
+  "controls (True = perturbed statement still holds)": {
+   "K1 strict inequality for all words": false,
+   "K2 the same with [2 | k] (AB as minimiser)": false,
+   "K3 D >= x^4/3 for all non-cubic words": false
+  },
+  "least lower bound of D among the other classes (x, value, word)": [
+   [
+    "1/20",
+    1.2499992187500003e-06,
+    "ABACBACABC"
+   ],
+   [
+    "1/10",
+    1.999960000002e-05,
+    "ABACBACABC"
+   ],
+   [
+    "3/20",
+    0.00010123462266938682,
+    "ABACBACABC"
+   ],
+   [
+    "1/5",
+    0.00031979520131072134,
+    "ABACBACABC"
+   ],
+   [
+    "1/4",
+    0.000779724167660234,
+    "ABACBACABC"
+   ],
+   [
+    "3/10",
+    0.0016121276609683114,
+    "ABACBACABC"
+   ],
+   [
+    "7/20",
+    0.002969733888015447,
+    "ABACBACABC"
+   ],
+   [
+    "2/5",
+    0.005015228344378138,
+    "ABACBACABC"
+   ],
+   [
+    "9/20",
+    0.007899144095391386,
+    "ABACBACABC"
+   ],
+   [
+    "1/2",
+    0.011721813667100988,
+    "ABACBACABC"
+   ],
+   [
+    "11/20",
+    0.016473254911118174,
+    "ABACBACABC"
+   ],
+   [
+    "3/5",
+    0.021946472766214555,
+    "ABACBACABC"
+   ],
+   [
+    "13/20",
+    0.027627818981736815,
+    "ABACBACABC"
+   ],
+   [
+    "7/10",
+    0.03259475261102832,
+    "ABACBACABC"
+   ],
+   [
+    "3/4",
+    0.03552794000274307,
+    "ABACBACABC"
+   ],
+   [
+    "4/5",
+    0.0351247667344529,
+    "ABACBACABC"
+   ],
+   [
+    "17/20",
+    0.03139448608076053,
+    "ABACBACABC"
+   ],
+   [
+    "9/10",
+    0.02200508179554276,
+    "ABACBACBC"
+   ],
+   [
+    "19/20",
+    0.002075042957938412,
+    "ABACBC"
+   ]
+  ],
+  "not certified positive": []
+ },
+ "statements_tried": 1,
+ "novelty_search": "Same status as H103. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'stacking sequences four registries layers theta function energy minimizer periodic stacking ABCD Gaussian interaction lattices layering' -> Betermin-Petrache, arXiv:1607.08716 (general finite group H of shifts; minimality of the period-|H| stackings under a condition on the scale); nothing specific on four or five registries, on honeycomb layers or on a square-layer case; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "As H103.",
+ "scripts": [
+  "experiments/h132.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

@@ -1,0 +1,81 @@
+{
+ "id": "H122",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "True for n <= 2000: seen from an oxygen the CuO2 plane is the checkerboard of Z^2 (the lab's Lean function), seen from a copper it is 8 (2X - 1)(X + 1) zeta(s) L(s, chi_-4). After the run, RAMA (H143) returned an infinite product for the copper series (4 eta(q)^2 eta(q^8)^5 / (eta(q^2) eta(q^4)^2 eta(q^16)^2)), checked modulo q^2001.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 3
+ },
+ "score_reasons": {
+  "E": "enumeration at three sites, three controls false",
+  "N": "parity classes",
+  "V": "elementary; no literature search",
+  "F": "hours"
+ },
+ "statement": "Sites: the (x, y) in Z^2 not both odd; charge 2 at (even, even) (Cu), -1 elsewhere (O). For 1 <= n <= 2000, the sum of q_x q_y over the sites y at\nsquared distance n from x is: from x = (0, 0): 4 r_2(n/4) - 2 [n odd] r_2(n); from x = (1, 0): sum over u^2 + v^2 = n of (-1)^(u+v) (the checkerboard coefficient).",
+ "frozen_statement_sha256": "42560cf5d099d611551ef6c8801fd47d2a622b2570ee1799222e9365c6ba1172",
+ "frozen_file_sha256": "0f6449a04ddcd89d05d2b4954ffd870a706da0e2aac58d99ecc9b24caed7cc05",
+ "what_is_and_is_not_shown": "Shown: n <= 2000.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 6000,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H122",
+  "ok": true,
+  "range": "1 <= n <= 2000, three sites",
+  "seconds": 0.0
+ },
+ "run_detail": {
+  "b_Cu(1..10)": [
+   -8,
+   0,
+   0,
+   16,
+   -16,
+   0,
+   0,
+   16,
+   -8,
+   0
+  ],
+  "b_Cu(n) = -8 e(n) + 8 e(n/2) + 16 e(n/4), e = r_2/4 (the series 8 (2X - 1)(X + 1) zeta(s) L(s, chi_-4))": true,
+  "b_O(1..10)": [
+   -4,
+   4,
+   0,
+   4,
+   -8,
+   0,
+   0,
+   4,
+   -4,
+   8
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 from Cu: 4 r_2(n/4) - [n odd] r_2(n)": false,
+   "K2 from O with charges (2, -2)": false,
+   "K3 from O: the checkerboard coefficient with the opposite sign": false
+  },
+  "from Cu": true,
+  "from O (both oxygen sites)": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "Elementary. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "Hours.",
+ "scripts": [
+  "experiments/h122.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

@@ -1,0 +1,147 @@
+{
+ "id": "H133",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "keep",
+ "status_note": "True at the 99 points x = j/100: 0 = D_3C < D_6H < D_15R < D_4H < D_2H, the order of the hexagonalities 0, 1/3, 2/5, 1/2, 1. At x = 99/100 the values are 1.40e-12 (6H), 1.56e-03 (15R), 0.368 (4H), 1.473 (2H). With 9R inserted the chain breaks at x = 91/100 (the reversal of H105).",
+ "score": 5,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "99 points, exact rationals with tails, three controls false",
+  "N": "both ends of the scale give the same order for different reasons (hexagonality; lowest spectral frequency), and H105 shows that this is not automatic",
+  "V": "physics literature reports the monotone trend numerically (density functional theory, ANNNI models); no statement for a Gaussian interaction found",
+  "F": "a proof for all x would need estimates of theta functions"
+ },
+ "statement": "Words from the Zhdanov symbols: 3C = (+), 6H = (+++---), 15R = (+++--)^3, 4H = (++--), 2H = (+-) (a step + is A->B->C->A). With\nD_s(x) = sum_{k>=1} (rho_k(s) - [3 | k]) x^(k^2): for x = j/100, j = 1..99, 0 = D_3C < D_6H < D_15R < D_4H < D_2H.",
+ "frozen_statement_sha256": "eb1aba8db4eb9ba272c369c7fc1d382d6cf7f3c4638ec5f19daa32f9439fd491",
+ "frozen_file_sha256": "f02bed04ee2bc9fb48e6e8101bffeb9cfd2700d8cca974901fa2cc1be7c8f7f9",
+ "what_is_and_is_not_shown": "Shown: 99 points. Not shown: all x in (0, 1). A Gaussian pair interaction between layers is a model, not silicon carbide.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 396,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H133",
+  "ok": true,
+  "range": "five polytypes, x = j/100, j = 1..99",
+  "seconds": 1.6
+ },
+ "run_detail": {
+  "D at some x (display)": {
+   "1/10": {
+    "15R": 3.999920000006e-05,
+    "2H": 9.99990000001e-05,
+    "3C": 0.0,
+    "4H": 4.99990000001e-05,
+    "6H": 3.33326666667e-05,
+    "9R": 6.66656666667e-05
+   },
+   "1/100": {
+    "15R": 3.9999999992e-09,
+    "2H": 9.999999999e-09,
+    "3C": 0.0,
+    "4H": 4.999999999e-09,
+    "6H": 3.3333333326666668e-09,
+    "9R": 6.666666665666667e-09
+   },
+   "1/2": {
+    "15R": 0.023446655264707062,
+    "2H": 0.0605621337890625,
+    "3C": 0.0,
+    "4H": 0.029312133781786542,
+    "6H": 0.019536336263020832,
+    "9R": 0.03971863784924423
+   },
+   "1/20": {
+    "15R": 2.499998437500001e-06,
+    "2H": 6.249998046875001e-06,
+    "3C": 0.0,
+    "4H": 3.1249980468750016e-06,
+    "6H": 2.0833320312500004e-06,
+    "9R": 4.166664713541667e-06
+   },
+   "1/25": {
+    "15R": 1.0239997902848e-06,
+    "2H": 2.559999737856e-06,
+    "3C": 0.0,
+    "4H": 1.279999737856e-06,
+    "6H": 8.533331585706667e-07,
+    "9R": 1.7066664045226668e-06
+   },
+   "1/4": {
+    "15R": 0.0015594483818858861,
+    "2H": 0.0039024355355650187,
+    "3C": 0.0,
+    "4H": 0.0019493105355650187,
+    "6H": 0.0012995402794331312,
+    "9R": 0.0026003520470115524
+   },
+   "1/5": {
+    "15R": 0.00063959040393216,
+    "2H": 0.0015994880065536,
+    "3C": 0.0,
+    "4H": 0.0007994880065536,
+    "6H": 0.0005329920021845333,
+    "9R": 0.0010661546688512011
+   },
+   "1/50": {
+    "15R": 6.39999995904e-08,
+    "2H": 1.59999999488e-07,
+    "3C": 0.0,
+    "4H": 7.9999999488e-08,
+    "6H": 5.3333332992e-08,
+    "9R": 1.0666666615466667e-07
+   },
+   "99/100": {
+    "15R": 0.0015555293271737349,
+    "2H": 1.4733414353680896,
+    "3C": 0.0,
+    "4H": 0.3683353588420224,
+    "6H": 1.3977007779649583e-12,
+    "9R": 6.453623526133976e-06
+   }
+  },
+  "controls (True = perturbed statement still holds)": {
+   "K1 the chain with 9R between 4H and 2H at all 99 points": false,
+   "K2 D_15R < D_6H at all points": false,
+   "K3 D_4H - D_15R > x^4/9 at all points": false
+  },
+  "first x where a chain fails": {
+   "K1": "91/100"
+  },
+  "hexagonality": {
+   "15R": "2/5",
+   "2H": "1",
+   "3C": "0",
+   "4H": "1/2",
+   "6H": "1/3",
+   "9R": "2/3"
+  },
+  "words": {
+   "15R": "ABCACBCABACABCB",
+   "2H": "AB",
+   "3C": "ABC",
+   "4H": "ABCB",
+   "6H": "ABCACB",
+   "9R": "ABCBCACAB"
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Not found as a statement (one query). Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'SiC polytypes energy ordering hexagonality 3C 6H 15R 4H 2H ANNNI model interlayer interaction monotone hexagonality' -> the ANNNI description (Heine et al.), density-functional results where the energy grows with hexagonality (Limpijumnong-Lambrecht, arXiv:cond-mat/9709191) and where the order depends on the method; no theorem for a Gaussian interaction; earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None planned.",
+ "scripts": [
+  "experiments/h133.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

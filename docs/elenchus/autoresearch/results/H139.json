@@ -1,0 +1,81 @@
+{
+ "id": "H139",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "discard",
+ "status_note": "True on the range (32 sublattices of A2, 19 scales; smallest margin 9.9e-27). It would follow from the universal optimality of A2 among periodic configurations, which we do not hold as proved; the cases of the honeycomb and the kagome lattice are H84 and H85. A calibration of H138.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact, two controls false",
+  "N": "a consequence of a conjectured (announced) theorem",
+  "V": "conditional on that theorem",
+  "F": "-"
+ },
+ "statement": "For every sublattice M of A2 of index m, 2 <= m <= 6, and p = j/20, j = 1..19: (m - 2) theta_A2(p^(m-1)) + theta_M(p^(m-1)) > (m - 1) theta_A2(p^m),\ntheta_A2(q) = sum q^(a^2 + ab + b^2).",
+ "frozen_statement_sha256": "89b44d45165647b82bf70b12dd9908fd5f2f6049cab24e29a1e0b169db98b44d",
+ "frozen_file_sha256": "c367d7b8e396297e2f2c9fd561b8da2b490b70e8eb6e3ef3591b0f5396e5a136",
+ "what_is_and_is_not_shown": "Shown: the range.",
+ "evidence": "see run_detail",
+ "controls": "2 of 2 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 608,
+  "controls_failed": 2,
+  "controls_total": 2,
+  "id": "H139",
+  "ok": true,
+  "range": "32 sublattices of index 2..6, p = j/20",
+  "seconds": 1.3
+ },
+ "run_detail": {
+  "controls (True = perturbed statement still holds)": {
+   "K1 the reverse inequality for the honeycomb": false,
+   "K2 without the density correction": false
+  },
+  "not certified": [],
+  "pair-count formula by brute force (norms <= 30)": true,
+  "smallest certified margin (display; index, basis, p)": [
+   9.876881321089847e-27,
+   2,
+   [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "19/20"
+  ],
+  "sublattices by index": {
+   "2": 3,
+   "3": 4,
+   "4": 7,
+   "5": 6,
+   "6": 12
+  },
+  "the bases used for honeycomb and kagome are sqrt3 A2 and 2 A2 (coefficientwise)": [
+   true,
+   true
+  ]
+ },
+ "statements_tried": 1,
+ "novelty_search": "Conditional corollary. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'honeycomb kagome lattice Gaussian energy comparison fixed density theta function energy crossover non-lattice configurations' -> L. Betermin, 'Effect of periodic arrays of defects on lattice energy minimizers' (2021; kagome as A2 minus a sublattice, conditions for the conservation of minimality at fixed density; NOT read), 'Minimal soft lattice theta functions' (arXiv:1809.00473); no direct kagome-honeycomb comparison in the snippets. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h139.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

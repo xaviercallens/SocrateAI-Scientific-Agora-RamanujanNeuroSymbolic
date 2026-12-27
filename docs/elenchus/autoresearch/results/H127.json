@@ -1,0 +1,88 @@
+{
+ "id": "H127",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "Both parts hold. (i) The representation numbers of x^2 + 5y^2 for n <= 20000. (ii) A(6/5) <= 2.8387 < pi < 3.3187 <= A(11/10), with 19626 primes below 10^6: the argument criterion gives no zero of the Epstein zeta function of the 1 x sqrt5 rectangular lattice for Re s >= 1.2 and cannot give it at 1.1.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact part to 20000, certified sums over primes with a tail, three controls false",
+  "N": "the lab's argument criterion (F18) applied to a classical function",
+  "V": "zeros of such functions off the critical line are classical (Davenport-Heilbronn); the bracket itself was not searched",
+  "F": "needs class-number-two theory"
+ },
+ "statement": "(i) For 1 <= n <= 20000: #{(x, y) in Z^2: x^2 + 5 y^2 = n} = sum_{d | n} chi_-20(d) + sum_{d | n} chi_5(d) chi_-4(n/d).\n(ii) A(sigma) = 2 arctan(2^(-sigma)) + 4 sum over primes p = 3, 7 mod 20 of arctan(p^(-sigma)) satisfies A(6/5) < pi < A(11/10).\nConsequently sum' (x^2 + 5 y^2)^(-s) has no zero with Re s >= 1.2.",
+ "frozen_statement_sha256": "593f034c0dbaa781930e72c9d3bdf71e502b5f0a507c169e5210dd50c813da14",
+ "frozen_file_sha256": "3c32d13d99ff2944008ed5d6fde6999438044fb508afb3c3ed3dbd85554dec8f",
+ "what_is_and_is_not_shown": "Shown: (i) on the range; (ii) two inequalities. The implication is the argument written in the script, not machine-checked.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 20002,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H127",
+  "ok": true,
+  "range": "n <= 20000 (i); sigma = 6/5 and 11/10, primes below 10^6 (ii)",
+  "seconds": 40.4
+ },
+ "run_detail": {
+  "(i) for n <= 20000": true,
+  "A(11/10), primes below 10^6 only (display)": [
+   3.3187130491668624,
+   3.318713049166863
+  ],
+  "A(6/5) with tail (display)": [
+   2.712553089213719,
+   2.8387450628816904
+  ],
+  "K2 value (display)": [
+   3.388653155555581,
+   3.641037102891524
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 (i) with chi_5(d) chi_-4(d)": false,
+   "K2 A(1.2) < pi with the primes 3, 7, 13, 17 mod 20": false,
+   "K3 pi < A(1.2)": false
+  },
+  "float estimates written before the statement was fixed": "A(1.2) about 2.71 + tail below 0.13; A(1.1) about 3.32",
+  "pi (display)": [
+   3.141592653589793,
+   3.141592653589793
+  ],
+  "primes used (classes 3, 7 mod 20)": 19626,
+  "r(1..12)": [
+   2,
+   0,
+   0,
+   2,
+   2,
+   4,
+   0,
+   0,
+   6,
+   0,
+   0,
+   0
+  ]
+ },
+ "statements_tried": 1,
+ "novelty_search": "Calibration of the method on a classical function. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h127.py",
+  "experiments/round10_lib.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

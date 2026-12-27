@@ -1,0 +1,80 @@
+{
+ "id": "H130",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "Certified on the second launch: D(13.412) in [0.99908, 0.99911] < 1 < D(13.411) in [1.00004, 1.00007]. This confirms, by other arithmetic, the lab's dominance bound 13.412 for the Leech lattice (whose review was pending there) and shows that the first-layer method cannot give 13.411. The upper bound uses Deligne's bound for tau in the tail (a cited theorem).",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "certified intervals with a tail, three controls false; a first launch with useless enclosures was discarded",
+  "N": "standard estimate",
+  "V": "the lab's own value",
+  "F": "interval tactics and Deligne's bound"
+ },
+ "statement": "With N(2m) = (65520/691)(sigma_11(m) - tau(m)) and D(sigma) = sum over m >= 3 of N(2m) (m/2)^(-sigma) / 196560: D(13.412) < 1 < D(13.411).",
+ "frozen_statement_sha256": "fcc66a8b12954a243057500097fc2a9ba179d28425f7c2c797e78bc5e42f2185",
+ "frozen_file_sha256": "665d56bd4777a6cb5d79dd500f7b3c417f852a8b9808da2b10dc27a1433fd414",
+ "what_is_and_is_not_shown": "Shown: two inequalities, given Deligne's bound beyond m = 4000.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "One, in the script: the first launch summed N(2m) (m/2)^(-s) directly in the fixed-point intervals of round6_lib (128 fractional bits), which cannot hold m^(-13.4) for m beyond a few hundred; it printed enclosures of width 2*10^5 and ok = false. The terms are now written (N(2m)/m^11) 2^s m^(11-s). The statement was not changed. The first output is kept in the scratch folder of the run and summarised in the log.",
+ "protocol_deviations": "The plan wrote m^6 for the bound of |tau(m)|; the correct 2 m^6 is used (absorbed in the constant 1.001).",
+ "run": {
+  "cases": 4,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H130",
+  "ok": true,
+  "range": "sigma = 13.40, 13.411, 13.412, 13.42; m <= 4000 plus tail",
+  "seconds": 1.3
+ },
+ "run_detail": {
+  "D(13.40), D(13.411), D(13.412), D(13.42) (display)": [
+   [
+    1.0106342297523252,
+    1.0106680070338614
+   ],
+   [
+    1.0000358361363038,
+    1.0000666619383882
+   ],
+   [
+    0.9990808201872535,
+    0.9991113909076359
+   ],
+   [
+    0.9914908245930254,
+    0.9915194297137587
+   ]
+  ],
+  "K3 value (display)": [
+   1.0109001246139562,
+   1.0109306953343387
+  ],
+  "N(2) = 0, N(4) = 196560, N(6) = 16773120": true,
+  "controls (True = perturbed statement still holds)": {
+   "K1 D(13.40) < 1": false,
+   "K2 1 < D(13.42)": false,
+   "K3 D(13.412) < 1 with tau replaced by -24 tau": false
+  },
+  "float estimate written before the statement was fixed": "D(13.411) about 1.00004, D(13.412) about 0.99908 (4000 terms, no tail)",
+  "lab value": "Re rho < 13.412 (Arb; review pending there)"
+ },
+ "statements_tried": 1,
+ "novelty_search": "Cross-check of the lab's value. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h130.py",
+  "experiments/round10_lib.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

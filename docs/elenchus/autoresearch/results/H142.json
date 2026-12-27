@@ -1,0 +1,63 @@
+{
+ "id": "H142",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "discard",
+ "status_note": "True on the grid p = j/40: the index-5 depletion of Z^2 has the lower energy up to j = 36 and the Lieb lattice after it; one change of sign. Discarded as a repetition of H141 in the square lattice.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "39 points, three controls false",
+  "N": "as H141",
+  "V": "not searched separately",
+  "F": "finite"
+ },
+ "statement": "Let E_4(q) = (2 T(q) + T(q^4))/3 (Z^2 minus a class of 2Z^2: the Lieb lattice) and E_5(q) = (3 T(q) + T(q^5))/4 (Z^2 minus a class of the sublattice x + 2y = 0 mod 5),\nT = theta^2. With Delta(p) = E_5(p^16) - E_4(p^15) (equal density): Delta(4/5) < 0 < Delta(19/20), and on the grid j/40 the sign changes exactly once.",
+ "frozen_statement_sha256": "0d0b91daed7f8aaa6ea053ba92fcd6967cba67179d026fc10d70e3e6cbbd8d41",
+ "frozen_file_sha256": "f53487acc1ec45edca911cc926b8ee04bb863b1b1105cd35d74be754f78ec7b6",
+ "what_is_and_is_not_shown": "Shown: the signs at 39 points.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 39,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H142",
+  "ok": true,
+  "range": "p = j/40, j = 1..39",
+  "seconds": 2.3
+ },
+ "run_detail": {
+  "Delta(4/5), Delta(19/20) (display)": [
+   -0.010311238539880224,
+   0.018097292592852206
+  ],
+  "controls (True = perturbed statement still holds)": {
+   "K1 no change of sign": false,
+   "K2 the statement with the exponents 15 and 16 exchanged": false,
+   "K3 Delta(1/2) > 0": false
+  },
+  "hand estimates written before the run": "E at 4/5: 1.0868 against 1.0971; at 19/20: 3.137 against 3.120",
+  "last negative j": 36,
+  "signs on the grid j = 1..39": "------------------------------------+++",
+  "signs with the exponents exchanged": "+++++++++++++++++++++++++++++++++++++++",
+  "the sublattice x + 2y = 0 mod 5 has the series T(q^5)": true
+ },
+ "statements_tried": 1,
+ "novelty_search": "As H141. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'honeycomb kagome lattice Gaussian energy comparison fixed density theta function energy crossover non-lattice configurations' -> L. Betermin, 'Effect of periodic arrays of defects on lattice energy minimizers' (2021; kagome as A2 minus a sublattice, conditions for the conservation of minimality at fixed density; NOT read), 'Minimal soft lattice theta functions' (arXiv:1809.00473); no direct kagome-honeycomb comparison in the snippets. Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h142.py",
+  "experiments/round10_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

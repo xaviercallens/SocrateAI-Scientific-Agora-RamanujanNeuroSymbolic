@@ -1,0 +1,129 @@
+{
+ "id": "H116",
+ "round": 10,
+ "date": "2026-12-27",
+ "status": "known",
+ "status_note": "The six inequalities are certified: S_nacl(2.290) in [0.9992, 0.9992], S_nacl(2.289) in [1.0008, 1.0009]; S_col(2.531) in [0.9996, 0.9996], S_col(2.530) in [1.0011, 1.0011]; S_tri3(1.955) in [0.9832, 0.9878], S_tri3(1.945) in [1.0097, 1.0150]. For NaCl and col this is an independent confirmation of the lab's 2.29 and 2.531 by other arithmetic and another tail bound. For tri3 the first-layer dominance holds from 1.955, below the lab's 1.9635 (the lab's tail bound uses |c| <= 1; ours uses the exact coefficients of H111 with a two-sided bound).",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "certified intervals, two-sided tails, a consistency check of the tail bound between two cut-offs, four controls false",
+  "N": "first-layer dominance is the standard estimate",
+  "V": "the lab's own quantities (cross-check); no literature search",
+  "F": "the enclosures would need interval tactics in Lean"
+ },
+ "statement": "Let S_X(sigma) = sum over n > 1 of |a_X(n)| n^(-sigma), divided by |a_X(1)|. Then S_nacl(2.290) < 1 < S_nacl(2.289),\nS_col(2.531) < 1 < S_col(2.530) and S_tri3(1.955) < 1 < S_tri3(1.945).",
+ "frozen_statement_sha256": "43b789c4265104ef041f117e79447e54aaf7450410f33b285021c9a94188ad4f",
+ "frozen_file_sha256": "d4c686e7bc208776234a2500bdbfcc5c09eb8e303bb0c216c9358c89697194df",
+ "what_is_and_is_not_shown": "Shown: six inequalities. They use the coefficient formulas of H110 and H111 beyond n = 400 (elementary theorems, not machine-checked) and the lattice-point bound (T2). Not shown: anything about zeros to the left of these abscissas.",
+ "evidence": "see run_detail",
+ "controls": "4 of 4 perturbed statements are false, as required. ",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None.",
+ "run": {
+  "cases": 10,
+  "controls_failed": 4,
+  "controls_total": 4,
+  "id": "H116",
+  "ok": true,
+  "range": "three charge orders, sigma at 10 abscissas, n <= 20164 plus certified tails",
+  "seconds": 9.6
+ },
+ "run_detail": {
+  "consistency of the tail bounds between N' = 71^2 and N = 142^2": {
+   "col at 253/100": true,
+   "nacl at 229/100": true,
+   "tri3 at 39/20": true
+  },
+  "control enclosures (display)": {
+   "col 2.52": [
+    1.0154550402366498,
+    1.0154602087567284
+   ],
+   "nacl 2.28": [
+    1.0157691064475838,
+    1.015789082115712
+   ],
+   "nacl 2.30": [
+    0.9830550066689029,
+    0.9830712797357045
+   ],
+   "tri3 1.93": [
+    1.0518997443457199,
+    1.0581503716817466
+   ]
+  },
+  "controls (True = perturbed statement still holds)": {
+   "K1 S_nacl(2.28) < 1": false,
+   "K2 S_col(2.52) < 1": false,
+   "K3 S_tri3(1.93) < 1": false,
+   "K4 1 < S_nacl(2.30)": false
+  },
+  "enclosures (display)": {
+   "S_col(2.530)": [
+    1.0010503246313014,
+    1.0010549932952255
+   ],
+   "S_col(2.531)": [
+    0.999625968820418,
+    0.9996305902453497
+   ],
+   "S_nacl(2.289)": [
+    1.0008376139511215,
+    1.0008558289073177
+   ],
+   "S_nacl(2.290)": [
+    0.999200055209803,
+    0.9992180844096287
+   ],
+   "S_tri3(1.945)": [
+    1.009720290645028,
+    1.014951422191063
+   ],
+   "S_tri3(1.955)": [
+    0.9831575984797173,
+    0.9878059697617593
+   ]
+  },
+  "float estimates written before the statement was fixed": "thresholds about 2.28952, 2.53075, 1.9503",
+  "lab values (F32)": "2.29, 2.531, 1.9635",
+  "tails beyond n = 142^2, not normalised (display)": {
+   "col": [
+    0.00010774033485620995,
+    0.00011707766270439982
+   ],
+   "nacl": [
+    0.003108185389597413,
+    0.003216360588551382
+   ],
+   "tri3": [
+    0.03466729822751788,
+    0.0494598993899164
+   ]
+  },
+  "the six inequalities": {
+   "1 < S_col(2.530)": true,
+   "1 < S_nacl(2.289)": true,
+   "1 < S_tri3(1.945)": true,
+   "S_col(2.531) < 1": true,
+   "S_nacl(2.290) < 1": true,
+   "S_tri3(1.955) < 1": true
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Cross-check of the lab's F32; the tri3 bracket is sharper than the lab's value. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): earlier rounds (REGISTER.md, H57 to H109) and the frustrated-optimality lab (README, RESULTS_LOG, F31/F32 pre-registration and results, read-only): see the Source section. Absence of a hit is not novelty.",
+ "lean_plan": "None planned.",
+ "scripts": [
+  "experiments/h116.py",
+  "experiments/round10_lib.py",
+  "experiments/round6_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "frustrated-optimality lab"
+}

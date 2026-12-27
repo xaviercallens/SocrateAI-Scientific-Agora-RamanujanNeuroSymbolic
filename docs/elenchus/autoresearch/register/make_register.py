@@ -35,8 +35,9 @@ for theme, ids in {
     "A": [1, 6, 7, 10, 14, 31, 34, 35, 36, 39, 40, 41, 47],
     "B": [2, 3, 4, 5, 22, 23, 24, 25, 26, 27, 28, 29, 30, 61, 63, 75, 99],
     "C": [8, 9, 11, 12, 13, 15, 42, 43, 44, 45, 46, 68, 86, 87, 88, 89, 90, 91, 92, 94],
-    "D": [16, 17, 21, 38, 48, 53, 54, 56, 62, 65, 66, 67, 72, 79, 82, 97, 98, 100],
-    "E": [57, 58, 59, 60, 69, 70, 71, 73, 74, 77, 78, 80, 81, 83, 84, 85, 95, 96, 101, 102, 103, 104, 105, 106],
+    "D": [16, 17, 21, 38, 48, 53, 54, 56, 62, 65, 66, 67, 72, 79, 82, 97, 98, 100, 128, 129],
+    "E": [57, 58, 59, 60, 69, 70, 71, 73, 74, 77, 78, 80, 81, 83, 84, 85, 95, 96, 101, 102, 103, 104, 105, 106,
+          110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143],
     "F": [18, 19, 20, 32, 33, 37, 49, 50, 51, 52, 55, 64, 76, 93, 107, 108, 109],
 }.items():
     for i in ids:
@@ -93,6 +94,19 @@ LEVEL_OF: dict[str, tuple[str, str]] = {
     "H105": ('F', 'two exact inequalities; the sign change of 9R against dhcp lies between x = 0.900 and 0.901'),
     "H107": ('F', 'n <= 10^7; squares of sums of two squares: six suffice, and only 15, 39, 60, 63, 78, 159, 240 need six'),
     "H109": ('F', 'n <= 10^7; squares of the norms of Q(sqrt -7): eight suffice and only 47 needs eight'),
+    # round 10
+    "H115": ('F', 'n <= 400, three sites of the ideal perovskite: the site sums are 6 col - 2 NaCl, 12 col + 4 NaCl, 2 col + 2 NaCl; elementary, by parity classes'),
+    "H119": ('F', 'm <= 2000 (and E8 enumerated to norm 20): the root-character sum of E8 is 16 (1 - 2X)(1 - 16X) zeta(s) zeta(s-3)'),
+    "H123": ('F', "eleven solvable sums, n <= 4096: the lab's two-layer rule is exact for eight and wrong for three (kagome q = 0, the sqrt5 order of Z^2, D4), with the reason"),
+    "H125": ('C', 'two certified inequalities; no zero of the single-stripe sum of Z^4 for Re s >= 2.3, by a written majorant argument (not machine-checked)'),
+    "H126": ('C', 'two certified inequalities; no zero of the Epstein zeta function of Z^6 for Re s >= 3.35, by a written majorant argument (not machine-checked)'),
+    "H131": ('F', 'six words, e <= 60: honeycomb layers obey the same word problem as close-packed layers, with coupling b(q) = eta(q)^3/eta(q^3); ABC < AB < AA at 19 scales'),
+    "H132": ('F', 'words of length <= 10 over three letters without the adjacency constraint, 19 scales: ABC is still the only minimiser'),
+    "H133": ('F', '99 scales: the five polytypes 3C, 6H, 15R, 4H, 2H are ordered by hexagonality for the Gaussian interlayer energy'),
+    "H135": ('F', 'words of length <= 10 over four equivalent registries, 19 scales: the 4-cycle ABCD is the only minimiser; the Jensen proof of the three-registry case does not apply'),
+    "H137": ('F', 'square layers with the four registries of the half lattice, words of length <= 8: the minimiser is the body-centred alternation at (1/2, 1/2) and a 4-cycle at (1/100, 1/2)'),
+    "H138": ('F', '32 sublattices of Z^2 of index <= 6, 19 scales: removing one class always costs Gaussian energy at equal density (equality only for D2); the closest paper (Betermin 2021) was not read'),
+    "H141": ('F', '39 scales: at equal density the kagome lattice has lower Gaussian energy than the honeycomb lattice for p <= 30/40 and higher for p >= 31/40'),
 }
 LEAN_FILES: dict[str, list[str]] = {
     "H04": [LEAN + "H04.lean"], "H06": [LEAN + "H06.lean"], "H07": [LEAN + "H07.lean"], "H14": [LEAN + "H14.lean"],
@@ -146,6 +160,9 @@ CORRECTIONS: dict[str, tuple[str, str, str]] = {
     # round 9
     "H98": ('The growth rate of the prediction is right (cusp of denominator 3, as H97 confirms); its constant is too large by about 10^6. The exact values are in the result file.', 'results/H98.json', 'no corrected statement; the constant of the leading term was not re-derived'),
     "H108": ('Five elements suffice for n <= 10^7, and the numbers that need five and are divisible by 4 are 59 * 4^a, 286 * 4^a and 466 * 4^a (a >= 1), not 71 * 4^a.', 'results/H108.json', 'observation from the same exact table; not re-tested under a new id'),
+    # round 10
+    "H134": ('Among the balanced words of length 12 with adjacent letters different, the word ABABACACBCBC maximises the stacking energy at the three scales x = 1/20, 1/2, 19/20.', 'results/H134.json', 'exact rationals at three points; not re-tested under a new id, other periods not tried'),
+    "H143": ('Fourteen of the 24 series are infinite products with exponents of period at most 24: the twelve predicted ones, the kagome q = 0 order (theta_4(q) theta_4(q^3)) and the CuO2 plane seen from a copper.', 'results/H143.json, experiments/h143_after_run.py', 'candidates rebuilt on 160 coefficients; the two unpredicted products checked modulo q^2001; not re-tested under a new id'),
 }
 CANDIDATES: list[tuple[str, str, str, str]] = [
     ("I08", "the factor 1/(3 eta^2) of the first reading", "the corrected matrix statements",

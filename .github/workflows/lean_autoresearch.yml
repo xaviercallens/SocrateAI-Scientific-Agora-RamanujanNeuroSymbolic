@@ -9,15 +9,17 @@ name: lean-autoresearch
 # - the open items O2, O5, O6 and O10 of the principles (27 December 2026): SymmetricInvolution.lean,
 #   CatalanInvolution.lean, OddDetermination.lean, OddDeterminationChecks.lean, OddDescent.lean,
 #   A2Design.lean; then O3: GenocchiCoefficient.lean; O6b: SphericalDesign.lean, A2SphericalDesign.lean;
-#   and their index PrinciplesOpenItems.lean.
+#   and their index PrinciplesOpenItems.lean;
+# - the elementary steps of the two hand proofs of round 9: Round9Kernels.lean (it imports Mathlib only;
+#   the two propositions themselves are not in Lean).
 # DualScale.lean does not import them, so `lake build DualScale` does not compile them, and no other
 # workflow does: dualscale_ci.yml builds the library on manual dispatch only, and lean_niemeier.yml
 # builds another package (the one that holds H62 and H71). The other Lean files of the folder
 # Autoresearch are compiled by no workflow.
 #
 # After the build: the axioms of their theorems and lemmas against the committed ledgers
-# ROUND5_AXIOMS.txt, ROUND8_AXIOMS.txt, OPEN_ITEMS_AXIOMS.txt, JOURNAL_V1_AXIOMS.txt and
-# SPHERICAL_DESIGN_AXIOMS.txt, then a kernel replay of the twenty
+# ROUND5_AXIOMS.txt, ROUND8_AXIOMS.txt, OPEN_ITEMS_AXIOMS.txt, JOURNAL_V1_AXIOMS.txt,
+# SPHERICAL_DESIGN_AXIOMS.txt and ROUND9_KERNELS_AXIOMS.txt, then a kernel replay of the twenty-one
 # modules with leanchecker.
 # The replay does not replay Mathlib (no --fresh).
 
@@ -54,6 +56,9 @@ on:
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/JOURNAL_V1_AXIOMS.txt'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesignAudit.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/SPHERICAL_DESIGN_AXIOMS.txt'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round9Kernels.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round9KernelsAudit.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ROUND9_KERNELS_AXIOMS.txt'
       - 'dualscale/lean/lean-toolchain'
       - 'dualscale/lean/lake-manifest.json'
       - 'dualscale/lean/lakefile.lean'
@@ -62,6 +67,7 @@ on:
       - 'dualscale/ci/open_items_audit.py'
       - 'dualscale/ci/journal_v1_audit.py'
       - 'dualscale/ci/spherical_design_audit.py'
+      - 'dualscale/ci/round9_kernels_audit.py'
       - 'dualscale/lean-niemeier/check_axioms.py'
       - '.github/workflows/lean_autoresearch.yml'
   push:
@@ -97,6 +103,9 @@ on:
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/JOURNAL_V1_AXIOMS.txt'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesignAudit.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/SPHERICAL_DESIGN_AXIOMS.txt'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round9Kernels.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round9KernelsAudit.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/ROUND9_KERNELS_AXIOMS.txt'
       - 'dualscale/lean/lean-toolchain'
       - 'dualscale/lean/lake-manifest.json'
       - 'dualscale/lean/lakefile.lean'
@@ -105,6 +114,7 @@ on:
       - 'dualscale/ci/open_items_audit.py'
       - 'dualscale/ci/journal_v1_audit.py'
       - 'dualscale/ci/spherical_design_audit.py'
+      - 'dualscale/ci/round9_kernels_audit.py'
       - 'dualscale/lean-niemeier/check_axioms.py'
       - '.github/workflows/lean_autoresearch.yml'
   workflow_dispatch:
@@ -127,6 +137,7 @@ jobs:
         H61Full H61Coefficients ThreeTierChecks ThreeTierChecks2 IntuitionChecks H88Checks Principles
         SymmetricInvolution CatalanInvolution OddDetermination OddDeterminationChecks OddDescent A2Design
         GenocchiCoefficient SphericalDesign A2SphericalDesign PrinciplesOpenItems
+        Round9Kernels
     defaults:
       run:
         shell: bash
@@ -144,6 +155,7 @@ jobs:
           python3 dualscale/ci/open_items_audit.py --check
           python3 dualscale/ci/journal_v1_audit.py --check
           python3 dualscale/ci/spherical_design_audit.py --check
+          python3 dualscale/ci/round9_kernels_audit.py --check
 
       - name: Free disk space (Mathlib's build is about 7 GB)
         working-directory: /
@@ -169,9 +181,9 @@ jobs:
       # OddDeterminationChecks imports OddDetermination, OddDescent imports Principles,
       # GenocchiCoefficient imports OddDeterminationChecks, A2SphericalDesign imports A2Design and
       # SphericalDesign, PrinciplesOpenItems imports OddDeterminationChecks, OddDescent, A2Design,
-      # CatalanInvolution, GenocchiCoefficient and A2SphericalDesign); Lake builds
-      # each module once.
-      - name: Build the twenty modules
+      # CatalanInvolution, GenocchiCoefficient and A2SphericalDesign; Round9Kernels imports none of them);
+      # Lake builds each module once.
+      - name: Build the twenty-one modules
         run: |
           for f in $MODULES; do
             lake build "DualScale.Elenchus.Autoresearch.$f" || exit 1
@@ -186,7 +198,7 @@ jobs:
 
       # check_axioms.py is the script of the other package: it takes any output of `#print axioms`
       # and any ledger, and refuses every line that is not part of an entry.
-      - name: Axioms of the theorems, against the five ledgers
+      - name: Axioms of the theorems, against the six ledgers
         run: |
           lake lean DualScale/Elenchus/Autoresearch/Round5Audit.lean > "$RUNNER_TEMP/audit5.out"
           python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit5.out" DualScale/Elenchus/Autoresearch/ROUND5_AXIOMS.txt
@@ -198,8 +210,10 @@ jobs:
           python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit_journal.out" DualScale/Elenchus/Autoresearch/JOURNAL_V1_AXIOMS.txt
           lake lean DualScale/Elenchus/Autoresearch/SphericalDesignAudit.lean > "$RUNNER_TEMP/audit_sphere.out"
           python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit_sphere.out" DualScale/Elenchus/Autoresearch/SPHERICAL_DESIGN_AXIOMS.txt
+          lake lean DualScale/Elenchus/Autoresearch/Round9KernelsAudit.lean > "$RUNNER_TEMP/audit_round9.out"
+          python3 ../lean-niemeier/check_axioms.py "$RUNNER_TEMP/audit_round9.out" DualScale/Elenchus/Autoresearch/ROUND9_KERNELS_AXIOMS.txt
 
-      - name: Kernel replay of the twenty modules (leanchecker, imports not replayed)
+      - name: Kernel replay of the twenty-one modules (leanchecker, imports not replayed)
         run: |
           for f in $MODULES; do
             lake env leanchecker -v "DualScale.Elenchus.Autoresearch.$f"

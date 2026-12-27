@@ -2,18 +2,19 @@
 """RAMA without dice: exact search for infinite-product forms of coefficient sequences.
 
 `scripts/rama_engine.py` draws an expression and its three scores with `random`. This module replaces the draw
-by a search in which nothing is random. It borrows two ideas from the owner's bio-inspired work, as described in
-a text pasted by the owner on 27 December 2026 (the Lean and Rust sources of those projects were not read):
+by a search in which nothing is random. It
+borrows from two bio-inspired projects of the owner, whose sources were read on 27 December 2026 (the table of
+docs/elenchus/rama/README.md says which function of the source each piece comes from):
 
-* from Kernel-Gated Evolution (KGE): the "analytic repair". When the output depends on one constant as
-  out = A + B * v, the right constant is v + (want - out) / B and no mutation is needed. For a product
+* from Kernel-Gated Evolution (KGE): the "analytic repair" (`required_value`). When the output depends on one
+  constant as out = A + B * v, the right constant is v + (want - out) / B. For a product
   prod_{n >= 1} (1 - q^n)^(-a_n) the coefficient of q^n is A + a_n with A a function of a_1 .. a_(n-1) only
-  (B = 1), so every exponent is repaired exactly, one after the other: this is the inverse Euler transform. The
-  "apoptotic checkpoint" is the exact test that kills a candidate before anything expensive: an exponent that
-  is not an integer, or too large.
-* from ART-Exo (kinetic proofreading): three independent stages, each cheap, each of which must be passed.
-  Stage 1 reads only the first coefficients. Stage 2 asks for a period in the exponents. Stage 3 rebuilds the
-  series from one period and compares it with coefficients that no earlier stage has read.
+  (B = 1), so every exponent is solved exactly, one after the other: this is the inverse Euler transform. As in
+  `tune_constants`, a locus (a residue class of n modulo the period) is set only when every point asks for the
+  same value. As in `checkpoint`, the test is one-sided: a disagreement refutes, an agreement grants nothing.
+  The batch gate with a canary follows the gate of KGE, with exact arithmetic in the place of the Lean kernel.
+* from the proofreading model (ART-Exo, `ProofreadingStageRemoval.lean`): stages in sequence, each with an
+  escape factor in [0, 1], and the test by removal of stages (`proofread`, `proofreading_report`).
 
 What a candidate is: a small "genome" (shift, sign twist q -> -q, dilation q -> q^m, normalisation, period)
 and the exponents of one period. The genomes are enumerated, not sampled: after the repair there is nothing
@@ -133,11 +134,113 @@ def smallest_period(a: list[Fraction], limit: int) -> int | None:
     return None
 
 
+ALL_STAGES = frozenset({1, 2, 3})
+KILL1 = "stage 1: an early exponent is not an integer or is too large"
+KILL2 = "stage 2: no period on the fitted range"
+KILL3 = "stage 3: held-out mismatch"
+KILL0 = "no period proposed"
+
+
+def _bad(v: Fraction) -> bool:
+    return v.denominator != 1 or abs(v) > MAX_EXPONENT
+
+
+def proofread(c: list[Fraction], fit: int, stages: frozenset[int] = ALL_STAGES,
+              max_period: int = MAX_PERIOD) -> tuple[list[int] | None, str | None, int]:
+    """The pipeline on one reduced series (c_0 = 1), as in kinetic proofreading: the stages come in the order of
+    their cost and a candidate that fails one is dropped at once. Returns (period, reason of the kill, cost),
+    the cost being the number of coefficient multiplications and additions spent.
+
+    stage 1  the first STAGE1 exponents are integers of absolute value at most MAX_EXPONENT. (For a series
+             with integer coefficients and c_0 = 1 every exponent is an integer, so on such a series only the
+             size can kill; integrality bites after a division by a leading coefficient other than +-1.)
+    stage 2  the period is confirmed on the whole fitted range. Without this stage the period is the one seen
+             on the first two periods and two more exponents, and is not confirmed.
+    stage 3  the series is rebuilt from one period by product_series and compared with the held-out
+             coefficients c_fit .. c_(len-1), which stages 1 and 2 never read.
+
+    `stages` is there for the stage-removal test (proofreading_report): the search always uses all three."""
+    cost = 0
+    if c[0] != 1 or fit < 4:
+        return None, "checkpoint: no leading term", cost
+    if 1 in stages:
+        first = euler_inverse(c[:min(STAGE1 + 1, fit)])
+        cost += (STAGE1 * (STAGE1 + 1)) // 2
+        if any(_bad(v) for v in first):
+            return None, KILL1, cost
+    a = euler_inverse(c[:fit])
+    cost += (fit * (fit - 1)) // 2
+    if 2 in stages:
+        n = smallest_period(a, max_period)
+        if n is None or any(_bad(v) for v in a):
+            return None, KILL2, cost
+    else:
+        n = next((k for k in range(1, max_period + 1) if len(a) >= 2 * k + 2
+                  and all(a[i] == a[i - k] for i in range(k, 2 * k + 2))), None)
+        if n is None or any(_bad(v) for v in a[:n]):
+            return None, KILL0, cost
+    period = [int(v) for v in a[:n]]
+    if 3 in stages:
+        rebuilt = product_series(period, len(c))
+        cost += sum(abs(period[(k - 1) % n]) * (len(c) - k) for k in range(1, len(c)))
+        if 2 in stages and any(rebuilt[i] != c[i] for i in range(fit)):
+            raise AssertionError("the two expansions disagree on the fitted range: a bug, not a result")
+        if any(rebuilt[i] != c[i] for i in range(fit, len(c))):
+            return None, KILL3, cost
+    return period, None, cost
+
+
+def locus_report(c: list[Fraction], fit: int, max_period: int = MAX_PERIOD) -> dict | None:
+    """Dosage read per locus, for a series that has no period. A locus is a residue class r modulo N: its
+    exponent is one constant, and the repair asks for the same value at every n = r (mod N) of the fitted range.
+    A class whose required values agree is consistent; the report gives the N with the largest share of
+    consistent classes (each class seen at least twice). It is a description of a failure, not a candidate."""
+    a = euler_inverse(c[:fit])
+    if a is None or any(_bad(v) for v in a):
+        return None
+    best: dict | None = None
+    for n in range(4, max_period + 1):
+        if len(a) < 2 * n:
+            break
+        bad = [r for r in range(1, n + 1) if len({a[i] for i in range(r - 1, len(a), n)}) > 1]
+        share = Fraction(n - len(bad), n)
+        if best is None or share > Fraction(best["consistent"], best["period"]):
+            best = {"period": n, "consistent": n - len(bad), "inconsistent_classes": bad,
+                    "exponents": [int(v) for v in a]}
+    return best if best and Fraction(best["consistent"], best["period"]) >= Fraction(3, 4) else None
+
+
+def rebuild(cand: "Candidate", terms: int) -> list[Fraction]:
+    """The series that a stored candidate describes, from its fields only (shift, scale, twist, dilation,
+    period): what the batch gate compares with the sequence."""
+    inner = product_series(cand.period, (terms - cand.shift + cand.dilation - 1) // cand.dilation + 1)
+    out = [Fraction(0)] * terms
+    for i, v in enumerate(inner):
+        k = cand.shift + i * cand.dilation
+        if k < terms:
+            out[k] = Fraction(cand.scale) * v * (-1 if cand.twist and i % 2 else 1)
+    return out
+
+
+def batch_gate(items: list[tuple[list[int], "Candidate"]]) -> dict:
+    """One pass over all the candidates of a run, with a canary. Each stored candidate is rebuilt from its
+    fields and compared with every coefficient of its sequence. The canary is the first candidate with one
+    exponent changed by 1: it must be refused, otherwise the gate checks nothing and the batch is void.
+    Agreement is still not a proof: the gate is exact arithmetic on a finite range, not a kernel."""
+    wrong = [i for i, (seq, cand) in enumerate(items) if rebuild(cand, len(seq)) != [Fraction(v) for v in seq]]
+    canary_refused = None
+    if items:
+        seq, cand = items[0]
+        fake = Candidate(**{**asdict(cand), "period": [cand.period[0] + 1] + cand.period[1:]})
+        canary_refused = rebuild(fake, len(seq)) != [Fraction(v) for v in seq]
+    return {"candidates": len(items), "confirmed": len(items) - len(wrong), "wrong": wrong,
+            "canary_refused": canary_refused, "valid": canary_refused is not False and not wrong}
+
+
 def search(coeffs: list[int], max_period: int = MAX_PERIOD) -> tuple[Candidate | None, dict]:
     """The three stages on every genome, in a fixed order; the first candidate that passes all three is returned
     (genomes are ordered from the simplest). The second value says how many genomes each stage killed."""
-    killed = {"genomes": 0, "checkpoint: no leading term": 0, "stage 1: exponent not an integer or too large": 0,
-              "stage 2: no period": 0, "stage 3: too few held-out coefficients": 0, "stage 3: held-out mismatch": 0}
+    killed = {"genomes": 0, "checkpoint: no leading term": 0, KILL1: 0, KILL2: 0, KILL3: 0}
     nz = [i for i, v in enumerate(coeffs) if v != 0]
     if not nz:
         return None, killed
@@ -158,32 +261,11 @@ def search(coeffs: list[int], max_period: int = MAX_PERIOD) -> tuple[Candidate |
                 killed["checkpoint: no leading term"] += 1
                 continue
             fit = len(c) - max(MIN_HELD_OUT, len(c) // 3)       # coefficients 0 .. fit-1 are read by stages 1, 2
-            a = euler_inverse(c[:fit])
-            if a is None:
-                killed["checkpoint: no leading term"] += 1
+            period, why, _ = proofread(c, fit, ALL_STAGES, max_period)
+            if period is None:
+                killed[why] += 1
                 continue
-            # stage 1: the first exponents only
-            if any(v.denominator != 1 or abs(v) > MAX_EXPONENT for v in a[:STAGE1]):
-                killed["stage 1: exponent not an integer or too large"] += 1
-                continue
-            # stage 2: a period, and integrality on the whole fitted range
-            n = smallest_period(a, max_period)
-            if n is None or any(v.denominator != 1 or abs(v) > MAX_EXPONENT for v in a):
-                killed["stage 2: no period"] += 1
-                continue
-            period = [int(v) for v in a[:n]]
-            # stage 3: coefficients that stages 1 and 2 have not read, by an independent expansion
-            held = len(c) - fit
-            if held < MIN_HELD_OUT:
-                killed["stage 3: too few held-out coefficients"] += 1
-                continue
-            rebuilt = product_series(period, len(c))
-            wrong = sum(1 for i in range(fit, len(c)) if rebuilt[i] != c[i])
-            if any(rebuilt[i] != c[i] for i in range(fit)):
-                raise AssertionError("the two expansions disagree on the fitted range: a bug, not a result")
-            if wrong:
-                killed["stage 3: held-out mismatch"] += 1
-                continue
+            n, held, wrong = len(period), len(c) - fit, 0
             eta = all(period[i - 1] == period[gcd(i, n) - 1] for i in range(1, n + 1))
             cand = Candidate(shift=shift, twist=twist, dilation=dilation, scale=str(scale), period=period,
                              eta_type=eta, fitted=fit, held_out=held, held_out_wrong=wrong)
@@ -313,6 +395,82 @@ def negative_controls(terms: int = 40) -> dict[str, list[int]]:
             "partitions with coefficient 5 changed by 1 (fitted range)": early}
 
 
+def decoys(count: int, seed: int, terms: int = 40) -> dict[str, list[list[int]]]:
+    """Sequences that the search must refuse, by class. Seeded: they are test data, not part of the search."""
+    rng = random.Random(seed)
+    fit = terms - max(MIN_HELD_OUT, terms // 3)
+
+    def true_product(lo: int, hi: int) -> tuple[list[int], int]:
+        while True:
+            n = rng.randint(lo, hi)
+            period = [rng.randint(-3, 3) for _ in range(n)]
+            if any(period) and smallest_period([Fraction(period[i % n]) for i in range(fit - 1)], MAX_PERIOD) \
+                    == (n if n <= MAX_PERIOD else None):
+                return product_series(period, terms), n
+
+    out: dict[str, list[list[int]]] = {
+        "A: random integers in [-2, 2], first term 1": [],
+        "B: a product with one coefficient of the fitted range changed, after the first two periods": [],
+        "C: a product with one held-out coefficient changed": [],
+        "D: a product whose period is 13 to 18": [],
+    }
+    for _ in range(count):
+        out["A: random integers in [-2, 2], first term 1"].append([1] + [rng.randint(-2, 2) for _ in range(terms - 1)])
+        seq, n = true_product(1, 6)
+        seq = list(seq)
+        seq[rng.randint(2 * n + 3, fit - 1)] += 1
+        out["B: a product with one coefficient of the fitted range changed, after the first two periods"].append(seq)
+        seq, _ = true_product(1, MAX_PERIOD)
+        seq = list(seq)
+        seq[rng.randint(fit, terms - 1)] += 1
+        out["C: a product with one held-out coefficient changed"].append(seq)
+        out["D: a product whose period is 13 to 18"].append(true_product(13, 18)[0])
+    return out
+
+
+def proofreading_report(count: int, seed: int) -> dict:
+    """The stage-removal test of the proofreading model, on this pipeline. For every class of decoys and every
+    set of stages: how many decoys are accepted (every acceptance is false), and the mean cost. Then the two
+    facts that the model predicts and that are checked here on the counts: removing stages never lowers the
+    number of false acceptances, and the escape factors of the stages in sequence multiply to the escape of the
+    whole pipeline (each factor is a share of the survivors of the stages before it, so each is in [0, 1])."""
+    sets = [frozenset(x) for x in ((1, 2, 3), (2, 3), (1, 3), (1, 2), (3,), (2,), (1,), ())]
+    classes = decoys(count, seed)
+    terms = len(next(iter(classes.values()))[0])
+    fit = terms - max(MIN_HELD_OUT, terms // 3)
+    table: dict = {}
+    monotone = True
+    for name, seqs in classes.items():
+        row: dict = {}
+        for st in sets:
+            accepted = cost = 0
+            for seq in seqs:
+                period, _, c = proofread([Fraction(v) for v in seq], fit, st)
+                accepted += period is not None
+                cost += c
+            row[",".join(str(i) for i in sorted(st)) or "none"] = {"false_accepts": accepted,
+                                                                  "mean_cost": round(cost / len(seqs), 1)}
+        for st in sets:
+            for sub in sets:
+                if sub < st:
+                    monotone &= row[",".join(map(str, sorted(st)))]["false_accepts"] <= \
+                        row[",".join(map(str, sorted(sub))) or "none"]["false_accepts"]
+        # escape factors in sequence: survivors of stage 1, then of 1+2, then of 1+2+3, over the survivors before
+        s0 = len(seqs)
+        s1 = sum(1 for seq in seqs if proofread([Fraction(v) for v in seq], fit, ALL_STAGES)[1] != KILL1)
+        s12 = sum(1 for seq in seqs if proofread([Fraction(v) for v in seq], fit, ALL_STAGES)[1] not in (KILL1, KILL2))
+        s123 = row["1,2,3"]["false_accepts"]
+        row["survivors after stage 1, 1+2, 1+2+3"] = [s1, s12, s123]
+        row["escape factors q1, q2, q3"] = [f"{s1}/{s0}", f"{s12}/{s1}" if s1 else "none left",
+                                             f"{s123}/{s12}" if s12 else "none left"]
+        table[name] = row
+    full = sum(r["1,2,3"]["false_accepts"] for r in table.values())
+    return {"decoys_per_class": count, "seed": seed, "classes": table,
+            "false_accepts_full_pipeline": full,
+            "removing_stages_never_lowers_false_accepts": monotone,
+            "ok": full == 0 and monotone}
+
+
 def selftest(samples: int, seed: int) -> dict:
     report: dict = {"calibrations": {}, "negative_controls": {}, "random_baseline": {"samples": samples, "seed": seed}}
     ok = True
@@ -330,18 +488,28 @@ def selftest(samples: int, seed: int) -> dict:
         report["negative_controls"][name] = {"refused": cand is None,
                                              "killed_by": [k for k, v in killed.items() if v and k != "genomes"]}
         ok &= cand is None
+    report["proofreading"] = proofreading_report(200, seed)
+    ok &= report["proofreading"]["ok"]
+    items = [(seq, search(seq)[0]) for seq, _ in calibrations().values()]
+    report["batch_gate"] = batch_gate([(seq, c) for seq, c in items if c is not None])
+    ok &= report["batch_gate"]["valid"] and report["batch_gate"]["canary_refused"] is True
     found = sum(1 for v in report["calibrations"].values() if v["found"])
     rnd = sum(1 for v in report["calibrations"].values() if v["random_hits"])
     report["summary"] = {"calibrations": len(report["calibrations"]), "found_by_search": found,
                          "found_by_random_baseline": rnd,
                          "negative_controls": len(report["negative_controls"]),
-                         "refused": sum(1 for v in report["negative_controls"].values() if v["refused"]), "ok": ok}
+                         "refused": sum(1 for v in report["negative_controls"].values() if v["refused"]),
+                         "decoys_falsely_accepted": report["proofreading"]["false_accepts_full_pipeline"],
+                         "decoys": 4 * report["proofreading"]["decoys_per_class"],
+                         "stage_removal_monotone": report["proofreading"]["removing_stages_never_lowers_false_accepts"],
+                         "batch_gate_canary_refused": report["batch_gate"]["canary_refused"], "ok": ok}
     return report
 
 
 def ledger_run() -> dict:
     data = json.loads(LEDGER.read_text(encoding="utf-8"))
     rows, counts = [], {"sequences": 0, "skipped: parameters or trivial": 0, "candidate": 0, "no candidate": 0}
+    near, gate_items = [], []
     killed_total: dict[str, int] = {}
     for key in sorted(data):
         entry = data[key]
@@ -354,12 +522,21 @@ def ledger_run() -> dict:
             killed_total[k] = killed_total.get(k, 0) + v
         if cand is None:
             counts["no candidate"] += 1
+            body = [int(v) for v in entry["coeffs"]]
+            nz = [i for i, v in enumerate(body) if v]
+            if nz and body[nz[0]] in (1, -1):
+                c = [Fraction(v * body[nz[0]]) for v in body[nz[0]:]]
+                loci = locus_report(c, len(c) - max(MIN_HELD_OUT, len(c) // 3))
+                if loci:
+                    near.append({"id": key, "page": entry["page"], "kind": entry["kind"], "shift": nz[0], **loci})
             continue
+        gate_items.append(([int(v) for v in entry["coeffs"]], cand))
         counts["candidate"] += 1
         rows.append({"id": key, "page": entry["page"], "kind": entry["kind"], "status": "OPEN",
                      "catalog": (entry["catalog"] or {}).get("name"), **asdict(cand)})
     rows.sort(key=lambda r: (r["energy"], r["id"]))
-    return {"counts": counts, "killed": killed_total, "rows": rows}
+    counts["near miss (3/4 of the residue classes consistent)"] = len(near)
+    return {"counts": counts, "killed": killed_total, "rows": rows, "near": near, "gate": batch_gate(gate_items)}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -380,13 +557,17 @@ def main(argv: list[str] | None = None) -> int:
         code = 0 if rep["summary"]["ok"] else 1
     if args.ledger:
         rep = ledger_run()
-        print(json.dumps({"counts": rep["counts"], "killed": rep["killed"]}))
+        print(json.dumps({"counts": rep["counts"], "killed": rep["killed"], "gate": rep["gate"]}))
+        code = code or (0 if rep["gate"]["valid"] else 1)
         if args.write:
             OUT.mkdir(parents=True, exist_ok=True)
             (OUT / "ledger_candidates.jsonl").write_text(
                 "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rep["rows"]), encoding="utf-8")
+            (OUT / "ledger_near_misses.jsonl").write_text(
+                "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rep["near"]), encoding="utf-8")
             (OUT / "ledger_summary.json").write_text(
-                json.dumps({"counts": rep["counts"], "killed": rep["killed"]}, indent=1) + "\n", encoding="utf-8")
+                json.dumps({"counts": rep["counts"], "killed": rep["killed"], "batch_gate": rep["gate"]}, indent=1)
+                + "\n", encoding="utf-8")
     if not (args.selftest or args.ledger):
         ap.print_help()
     return code

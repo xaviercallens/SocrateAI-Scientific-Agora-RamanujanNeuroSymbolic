@@ -3,14 +3,21 @@
   "sequences": 451,
   "skipped: parameters or trivial": 166,
   "candidate": 94,
-  "no candidate": 191
+  "no candidate": 191,
+  "near miss (3/4 of the residue classes consistent)": 25
  },
  "killed": {
   "genomes": 500,
   "checkpoint: no leading term": 6,
-  "stage 1: exponent not an integer or too large": 112,
-  "stage 2: no period": 282,
-  "stage 3: too few held-out coefficients": 0,
+  "stage 1: an early exponent is not an integer or is too large": 112,
+  "stage 2: no period on the fitted range": 282,
   "stage 3: held-out mismatch": 6
+ },
+ "batch_gate": {
+  "candidates": 94,
+  "confirmed": 94,
+  "wrong": [],
+  "canary_refused": true,
+  "valid": true
  }
 }

@@ -47,38 +47,38 @@
   "Fibonacci numbers": {
    "refused": true,
    "killed_by": [
-    "stage 2: no period"
+    "stage 2: no period on the fitted range"
    ]
   },
   "Catalan numbers": {
    "refused": true,
    "killed_by": [
-    "stage 1: exponent not an integer or too large"
+    "stage 1: an early exponent is not an integer or is too large"
    ]
   },
   "mock theta f(q) of order 3": {
    "refused": true,
    "killed_by": [
-    "stage 1: exponent not an integer or too large"
+    "stage 1: an early exponent is not an integer or is too large"
    ]
   },
   "random integers in [-9, 9] with first term 1 (seed 20261227)": {
    "refused": true,
    "killed_by": [
-    "stage 1: exponent not an integer or too large"
+    "stage 1: an early exponent is not an integer or is too large"
    ]
   },
   "Rogers-Ramanujan G with coefficient 38 changed by 1 (held-out range)": {
    "refused": true,
    "killed_by": [
-    "stage 2: no period",
+    "stage 2: no period on the fitted range",
     "stage 3: held-out mismatch"
    ]
   },
   "partitions with coefficient 5 changed by 1 (fitted range)": {
    "refused": true,
    "killed_by": [
-    "stage 2: no period"
+    "stage 2: no period on the fitted range"
    ]
   }
  },
@@ -86,12 +86,208 @@
   "samples": 500,
   "seed": 1729
  },
+ "proofreading": {
+  "decoys_per_class": 200,
+  "seed": 1729,
+  "classes": {
+   "A: random integers in [-2, 2], first term 1": {
+    "1,2,3": {
+     "false_accepts": 0,
+     "mean_cost": 299.2
+    },
+    "2,3": {
+     "false_accepts": 0,
+     "mean_cost": 351.0
+    },
+    "1,3": {
+     "false_accepts": 0,
+     "mean_cost": 299.2
+    },
+    "1,2": {
+     "false_accepts": 0,
+     "mean_cost": 299.2
+    },
+    "3": {
+     "false_accepts": 0,
+     "mean_cost": 351.0
+    },
+    "2": {
+     "false_accepts": 0,
+     "mean_cost": 351.0
+    },
+    "1": {
+     "false_accepts": 0,
+     "mean_cost": 299.2
+    },
+    "none": {
+     "false_accepts": 0,
+     "mean_cost": 351.0
+    },
+    "survivors after stage 1, 1+2, 1+2+3": [
+     150,
+     0,
+     0
+    ],
+    "escape factors q1, q2, q3": [
+     "150/200",
+     "0/150",
+     "none left"
+    ]
+   },
+   "B: a product with one coefficient of the fitted range changed, after the first two periods": {
+    "1,2,3": {
+     "false_accepts": 0,
+     "mean_cost": 387.0
+    },
+    "2,3": {
+     "false_accepts": 0,
+     "mean_cost": 351.0
+    },
+    "1,3": {
+     "false_accepts": 200,
+     "mean_cost": 1740.0
+    },
+    "1,2": {
+     "false_accepts": 0,
+     "mean_cost": 387.0
+    },
+    "3": {
+     "false_accepts": 200,
+     "mean_cost": 1704.0
+    },
+    "2": {
+     "false_accepts": 0,
+     "mean_cost": 351.0
+    },
+    "1": {
+     "false_accepts": 200,
+     "mean_cost": 387.0
+    },
+    "none": {
+     "false_accepts": 200,
+     "mean_cost": 351.0
+    },
+    "survivors after stage 1, 1+2, 1+2+3": [
+     200,
+     0,
+     0
+    ],
+    "escape factors q1, q2, q3": [
+     "200/200",
+     "0/200",
+     "none left"
+    ]
+   },
+   "C: a product with one held-out coefficient changed": {
+    "1,2,3": {
+     "false_accepts": 0,
+     "mean_cost": 1801.5
+    },
+    "2,3": {
+     "false_accepts": 0,
+     "mean_cost": 1765.5
+    },
+    "1,3": {
+     "false_accepts": 0,
+     "mean_cost": 1803.3
+    },
+    "1,2": {
+     "false_accepts": 200,
+     "mean_cost": 387.0
+    },
+    "3": {
+     "false_accepts": 0,
+     "mean_cost": 1767.3
+    },
+    "2": {
+     "false_accepts": 200,
+     "mean_cost": 351.0
+    },
+    "1": {
+     "false_accepts": 200,
+     "mean_cost": 387.0
+    },
+    "none": {
+     "false_accepts": 200,
+     "mean_cost": 351.0
+    },
+    "survivors after stage 1, 1+2, 1+2+3": [
+     200,
+     200,
+     0
+    ],
+    "escape factors q1, q2, q3": [
+     "200/200",
+     "200/200",
+     "0/200"
+    ]
+   },
+   "D: a product whose period is 13 to 18": {
+    "1,2,3": {
+     "false_accepts": 0,
+     "mean_cost": 387.0
+    },
+    "2,3": {
+     "false_accepts": 0,
+     "mean_cost": 351.0
+    },
+    "1,3": {
+     "false_accepts": 0,
+     "mean_cost": 387.0
+    },
+    "1,2": {
+     "false_accepts": 0,
+     "mean_cost": 387.0
+    },
+    "3": {
+     "false_accepts": 0,
+     "mean_cost": 351.0
+    },
+    "2": {
+     "false_accepts": 0,
+     "mean_cost": 351.0
+    },
+    "1": {
+     "false_accepts": 0,
+     "mean_cost": 387.0
+    },
+    "none": {
+     "false_accepts": 0,
+     "mean_cost": 351.0
+    },
+    "survivors after stage 1, 1+2, 1+2+3": [
+     200,
+     0,
+     0
+    ],
+    "escape factors q1, q2, q3": [
+     "200/200",
+     "0/200",
+     "none left"
+    ]
+   }
+  },
+  "false_accepts_full_pipeline": 0,
+  "removing_stages_never_lowers_false_accepts": true,
+  "ok": true
+ },
+ "batch_gate": {
+  "candidates": 7,
+  "confirmed": 7,
+  "wrong": [],
+  "canary_refused": true,
+  "valid": true
+ },
  "summary": {
   "calibrations": 7,
   "found_by_search": 7,
   "found_by_random_baseline": 2,
   "negative_controls": 6,
   "refused": 6,
+  "decoys_falsely_accepted": 0,
+  "decoys": 800,
+  "stage_removal_monotone": true,
+  "batch_gate_canary_refused": true,
   "ok": true
  }
 }

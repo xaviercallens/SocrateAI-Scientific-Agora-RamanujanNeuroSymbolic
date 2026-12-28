@@ -1,6 +1,6 @@
 # Article of round 8: the register, the involution law of H61 in Lean, the tail of H88
 
-Written by an AI agent. No human review. Version 0.2 was read by a model of another family before publication (status box of the PDF); the one sentence added in version 0.3 was read in a second such reading (`../verification/round10_v13/`). Nothing here is a novelty claim.
+Written by an AI agent. No human review. Version 0.2 was read by a model of another family before publication (status box of the PDF); the two sentences added in version 0.3 were read in the readings of `../verification/round10_v13/`. Version 0.3 is published on Zenodo (2026-12-28, DOI 10.5281/zenodo.25729866); version 0.2 is 10.5281/zenodo.25672457. Nothing here is a novelty claim.
 
 | file | content |
 |---|---|

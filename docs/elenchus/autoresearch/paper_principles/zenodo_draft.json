@@ -1,43 +1,43 @@
 {
- "deposition": 25714906,
+ "deposition": 25729857,
  "state": "unsubmitted",
  "submitted": false,
- "page": "https://zenodo.org/deposit/25714906",
- "reserved_doi": "10.5281/zenodo.25714906",
+ "page": "https://zenodo.org/deposit/25729857",
+ "reserved_doi": "10.5281/zenodo.25729857",
  "file": {
-  "name": "five_principles_research_journal_v1.2.pdf",
-  "bytes": 258275,
-  "md5": "00202987ac7925f2bc69d3124ac2807e",
-  "sha256": "eee4d83b1ceed4cd23bfea8df4e3dcf2d1e3bfe261b3432c38920f3b07b6682f"
+  "name": "five_principles_research_journal_v1.3.pdf",
+  "bytes": 299715,
+  "md5": "4d449eb0fcd17bbb9f23c7aaa72a25ea",
+  "sha256": "f8a37d50a48420369379ba9c657f6e98980a0befb809bf21ab23431de9d3120d"
  },
  "files": [
   {
-   "name": "five_principles_research_journal_v1.2.pdf",
-   "bytes": 258275,
-   "md5": "00202987ac7925f2bc69d3124ac2807e",
-   "sha256": "eee4d83b1ceed4cd23bfea8df4e3dcf2d1e3bfe261b3432c38920f3b07b6682f"
+   "name": "five_principles_research_journal_v1.3.pdf",
+   "bytes": 299715,
+   "md5": "4d449eb0fcd17bbb9f23c7aaa72a25ea",
+   "sha256": "f8a37d50a48420369379ba9c657f6e98980a0befb809bf21ab23431de9d3120d"
   },
   {
-   "name": "five_principles_research_journal_v1.2.tex",
-   "bytes": 64186,
-   "md5": "0dc8a43ca1a381291e57be936e90015c",
-   "sha256": "0821a095968ea8744f22324a913fcee900585e88c200fde381b552385b91b239"
+   "name": "five_principles_research_journal_v1.3.tex",
+   "bytes": 66833,
+   "md5": "3d121d1c6f3888c0e4d2abdf2beab648",
+   "sha256": "946dfc4ab66c789ed669c56dbfa43e375085f24002f75a8c0de3962cf3beaaa7"
   },
   {
    "name": "five_principles_research_journal_latex_sources.zip",
-   "bytes": 51234,
-   "md5": "139ab2a5bb411cf8f1108cffb11741f5",
-   "sha256": "ef986cd751269df5b52989b23ecc40c78472f7c73b543f179381eadd11f86c07"
+   "bytes": 64252,
+   "md5": "3e71697e72ab3e731a1e9ef3f78f9c94",
+   "sha256": "df5979f8fcd796210d5eeecba621dfac66ab0d9c385ead8f0e0dcc6da216f147"
   }
  ],
- "built_from_commit": "89d9f18",
+ "built_from_commit": "d2e83bf",
  "built_from_working_tree": false,
  "paths_not_committed": 0,
  "commit_is_pushed": true,
- "version": "1.2",
- "paper_version_printed_in_the_pdf": "1.2",
+ "version": "1.3",
+ "paper_version_printed_in_the_pdf": "1.3",
  "publication_date": "2026-12-28",
- "written": "2026-12-28 11:53 UTC",
+ "written": "2026-12-28 21:29 UTC",
  "checks": {
   "not submitted": true,
   "state is unsubmitted": true,
@@ -48,5 +48,5 @@
   "creators": true,
   "notes say what the PDF was built from": true
  },
- "note": "A draft. The reserved DOI does not resolve until the deposit is published. The PDF says 'version 1.2' on its first page: set the final version, commit, push, rebuild and run this script again with --deposition before any publication."
+ "note": "A draft. The reserved DOI does not resolve until the deposit is published. The PDF says 'version 1.3' on its first page: set the final version, commit, push, rebuild and run this script again with --deposition before any publication."
 }

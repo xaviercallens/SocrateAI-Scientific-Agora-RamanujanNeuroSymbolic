@@ -91,12 +91,9 @@ The first page says what the PDF was built from: a commit, or a working tree wit
 4. Publishing is a separate act, done by the owner on Zenodo or on the owner's word. A published version is permanent.
 
 <!-- draft-state:begin -->
-## State of the deposit
+## State of the draft
 
-Version 1.2 was published on Zenodo on 2026-12-28 (record 25714906, DOI 10.5281/zenodo.25714906, a new version of
-concept 10.5281/zenodo.25681687), after the corrections of the cross-family reading and of its second look; the record
-was read back: version 1.2, the three files below, nothing else. The PDF (258275 bytes, MD5
-`00202987ac7925f2bc69d3124ac2807e`) was built from the files of commit `89d9f18`. With it: `five_principles_research_journal_v1.2.tex`
-(64186 bytes) and `five_principles_research_journal_latex_sources.zip` (51234 bytes). `zenodo_draft.json` holds the
-state of the draft just before publication.
+**Published on 2026-12-28 as version 1.3** (record https://zenodo.org/records/25729857, DOI 10.5281/zenodo.25729857; all versions: 10.5281/zenodo.25681687), with the files below, after the final look recorded in `verification.json`. The paragraph that follows is the state of the deposit read back just before publication.
+
+Deposit 25729857 on Zenodo, state `unsubmitted` (a draft: visible to the owner of the account only; the reserved DOI 10.5281/zenodo.25729857 does not resolve until publication). Written on 2026-12-28 21:29 UTC: the PDF it holds (299715 bytes, MD5 `4d449eb0fcd17bbb9f23c7aaa72a25ea`) was built from the files of commit `d2e83bf`, which is pushed, and says so on its first page. The version printed is "1.3". With it: `five_principles_research_journal_v1.3.tex` (66833 bytes), `five_principles_research_journal_latex_sources.zip` (64252 bytes) (the LaTeX source, and the zip with which it compiles). This paragraph is written by `zenodo_draft.py` from `zenodo_draft.json`.
 <!-- draft-state:end -->

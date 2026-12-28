@@ -1,0 +1,130 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/thread-e8-h45-review/agy_review/lean/Mutant_E8_fourth_moment.lean:551:91: error: unsolved goals
+a : Space
+hn : ‖a‖ ^ 4 = (∑ k, a.ofLp k ^ 2) ^ 2
+⊢ (∑ x, a.ofLp x ^ 2) ^ 2 * 9 = (∑ x, a.ofLp x ^ 2) ^ 2 * 10
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/thread-e8-h45-review/agy_review/lean/Mutant_E8_fourth_moment.lean:576:2: error: unsolved goals
+case refine_2
+a : Space
+⊢ a = 0
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.card_rootsDoubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.card_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_of_mem_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.neg_mem_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_four' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.isSphericalDesign_seven_unitRoots' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_eight_witnessA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_eight_witnessB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_eight_witnessA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_eight_witnessB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.not_isSphericalDesign_eight_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.unitRoots_seven_not_eight' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.isSphericalDesign_unitRoots_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.span_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_halfVec_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.toSpace_eq_smul_halfVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.eight_le_sum_sq_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_iff_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_unitRoots_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.control_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.control_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.eight_dvd_sum_sq_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.four_dvd_sum_mul_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.simpleRoots_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.gram_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.det_gram_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.exists_coeff_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.latticeE8_eq_closure_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.linearIndependent_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.latticeE8_eq_closure_rootsDoubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rc=1 265s (wait for the lock included)

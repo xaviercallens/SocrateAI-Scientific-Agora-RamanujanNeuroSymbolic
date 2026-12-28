@@ -1,0 +1,13 @@
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.isSphericalDesign_unitRoots_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_iff_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.latticeE8_eq_closure_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.gram_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rc=0 207s (wait for the lock included)

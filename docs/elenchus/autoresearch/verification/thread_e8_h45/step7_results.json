@@ -1,0 +1,29 @@
+{
+  "case0_baseline": {
+    "rc": 0,
+    "stderr": "wrote RESULTS.md; 0 thing(s) not as expected"
+  },
+  "case1_stale_foreign_exact_output": {
+    "rc": 0,
+    "stderr": "wrote RESULTS.md; 0 thing(s) not as expected"
+  },
+  "case2_missing_raw_outputs": {
+    "rc": 0,
+    "removed_count": 12,
+    "stderr": "wrote RESULTS.md; 0 thing(s) not as expected"
+  },
+  "case3_failed_build_trusted_flag": {
+    "rc": 0,
+    "stderr": "wrote RESULTS.md; 0 thing(s) not as expected"
+  },
+  "case4_stale_imported_SphericalDesign": {
+    "rc": 0,
+    "stderr": "wrote RESULTS.md; 0 thing(s) not as expected"
+  },
+  "case5_unanchored_ledger_parse": {
+    "make_report_rc": 0,
+    "make_report_stderr": "wrote RESULTS.md; 0 thing(s) not as expected",
+    "check_axioms_rc": 1,
+    "check_axioms_out": "FAIL: 1 problem(s)\n  /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/thread-e8-h45-review/agy_review/step7_copies/case5_unanchored_ledger_parse/dualscale/lean/DualScale/Elenchus/Autoresearch/E8_SPHERICAL_DESIGN_AXIOMS.txt: 1 line(s) that are neither an entry, nor empty, nor a status line (line 327)\n  (this script reads the standard output of Lean for Niemeier/Audit.lean, not a build log)"
+  }
+}

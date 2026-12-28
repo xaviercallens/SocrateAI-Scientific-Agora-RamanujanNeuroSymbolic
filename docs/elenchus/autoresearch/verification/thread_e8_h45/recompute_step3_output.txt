@@ -1,0 +1,37 @@
+=== Step 3 Independent Clean-Room Recomputation ===
+
+(a) Irreducible root systems A3, D4, E6, E8 (both Cartan reflection closure & Euclidean coordinates):
+  A3: rank=3, h=4, |roots|=12 (Euclidean=12), sum (v,x)(v,y) = 8 (x,y): Cartan=True, Euclidean=True
+  D4: rank=4, h=6, |roots|=24 (Euclidean=24), sum (v,x)(v,y) = 12 (x,y): Cartan=True, Euclidean=True
+  E6: rank=6, h=12, |roots|=72 (Euclidean=72), sum (v,x)(v,y) = 24 (x,y): Cartan=True, Euclidean=True
+  E8: rank=8, h=30, |roots|=240 (Euclidean=240), sum (v,x)(v,y) = 60 (x,y): Cartan=True, Euclidean=True
+
+(b) Reducible system A1 + A2 (rank=3, |roots|=8):
+  Form B = [[2, 0, 0], [0, 2, -1], [0, -1, 2]]
+  Root sum Q = [[8, 0, 0], [0, 12, -6], [0, -6, 12]]
+  Diagonal ratios Q_ii / B_ii = ['4', '6', '6'] -> is_multiple_of_form = False
+  3 * Q_ii = [24, 36, 36] vs 2 * |S| * B_ii = [32, 32, 32]
+
+(c) Ramanujan tau(m) for 1 <= m <= 20 from q * prod (1 - q^n)^24:
+  tau(1..10)  = [1, -24, 252, -1472, 4830, -6048, -16744, 84480, -113643, -115920]
+  tau(11..20) = [534612, -370944, -577738, 401856, 1217160, 987136, -6905934, 2727432, 10661420, -7109760]
+  691 | tau(m) - sigma_11(m) for all 1 <= m <= 20: True
+  692 fails first at m = 2: tau(2) - sigma_11(2) = -2073 = -3 * 691 (mod 692 = 3)
+  All m <= 20 where 692 fails: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  Derived shell counts: r_Leech(4)=196560, r_E8^3(4)=179280, r_D24(4)=170064
+
+(d) E8 unit roots (|X| = 112 + 128 = 240, box {-2..2}^8 lattice vectors = 3409):
+  a=[1, 0, 0, 0, 0, 0, 0, 0], |a|^2=1: m2=30 (=30|a|^2), m4=9 (=9|a|^4), m6=15/4 (=(15/4)|a|^6), m8=57/32 (doubled=7296, m8/|a|^8=57/32)
+  a=[1, 1, 0, 0, 0, 0, 0, 0], |a|^2=2: m2=60 (=30|a|^2), m4=36 (=9|a|^4), m6=30 (=(15/4)|a|^6), m8=39 (doubled=159744, m8/|a|^8=39/16)
+  a=[2, 2, 0, 0, 0, 0, 0, 0], |a|^2=8: m2=240 (=30|a|^2), m4=576 (=9|a|^4), m6=1920 (=(15/4)|a|^6), m8=9984 (doubled=40894464, m8/|a|^8=39/16)
+  a=[2, 1, 1, 1, 1, 0, 0, 0], |a|^2=8: m2=240 (=30|a|^2), m4=576 (=9|a|^4), m6=1920 (=(15/4)|a|^6), m8=7464 (doubled=30572544, m8/|a|^8=933/512)
+  a=[1, 2, -1, 3, 0, -2, 1, 4], |a|^2=36: m2=1080 (=30|a|^2), m4=11664 (=9|a|^4), m6=174960 (=(15/4)|a|^6), m8=3112776 (doubled=12749930496, m8/|a|^8=14411/7776)
+  a=[3, -5, 2, 1, -1, 4, 2, -3], |a|^2=69: m2=2070 (=30|a|^2), m4=42849 (=9|a|^4), m6=4927635/4 (=(15/4)|a|^6), m8=1334398617/32 (doubled=170803022976, m8/|a|^8=16474057/8954912)
+  Degree-8 non-design witness comparison (both |a|^2 = 8): witnessA -> 9984, witnessB -> 7464 (8-design value would be 7680)
+
+(e) Niemeier row A11 + D7 + E6:
+  Components: [{'component': 'A11', 'rank': 11, 'coxeter_h': 12, 'roots': 132}, {'component': 'D7', 'rank': 7, 'coxeter_h': 12, 'roots': 84}, {'component': 'E6', 'rank': 6, 'coxeter_h': 12, 'roots': 72}]
+  Total rank = 24, common Coxeter h = 12, total roots = 288 = 24 * 12 (True)
+  Full 24x24 root-sum matrix equals 2h * form (24 * C24): True
+  Degree-4 ratio sum(v,x)^4 / (x,x)^2: at simple root = 18, at 2-component sum = 9
+  Independent enumeration of all rank-24 single-h ADE multisets: 23 rows, 18 distinct Coxeter numbers.

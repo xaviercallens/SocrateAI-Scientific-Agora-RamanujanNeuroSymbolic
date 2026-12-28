@@ -1,0 +1,5 @@
+'DualScale.Niemeier.RootDesign.tau_to_root_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.niemeier_isSphericalDesign_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rc=0 20s

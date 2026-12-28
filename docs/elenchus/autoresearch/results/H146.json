@@ -1,0 +1,108 @@
+{
+ "id": "H146",
+ "round": 11,
+ "date": "2026-12-28",
+ "status": "false",
+ "status_note": "False as stated, in two parts. (b): with max_period = 12 RAMA DOES find p022-03 and p022-06/q from 200 coefficients: both series are series in q^2, RAMA reads them in x = q^2, where the period is 10. Their near miss came from the number of coefficients (40 in q are 20 in x), not from the period. (d): the 50 decoys of class D are true products of period 13 to 18; a search with max_period = 20 must accept them, and did (50 of 50). This part was a design error of the statement: the decoy rule of the module is tied to its period limit of 12. Parts (a) and (c) hold: with period 20 and 200 computed coefficients all six are found and rebuild exactly; from the ledger's 40 coefficients none is.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "exact; three controls false; the unexpected finds explained after the run (experiments/h146_after_run.py)",
+  "N": "a fact about the tool",
+  "V": "internal",
+  "F": "no general statement"
+ },
+ "statement": "Let the six series be the left sides of H144 (a)-(d) and of H145 (c) and (d)/q, each to x^199 (200 coefficients). Then:\n(a) `search(series, max_period=20)` returns a candidate for each of the six, and the candidate rebuilt to x^199 equals the series;\n(b) `search(series, max_period=12)` returns none for each of the six;\n(c) `search(ledger coefficients, max_period=20)` on the 40 coefficients of the ledger returns none for p054-20 .. p054-23, p022-03, p022-06 (too few coefficients for two periods and the held-out ones);\n(d) among 200 decoys made as in `rama_search.decoys` but with 200 coefficients (seed 1729), `search(max_period=20)` accepts none.",
+ "frozen_statement_sha256": "9d1d1cf26fafb050de3c172c15f307929e98e8f22a8673a3648dd1f6bafddb87",
+ "frozen_file_sha256": "1b85b13cd7a98470a06c684bf924ee6e080a8bb9add021bad2907dad1f895afc",
+ "what_is_and_is_not_shown": "Shown: the behaviour of the unchanged search function on these six series and on 200 decoys. Lesson for RAMA: the decoy classes must be rebuilt for any new period limit (class D must lie above it).",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": "(b) p022-03 and p022-06/q found with max_period 12 (dilation 2, period 10); (d) 50 of the 50 class-D decoys accepted",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "Before the run, h146.py was changed to compute the sixth series to 200 coefficients as stated (the first draft gave 199). The after-run script was written after the run. The first launch used python3 -I, which does not put the script's folder on the path: every script stopped on its first import, before computing anything; rerun without -I.",
+ "run": {
+  "cases": 1400,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H146",
+  "ok": false,
+  "range": "6 series x 200 coefficients; 200 decoys of 200 coefficients",
+  "seconds": 14.9
+ },
+ "run_detail": {
+  "(a) found with period 20, rebuilt equal (True), or None": {
+   "p022-03": true,
+   "p022-06/q": true,
+   "p054-20": true,
+   "p054-21": true,
+   "p054-22": true,
+   "p054-23": true
+  },
+  "(b) with period 12": {
+   "p022-03": true,
+   "p022-06/q": true,
+   "p054-20": null,
+   "p054-21": null,
+   "p054-22": null,
+   "p054-23": null
+  },
+  "(c) from the ledger's 40 coefficients, period 20": {
+   "p022-03": null,
+   "p022-06/q": null,
+   "p054-20": null,
+   "p054-21": null,
+   "p054-22": null,
+   "p054-23": null
+  },
+  "(d) decoys accepted by class (50 per class)": {
+   "A: random integers in [-2, 2], first term 1": 0,
+   "B: a product with one coefficient of the fitted range changed, after the first two periods": 0,
+   "C: a product with one held-out coefficient changed": 0,
+   "D: a product whose period is 13 to 18": 50
+  },
+  "controls (True = perturbed statement still holds)": {
+   "K1 all six found with max_period = 19": false,
+   "K2 canary accepted with max_period = 20": false,
+   "K3 none found from 80 computed coefficients": false
+  },
+  "found from 80 computed coefficients": {
+   "p022-03": true,
+   "p022-06/q": true,
+   "p054-20": true,
+   "p054-21": true,
+   "p054-22": true,
+   "p054-23": true
+  },
+  "parts": {
+   "a": true,
+   "b": false,
+   "c": true,
+   "d": false
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Internal to the tool; not a literature claim. Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Andrews 1981 Ramanujan's lost notebook III Rogers-Ramanujan continued fraction 5-dissection signs coefficients zero' -> Chern and Tang, '5-Dissections and sign patterns of Ramanujan's parameter and its companion', arXiv:2003.12706 (snippets: Ramanujan partly found the 5-dissections, Hirschhorn completed them in 1998; the dissections imply periodic sign patterns with few exceptions; Andrews proved Szekeres' observation (a snippet said 1978; the paper is Andrews 1981, Adv. Math. 41, as results/H03.json already said)); 'Hirschhorn On the expansion of Ramanujan's continued fraction 1998' -> title and venue not confirmed; 'Slater list ... mod 20' -> Slater (1952) list of 130 identities, not opened (arXiv:math/0607202, first given here as an annotated version of the list, is Bowman, McLaughlin and Sills, 'Some more identities of the Rogers-Ramanujan type', according to the reader of another family; the annotated list is McLaughlin, Sills and Zimmer, Electron. J. Combin. DS15); a snippet gives sum q^(n^2)/(q;q)_(2n) = (1/(q;q)_inf) sum_k (q^(15k^2+k) - q^(15k^2+11k+2)); 'lost notebook identity sum q^(n(n+1)/2)(-q;q)_n ...' -> the exact identity was not located; Andrews-Berndt volumes not opened.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h146.py",
+  "experiments/round11_lib.py",
+  "experiments/round5_lib.py",
+  "scripts/rama_search.py (unchanged)",
+  "experiments/h146_after_run.py"
+ ],
+ "source_of_the_round": "RAMA (scripts/rama_search.py), its near misses",
+ "corrected_after_reading": {
+  "date": "2026-12-28",
+  "reading": "verification/round11/REPORT.md (Gemini Carbon, agy, commit cba9bd2)",
+  "changes": [
+   "novelty_search: citations corrected and the reader's locations added (finding 3)"
+  ],
+  "note": "these corrections were not read again"
+ }
+}

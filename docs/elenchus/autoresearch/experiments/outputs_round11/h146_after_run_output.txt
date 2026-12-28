@@ -1,0 +1,13 @@
+{"cases": 1400, "controls_failed": 3, "controls_total": 3, "detail": {"(a) found with period 20, rebuilt equal (True), or None": {"p022-03": true, "p022-06/q": true, "p054-20": true, "p054-21": true, "p054-22": true, "p054-23": true}, "(b) with period 12": {"p022-03": true, "p022-06/q": true, "p054-20": null, "p054-21": null, "p054-22": null, "p054-23": null}, "(c) from the ledger's 40 coefficients, period 20": {"p022-03": null, "p022-06/q": null, "p054-20": null, "p054-21": null, "p054-22": null, "p054-23": null}, "(d) decoys accepted by class (50 per class)": {"A: random integers in [-2, 2], first term 1": 0, "B: a product with one coefficient of the fitted range changed, after the first two periods": 0, "C: a product with one held-out coefficient changed": 0, "D: a product whose period is 13 to 18": 50}, "controls (True = perturbed statement still holds)": {"K1 all six found with max_period = 19": false, "K2 canary accepted with max_period = 20": false, "K3 none found from 80 computed coefficients": false}, "found from 80 computed coefficients": {"p022-03": true, "p022-06/q": true, "p054-20": true, "p054-21": true, "p054-22": true, "p054-23": true}, "parts": {"a": true, "b": false, "c": true, "d": false}}, "id": "H146", "ok": false, "range": "6 series x 200 coefficients; 200 decoys of 200 coefficients", "seconds": 17.7}
+p054-20: max_period 12: none
+p054-20: max_period 20: dilation 1, period length 20, twist False, rebuilt True
+p054-21: max_period 12: none
+p054-21: max_period 20: dilation 1, period length 20, twist False, rebuilt True
+p054-22: max_period 12: none
+p054-22: max_period 20: dilation 1, period length 20, twist False, rebuilt True
+p054-23: max_period 12: none
+p054-23: max_period 20: dilation 1, period length 20, twist False, rebuilt True
+p022-03: max_period 12: dilation 2, period length 10, twist False, rebuilt True
+p022-03: max_period 20: dilation 2, period length 10, twist False, rebuilt True
+p022-06/q: max_period 12: dilation 2, period length 10, twist False, rebuilt True
+p022-06/q: max_period 20: dilation 2, period length 10, twist False, rebuilt True

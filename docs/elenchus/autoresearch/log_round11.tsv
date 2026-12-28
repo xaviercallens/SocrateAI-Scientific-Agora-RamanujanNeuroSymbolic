@@ -1,0 +1,7 @@
+id	iter	change	metric	kept|discarded
+H144	1	first design, launch without -I	ok=True; 4004 cases; controls false 3/3; 281.9 s; score 3 (E2 N0 V0 F1)	discarded (known)
+H145	1	first design, launch without -I	ok=True; 4004 cases; controls false 3/3; 12.0 s; score 3 (E2 N0 V0 F1)	discarded (known)
+H146	1	first design, launch without -I	ok=False; 1400 cases; controls false 3/3; 14.9 s; score 3 (E2 N1 V0 F0)	discarded (false)
+H147	1	first design, launch without -I	ok=True; 4010 cases; controls false 3/3; 0.7 s; score 3 (E2 N0 V0 F1)	discarded (known)
+H148	1	first design, launch without -I	ok=False; 5440 cases; controls false 3/3; 1.2 s; score 3 (E2 N1 V0 F0)	discarded (false)
+H149	1	first design, launch without -I	ok=True; 20010 cases; controls false 3/3; 19.1 s; score 3 (E2 N0 V0 F1)	discarded (known)

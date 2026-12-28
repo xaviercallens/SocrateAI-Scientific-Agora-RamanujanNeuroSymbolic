@@ -1,0 +1,4 @@
+id	iter	change	metric	kept|discarded
+H150	1	first design, frozen with its script	ok=False; 28 cases; controls false 3/3; 37.3 s; score 3 (E2 N1 V0 F0)	discarded (false)
+H151	1	first design, frozen with its script	ok=True; 22 cases; controls false 3/3; 24.6 s; score 3 (E2 N0 V0 F1)	discarded (known)
+H152	1	first design, frozen with its script	ok=False; 34 cases; controls false 3/3; 18.3 s; score 4 (E2 N1 V0 F1)	discarded (false)

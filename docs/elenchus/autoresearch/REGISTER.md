@@ -20,7 +20,7 @@ A kept hypothesis survived its test and was not found in the sources searched. I
 | H71 | 7 | 5 | Where the real zeros of the Niemeier zeta functions are: one unit interval for each Coxeter number | existence of a real zero in an explicit unit interval for the 21 lattices with h >= 4 (RealZeroIntervals.lean); uniqueness is H81 (certified, not in Lean) | `RealZeros.lean` (25), `RealZeroIntervals.lean` (34) |
 | H76 | 6 | 5 | Sums of squares of Loeschian numbers: the exceptional numbers are 16^j m with m = 8 (mod 16) or m in {121, 137} (replaces the false H64) | the descent 16n -> n for at most seven squares and three infinite families (H76.lean); the converse is reduced in Lean to one hypothesis on seven squares (ThreeTierChecks.lean), which the Rust program checks up to 10^9 and nothing proves | `H76.lean` (32), `ThreeTierChecks.lean` (18) |
 
-### Level C: certified computation (exact rational or interval arithmetic) about a continuum, about all n, or at finitely many points of an analytic quantity; sometimes given a classical formula taken as known (13)
+### Level C: certified computation (exact rational or interval arithmetic) about a continuum, about all n, or at finitely many points of an analytic quantity; sometimes given a classical formula taken as known (14)
 
 | id | score | round | statement in short | what is established | Lean files (theorems and lemmas) |
 |---|---|---|---|---|---|
@@ -35,10 +35,11 @@ A kept hypothesis survived its test and was not found in the sources searched. I
 | H102 | 6 | 9 | A zero of the charged Z^6 sum further right than the one of H83, near height 208 | one certified zero at 3.3877 + 208.4800 i (Rouche on rational Taylor models); with H83 and H101 the supremum of the real parts is in (3.3777, 3.48) |  |
 | H103 | 7 | 9 | Among all stackings of triangular layers, the cubic one minimises every Gaussian energy | 19 points, words of length <= 12; for every x and every period by a written Jensen argument (not machine-checked). Nearest published theorem: Betermin-Petrache 2017, with a condition on the scale |  |
 | H104 | 7 | 9 | Among all stackings of triangular layers, the hexagonal one maximises every Gaussian energy | 19 points, words of length <= 12; for every x and every period by the chord bound (written, not machine-checked) |  |
-| H125 | 6 | 10 | The single-stripe order of Z^4: a zero-free half-plane and the limit of the majorant method | two certified inequalities; no zero of the single-stripe sum of Z^4 for Re s >= 2.3, by a written majorant argument (not machine-checked) |  |
-| H126 | 6 | 10 | The Epstein zeta function of Z^6 (no charges): zero-free for Re s >= 3.35, a smaller bound than for the charged sum | two certified inequalities; no zero of the Epstein zeta function of Z^6 for Re s >= 3.35, by a written majorant argument (not machine-checked) |  |
+| H125 | 6 | 10 | The single-stripe order of Z^4: a zero-free half-plane and the limit of the majorant method | two certified inequalities; no zero of the single-stripe sum of Z^4 for Re s >= 2.3, by a written majorant argument (not machine-checked); >= 2.2 with the exact factor at 2 (verification/round10_v13/sharper_factor_at_2.py, after the run) |  |
+| H126 | 6 | 10 | The Epstein zeta function of Z^6 (no charges): zero-free for Re s >= 3.35, a smaller bound than for the charged sum | two certified inequalities; no zero of the Epstein zeta function of Z^6 for Re s >= 3.35, by a written majorant argument (not machine-checked); >= 3.3 with the exact factor at 2 (verification/round10_v13/sharper_factor_at_2.py, after the run) |  |
+| H132 | 6 | 10 | Without the constraint 'adjacent layers different', ABC is still the minimiser | words of length <= 10 over three letters without the adjacency constraint, 19 scales: ABC is still the only minimiser; for every x and every period by a written Jensen argument (Proposition prop:stackfree of the journal, version 1.3; not machine-checked). Level changed from F to C on 2026-12-28, on the owner's word |  |
 
-### Level F: exact finite check only (22)
+### Level F: exact finite check only (21)
 
 | id | score | round | statement in short | what is established | Lean files (theorems and lemmas) |
 |---|---|---|---|---|---|
@@ -58,7 +59,6 @@ A kept hypothesis survived its test and was not found in the sources searched. I
 | H119 | 6 | 10 | The charged E8 sum for the root character: 16 * 2^(-s) (1 - 2^(1-s)) (1 - 2^(4-s)) zeta(s) zeta(s-3) | m <= 2000 (and E8 enumerated to norm 20): the root-character sum of E8 is 16 (1 - 2X)(1 - 16X) zeta(s) zeta(s-3) |  |
 | H123 | 6 | 10 | The two-layer rule on eleven solvable sums: right for eight, wrong for three | eleven solvable sums, n <= 4096: the lab's two-layer rule is exact for eight and wrong for three (kagome q = 0, the sqrt5 order of Z^2, D4), with the reason |  |
 | H131 | 7 | 10 | Graphite-type stackings: honeycomb layers reduce to the same word problem, with the cubic theta function b(q) as coupling | six words, e <= 60: honeycomb layers obey the same word problem as close-packed layers, with coupling b(q) = eta(q)^3/eta(q^3); ABC < AB < AA at 19 scales |  |
-| H132 | 6 | 10 | Without the constraint 'adjacent layers different', ABC is still the minimiser | words of length <= 10 over three letters without the adjacency constraint, 19 scales: ABC is still the only minimiser |  |
 | H133 | 5 | 10 | The polytypes 3C, 6H, 15R, 4H, 2H are ordered by hexagonality at every scale | 99 scales: the five polytypes 3C, 6H, 15R, 4H, 2H are ordered by hexagonality for the Gaussian interlayer energy |  |
 | H135 | 6 | 10 | Four equivalent registries: the cycle ABCD minimises every Gaussian stacking energy | words of length <= 10 over four equivalent registries, 19 scales: the 4-cycle ABCD is the only minimiser; the Jensen proof of the three-registry case does not apply |  |
 | H137 | 6 | 10 | Square layers with the four registries of the half lattice: the best stacking depends on the scale | square layers with the four registries of the half lattice, words of length <= 8: the minimiser is the body-centred alternation at (1/2, 1/2) and a 4-cycle at (1/100, 1/2) |  |

@@ -40,17 +40,13 @@ The first page says what the PDF was built from: a commit, or a working tree wit
 says it was built from a working tree, and writes in the notes of the deposit, in capitals, that the draft is not
 for publication in that state.
 
-## State of the draft
+## State of the deposit
 
-Deposit 25672457 on Zenodo, state `unsubmitted` (a draft: visible to the owner of the account only; the
-reserved DOI 10.5281/zenodo.25672457 does not resolve). Refreshed on 2026-12-27 06:00 UTC: the PDF it holds
-(136668 bytes, MD5 `38af4eecb46a74fe6800224ba0202f6e`) was built from the files of commit
-`c7bc10f`, which is pushed, and says so on its first page. It replaced a first upload made earlier
-the same day with `--working-tree`, from files that were not committed. The version printed is still
-"0.1, draft, not published": the final version has to be set, and the steps above run again, before
-any publication. The numbers of this paragraph are read from `zenodo_draft.json`.
-
-Version 0.2 (28 December 2026), in the repository only: the builder now restricts the register to H01-H88 (the
-register has grown with later rounds, which had broken the build), and the statuses are those of the review of
-28 December 2026 (H68, H84 and H85 known; H45 proved in Lean for every m). The Zenodo draft above still holds
-version 0.1; refreshing it, and any publication, is for the owner to decide.
+Version 0.2 was published on Zenodo on 2026-12-28 (record 25672457, DOI 10.5281/zenodo.25672457), after a
+reading by a model of another family and a second look (`../verification/round8_book_v02/`). The record was read
+back: version 0.2, one file `register_involution_mordell_round8_v0.2.pdf` (142636 bytes, MD5
+`112429427b50f8da58ef063c96473831`), built from the files of commit `89d9f18`; the PDF of version 0.1 that the draft held
+was removed before publication. Version 0.2 restricts the register to H01-H88, gives the statuses of the review of
+28 December 2026 (H68, H84 and H85 known; H45 proved in Lean for every m) and completes in place, marked
+"Version 0.2", the sentences of version 0.1 that are no longer true. `zenodo_draft.json` holds the state of the draft
+just before publication.

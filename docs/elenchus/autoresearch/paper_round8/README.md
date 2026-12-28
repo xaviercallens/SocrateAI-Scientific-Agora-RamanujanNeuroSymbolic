@@ -49,3 +49,8 @@ reserved DOI 10.5281/zenodo.25672457 does not resolve). Refreshed on 2026-12-27 
 the same day with `--working-tree`, from files that were not committed. The version printed is still
 "0.1, draft, not published": the final version has to be set, and the steps above run again, before
 any publication. The numbers of this paragraph are read from `zenodo_draft.json`.
+
+Version 0.2 (28 December 2026), in the repository only: the builder now restricts the register to H01-H88 (the
+register has grown with later rounds, which had broken the build), and the statuses are those of the review of
+28 December 2026 (H68, H84 and H85 known; H45 proved in Lean for every m). The Zenodo draft above still holds
+version 0.1; refreshing it, and any publication, is for the owner to decide.

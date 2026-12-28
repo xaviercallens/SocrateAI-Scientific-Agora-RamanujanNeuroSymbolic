@@ -131,12 +131,15 @@ def generate() -> dict[str, object]:
     dirty = [line for line in git("status", "--porcelain").splitlines() if line.strip()]
     tree = (f"commit {head[:7]} of the repository" if not dirty else
             f"a working tree: commit {head[:7]} of the repository plus {len(dirty)} paths that are not committed")
-    rows = reg.load()
+    # The article is about rounds 1 to 8 (H01 to H88). The register has grown since; later rounds are left out,
+    # and the statuses are those of the register today (after the literature review of 28 December 2026).
+    rows = [r for r in reg.load() if int(r["id"][1:]) <= 88]
+    corrections = {k: v for k, v in reg.CORRECTIONS.items() if int(k[1:]) <= 88}
     counts = Counter(r["status"] for r in rows)
     kept = [r for r in rows if r["status"] == "keep"]
     levels = Counter(reg.LEVEL_OF[r["id"]][0] for r in kept)
-    n_new = sum(1 for v in reg.CORRECTIONS.values() if v[1].startswith("H"))
-    n_none = sum(1 for v in reg.CORRECTIONS.values() if v[2] == "no correction")
+    n_new = sum(1 for v in corrections.values() if v[1].startswith("H"))
+    n_none = sum(1 for v in corrections.values() if v[2] == "no correction")
 
     rust = jsonl(RUST / "OUTPUT.jsonl")
     checks = [r for r in rust if "check" in r]
@@ -188,7 +191,7 @@ def generate() -> dict[str, object]:
         "BaseCommit": head[:7], "TreeState": tree,
         "NHyp": len(rows), "NKeep": counts["keep"], "NKnown": counts["known"], "NFalse": counts["false"],
         "NDiscard": counts["discard"], "NLevelL": levels["L"], "NLevelC": levels["C"], "NLevelF": levels["F"],
-        "NCorr": len(reg.CORRECTIONS), "NCorrNew": n_new, "NCorrNone": n_none,
+        "NCorr": len(corrections), "NCorrNew": n_new, "NCorrNone": n_none,
         "RustWall": f"{round(float(meta['wall_seconds']))}", "RustChecks": len(checks),
         "RustControls": sum(r["controls_total"] for r in checks), "RustCompiler": meta["rustc"],
         "LoeschRange": f"{int(loesch['range'].split('<= ')[-1]):,}".replace(",", r"\,"),
@@ -228,7 +231,7 @@ def generate() -> dict[str, object]:
     tables += macro("KeptRows", krows)
     # corrections
     crows = [f"{hid} & {tex_with_code(what)} & {tex_with_code(where)} & {tex_with_code(standing)} \\\\ \\addlinespace[1mm]"
-             for hid, (what, where, standing) in sorted(reg.CORRECTIONS.items())]
+             for hid, (what, where, standing) in sorted(corrections.items())]
     tables += macro("CorrectionRows", crows)
     # Lean files
     lrows = []

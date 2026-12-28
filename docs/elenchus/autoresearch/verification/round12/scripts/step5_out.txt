@@ -1,0 +1,36 @@
+H151_EXIT=0
+H152_EXIT=2
+AFTER_RUN_EXIT=0
+=== 1. STRICT COMPARISON OF LIVE RE-RUNS AGAINST STORED OUTPUTS & RESULT FILES ===
+[H150] rerun==outputs_round12/H150.json: True | rerun.detail==results/H150.json[run_detail]: True | rerun_meta==results/H150.json[run]: True | stderr_empty: True | seconds(stored=37.3, rerun=42.8)
+[H151] rerun==outputs_round12/H151.json: True | rerun.detail==results/H151.json[run_detail]: True | rerun_meta==results/H151.json[run]: True | stderr_empty: True | seconds(stored=24.6, rerun=43.1)
+[H152] rerun==outputs_round12/H152.json: True | rerun.detail==results/H152.json[run_detail]: True | rerun_meta==results/H152.json[run]: True | stderr_empty: True | seconds(stored=18.3, rerun=33.9)
+[after_run] rerun==after_run_output.txt: True | ==H150[after_run]: True | ==H152[after_run]: True
+
+=== 2. CHECKING docs/elenchus/rama/ledger_candidates.jsonl & ledger_near_misses.jsonl ===
+  p031-06 in ledger_candidates.jsonl: True, in ledger_near_misses.jsonl: False
+    candidate record: {'id': 'p031-06', 'page': 31, 'kind': 'q_series', 'status': 'OPEN', 'catalog': None, 'shift': 0, 'twist': True, 'dilation': 1, 'scale': '1', 'period': [-1, 2, -2, 1, -2, 2, -1, 0], 'eta_type': False, 'fitted': 27, 'held_out': 13, 'held_out_wrong': 0, 'expression': '(x^1;x^8)_inf (x^3;x^8)_inf^2 (x^5;x^8)_inf^2 (x^7;x^8)_inf / ((x^2;x^8)_inf^2 (x^4;x^8)_inf (x^6;x^8)_inf^2)  with x = -q', 'complexity': 3.5722245773362196, 'inconsistency': 0.0, 'energy': 3.5722245773362196, 'stages': {}}
+  p031-07 in ledger_candidates.jsonl: True, in ledger_near_misses.jsonl: False
+    candidate record: {'id': 'p031-07', 'page': 31, 'kind': 'q_series', 'status': 'OPEN', 'catalog': None, 'shift': 0, 'twist': True, 'dilation': 1, 'scale': '1', 'period': [-2, 2, -1, 1, -1, 2, -2, 0], 'eta_type': False, 'fitted': 27, 'held_out': 13, 'held_out_wrong': 0, 'expression': '(x^1;x^8)_inf^2 (x^3;x^8)_inf (x^5;x^8)_inf (x^7;x^8)_inf^2 / ((x^2;x^8)_inf^2 (x^4;x^8)_inf (x^6;x^8)_inf^2)  with x = -q', 'complexity': 3.5722245773362196, 'inconsistency': 0.0, 'energy': 3.5722245773362196, 'stages': {}}
+  Of 28 specs in compiled_specs.json:
+    already in v1 ledger_candidates.jsonl (7): ['p006-03v', 'p006-05', 'p031-06', 'p031-07', 'p034-04', 'p034-05', 'p034-07']
+    in v1 ledger_near_misses.jsonl (13): ['p054-20', 'p054-21', 'p054-22', 'p054-23', 'p022-03', 'p022-06', 'p014-06b', 'p033-04', 'p050-07', 'p050-08', 'p050-09', 'p050-12', 'p050-14']
+    in neither (8): ['p008-02', 'p020-13', 'p023-08', 'p050-05', 'p050-06', 'p050-10', 'p050-11', 'p050-13']
+
+=== 3. ALL PAGE-50 ENTRIES IN sequences.json ===
+  p050-05: kind=q_series, latex=u_0 + u_5 x + u_10 x^2 + ... = {f(-x^34,-x^41) + x^3 f(-x^16,-x^59)} / f(-x)
+  p050-06: kind=q_series, latex=u_1 + u_6 x + u_11 x^2 + ... = - {f(-x^31,-x^44) + x^2 f(-x^19,-x^56)} / f(-x)
+  p050-07: kind=q_series, latex=u_2 + u_7 x + u_12 x^2 + ... = {f(-x^29,-x^46) + x^7 f(-x^4,-x^71)} / f(-x)
+  p050-08: kind=q_series, latex=u_3 + u_8 x + u_13 x^2 + ... = - x^3 . {f(-x^14,-x^61) - x f(-x^11,-x^64)} / f(-x)
+  p050-09: kind=q_series, latex=u_4 + u_9 x + u_14 x^2 + ... = - {f(-x^26,-x^49) + x^8 f(-x,-x^74)} / f(-x)
+  p050-10: kind=q_series, latex=v_0 + v_5 x + v_10 x^2 + ... = {f(-x^37,-x^38) + x^4 f(-x^13,-x^62)} / f(-x)
+  p050-11: kind=q_series, latex=v_1 + v_6 x + v_11 x^2 + ... = {f(-x^32,-x^43) + x^6 f(-x^7,-x^68)} / f(-x)
+  p050-12: kind=q_series, latex=v_2 + v_7 x + v_12 x^2 + ... = - x . {f(-x^23,-x^52) - x^7 f(-x^2,-x^73)} / f(-x)
+  p050-13: kind=q_series, latex=v_3 + v_8 x + v_13 x^2 + ... = - {f(-x^28,-x^47) + x f(-x^22,-x^53)} / f(-x)
+  p050-14: kind=q_series, latex=v_4 + v_9 x + v_14 x^2 + ... = - x^2 . {f(-x^17,-x^58) - x^3 f(-x^8,-x^67)} / f(-x)
+  p050-15: kind=q_series, latex=u_0 + u_2 x + u_4 x^2 + ... = (1+x)(1+x^4)(1+x^6)(1+x^9)... f(-x^2)/phi(-x^5)
+  p050-19: kind=q_series, latex=f^2(-x) f^2(-x^5) = {psi^2(x) - x psi^2(x^5)}{psi^2(x) - 5x psi^2(x^5)}
+  p050-20: kind=q_series, latex=16 x f^2(-x^2) f^2(-x^10) = {phi^2(x) - phi^2(x^5)}{5 phi^2(x^5) - phi^2(x)}
+  p050-21: kind=q_series, latex=[struck out] f^10(-x)/f^2(-x^5) - 125 x^2 f^10(-x^5)/f^2(-x) = (25/24){1 + 240(1^3 x^5/(1-x^5) + ...)} - (1/24){1 + 240(1^3 x/(1-x) + ...)}
+  p050-22: kind=q_series, latex=1 + 240(1^3 x/(1-x) + 2^3 x^2/(1-x^2) + ...) = f^10(-x)/f^2(-x^5) + 250 x f^4(-x) f^4(-x^5) + 3125 x^2 f^10(-x^5)/f^2(-x)
+  p050-23: kind=q_series, latex=1 + 240(1^3 x^5/(1-x^5) + 2^3 x^10/(1-x^10) + ...) = f^10(-x)/f^2(-x^5) + 10 x f^4(-x) f^4(-x^5) + 5 x^2 f^10(-x^5)/f^2(-x)

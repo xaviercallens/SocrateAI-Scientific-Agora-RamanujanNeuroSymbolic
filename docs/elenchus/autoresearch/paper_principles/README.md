@@ -1,7 +1,11 @@
 # A research journal on the five principles: what is proved in Lean 4, what is computed, what is open
 
 Version 1.0 (DOI 10.5281/zenodo.25681688) and version 1.1 (DOI 10.5281/zenodo.25692334) are published on Zenodo;
-version 1.1, the text of this folder, adds open item O6b (a spherical design in Lean, and the roots of A₂ᵏ). Written by AI agents (Claude). No human review. No claim of novelty. A model of another
+version 1.1 added open item O6b (a spherical design in Lean, and the roots of A₂ᵏ). The text of this folder is
+**version 1.2, a draft not deposited** (28 December 2026): the revised O6b (the roots of E₈ are a 7-design and not an
+8-design), the root designs of the 23 rootful Niemeier lattices, H45 for every m, H84 and H85 found in the
+literature, and the workflow with eight ledgers. The Lean work of version 1.2 was read by a model of another family
+(`../verification/thread_e8_h45/`); the text of version 1.2 was not. Written by AI agents (Claude). No human review. No claim of novelty. A model of another
 family read the text through `agy`; `verification.json` records its verdict, its findings and what was done with
 each, and the PDF prints them (Table 7). The corrections made after that reading were not read again by that model.
 
@@ -14,7 +18,8 @@ each, and the PDF prints them (Table 7). The corrections made after that reading
 | `test_build_paper.py` | controls of the checks of the builder that the cross-family reading found too weak: inputs that must be refused (a `≠` in a hypothesis of a "mutant", a ledger line that is not an entry, a theorem inside a comment, a commented-out proof) and the real files, which must pass. Exit code 1 if a control fails. |
 | `paper.json` | date and version printed on the first page |
 | `record_ci_run.py` | reads one run of the workflow `lean-autoresearch` with `gh` and writes `ci_run.json` |
-| `ci_run.json` | that run: id, commit, conclusion, duration, the steps, the `PASS` lines of the five axiom ledgers |
+| `ci_run.json` | that run: id, commit, conclusion, duration, the steps, the `PASS` lines of the eight axiom ledgers |
+| `ci_run_v11.json` | the run that version 1.1 printed (five ledgers) |
 | `ci_run_v10.json` | the run that version 1.0 printed (eighteen modules, four ledgers, commit 9d0f9f1) |
 | `verification.json` | the cross-family reading: model, commit, verdict, findings and what was done with each (written by the producer after reading the verifier's report) |
 | `verification_v10.json` | the cross-family reading of version 1.0 (commit 9d0f9f1), and what was done with its 14 findings |
@@ -33,12 +38,12 @@ python3 docs/elenchus/autoresearch/paper_principles/test_build_paper.py
 ```
 
 The builder reads the Lean files of `dualscale/lean/DualScale/Elenchus/Autoresearch/` (the index
-`Principles.lean` above all) and of `dualscale/lean-niemeier/Niemeier/`, the five axiom ledgers of the workflow
+`Principles.lean` above all) and of `dualscale/lean-niemeier/Niemeier/`, the eight axiom ledgers of the workflow
 `lean-autoresearch`, the ledger of `lean-niemeier`, the workflow file, the result files and logs of the loop
 (through `../register/make_register.py`), the outputs of `../programme/` and of `dualscale/rust/elenchus_checks`,
 `ci_run.json`, `verification.json` and the bibliography `dualscale/refs/bib/dualscale.bib`. It stops when:
 
-- the workflow builds other modules than the five audit files list, or an audit file, its ledger and the Lean source
+- the workflow builds other modules than the eight audit files list, or an audit file, its ledger and the Lean source
   of a module disagree on the theorems and lemmas of that module;
 - a ledger has a line that is neither an entry, nor a comment, nor a known status line (the grammar of
   `dualscale/lean-niemeier/check_axioms.py`), or holds an axiom other than `propext`, `Classical.choice`,
@@ -49,7 +54,7 @@ The builder reads the Lean files of `dualscale/lean/DualScale/Elenchus/Autoresea
   Catalan involution differ from an independent computation;
 - a kept statement of Table 4 has a run that is not `ok`, a control that did not fail, or a status other than `keep`;
 - `ci_run.json` is not a successful run, its `PASS` lines do not match the ledgers, or one of the files it checked
-  (the twenty modules, the ledgers, the audit files, the workflow) differs from that run's commit;
+  (the twenty-four modules, the ledgers, the audit files, the workflow) differs from that run's commit;
 - a name that `main.tex` sets in code font is not declared in the Lean sources (comments removed), or a theorem the
   text calls a mutant or a control does not conclude with a negation;
 - a result file of round 9 has another status than the one `round9.tex` gives it, a control that did not fail, a

@@ -42,5 +42,6 @@
    "deep/H12_scratch.lean"
   ]
  },
- "review_correction": "ADVERSARIAL REVIEW 2026-11-30: V=1 and N=1 rest on 'not found in searched sources' for l=7,11; the mechanism is Waldherr's (mod 5) and the Legendre-class form is the natural extension, so likely known or derivable by experts (the round-2 agent says so). 600000-term check is evidence only; no Lean theorem beyond a finite scratch check."
+ "review_correction": "ADVERSARIAL REVIEW 2026-11-30: V=1 and N=1 rest on 'not found in searched sources' for l=7,11; the mechanism is Waldherr's (mod 5) and the Legendre-class form is the natural extension, so likely known or derivable by experts (the round-2 agent says so). 600000-term check is evidence only; no Lean theorem beyond a finite scratch check.",
+ "review_2026_12_28": "Literature first (2026-12-28): the part modulo 5 is Waldherr, arXiv:1003.4433, Theorem 1.1 (bib Waldherr2010); the part modulo 11 follows in two lines from Wang's identity sum c(8m+3) q^m = 4 E2^10/E1^9 (J. Number Theory 175 (2017), quoted in Baruah-Begum arXiv:1908.07741, eq. (1.9); written argument, not Lean); the part modulo 7 was not found and stays open: no exception for n < 160000 (exact computation modulo 385). Kept for the part modulo 7. see ../open_hypotheses_review/README.md"
 }

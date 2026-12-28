@@ -1,6 +1,6 @@
 {
  "id": "H85",
- "status": "keep",
+ "status": "known",
  "status_note": "True on the certified computation, given the Poisson formula for a. (i) D(p)/p^3 >= 44/25 = 1.7600 > 0 for every p in (0, 1/2] (explicit rational bound, decreasing in p). (ii) for every p in [9/20, 1): y <= 3/10 and B(y)/y >= 136729/1893458 = 0.0722 > 0, so D > 0 (Poisson formula taken as known). Since 9/20 < 1/2, (i) and (ii) cover (0, 1). (iii) independently of the Poisson formula, D > 0 on [2/5, 17/20] by 336 cells, smallest certified lower bound 3.726e-05, smallest cell width 6.061e-05.",
  "score": 7,
  "score_breakdown": {
@@ -208,5 +208,7 @@
   "experiments/round5_lib.py"
  ],
  "round": 7,
- "date": "2026-12-26"
+ "date": "2026-12-26",
+ "status_before_review": "keep",
+ "review_2026_12_28": "Known from preprints: it follows from the universal optimality of the hexagonal lattice among periodic configurations; Faulhuber-Petersen, arXiv:2611.06278 (abstract read, proof not read). bib: FaulhuberPetersen2026. see ../open_hypotheses_review/README.md"
 }

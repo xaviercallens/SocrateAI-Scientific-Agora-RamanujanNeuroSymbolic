@@ -1,6 +1,6 @@
 {
  "id": "H68",
- "status": "keep",
+ "status": "known",
  "status_note": "True on the range: the five lists at the 8th root of unity are complete for 1 <= n <= 5000 (with 214 added to the list of -1, as the ledger had found), the three lists at the 6th root and the two zeros {14, 17} at the cube root are complete for 1 <= n <= 10000. Beyond the last members the values grow: least |norm| 4 for 303 <= n <= 5000 at the 8th root, least |value| 2 for 131 <= n <= 10000 at the 6th root.",
  "score": 6,
  "score_breakdown": {
@@ -90,5 +90,7 @@
   "experiments/round5_lib.py"
  ],
  "round": 5,
- "date": "2026-12-26"
+ "date": "2026-12-26",
+ "status_before_review": "keep",
+ "review_2026_12_28": "Known: O.-Y. Chan, Acta Arith. 120 (2005) 107-143, Corollary 2.1.2 (PDF read): Ramanujan's ten crank tables of page 61 are complete, with the member 214 that the loop had found added. bib: Chan2005Cranks. see ../open_hypotheses_review/README.md"
 }

@@ -36,5 +36,6 @@
   "doc": "deep/H14.md",
   "verdict": "keep; (a) hand-proved modulo standard facts; (b)-(d) finite evidence only; likely known to experts"
  },
- "review_correction": "ADVERSARIAL REVIEW 2026-11-30: N corrected 1 -> 0 and round-2 score 6 -> 5: deep/H14.md itself says (a) is 'a short corollary' of the Dewar-Richter criterion plus the Eichler-Zagier heat relation, which is rubric N=0 (corollary of known results). (b)-(d) remain finite evidence (D < 12000), unproved. V=1 means only 'not found in the sources searched' (OEIS term search not available; no source read in full), NOT novelty. The heat identity was fitted to q^7 and is not proved here (Lean hypothesis hheat)."
+ "review_correction": "ADVERSARIAL REVIEW 2026-11-30: N corrected 1 -> 0 and round-2 score 6 -> 5: deep/H14.md itself says (a) is 'a short corollary' of the Dewar-Richter criterion plus the Eichler-Zagier heat relation, which is rubric N=0 (corollary of known results). (b)-(d) remain finite evidence (D < 12000), unproved. V=1 means only 'not found in the sources searched' (OEIS term search not available; no source read in full), NOT novelty. The heat identity was fitted to q^7 and is not proved here (Lean hypothesis hheat).",
+ "review_2026_12_28": "Literature first (2026-12-28): not found for the coefficients c(D) of 2 phi_{0,1}. No exception for 0 < D < 99996 (exact computation modulo 120). Stays open. see ../open_hypotheses_review/README.md"
 }

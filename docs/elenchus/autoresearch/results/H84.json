@@ -1,6 +1,6 @@
 {
  "id": "H84",
- "status": "keep",
+ "status": "known",
  "status_note": "True on the certified computation, given the Poisson formula for a. (i) D(p)/p^2 >= 2378/4563 = 0.5211 > 0 for every p in (0, 2/5] (explicit rational bound, decreasing in p). (ii) for every p in [3/10, 1): y <= 1/5 and B(y)/y >= 19/144 = 0.1319 > 0, so D > 0 (Poisson formula taken as known). Since 3/10 < 2/5, (i) and (ii) cover (0, 1). (iii) independently of the Poisson formula, D > 0 on [1/4, 3/4] by 316 cells, smallest certified lower bound 3.349e-05, smallest cell width 1.221e-04.",
  "score": 7,
  "score_breakdown": {
@@ -208,5 +208,7 @@
   "experiments/round5_lib.py"
  ],
  "round": 7,
- "date": "2026-12-26"
+ "date": "2026-12-26",
+ "status_before_review": "keep",
+ "review_2026_12_28": "Known: Faulhuber, Shafkulovska, Zlotnikov, arXiv:2306.16266, Theorem 1.1 (PDF read): at equal density the hexagonal lattice has a smaller Gaussian energy than the honeycomb structure for every parameter, which is the inequality of H84. bib: FaulhuberShafkulovskaZlotnikov2023. see ../open_hypotheses_review/README.md"
 }

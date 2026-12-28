@@ -52,18 +52,20 @@ LEVELS: dict[str, str] = {
 }
 LEVEL_OF: dict[str, tuple[str, str]] = {
     "H11": ("F", "number of Rademacher terms, finite range"),
-    "H12": ("F", "congruences checked on a finite range"),
-    "H14": ("F", "finite range; a Lean file proves part (a) under stated hypotheses"),
+    "H12": ("F", "the part modulo 7, checked for n < 160000; the part modulo 5 is Waldherr's theorem and the part modulo 11 follows from an identity of Wang (review of 2026-12-28)"),
+    "H14": ("F", "finite range (D < 100000); a Lean file proves part (a) under stated hypotheses; not found in the literature "
+                 "(review of 2026-12-28)"),
     "H27": ("L", "the family d = M is proved in Lean (H27Carlitz.lean); the full factor list is a finite check"),
-    "H42": ("F", "finite range; the Lean file says what it does not prove"),
-    "H45": ("F", "finite range, with a Lean file for the series"),
+    "H42": ("F", "finite range (m <= 260 near n = m^2); the case m = 0 follows from Chen-Ji-Zang (review of 2026-12-28); "
+                 "the Lean file says what it does not prove"),
+    "H45": ("L", "the order a0 <= a1 <= a2, the two equality sets and the zeros, for every m (H45Complete.lean, "
+                 "h45_complete, 2026-12-28)"),
     "H61": ("L", "the law D(u) D(-u/D(u)) = 1 for the formal zero (H61Full.lean), its equivalence with an involution "
                  "and the relations of degree 2, 4, 6, 8 between coefficients (H61Coefficients.lean). Not proved: "
                  "the link with the Euler expansion"),
     "H62": ("L", "the level-2 trace identities for every k and n (LevelTwoTrace.lean). Not proved: the "
                  "identification with modular forms"),
     "H65": ("L", "the two identities of page 52 in every field of characteristic 0, and that the other reading is false"),
-    "H68": ("F", "crank tables, finite range"),
     "H71": ("L", "existence of a real zero in an explicit unit interval for the 21 lattices with h >= 4 "
                  "(RealZeroIntervals.lean); uniqueness is H81 (certified, not in Lean)"),
     "H75": ("F", "irreducibility of 38 cofactors, exact"),
@@ -76,8 +78,6 @@ LEVEL_OF: dict[str, tuple[str, str]] = {
     "H82": ("F", "rank of a finite table"),
     "H83": ("C", "one zero in a disk of radius 1/100; the coefficient identity is checked for n <= 2000 and is "
                  "Jacobi's theorem beyond (stated as a Prop in IntuitionOpen.lean, not proved)"),
-    "H84": ("C", "all p in (0, 1), given the Poisson formula for the hexagonal lattice"),
-    "H85": ("C", "all p in (0, 1), given the same formula"),
     "H87": ("C", "twelve points; one coefficient of the series of H88, same remark"),
     "H88": ("C", "eight points, two of them predicted in writing; the arithmetic of the coefficients is in Lean "
                  "(`H88Checks.lean`). After the run the series was recognised as the expansion of a Mordell "
@@ -111,7 +111,7 @@ LEVEL_OF: dict[str, tuple[str, str]] = {
 LEAN_FILES: dict[str, list[str]] = {
     "H04": [LEAN + "H04.lean"], "H06": [LEAN + "H06.lean"], "H07": [LEAN + "H07.lean"], "H14": [LEAN + "H14.lean"],
     "H21": [LEAN + "H21.lean"], "H26": [LEAN + "H26.lean"], "H27": [LEAN + "H27.lean", LEAN + "H27Carlitz.lean"],
-    "H42": [LEAN + "H42.lean"], "H45": [LEAN + "H45.lean"],
+    "H42": [LEAN + "H42.lean"], "H45": [LEAN + "H45.lean", LEAN + "H45Complete.lean"],
     "H61": [LEAN + "H61.lean", LEAN + "H61Full.lean", LEAN + "H61Coefficients.lean"],
     "H62": [NIEM + "LevelTwoTrace.lean"], "H65": [LEAN + "H65.lean"],
     "H71": [NIEM + "RealZeros.lean", NIEM + "RealZeroIntervals.lean"],
@@ -181,7 +181,8 @@ def load() -> list[dict]:
         title = re.sub(r"\s*--\s*PRE-REGISTERED.*$", "", title)
         rnd = str(d.get("round") or "2").split(" ")[0].replace("-deep", "")
         rows.append({"id": p.stem, "status": d["status"], "score": d.get("score"), "round": rnd, "title": title,
-                     "counterexample": d.get("counterexample")})
+                     "counterexample": d.get("counterexample"), "review": d.get("review_2026_12_28"),
+                     "before": d.get("status_before_review")})
     return rows
 
 
@@ -255,6 +256,18 @@ def main() -> None:
     out.append(f"The {counts['false']} refuted statements and what replaced them are in [CORRECTIONS.md](CORRECTIONS.md). "
                f"The {counts['discard']} discarded ones (true or plausible, below the cut): "
                + ", ".join(r["id"] for r in rows if r["status"] == "discard") + ".")
+    out.append("")
+    reviewed = [r for r in rows if r["review"]]
+    out.append("## 4. Literature first, then proof: the review of 28 December 2026")
+    out.append("")
+    out.append(f"{len(reviewed)} kept hypotheses were looked up in the literature again, then pushed towards a proof or a "
+               "counterexample (`open_hypotheses_review/`, `hypothesis_h45/`). None was refuted. The note is copied from "
+               "the field `review_2026_12_28` of the result file; the status was changed on the owner's request.")
+    out.append("")
+    out.append("| id | status before | status now | what was found |")
+    out.append("|---|---|---|---|")
+    for r in reviewed:
+        out.append(f"| {r['id']} | `{r['before'] or r['status']}` | `{r['status']}` | {md(r['review'])} |")
     out.append("")
     (AR / "REGISTER.md").write_text("\n".join(out), encoding="utf-8")
 

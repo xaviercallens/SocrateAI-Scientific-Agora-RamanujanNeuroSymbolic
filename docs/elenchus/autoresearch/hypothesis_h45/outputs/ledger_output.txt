@@ -1,0 +1,1 @@
+PASS: 43 entries, identical to the ledger; 43 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom

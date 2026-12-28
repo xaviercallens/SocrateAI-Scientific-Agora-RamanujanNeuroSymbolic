@@ -74,3 +74,8 @@ the product form breaks (a sparse correction, or a coefficient of the ledger to 
 - Only products with periodic exponents of period at most 12 are searched: no sums of products, no mock
   theta functions, no parameters.
 - Nothing is written to `namagiri.db`.
+
+## Round 11 (2026-12-28)
+
+The near misses were read again in round 11 of the autoresearch loop (H144 to H149); what RAMA missed and why,
+and six proposals for its next version, are in `ROUND11_PROPOSALS.md`.

@@ -1,0 +1,62 @@
+{
+ "id": "H145",
+ "round": 11,
+ "date": "2026-12-28",
+ "status": "known",
+ "status_note": "True on the range: the four identities of page 22 hold to x^1000, and the right sides of (c) and (d)/q have Euler exponents of smallest period 20. Known: these are Ramanujan's own entries on page 22 (fifth-order mock theta functions); the place of their proofs in the Andrews-Berndt volumes was not located.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact to x^1000; three controls false",
+  "N": "Ramanujan's own entries",
+  "V": "known (Ramanujan's page)",
+  "F": "needs mock theta theory absent from Mathlib"
+ },
+ "statement": "For n <= 1000, with (a;q)_k the q-Pochhammer symbol and psi2(q) = sum_{m>=0} q^(m(m+1)):\n(a) sum_k q^(k(k+1))/(-q;q)_k - 2 sum_k (-1)^k q^(2(k+1)^2-1) (q^2;q^4)_k = (sum_{m in Z} (-1)^m q^(m^2)) / (q^2,q^3;q^5)_inf;\n(b) sum_k q^(k^2)/(-q;q)_k - 2 sum_k (-1)^k q^(2k^2) (q^2;q^4)_k = -(sum_{m in Z} (-1)^m q^(m^2)) / (q,q^4;q^5)_inf;\n(c) sum_k q^(k(k+1)/2) (-q;q)_k - sum_k q^((2k+1)^2)/(q^2;q^4)_(k+1) = psi2(q) / (q^4,q^16;q^20)_inf;\n(d) sum_k q^((k+1)(k+2)/2) (-q;q)_k - sum_k q^(4(k+1)^2)/(q^2;q^4)_(k+1) = q psi2(q) / (q^8,q^12;q^20)_inf;\nall sums over k >= 0; and the Euler exponents of the right sides of (c) and of (d)/q have smallest period 20.",
+ "frozen_statement_sha256": "054bcbb1a5cadf31b6bc75ee1798bf2ade1c393967f14e155fc423d8060047b1",
+ "frozen_file_sha256": "835450aa1c6ee277003e56e9b61fe3dbb8ccbf9cd9f9dce6530caeda70588907",
+ "what_is_and_is_not_shown": "Shown: the four identities modulo x^1001. Not shown: a proof; where they are proved in the literature.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": null,
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None. The first launch used python3 -I, which does not put the script's folder on the path: every script stopped on its first import, before computing anything; rerun without -I.",
+ "run": {
+  "cases": 4004,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H145",
+  "ok": true,
+  "range": "coefficients of x^0 .. x^1000",
+  "seconds": 12.0
+ },
+ "run_detail": {
+  "agree to x^1000": {
+   "a": true,
+   "b": true,
+   "c": true,
+   "d": true
+  },
+  "controls (True = perturbed statement still holds)": {
+   "K1 (c) with modulus 24": false,
+   "K2 (a) with factor 1": false,
+   "K3 period of (c) <= 12": false
+  },
+  "smallest period, right side of (c)": 20,
+  "smallest period, right side of (d)/q": 20
+ },
+ "statements_tried": 1,
+ "novelty_search": "Ramanujan's lost notebook, page 22 (the source itself); proof not located. Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Andrews 1981 Ramanujan's lost notebook III Rogers-Ramanujan continued fraction 5-dissection signs coefficients zero' -> Chern and Tang, '5-Dissections and sign patterns of Ramanujan's parameter and its companion', arXiv:2003.12706 (snippets: Ramanujan partly found the 5-dissections, Hirschhorn completed them in 1998; the dissections imply periodic sign patterns with few exceptions; Andrews 1978 proved Szekeres' observation); 'Hirschhorn On the expansion of Ramanujan's continued fraction 1998' -> title and venue not confirmed; 'Slater list ... mod 20' -> Slater (1952) list of 130 identities and its annotated version (Sills et al., arXiv:math/0607202), not opened; a snippet gives sum q^(n^2)/(q;q)_(2n) = (1/(q;q)_inf) sum_k (q^(15k^2+k) - q^(15k^2+11k+2)); 'lost notebook identity sum q^(n(n+1)/2)(-q;q)_n ...' -> the exact identity was not located; Andrews-Berndt volumes not opened.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h145.py",
+  "experiments/round11_lib.py",
+  "experiments/round5_lib.py"
+ ],
+ "source_of_the_round": "RAMA (scripts/rama_search.py), its near misses"
+}

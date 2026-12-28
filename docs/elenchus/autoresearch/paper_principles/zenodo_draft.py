@@ -54,7 +54,7 @@ RECORD = HERE / "paper.json"
 REPO = HERE.parents[3]
 SOURCES = [p for p in [HERE / "main.tex", HERE / "build_paper.py", RECORD, HERE / "ci_run.json",
                         HERE / "verification.json", HERE.parent / "register" / "make_register.py",
-                        HERE / "round9.tex",
+                        HERE / "round9.tex", HERE / "round10.tex", HERE / "round10_facts.py",
                         REPO / "dualscale/lean/DualScale/Elenchus/Autoresearch/PrinciplesOpenItems.lean",
                         REPO / "dualscale/lean/DualScale/Elenchus/Autoresearch/Principles.lean",
                         REPO / "dualscale/rust/elenchus_checks/OUTPUT.jsonl",
@@ -109,14 +109,20 @@ def main() -> None:
     v_path = HERE / "verification.json"
     if v_path.is_file():
         ver = json.loads(v_path.read_text(encoding="utf-8"))
-        sentence = (f"A model of another family ({ver['model']}) read this text and the files it quotes and returned "
-                    f"the verdict {ver['verdict']} with {len(ver['findings'])} findings; the PDF lists them with what "
-                    "was done with each.")
+        sentence = (f"A model of another family ({ver['model']}) read {ver['text_state']}, at commit "
+                    f"{ver['commit'][:7]}, and returned the verdict {ver['verdict']} with {len(ver['findings'])} "
+                    "findings; the PDF lists them with what was done with each.")
+        if ver.get("earlier"):
+            sentence += " " + ver["earlier"]
         if ver.get("second_look"):
             sentence += " " + ver["second_look"]
         elif not ver.get("reread_after_corrections", False):
             sentence += " The corrections made after that reading have not been read again by that model."
-        note = f"Cross-family reading: {ver['model']}, verdict {ver['verdict']}, {len(ver['findings'])} findings."
+        if ver.get("final_look"):
+            sentence += " " + ver["final_look"]
+        note = (f"Cross-family reading: {ver['model']}, of the parts new in this version, verdict {ver['verdict']}, "
+                f"{len(ver['findings'])} findings" + ("; then a second look and a final look at the corrections"
+                                                      if ver.get("final_look") else "") + ".")
     else:
         sentence = "No model of another family has read this text yet."
         note = "Not read by a model of another family."
@@ -141,7 +147,7 @@ def main() -> None:
     open_table = open_table[open_table.rindex("\\begin{longtable}"):]
     n_open = len(re.findall(r"^O\d+b? &", open_table, re.M))
     stated = [f"{fact('NHyp')} statements in {words[int(fact('NRounds'))]} rounds ({fact('NKeep')} kept, "
-              f"{fact('NKnown')} found in the literature, {fact('NFalse')} refuted, {fact('NDiscard')} discarded)",
+              f"{fact('NKnown')} known (found in the literature, classical or elementary), {fact('NFalse')} refuted, {fact('NDiscard')} discarded)",
               f"one workflow builds {words[int(fact('NModulesCI'))]} modules",
               f"of their {fact('NLedgerCI')} theorems and lemmas",
               f"{words[n_open]} remain open"]

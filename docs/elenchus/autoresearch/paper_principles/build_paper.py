@@ -532,7 +532,8 @@ def generate() -> dict[str, object]:
                       + (f" {tex(ver['earlier'])}" if ver.get("earlier") else "")
                       + (f" {tex(ver['second_look'])}" if ver.get("second_look") else
                          "" if ver.get("reread_after_corrections") else
-                         " The corrections made after that reading have not been read again by that model."))
+                         " The corrections made after that reading have not been read again by that model.")
+                      + (f" {tex(ver['final_look'])}" if ver.get("final_look") else ""))
         vrows = [f"{tex(f['level'])} & {tex_with_code(f['finding'])} & {tex_with_code(f['action'])} \\\\ "
                  "\\addlinespace[1mm]" for f in ver["findings"]] or ["-- & no finding & -- \\\\"]
         v_not = [tex_with_code(x) for x in ver["not_covered"]]

@@ -59,7 +59,7 @@
   {
    "level": "IMPRECISION",
    "finding": "The round-9 sentence of the abstract called cubic and hexagonal the two extremes without the condition on consecutive layers; the register keeps H132 at level F although prop:stackfree proves it.",
-   "action": "The abstract now says when consecutive layers differ. The register level of H132 is not changed: a change of level is left to the owner."
+   "action": "The abstract now says when consecutive layers differ. The change of level of H132 was left to the owner, who moved it to level C afterwards (commit fe1668a)."
   },
   {
    "level": "IMPRECISION",
@@ -96,6 +96,8 @@
  ],
  "reread_after_corrections": false,
  "report": "docs/elenchus/autoresearch/verification/round10_v13/REPORT_journal.md",
- "second_look": "The same model then read the corrections (commit 79f2595): verdict PASS WITH NOTES, 24 findings fixed, 7 partly fixed, none not fixed, 1 refused (the English notes of the bibliography in the French book), and 8 new findings (3 errors: pole-zero cancellations at s = 4 and s = 1 in the zeros of the E8 sums; a sentence of Section 9 on readings that contradicted this section, with a wrong count of the findings of version 1.2; m >= 1 and the conclusion in chapter 9 of the book). These and the partial fixes were corrected after it; that last set of corrections has not been read again.",
- "second_look_report": "docs/elenchus/autoresearch/verification/round10_v13/REPORT_second_look.md"
+ "second_look": "The same model then read the corrections (commit 79f2595) to these 16 findings and to the 16 findings of a companion reading of the H45 dossier and the French book: verdict PASS WITH NOTES (of the 32, 24 fixed, 7 partly fixed, 1 refused: the English notes of the bibliography in the French book), and 8 new findings, 3 of them errors (pole-zero cancellations at s = 4 and s = 1 in the zeros of the E8 sums; a sentence of the round-10 section on readings that contradicted this account, with a wrong count of the findings of version 1.2; m >= 1 and the conclusion in chapter 9 of the book), all corrected.",
+ "second_look_report": "docs/elenchus/autoresearch/verification/round10_v13/REPORT_second_look.md",
+ "final_look": "A final look by the same model at those corrections and at the final versions and their Zenodo metadata (commit 7364a88) found the corrections right and returned FAIL for two errors in the Zenodo metadata of this text: the sentence on the readings, and the words “found in the literature” for all 65 known statements; both, and four smaller points, were corrected before publication, and these last corrections have not been read again.",
+ "final_look_report": "docs/elenchus/autoresearch/verification/round10_v13/REPORT_final_look.md"
 }

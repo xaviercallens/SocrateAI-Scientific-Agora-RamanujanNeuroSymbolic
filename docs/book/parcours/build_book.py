@@ -478,6 +478,34 @@ def generate(root: Path, bib: Path, register: Path, draft: bool) -> list[str]:
         facts.missing(["RegistreTotal", "RegistreGardees", "RegistreConnues", "RegistreFausses",
                        "RegistreEcartees"], "see above")
 
+    # --- round 10 (chapter c09b): counts and a few numbers, read from the result files ----------------------
+    ten_names = ["TourDixTotal", "TourDixGardees", "TourDixConnues", "TourDixFausses", "TourDixEcartees",
+                 "TourDixClassesTrois", "TourDixPaires", "TourDixClassesQuatre", "TourDixCasEhuit"]
+    try:
+        res = {}
+        for path in sorted((root / EVID / "results").glob("H*.json")):
+            d = json.loads(path.read_text(encoding="utf-8"))
+            if d.get("round") == 10:
+                res[d["id"]] = d
+        if sorted(res, key=lambda h: int(h[1:])) != [f"H{i}" for i in range(110, 144)]:
+            raise ValueError(f"round 10 is not H110..H143: {sorted(res)}")
+        by = {s: sum(1 for d in res.values() if d["status"] == s) for s in ("keep", "known", "false", "discard")}
+        # what the chapter says in words: H132 and H135 hold on their ranges, H131 holds, H119 holds
+        for h in ("H119", "H131", "H132", "H135"):
+            if res[h]["status"] != "keep" or res[h]["run"]["ok"] is not True:
+                raise ValueError(f"{h} is no longer kept with a run that is ok")
+        if res["H132"]["run_detail"]["certified negative"] or res["H135"]["run_detail"]["certified negative"]:
+            raise ValueError("H132 or H135: a word below the cycle")
+        for name, value in zip(ten_names, [len(res), by["keep"], by["known"], by["false"], by["discard"],
+                                           res["H132"]["run_detail"]["autocorrelation classes"],
+                                           res["H131"]["run"]["cases"],
+                                           res["H135"]["run_detail"]["autocorrelation classes"],
+                                           res["H119"]["run"]["cases"]]):
+            facts.put(name, int(value))
+    except (OSError, ValueError, KeyError) as err:
+        problems.append(f"round 10: {err}")
+        facts.missing(ten_names, "see above")
+
     # --- the bibliography ---------------------------------------------------------------------------------
     shutil.copyfile(bib, GEN / "depot.bib")
     facts.raw("BibDuDepotSha", sha256(bib)[:16])

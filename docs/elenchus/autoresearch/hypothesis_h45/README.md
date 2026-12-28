@@ -100,6 +100,10 @@ exponents where two of them are equal, or on the zeros of the coefficients of `F
 Not opened: Andrews (1986) and Hickerson (1988) on the seventh order functions, Selberg (1938), Andrews (2009,
 partitions with initial repetitions), Brietzke, Santos and Silva (2013), and Garvan's paper itself.
 
+A second search, on 2026-12-28, for a dossier meant for a human reader, is in [DOSSIER.md](DOSSIER.md): still
+not found; Hickerson's Theorem 5.0 writes the three functions as differences of Dyson rank counts modulo 7,
+checked here to `m = 60` (`rank_check.py`).
+
 Conclusion: **not found in the sources read**. The proof is a few lines from the definitions, so the statement
 may well be known to people who work with these functions, or be considered too easy to state. No claim that it
 is new.

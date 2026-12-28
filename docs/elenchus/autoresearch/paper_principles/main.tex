@@ -74,7 +74,7 @@ involution with an ideal of anomalies; an inert prime that makes a descent work 
 reduced to one hypothesis and a finite check) and three rules of method. This research journal writes each
 principle as precise statements and records, for each, what is proved in Lean~4 (kernel-checked, standard axioms
 only), what is certified by exact or interval computation, what is read in the literature, what is wrong as
-written, and what is open. Version~0.1 ended on ten open statements, O6 in two parts O6 and O6b; six of them (O2, O3, O5, O6 in the form of the fourth moment, O10, and O6b: the roots of $A_2^k$ in version~1.1, those of $E_8$, a spherical 7-design and not an 8-design, in this version~1.2) are now proved in Lean, O1 is narrowed to a relation without integral, and five remain open; the section on round~9 adds eight more (N1 to N8). Version~1.2 also adds, in Lean, that the roots of each of the 23 rootful Niemeier lattices form a spherical 3-design and not a 4-design, and records that two kept inequalities, H84 and H85, are in the literature. Made precise, each principle is a classical fact,
+written, and what is open. Version~0.1 ended on ten open statements, O6 in two parts O6 and O6b; six of them (O2, O3, O5, O6 in the form of the fourth moment, O10, and O6b: the roots of $A_2^k$ in version~1.1, those of $E_8$, a spherical 7-design and not an 8-design, in this version~1.2) are now proved in Lean, O1 is narrowed to a relation without integral, and five remain open; the section on round~9 adds eight more (N1 to N8). Version~1.2 also adds, in Lean, that the roots of each of the 23 rootful Niemeier lattices form a spherical 3-design and not a 4-design, and records that two kept inequalities, H84 and H85, are in the literature. Version~1.3 adds round~10 (H110 to H143), around the project's frustrated-optimality laboratory: exact cross-checks of its floating-point thresholds, charged sums that are Euler products, and a written proof that the cubic stacking of triangular layers has the least Gaussian energy among all periodic stackings, with or without the condition that consecutive layers differ; it lists six more open statements (T1 to T6). Made precise, each principle is a classical fact,
 an elementary lemma or a reading, and none is a new theory. What the programme adds is narrower: its instances are
 machine-checked, its failures are kept with what replaced them, its open parts are written as statements. Among the
 instances: for formal power series over any commutative ring, the law $D(u)\,D(-u/D(u)) = 1$ is equivalent to an
@@ -193,6 +193,11 @@ every scale (Proposition~\ref{prop:stacking}), and the real parts of the zeros o
 $\Z^6$ have an explicit supremum, between $3.46$ and $3.48$ (Proposition~\ref{prop:zsix}). The pull request of
 the round was merged the same day. Section~\ref{sec:round9} was added to this text afterwards.
 
+\paragraph{27 December 2026: round 10.} A run of the loop around the project's frustrated-optimality
+laboratory gave \TenAll{} statements, H110 to H143: \TenKeep{} kept, \TenKnown{} known, \TenDiscard{} discarded,
+\TenFalse{} refuted. Most are exact cross-checks of what the laboratory computes in floating point; the round was
+merged the same day. Section~\ref{sec:round10}, which describes it, was added in version~1.3.
+
 \paragraph{27 December 2026, later: version 1.0.} Version~0.1 of this text ended on ten open statements. Seven
 Lean modules written afterwards settle five of them, O2, O3, O5, O6 and O10, in the form given in
 Section~\ref{sec:open}; their index is \nolinkurl{PrinciplesOpenItems.lean}. A reading of the law of Gordon and
@@ -223,6 +228,17 @@ whose proof was not read), and H68 is Corollary~2.1.2 of \cite{Chan2005Cranks}; 
 \emph{known}. The part modulo~5 of H12 is \cite{Waldherr2010}, the case $m = 0$ of H42 follows from
 \cite{ChenJiZang2017}; the rest of H12, H14 and H42 stays open.
 \leaninput{h45}
+
+\paragraph{28 December 2026, later: this version (1.3).} Section~\ref{sec:round10} describes round~10. Its
+Proposition~\ref{prop:stackfree} extends Proposition~\ref{prop:stacking} to stackings without the condition that
+consecutive layers differ; it is a written proof, not in Lean. A second literature search on H45, made for a
+dossier meant for a human reader (\nolinkurl{docs/elenchus/autoresearch/hypothesis_h45/DOSSIER.md}), found no
+statement of it; the inequality $a_0 \le a_1 \le a_2$ is very probably folklore. By Theorem~5.0 of
+\cite{Hickerson1988b}, $a_0(m) = N(0,7,7m) - N(2,7,7m)$, $a_1(m) = N(2,7,7m-1) - N(3,7,7m-1)$ and
+$a_2(m) = N(1,7,7m+2) - N(2,7,7m+2)$, where $N(r,7,n)$ counts the partitions of $n$ whose rank is $r$ modulo~7
+(checked here for $m \le 60$ in exact arithmetic, \st{B}); so H45 is also a set of equalities and inequalities
+between rank counts, such as $N(0,7,14) = N(2,7,14)$. Nothing in the statement of H45 changed. The rest of the text is that of version~1.2, with the
+counts brought up to date.
 
 \section{Principle 1: descent to a minimal level}\label{sec:p1}
 
@@ -690,6 +706,8 @@ certificate is an independent check of the first and of a consequence of the sec
 
 \input{generated/round9.tex}
 
+\input{generated/round10.tex}
+
 \section{The three rules of method}\label{sec:method}
 
 \paragraph{E1. The kernel against analytic interfaces.} Algebra, combinatorics and arithmetic are done in Lean;
@@ -812,7 +830,8 @@ Table~\ref{tab:certified} and for the exact programs; \st{X} for the exploration
 Version~0.1 of this text ended on ten open statements, O1 to O10. Table~\ref{tab:settled} lists the five that are
 now proved in Lean, and O6b, in the form proved, with their index in \nolinkurl{PrinciplesOpenItems.lean} (the
 revised O6b, on $E_8$, is restated there too, as \nolinkurl{principle4_O6b_E8} and \nolinkurl{principle4_O6b_E8_iff});
-Table~\ref{tab:open} lists what is open now. The new modules were built by the producer on one machine;
+Table~\ref{tab:open} lists what is open now; the open statements of rounds 9 and 10 are in
+Tables~\ref{tab:open9} and~\ref{tab:open10}. The new modules were built by the producer on one machine;
 Section~\ref{sec:verif} says what else checked them. No human has read them.
 
 \begin{longtable}{@{}lp{0.52\textwidth}p{0.33\textwidth}@{}}

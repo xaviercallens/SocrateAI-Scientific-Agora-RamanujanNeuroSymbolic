@@ -40,6 +40,7 @@ import lean_statements as ls  # noqa: E402  (round 5: the function that copies a
 import make_register as reg  # noqa: E402
 sys.path.insert(0, str(HERE))
 import round9_facts as r9  # noqa: E402  (round 9: macros and table of round9.tex, read from the result files)
+import round10_facts as r10  # noqa: E402  (round 10: the same for round10.tex)
 
 REPO: Path = ls.REPO
 sys.path.insert(0, str(REPO / "dualscale" / "ci"))
@@ -149,13 +150,16 @@ def bib_entry(bib: str, key: str) -> str:
 
 
 def paper_source() -> str:
-    """main.tex with the section of round 9 in the place where main.tex reads it, so that the checks made on the
-    source (names set in code font, citations, a proof after every statement, markers) cover both files."""
+    """main.tex with the sections of rounds 9 and 10 in the places where main.tex reads them, so that the checks
+    made on the source (names set in code font, citations, a proof after every statement, markers) cover all three
+    files."""
     main = (HERE / "main.tex").read_text(encoding="utf-8")
-    line = "\\input{generated/round9.tex}"
-    if main.count(line) != 1:
-        raise SystemExit(f"main.tex must read the section of round 9 once: {line}")
-    return main.replace(line, (HERE / "round9.tex").read_text(encoding="utf-8"))
+    for rnd in ("round9", "round10"):
+        line = f"\\input{{generated/{rnd}.tex}}"
+        if main.count(line) != 1:
+            raise SystemExit(f"main.tex must read the section {rnd} once: {line}")
+        main = main.replace(line, (HERE / f"{rnd}.tex").read_text(encoding="utf-8"))
+    return main
 
 
 def macro(name: str, rows: list[str]) -> str:
@@ -377,6 +381,8 @@ def generate() -> dict[str, object]:
     rows = reg.load()
     nine_facts, nine_rows = r9.generate(tex, {r["id"]: r["title"] for r in rows})
     (GEN / "round9.tex").write_text((HERE / "round9.tex").read_text(encoding="utf-8"), encoding="utf-8")
+    ten_facts, ten_rows = r10.generate(tex, {r["id"]: r["title"] for r in rows})
+    (GEN / "round10.tex").write_text((HERE / "round10.tex").read_text(encoding="utf-8"), encoding="utf-8")
     counts = Counter(r["status"] for r in rows)
     dates = round_dates(rows)
     rounds = sorted({r["round"] for r in rows}, key=lambda x: int(x))
@@ -568,14 +574,17 @@ def generate() -> dict[str, object]:
         else "",
         "CISentence": ci_sentence, "VSentence": v_sentence,
     }
-    raw = {"CatalanCoeffs", "CISentence", "VSentence", "TreeState", "OoneBound"} | set(nine_facts)
+    raw = {"CatalanCoeffs", "CISentence", "VSentence", "TreeState", "OoneBound"} | set(nine_facts) | set(ten_facts)
+    if set(nine_facts) & set(ten_facts) or (set(nine_facts) | set(ten_facts)) & set(facts):
+        raise SystemExit("a macro of round 9 or 10 has the name of another macro")
     facts.update(nine_facts)
+    facts.update(ten_facts)
     (GEN / "facts.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v if k in raw else tex(v)}}}\n"
                                            for k, v in facts.items()), encoding="utf-8")
     tables = (macro("RoundRows", rrows) + macro("LeanCIRows", lrows) + macro("NiemeierRows", nrows)
               + macro("CertifiedRows", crow) + macro("ProgramRows", prow) + macro("VRows", vrows)
               + macro("VNotCovered", [f"\\item {x}" for x in v_not] or ["\\item the whole text"])
-              + macro("RoundNineRows", nine_rows))
+              + macro("RoundNineRows", nine_rows) + macro("RoundTenRows", ten_rows))
     (GEN / "tables.tex").write_text(tables, encoding="utf-8")
 
     # --- names in main.tex ---------------------------------------------------------------------------------

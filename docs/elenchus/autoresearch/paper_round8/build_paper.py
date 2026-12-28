@@ -133,7 +133,10 @@ def generate() -> dict[str, object]:
             f"a working tree: commit {head[:7]} of the repository plus {len(dirty)} paths that are not committed")
     # The article is about rounds 1 to 8 (H01 to H88). The register has grown since; later rounds are left out,
     # and the statuses are those of the register today (after the literature review of 28 December 2026).
-    rows = [r for r in reg.load() if int(r["id"][1:]) <= 88]
+    every = reg.load()
+    rows = [r for r in every if int(r["id"][1:]) <= 88]
+    later = [r for r in every if int(r["id"][1:]) > 88]
+    later_rounds = sorted({int(r["round"]) for r in later})
     corrections = {k: v for k, v in reg.CORRECTIONS.items() if int(k[1:]) <= 88}
     counts = Counter(r["status"] for r in rows)
     kept = [r for r in rows if r["status"] == "keep"]
@@ -189,6 +192,9 @@ def generate() -> dict[str, object]:
     facts = {
         "PaperDate": paper["paper_date"], "PaperVersion": paper["paper_version"], "ToolchainMain": "Lean " + toolchain,
         "BaseCommit": head[:7], "TreeState": tree,
+        "NLater": len(later), "NAll": len(every), "LaterFirst": min(int(r["id"][1:]) for r in later),
+        "LaterLast": max(int(r["id"][1:]) for r in later),
+        "LaterRounds": " and ".join(str(x) for x in later_rounds),
         "NHyp": len(rows), "NKeep": counts["keep"], "NKnown": counts["known"], "NFalse": counts["false"],
         "NDiscard": counts["discard"], "NLevelL": levels["L"], "NLevelC": levels["C"], "NLevelF": levels["F"],
         "NCorr": len(corrections), "NCorrNew": n_new, "NCorrNone": n_none,

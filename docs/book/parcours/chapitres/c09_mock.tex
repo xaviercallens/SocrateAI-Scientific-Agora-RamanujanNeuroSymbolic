@@ -1,4 +1,4 @@
-\chapter{Second détour : trois fonctions mock thêta d'ordre 7}\label{ch:mock}
+\chapter{Deuxième détour : trois fonctions mock thêta d'ordre 7}\label{ch:mock}
 
 \section{L'hypothèse H45 du registre}
 
@@ -31,7 +31,15 @@ Une hypothèse n'a de valeur que si elle n'est pas déjà connue. Les sources lu
 pages de l'OEIS des trois suites (aucun commentaire sur la positivité, les zéros ou une comparaison) ; l'article
 de Sharma \citep{Sharma2025}, lu en entier (des modèles de partitions pour les trois fonctions, aucune inégalité
 entre elles) ; une recherche de prépublications et deux recherches sur le web, sans résultat. Les articles
-d'Andrews (1986), de Hickerson (1988) et de Selberg (1938) n'ont pas été ouverts.
+d'Andrews (1986), de Hickerson (1988) et de Selberg (1938) n'avaient pas été ouverts.
+
+Une seconde recherche, le 28 décembre 2026, faite pour un dossier destiné à un lecteur humain
+(\code{hypothesis\_h45/DOSSIER.md} dans le dépôt), a lu en partie l'article de Hickerson sur l'ordre 7
+\citep{Hickerson1988b}, celui de Garvan de 2019 et les notices de zbMATH : rien non plus. Elle a trouvé une autre
+lecture des trois fonctions : d'après le théorème 5.0 de Hickerson, $a_0(m)=N(0,7,7m)-N(2,7,7m)$, où $N(r,7,n)$
+compte les partitions de $n$ dont le rang de Dyson vaut $r$ modulo 7 (identités vérifiées ici par un calcul exact
+pour $m\le60$). L'énoncé H45 dit donc aussi, par exemple, $N(0,7,14)=N(2,7,14)$. Les articles d'Andrews de 1985
+et de 2009, et celui de Bringmann et Kane de 2010 sur les signes des différences de rangs, n'ont pas pu être lus.
 
 Conclusion : l'énoncé n'a \emph{pas été trouvé dans les sources lues}. Sa preuve tient en quelques lignes à
 partir des définitions ; il est sans doute connu des spécialistes, ou jugé trop facile pour être écrit. Aucune

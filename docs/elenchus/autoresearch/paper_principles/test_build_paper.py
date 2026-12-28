@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Controls of the checks of build_paper.py that the cross-family reading of 27 December 2026 found too weak
-(findings F1 to F4), and of the checks added with the section of round 9 (R9): each bad input must be refused, and
+(findings F1 to F4), and of the checks added with the sections of rounds 9 (R9) and 10 (R10): each bad input must be refused, and
 the real files must pass. Exit code 1 if a control fails.
 
     python3 test_build_paper.py
@@ -102,6 +102,32 @@ def main() -> int:
         r9.check, altered("H101", lambda d: d["run_detail"]["M(3.44), M(3.46), M(3.48), M(3.50) (display of the enclosures)"]
                           .__setitem__(2, [3.9, 4.0])))
     res["R9: an enclosure too wide for the decimals printed is refused"] = refused(r9.decimals, 3.9112, 3.9113, 4)
+    # round 10: the same checks for round10.tex, and the design errors it names
+    cut10 = full.index("\\begin{proof}", full.index("\\label{prop:stackfree}"))
+    res["R10: a commented-out proof in round10.tex is refused"] = refused(
+        bp.check_source, full[:cut10] + "% " + full[cut10:])
+    r10, good10 = bp.r10, bp.r10.load()
+
+    def altered10(hid: str, change) -> dict:  # noqa: ANN001
+        bad = copy.deepcopy(good10)
+        change(bad[hid])
+        return bad
+
+    ctl = "controls (True = perturbed statement still holds)"
+    res["R10: the real result files pass"] = not refused(r10.check, good10)
+    res["R10: a status that is not the one of the text is refused"] = refused(
+        r10.check, altered10("H132", lambda d: d.update(status="known")))
+    res["R10: a control that did not fail outside the named design errors is refused"] = refused(
+        r10.check, altered10("H131", lambda d: d["run_detail"][ctl].update(
+            {next(iter(d["run_detail"][ctl])): True})))
+    res["R10: a named design error whose control now fails is refused"] = refused(
+        r10.check, altered10("H125", lambda d: d["run_detail"][ctl].update(
+            {k: False for k in d["run_detail"][ctl]})))
+    res["R10: a word below the cubic stacking in H132 is refused"] = refused(
+        r10.check, altered10("H132", lambda d: d["run_detail"].update({"certified negative": [["ABAB", "1/2"]]})))
+    res["R10: an enclosure of M_0(3.35) that reaches 4 is refused"] = refused(
+        r10.check, altered10("H126", lambda d: d["run_detail"][
+            "M_0(3.3), M_0(3.35), M_0(3.4), M_0(3.45) (display of the enclosures)"].__setitem__(1, [3.9, 4.0])))
     for name, ok in res.items():
         print(("ok    " if ok else "WRONG ") + name)
     print(f"{sum(res.values())} of {len(res)} controls pass")

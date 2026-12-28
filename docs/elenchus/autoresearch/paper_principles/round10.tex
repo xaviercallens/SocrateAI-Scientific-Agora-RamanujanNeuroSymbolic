@@ -1,0 +1,239 @@
+% Section of round 10 (H110 to H143). Read by main.tex through generated/round10.tex, a copy that build_paper.py
+% writes. Every number printed through a macro \Ten... comes from the result files (round10_facts.py); the build
+% stops when a result file no longer says what this text says in words.
+\section{Round 10: charged lattice sums, stackings of layers, depleted lattices}\label{sec:round10}
+
+\paragraph{The round.} The owner asked for a run of the loop around the project's frustrated-optimality
+laboratory, a sibling repository that computes lattice sums with charges, stacking energies and zero-free
+half-planes, mostly in floating point. The \TenAll{} statements are H110 to H143; each was written to a file and
+frozen before its first run, and the SHA-256 of each frozen text is in
+\nolinkurl{docs/elenchus/autoresearch/round10_frozen_sha256.tsv} and in the result file. \TenKeep{} were kept,
+\TenKnown{} were found in the literature or are classical, \TenDiscard{} were discarded and \TenFalse{} are false
+(Table~\ref{tab:round10}). Most of the known ones are exact cross-checks of numbers that the laboratory computed
+in floating point; that is what the round was for. One kept family comes with a short argument that proves more
+than the run tested: it is written below as Proposition~\ref{prop:stackfree}, with its proof. It is not in Lean
+and no human has read it.
+
+{\small
+\begin{longtable}{@{}llp{0.38\textwidth}lrrr@{}}
+\toprule
+id & group & title of the hypothesis file & status & cases & controls & seconds \\
+\midrule
+\endhead
+\RoundTenRows
+\bottomrule
+\caption{The \TenAll{} statements of round~10. ``Controls'': perturbed statements found false, out of those
+written in the falsification plan before the run; where one did not fail, the result file says why (see the end of
+the section). Groups: CS, charged sums and Euler products; ST, stackings of layers; DE, depleted lattices and
+equal density; RA, the exact search for infinite products. Generated from the result files.}\label{tab:round10}
+\end{longtable}}
+
+\subsection{Charged sums that are Euler products}
+
+A charge order on a lattice $\Lambda$ is a function $c$ on $\Lambda$, and its sum is
+$Z_c(s) = \sum_{0 \ne v} c(v)|v|^{-2s}$; write $a_c(n)$ for the sum of $c(v)$ over the $v$ with $|v|^2 = n$. The
+laboratory computes such sums for crystal structures by enumeration. When the generating function
+$\sum_n a_c(n)q^n$ is a known theta product, $Z_c$ is a finite combination of Euler products and its zeros off
+the critical lines can be read off.
+
+\emph{Cubic structures} (H110, H114, H115). On $\Z^3$ the number of odd coordinates of a vector is its norm
+modulo~4; so the rock-salt order, the order by columns and the order by layers have coefficients
+$r_3(n)$ times a value of a Krawtchouk polynomial of $n \bmod 4$ (H110, elementary; \st{B} for
+$n \le 400$). The sums of the zinc-blende, caesium-chloride, rock-salt and diamond structures satisfy two linear
+relations, $2a_{\mathrm{ZnS}}(n) - a_{\mathrm{CsCl}}(n) = a_{\mathrm{NaCl}}(n/4)$ and
+$a_{\mathrm{dia}}(n) + a_{\mathrm{ZnS}}(n) = r_3(n/4) + a_{\mathrm{NaCl}}(n/4)$ (H114, counted as known; \st{B} for
+$n \le 1200$); so a real zero of the rock-salt function is a point where $2Z_{\mathrm{ZnS}} = Z_{\mathrm{CsCl}}$.
+For the ideal cubic perovskite, with charges $2$, $4$, $-2$ on the sites $A$, $B$, $O$, the three site sums are
+combinations of the two sums the laboratory has already certified: $b_A = 6a_{\mathrm{col}} - 2a_{\mathrm{NaCl}}$,
+$b_B = 12a_{\mathrm{col}} + 4a_{\mathrm{NaCl}}$, $b_O = 2a_{\mathrm{col}} + 2a_{\mathrm{NaCl}}$ (H115, \st{B} for
+$n \le 400$; for every $n$ by the weights of the parity classes, a written argument). The laboratory treats the
+perovskite as a new material; it is not one, for these sums. H115 was not found in one query of the Madelung
+literature, where it may well be.
+
+\emph{$E_8$} (H118, H119). Let $v = (1, 1, 0, \dots, 0)$, a root of $E_8$, and
+$B(m) = \sum_{x \in E_8,\ |x|^2 = 2m} (-1)^{x \cdot v}$, the sum of a character of $E_8/2E_8$. By enumeration of $E_8$ for $m \le 10$ and through
+theta series for $m \le 2000$ (\TenEightCases{} cases),
+\begin{gather*}
+B(m) = 16\,\sigma_3(m) - 288\,\sigma_3(m/2) + 512\,\sigma_3(m/4), \\
+\sum_{m \ge 1} \frac{B(m)}{m^s} = 16\,(1 - 2^{1-s})(1 - 2^{4-s})\,\zeta(s)\,\zeta(s-3)
+\end{gather*}
+(H119, \st{B} on the range; for every $m$ it would follow from the absence of cusp forms of weight~4 on
+$\Gamma_0(4)$, a fact cited and not checked here). The character with kernel $D_8$ gives $\theta_4^8$, the
+alternating sum of $\Z^8$ (H118, known). Both charged sums of $E_8$ are single Euler products with one extra
+polynomial at the prime~2, so their zeros off the line $\operatorname{Re} s = 2$ lie on $\operatorname{Re} s = 4$
+and $\operatorname{Re} s = 1$.
+
+\emph{Planar orders, calibrations} (all known, \st{B} on their ranges). The 120-degree order of the triangular
+lattice and the binary honeycomb crystal have the same sums, with generating function the cubic theta function
+$b(q) = \prod_j (1 - q^j)^3/(1 - q^{3j})$ of \cite{BorweinBorwein1991} and Dirichlet series
+$3(3^{1-s} - 1)\zeta(s)L(s, \chi_{-3})$ (H120). The order $q = 0$ of the kagome lattice gives
+$2(4^{1-s} - 1)\zeta(s)L(s, \chi_{-3})$ (H121); the CuO$_2$ plane seen from a copper,
+$-8(1 - 2^{1-s})(1 + 2^{-s})\zeta(s)L(s, \chi_{-4})$, and seen from an oxygen, the checkerboard of $\Z^2$
+(H122); the order $\cos(2\pi(x+2y)/5)$ of $\Z^2$, $(5^{1-s} - 1)\zeta(s)L(s, \chi_{-4})$, through Ramanujan's
+product $\prod_n (1-q^n)(1-q^{4n})(1+q^{10n-5})$ (H113). The alternating sum of $\Z^{12}$ is an Eisenstein part
+minus $16L(\eta(2\tau)^{12}, s)$, a sum of two Euler products like that of $\Z^6$ (H128, with H129 for $\Z^{24}$).
+
+\emph{A rule of the laboratory, tested where the answer is known} (H123, \st{B}). The laboratory predicts the
+heights of the zeros of a charged sum from its first two non-zero layers (``two-layer rule''). On eleven sums whose
+Dirichlet series is $N(p^{-s})$ times a plain Euler product, with $N$ a polynomial with rational roots (each
+identity checked for $n \le 4096$, \TenRuleCases{} cases), the rule gives the exact set of heights for
+\TenRuleAgree{} and a different set for \TenRuleDiffer: the kagome order $q = 0$, the order $\cos(2\pi(x+2y)/5)$
+and the uncharged $D_4$. It is exact when the ratio of the first two layers is a power of the prime of $N$; it
+fails when the first two layers do not see that prime (kagome: layers $1$ and $3$, prime~$2$). For the sums that
+are not Euler products (rock salt, caesium chloride, \dots) the rule stays a heuristic (\st{X}).
+
+\emph{Zero-free half-planes by a majorant} (H125, H126). The argument of Proposition~\ref{prop:zsix} applies to
+other sums whose zero condition is a quotient of Euler products with non-negative coefficients. For the order of
+$\Z^4$ with one alternating direction, $\sum_{v \ne 0} (-1)^{v_1}|v|^{-2s}$, the zero condition is $R(s) = -1$
+with $|R(s)| \le M_1(\operatorname{Re} s)$, where
+$M_1(\sigma) = 2x^2(1+4x)(1-2x)\zeta(\sigma)\zeta(\sigma-1)/(L(\sigma)L(\sigma-1))$, $x = 2^{-\sigma}$,
+$L = L(\cdot, \chi_{-4})$. Rational interval arithmetic gives $M_1(2.3) = \TenMoneLow\ldots < 1 <
+M_1(2.15) = \TenMoneHigh\ldots$, so this sum has no zero with $\operatorname{Re} s \ge 2.3$; since also
+$M_1(2.2) = \TenMoneMid\ldots > 1$, the method cannot reach below a point between $2.2$ and $2.3$ (H125; the inequalities \st{B}, the implication a written argument). For the Epstein
+zeta function of $\Z^6$, without charges, $16\zeta(s-2)L(s) - 4\zeta(s)L(s-2)$, the same reasoning with
+$M_0(\sigma) = (1+4x)(1-4x)\zeta(\sigma-2)L(\sigma)/((1-x)^2\zeta(\sigma)L(\sigma-2))$ gives
+$M_0(3.35) = \TenMzeroLow\ldots < 4 < M_0(3.3) = \TenMzeroHigh\ldots$: no zero with
+$\operatorname{Re} s \ge 3.35$ (H126), a smaller bound than the $3.48$ of the charged sum (H101). Whether, as in
+Proposition~\ref{prop:zsix}, the root of $M_0 = 4$ (or of $M_1 = 1$) is the supremum of the real parts of the
+zeros was not examined (T3 below).
+
+\emph{First-layer dominance, cross-checked} (H116, H117, H130, known). The laboratory certifies half-planes
+where the first layer of a sum dominates all the others. Independent code, with other arithmetic and another
+bound on the tail, gives the six inequalities $S(\sigma) < 1 < S(\sigma')$ at
+$(\sigma, \sigma') = (\TenNaclBelow, \TenNaclAbove)$ for rock salt and $(\TenColBelow, \TenColAbove)$ for the
+order by columns, as the laboratory found (2.29 and 2.531), and $(\TenTriBelow, \TenTriAbove)$ for the
+three-state order, below the laboratory's $1.9635$, whose tail bound used $|c| \le 1$ where H111 gives the exact
+coefficients. For caesium chloride and zinc blende the brackets are $(\TenCsclBelow, \TenCsclAbove)$ and
+$(\TenZnsBelow, \TenZnsAbove)$, against certified half-planes of $2.363$ and $2.2065$ in the laboratory. For the
+Leech lattice, $D(13.412) < 1 < D(13.411)$ (H130), given Deligne's bound \cite{Deligne1974} for $\tau$ beyond
+$m = 4000$: the laboratory's $13.412$ is confirmed, and the method cannot give $13.411$. All are \st{B} given the
+coefficient formulas they use beyond the enumerated range (elementary, not machine-checked).
+
+\subsection{Stackings of layers}\label{sec:stackfree}
+
+Section~\ref{sec:stacking} proved that among stackings of triangular layers in which consecutive layers differ,
+the cubic one has the least and the hexagonal one the greatest Gaussian energy. Round~10 asked four questions
+around that statement.
+
+\emph{Honeycomb layers} (H131, \st{B}). A honeycomb layer of type $t \in \{A, B, C\}$ is the triangular lattice
+minus one of its three cosets of index~3. For six words and every in-plane squared distance $e \le 60$
+(\TenPairCases{} cases), the number of pairs of atoms $k$ layers apart at in-plane distance $e$ is
+$R_0(e) + R_1(e) + (1 - \rho_k(s))(R_1(e) - R_0(e))/2$, with $R_0$, $R_1$ the counts of the two kinds of
+registry, and $\sum_e (R_0(e) - R_1(e))q^e = b(q) > 0$ on $(0, 1)$. So for graphite-type stackings the energy is a
+constant plus $\tfrac12 b(q)\sum_k \rho_k(s)x^{k^2}$: the same word problem as for close-packed layers, with $b(q)$
+as coupling, and Proposition~\ref{prop:stacking} orders them: rhombohedral $ABC$ below Bernal $AB$ at every
+scale. The pair formula for every word and every $e$ is a class-counting argument, written in the hypothesis file
+and not machine-checked. This is a statement about Gaussian pair energies of ideal layers, not about graphite.
+
+\emph{Without the condition that consecutive layers differ} (H132). The run tested the lower bound of
+Proposition~\ref{prop:stacking} for every word of length at most~10 over three letters, with no condition, at
+$x = j/20$ (\TenClassesThree{} classes of words up to the symmetries, \st{B}); the closest word to the cubic one
+is \textsf{\TenNearThree} for most $x$. The argument extends to every period and every scale:
+
+\begin{proposition}\label{prop:stackfree}
+Let $L \ge 1$, $s \colon \Z/L \to \{A, B, C\}$ any map, and $0 < x < 1$. Then
+$\sum_{k \ge 1} (\rho_k(s) - [3 \mid k])\,x^{k^2} \ge 0$, with equality exactly when $s_{i+1} \ne s_i$ and
+$s_{i+3} = s_i$ for every $i$.
+\end{proposition}
+
+\begin{proof}
+Keep the notation of the proof of Proposition~\ref{prop:stacking}: $\rho_k(s) = \sum_j w_j\cos(2\pi jk/L)$ with
+$w$ a probability measure on $\Z/L$, $w_0 \ge 1/3$, and $S(s) = \sum_{k \in \Z}\rho_k(s)x^{k^2} = \sum_j
+w_j\Theta(u_j)$. Neither fact used the condition on consecutive layers; that condition was used only to say that
+the mean $\sum_j w_j u_j = \rho_1$ is~$0$. Without it, $\rho_1 \ge 0$. Each factor
+$(1 - x^{2n})(1 + 2x^{2n-1}u + x^{4n-2})$ of $\Theta$ is positive and strictly increasing in $u$ on $[-1, 1]$, so
+$\Theta$ is strictly increasing there; it is convex, as shown before. Write $w = \tfrac13\delta_1 + \tfrac23\nu$
+as before; $\nu$ is a probability measure on $[-1, 1]$ with mean $\tfrac32(\rho_1 - \tfrac13) \ge -\tfrac12$.
+Jensen's inequality and the monotonicity of $\Theta$ give
+$\int\Theta\,d\nu \ge \Theta(\tfrac32\rho_1 - \tfrac12) \ge \Theta(-\tfrac12)$, hence
+$S(s) \ge \tfrac13\Theta(1) + \tfrac23\Theta(-\tfrac12) = S(ABC)$, which is the inequality. If equality holds,
+the second inequality forces $\rho_1 = 0$, that is $s_{i+1} \ne s_i$ for every $i$, and the case of equality of
+Proposition~\ref{prop:stacking} applies. The converse is that of Proposition~\ref{prop:stacking}.
+\end{proof}
+
+Since $\rho_k \le 1$, the word $A$ repeated (all layers in the same position) has the greatest value of every such
+sum; so, with Remark~\ref{rem:energy}, whose formula for $E_s$ does not use the condition on consecutive layers,
+the cubic stacking has the least Gaussian energy among all periodic stackings of triangular layers on three
+positions, and the stacking $AA\ldots$ the greatest (a written argument; the physics of layers that sit directly
+above each other is not discussed). This is H132 for every period and every scale. With H131, the same holds for
+honeycomb layers: $ABC < AB < AA$.
+
+\emph{Polytypes} (H133, \st{B}; H134, false). At the 99 points $x = j/100$ the polytypes $3C$, $6H$, $15R$, $4H$,
+$2H$ are ordered by their hexagonalities $0, \tfrac13, \tfrac25, \tfrac12, 1$; with $9R$ inserted the chain breaks
+at $x = 91/100$, the reversal of H105. H134 guessed that among balanced words of period~12 no word is the greatest
+at every scale; at the three scales tested the same class is the greatest, and the guess is false.
+
+\emph{Four registries} (H135, \st{B}; H136, discarded). With four equivalent positions, the cycle $ABCD$ is the
+only minimiser among the \TenClassesFour{} classes of words of length at most~10, at the 19 scales $x = j/20$ (the
+closest word is \textsf{\TenNearFour}). The proof above does not transfer: its Jensen bound is not attained (at
+$x = 1/2$ it is $\TenJensen$, negative, while the least value of the sum over the words is
+$\TenJensenLeast$). With four registries the minimality of the cycle is an observation (\st{C}), not a theorem.
+H136, the same with five letters on a shorter range, was discarded as a repetition.
+
+\emph{Square layers} (H137, \st{B}). With the four registries of the half lattice of $\Z^2$, which are not
+equivalent (three couplings), among the \TenClassesSquare{} classes of words of length at most~8 the alternation of
+the two diagonal registries (the body-centred stacking) is the only minimiser at $(z, x) = (\tfrac12, \tfrac12)$
+and is not a minimiser at $(\tfrac1{100}, \tfrac12)$, where a zigzag 4-cycle is lower, as predicted. The best
+stacking depends on the scale.
+
+\subsection{Depleted lattices at equal density}
+
+\emph{Removing a coset of $\Z^2$} (H138, \st{B}). For the \TenSublattices{} sublattices $M$ of $\Z^2$ of index
+$2 \le m \le 6$ and $p = j/20$, the lattice $\Z^2$ minus one coset of $M$, rescaled to the density of $\Z^2$, has a
+greater Gaussian energy than $\Z^2$, with equality only for the checkerboard $D_2$ (whose complement is a copy of
+$\Z^2$); the smallest certified margin is $\TenMargin$. $\Z^2$ is not universally optimal, so this does not follow
+from an optimality theorem. The same for the triangular lattice (H139) would follow from the universal optimality
+of $A_2$ among periodic configurations, a recent result on which \cite{FaulhuberPetersen2026} builds and which was
+not read here; it was discarded as a conditional corollary. In dimension~1 it follows from the universal
+optimality of $\Z$ \cite{CohnKumar2007} (H140, known).
+
+\emph{Kagome against honeycomb} (H141, \st{B}; H142, discarded). At equal density, the kagome lattice has the lower
+Gaussian energy for $p = j/40$ with $j \le \TenKagomeLast$ and the honeycomb lattice for the other points of the
+grid of \TenKagomeGrid{} points: one change of sign, predicted before the run between $j = 28$ and $j = 31$. Both
+are above the triangular lattice (H84, H85); between themselves the order depends on the scale. That the sign
+changes only once on $(0, 1)$ is a conjecture (\st{C}). H142, the same for two depleted square lattices, was
+discarded as a repetition.
+
+\subsection{An exact search for infinite products, and a prediction that was wrong}
+
+H143 ran the project's exact search for eta-quotients on \TenRamaSeries{} generating functions of the round, with
+a prediction written beforehand: \TenRamaPredicted{} of them are infinite products with exponents of period at
+most~24. The search returned \TenRamaFound{} (all confirmed on 160 coefficients, with a planted wrong candidate
+refused); the two unpredicted ones are the kagome order $q = 0$, $\theta_4(q)\theta_4(q^3)$, a classical identity
+of the cubic theta functions, and the CuO$_2$ plane seen from a copper,
+$4\eta(q)^2\eta(q^8)^5/(\eta(q^2)\eta(q^4)^2\eta(q^{16})^2)$, both then checked modulo $q^{2001}$. The statement
+is false; the engine was right and the prediction wrong. A candidate of the search is not a proof (\st{B} on the
+coefficients checked).
+
+\subsection{What round 10 leaves open, and who checked it}
+
+\begin{longtable}{@{}lp{0.62\textwidth}p{0.23\textwidth}@{}}
+\toprule
+id & statement & kind of work \\
+\midrule
+\endhead
+T1 & Proposition~\ref{prop:stackfree} in Lean, with Proposition~\ref{prop:stacking} (N5). & Lean: Fourier
+analysis on $\Z/L$, the triple product, Jensen \\ \addlinespace[1mm]
+T2 & The cycle of length~4 minimises every Gaussian stacking energy over four equivalent registries, for every
+period and every scale (H135). & a new argument \\ \addlinespace[1mm]
+T3 & Whether the roots of $M_0 = 4$ and $M_1 = 1$ are the suprema of the real parts of the zeros of the Epstein
+zeta function of $\Z^6$ and of the single-stripe sum of $\Z^4$, as in Proposition~\ref{prop:zsix}. & Kronecker and
+Rouch\'e, then a certified zero \\ \addlinespace[1mm]
+T4 & H115, H119 and the pair formula of H131 for every $n$, $m$, $e$ and every word. & Lean: parity and coset
+classes \\ \addlinespace[1mm]
+T5 & One change of sign on $(0, 1)$ for H141; where the minimiser of H137 changes. & asymptotics with explicit
+error \\ \addlinespace[1mm]
+T6 & The literature not read: the Madelung literature for H115; arXiv:1909.07112 for H126; Travěnec and
+\v{S}amaj, and McPhedran and coauthors, for H125; B\'etermin's papers on the kagome and honeycomb lattices for
+H141. & read \\
+\bottomrule
+\caption{Open statements of round~10.}\label{tab:open10}
+\end{longtable}
+
+\paragraph{Who checked this section.} One AI agent (Claude) wrote the \TenAll{} statements, the programs that
+tested them, Proposition~\ref{prop:stackfree} and this section. Nothing of round~10 is in Lean. \TenDesignCount{}
+controls did not fail, in \TenDesign; each result file says why, and each is a design error of the control (it was
+weaker than the statement, or did not change it), not a failure of the statement. No run took more than
+\TenMaxSeconds~s. One program (H130) was corrected after its first launch, with the statement unchanged; the
+correction is in its result file. The reading by a model of another family recorded in Section~\ref{sec:verif}
+covers this section only for the version it read. No human has read this section.

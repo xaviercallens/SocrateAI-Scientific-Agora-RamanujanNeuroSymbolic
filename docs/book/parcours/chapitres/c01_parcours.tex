@@ -1,0 +1,72 @@
+\chapter{Le parcours en une page}\label{ch:parcours}
+
+En 1916, Ramanujan étudie les coefficients d'un produit infini, qu'il note $\tau(n)$, et remarque qu'ils
+ressemblent, modulo le nombre premier 691, à une somme de puissances de diviseurs. Soixante ans plus tard, les
+mêmes coefficients servent à compter les vecteurs des réseaux pairs unimodulaires de dimension 24, ceux que
+Niemeier a classés. Les plus courts de ces vecteurs, les racines, se répartissent sur la sphère d'une façon
+très régulière : ils forment ce que Delsarte, Goethals et Seidel ont appelé un design sphérique.
+
+Ce livre suit ce fil d'un bout à l'autre, et il le fait d'une manière particulière : chaque étape est un énoncé
+écrit dans le langage de l'assistant de preuve Lean~4 et vérifié par son noyau. Le dépôt dont il est tiré contient
+bien d'autres choses (\RegistreTotal{} hypothèses numérotées, dont \RegistreGardees{} gardées, \RegistreConnues{}
+retrouvées dans la littérature, \RegistreFausses{} réfutées et \RegistreEcartees{} écartées). Ici on ne suit
+qu'une ligne, avec deux détours.
+
+\begin{center}
+\begin{tikzpicture}[
+    boite/.style={draw=encre, line width=0.6pt, rounded corners=2pt, text width=92mm, align=left,
+                  inner sep=2.2mm, font=\small},
+    cote/.style={font=\footnotesize\sffamily\color{gris}, text width=38mm, align=left},
+    node distance=5.2mm]
+  \node[boite] (a) {\textbf{La fonction $\tau$.} $q\prod_{n\ge 1}(1-q^n)^{24}=\sum \tau(n)q^n$, et
+      $\tau(n)\equiv\sigma_{11}(n) \pmod{691}$.};
+  \node[boite, below=of a] (b) {\textbf{Les réseaux de rang 24.} Le nombre de vecteurs de norme $2m$ d'un réseau
+      pair unimodulaire s'écrit avec $\sigma_{11}(m)$ et $\tau(m)$.};
+  \node[boite, below=of b] (c) {\textbf{Les 23 réseaux à racines.} $r_N(2m)=r_\Lambda(2m)+24h\,\tau(m)$, où
+      $\Lambda$ est le réseau de Leech et $h$ le nombre de Coxeter.};
+  \node[boite, below=of c] (d) {\textbf{La somme sur les racines.} $\sum_v (v,x)(v,y)=2h\,(x,y)$ : elle est
+      proportionnelle à la forme exactement quand il n'y a qu'un nombre de Coxeter.};
+  \node[boite, below=of d] (e) {\textbf{Le design.} Les racines, ramenées sur la sphère unité, forment un
+      design sphérique de force 3, et pas de force 4.};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[-{Stealth[length=2.2mm]}, encre, line width=0.6pt] (\x) -- (\y);
+  \node[cote, right=4mm of a] {chapitre \ref{ch:tau}};
+  \node[cote, right=4mm of b] {chapitre \ref{ch:reseaux}};
+  \node[cote, right=4mm of c] {chapitres \ref{ch:reseaux} et \ref{ch:racines}};
+  \node[cote, right=4mm of d] {chapitre \ref{ch:somme}};
+  \node[cote, right=4mm of e] {chapitres \ref{ch:designs} et \ref{ch:fil}};
+\end{tikzpicture}
+\end{center}
+
+Les deux détours : les 240 racines de $E_8$, qui forment un design de force 7 (chapitre~\ref{ch:e8}), et une
+hypothèse du registre sur trois fausses fonctions thêta de Ramanujan (\emph{mock theta functions}), menée
+jusqu'à une preuve
+(chapitre~\ref{ch:mock}).
+
+\section*{Comment lire ce livre}
+
+On y trouve quatre sortes d'affirmations, et il vaut mieux ne pas les confondre.
+
+\begin{description}[leftmargin=7mm, style=nextline]
+\item[Théorème, proposition, lemme.] L'énoncé est démontré en Lean. Il est suivi d'une démonstration en mots,
+puis de l'énoncé Lean lui-même, découpé dans le fichier source, avec le nom du fichier et la ligne. La
+démonstration en mots est une explication : c'est l'énoncé Lean que le noyau a vérifié.
+\item[Énoncé classique (non formalisé ici).] Il vient de la littérature et n'est pas en Lean dans ce dépôt. Il
+est là pour situer le reste. La bibliographie dit, pour chaque référence, si le texte a été ouvert pour ce travail
+ou non ; le plus souvent il ne l'a pas été.
+\item[Calcul exact.] Un programme en arithmétique exacte (entiers et fractions) a recalculé le nombre, sans
+partager de code avec les fichiers Lean. C'est un second calcul, pas une preuve.
+\item[Ce qui manque.] Le chapitre~\ref{ch:ouvert} en fait la liste. Le point le plus important est dit dès
+maintenant : le lien classique entre $\tau$ et les designs passe par un argument de Venkov sur les formes
+modulaires de poids 14, et \emph{cet argument n'est pas formalisé ici}. Ce qui est démontré en Lean, c'est que le
+même nombre $h$ apparaît des deux côtés, et pourquoi.
+\end{description}
+
+\section*{Deux bibliothèques, deux versions de Lean}
+
+Les énoncés sur $\tau$ et sur les designs sont dans le paquet \code{dualscale/lean} du dépôt (Lean
+\ToolchainPrincipal{}, avec la bibliothèque Mathlib). Les énoncés sur les réseaux sont dans le paquet
+\code{dualscale/lean-niemeier} (Lean \ToolchainNiemeier{}), parce qu'ils s'appuient sur TauCeti
+\citep{TauCeti2026}, une bibliothèque tierce écrite par des contributeurs d'IA, qui construit le réseau de Leech
+et les 23 réseaux de Niemeier à racines et démontre que leurs séries thêta sont modulaires. TauCeti sert ici de
+base de confiance : ses définitions n'ont été relues par aucun mathématicien, et le
+chapitre~\ref{ch:verification} y revient.

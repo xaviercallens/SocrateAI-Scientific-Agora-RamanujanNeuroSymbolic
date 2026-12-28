@@ -1,0 +1,100 @@
+\chapter{Les designs sphériques}\label{ch:designs}
+
+\section{La définition}
+
+Une façon de dire qu'un ensemble fini de points de la sphère est « bien réparti » est de demander qu'il calcule
+exactement les moyennes des polynômes de petit degré. C'est la notion introduite par Delsarte, Goethals et
+Seidel \citep{DelsarteGoethalsSeidel1977}.
+
+\begin{definition}[design sphérique]
+Soit $E$ un espace euclidien de dimension finie. Un ensemble fini non vide $X$ de vecteurs unitaires de $E$ est
+un \emph{$t$-design sphérique} si, pour toute fonction polynomiale $f$ de degré au plus $t$ sur $E$, la moyenne
+de $f$ sur $X$ est égale à la moyenne de $f$ sur la sphère unité (pour la mesure de surface).
+\end{definition}
+\enlean{design}
+
+Les « fonctions polynomiales de degré au plus $t$ » sont écrites sans coordonnées : ce sont les combinaisons
+linéaires de produits d'au plus $t$ formes linéaires $x\mapsto\ps ax$.
+\enlean{polyFun}
+
+Le fichier démontre que, dans les coordonnées de n'importe quelle base orthonormée, ce sont exactement les
+fonctions données par les polynômes de degré total au plus $t$ (\lean{mem\_polyFun\_iff\_mvPolynomial}) : la
+définition est donc la définition habituelle. La moyenne sur la sphère utilise la mesure de surface de Mathlib.
+
+\begin{exemple}
+Deux points opposés $\pm u$ forment un 1-design : la moyenne d'une forme linéaire y est nulle, comme sur la
+sphère. Les six racines de $A_2$, ramenées sur le cercle unité, forment un 5-design et pas un 6-design
+(chapitre~\ref{ch:e8}).
+\end{exemple}
+
+\section{Un critère par les moments}
+
+Vérifier la définition polynôme par polynôme est impossible ; on se ramène à des sommes de puissances de
+produits scalaires. Pour la force 3, il suffit de trois identités.
+
+\begin{theoreme}[critère pour la force 3]\label{th:critere3}
+Soit $X$ un ensemble fini non vide de vecteurs unitaires. Si, pour tout $a$ de $E$,
+$\sum_{x\in X}\ps ax=0$, $\sum_{x\in X}\ps ax^3=0$ et $\sum_{x\in X}\ps ax^2=c\,\|a\|^2$ pour une constante $c$,
+alors $X$ est un 3-design.
+\end{theoreme}
+\begin{proof}
+Une fonction polynomiale de degré au plus 3 est combinaison de constantes, de formes linéaires, de produits de
+deux et de trois formes linéaires. Par polarisation, les produits de deux formes s'écrivent avec des carrés
+$\ps ax^2$, et ceux de trois formes avec des cubes $\ps ax^3$. Sur la sphère, la moyenne d'une fonction impaire
+est nulle, et la moyenne de $\ps ax^2$ vaut $\|a\|^2/n$ : la mesure est invariante par les isométries, et la
+somme des $\ps{e_i}x^2$ sur une base orthonormée vaut 1. Sur $X$, les hypothèses donnent $0$, $0$ et
+$c\|a\|^2/|X|$. En prenant pour $a$ les vecteurs d'une base orthonormée et en sommant, $|X|=c\,n$, donc les
+deux moyennes de degré 2 coïncident aussi.
+\end{proof}
+\enlean{critereTrois}
+
+Le dépôt a aussi le critère pour la force 5 (et, au chapitre~\ref{ch:e8}, pour la force 7) pour un ensemble égal à
+son opposé, avec les constantes de Venkov $1/n$, $3/(n(n+2))$, $15/(n(n+2)(n+4))$ \citep{Venkov2001,Nossek2013}.
+
+\section{Les racines d'un réseau sur la sphère}
+
+Pour parler de sphère, il faut placer le réseau dans un espace euclidien réel. Une \emph{réalisation} d'un réseau
+$L$ est une application $\Z$-linéaire $\varphi$ de $L$ dans un espace euclidien $E$ qui conserve le produit
+scalaire. Les racines, divisées par leur norme $\sqrt2$, sont alors des vecteurs unitaires.
+
+\begin{definition}[les racines unitaires]
+Pour un réseau défini positif $L$ et une réalisation $\varphi$, \code{unitRoots} est l'ensemble fini des
+$\varphi(v)/\sqrt2$, $v$ racine de $L$.
+\end{definition}
+\enlean{racinesUnite}
+
+\begin{theoreme}[force 3]\label{th:force3}
+Soit $L$ un réseau défini positif qui a au moins une racine et dont la somme sur les racines est un multiple de sa
+forme. Dans toute réalisation qui engendre l'espace, les racines unitaires forment un 3-design.
+\end{theoreme}
+\begin{proof}
+L'ensemble des racines est égal à son opposé, donc les sommes des puissances impaires de $\ps ax$ sont nulles :
+les termes en $x$ et $-x$ se compensent. Si $\sum_v (v,y)(v,z)=c\,(y,z)$ sur le réseau, l'identité s'étend par
+linéarité à l'espace engendré, qui est $E$ : $\sum_x\ps ax^2=(c/2)\,\|a\|^2$ sur les racines unitaires (le
+facteur $1/2$ vient de la division par $\sqrt2$). Le théorème~\ref{th:critere3} s'applique.
+\end{proof}
+\enlean{forceTrois}
+
+La force 4 est impossible dès que la dimension est assez grande, pour une raison purement arithmétique.
+
+\begin{theoreme}[pas de force 4 en dimension 10 ou plus]\label{th:pas4}
+Dans un espace de dimension $n\ge 10$, les racines unitaires d'un réseau entier défini positif ne forment jamais
+un 4-design.
+\end{theoreme}
+\begin{proof}
+Supposons que les $N$ racines unitaires forment un 4-design. Les moyennes sur la sphère de $\ps ax^2$ et
+$\ps ax^4$ valent $\|a\|^2/n$ et $3\|a\|^4/(n(n+2))$, donc
+$\sum_x\ps ax^2=N\|a\|^2/n$ et $\sum_x\ps ax^4=3N\|a\|^4/(n(n+2))$. Prenons pour $a$ l'image d'une racine
+$\alpha$, de sorte que $\|a\|^2=2$ et que $\ps ax=k/\sqrt2$ avec $k=(\alpha,v)$ entier. Pour un entier,
+$k^2\le k^4$, avec inégalité stricte pour $v=\alpha$ où $k=2$. En sommant sur les racines,
+$\sum k^2<\sum k^4$, c'est-à-dire $2\cdot 2N/n<4\cdot 12N/(n(n+2))$, soit $n+2<12$ : $n<10$.
+\end{proof}
+\enlean{pasQuatre}
+
+\begin{remarque}[la borne 10]
+La borne est celle que donne cet argument. En dimension 9, les deux identités forceraient
+\RacinesForceesDimNeuf{} racines, plus que n'en a aucun système de racines de rang 9 (au plus
+\RacinesMaxRangNeuf) : l'énoncé reste vrai, mais par la classification, qui n'est pas en Lean. En dimension 8 il
+est faux : les 240 racines de $E_8$ forment un 7-design. Parmi les types de la table, ceux dont les racines
+vérifient l'identité de degré 4 sont \TypesAvecDegreQuatre{} (calcul exact).
+\end{remarque}

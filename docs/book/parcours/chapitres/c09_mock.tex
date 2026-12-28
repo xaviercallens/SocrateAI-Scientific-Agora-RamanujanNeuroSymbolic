@@ -1,0 +1,102 @@
+\chapter{Second détour : trois fausses fonctions thêta d'ordre 7}\label{ch:mock}
+
+\section{L'hypothèse H45 du registre}
+
+Dans sa dernière lettre à Hardy, en 1920, Ramanujan décrit des fonctions qu'il appelle \emph{mock theta
+functions}. Parmi celles d'ordre 7 figurent trois séries \citep{Watson1936,Andrews1986Fifth,Hickerson1988b} :
+\[
+  F_0=\sum_{n\ge0}\frac{q^{n^2}}{(q^{n+1};q)_n},\qquad
+  F_1=\sum_{n\ge0}\frac{q^{n^2}}{(q^{n};q)_n},\qquad
+  F_2=\sum_{n\ge0}\frac{q^{n(n+1)}}{(q^{n+1};q)_{n+1}},
+\]
+avec $(x;q)_n=(1-x)(1-xq)\cdots(1-xq^{n-1})$. Notons $a_0(m)$, $a_1(m)$, $a_2(m)$ leurs coefficients de $q^m$.
+Ce sont des nombres de partitions, donc des entiers positifs ou nuls :
+
+\begin{center}\TableMock\end{center}
+
+L'hypothèse H45 du registre du dépôt disait : $a_0\le a_1\le a_2$. Elle avait été testée sur une fenêtre finie,
+et un fichier Lean démontrait déjà l'ordre pour tout $m$ (\lean{ordering}) ; restaient ouverts les ensembles
+exacts où deux suites sont égales, et les zéros de $a_0$.
+
+\begin{remarque}[une convention]
+Habituellement $F_1$ commence à $n=1$ (suite A053276 de l'OEIS, avec $a_1(0)=0$). Le fichier Lean garde le
+terme $n=0$, égal à 1, si bien que $a_1(0)=1$. Les énoncés en $m=0$ dépendent de ce choix : avec la convention
+habituelle, l'ordre n'échoue qu'en $m=0$, et les deux listes ci-dessous perdent 0. Les vingt premiers termes
+des trois suites de l'OEIS sont ceux du calcul.
+\end{remarque}
+
+\section{Avant de démontrer : la littérature}
+
+Une hypothèse n'a de valeur que si elle n'est pas déjà connue. Les sources lues avant d'écrire la preuve : les
+pages de l'OEIS des trois suites (aucun commentaire sur la positivité, les zéros ou une comparaison) ; l'article
+de Sharma \citep{Sharma2025}, lu en entier (des modèles de partitions pour les trois fonctions, aucune inégalité
+entre elles) ; une recherche de prépublications et deux recherches sur le web, sans résultat. Les articles
+d'Andrews (1986), de Hickerson (1988) et de Selberg (1938) n'ont pas été ouverts.
+
+Conclusion : l'énoncé n'a \emph{pas été trouvé dans les sources lues}. Sa preuve tient en quelques lignes à
+partir des définitions ; il est sans doute connu des spécialistes, ou jugé trop facile pour être écrit. Aucune
+nouveauté n'est revendiquée.
+
+\section{L'énoncé et sa preuve}
+
+\begin{theoreme}[H45, complet]\label{th:h45}
+Pour tout $m\ge0$ :
+\begin{enumerate}[label=(\alph*)]
+\item $a_0(m)\le a_1(m)\le a_2(m)$ ;
+\item $a_0(m)=a_1(m)$ si et seulement si $m\in\{\MockEgauxUn\}$ ;
+\item $a_1(m)=a_2(m)$ si et seulement si $m\in\{\MockEgauxDeux\}$ ;
+\item $a_0(m)=0$ si et seulement si $m\in\{\MockZeros\}$ ;
+\item $a_1(m)\ge1$ et $a_2(m)\ge1$.
+\end{enumerate}
+\end{theoreme}
+
+\begin{proof}
+\emph{Les deux différences.} Comme $(q^n;q)_n=(1-q^n)(q^{n+1};q)_{n-1}$ et
+$(q^{n+1};q)_n=(q^{n+1};q)_{n-1}(1-q^{2n})$, et que $\frac1{1-q^n}=\frac{1+q^n}{1-q^{2n}}$, le terme $n\ge1$ de
+$F_1$ est celui de $F_0$ multiplié par $1+q^n$. Donc
+\[
+  F_1-F_0=\sum_{n\ge1}\frac{q^{n^2+n}}{(q^{n+1};q)_n}.
+\]
+De même, le terme $n+1$ de $F_1$ vaut $q^{n+1}$ fois le terme $n$ de $F_2$, et l'on trouve
+\[
+  F_2-F_1=\sum_{n\ge1}\frac{q^{n^2+n}}{(q^{n+2};q)_n}.
+\]
+Ces deux séries ont des coefficients positifs ou nuls, ce qui donne (a).
+
+\emph{Où une différence est nulle.} Le coefficient de $q^m$ dans $\frac{q^{e}}{(q^{n+1};q)_n}$ est le nombre de
+partitions de $m-e$ en parts comprises entre $n+1$ et $2n$. Pour $F_1-F_0$, le terme $n=1$ compte les
+partitions de $m-2$ en parts égales à 2, le terme $n=2$ celles de $m-6$ en parts 3 et 4, et les termes
+$n\ge3$ commencent en $q^{12}$. La différence est donc nulle exactement quand $m-2$ est impair ou négatif,
+$m-6$ n'est pas une somme de 3 et de 4, et $m<12$ ; les entiers qui ne sont pas sommes de 3 et de 4 sont
+\LacunesTroisQuatre{} (et les négatifs). Cela laisse $\{\MockEgauxUn\}$. Le même raisonnement pour $F_2-F_1$, avec
+les parts 3 à partir de $q^2$ ($n=1$), 4 et 5 à partir de $q^6$ ($n=2$, lacunes \LacunesQuatreCinq), 5, 6 et 7 à
+partir de $q^{12}$ ($n=3$, lacunes \LacunesCinqSixSept), et les termes $n\ge4$ qui commencent en $q^{20}$,
+donne (c).
+
+\emph{Les zéros de $a_0$.} Le terme $n=0$ de $F_0$ vaut 1, le terme $n=1$ est $q/(1-q^2)$, qui atteint tous
+les $m$ impairs, et le terme $n=2$ est $q^4/((1-q^3)(1-q^4))$, qui atteint les $m$ tels que $m-4\ge0$ soit une
+somme de 3 et de 4, c'est-à-dire tous les $m\ge4$ sauf 5, 6 et 9. Les termes $n\ge3$ commencent en $q^9$. Un $m$
+pair non nul n'est donc manqué que pour $m=2$ et $m=6$, et ces deux-là ne sont atteints par aucun terme.
+
+\emph{Positivité.} Hors de 2 et 6, $a_1\ge a_0\ge1$ ; en ces deux points on lit $a_1(2)=1$ et $a_1(6)=2$. Enfin
+$a_2\ge a_1$.
+\end{proof}
+\enlean{mock}
+
+En Lean, les séries sont des séries formelles à coefficients rationnels, $P_k=1/(1-q^k)$ et
+$Q(lo,hi)=\prod_{lo\le k<hi}P_k$ ; les deux différences sont des théorèmes, et les ensembles exacts se
+démontrent par des lemmes de support (le coefficient est nul hors des sommes des parts permises) et un témoin
+explicite pour chaque $m$ restant.
+\enlean{mockTermes}
+\enlean{mockCoefficients}
+\enlean{mockUn}
+\enlean{mockDeux}
+
+Le programme de calcul exact a recalculé les trois suites jusqu'à $m=\MockFenetre$ par deux méthodes (produit de
+séries, et dénombrement de partitions par récurrence jusqu'à 80) : aucun écart avec le théorème.
+
+\section{Ce que cela change pour le registre}
+
+L'hypothèse H45 était classée « gardée », avec un fichier Lean pour l'ordre. Elle a maintenant une preuve
+complète pour tout $m$. Changer son niveau dans le registre est une décision de l'auteur, pas des agents qui ont
+écrit la preuve.

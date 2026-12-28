@@ -1,0 +1,146 @@
+\chapter{La somme sur les racines}\label{ch:somme}
+
+\section{Une forme bilinéaire fabriquée avec les racines}
+
+Soit $S$ un ensemble fini de vecteurs d'un espace muni d'une forme bilinéaire symétrique $B$. On lui associe une
+seconde forme bilinéaire,
+\[
+  Q_S(x,y) \;=\; \sum_{v\in S} B(v,x)\,B(v,y) ,
+\]
+qui mesure comment les vecteurs de $S$ « voient » $x$ et $y$. Si $S$ est très symétrique, on s'attend à ce que
+$Q_S$ ne privilégie aucune direction, c'est-à-dire à ce que $Q_S$ soit un multiple de $B$. Le théorème
+suivant dit exactement quand cela se produit pour des racines, et avec quelle constante.
+
+\begin{theoreme}[la forme des racines est un multiple de la forme]\label{th:forme}
+Soit $V$ un espace vectoriel de dimension $n$ sur $\Q$, muni d'une forme bilinéaire symétrique non dégénérée $B$,
+et soit $S$ un ensemble fini de vecteurs de $V$ tel que :
+\begin{enumerate}[label=(\roman*)]
+\item $B(v,v)=2$ pour tout $v$ de $S$ ;
+\item $S$ est stable par ses réflexions : $s_a(v)=v-B(v,a)\,a$ est dans $S$ pour tous $a$, $v$ de $S$ ;
+\item $S$ contient une base $e_1,\dots,e_n$ de $V$ avec $B(e_i,e_j)\in\{0,-1\}$ pour $i\ne j$ ;
+\item le graphe sur $\{1,\dots,n\}$ dont les arêtes sont les paires avec $B(e_i,e_j)=-1$ est connexe.
+\end{enumerate}
+Alors, pour tous $x$, $y$ de $V$,
+\[
+  n\sum_{v\in S}B(v,x)\,B(v,y) \;=\; 2\,|S|\;B(x,y).
+\]
+\end{theoreme}
+
+\begin{proof}
+Notons $Q=Q_S$. Comme $B(a,a)=2$, la réflexion $s_a$ conserve $B$, et d'après (ii) elle permute $S$ ; en
+changeant d'indice dans la somme on obtient $Q(s_a x,s_a y)=Q(x,y)$ pour tout $a$ de $S$.
+
+\emph{Deux vecteurs orthogonaux de $S$.} Si $B(a,b)=0$, alors $s_a(a)=-a$ et $s_a(b)=b$, donc
+$Q(a,b)=Q(-a,b)=-Q(a,b)$ et $Q(a,b)=0$.
+
+\emph{Deux vecteurs de $S$ avec $B(a,b)=-1$.} Alors $s_a(b)=b+a$, donc
+$Q(b,b)=Q(b+a,b+a)=Q(b,b)+2Q(a,b)+Q(a,a)$, d'où $2Q(a,b)=-Q(a,a)$. En échangeant les rôles,
+$2Q(a,b)=-Q(b,b)$. Donc $Q(a,a)=Q(b,b)$.
+
+\emph{La base.} D'après le point précédent, $i\mapsto Q(e_i,e_i)$ prend la même valeur aux deux bouts de chaque
+arête du graphe. Le graphe est connexe : cette valeur est une constante, notons-la $2c$. Les trois cas ($i=j$,
+$B(e_i,e_j)=0$, $B(e_i,e_j)=-1$) donnent alors $Q(e_i,e_j)=c\,B(e_i,e_j)$ pour tous $i$, $j$. Deux formes
+bilinéaires qui coïncident sur une base sont égales : $Q=c\,B$.
+
+\emph{La constante.} Soit $\omega_1,\dots,\omega_n$ la base duale de $(e_i)$ pour $B$, qui existe parce que $B$
+est non dégénérée : $B(e_i,\omega_j)$ vaut 1 si $i=j$ et 0 sinon. Tout vecteur $v$ s'écrit
+$v=\sum_i B(v,e_i)\,\omega_i$, donc $B(v,v)=\sum_i B(v,e_i)B(v,\omega_i)$. En sommant sur $S$,
+\[
+  2\,|S| \;=\; \sum_{v\in S}B(v,v) \;=\; \sum_i Q(e_i,\omega_i) \;=\; \sum_i c\,B(e_i,\omega_i) \;=\; c\,n .
+\]
+Donc $c=2|S|/n$, ce qui est l'énoncé.
+\end{proof}
+\enlean{formeRacines}
+
+L'hypothèse (iv) est écrite en Lean sans parler de chemins : toute fonction sur les indices qui prend la même
+valeur aux deux bouts de chaque arête est constante. C'est la forme sous laquelle la connexité sert dans la
+preuve. Les fichiers contiennent la vérification pour les diagrammes des types $A$, $D$ et $E$
+(\lean{diagramConnected\_A}, \lean{diagramConnected\_D}, \lean{diagramConnected\_E}).
+
+\begin{remarque}[les quatre hypothèses servent]
+Le programme de calcul exact contient des témoins négatifs. Si l'on retire une paire $\pm v$ aux six racines
+de $A_2$, l'ensemble n'est plus stable par réflexions et la forme $Q$ n'est plus proportionnelle à $B$. Pour
+$A_1\times A_2$, dont le graphe n'est pas connexe, $Q$ vaut $4$ fois la forme sur un morceau et $6$ fois sur
+l'autre. Ces lignes sont dans le fichier de sorties du dossier \code{thread\_tau\_designs}.
+\end{remarque}
+
+\section{Un réseau de racines, puis plusieurs}
+
+Pour le réseau de racines d'un type $A$, $D$ ou $E$, l'ensemble $S$ des racines vérifie les quatre hypothèses,
+avec les racines simples pour base. Comme $|S|=n\,h$, la constante $2|S|/n$ vaut $2h$.
+
+\begin{theoreme}[la somme sur les racines d'un réseau de racines]\label{th:reseauracines}
+Soit $t$ un type $A_n$, $D_n$ ($n\ge 4$), $E_6$, $E_7$ ou $E_8$, de rang $n$, et $R$ l'ensemble des racines de son
+réseau de racines. Alors $n\sum_{v\in R}(v,x)(v,y)=2\,|R|\,(x,y)$, c'est-à-dire
+$\sum_{v\in R}(v,x)(v,y)=2h\,(x,y)$.
+\end{theoreme}
+\begin{proof}
+On applique le théorème~\ref{th:forme} dans l'espace rationnel du réseau. (i) vient de la définition d'une
+racine. (ii) : une réflexion conserve le réseau et la norme, donc envoie une racine sur une racine. (iii) : la
+matrice de Gram des racines simples est la matrice de Cartan du type, dont les coefficients hors de la diagonale
+valent 0 ou $-1$. (iv) : le diagramme est connexe. Le nombre de racines est celui que donne TauCeti.
+\end{proof}
+\enlean{reseauRacines}
+
+Dans cet énoncé, \code{rootSum L x y} est la somme $\sum_v (v,x)(v,y)$ sur les racines $v$ du réseau $L$. Elle
+est écrite comme une somme « finie par convention » (\code{finsum}), qui vaudrait 0 si le réseau avait une
+infinité de racines ; tous les énoncés portent sur des réseaux définis positifs, où les racines sont en nombre
+fini.
+
+Prenons maintenant une somme orthogonale de réseaux de racines, de nombres de Coxeter $h_1,\dots,h_k$. Ses
+racines sont celles des morceaux, et la somme sur les racines vaut $2h_i\,(x_i,y_i)$ sur le morceau $i$, et 0
+entre deux morceaux différents. Elle est proportionnelle à la forme si et seulement si tous les $2h_i$ sont
+égaux.
+
+\begin{theoreme}[un seul nombre de Coxeter]\label{th:iff}
+Pour une liste de composants de types $A$, $D$, $E$, la somme sur les racines de la somme orthogonale de leurs
+réseaux de racines est un multiple de la forme si et seulement si tous les composants ont le même nombre de
+Coxeter. Si de plus le rang total est 24, cela se produit exactement pour les 23 lignes de la table.
+\end{theoreme}
+\begin{proof}
+Les racines d'une somme orthogonale de réseaux pairs définis positifs sont les racines des morceaux : un vecteur
+de norme 2 qui aurait deux composantes non nulles serait la somme de deux vecteurs de norme au moins 2 chacun.
+D'après le théorème~\ref{th:reseauracines}, la somme sur les racines est donc la forme diagonale par blocs de
+coefficients $2h_i$. Elle est égale à $c$ fois la forme si et seulement si $2h_i=c$ pour tout $i$. La seconde
+phrase combine ce résultat avec le théorème~\ref{th:enumeration}.
+\end{proof}
+\enlean{sommeIff}
+\enlean{sommeRangee}
+
+Le premier énoncé dit « un même $h$ avec \code{numRoots = rank * h} pour chaque composant » : c'est la
+définition du nombre de Coxeter commun.
+
+\section{Les 23 réseaux de Niemeier à racines}
+
+\begin{theoreme}[la somme sur les racines d'un réseau de Niemeier]\label{th:sommeniemeier}
+Soit $N$ le réseau d'une ligne de la table, de nombre de Coxeter $h$. Pour tous $x$, $y$ de l'espace rationnel
+de $N$,
+\[
+  \sum_{v \text{ racine de } N}(v,x)(v,y) \;=\; 2h\,(x,y).
+\]
+\end{theoreme}
+\begin{proof}
+Le réseau $N$ contient le réseau de racines de la ligne, dans le même espace et avec la même forme, et il n'a pas
+d'autres vecteurs de norme 2 : ce sont deux théorèmes de TauCeti. Sa somme sur les racines est donc celle du
+réseau de racines, à laquelle le théorème~\ref{th:iff} s'applique avec un seul nombre de Coxeter.
+\end{proof}
+\enlean{sommeNiemeier}
+
+On peut maintenant mettre côte à côte les deux apparitions de $h$ : celle du théorème~\ref{th:niemeier}, qui
+vient des formes modulaires, et celle du théorème~\ref{th:sommeniemeier}, qui vient de la géométrie des racines.
+
+\begin{proposition}[$\tau$ et les racines dans une même identité]\label{pr:tausomme}
+Avec les mêmes notations, pour tout $m\ge 0$ et tous $x$, $y$,
+\[
+  12\,\tau(m)\sum_{v \text{ racine de } N}(v,x)(v,y) \;=\; \bigl(r_N(2m)-r_\Lambda(2m)\bigr)\,(x,y).
+\]
+\end{proposition}
+\begin{proof}
+Le membre de gauche vaut $12\,\tau(m)\cdot 2h\,(x,y)=24h\,\tau(m)\,(x,y)$ par le
+théorème~\ref{th:sommeniemeier}, et $24h\,\tau(m)=r_N(2m)-r_\Lambda(2m)$ par le théorème~\ref{th:niemeier}.
+\end{proof}
+\enlean{tauSomme}
+
+Cette proposition est vraie, et il faut la lire pour ce qu'elle est : le produit de deux faits démontrés
+séparément. Elle ne déduit pas l'un de l'autre. Le chapitre~\ref{ch:fil} revient sur ce point, qui est le plus
+délicat du livre.

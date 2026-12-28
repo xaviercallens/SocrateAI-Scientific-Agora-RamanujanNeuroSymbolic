@@ -1,0 +1,87 @@
+\chapter{Le fil en un seul énoncé}\label{ch:fil}
+
+\section{Les 23 réseaux sont des 3-designs, et pas plus}
+
+\begin{theoreme}[force exacte des racines d'un réseau de Niemeier]\label{th:niemeierdesign}
+Soit $N$ le réseau d'une ligne de la table, et $\varphi$ une réalisation de $N$ qui engendre un espace euclidien
+$E$. Pour tout entier $t$, les racines unitaires de $N$ forment un $t$-design si et seulement si $t\le3$.
+\end{theoreme}
+\begin{proof}
+Par le théorème~\ref{th:sommeniemeier}, la somme sur les racines vaut $2h$ fois la forme, et $N$ a $24h>0$
+racines : le théorème~\ref{th:force3} donne la force 3, donc toutes les forces $t\le 3$. L'espace $E$ est de
+dimension 24 (une réalisation est injective sur une base), et le théorème~\ref{th:pas4} interdit la force 4,
+donc toute force $t\ge4$.
+\end{proof}
+\enlean{niemeierIff}
+
+L'hypothèse « une réalisation existe » n'est pas vide : le fichier en construit une dans
+$\R^{24}$, par une base orthonormée de l'espace réel du réseau.
+
+\begin{proposition}[existence]
+Pour chaque ligne, il existe une réalisation de $N$ dans l'espace euclidien de dimension 24 dans laquelle les
+racines unitaires forment un 3-design et pas un 4-design.
+\end{proposition}
+\begin{proof}
+La forme du réseau, étendue aux réels, est définie positive ; une base orthonormée pour elle donne une isométrie
+vers $\R^{24}$, qu'on restreint au réseau. Elle engendre, et le théorème~\ref{th:niemeierdesign} s'applique.
+\end{proof}
+\enlean{existe}
+
+\section{L'énoncé final}
+
+Le dernier théorème du fil met toutes les étapes côte à côte, de façon qu'une seule commande
+\code{\#print axioms} couvre toute la chaîne.
+
+\begin{theoreme}[de la congruence de $\tau$ au design des racines]\label{th:fil}
+Pour une ligne de nombre de Coxeter $h$ et de réseau $N$, un entier $m\ge1$ et une réalisation de $N$ qui
+engendre $E$ :
+\begin{enumerate}[label=(\arabic*)]
+\item $691$ divise $\tau(m)-\sigma_{11}(m)$ ;
+\item $65520$ divise $r_\Lambda(2m)$ ;
+\item $r_N(2m)=r_\Lambda(2m)+24h\,\tau(m)$ ;
+\item les racines unitaires de $N$ sont $24h$ vecteurs,
+\item qui forment un 3-design,
+\item et pas un 4-design ;
+\item pour tout $a$ de $E$, $24\,\tau(m)\sum_x\ps ax^2=\bigl(r_N(2m)-r_\Lambda(2m)\bigr)\|a\|^2$, la somme portant
+sur les racines unitaires.
+\end{enumerate}
+\end{theoreme}
+\begin{proof}
+(1) est le théorème~\ref{th:691}, (2) la proposition sur le réseau de Leech, (3) le théorème~\ref{th:niemeier}.
+(4) : $\varphi$ est injective et la division par $\sqrt2$ aussi, donc il y a autant de racines unitaires que de
+racines. (5) et (6) : théorème~\ref{th:niemeierdesign}. (7) : sur les racines unitaires
+$\sum_x\ps ax^2=h\,\|a\|^2$ (preuve du théorème~\ref{th:force3}) ; on multiplie par $24\tau(m)$ et on utilise
+(3).
+\end{proof}
+\enlean{fil}
+
+\section{Ce que ce théorème relie, et ce qu'il ne relie pas}
+
+\encadre{Le même nombre $h$ apparaît des deux côtés. Du côté de $\tau$, la série thêta de $N$ est celle du
+réseau de Leech plus $24h$ fois celle de $\tau$. Du côté des racines, la somme des carrés des produits
+scalaires avec les racines unitaires vaut $h\|a\|^2$. Le point (7) multiplie l'un par l'autre : c'est une
+identité vraie, et c'est la conjonction de deux faits démontrés séparément.
+
+\smallskip
+\textbf{Il ne déduit pas le design de $\tau$, ni $\tau$ du design.} Le design est démontré ici à partir des
+systèmes de racines, ligne par ligne ; aucune forme modulaire n'intervient dans les chapitres~\ref{ch:somme}
+et~\ref{ch:designs}.}
+
+Dans la littérature, le lien est plus profond et va dans l'autre sens. Pour \emph{n'importe quel} réseau pair
+unimodulaire de rang 24, Venkov considère la série thêta pondérée par un polynôme harmonique de degré 2. C'est
+une forme parabolique de poids 14 pour $\mathrm{SL}_2(\Z)$, et il n'y en a pas d'autre que zéro. Il en déduit,
+sans connaître le réseau, que la somme sur les racines est proportionnelle à la forme, puis que tous les
+composants ont le même nombre de Coxeter, et de là la liste des 23 systèmes de racines \citep{Venkov1978}.
+
+\begin{classique}[Venkov]
+Pour tout réseau pair unimodulaire $L$ de rang 24 et toute couche non vide de $L$, les vecteurs de cette couche,
+ramenés sur la sphère, forment un 3-design. En particulier, si $L$ a des racines, la somme sur ses racines est un
+multiple de sa forme.
+\end{classique}
+
+Dans ce livre, le théorème~\ref{th:iff} est la \emph{moitié algébrique} de cet argument : parmi les listes de
+composants $A$, $D$, $E$ de rang total 24, celles dont la somme sur les racines est un multiple de la forme sont
+exactement les 23 lignes. La \emph{moitié analytique}, l'absence de forme parabolique de poids 14 appliquée à
+un réseau quelconque, n'est pas formalisée ; ni le fait classique que les racines d'un réseau forment une somme
+de réseaux de racines de types $A$, $D$, $E$. C'est le premier manque de la liste du
+chapitre~\ref{ch:ouvert}.

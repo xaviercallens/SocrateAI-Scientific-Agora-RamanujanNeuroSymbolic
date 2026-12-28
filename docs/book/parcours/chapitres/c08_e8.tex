@@ -1,0 +1,95 @@
+\chapter{Premier détour : les 240 racines de \texorpdfstring{$E_8$}{E8}}\label{ch:e8}
+
+\section{Le réseau \texorpdfstring{$E_8$}{E8} en coordonnées}
+
+Le réseau $E_8$ est l'ensemble des vecteurs de $\R^8$ dont les coordonnées sont toutes entières ou toutes demi-entières,
+et dont la somme des coordonnées est paire. Pour rester dans les entiers, le fichier Lean double les coordonnées :
+un vecteur $v=2x$ est dans $E_8$ si ses coordonnées sont toutes paires ou toutes impaires et si leur somme est
+divisible par 4.
+\enlean{ehuitRacines}
+
+Les racines sont de deux sortes : les $112$ vecteurs $\pm e_i\pm e_j$, et les $128$ vecteurs
+$(\pm\frac12,\dots,\pm\frac12)$ avec un nombre pair de signes moins. Le théorème ci-dessus dit que la liste
+construite est exactement l'ensemble des vecteurs du réseau de norme 2 ; un autre
+(\lean{mem\_rootsDoubled\_iff\_minimal}) qu'ils sont les plus courts vecteurs non nuls. Le fichier démontre aussi
+que huit racines simples engendrent le réseau, avec pour matrice de Gram la matrice de Cartan $E_8$ de Mathlib.
+\enlean{ehuitGram}
+\enlean{ehuitCard}
+
+Avec une racine fixée, les produits scalaires des 240 racines prennent les valeurs suivantes (calcul exact) :
+\EhuitProduits.
+
+\begin{remarque}[pas une première]
+Cet énoncé était déjà formalisé en Lean ailleurs, avec d'autres définitions, ce que l'on n'a appris qu'après
+avoir écrit les fichiers de ce chapitre ; le chapitre~\ref{ch:ouvert} donne les références.
+\end{remarque}
+
+\section{Un 7-design}
+
+\begin{theoreme}[les moments de $E_8$]
+Pour tout $a$ de $\R^8$, la somme sur les 240 racines unitaires $x$ vérifie
+$\sum\ps ax^2=30\|a\|^2$, $\sum\ps ax^4=9\|a\|^4$ et $\sum\ps ax^6=\tfrac{15}4\|a\|^6$.
+\end{theoreme}
+\begin{proof}
+On calcule $\sum_v(v\cdot y)^d$ sur les racines doublées, séparément pour les deux sortes. Pour la première,
+la somme sur les paires $\{i,j\}$ et les signes se fait à la main. Pour la seconde, les signes se groupent par
+blocs de quatre coordonnées, et la condition de parité des signes se traite en sommant sur les deux valeurs du
+signe commun. On trouve, avec $p_k=\sum_i y_i^k$, $240\,p_2$, $576\,p_2^2$, $1920\,p_2^3$ ; les termes en $p_4$ et $p_6$
+des deux sortes se compensent exactement. On divise ensuite par les puissances de $2\sqrt2$.
+\end{proof}
+\enlean{ehuitDeux}
+\enlean{ehuitQuatre}
+\enlean{ehuitSix}
+
+Le critère de force 7 pour un ensemble égal à son opposé, démontré dans le dépôt, est le suivant.
+
+\begin{theoreme}[critère pour la force 7]
+Un ensemble fini non vide $X$ de vecteurs unitaires, égal à son opposé, est un 7-design si et seulement si ses
+moments de degré 2, 4 et 6 sont ceux de la sphère : $|X|/n$, $3|X|/(n(n+2))$ et $15|X|/(n(n+2)(n+4))$, fois
+$\|a\|^2$, $\|a\|^4$, $\|a\|^6$.
+\end{theoreme}
+\begin{proof}
+Comme pour la force 3, par polarisation on se ramène aux puissances $\ps ax^d$ ; les degrés impairs sont nuls
+des deux côtés. Les moyennes sur la sphère de $\ps ax^{2k}$ s'obtiennent par invariance sous les isométries et
+une somme sur une base orthonormée ; pour le degré 6, le fichier les calcule en exprimant $\ps ax^4\ps ex^2$ et
+en sommant sur $e$. Aucune intégrale n'est évaluée.
+\end{proof}
+\enlean{critereSept}
+
+Avec $n=8$ et $|X|=240$, les constantes de la sphère sont $30$, $9$ et $15/4$ : ce sont celles du théorème des
+moments.
+
+\begin{theoreme}[force exacte de $E_8$]
+Les 240 racines unitaires de $E_8$ forment un $t$-design si et seulement si $t\le7$.
+\end{theoreme}
+\begin{proof}
+La force 7 vient des deux théorèmes précédents. Pour la force 8 : dans un 8-design, la somme
+$\sum\ps ax^8$ ne dépend que de $\|a\|$. Or deux vecteurs de même norme, $(2,2,0,\dots,0)$ et
+$(2,1,1,1,1,0,0,0)$, donnent \EhuitHuitA{} et \EhuitHuitB{} (un 8-design de 240 points donnerait
+\EhuitHuitDesign{} pour les deux).
+\end{proof}
+\enlean{ehuitIff}
+
+\section{L'hexagone, et les racines de \texorpdfstring{$A_2^k$}{A2 puissance k}}
+
+Le même cadre donne la réponse pour $A_2$, dont les six racines forment un hexagone régulier (voir la page de
+titre), et pour ses puissances.
+
+\begin{theoreme}
+Les six racines unitaires de $A_2$ forment un $t$-design si et seulement si $t\le5$. Pour $k\ge2$, les $6k$
+racines unitaires de $A_2^k$ forment un $t$-design si et seulement si $t\le3$.
+\end{theoreme}
+\begin{proof}
+Pour l'hexagone, le critère de force 5 pour un ensemble égal à son opposé s'applique : les moments de degré 2
+et 4 sont ceux du cercle. Il n'est pas un 6-design : deux vecteurs de même norme ont des moments de degré 6
+différents. Pour $k\ge 2$, le critère de force 3 s'applique (chaque copie apporte la même constante) ; pour la
+force 4, la somme $\sum\ps ax^4$ devrait ne dépendre que de $\|a\|$, et le fichier exhibe deux vecteurs de même
+norme pour lesquels elle diffère.
+\end{proof}
+\enlean{hexagone}
+\enlean{adeuxk}
+
+Pour $k=12$ on retrouve, dans d'autres coordonnées et par une autre preuve, le cas de la ligne $A_2^{12}$ du
+théorème~\ref{th:niemeierdesign}. Les fichiers sur $E_8$ et sur $A_2^k$ ne sont pas reliés en Lean aux
+réseaux de TauCeti : que le réseau $E_8$ de la table de TauCeti soit isométrique au réseau des coordonnées n'est
+pas énoncé. Dans un réseau de Niemeier, les racines de $E_8$ ne forment plus qu'une partie d'un 3-design.

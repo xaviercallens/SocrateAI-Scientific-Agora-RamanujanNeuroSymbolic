@@ -1,0 +1,111 @@
+\chapter{Des séries thêta aux réseaux de rang 24}\label{ch:reseaux}
+
+\section{Compter les vecteurs d'un réseau}
+
+Un réseau est ici un groupe $L\simeq\Z^n$ muni d'un produit scalaire $(x,y)$ défini positif. Il est
+\emph{entier} si les produits scalaires sont entiers, \emph{pair} si de plus $(x,x)$ est pair pour tout $x$, et
+\emph{unimodulaire} si le déterminant d'une matrice de Gram vaut 1. On note $r_L(k)$ le nombre de vecteurs $x$
+de $L$ avec $(x,x)=k$ ; c'est le nombre de points du réseau sur une sphère, une « couche ». La série thêta
+range ces nombres :
+\[
+  \Theta_L(q)=\sum_{x\in L}q^{(x,x)/2}=\sum_{m\ge 0} r_L(2m)\,q^m \qquad (L \text{ pair}).
+\]
+
+Classiquement, un réseau pair unimodulaire n'existe qu'en dimension multiple de 8, et sa série thêta est alors une forme
+modulaire de poids $n/2$ pour $\mathrm{SL}_2(\Z)$. En dimension 24 le poids est 12, l'espace des formes est de
+dimension 2, engendré par $E_{12}$ et $\Delta$, et tout est déterminé par le nombre $r_L(2)$ de vecteurs de
+norme 2 :
+\[
+  \Theta_L \;=\; E_{12} + \Bigl(r_L(2)-\frac{65520}{691}\Bigr)\Delta .
+\]
+Le dénominateur 691 est gênant : les coefficients de $\Theta_L$ sont des entiers. C'est là que la congruence
+de Ramanujan intervient.
+
+\begin{theoreme}[les couches d'un réseau pair unimodulaire de rang 24]\label{th:pont}
+Soit $M$ un réseau défini positif, pair, unimodulaire, de rang 24. Pour tout $m\ge1$,
+\[
+  691\, r_M(2m) \;=\; 65520\,\sigma_{11}(m) + \bigl(691\,r_M(2)-65520\bigr)\tau(m).
+\]
+\end{theoreme}
+\begin{proof}
+C'est le coefficient de $q^m$ dans l'égalité des séries ci-dessus, multipliée par 691. La modularité de la série
+thêta et la description des formes de poids 12 sont des théorèmes de la bibliothèque TauCeti, énoncés avec la
+fonction $\tau$ analytique de Mathlib. Le fichier \code{Bridge.lean} du dépôt les transporte vers la fonction
+$\tau$ du chapitre~\ref{ch:tau}, définie par la série formelle, grâce au théorème
+\lean{qExpansion\_discriminant}, et vers des entiers.
+\end{proof}
+\enlean{pont}
+
+\begin{proposition}[divisibilité par 65520]\label{pr:65520}
+Sous les mêmes hypothèses, $65520 = 2^4\cdot 3^2\cdot 5\cdot 7\cdot 13$ divise $r_M(2m)-r_M(2)\,\tau(m)$.
+\end{proposition}
+\begin{proof}
+Écrivons le théorème~\ref{th:pont} sous la forme
+$691\,\bigl(r_M(2m)-r_M(2)\tau(m)\bigr)=65520\,\bigl(\sigma_{11}(m)-\tau(m)\bigr)$. D'après le
+théorème~\ref{th:691}, $\sigma_{11}(m)-\tau(m)=691\,k$ pour un entier $k$. On simplifie par 691 :
+$r_M(2m)-r_M(2)\tau(m)=65520\,k$.
+\end{proof}
+\enlean{pontDivise}
+
+\section{Le réseau de Leech}
+
+Le réseau de Leech $\Lambda$ est le seul réseau pair unimodulaire de rang 24 sans vecteur de norme 2 (l'unicité
+est classique, voir \citep{ConwaySloane1988}, et n'est pas formalisée ici). Pour lui $r_\Lambda(2)=0$, et la proposition précédente devient
+frappante.
+
+\begin{proposition}[les couches du réseau de Leech]
+Pour tout $m\ge 1$, le nombre de vecteurs de norme $2m$ du réseau de Leech est un multiple de $65520$. Il y a
+$196560$ vecteurs de norme 4.
+\end{proposition}
+\begin{proof}
+La première phrase est la proposition~\ref{pr:65520} avec $r_\Lambda(2)=0$. Pour la seconde, le
+théorème~\ref{th:pont} avec $m=2$ donne
+$691\,r_\Lambda(4)=65520\,\bigl(\sigma_{11}(2)-\tau(2)\bigr)=65520\cdot 2073=65520\cdot 3\cdot 691$, donc
+$r_\Lambda(4)=3\cdot 65520=196560$. C'est le nombre de sphères qui touchent une sphère donnée dans l'empilement
+de Leech.
+\end{proof}
+\enlean{leechDivise}
+\enlean{leechQuatre}
+
+Le réseau \code{leechLattice} est celui que TauCeti construit ; \code{thetaZ} est la série thêta écrite comme
+série formelle à coefficients entiers, de sorte que son coefficient d'indice 2 compte les vecteurs de norme 4.
+
+\section{Les 23 réseaux à racines}
+
+Niemeier a montré en 1973 qu'il y a exactement 24 réseaux pairs unimodulaires de rang 24 à isométrie près
+\citep{Niemeier1973} : le réseau de Leech, et 23 réseaux qui ont des vecteurs de norme 2, appelés
+\emph{racines}. Chacun des 23 est repéré par son système de racines, qui est une somme de systèmes de types
+$A_n$, $D_n$, $E_6$, $E_7$, $E_8$ de rang total 24 ; le chapitre suivant explique ces mots. Tous les composants
+d'un même réseau ont le même \emph{nombre de Coxeter} $h$, et le réseau a $24h$ racines.
+
+\begin{classique}[Niemeier, 1973]
+Il y a exactement 24 réseaux pairs unimodulaires de rang 24 à isométrie près.
+\end{classique}
+
+TauCeti construit un réseau pour chacune des 23 lignes de la table (un réseau de racines complété par des
+vecteurs de « colle »), démontre qu'il est pair, unimodulaire, de rang 24, et que les 24 réseaux obtenus avec
+celui de Leech sont deux à deux non isométriques. Que la table soit complète, c'est le théorème de Niemeier,
+qui n'est formalisé ni dans TauCeti ni ici. Dans la suite, « réseau de Niemeier à racines » désigne l'un de
+ces 23 réseaux construits.
+
+\begin{theoreme}[un réseau de Niemeier à racines est Leech plus $24h\,\Delta$]\label{th:niemeier}
+Soit $N$ le réseau d'une ligne de la table et $h$ son nombre de Coxeter. Alors
+$\Theta_N=\Theta_\Lambda+24h\,\Delta$ ; autrement dit, pour tout $m$,
+\[
+  r_N(2m) \;=\; r_\Lambda(2m) + 24h\,\tau(m).
+\]
+\end{theoreme}
+\begin{proof}
+Les deux réseaux vérifient le théorème~\ref{th:pont}. On soustrait : les termes en $\sigma_{11}$ s'en vont, et il
+reste $691\,(r_N(2m)-r_\Lambda(2m))=691\,(r_N(2)-r_\Lambda(2))\,\tau(m)$, avec $r_N(2)=24h$ et $r_\Lambda(2)=0$.
+Pour $m=0$ les deux membres valent $1$ et $1+0$.
+\end{proof}
+\enlean{niemeierTheta}
+\enlean{niemeierCouches}
+
+Dans le second énoncé, \code{rootCount} est le nombre de racines de la ligne, égal à $24h$
+(\lean{rootCount\_eq}). L'annexe~\ref{an:niemeier} donne la table des 23 lignes, avec $h$, le nombre de racines et
+le nombre $196560-576h$ de vecteurs de norme 4 (\lean{niemeier\_four}).
+
+Le même nombre $h$ va maintenant apparaître d'une tout autre manière : non plus en comptant les vecteurs de
+norme $2m$, mais en regardant comment les racines sont disposées dans l'espace.

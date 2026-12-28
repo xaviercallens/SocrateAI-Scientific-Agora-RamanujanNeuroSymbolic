@@ -1,0 +1,69 @@
+\chapter{Comment tout cela a été vérifié}\label{ch:verification}
+
+Les nombres de ce chapitre sont lus par le programme de construction du livre dans les fichiers de sortie des
+trois dossiers de preuves du dépôt : \code{thread\_tau\_designs} (le fil), \code{open\_item\_o6b\_e8} ($E_8$) et
+\code{hypothesis\_h45}. Chaque dossier a un \code{README.md} et un \code{RESULTS.md} écrit par un script.
+
+\section{Ce que fait le noyau, et ce qu'il ne fait pas}
+
+Un fichier Lean jamais compilé n'est pas une preuve. Chaque module a donc été compilé, sans \code{sorry} ni
+erreur. Pour chaque théorème, la commande \code{\#print axioms} liste les axiomes dont il dépend ; un fichier
+d'audit fait cette commande pour chaque théorème et lemme des nouveaux fichiers, et un script compare la sortie
+à un registre écrit d'avance. Seuls les trois axiomes standard de Lean sont admis (\code{propext},
+\code{Classical.choice}, \code{Quot.sound}) ; aucun axiome propre au dépôt n'est déclaré. Enfin l'outil
+\code{leanchecker} rejoue les déclarations dans le noyau, indépendamment de l'élaborateur.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+ & le fil & $E_8$ & H45 \\ \midrule
+modules compilés lors du contrôle & \FilModules & \EhuitModules & \MockModules \\
+entrées d'axiomes vérifiées & \FilEntrees & \EhuitEntrees & \MockEntrees \\
+\quad dont sans aucun axiome & \FilSansAxiome & \EhuitSansAxiome & \MockSansAxiome \\
+modules rejoués dans le noyau & \FilRejeux & \EhuitRejeux & \MockRejeux \\
+lignes de calcul exact (dont témoins négatifs) & \FilExact{} (\FilExactControles) & \EhuitExact{} (\EhuitExactControles) & \MockExact{} (\MockExactControles) \\
+copies modifiées refusées / présentées & \FilMutantsRefuses{} / \FilMutants & \EhuitMutantsRefuses{} / \EhuitMutants & \MockMutantsRefuses{} / \MockMutants \\
+\quad dont refus par limite de temps & \FilLimite & \EhuitLimite & \MockLimite \\
+copies inchangées acceptées & \FilTemoinsAcceptes{} / \FilTemoins & \EhuitTemoinsAcceptes{} / \EhuitTemoins & \MockTemoinsAcceptes{} / \MockTemoins \\
+\bottomrule\end{tabular}
+\end{center}
+
+Pour le fil, une seconde construction complète a été faite avec \code{lake build} et le fichier de projet du
+paquet, hors réseau : \FilLakeJobs{} tâches, dont \FilLakeModules{} modules recompilés, puis les étapes du flux
+d'intégration continue qui ne demandent pas le réseau (\FilLakeEtapes{} étapes en tout). Le flux lui-même n'a pas
+encore tourné sur un serveur de GitHub avec ces fichiers.
+
+\section{Les mutants}
+
+Un théorème peut être vrai pour une mauvaise raison : un énoncé trop faible, une hypothèse contradictoire, une
+définition vide. Pour s'en prémunir, un script fabrique des copies des fichiers où \emph{un seul} énoncé ou une
+seule définition est changé, en gardant toutes les preuves ; Lean doit refuser chaque copie, et la première
+erreur doit apparaître dans la déclaration prévue à l'avance. Pour chaque copie, le rapport dit pourquoi l'énoncé
+changé est faux : par une ligne du calcul exact, par un théorème Lean qui le contredit, ou par un raisonnement
+nommé comme tel. Un refus par limite de temps (Lean n'a pas pu vérifier la preuve gardée dans le temps alloué)
+est un refus plus faible qu'une contradiction ; le tableau les compte à part.
+
+\section{Les calculs exacts}
+
+Pour chaque dossier, un programme Python en entiers et fractions, qui ne partage rien avec les fichiers Lean,
+recalcule les nombres : les racines construites à partir des matrices de Cartan, les 23 lignes, les moments de
+$E_8$, les trois suites d'ordre 7. Il contient des témoins négatifs (une racine retirée, une constante fausse)
+qui doivent échouer. C'est un second calcul, pas une preuve.
+
+\section{Qui a vérifié}
+
+Les fichiers Lean, les programmes et ce livre ont été écrits par des agents Claude. Deux relectures des fichiers
+de $E_8$ ont été faites par des sous-agents Claude : ce sont des relectures de la même famille de modèles, un
+premier filtre et non une vérification croisée.
+
+\textbf{Vérification par un modèle d'une autre famille.} Le 27 décembre 2026, un modèle de la famille Gemini
+(l'outil \code{agy}, modèle « Gemini Carbon (High) ») a relu le fil, $E_8$ et H45 dans une copie isolée du dépôt,
+avec pour consigne de les réfuter, sans droit d'écriture dans le dépôt. Son verdict : \emph{accepté avec
+remarques}. Il n'a trouvé aucune erreur dans un énoncé ou une preuve ; il a relancé \code{\#print axioms}, refait
+les calculs avec son propre code et écrit quatre mutants à lui, tous refusés par Lean. Ses remarques portaient
+sur les scripts de rapport, qui faisaient confiance aux drapeaux des fichiers de sortie au lieu de relire les
+journaux (corrigé : une seconde lecture des sorties, et les contrôles relancés), et sur quelques phrases trop
+larges des notes (corrigées). Ce qui a changé après sa lecture, dont ce livre, n'est pas couvert par elle.
+
+Aucun mathématicien n'a relu les énoncés. Les définitions de TauCeti (le réseau de Leech, les 23 constructions,
+les notions de réseau pair et unimodulaire) sont prises comme base de confiance : deux agents d'IA les ont
+comparées à une source imprimée secondaire, aucun humain ne les a lues.

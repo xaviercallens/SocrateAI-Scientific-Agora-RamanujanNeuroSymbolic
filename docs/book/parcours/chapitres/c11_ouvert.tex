@@ -1,0 +1,70 @@
+\chapter{Ce qui reste ouvert}\label{ch:ouvert}
+
+\section{Sur le fil}
+
+\begin{itemize}
+\item \textbf{L'argument de Venkov.} Les séries thêta pondérées par un polynôme harmonique, et le fait qu'il n'y
+a pas de forme parabolique non nulle de poids 14, ne sont pas formalisés. Sans lui, rien ne dit en Lean qu'un
+réseau pair unimodulaire de rang 24 \emph{quelconque} a une somme sur les racines proportionnelle à sa forme.
+\item \textbf{Les racines d'un réseau forment une somme de types $A$, $D$, $E$.} Ce fait classique n'est pas
+formalisé ; le théorème~\ref{th:iff} porte sur des listes de composants données.
+\item \textbf{Le théorème de Niemeier.} L'unicité du réseau pour un système de racines donné et la complétude de
+la liste des 24 ne sont pas formalisées. Le paquet les a seulement sous l'hypothèse \code{AtMost 24}.
+\item \textbf{Les autres couches.} Seules les racines sont traitées. Les couches du réseau de Leech sont, dans la
+littérature, des designs de force 11 (énoncé non vérifié pour ce livre) ; rien de cela n'est ici.
+\item \textbf{La dimension 9} du théorème~\ref{th:pas4}, qui demande la classification des systèmes de racines.
+\end{itemize}
+
+\section{Sur \texorpdfstring{$E_8$}{E8}}
+
+\begin{itemize}
+\item Le lien en Lean entre le réseau des coordonnées et le réseau $E_8$ de la table de TauCeti.
+\item Les couches suivantes de $E_8$ (vecteurs de norme 4, 6, \dots), qui sont aussi des 7-designs dans la
+littérature (énoncé non vérifié pour ce livre).
+\end{itemize}
+
+\section{Sur H45}
+
+Le niveau de l'hypothèse dans le registre, qui est la décision de l'auteur ; une recherche plus complète de la
+littérature (les articles d'Andrews et de Hickerson sur l'ordre 7 n'ont pas été ouverts).
+
+\section{Les autres hypothèses ouvertes du registre}
+
+Après H45, les autres hypothèses gardées sans preuve générale parmi H01 à H88 ont été reprises de la même façon :
+d'abord la littérature, puis une preuve ou un contre-exemple (dossier \code{open\_hypotheses\_review} du dépôt).
+\begin{itemize}
+\item Trois sont dans la littérature : la complétude des tables du crank de la page 61 (H68, O.-Y. Chan, 2005) ;
+l'inégalité entre le réseau triangulaire et le nid d'abeilles (H84, Faulhuber, Shafkulovska et Zlotnikov,
+arXiv:2306.16266) ; celle avec le réseau kagomé (H85, conséquence de prépublications de 2026 sur l'optimalité
+universelle du réseau hexagonal, non relues ici).
+\item Des parties de deux autres aussi : la congruence modulo 5 de H12 (Waldherr) et le cas $m=0$ de H42
+(Chen, Ji et Zang). La congruence modulo 11 de H12 se déduit en deux lignes d'une identité publiée par Wang.
+\item Trois restent ouvertes, avec davantage de calculs et aucun contre-exemple : H12 modulo 7 (jusqu’à $n = 160\,000$), les congruences
+de H14 sur le genre elliptique de K3 (jusqu'à $D = 10^5$), et H42 (jusqu'à $m = 260$ ; le dernier $n$ où le crank
+dépasse le rang reste vers $0{,}947\,m^2$).
+\end{itemize}
+Aucune n'a été réfutée. Les autres demandent une analyse qui n'a pas été trouvée (asymptotiques uniformes avec
+erreurs explicites, formes modulaires fictives, méthode du cercle).
+
+\section{Pour Mathlib}
+
+On pensait que les designs sphériques n'avaient été formalisés nulle part. C'est faux. Une recherche dans le code
+public de GitHub, faite le 27 décembre 2026 après l'écriture des fichiers de ce livre, a trouvé plusieurs
+formalisations en Lean, aucune dans Mathlib :
+\begin{itemize}
+\item dans \nolinkurl{google-deepmind/formal-papers-2022}, le théorème \code{e8Set\_isSphericalDesign\_seven} : les
+240 racines normalisées de $E_8$ forment un 7-design et pas un 8-design, avec la définition
+\code{Quadrature.IsSphericalDesign} de la bibliothèque \code{PaperLib} ;
+\item dans \nolinkurl{cslib-community/cslib-frontier}, un fichier marqué comme candidat à Mathlib : toutes les
+couches non vides de $E_8$ sont des 7-designs, celles de $D_4$ des 5-designs, et dans des fichiers voisins la
+couche minimale du réseau de Leech est un 11-design ;
+\item dans TauCeti, après la version utilisée ici, une définition \code{IsSphericalDesign} et les bornes de
+Delsarte, Goethals et Seidel ; la feuille de route de TauCeti vise le théorème de Venkov sur les couches des réseaux
+extrémaux ;
+\item dans \nolinkurl{CBirkbeck/LeanBridge}, des définitions placées dans un dossier \code{ForMathlib}.
+\end{itemize}
+Le chapitre~\ref{ch:e8} est donc une formalisation indépendante d'un énoncé déjà formalisé, avec une autre
+définition. Proposer à Mathlib une cinquième définition n'aurait pas de sens ; la voie utile serait de se joindre
+à l'un de ces efforts, après une discussion publique, et seulement avec l'accord de l'auteur. Ce qui ne figure,
+à notre connaissance, dans aucun de ces fichiers : les énoncés des chapitres~\ref{ch:somme} à~\ref{ch:fil} sur les
+23 réseaux de Niemeier (recherche limitée aux mots « Niemeier » et « Venkov » dans le code public).

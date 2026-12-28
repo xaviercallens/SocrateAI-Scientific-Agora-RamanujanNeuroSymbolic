@@ -5,14 +5,16 @@ version 1.1 added open item O6b (a spherical design in Lean, and the roots of A�
 **version 1.2, a draft not deposited** (28 December 2026): the revised O6b (the roots of E₈ are a 7-design and not an
 8-design), the root designs of the 23 rootful Niemeier lattices, H45 for every m, H84 and H85 found in the
 literature, and the workflow with eight ledgers. The Lean work of version 1.2 was read by a model of another family
-(`../verification/thread_e8_h45/`); the text of version 1.2 was not. Written by AI agents (Claude). No human review. No claim of novelty. A model of another
-family read the text through `agy`; `verification.json` records its verdict, its findings and what was done with
-each, and the PDF prints them (Table 7). The corrections made after that reading were not read again by that model.
+(`../verification/thread_e8_h45/`), and so was the whole text of version 1.2 before publication
+(`../verification/journal_v12/`). Written by AI agents (Claude). No human review. No claim of novelty.
+`verification.json` records the verdict of that reading, its findings and what was done with each, and the PDF
+prints them (the last table); `verification_v11.json`, `verification_v10.json` and `verification_v01.json` are the
+readings of the earlier versions.
 
 | file | content |
 |---|---|
 | `main.tex` | the text (XeLaTeX). Every theorem, proposition, lemma and corollary has a proof environment. |
-| `round9.tex` | the section on round 9 (H89 to H109): calibrations, computed statements, two propositions with written proofs (stackings of triangular layers; the supremum of the real parts of the zeros of the alternating lattice sum of Z^6). Read by `main.tex` through a copy in `generated/`. **Not read by a second model family.** |
+| `round9.tex` | the section on round 9 (H89 to H109): calibrations, computed statements, two propositions with written proofs (stackings of triangular layers; the supremum of the real parts of the zeros of the alternating lattice sum of Z^6). Read by `main.tex` through a copy in `generated/`. Read by a second model family with version 1.2. |
 | `round9_facts.py` | the numbers and the table of that section, read from `../results/H89.json` to `H109.json`; stops the build when a result file no longer says what the section says in words |
 | `build_paper.py` | writes `generated/` from repository files, checks them and the source, compiles. Prints `BUILD OK` or `BUILD FAILED`. |
 | `test_build_paper.py` | controls of the checks of the builder that the cross-family reading found too weak: inputs that must be refused (a `≠` in a hypothesis of a "mutant", a ledger line that is not an entry, a theorem inside a comment, a commented-out proof) and the real files, which must pass. Exit code 1 if a control fails. |
@@ -52,7 +54,7 @@ The builder reads the Lean files of `dualscale/lean/DualScale/Elenchus/Autoresea
   declares an `axiom` (rule E1 of the text);
 - an output of a program says that a check is false or that a control did not fail, or the coefficients of the
   Catalan involution differ from an independent computation;
-- a kept statement of Table 4 has a run that is not `ok`, a control that did not fail, or a status other than `keep`;
+- a kept statement of the table of certified statements has a run that is not `ok`, a control that did not fail, or a status other than `keep`;
 - `ci_run.json` is not a successful run, its `PASS` lines do not match the ledgers, or one of the files it checked
   (the twenty-four modules, the ledgers, the audit files, the workflow) differs from that run's commit;
 - a name that `main.tex` sets in code font is not declared in the Lean sources (comments removed), or a theorem the

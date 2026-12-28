@@ -358,9 +358,10 @@ def generate(root: Path, bib: Path, register: Path, draft: bool) -> list[str]:
                               text=True, check=True).stdout.strip()
         status = subprocess.run(["git", "-C", str(root), "status", "--porcelain"], capture_output=True, text=True,
                                 check=True).stdout
-        dirty = bool(status.strip())
-        facts.raw("EtatDepot", f"le commit \\texttt{{{head}}}"
-                  + (" et des fichiers qui ne sont pas encore enregistrés dans git" if dirty else ""))
+        # the folder generated/ is written by this script and ignored by git; any other change counts
+        dirty = any(line.strip() and "docs/book/parcours/generated/" not in line for line in status.splitlines())
+        facts.raw("EtatDepot", f"du commit \\texttt{{{head}}}"
+                  + (" et de fichiers qui ne sont pas encore enregistrés dans git" if dirty else ""))
     except (OSError, subprocess.CalledProcessError) as err:
         facts.missing(["EtatDepot"], f"git: {err}")
 

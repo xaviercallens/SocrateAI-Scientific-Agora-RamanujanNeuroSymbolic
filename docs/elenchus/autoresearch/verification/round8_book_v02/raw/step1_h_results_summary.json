@@ -1,0 +1,371 @@
+{
+  "H04": {
+    "status": "false",
+    "score": 4,
+    "round": 1,
+    "range": null,
+    "evidence": "Claim 'no zero at n>=150' is FALSE: counterexamples exact, e.g. (m,a,b)=(11,1,5) zeros at 160,171,182,193,204 (and more; h04.py), largest zero over m=11 pair family 226, over m=13 371 (h04.py: 11 of 58 pairs fail; none for m=5,7). Follow-up observations (new statements, counted, not under this claim): (S1) finite zero sets in every case: all 478-pair scan, m<=23 to window 2500: max zero grows with",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H11": {
+    "status": "keep",
+    "score": 5,
+    "round": "1 (log_round1_1.tsv)",
+    "range": null,
+    "evidence": "Claim K_min(n) <= ceil((8pi/13) sqrt(n)/ln n) with certified intervals (tail bound < 3e-14 at n<=360): holds for all 2<=n<=360 (baseline, max ratio 0.924) and, this round, for every 3rd n in [361,639] and every 40th n in [640,2200] (133 cases, no violation, max ratio K_min/bound 0.932, K_min=7 at n=1000..1500). A heuristic term-size argument (term_k > 1/2 iff 4 pi sqrt(n)/k > about 6.5 ln n plus l",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H12": {
+    "status": "keep",
+    "score": 5,
+    "round": "1 (log_round1_1.tsv)",
+    "range": null,
+    "evidence": "omega coefficients exact to n<14000. The three claims (5|c(n): n=3 mod 8, (3n+2/5)=-1; 7|c(n): n=7 mod 8, (3n+2/7)=+1; 11|c(n): n=3 mod 8, (3n+2/11)=+1) hold with zero violations (700/750/795 cases; fresh >=1500: 626/669/710). Unbiased re-scan this round: for l in {3,5,7,11,13,17,19,23,29}, residue classes mod 8l with l | c(n) on all of n<6000, tested on [6000,14000): exactly 2 (l=5), 3 (l=7), 5 (",
+    "counterexample": "",
+    "review_2026_12_28": "Literature first (2026-12-28): the part modulo 5 is Waldherr, arXiv:1003.4433, Theorem 1.1 (bib Waldherr2010); the part modulo 11 follows in two lines from Wang's identity sum c(8m+3) q^m = 4 E2^10/E1^9 (J. Number Theory 175 (2017), quoted in Baruah-Begum arXiv:1908.07741, eq. (1.9); written argument, not Lean); the part modulo 7 was not found and stays open: no exception for n < 160000 (exact computation modulo 385). Kept for the part modulo 7. see ../open_hypotheses_review/README.md"
+  },
+  "H14": {
+    "status": "keep",
+    "score": 5,
+    "round": "1 (log_round1_1.tsv)",
+    "range": null,
+    "evidence": "c(D) of 2 phi_{0,1} exact for D<20000 (9998 values with D>0): claims (a) 5|D=>5|c, (b) D=1 mod 3=>3|c, (c) 3|D, D!=3m^2=>3|c and 3 does not divide c(3m^2), (d) D=0,3,4 mod 8=>8|c hold with zero violations (fresh D>=6000: 14000 more). Unbiased class scan (train D<6000, test D>=6000, moduli p,p^2 or 8,16,32 and 9,27): for p=7,11,13,17,19,23,29,31 NO class with p | c; p=5: exactly D=0 mod 5 (and refi",
+    "counterexample": "",
+    "review_2026_12_28": "Literature first (2026-12-28): not found for the coefficients c(D) of 2 phi_{0,1}. No exception for 0 < D < 99996 (exact computation modulo 120). Stays open. see ../open_hypotheses_review/README.md"
+  },
+  "H15": {
+    "status": "false",
+    "score": 2,
+    "round": null,
+    "range": null,
+    "evidence": "Original statement false: 11 of 53 ledger rows labelled mock_theta have periodic product exponents (ids p013-11,p018-04b,p018-04c,p022-01,p022-02,p022-04,p022-05,p031-03,p079-01b,p079-05b,p079-07b); each is a left side that the identity equates to a pure product/theta quotient (relation or dissection piece), so periodicity is expected. Sub-scores E2 N0 V0 F0. Revised statement (new statement, coun",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H18": {
+    "status": "false",
+    "score": 4,
+    "round": null,
+    "range": null,
+    "evidence": "Parts (i)-(iv) known and reproduced; max g4=19 and S19={79,...,559} and max S17=13792 re-verified to n<=10^7 (numpy layer BFS, exact ints). Part (v) FALSE: n with g4>=18 and n not 14,15 mod 16 are exactly 1008 and 1248 (both = 0 mod 16, = 16*63 and 16*78; g4(16m)<=g4(m)). Full g4>=18 set (31 elements, n<=10^7): residues 14:7, 15:22, 0:2; g4>=17 residues {0:21,13:7,14:22,15:46}. Corrected statement",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H20": {
+    "status": "false",
+    "score": 4,
+    "round": null,
+    "range": null,
+    "evidence": "Second clause false as stated: perturbing the hit (b=n+1, a=-n) to a=-(n+7) gives another detected rational limit -7637/204 (convergent n=160 within 1e-270 of it). That is a genuine member, not an accident. Iteration: mechanism test on all 95 rational/sqrt hits: exact rank test for a rational-function ratio y_n/y_{n-1} (y_n=p_n-L q_n, 80+ exact equations vs <=16 unknowns): 85 of 95 explained at de",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H21": {
+    "status": "false",
+    "score": 5,
+    "round": null,
+    "range": null,
+    "evidence": "Hypothesis (a congruence tau(n)=n^a sigma_b(n) mod l for some l in 11..31) is false: no (a,b) survives n<1500. Iteration extended to all primes l in 11..61 (b in 0..2l, a in 0..l-1, 253..7503 pairs per prime, 41k pairs total): no survivor, and every pair already fails at some n<=4 (using tau(2)=-24, tau(3)=252, tau(4)=-1472), so the refutation is a 3-value kernel-checkable witness. Positive contro",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H27": {
+    "status": "keep",
+    "score": 7,
+    "round": "3-deep",
+    "range": null,
+    "evidence": "Round 3: M in 2..120, d<=2M+2, 0 mismatches. Deep (experiments/h27_round2.py, second algorithm = three-term recurrence evaluated at a primitive d-th root of unity in F_P, two primes; nonzero value = exact refutation): all d<=2200 and all 2<=M<=2200 for both L0 and L1, 0 mismatches against the prediction (9.7 million (d,M,family) cases). Exact Z[x]/Phi_d (no modular arithmetic) for d<=120, M<=400, ",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H30": {
+    "status": "false",
+    "score": 3,
+    "round": 3,
+    "range": null,
+    "evidence": "FALSE. L0(q,11) = [1,1,1,1,2,2,3,3,4,5,6,6,7,7,8,8,9,8,9,8,8,7,7,5,5,4,3,2,2,1,1] is not unimodal (8,9,8,9,8). L0 fails for every odd M in 11..21 (and more), L1 already for M=3..8 (first failure M=3). Gaussian binomial control unimodal as it must. Note: a scratch look at M<30 before writing the experiment hinted at this; the experiment is the record.",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H35": {
+    "status": "false",
+    "score": 3,
+    "round": 3,
+    "range": null,
+    "evidence": "Run 60000: l=7 zeros 7747 vs m/l=51429/7 (excess ratio 2800/51429), outside 4 sigma; l=5 at 2.9 sigma, l=13 near 3.8 sigma, l=2,3,11,17 within. Exploratory h35_disc.py (not a claim): classes by n mod l: l=13 class n=6 (=1/24) has 516/4615 zeros (11.2%) against about 7.7% in other classes; same excess in class 1/24 for 17 (224/3530 vs about 5.2%), 19 (160/3158 vs 4.5%), 23 (119/2609 vs 3.9%); l=7 o",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H36": {
+    "status": "false",
+    "score": 5,
+    "round": 3,
+    "range": null,
+    "evidence": "(ii) is false: S_17={3,9,13,14} (k0 values), S_19={7,9,13,16}. Exact tables, e=l-k0: l=5:{4,3}; 7:{6,3}; 11:{10,8,6,4,3}; 13:{3}; 17:{14,8,4,3}; 19:{12,10,6,3}; 23:{18,14,10,8,6,4,3}; 29:{14,8,4,3}; 31:{10,6,3}; 37:{3}. Same table on fresh range [1200,4200) (0 changes). Periodicity in k: method B, 5229 coefficients, 0 mismatches. (i) holds for all ten primes up to 37. Union of e values: {3,4,6,8,1",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H38": {
+    "status": "false",
+    "score": 4,
+    "round": 3,
+    "range": null,
+    "evidence": "Counterexamples (exact, independently confirmed): k=5: a_5(n)=0 at n=1560,1802,1838,2318,2690,3174,3742,3925,4348,4710,4854,5002 (18 zeros below 9000); k=15: zeros at n=53,482,1340,2627,4343,6488. All other odd k in 7..31 (k=7,9,11,13,17,..31) have no zero for n<9000. Controls 9/9 (the Serre-lacunary k=26 control needs a 'has zeros' threshold, an earlier 'many zeros' threshold N/3 failed for 26 an",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H42": {
+    "status": "keep",
+    "score": 6,
+    "round": "3 (log_round3_C.tsv)",
+    "range": "n<=5000, m<=72",
+    "evidence": "0 violations in 362442 (m,n) cases; T(m)=[0,7,10,17,22,27,36,45,58,73,90,111,132,...], T(m)/m^2 -> 0.9444 at m=72 and still increasing slowly: the limit might exceed 1, in which case (B) fails for very large m (not tested). 7/7 controls refuted. E3 N1 V1 F1.",
+    "counterexample": "",
+    "review_2026_12_28": "Literature first (2026-12-28): the case m = 0 follows from Chen-Ji-Zang, arXiv:1704.00882 (bib ChenJiZang2017; the reduction by symmetry is ours). For n >= m^2 and m >= 7 not found; no exception for 60 <= m <= 260 and 0.9 m^2 <= n <= 1.02 m^2, the last n with M > N is about 0.947 m^2. Kept for that part. see ../open_hypotheses_review/README.md"
+  },
+  "H43": {
+    "status": "false",
+    "score": 4,
+    "round": "3 (log_round3_C.tsv)",
+    "range": "n<=900",
+    "evidence": "Counterexample: t=25, n=24: crank class counts (r=0..24) = [95,90,90,83,80,70,66,56,51,44,40,35,35,35,35,40,44,51,56,66,70,80,83,90,90], p(24)/25 = 63 (brute-force enumeration agrees). All six t fail at the first three n; calibration as expected. E3 N0 V0 F1 (n=24 certificate by decide).",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H45": {
+    "status": "keep",
+    "score": 9,
+    "round": "3 (log_round3_C.tsv)",
+    "range": "n<=6000 (probe n<=2500, fresh 3500)",
+    "evidence": "Round 2: exact to n<=12000 (algorithm A), proof identities D1,D2 reproduce F1-F0 and F2-F1 exactly to 12000 (algorithm B), brute-force multiset count n<=60 (C). PROVED by hand and in Lean (H45.lean): a0<=a1<=a2, a1>=1, a2>=1, for all n. The equality sets and the zeros of a0 follow from a hand numerical-semigroup argument (not in Lean). The result is a three-line corollary of the definitions, so ma",
+    "counterexample": "",
+    "review_2026_12_28": "Proved in Lean for every m (2026-12-28): H45Complete.lean, theorem h45_complete (order a0 <= a1 <= a2, the two equality sets, the zeros of a0, a1 and a2 positive); standard axioms only, 43 ledger entries, 25 of 25 changed copies refused; read by a model of another family (agy, Gemini), verdict accept with notes. Literature checked first: not found in the sources read; no novelty claim. See ../hypothesis_h45/README.md."
+  },
+  "H53": {
+    "status": "false",
+    "score": 4,
+    "round": 3,
+    "range": null,
+    "evidence": "FALSE as stated: first counterexamples n=3,5,7,11,13,15; 2819 of 6000 odd n<12000 violate it. tau(3)-sigma_11(3) = 252-177148 = -176896 = -2^8*691. Minimal 2-adic valuation of tau-sigma_11 by class of n mod 8: 1 -> 11 (n=9), 3 -> 8 (n=3), 5 -> 10 (n=5), 7 -> 9 (n=7). So the plain congruence holds mod 2^11 only for n = 1 mod 8, matching the literature; the multipliers 1217, 1537, 705 in the literat",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H54": {
+    "status": "false",
+    "score": 5,
+    "round": 3,
+    "range": null,
+    "evidence": "FALSE. E4: the claim holds only at n=1 (|c-M| = 0.2512), fails from n=2 (|c-M| = 1.47) and the absolute error grows: log10|c-M| = 14.3 at n=20, 30.1 at n=40, 93.1 at n=120 (log10|M| = 283.6). E6 fails already at n=1 (|c-M| = 1.36). Reason (validated numerically): the next pole at Im tau = sqrt3/6 (E4), resp. 1/2 (E6) gives a relative error decaying like |q0/q1|^n; measured slope of log10 relative ",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H61": {
+    "status": "keep",
+    "score": 6,
+    "round": 5,
+    "range": "u^0..u^8, x^0..x^79; zeros n = 10, 11 to x^90, x^91",
+    "evidence": "One run of experiments/h61.py: ok = True, range 'u^0..u^8, x^0..x^79; zeros n = 10, 11 to x^90, x^91', 5040 cases, 1.1 s. True on the whole tested range: the functional equation D(u) D(-u/D(u)) = 1 holds modulo (u^9, x^80); it contains Ramanujan's y2 = 0 and y4 = y1 y3 and gives y6 = 2 y1 y5 + y3^2 - y1^3 y3. An independent Newton computation of the 10th and 11th zeros agrees to x^90 and x^91.",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H62": {
+    "status": "keep",
+    "score": 5,
+    "round": 5,
+    "range": "0 <= n <= 200 (series to x^401), k = 1..6",
+    "evidence": "One run of experiments/h62.py: ok = True, range '0 <= n <= 200 (series to x^401), k = 1..6', 1206 cases, 12.6 s. True for 0 <= n <= 200: (i) and (ii) hold, and for k = 3..6 the combination is G_k/R^k with G_3 = 27 Q^3 - 12 R^2, G_4 = 81 Q^4 - 48 Q R^2, G_5 = 243 Q^5 - 180 Q^2 R^2, G_6 = 729 Q^6 - 648 Q^3 R^2 + 48 R^4 (coefficients fitted on the first 2 or 3 values of n, then verified on 198 or 199",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H63": {
+    "status": "false",
+    "score": 4,
+    "round": 5,
+    "range": "5 <= M <= 16, L0 and L1",
+    "evidence": "One run of experiments/h63.py: ok = False, range '5 <= M <= 16, L0 and L1', 24 cases, 12.6 s. FALSE as stated, by one degenerate case: L1(q,5) = Phi_5 Phi_6, so its cofactor is the constant 1, which is not irreducible. The other 23 cofactors (5 <= M <= 16) are certified irreducible over Q. Replaced by H75.",
+    "counterexample": "M = 5, L1(q,5) = 1 + q^2 + q^3 + q^4 + q^6 = Phi_5(q) Phi_6(q): cofactor 1.",
+    "review_2026_12_28": null
+  },
+  "H64": {
+    "status": "false",
+    "score": 4,
+    "round": 5,
+    "range": "1 <= n <= 10000000",
+    "evidence": "One run of experiments/h64.py: ok = False, range '1 <= n <= 10000000', 10000000 cases, 33.9 s. FALSE as stated. 137 is not a sum of 8 squares of Loeschian numbers (it needs 9), and 121 * 16^j (j = 0..4), 137 * 16^j (j = 1..4) need exactly 8 without being in the class 16^j (16t + 8). No other exception up to 10^7. Replaced by H76.",
+    "counterexample": "n = 137 needs 9 terms (squares available: 1, 9, 16, 49, 81). n = 121 = 7 * 16 + 9 needs 8 and is 9 (mod 16).",
+    "review_2026_12_28": null
+  },
+  "H65": {
+    "status": "keep",
+    "score": 7,
+    "round": 5,
+    "range": "exact identities in Q(sqrt5, 2^(1/3)) and Q(sqrt5, 10^(1/3))",
+    "evidence": "One run of experiments/h65.py: ok = True, range 'exact identities in Q(sqrt5, 2^(1/3)) and Q(sqrt5, 10^(1/3))', 6 cases, 0.0 s. True, exactly: with c = 2^(1/3), alpha(1 - alpha) = (1/5)((c-1)/(c^2+1))^8 in Q(sqrt5, c), and the 'Conjugate' row with 10^(1/3) holds in Q(sqrt5, 10^(1/3)). The reading with 4^(1/3) inside (1 + g c) is false. Mechanism: alpha + alpha' = 1 and (1 + g c)(1 - c/g) = (c - 1)",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H66": {
+    "status": "false",
+    "score": 4,
+    "round": 5,
+    "range": "n even in 2..48 (23 values), a, b <= 100, m <= 10000",
+    "evidence": "One run of experiments/h66.py: ok = False, range 'n even in 2..48 (23 values), a, b <= 100, m <= 10000', 24 cases, 4.1 s. FALSE as stated in one of 23 entries: the rank for n = 46 is 7 on the 16 x 14 table, not 8. The other 22 predicted ranks are exact: rank 1 for {2,4,6,8,12,24}, 2 for {10,14,16,18,20,36,48}, 3 for {28,30,32}, 4 for {22,26,40,42,44}, 6 for {34,38}.",
+    "counterexample": "n = 46: rank 7, predicted 8.",
+    "review_2026_12_28": null
+  },
+  "H68": {
+    "status": "known",
+    "score": 6,
+    "round": 5,
+    "range": "8th root: 1 <= n <= 5000; 6th and cube roots: 1 <= n <= 10000",
+    "evidence": "One run of experiments/h68.py: ok = True, range '8th root: 1 <= n <= 5000; 6th and cube roots: 1 <= n <= 10000', 25000 cases, 20.6 s. True on the range: the five lists at the 8th root of unity are complete for 1 <= n <= 5000 (with 214 added to the list of -1, as the ledger had found), the three lists at the 6th root and the two zeros {14, 17} at the cube root are complete for 1 <= n <= 10000. Beyo",
+    "counterexample": "",
+    "review_2026_12_28": "Known: O.-Y. Chan, Acta Arith. 120 (2005) 107-143, Corollary 2.1.2 (PDF read): Ramanujan's ten crank tables of page 61 are complete, with the member 214 that the loop had found added. bib: Chan2005Cranks. see ../open_hypotheses_review/README.md"
+  },
+  "H69": {
+    "status": "false",
+    "score": 3,
+    "round": 5,
+    "range": "24 lattices of rank 24; 2 of rank 16; 1 of rank 8; coefficients m <= 50",
+    "evidence": "One run of experiments/h69.py: ok = False, range '24 lattices of rank 24; 2 of rank 16; 1 of rank 8; coefficients m <= 50', 79 cases, 0.0 s. FALSE as stated: one order written from memory is wrong. With (|G1|, |G2|) = (2, 2) for A7^2 D5^2 the sum of 1/|Aut| exceeds the Bernoulli mass by exactly 1/47943914618880000. The rank-16 and rank-8 parts hold. Replaced by H74.",
+    "counterexample": "sum 1/|Aut N| - mass = 1/47943914618880000 with the table as frozen.",
+    "review_2026_12_28": null
+  },
+  "H71": {
+    "status": "keep",
+    "score": 7,
+    "round": 5,
+    "range": "19 Coxeter numbers, s = 8, 9, 10, 11",
+    "evidence": "One run of experiments/h71.py: ok = True, range '19 Coxeter numbers, s = 8, 9, 10, 11', 76 cases, 0.1 s. True: all 76 signs are decided by rational enclosures. Z_h(10) < 0 exactly for h <= 4 and Z_h(11) < 0 exactly for h <= 5, so the real zero lies in (9,10) for h = 4 (A3^8), in (10,11) for h = 5 (A4^6) and in (11,12) for the 19 lattices with h >= 6; for h = 0, 2, 3 the four values at 8, 9, 10, 11",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H75": {
+    "status": "keep",
+    "score": 5,
+    "round": 5,
+    "range": "6 <= M <= 24, L0 and L1",
+    "evidence": "One run of experiments/h75.py: ok = True, range '6 <= M <= 24, L0 and L1', 38 cases, 10.3 s. True on the range: all 38 cofactors for 6 <= M <= 24 are certified irreducible over Q (degrees 6 to 143), including the 16 out-of-sample cases 17 <= M <= 24, and L1(q,5) = Phi_5 Phi_6.",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H76": {
+    "status": "keep",
+    "score": 6,
+    "round": 5,
+    "range": "1 <= n <= 40000000 (out-of-sample part: n > 10000000)",
+    "evidence": "One run of experiments/h76.py: ok = True, range '1 <= n <= 40000000 (out-of-sample part: n > 10000000)', 40000000 cases, 120.9 s. True for 1 <= n <= 4 * 10^7: every n except 137 is a sum of at most 8 squares of Loeschian numbers, 137 is a sum of 9, and at least 8 are needed exactly for n = 16^j m with m = 8 (mod 16), m = 121 or m = 137. No violation among the 3 * 10^7 new values (1999998 members o",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H77": {
+    "status": "false",
+    "score": 4,
+    "round": 6,
+    "range": "u in (-2, 1); s in [9, 12]; Coxeter numbers h >= 4",
+    "evidence": "One run of experiments/h77.py: ok = False, range 'u in (-2, 1); s in [9, 12]; Coxeter numbers h >= 4', 147 cases, 5.3 s. FALSE as written, by its count only: the statement names 'the 19 Coxeter numbers h >= 4 of the Niemeier lattices'; there are 16 distinct Coxeter numbers h >= 4 (19 distinct in all, 21 lattices with h >= 4). The mathematical sub-claims are all certified by rational interval arith",
+    "counterexample": "The count: the statement says 19 Coxeter numbers h >= 4; the list of the 24 Niemeier lattices gives 16 distinct values {4,5,6,7,8,9,10,12,13,14,16,18,22,25,30,46}. No counterexample to (a), (b) or (c).",
+    "review_2026_12_28": null
+  },
+  "H78": {
+    "status": "keep",
+    "score": 7,
+    "round": 6,
+    "range": "s in [6, 12) (and (0, 6] by the functional equation); h = 0, 2, 3",
+    "evidence": "One run of experiments/h78.py: ok = True, range 's in [6, 12) (and (0, 6] by the functional equation); h = 0, 2, 3', 222 cases, 3.5 s. True on the certified computation: (a) L(Delta, s) > 0 on [6, 12] (a theorem from the Mellin integral of Delta(iy) > 0, with certified numerical lower bounds >= 0.565 on each unit interval); (b) K zeta(s) zeta(s-11) <= 1 on [7, 9] (largest upper enclosure 0.986) an",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H79": {
+    "status": "false",
+    "score": 4,
+    "round": 6,
+    "range": "n = 46, a, b <= 200 (31 x 27), m <= 40000",
+    "evidence": "One run of experiments/h79.py: ok = False, range 'n = 46, a, b <= 200 (31 x 27), m <= 40000', 837 cases, 7.2 s. FALSE as stated: on the doubled window (31 x 27 table, a, b <= 200, coefficients to m = 40000) the rank of the table c_46(ab) is 8, not 7. The same run reproduces the H66 window (rank 7 for n = 46 on 16 x 14, rank 1 for n = 24) and gives rank 1 for n = 24 on the doubled window.",
+    "counterexample": "n = 46, a, b <= 200: rank 8 (over Q, modulo 2^61-1, modulo 2^89-1, and on the transposed table); stated 7.",
+    "review_2026_12_28": null
+  },
+  "H80": {
+    "status": "keep",
+    "score": 5,
+    "round": 6,
+    "range": "Re s >= 12.2 (all heights); [12.001, 12.2] x [-1000.0, 1000.0]",
+    "evidence": "One run of experiments/h80.py: ok = True, range 'Re s >= 12.2 (all heights); [12.001, 12.2] x [-1000.0, 1000.0]', 2197 cases, 23.7 s. True on the certified computation (iteration 2): Part A, no zero of Z_3 with Re s >= 12.2 at any height (zeta(2.4)/zeta(1.2) >= 0.24739 > 0.24206 >= kappa zeta(12.2) A(12.2)); Part B, no zero in [12.001, 12.2] x [-1000, 1000], by a covering with 2000 boxes of size 0",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H81": {
+    "status": "keep",
+    "score": 7,
+    "round": 6,
+    "range": "u in (-2, 1); s in [9, 12]; Coxeter numbers h >= 4",
+    "evidence": "One run of experiments/h81.py: ok = True, range 'u in (-2, 1); s in [9, 12]; Coxeter numbers h >= 4', 147 cases, 5.2 s. True on the certified computation: (a) zeta'/zeta >= 3/2 on (-2, 1), (b) |zeta'/zeta - L'/L| <= 1/20 on [9, 12], (c) F > 0 and strictly increasing on (9, 12); hence exactly one zero of Z_h in (9, 12) for each of the 16 distinct Coxeter numbers h >= 4 (21 of the 24 lattices). Same",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H82": {
+    "status": "keep",
+    "score": 4,
+    "round": 6,
+    "range": "n = 46, a, b <= 300 (45 x 38), m <= 90000",
+    "evidence": "One run of experiments/h82.py: ok = True, range 'n = 46, a, b <= 300 (45 x 38), m <= 90000', 1710 cases, 51.0 s. True on the tested window: the rank of the 45 x 38 table (a, b <= 300, m <= 90000) is 8 over Q, modulo two large primes and on the transposed table. This is a finite window: a rank on a finite table is a lower bound for the infinite table, not its value.",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H83": {
+    "status": "keep",
+    "score": 6,
+    "round": 7,
+    "range": "(a) closed disk |s - (3.3149 + 8.9535 i)| <= 1/100; (b) 1 <= n <= 2000",
+    "evidence": "One launch of experiments/h83.py: ok = True, 2076 cases, 65.3 s, exit code 0. True on the certified computation. (a) Exactly one zero in the closed disk, by three counts that agree: Rouche against the linear part of a Taylor model of degree 8 (margin 0.1123, two Euler-Maclaurin parameter sets) and the argument principle on 24 arcs (winding number 1). The zero lies within 1e-18 of 33148644305692519",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H84": {
+    "status": "known",
+    "score": 7,
+    "round": 7,
+    "range": "p in (0, 1): (0, 2/5] series bound, [3/10, 1) Poisson side, [1/4, 3/4] cells",
+    "evidence": "One launch of experiments/h84.py: ok = True, 318 cases, 0.2 s, exit code 0. True on the certified computation, given the Poisson formula for a. (i) D(p)/p^2 >= 2378/4563 = 0.5211 > 0 for every p in (0, 2/5] (explicit rational bound, decreasing in p). (ii) for every p in [3/10, 1): y <= 1/5 and B(y)/y >= 19/144 = 0.1319 > 0, so D > 0 (Poisson formula taken as known). Since 3/10 < 2/5, (i) and (ii) ",
+    "counterexample": "",
+    "review_2026_12_28": "Known: Faulhuber, Shafkulovska, Zlotnikov, arXiv:2306.16266, Theorem 1.1 (PDF read): at equal density the hexagonal lattice has a smaller Gaussian energy than the honeycomb structure for every parameter, which is the inequality of H84. bib: FaulhuberShafkulovskaZlotnikov2023. see ../open_hypotheses_review/README.md"
+  },
+  "H85": {
+    "status": "known",
+    "score": 7,
+    "round": 7,
+    "range": "p in (0, 1): (0, 1/2] series bound, [9/20, 1) Poisson side, [2/5, 17/20] cells",
+    "evidence": "One launch of experiments/h85.py: ok = True, 338 cases, 0.4 s, exit code 0. True on the certified computation, given the Poisson formula for a. (i) D(p)/p^3 >= 44/25 = 1.7600 > 0 for every p in (0, 1/2] (explicit rational bound, decreasing in p). (ii) for every p in [9/20, 1): y <= 3/10 and B(y)/y >= 136729/1893458 = 0.0722 > 0, so D > 0 (Poisson formula taken as known). Since 9/20 < 1/2, (i) and ",
+    "counterexample": "",
+    "review_2026_12_28": "Known from preprints: it follows from the universal optimality of the hexagonal lattice among periodic configurations; Faulhuber-Petersen, arXiv:2611.06278 (abstract read, proof not read). bib: FaulhuberPetersen2026. see ../open_hypotheses_review/README.md"
+  },
+  "H86": {
+    "status": "discard",
+    "score": 3,
+    "round": 7,
+    "range": "t = 1/10, 1/20, 1/40, 1/80",
+    "evidence": "Second launch of experiments/h86.py: ok = True, 4 cases, 0.1 s, exit code 0. Enclosures of (M - G - T)/t^4: 1/10: 3031.9879; 1/20: 4690.4677; 1/40: 6678.8698; 1/80: 8954.8475 (widths below 3e-21). Outside the statement: 1/160: 11832.2883; 1/320: [16273.40, 16276.72].",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H87": {
+    "status": "keep",
+    "score": 5,
+    "round": 7,
+    "range": "t = 1/(10 * 2^j), j = 0..11",
+    "evidence": "Third launch of experiments/h87.py: ok = True, 12 cases, 75.4 s under the lock, exit code 0. True on the certified computation (twelve points, a finite check). (a) |M - G - T'| <= 20000 t^4 at t = 1/10, ..., 1/20480. (b) (M - G - T')/t^4 = 8939.93, 9124.88, 9220.88, 9269.81, 9294.51, 9306.92 at t = 1/640, ..., 1/20480, all inside (8500, 9500); the last two points, 9294.51 and 9306.92, had never be",
+    "counterexample": "",
+    "review_2026_12_28": null
+  },
+  "H88": {
+    "status": "keep",
+    "score": 6,
+    "round": 8,
+    "range": "t = 1/(10 * 2^j), j = 6..13",
+    "evidence": "Second launch of experiments/h88.py: ok = True, 8 cases, 488.0 s under the lock, exit code 0. True on the certified computation (eight points, a finite check). (a) R_j - c_6 = -493535.3, -255152.2, -129794.9, -65468.6, -32879.3, -16476.1, -8247.2, -4125.9 at t = 1/640, ..., 1/81920, each inside the window 2|c_7| t (1056821, 528410, 264205, 132103, 66051, 33026, 16513, 8256). (b) R_j - c_6 - c_7 t_",
+    "counterexample": "",
+    "review_2026_12_28": null
+  }
+}

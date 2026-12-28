@@ -56,7 +56,9 @@ and an asymptotic tail that turns out to be a Mordell integral}
 \fbox{\parbox{0.92\textwidth}{\small
 \textbf{Status of this text.} The statements were found by an automated search; the proofs, the Lean files, the
 programs and this text were written by AI agents (Claude, Anthropic) working for the author. \textbf{No human
-mathematician has reviewed any of it, and no second model family has read the material of this version.} The Lean
+mathematician has reviewed any of it.} A model of another family (Gemini, through \lean{agy}) read version~0.2
+before publication, with the brief to refute it; its findings and what was done with each are in the folder
+\nolinkurl{docs/elenchus/autoresearch/verification/round8_book_v02} of the repository. The Lean
 kernel checked the formal statements quoted in the ruled boxes and nothing else. \textbf{No claim of novelty is
 made}; Section~\ref{sec:tail} explains why the formula it reaches is classical in its main term. This PDF was built
 from \TreeState. Section~\ref{sec:open} lists what is not proved.}}
@@ -76,7 +78,8 @@ family of coefficients with the Genocchi numbers; (3)~records a certified comput
 of an asymptotic formula for the fifth-order mock theta function $\psi_1$, whose coefficients are those of
 $\cosh 3y\,\cosh 5y/\cosh 15y$, and an uncertified computation to more than 120 digits of an exact formula in
 which this tail is a Mordell integral; its main term is the classical transformation formula of the fifth-order
-functions, and the comparison of the integral with the literature is owed; (4)~reports a second
+functions, and the comparison of the integral with the literature, owed in version~0.1, has since been made
+through a restatement of the law of Gordon and McIntosh; (4)~reports a second
 computation of eight statements, kept when the program ran, by a program in Rust, including an exact sieve to $10^9$ for sums of squares
 of Loeschian numbers.
 \end{abstract}
@@ -102,10 +105,12 @@ register, restricted to H01--H88; later rounds of the loop are not described her
 
 \paragraph{Changes in version 0.2 (28 December 2026).} A review of open statements, literature first, changed
 three statuses: H68 is in published work \cite{Chan2005Cranks}, H84 too \cite{FaulhuberShafkulovskaZlotnikov2023},
-and H85 follows from a 2026 preprint whose proof was not read \cite{FaulhuberPetersen2026}; the three are now
-``known''. H45 is now proved in Lean for every $m$, equality sets and zeros included (file
+and H85, in its weak form, follows from the universal optimality of the hexagonal lattice, on which a 2026
+preprint builds \cite{FaulhuberPetersen2026} (its strict form for every parameter rests on a statement of that
+preprint whose proof was not read); the three are now ``known''. H45 is now proved in Lean for every $m$, equality sets and zeros included (file
 \lean{H45Complete.lean}). The tables are generated again from the register, so their counts differ from
-version 0.1.
+version 0.1. Sentences that are no longer true as written in version~0.1 are completed in place and marked
+``Version~0.2''.
 
 \section{The register}\label{sec:register}
 
@@ -301,7 +306,9 @@ $\Q[a][\varepsilon]/(\varepsilon^2)$ gives $e_0 = 0$ and $e_1 = G_{2n-2}$.
 \end{proof}
 
 \begin{remark}
-This proof was written in the session that produced this text and has been read by nobody else. Independently of
+This proof was written in the session that produced this text and has been read by nobody else. (Version~0.2:
+the statement of Proposition~\ref{prop:genocchi} has since been proved in Lean for every $n \ge 2$,
+\lean{GenocchiCoefficient.genocchi\_coeff}.) Independently of
 it, the script computes the Genocchi numbers from Bernoulli numbers, compares them with the coefficients of
 $E_4, \dots, E_{\TowerMax}$, and checks $(\ast\ast)$ for $\delta_1$ modulo $u^{\TowerMaxPlusOne}$; all agree. The last
 column of Table~\ref{tab:tower} is elementary: in the coefficient of $u^N$ of $(\ast)$ the monomial
@@ -317,7 +324,9 @@ exponential normalisation, where denominators appear. As far as an AI agent coul
 discuss integrality nor involutions of the form $-u/D(u)$. Nothing else was searched. The inverse series of a
 formal group law over $\Z$ is an integral involution of this kind, so the integrality observed in
 Table~\ref{tab:tower} is plausibly a known fact in that language. It is stated here as a question: \emph{is
-$E_{2n}$ in $\Z[d_1, d_3, \dots, d_{2n-1}]$ for every $n$?} It holds for $n \le \TowerHalf$.
+$E_{2n}$ in $\Z[d_1, d_3, \dots, d_{2n-1}]$ for every $n$?} It holds for $n \le \TowerHalf$. (Version~0.2:
+since version~0.1 the answer has been proved in Lean, for every ring where $2$ is not a zero divisor:
+\lean{OddDeterminationChecks.O2}, in the research journal on the five principles.)
 \end{remark}
 
 \section{The tail of an asymptotic formula for \texorpdfstring{$\psi_1$}{psi\_1}}\label{sec:tail}
@@ -467,7 +476,10 @@ floating point, not in Lean.) The thesis does not write the correction term for 
 a term can be given with Mordell's integral. Transformation formulas with explicit Mordell integrals are
 attributed to Watson \cite{Watson1937} and to Gordon and McIntosh \cite{GordonMcIntosh2003,GordonMcIntosh2012};
 \textbf{these three sources could not be read while this text was written.} So the comparison of $J$ with the
-classical correction term is owed. The honest reading is: \emph{the loop found, without knowing it, the Mordell
+classical correction term is owed. (Version~0.2: it has since been made through the restatement of the law of
+Gordon and McIntosh in \cite{McIntosh2012HK}, Section~4: an exact change of variables identifies the two
+integrals, and the identity was checked in interval arithmetic at five points; Watson and Gordon--McIntosh
+themselves were still not read.) The honest reading is: \emph{the loop found, without knowing it, the Mordell
 integral of a classical transformation formula; H87 and H88 are numerical confirmations of its expansion and are
 probably not new.} If $J$ is the classical term, then by Watson's lemma the expansion of H88 holds to all orders,
 and the error of $M$ as an approximation of $\psi_1$ is that divergent series plus terms of size $M\,p^{6/5}$.
@@ -559,19 +571,23 @@ beginning of the SHA-256 of the file.}
 Each file was compiled on one machine with \lean{lake env lean} in the package \lean{dualscale/lean}
 (\lean{\ToolchainMain}, Mathlib), with exit code 0; every \lean{\#print axioms} line lists only \lean{propext},
 \lean{Classical.choice} and \lean{Quot.sound}, or fewer. No file contains \lean{sorry}, \lean{admit} or an
-\lean{axiom} declaration. \textbf{No continuous-integration workflow compiles these files}, no independent kernel
-replay was run, and no mutant of a statement was tested. The relation tables of \lean{H61Coefficients.lean} were
+\lean{axiom} declaration. When version~0.1 was written no workflow compiled these files. Since then the workflow
+\lean{lean-autoresearch} builds all of them except \lean{IntuitionOpen.lean}, compares their axioms with the ledger
+\lean{ROUND8\_AXIOMS.txt} and replays them with \lean{leanchecker}; it succeeded on a GitHub-hosted runner on
+28 December 2026 (run 52263753377). A few changed statements are proved false inside the files (for example
+\lean{g\_recurrence\_control}, \lean{even\_c\_control}); no systematic test of mutants was made. The relation tables of \lean{H61Coefficients.lean} were
 generated by a script and are checked by the kernel; the script is not in the repository.
 
 \section{What is not proved}\label{sec:open}
 
 \begin{itemize}
-\item \textbf{H61.} The tower beyond degree~8 in Lean; integrality of $E_{2n}$ for all $n$; the link between $D$
-and the Euler expansion of Ramanujan's function. Proposition~\ref{prop:genocchi} has a written proof that nobody
-has read.
+\item \textbf{H61.} The link between $D$ and the Euler expansion of Ramanujan's function. (Version~0.2: the
+integrality of $E_{2n}$ for all $n$ and the statement of Proposition~\ref{prop:genocchi} have since been proved in
+Lean, as said above.)
 \item \textbf{H87, H88.} That $M - G$ has an asymptotic expansion, and the value of any coefficient as a limit.
-Observation~\ref{obs:p1} is uncertified, and the comparison of its integral with
-\cite{Watson1937,GordonMcIntosh2003} is owed. In
+Observation~\ref{obs:p1} is uncertified as a formula for every $t$; its integral has since been compared with
+the law of Gordon and McIntosh through \cite{McIntosh2012HK}, at five points; \cite{Watson1937,GordonMcIntosh2003}
+were not read. In
 Lean there is only the arithmetic of the coefficients.
 \item \textbf{H76.} The seven-squares hypothesis beyond $\LoeschRange$. The upper bound $19$ of
 Section~\ref{sec:norms} rests on a theorem of the literature that is not formalised.
@@ -582,7 +598,8 @@ checks.
 \item \textbf{Novelty.} None is claimed. The searches were short: titles and abstracts, a few pages read by
 agents.
 \item \textbf{Review.} No human has read the statements, the proofs, the Lean files, the programs or this text.
-Unlike the files of the round-5 text, nothing here has been read by a second model family.
+Version~0.1 was read by no second model family; version~0.2 was, before publication (see the status box on the
+first page); the corrections made after that reading are listed with it.
 \end{itemize}
 
 \section{How to reproduce}

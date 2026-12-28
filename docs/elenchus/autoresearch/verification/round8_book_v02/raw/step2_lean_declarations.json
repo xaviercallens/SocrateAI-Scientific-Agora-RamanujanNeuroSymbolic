@@ -1,0 +1,1399 @@
+{
+  "missing_from_local_lean_dirs": [],
+  "paper_inline": [
+    "H45Complete.lean",
+    "register/make_register.py",
+    "docs/elenchus/autoresearch/CORRECTIONS.md",
+    "Gsum qpochInv D X = 0",
+    "X",
+    "H61Full.lean",
+    "H61Full.lean",
+    "𝔅",
+    "X",
+    "docs/elenchus/autoresearch/deep/H61.md",
+    "rel4",
+    "rel6",
+    "rel8",
+    "coeff_tower",
+    "programme/involution_tower.py",
+    "results/H88.json",
+    "programme/explore_mordell5.py",
+    "mordell_probe",
+    "H76.lean",
+    "dualscale/rust/elenchus_checks",
+    "OUTPUT.jsonl",
+    "EXACT",
+    "MULTIPRECISION",
+    "FLOAT",
+    "dualscale/lean/DualScale/Elenchus/Autoresearch/",
+    "theorem",
+    "lemma",
+    "\\#print axioms",
+    "lake env lean",
+    "dualscale/lean",
+    "\\ToolchainMain",
+    "\\#print axioms",
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "sorry",
+    "admit",
+    "axiom",
+    "H61Coefficients.lean",
+    "IntuitionOpen.lean"
+  ],
+  "book_inline": [
+    [
+      "c02_tau.tex",
+      "tauSeries"
+    ],
+    [
+      "c02_tau.tex",
+      "tauSeries"
+    ],
+    [
+      "c02_tau.tex",
+      "qExpansion_discriminant"
+    ],
+    [
+      "c02_tau.tex",
+      "deltaIdentity"
+    ],
+    [
+      "c02_tau.tex",
+      "e12Identity"
+    ],
+    [
+      "c02_tau.tex",
+      "tau_sigma_691"
+    ],
+    [
+      "c02_tau.tex",
+      "tau_sigma_691_two"
+    ],
+    [
+      "c03_reseaux.tex",
+      "qExpansion_discriminant"
+    ],
+    [
+      "c03_reseaux.tex",
+      "rootCount_eq"
+    ],
+    [
+      "c03_reseaux.tex",
+      "niemeier_four"
+    ],
+    [
+      "c04_racines.tex",
+      "not_row_a23_a1"
+    ],
+    [
+      "c05_somme.tex",
+      "diagramConnected_A"
+    ],
+    [
+      "c05_somme.tex",
+      "diagramConnected_D"
+    ],
+    [
+      "c05_somme.tex",
+      "diagramConnected_E"
+    ],
+    [
+      "c06_designs.tex",
+      "mem_polyFun_iff_mvPolynomial"
+    ],
+    [
+      "c08_e8.tex",
+      "mem_rootsDoubled_iff_minimal"
+    ],
+    [
+      "c09_mock.tex",
+      "ordering"
+    ],
+    [
+      "c12_annexes.tex",
+      "niemeier_four"
+    ]
+  ],
+  "book_code": [
+    [
+      "c00_titre.tex",
+      "python3 build_book.py --root ."
+    ],
+    [
+      "c01_parcours.tex",
+      "dualscale/lean"
+    ],
+    [
+      "c01_parcours.tex",
+      "dualscale/lean-niemeier"
+    ],
+    [
+      "c02_tau.tex",
+      "thread_exact.py"
+    ],
+    [
+      "c02_tau.tex",
+      "Tau691Unconditional.lean"
+    ],
+    [
+      "c02_tau.tex",
+      "Tau691.lean"
+    ],
+    [
+      "c03_reseaux.tex",
+      "Bridge.lean"
+    ],
+    [
+      "c03_reseaux.tex",
+      "leechLattice"
+    ],
+    [
+      "c03_reseaux.tex",
+      "thetaZ"
+    ],
+    [
+      "c03_reseaux.tex",
+      "rootCount"
+    ],
+    [
+      "c04_racines.tex",
+      "numRoots"
+    ],
+    [
+      "c05_somme.tex",
+      "thread_tau_designs"
+    ],
+    [
+      "c05_somme.tex",
+      "rootSum L x y"
+    ],
+    [
+      "c05_somme.tex",
+      "finsum"
+    ],
+    [
+      "c05_somme.tex",
+      "numRoots = rank * h"
+    ],
+    [
+      "c06_designs.tex",
+      "unitRoots"
+    ],
+    [
+      "c07_fil.tex",
+      "\\#print axioms"
+    ],
+    [
+      "c09_mock.tex",
+      "H45Complete.lean"
+    ],
+    [
+      "c09_mock.tex",
+      "lean-autoresearch"
+    ],
+    [
+      "c10_verification.tex",
+      "thread_tau_designs"
+    ],
+    [
+      "c10_verification.tex",
+      "open_item_o6b_e8"
+    ],
+    [
+      "c10_verification.tex",
+      "hypothesis_h45"
+    ],
+    [
+      "c10_verification.tex",
+      "README.md"
+    ],
+    [
+      "c10_verification.tex",
+      "RESULTS.md"
+    ],
+    [
+      "c10_verification.tex",
+      "sorry"
+    ],
+    [
+      "c10_verification.tex",
+      "\\#print axioms"
+    ],
+    [
+      "c10_verification.tex",
+      "propext"
+    ],
+    [
+      "c10_verification.tex",
+      "Classical.choice"
+    ],
+    [
+      "c10_verification.tex",
+      "Quot.sound"
+    ],
+    [
+      "c10_verification.tex",
+      "leanchecker"
+    ],
+    [
+      "c10_verification.tex",
+      "lake build"
+    ],
+    [
+      "c10_verification.tex",
+      "lean-niemeier"
+    ],
+    [
+      "c10_verification.tex",
+      "lean-autoresearch"
+    ],
+    [
+      "c10_verification.tex",
+      "ae59378"
+    ],
+    [
+      "c10_verification.tex",
+      "agy"
+    ],
+    [
+      "c10_verification.tex",
+      "\\#print axioms"
+    ],
+    [
+      "c11_ouvert.tex",
+      "AtMost 24"
+    ],
+    [
+      "c11_ouvert.tex",
+      "open_hypotheses_review"
+    ],
+    [
+      "c11_ouvert.tex",
+      "PRINCIPLES.md"
+    ],
+    [
+      "c11_ouvert.tex",
+      "e8Set_isSphericalDesign_seven"
+    ],
+    [
+      "c11_ouvert.tex",
+      "Quadrature.IsSphericalDesign"
+    ],
+    [
+      "c11_ouvert.tex",
+      "PaperLib"
+    ],
+    [
+      "c11_ouvert.tex",
+      "IsSphericalDesign"
+    ],
+    [
+      "c11_ouvert.tex",
+      "ForMathlib"
+    ],
+    [
+      "c12_annexes.tex",
+      "\\BibDuDepotSha"
+    ]
+  ],
+  "h45_ticks": [
+    "experiments/h45_deep.py 12000",
+    "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+    "a0_le_a1",
+    "a1_le_a2",
+    "ordering",
+    "a1_pos",
+    "a2_pos",
+    "T*_coeff_eq_zero",
+    "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+    "H45.lean",
+    "a1_sub_a0",
+    "a2_sub_a1",
+    "a0_eq_zero_iff",
+    "a0_eq_a1_iff",
+    "a1_eq_a2_iff",
+    "h45_complete",
+    "a1_eq_sum_succ",
+    "a1_zero",
+    "H45_COMPLETE_AXIOMS.txt",
+    "dualscale/ci/h45_complete_audit.py",
+    "lean-autoresearch",
+    "../hypothesis_h45/README.md"
+  ],
+  "declarations": {
+    "H61_rogersRamanujan": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61Full.lean",
+        "line": 1026,
+        "kind": "theorem",
+        "active_vars": [
+          "L564: variable {S : Type*} [CommRing S]"
+        ],
+        "snippet": "theorem H61_rogersRamanujan :\n    ∃ D : 𝔅ˣ, constantCoeff (D : 𝔅) = 1 ∧ Gsum qpochInv D X = 0 ∧\n      (∀ D' : 𝔅ˣ, constantCoeff (D' : 𝔅) = 1 → Gsum qpochInv D' X = 0 → D' = D) ∧\n      (D : 𝔅) * (D : 𝔅).subst (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)) = 1 :=\n  H61_full qpochInv qpochInv_zero\n"
+      }
+    ],
+    "Gsum": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61Full.lean",
+        "line": 658,
+        "kind": "def",
+        "active_vars": [
+          "L564: variable {S : Type*} [CommRing S]"
+        ],
+        "snippet": "noncomputable def Gsum (q : ℕ → PowerSeries S) (D : (PowerSeries (PowerSeries S))ˣ)\n    (v : PowerSeries (PowerSeries S)) : PowerSeries (PowerSeries S) :=\n  PowerSeries.mk fun n => PowerSeries.mk fun m =>\n    coeff m (coeff n (G (C (X : PowerSeries S)) (fun k => C (q k)) D v (n + m + 1) (n + m + 1)))\n"
+      }
+    ],
+    "qpochInv": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61Full.lean",
+        "line": 778,
+        "kind": "def",
+        "active_vars": [
+          "L564: variable {S : Type*} [CommRing S]"
+        ],
+        "snippet": "noncomputable def qpochInv (k : ℕ) : PowerSeries S :=\n  invOfUnit (∏ i ∈ Finset.range k, (1 - (X : PowerSeries S) ^ (i + 1))) 1\n"
+      }
+    ],
+    "law_involution": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean",
+        "line": 546,
+        "kind": "theorem",
+        "active_vars": [
+          "L528: variable {S : Type*} [CommRing S]"
+        ],
+        "snippet": "theorem law_involution (D : 𝔅ˣ)\n    (law : (D : 𝔅) * (D : 𝔅).subst (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)) = 1) :\n    (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)).subst (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)) = X := by"
+      }
+    ],
+    "involution_law": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean",
+        "line": 569,
+        "kind": "theorem",
+        "active_vars": [
+          "L528: variable {S : Type*} [CommRing S]"
+        ],
+        "snippet": "theorem involution_law (D : 𝔅ˣ)\n    (hinv : (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)).subst (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)) = X) :\n    (D : 𝔅) * (D : 𝔅).subst (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)) = 1 := by"
+      }
+    ],
+    "affine_branch": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean",
+        "line": 587,
+        "kind": "theorem",
+        "active_vars": [
+          "L528: variable {S : Type*} [CommRing S]"
+        ],
+        "snippet": "theorem affine_branch (D : 𝔅ˣ) (y : PowerSeries S) (hD : (D : 𝔅) = 1 - C y * X) :\n    (D : 𝔅) * (D : 𝔅).subst (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)) = 1 := by"
+      }
+    ],
+    "rel4": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean",
+        "line": 179,
+        "kind": "theorem",
+        "active_vars": [
+          "L93: variable {R : Type*} [CommRing R]"
+        ],
+        "snippet": "theorem rel4 (D s : PowerSeries R) (d1 d2 d3 d4 : R) (c0 : coeff 0 D = 1) (c1 : coeff 1 D = d1) (c2 : coeff 2 D = d2) (c3 : coeff 3 D = d3) (c4 : coeff 4 D = d4)\n    (h : D ^ 5 - D ^ 4 - X ^ 1 * (C d1 * D ^ 4) + X ^ 2 * (C d2 * D ^ 3) - X ^ 3 * (C d3 * D ^ 2) + X ^ 4 * (C d4 * D ^ 1) = X ^ 5 * s) :\n    2 * d2 = 0 ∧ 2 * d4 + 7 * d2 ^ 2 + 2 * d1 * d3 + 9 * d1 ^ 2 * d2 = 0 := by"
+      }
+    ],
+    "rel6": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean",
+        "line": 242,
+        "kind": "theorem",
+        "active_vars": [
+          "L93: variable {R : Type*} [CommRing R]"
+        ],
+        "snippet": "theorem rel6 (D s : PowerSeries R) (d1 d2 d3 d4 d5 d6 : R) (c0 : coeff 0 D = 1) (c1 : coeff 1 D = d1) (c2 : coeff 2 D = d2) (c3 : coeff 3 D = d3) (c4 : coeff 4 D = d4) (c5 : coeff 5 D = d5) (c6 : coeff 6 D = d6) (e2 : d2 = 0) (e4 : d4 = -(d1 * d3))\n    (h : D ^ 7 - D ^ 6 - X ^ 1 * (C d1 * D ^ 6) + X ^ 2 * (C d2 * D ^ 5) - X ^ 3 * (C d3 * D ^ 4) + X ^ 4 * (C d4 * D ^ 3) - X ^ 5 * (C d5 * D ^ 2) + X ^ 6 * (C d6 * D ^ 1) = X ^ 7 * s) :\n    2 * d6 + 2 * d3 ^ 2 + 4 * d1 * d5 - 2 * d1 ^ 3 * d3 = 0 := by"
+      }
+    ],
+    "rel8": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean",
+        "line": 350,
+        "kind": "theorem",
+        "active_vars": [
+          "L93: variable {R : Type*} [CommRing R]"
+        ],
+        "snippet": "theorem rel8 (D s : PowerSeries R) (d1 d2 d3 d4 d5 d6 d7 d8 : R) (c0 : coeff 0 D = 1) (c1 : coeff 1 D = d1) (c2 : coeff 2 D = d2) (c3 : coeff 3 D = d3) (c4 : coeff 4 D = d4) (c5 : coeff 5 D = d5) (c6 : coeff 6 D = d6) (c7 : coeff 7 D = d7) (c8 : coeff 8 D = d8) (e2 : d2 = 0) (e4 : d4 = -(d1 * d3)) (e6 : d6 = -(2 * (d1 * d5)) - d3 ^ 2 + d1 ^ 3 * d3)\n    (h : D ^ 9 - D ^ 8 - X ^ 1 * (C d1 * D ^ 8) + X ^ 2 * (C d2 * D ^ 7) - X ^ 3 * (C d3 * D ^ 6) + X ^ 4 * (C d4 * D ^ 5) - X ^ 5 * (C d5 * D ^ 4) + X ^ 6 * (C d6 * D ^ 3) - X ^ 7 * (C d7 * D ^ 2) + X ^ 8 * (C d8 * D ^ 1) = X ^ 9 * s) :\n    2 * d8 + 6 * d3 * d5 + 6 * d1 * d7 - 12 * d1 ^ 2 * d3 ^ 2 - 10 * d1 ^ 3 * d5 + 6 * d1 ^ 5 * d3 = 0 := by"
+      }
+    ],
+    "coeff_tower": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean",
+        "line": 657,
+        "kind": "theorem",
+        "active_vars": [
+          "L528: variable {S : Type*} [CommRing S]"
+        ],
+        "snippet": "theorem coeff_tower (h2 : ∀ r : PowerSeries S, 2 * r = 0 → r = 0) (D : 𝔅ˣ)\n    (h0 : constantCoeff (D : 𝔅) = 1)\n    (law : (D : 𝔅) * (D : 𝔅).subst (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)) = 1) :\n    coeff 2 (D : 𝔅) = 0 ∧\n    coeff 4 (D : 𝔅) = -(coeff 1 (D : 𝔅) * coeff 3 (D : 𝔅)) ∧\n    coeff 6 (D : 𝔅) = -(2 * (coeff 1 (D : 𝔅) * coeff 5 (D : 𝔅))) - coeff 3 (D : 𝔅) ^ 2\n      + coeff 1 (D : 𝔅) ^ 3 * coeff 3 (D : 𝔅) ∧\n    coeff 8 (D : 𝔅) = -(3 * (coeff 3 (D : 𝔅) * coeff 5 (D : 𝔅))) - 3 * (coeff 1 (D : 𝔅) * coeff 7 (D : 𝔅))\n      + 6 * (coeff 1 (D : 𝔅) ^ 2 * coeff 3 (D : 𝔅) ^ 2) + 5 * (coeff 1 (D : 𝔅) ^ 3 * coeff 5 (D : 𝔅))\n      - 3 * (coeff 1 (D : 𝔅) ^ 5 * coeff 3 (D : 𝔅)) := by"
+      }
+    ],
+    "cosh_fifteen": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean",
+        "line": 28,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem cosh_fifteen (y : ℝ) :\n    Real.cosh (15 * y) = Real.cosh (5 * y) * (2 * Real.cosh (10 * y) - 1) := by"
+      }
+    ],
+    "gList": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean",
+        "line": 49,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def gList : List ℤ :=\n  [1, -191, 209281, -572542271, 2923739324161, -23995175399189951, 288828885377921984641,\n    -4793522567122965662663231, 104908042148519134864244190721]\n"
+      }
+    ],
+    "g": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean",
+        "line": 53,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def g (k : ℕ) : ℤ := gList.getD k 0\n"
+      }
+    ],
+    "gLeft": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean",
+        "line": 56,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def gLeft (k : ℕ) : ℤ :=\n  g k + 2 * ((List.range k).map fun i => (Nat.choose (2 * k) (2 * (i + 1)) : ℤ) * 100 ^ (i + 1) * g (k - (i + 1))).sum\n"
+      }
+    ],
+    "g_recurrence": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean",
+        "line": 59,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem g_recurrence : ∀ k < 9, gLeft k = 9 ^ k := by decide +kernel"
+      }
+    ],
+    "c": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H07.lean",
+        "line": 78,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def c (k n : ℕ) : ℤ := coeff n (phi ^ k)\n"
+      },
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H61.lean",
+        "line": 80,
+        "kind": "def",
+        "active_vars": [
+          "L76: variable {R : Type*} [CommRing R]"
+        ],
+        "snippet": "noncomputable def c (x : R) (E : Rˣ) (k M : ℕ) : R :=\n  ∑ j ∈ Finset.Icc (-1 - (k : ℤ) - M) M, ((E ^ j : Rˣ) : R) * x ^ (e j k).toNat\n"
+      },
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean",
+        "line": 65,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def c (k : ℕ) : ℚ :=\n  ((List.range (k + 1)).map fun j =>\n    (11 / 60 : ℚ) ^ (k - j) / (Nat.factorial (k - j) : ℚ) * ((g j : ℚ) / ((60 : ℚ) ^ j * (Nat.factorial j : ℚ)))).sum\n"
+      }
+    ],
+    "c_values": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean",
+        "line": 69,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem c_values :\n    (List.range 9).map c =\n      [1, -3, 57 / 2, -873 / 2, 74555 / 8, -10217361 / 40, 684086113 / 80, -189382318291 / 560,\n        41472649672847 / 2688] := by"
+      }
+    ],
+    "small_norms": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/ThreeTierChecks2.lean",
+        "line": 62,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem small_norms {c a b : ℤ} (hc : 11 ≤ c) (h : a ^ 2 + a * b + c * b ^ 2 < 9) : b = 0 := by"
+      }
+    ],
+    "seventy_nine": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/ThreeTierChecks2.lean",
+        "line": 59,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem seventy_nine (x y : ℕ) (h : x + 16 * y = 79) : 19 ≤ x + y := by omega"
+      }
+    ],
+    "eight_suffice_of_seven_eventually": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/ThreeTierChecks.lean",
+        "line": 182,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem eight_suffice_of_seven_eventually (M7 : ℕ)\n    (h_seven : ∀ M, M7 < M → M % 16 ≠ 0 → M % 16 ≠ 8 → IsSumOfLoeschSq 7 M)\n    (h_base : ∀ n, n ≤ max (M7 + 1) 2192 → n ≠ 137 → IsSumOfLoeschSq 8 n) :\n    ∀ n, n ≠ 137 → IsSumOfLoeschSq 8 n := by"
+      }
+    ],
+    "IsSumOfLoeschSq": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H76.lean",
+        "line": 142,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def IsSumOfLoeschSq (k n : ℕ) : Prop :=\n  ∃ l : List ℕ, l.length = k ∧ (∀ x ∈ l, IsLoeschian x) ∧ (l.map (· ^ 2)).sum = n\n"
+      }
+    ],
+    "tauSeries": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/TauCongruences.lean",
+        "line": 57,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def tauSeries : ℤ⟦X⟧ := X * pentagonalSeries ℤ ^ 24\n"
+      }
+    ],
+    "tau": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H21.lean",
+        "line": 40,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def tau (n : ℕ) : ℤ :=\n  coeff n (X * ∏ m ∈ Finset.range n, (1 - (X : PowerSeries ℤ) ^ (m + 1)) ^ 24)\n"
+      },
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/TauCongruences.lean",
+        "line": 60,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def tau (n : ℕ) : ℤ := coeff n tauSeries\n"
+      }
+    ],
+    "tauSeries_eq_tprod": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/TauCongruences.lean",
+        "line": 63,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem tauSeries_eq_tprod :\n    tauSeries = X * (∏' n : ℕ, (1 - X ^ (n + 1) : ℤ⟦X⟧)) ^ 24 := by"
+      }
+    ],
+    "ramanujan_tau_691": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean",
+        "line": 316,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem ramanujan_tau_691 (n : ℕ) :\n    (691 : ℤ) ∣ tau n - ((ArithmeticFunction.sigma 11 n : ℕ) : ℤ) :=\n  tau_sigma_691 deltaIdentity e12Identity n\n"
+      }
+    ],
+    "qExpansion_discriminant": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean",
+        "line": 169,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem qExpansion_discriminant :\n    qExpansion 1 ModularForm.discriminant = PowerSeries.map (Int.castRingHom ℂ) tauSeries := by"
+      }
+    ],
+    "deltaIdentity": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean",
+        "line": 258,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem deltaIdentity : DeltaIdentity := by"
+      }
+    ],
+    "e12Identity": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean",
+        "line": 306,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem e12Identity : E12Identity := by"
+      }
+    ],
+    "tau_sigma_691": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691.lean",
+        "line": 105,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem tau_sigma_691 (hΔ : DeltaIdentity) (hE : E12Identity) (n : ℕ) :\n    (691 : ℤ) ∣ tau n - ((ArithmeticFunction.sigma 11 n : ℕ) : ℤ) := by"
+      }
+    ],
+    "tau_sigma_691_two": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691.lean",
+        "line": 193,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem tau_sigma_691_two :\n    tau 2 - ((ArithmeticFunction.sigma 11 2 : ℕ) : ℤ) = 691 * (-3) := by"
+      }
+    ],
+    "int_representationNumber": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/Bridge.lean",
+        "line": 89,
+        "kind": "theorem",
+        "active_vars": [
+          "L76: variable {V : Type*} [AddCommGroup V] [Module ℚ V] (M : IntegralLattice V)",
+          "L86: variable {M}"
+        ],
+        "snippet": "theorem int_representationNumber (hM : M.IsPosDef) (hE : M.IsEven) (hU : M.IsUnimodular)\n    (hr : Module.finrank ℤ M = 24) {m : ℕ} (hm : m ≠ 0) :\n    (691 : ℤ) * (M.representationNumber (2 * m) : ℤ) =\n      65520 * ((σ 11 m : ℕ) : ℤ) + (691 * (M.representationNumber 2 : ℤ) - 65520) * tau m := by"
+      }
+    ],
+    "int_sub_dvd": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/Bridge.lean",
+        "line": 105,
+        "kind": "theorem",
+        "active_vars": [
+          "L76: variable {V : Type*} [AddCommGroup V] [Module ℚ V] (M : IntegralLattice V)",
+          "L86: variable {M}"
+        ],
+        "snippet": "theorem int_sub_dvd (hM : M.IsPosDef) (hE : M.IsEven) (hU : M.IsUnimodular)\n    (hr : Module.finrank ℤ M = 24) {m : ℕ} (hm : m ≠ 0) :\n    (65520 : ℤ) ∣ (M.representationNumber (2 * m) : ℤ) - (M.representationNumber 2 : ℤ) * tau m := by"
+      }
+    ],
+    "leech_dvd": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/Bridge.lean",
+        "line": 179,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem leech_dvd {m : ℕ} (hm : m ≠ 0) :\n    (65520 : ℤ) ∣ (leechLattice.representationNumber (2 * m) : ℤ) := by"
+      }
+    ],
+    "leech_four": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/Bridge.lean",
+        "line": 187,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem leech_four : coeff 2 (thetaZ leechLattice) = 196560 := by"
+      }
+    ],
+    "thetaZ": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/Bridge.lean",
+        "line": 80,
+        "kind": "def",
+        "active_vars": [
+          "L76: variable {V : Type*} [AddCommGroup V] [Module ℚ V] (M : IntegralLattice V)"
+        ],
+        "snippet": "noncomputable def thetaZ : ℤ⟦X⟧ :=\n  PowerSeries.mk fun m : ℕ => (M.representationNumber (2 * m) : ℤ)\n"
+      }
+    ],
+    "niemeier_eq_leech_add": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/Rootful.lean",
+        "line": 86,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem niemeier_eq_leech_add (r : RootfulNiemeierType) :\n    thetaZ r.lattice = thetaZ leechLattice + (24 * (r.coxeterNumber : ℤ)) • tauSeries := by"
+      }
+    ],
+    "niemeier_representationNumber": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/Rootful.lean",
+        "line": 92,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem niemeier_representationNumber (r : RootfulNiemeierType) (m : ℕ) :\n    (r.lattice.representationNumber (2 * m) : ℤ) =\n      (leechLattice.representationNumber (2 * m) : ℤ) + (r.rootCount : ℤ) * tau m := by"
+      }
+    ],
+    "rootCount_eq": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/Rootful.lean",
+        "line": 28,
+        "kind": "lemma",
+        "active_vars": [],
+        "snippet": "lemma rootCount_eq (r : RootfulNiemeierType) : r.rootCount = 24 * r.coxeterNumber := by"
+      }
+    ],
+    "niemeier_four": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/Rootful.lean",
+        "line": 39,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem niemeier_four (r : RootfulNiemeierType) :\n    coeff 2 (thetaZ r.lattice) = 196560 - 576 * (r.coxeterNumber : ℤ) :=\n  theta_coeff_two (niemeier_isNiemeierTheta r)\n"
+      }
+    ],
+    "components_iff": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootSystems.lean",
+        "line": 332,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem components_iff (cs : Multiset DynkinType.Component) :\n    ((cs.map DynkinType.Component.rank).sum = 24 ∧\n        ∃ h : ℕ, ∀ c ∈ cs, c.1.numRoots = c.rank * h) ↔\n      ∃ r : RootfulNiemeierType, (r.components : Multiset DynkinType.Component) = cs := by"
+      }
+    ],
+    "not_row_a23_a1": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootSystems.lean",
+        "line": 368,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem not_row_a23_a1 :\n    ((({⟨A 23, by decide⟩, ⟨A 1, by decide⟩} : Multiset DynkinType.Component).map\n        DynkinType.Component.rank).sum = 24) ∧\n      ¬ ∃ r : RootfulNiemeierType, (r.components : Multiset DynkinType.Component) =\n        {⟨A 23, by decide⟩, ⟨A 1, by decide⟩} := by"
+      }
+    ],
+    "card_mul_rootForm": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesign.lean",
+        "line": 138,
+        "kind": "theorem",
+        "active_vars": [
+          "L54: variable {V : Type*} [AddCommGroup V] [Module ℚ V]"
+        ],
+        "snippet": "theorem card_mul_rootForm (B : LinearMap.BilinForm ℚ V) (hB : B.IsSymm) (hnd : B.Nondegenerate)\n    (S : Finset V) (hS2 : ∀ v ∈ S, B v v = 2) (hrefl : ∀ a ∈ S, ∀ v ∈ S, rootReflection B a v ∈ S)\n    {ι : Type*} [Fintype ι] [DecidableEq ι] (e : Module.Basis ι ℚ V) (heS : ∀ i, e i ∈ S)\n    (hC : ∀ i j, i ≠ j → B (e i) (e j) = 0 ∨ B (e i) (e j) = -1)\n    (hconn : ∀ f : ι → ℚ, (∀ i j, B (e i) (e j) = -1 → f i = f j) → ∀ i j, f i = f j)\n    (x y : V) :\n    (Fintype.card ι : ℚ) * ∑ v ∈ S, B v x * B v y = 2 * S.card * B x y := by"
+      }
+    ],
+    "diagramConnected_A": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesign.lean",
+        "line": 223,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem diagramConnected_A (n : ℕ) : DiagramConnected (CartanMatrix.A n) := by"
+      }
+    ],
+    "diagramConnected_D": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesign.lean",
+        "line": 240,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem diagramConnected_D (n : ℕ) (hn : 4 ≤ n) : DiagramConnected (CartanMatrix.D n) := by"
+      }
+    ],
+    "diagramConnected_E": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesign.lean",
+        "line": 278,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem diagramConnected_E (n : ℕ) (hn : 4 ≤ n) : DiagramConnected (CartanMatrix.E n) := by"
+      }
+    ],
+    "rank_mul_rootSum_rootLattice": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesign.lean",
+        "line": 409,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem rank_mul_rootSum_rootLattice (t : DynkinType) (hv : t.Valid) (hs : t.IsSimplyLaced)\n    (x y : Fin t.rank → ℚ) :\n    (t.rank : ℚ) * rootSum (t.rootLattice hs) x y =\n      2 * t.numRoots * (t.rootLattice hs).form x y := by"
+      }
+    ],
+    "rootSum": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesign.lean",
+        "line": 351,
+        "kind": "def",
+        "active_vars": [
+          "L324: variable {V : Type*} [AddCommGroup V] [Module ℚ V]"
+        ],
+        "snippet": "noncomputable def rootSum (L : IntegralLattice V) (x y : V) : ℚ :=\n  ∑ᶠ v ∈ rootSet L, L.form v x * L.form v y\n"
+      }
+    ],
+    "rootSum_sumRootLattice_iff": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesign.lean",
+        "line": 554,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem rootSum_sumRootLattice_iff (cs : List Component) :\n    (∃ c : ℚ, ∀ x y, rootSum (sumRootLattice cs) x y = c * (sumRootLattice cs).form x y) ↔\n      ∃ h : ℕ, ∀ k ∈ cs, k.1.numRoots = k.rank * h := by"
+      }
+    ],
+    "rootSum_sumRootLattice_iff_row": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesign.lean",
+        "line": 583,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem rootSum_sumRootLattice_iff_row (cs : List Component) :\n    ((cs.map Component.rank).sum = 24 ∧\n        ∃ c : ℚ, ∀ x y, rootSum (sumRootLattice cs) x y = c * (sumRootLattice cs).form x y) ↔\n      ∃ r : RootfulNiemeierType, (r.components : Multiset Component) = cs := by"
+      }
+    ],
+    "rootSum_lattice": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesign.lean",
+        "line": 608,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem rootSum_lattice (r : RootfulNiemeierType) (x y : ∀ i, Fin (r.componentType i).rank → ℚ) :\n    rootSum r.lattice x y = 2 * r.coxeterNumber * r.lattice.form x y := by"
+      }
+    ],
+    "tau_mul_rootSum_lattice": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesign.lean",
+        "line": 626,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem tau_mul_rootSum_lattice (r : RootfulNiemeierType) (m : ℕ)\n    (x y : ∀ i, Fin (r.componentType i).rank → ℚ) :\n    12 * (tau m : ℚ) * rootSum r.lattice x y =\n      ((r.lattice.representationNumber (2 * m) : ℚ) - leechLattice.representationNumber (2 * m)) *\n        r.lattice.form x y := by"
+      }
+    ],
+    "polyFun": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean",
+        "line": 135,
+        "kind": "def",
+        "active_vars": [
+          "L65: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]",
+          "L132: variable (E) in"
+        ],
+        "snippet": "def polyFun (t : ℕ) : Submodule ℝ (E → ℝ) :=\n  Submodule.span ℝ {f | ∃ l : List E, l.length ≤ t ∧ f = prodForm l}\n"
+      }
+    ],
+    "prodForm": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean",
+        "line": 70,
+        "kind": "def",
+        "active_vars": [
+          "L65: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]"
+        ],
+        "snippet": "def prodForm (l : List E) (x : E) : ℝ := (l.map fun a => ⟪a, x⟫).prod\n"
+      }
+    ],
+    "sphereMean": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean",
+        "line": 401,
+        "kind": "def",
+        "active_vars": [
+          "L65: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]",
+          "L132: variable (E) in",
+          "L331: variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]",
+          "L333: variable (E) in"
+        ],
+        "snippet": "def sphereMean (f : E → ℝ) : ℝ := ⨍ u : sphere (0 : E) 1, f u ∂(sphereMeasure E)\n"
+      }
+    ],
+    "IsSphericalDesign": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean",
+        "line": 636,
+        "kind": "def",
+        "active_vars": [
+          "L65: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]",
+          "L132: variable (E) in",
+          "L331: variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]",
+          "L333: variable (E) in"
+        ],
+        "snippet": "def IsSphericalDesign (t : ℕ) (X : Finset E) : Prop :=\n  (∀ x ∈ X, ‖x‖ = 1) ∧ X.Nonempty ∧ ∀ f ∈ polyFun E t, (∑ x ∈ X, f x) / X.card = sphereMean f\n"
+      }
+    ],
+    "mem_polyFun_iff_mvPolynomial": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean",
+        "line": 238,
+        "kind": "theorem",
+        "active_vars": [
+          "L65: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]",
+          "L132: variable (E) in",
+          "L213: variable {ι : Type*} [Fintype ι]"
+        ],
+        "snippet": "theorem mem_polyFun_iff_mvPolynomial (b : OrthonormalBasis ι ℝ E) {t : ℕ} {f : E → ℝ} :\n    f ∈ polyFun E t ↔ ∃ p : MvPolynomial ι ℝ, p.totalDegree ≤ t ∧\n      ∀ x, f x = MvPolynomial.eval (fun i => ⟪b i, x⟫) p := by"
+      }
+    ],
+    "isSphericalDesign_three_of_moments": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean",
+        "line": 772,
+        "kind": "theorem",
+        "active_vars": [
+          "L65: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]",
+          "L132: variable (E) in",
+          "L331: variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]",
+          "L333: variable (E) in"
+        ],
+        "snippet": "theorem isSphericalDesign_three_of_moments {X : Finset E} (hX : ∀ x ∈ X, ‖x‖ = 1) (hne : X.Nonempty) {c : ℝ}\n    (h1 : ∀ a : E, ∑ x ∈ X, ⟪a, x⟫ = 0) (h2 : ∀ a : E, ∑ x ∈ X, ⟪a, x⟫ ^ 2 = c * ‖a‖ ^ 2)\n    (h3 : ∀ a : E, ∑ x ∈ X, ⟪a, x⟫ ^ 3 = 0) : IsSphericalDesign 3 X := by"
+      }
+    ],
+    "unitRoots": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/A2SphericalDesign.lean",
+        "line": 183,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def unitRoots (k : ℕ) : Finset (rootSpace k) :=\n  Finset.univ.map ⟨fun p : Fin k × Fin 6 => unitRoot p.1 p.2, unitRoot_injective⟩\n"
+      },
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 248,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def unitRoots : Finset Space := rootsDoubled.map ⟨toSpace, toSpace_injective⟩\n"
+      },
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesignSpherical.lean",
+        "line": 62,
+        "kind": "def",
+        "active_vars": [
+          "L56: variable {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V)",
+          "L57: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]"
+        ],
+        "snippet": "noncomputable def unitRoots (hL : L.IsPosDef) (φ : L →ₗ[ℤ] E) : Finset E :=\n  (hL.finite_vectorsOfNorm 2).toFinset.image fun v => (Real.sqrt 2)⁻¹ • φ v\n"
+      }
+    ],
+    "isSphericalDesign_three_unitRoots": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/A2SphericalDesign.lean",
+        "line": 272,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem isSphericalDesign_three_unitRoots {k : ℕ} (hk : 1 ≤ k) : IsSphericalDesign 3 (unitRoots k) := by"
+      },
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesignSpherical.lean",
+        "line": 202,
+        "kind": "theorem",
+        "active_vars": [
+          "L56: variable {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V)",
+          "L57: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]",
+          "L198: variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]"
+        ],
+        "snippet": "theorem isSphericalDesign_three_unitRoots (hL : L.IsPosDef) (φ : L →ₗ[ℤ] E)\n    (hφ : ∀ x y : L, ⟪φ x, φ y⟫ = L.integralForm x y)\n    (hspan : Submodule.span ℝ (Set.range φ) = ⊤) {c : ℚ}\n    (hc : ∀ x y : V, rootSum L x y = c * L.form x y) (hne : (L.vectorsOfNorm 2).Nonempty) :\n    IsSphericalDesign 3 (unitRoots L hL φ) := by"
+      }
+    ],
+    "not_isSphericalDesign_four_unitRoots": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/A2SphericalDesign.lean",
+        "line": 299,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem not_isSphericalDesign_four_unitRoots {k : ℕ} (hk : 2 ≤ k) : ¬ IsSphericalDesign 4 (unitRoots k) := by"
+      },
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesignSpherical.lean",
+        "line": 222,
+        "kind": "theorem",
+        "active_vars": [
+          "L56: variable {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V)",
+          "L57: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]",
+          "L198: variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]"
+        ],
+        "snippet": "theorem not_isSphericalDesign_four_unitRoots (hL : L.IsPosDef) (φ : L →ₗ[ℤ] E)\n    (hφ : ∀ x y : L, ⟪φ x, φ y⟫ = L.integralForm x y) (hn : 9 < Module.finrank ℝ E) :\n    ¬ IsSphericalDesign 4 (unitRoots L hL φ) := by"
+      }
+    ],
+    "niemeier_isSphericalDesign_iff": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesignSpherical.lean",
+        "line": 332,
+        "kind": "theorem",
+        "active_vars": [
+          "L297: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]"
+        ],
+        "snippet": "theorem niemeier_isSphericalDesign_iff (r : RootfulNiemeierType) (φ : r.lattice →ₗ[ℤ] E)\n    (hφ : ∀ x y : r.lattice, ⟪φ x, φ y⟫ = r.lattice.integralForm x y)\n    (hspan : Submodule.span ℝ (Set.range φ) = ⊤) (t : ℕ) :\n    IsSphericalDesign t (unitRoots r.lattice r.isPosDef_lattice φ) ↔ t ≤ 3 :=\n  ⟨niemeier_strength_le_three r φ hφ, fun h => (niemeier_isSphericalDesign_three r φ hφ hspan).mono h⟩\n"
+      }
+    ],
+    "niemeier_exists_design": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesignSpherical.lean",
+        "line": 394,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem niemeier_exists_design (r : RootfulNiemeierType) :\n    ∃ φ : r.lattice →ₗ[ℤ] EuclideanSpace ℝ (Fin (Module.finrank ℤ r.lattice)),\n      (∀ x y : r.lattice, ⟪φ x, φ y⟫ = r.lattice.integralForm x y) ∧\n        IsSphericalDesign 3 (unitRoots r.lattice r.isPosDef_lattice φ) ∧\n          ¬ IsSphericalDesign 4 (unitRoots r.lattice r.isPosDef_lattice φ) := by"
+      }
+    ],
+    "tau_to_root_design": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesignSpherical.lean",
+        "line": 352,
+        "kind": "theorem",
+        "active_vars": [
+          "L297: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]"
+        ],
+        "snippet": "theorem tau_to_root_design (r : RootfulNiemeierType) {m : ℕ} (hm : m ≠ 0) (φ : r.lattice →ₗ[ℤ] E)\n    (hφ : ∀ x y : r.lattice, ⟪φ x, φ y⟫ = r.lattice.integralForm x y)\n    (hspan : Submodule.span ℝ (Set.range φ) = ⊤) :\n    (691 : ℤ) ∣ tau m - ((ArithmeticFunction.sigma 11 m : ℕ) : ℤ) ∧\n    (65520 : ℤ) ∣ (leechLattice.representationNumber (2 * m) : ℤ) ∧\n    (r.lattice.representationNumber (2 * m) : ℤ) =\n      (leechLattice.representationNumber (2 * m) : ℤ) + 24 * r.coxeterNumber * tau m ∧\n    (unitRoots r.lattice r.isPosDef_lattice φ).card = 24 * r.coxeterNumber ∧\n    IsSphericalDesign 3 (unitRoots r.lattice r.isPosDef_lattice φ) ∧\n    ¬ IsSphericalDesign 4 (unitRoots r.lattice r.isPosDef_lattice φ) ∧\n    ∀ a : E, 24 * (tau m : ℝ) * ∑ x ∈ unitRoots r.lattice r.isPosDef_lattice φ, ⟪a, x⟫ ^ 2 =\n      ((r.lattice.representationNumber (2 * m) : ℝ) - leechLattice.representationNumber (2 * m)) *\n        ‖a‖ ^ 2 := by"
+      }
+    ],
+    "isSphericalDesign_hexagon_iff": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/A2SphericalDesign.lean",
+        "line": 396,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem isSphericalDesign_hexagon_iff (t : ℕ) : IsSphericalDesign t (unitRoots 1) ↔ t ≤ 5 := by"
+      }
+    ],
+    "isSphericalDesign_unitRoots_iff": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/A2SphericalDesign.lean",
+        "line": 311,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem isSphericalDesign_unitRoots_iff {k : ℕ} (hk : 2 ≤ k) (t : ℕ) :\n    IsSphericalDesign t (unitRoots k) ↔ t ≤ 3 := by"
+      },
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 654,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem isSphericalDesign_unitRoots_iff (t : ℕ) : IsSphericalDesign t unitRoots ↔ t ≤ 7 := by"
+      }
+    ],
+    "isSphericalDesign_seven_iff_of_symmetric": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean",
+        "line": 253,
+        "kind": "theorem",
+        "active_vars": [
+          "L44: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]",
+          "L99: variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]"
+        ],
+        "snippet": "theorem isSphericalDesign_seven_iff_of_symmetric {X : Finset E} (hX : ∀ x ∈ X, ‖x‖ = 1) (hne : X.Nonempty)\n    (hsym : ∀ x ∈ X, -x ∈ X) :\n    IsSphericalDesign 7 X ↔\n      (∀ a : E, ∑ x ∈ X, ⟪a, x⟫ ^ 2 = (X.card / Module.finrank ℝ E) * ‖a‖ ^ 2) ∧\n      (∀ a : E, ∑ x ∈ X, ⟪a, x⟫ ^ 4 =\n        (3 * X.card / (Module.finrank ℝ E * (Module.finrank ℝ E + 2))) * ‖a‖ ^ 4) ∧\n      ∀ a : E, ∑ x ∈ X, ⟪a, x⟫ ^ 6 =\n        (15 * X.card / (Module.finrank ℝ E * (Module.finrank ℝ E + 2) * (Module.finrank ℝ E + 4))) * ‖a‖ ^ 6 :=\n  ⟨fun h => ⟨fun a => h.sum_inner_sq (by norm_num) a, fun a => h.sum_inner_pow_four (by norm_num) a,\n      fun a => h.sum_inner_pow_six (by norm_num) a⟩,\n    fun h => isSphericalDesign_seven_of_symmetric hX hne hsym h.1 h.2.1 h.2.2⟩\n"
+      }
+    ],
+    "InE8": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 705,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def InE8 (v : Fin 8 → ℤ) : Prop := ((∀ i, Even (v i)) ∨ ∀ i, Odd (v i)) ∧ (4 : ℤ) ∣ ∑ i, v i\n"
+      }
+    ],
+    "rootsDoubled": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 224,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def rootsDoubled : Finset (Fin 8 → ℤ) := Finset.univ.map ⟨doubled, doubled_injective⟩\n"
+      }
+    ],
+    "simpleRoots": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 1076,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def simpleRoots : Fin 8 → Fin 8 → ℤ :=\n  ![![1, -1, -1, -1, -1, -1, -1, 1], ![2, 2, 0, 0, 0, 0, 0, 0], ![-2, 2, 0, 0, 0, 0, 0, 0],\n    ![0, -2, 2, 0, 0, 0, 0, 0], ![0, 0, -2, 2, 0, 0, 0, 0], ![0, 0, 0, -2, 2, 0, 0, 0],\n    ![0, 0, 0, 0, -2, 2, 0, 0], ![0, 0, 0, 0, 0, -2, 2, 0]]\n"
+      }
+    ],
+    "card_unitRoots": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/A2SphericalDesign.lean",
+        "line": 186,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem card_unitRoots (k : ℕ) : (unitRoots k).card = 6 * k := by"
+      },
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 251,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem card_unitRoots : unitRoots.card = 240 := by"
+      },
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/RootDesignSpherical.lean",
+        "line": 114,
+        "kind": "theorem",
+        "active_vars": [
+          "L56: variable {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V)",
+          "L57: variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]"
+        ],
+        "snippet": "theorem card_unitRoots (hL : L.IsPosDef) (φ : L →ₗ[ℤ] E)\n    (hφ : ∀ x y : L, ⟪φ x, φ y⟫ = L.integralForm x y) :\n    (unitRoots L hL φ).card = L.representationNumber 2 := by"
+      }
+    ],
+    "sum_unitRoots_sq": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/A2SphericalDesign.lean",
+        "line": 238,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem sum_unitRoots_sq {k : ℕ} (a : rootSpace k) : ∑ x ∈ unitRoots k, ⟪a, x⟫ ^ 2 = 3 * ‖a‖ ^ 2 := by"
+      },
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 546,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem sum_unitRoots_sq (a : Space) : ∑ x ∈ unitRoots, ⟪a, x⟫ ^ 2 = 30 * ‖a‖ ^ 2 := by"
+      }
+    ],
+    "sum_unitRoots_pow_four": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 551,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem sum_unitRoots_pow_four (a : Space) : ∑ x ∈ unitRoots, ⟪a, x⟫ ^ 4 = 9 * ‖a‖ ^ 4 := by"
+      }
+    ],
+    "sum_unitRoots_pow_six": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 559,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem sum_unitRoots_pow_six (a : Space) : ∑ x ∈ unitRoots, ⟪a, x⟫ ^ 6 = 15 / 4 * ‖a‖ ^ 6 := by"
+      }
+    ],
+    "mem_rootsDoubled_iff": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 893,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem mem_rootsDoubled_iff (v : Fin 8 → ℤ) : v ∈ rootsDoubled ↔ InE8 v ∧ ∑ i, v i ^ 2 = 8 := by"
+      }
+    ],
+    "mem_rootsDoubled_iff_minimal": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 990,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem mem_rootsDoubled_iff_minimal (v : Fin 8 → ℤ) :\n    v ∈ rootsDoubled ↔ InE8 v ∧ v ≠ 0 ∧ ∀ w, InE8 w → w ≠ 0 → ∑ i, v i ^ 2 ≤ ∑ i, w i ^ 2 := by"
+      }
+    ],
+    "gram_simpleRoots": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean",
+        "line": 1089,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem gram_simpleRoots :\n    (Matrix.of fun i j => ∑ k, simpleRoots i k * simpleRoots j k) = (4 : ℤ) • CartanMatrix.E 8 := by"
+      }
+    ],
+    "T0": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 62,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def T0 (n : ℕ) : PS := X ^ (n * n) * Q (n + 1) (2 * n + 1)      -- q^(n^2)/(q^(n+1);q)_n\nnoncomputable def T1 (n : ℕ) : PS := X ^ (n * n) * Q n (2 * n)                -- q^(n^2)/(q^n;q)_n\nnoncomputable def T2 (n : ℕ) : PS := X ^ (n * (n + 1)) * Q (n + 1) (2 * n + 2) -- q^(n(n+1))/(q^(n+1);q)_(n+1)\n"
+      }
+    ],
+    "T1": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 63,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def T1 (n : ℕ) : PS := X ^ (n * n) * Q n (2 * n)                -- q^(n^2)/(q^n;q)_n\nnoncomputable def T2 (n : ℕ) : PS := X ^ (n * (n + 1)) * Q (n + 1) (2 * n + 2) -- q^(n(n+1))/(q^(n+1);q)_(n+1)\n"
+      }
+    ],
+    "T2": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 64,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def T2 (n : ℕ) : PS := X ^ (n * (n + 1)) * Q (n + 1) (2 * n + 2) -- q^(n(n+1))/(q^(n+1);q)_(n+1)\n"
+      }
+    ],
+    "a0": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 72,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def a0 (m : ℕ) : ℚ := ∑ n ∈ range (m + 1), coeff m (T0 n)\nnoncomputable def a1 (m : ℕ) : ℚ := ∑ n ∈ range (m + 1), coeff m (T1 n)\nnoncomputable def a2 (m : ℕ) : ℚ := ∑ n ∈ range (m + 1), coeff m (T2 n)\n"
+      }
+    ],
+    "a1": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 73,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def a1 (m : ℕ) : ℚ := ∑ n ∈ range (m + 1), coeff m (T1 n)\nnoncomputable def a2 (m : ℕ) : ℚ := ∑ n ∈ range (m + 1), coeff m (T2 n)\n"
+      }
+    ],
+    "a2": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 74,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def a2 (m : ℕ) : ℚ := ∑ n ∈ range (m + 1), coeff m (T2 n)\n"
+      }
+    ],
+    "D1": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+        "line": 111,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def D1 (n : ℕ) : PS := X ^ (n * n + n) * Q (n + 1) (2 * n + 1)\n"
+      }
+    ],
+    "D2": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+        "line": 114,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "noncomputable def D2 (n : ℕ) : PS := X ^ (n * (n + 1)) * Q (n + 2) (2 * n + 2)\n"
+      }
+    ],
+    "ordering": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 176,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem ordering (m : ℕ) : a0 m ≤ a1 m ∧ a1 m ≤ a2 m := ⟨a0_le_a1 m, a1_le_a2 m⟩\n"
+      }
+    ],
+    "a0_le_a1": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 140,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a0_le_a1 (m : ℕ) : a0 m ≤ a1 m := by"
+      }
+    ],
+    "a1_le_a2": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 152,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a1_le_a2 (m : ℕ) : a1 m ≤ a2 m := by"
+      }
+    ],
+    "a1_pos": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 179,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a1_pos (m : ℕ) : 1 ≤ a1 m := by"
+      }
+    ],
+    "a2_pos": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 196,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a2_pos (m : ℕ) : 1 ≤ a2 m := le_trans (a1_pos m) (a1_le_a2 m)\n"
+      }
+    ],
+    "T0_coeff_eq_zero": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 79,
+        "kind": "lemma",
+        "active_vars": [],
+        "snippet": "lemma T0_coeff_eq_zero {n m : ℕ} (h : m < n) : coeff m (T0 n) = 0 :=\n  coeff_X_pow_mul_eq_zero _ (lt_of_lt_of_le h (Nat.le_mul_self n))\nlemma T1_coeff_eq_zero {n m : ℕ} (h : m < n) : coeff m (T1 n) = 0 :=\n  coeff_X_pow_mul_eq_zero _ (lt_of_lt_of_le h (Nat.le_mul_self n))\nlemma T2_coeff_eq_zero {n m : ℕ} (h : m < n) : coeff m (T2 n) = 0 :=\n  coeff_X_pow_mul_eq_zero _ (by nlinarith)\n"
+      }
+    ],
+    "T1_coeff_eq_zero": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 81,
+        "kind": "lemma",
+        "active_vars": [],
+        "snippet": "lemma T1_coeff_eq_zero {n m : ℕ} (h : m < n) : coeff m (T1 n) = 0 :=\n  coeff_X_pow_mul_eq_zero _ (lt_of_lt_of_le h (Nat.le_mul_self n))\nlemma T2_coeff_eq_zero {n m : ℕ} (h : m < n) : coeff m (T2 n) = 0 :=\n  coeff_X_pow_mul_eq_zero _ (by nlinarith)\n"
+      }
+    ],
+    "T2_coeff_eq_zero": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean",
+        "line": 83,
+        "kind": "lemma",
+        "active_vars": [],
+        "snippet": "lemma T2_coeff_eq_zero {n m : ℕ} (h : m < n) : coeff m (T2 n) = 0 :=\n  coeff_X_pow_mul_eq_zero _ (by nlinarith)\n"
+      }
+    ],
+    "a1_sub_a0": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+        "line": 125,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a1_sub_a0 (m : ℕ) : a1 m - a0 m = ∑ k ∈ range m, coeff m (D1 (k + 1)) := by"
+      }
+    ],
+    "a2_sub_a1": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+        "line": 136,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a2_sub_a1 (j : ℕ) : a2 (j + 1) - a1 (j + 1) = ∑ k ∈ range j, coeff (j + 1) (D2 (k + 1)) := by"
+      }
+    ],
+    "a0_eq_zero_iff": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+        "line": 304,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a0_eq_zero_iff (m : ℕ) : a0 m = 0 ↔ m = 2 ∨ m = 6 := by"
+      }
+    ],
+    "a0_eq_a1_iff": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+        "line": 343,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a0_eq_a1_iff (m : ℕ) : a0 m = a1 m ↔ m = 0 ∨ m = 1 ∨ m = 3 ∨ m = 5 ∨ m = 7 ∨ m = 11 := by"
+      }
+    ],
+    "a1_eq_a2_iff": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+        "line": 408,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a1_eq_a2_iff (m : ℕ) :\n    a1 m = a2 m ↔ m = 0 ∨ m = 1 ∨ m = 3 ∨ m = 4 ∨ m = 7 ∨ m = 9 ∨ m = 13 := by"
+      }
+    ],
+    "h45_complete": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+        "line": 431,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem h45_complete (m : ℕ) :\n    (a0 m ≤ a1 m ∧ a1 m ≤ a2 m) ∧\n    (a0 m = a1 m ↔ m = 0 ∨ m = 1 ∨ m = 3 ∨ m = 5 ∨ m = 7 ∨ m = 11) ∧\n    (a1 m = a2 m ↔ m = 0 ∨ m = 1 ∨ m = 3 ∨ m = 4 ∨ m = 7 ∨ m = 9 ∨ m = 13) ∧\n    (a0 m = 0 ↔ m = 2 ∨ m = 6) ∧ 1 ≤ a1 m ∧ 1 ≤ a2 m :=\n  ⟨ordering m, a0_eq_a1_iff m, a1_eq_a2_iff m, a0_eq_zero_iff m, a1_pos m, a2_pos m⟩\n"
+      }
+    ],
+    "a1_eq_sum_succ": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+        "line": 371,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a1_eq_sum_succ {m : ℕ} (hm : m ≠ 0) : a1 m = ∑ n ∈ range m, coeff m (T1 (n + 1)) := by"
+      }
+    ],
+    "a1_zero": [
+      {
+        "file": "dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean",
+        "line": 359,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a1_zero : a1 0 = 1 := by simp [a1, T1, Q]"
+      },
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/ComplexZero.lean",
+        "line": 451,
+        "kind": "theorem",
+        "active_vars": [],
+        "snippet": "theorem a1_zero : ∃ z : ℂ,\n    ‖z - ((12366224027679 : ℤ) + ((14008192766625 : ℤ) : ℂ) * I) / ((1000000000000 : ℕ) : ℂ)‖\n        < 1 / ((1000000 : ℕ) : ℝ) ∧\n      12 < z.re ∧\n      LSeries (fun n : ℕ =>\n        (RootfulNiemeierType.a1TwentyFourth.lattice.representationNumber (2 * n) : ℂ)) z = 0 ∧\n      ∀ y ∈ closedBall (((12366224027679 : ℤ) + ((14008192766625 : ℤ) : ℂ) * I) /\n          ((1000000000000 : ℕ) : ℂ)) (1 / ((1000000 : ℕ) : ℝ)),\n        LSeries (fun n : ℕ =>\n          (RootfulNiemeierType.a1TwentyFourth.lattice.representationNumber (2 * n) : ℂ)) y = 0 →\n          y = z :=\n  niemeier_zero_of_cert RootfulNiemeierType.a1TwentyFourth certA1 certA1_ok\n"
+      }
+    ],
+    "AtMost": [
+      {
+        "file": "dualscale/lean-niemeier/Niemeier/Complete.lean",
+        "line": 87,
+        "kind": "def",
+        "active_vars": [],
+        "snippet": "def AtMost (N : ℕ) : Prop :=\n  ∀ (ι : Type) [Fintype ι] (f : ι → Rank24), (∀ a b, (f a).Iso (f b) → a = b) →\n    Fintype.card ι ≤ N\n"
+      }
+    ]
+  }
+}

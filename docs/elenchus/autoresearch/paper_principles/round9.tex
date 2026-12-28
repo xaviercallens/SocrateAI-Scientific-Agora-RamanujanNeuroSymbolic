@@ -351,8 +351,9 @@ of $\{(a^2+ab+2b^2)^2\}$. & analytic number theory \\
 \end{longtable}
 
 \paragraph{Who checked this section.} One AI agent (Claude) wrote the \NineAll{} statements, the programs that
-tested them, the two proofs above and this section. No second model family has read any of it: the reading
-recorded in Section~\ref{sec:verif} was made before round~9 and does not cover it. Nothing of round~9 is in
-Lean. Two runs took longer than the limit of 300 seconds that the loop sets (\NineOverBudget) and were kept
+tested them, the two proofs above and this section. The cross-family readings of versions 0.1 to 1.1 did not cover this section;
+the reading of version~1.2 recorded in Section~\ref{sec:verif} did. Propositions~\ref{prop:stacking}
+and~\ref{prop:zsix} are not in Lean as whole statements; their elementary steps are, in
+\nolinkurl{Round9Kernels.lean}. Two runs took longer than the limit of 300 seconds that the loop sets (\NineOverBudget) and were kept
 as they were; three programs were corrected after a first launch, with the statements unchanged, and each
 correction is recorded in its result file. No human has read this section.

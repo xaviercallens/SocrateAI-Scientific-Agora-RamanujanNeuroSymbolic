@@ -15,6 +15,7 @@
 \newunicodechar{𝔅}{{\fallbackfont 𝔅}}
 \usepackage{fvextra}
 \usepackage{booktabs,longtable,array}
+\usepackage[section]{placeins}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
@@ -47,7 +48,7 @@
 \title{Five principles for a programme around Ramanujan's lost notebook\\[2mm]
 \large What is proved in Lean~4, what is computed, what is open: a research journal}
 \author{Xavier Callens\\ \small SocrateAI Lab}
-\date{\PaperDate\quad (version \PaperVersion)\\ \small DOI \nolinkurl{\PaperDOI}}
+\date{\PaperDate\quad (version \PaperVersion)\\ \small DOI \nolinkurl{\PaperDOI}\PaperDOINote}
 
 \begin{document}
 \maketitle
@@ -126,9 +127,10 @@ written; a corrected form is given. A written proof in this text that is not in 
 been read by no human.
 
 \paragraph{The Lean quotations.} The ruled boxes copy statements verbatim from \nolinkurl{Principles.lean}
-(namespace \lean{DualScale.Elenchus.Autoresearch.Principles}) and, for the five open statements settled since
-version~0.1 and the part of O6b, from \nolinkurl{PrinciplesOpenItems.lean} (namespace
-\nolinkurl{DualScale.Elenchus.Autoresearch.PrinciplesOpenItems}). \nolinkurl{Principles.lean} is the index of this text: \NIndex{} statements, of
+(namespace \lean{DualScale.Elenchus.Autoresearch.Principles}), for the five open statements settled since
+version~0.1 and for O6b on $A_2^k$, from \nolinkurl{PrinciplesOpenItems.lean} (namespace
+\nolinkurl{DualScale.Elenchus.Autoresearch.PrinciplesOpenItems}), and, for the three boxes added in version~1.2,
+from \nolinkurl{H45Complete.lean}, \nolinkurl{SphericalDesignSeven.lean} and \nolinkurl{E8SphericalDesign.lean}. \nolinkurl{Principles.lean} is the index of this text: \NIndex{} statements, of
 which \NRestated{} restate theorems proved in other files (the kernel checks that the statement written in the
 index is the one proved there) and \NNew{} are new, \NNewMutants{} of them mutants proved false. In the boxes,
 \lean{K} and \lean{S} are commutative rings; \lean{𝔅} is a local notation for \lean{PowerSeries (PowerSeries S)}:
@@ -174,8 +176,9 @@ the same day for full formal power series (\nolinkurl{H61Full.lean}). Round~7 te
 \paragraph{27 December 2026: round 8, the register, the principles.} Round~8 froze one statement, H88, on the
 tail of an asymptotic formula for the fifth-order mock theta function $\psi_1$. The hypotheses H1 to H88
 were gathered in a register, and a file of corrections says, for each refuted one and for one discarded one, what
-holds instead (with round~9 the register holds \NHyp{} hypotheses and the file \NCorr{} rows: \NCorrNew{} point to a
-statement with a new identifier, \NCorrNone{} say that nothing replaced it). A program in Rust ran \RustChecks{} checks on the kept statements \RustIds. The pasted
+holds instead (with rounds~9 and~10 the register holds \NHyp{} hypotheses and the file \NCorr{} rows: \NCorrNew{} point to a
+statement with a new identifier, \NCorrNone{} say that nothing replaced it). A program in Rust ran \RustChecks{} checks on statements kept at the time, \RustIds{} (H84 and H85 are
+now known). The pasted
 text on five principles was then taken apart; its Lean index, \nolinkurl{Principles.lean}, was written and
 compiled; the workflow \lean{lean-autoresearch} was extended to ten modules, the first ten rows of
 Table~\ref{tab:lean}. The pull request that carried rounds 5 to 8 was merged the same day, as release~v4.2 of the
@@ -207,11 +210,16 @@ statement was formalised before in other Lean projects, with other definitions; 
 formalisation and no novelty is claimed. Two files of the other package, \nolinkurl{RootDesign.lean} and
 \nolinkurl{RootDesignSpherical.lean}, show that the roots of each rootful Niemeier lattice form a spherical 3-design
 and not a 4-design. A third module, \nolinkurl{H45Complete.lean}, settles the kept statement H45 for every $m$: with
-$a_0(m)$, $a_1(m)$, $a_2(m)$ the coefficients of $q^m$ in three seventh-order mock theta functions, $a_0 \le a_1 \le
-a_2$, with equality and zeros exactly at the values printed below. The three modules of this package entered the
+$a_0(m)$, $a_1(m)$, $a_2(m)$ the coefficients of $q^m$ in
+$F_0 = \sum_{n \ge 0} q^{n^2}/(q^{n+1};q)_n$, $F_1 = \sum_{n \ge 0} q^{n^2}/(q^n;q)_n$ and
+$F_2 = \sum_{n \ge 0} q^{n^2+n}/(q^{n+1};q)_{n+1}$, $a_0 \le a_1 \le a_2$, with equality and zeros exactly at the
+values printed below. The sum for $F_1$ starts at $n = 0$, with the term~1; Ramanujan's function starts at
+$n = 1$ and differs only in its constant term, so the statement at $m \ge 1$ is about his function, and at
+$m = 0$ it depends on this convention (with his, $a_1(0) = 0 < a_0(0) = a_2(0) = 1$). The three modules of this package entered the
 workflow \lean{lean-autoresearch} with two more ledgers. The same day the kept statements were looked up in the
-literature again: H84 is Theorem~1.1 of \cite{FaulhuberShafkulovskaZlotnikov2023}, H85 follows from a preprint
-\cite{FaulhuberPetersen2026}, and H68 is Corollary~2.1.2 of \cite{Chan2005Cranks}; their status is now
+literature again: H84 is Theorem~1.1 of \cite{FaulhuberShafkulovskaZlotnikov2023}, H85 follows, in its weak form, from the universal optimality of the hexagonal lattice, on which the preprint
+\cite{FaulhuberPetersen2026} builds (its strict form for every parameter rests on a statement of that preprint
+whose proof was not read), and H68 is Corollary~2.1.2 of \cite{Chan2005Cranks}; their status is now
 \emph{known}. The part modulo~5 of H12 is \cite{Waldherr2010}, the case $m = 0$ of H42 follows from
 \cite{ChenJiZang2017}; the rest of H12, H14 and H42 stays open.
 \leaninput{h45}
@@ -743,7 +751,7 @@ file & names & used in this text for \\
 \end{tabular}
 \caption{Files of the folder \nolinkurl{dualscale/lean-niemeier/Niemeier} that the principles cite, with their
 numbers of theorems and lemmas. The workflow \lean{lean-niemeier} builds the package and compares the axioms of its
-\NNiemeier{} audited names with its own ledger.}\label{tab:niemeier}
+\NNiemeier{} audited names with its two ledgers, \nolinkurl{AXIOMS.txt} and \nolinkurl{ROOT_DESIGN_AXIOMS.txt}.}\label{tab:niemeier}
 \end{table}
 
 \paragraph{What the workflow checks.} For each pull request, and each push to the main branch, that touches these
@@ -863,11 +871,12 @@ O9 & Jacobi's six-square formula; Poisson summation for the hexagonal lattice, i
 
 \paragraph{Machines.} The ten modules of version~0.1 were built on the author's workstation on 27 December 2026
 with the steps of the workflow (build, search for \lean{sorry}, the two ledgers then in use, \lean{leanchecker}),
-every step with exit code~0, before the commit that extended the workflow. Of the ten modules added since, the six
-of O2, O5, O6 and O10 and the two of O6b were built there with \lean{lake}, by the session that wrote them,
+every step with exit code~0, before the commit that extended the workflow. Of the fourteen modules added since,
+the six of O2, O5, O6 and O10 and the two of O6b were built there with \lean{lake}, by the session that wrote them,
 compared with their ledger and replayed by \lean{leanchecker} (without \lean{--fresh});
 \nolinkurl{GenocchiCoefficient.lean} and \nolinkurl{PrinciplesOpenItems.lean} were compiled there file by file
-against the built package and compared with their ledger, without \lean{leanchecker}. For version~1.1 the producer of
+against the built package and compared with their ledger, without \lean{leanchecker}; so was
+\nolinkurl{Round9Kernels.lean}, by the session of round~9. For version~1.1 the producer of
 this text compiled the two modules of O6b again, file by file, and compared their axioms with their ledger. The
 three modules of version~1.2 were built there by the session that wrote them, compared with their ledgers, and
 tested with changed copies of their statements: every changed copy was refused and every unchanged copy accepted
@@ -875,11 +884,10 @@ tested with changed copies of their statements: every changed copy was refused a
 
 \paragraph{A second model family.} \VSentence{} Separately, the Lean work of version~1.2 (the two modules on
 $E_8$, \nolinkurl{H45Complete.lean} and the two files on Niemeier root designs) was read by the same family through
-\lean{agy} on 28 December 2026, with the brief to refute it: verdict \emph{accept with notes}, no error found in a
-statement or a proof; its notes were acted on (\nolinkurl{verification/thread_e8_h45}). The text of version~1.2
-itself has not been read by a second family.
+\lean{agy} on 27 December 2026, with the brief to refute it: verdict \emph{accept with notes}, no error found in a
+statement or a proof; its notes were acted on (\nolinkurl{verification/thread_e8_h45}).
 
-\begin{longtable}{@{}lp{0.47\textwidth}p{0.38\textwidth}@{}}
+\begin{longtable}{@{}lp{0.44\textwidth}p{0.36\textwidth}@{}}
 \toprule
 level & finding & what was done \\
 \midrule

@@ -53,15 +53,18 @@ LEVELS: dict[str, str] = {
 LEVEL_OF: dict[str, tuple[str, str]] = {
     "H11": ("F", "number of Rademacher terms, finite range"),
     "H12": ("F", "the part modulo 7, checked for n < 160000; the part modulo 5 is Waldherr's theorem and the part modulo 11 follows from an identity of Wang (review of 2026-12-28)"),
-    "H14": ("F", "finite range (D < 100000); a Lean file proves part (a) under stated hypotheses; not found in the literature "
+    "H14": ("F", "finite range (0 < D < 99996); a Lean file proves part (a) under stated hypotheses; not found in the literature "
                  "(review of 2026-12-28)"),
     "H27": ("L", "the family d = M is proved in Lean (H27Carlitz.lean); the full factor list is a finite check"),
     "H42": ("F", "finite range (m <= 260 near n = m^2); the case m = 0 follows from Chen-Ji-Zang (review of 2026-12-28); "
                  "the Lean file says what it does not prove"),
     "H45": ("L", "the order a0 <= a1 <= a2, the two equality sets and the zeros, for every m (H45Complete.lean, "
-                 "h45_complete, 2026-12-28)"),
+                 "h45_complete, 2026-12-28), with the sum for F1 started at n = 0 (term 1): at m >= 1 this is "
+                 "Ramanujan's F1, at m = 0 the statement depends on that convention"),
     "H61": ("L", "the law D(u) D(-u/D(u)) = 1 for the formal zero (H61Full.lean), its equivalence with an involution "
-                 "and the relations of degree 2, 4, 6, 8 between coefficients (H61Coefficients.lean). Not proved: "
+                 "and the relations of degree 2, 4, 6, 8 between coefficients (H61Coefficients.lean); every even coefficient is "
+                 "an integer polynomial in the odd ones, for every degree, when 2 is not a zero divisor "
+                 "(OddDeterminationChecks.O2). Not proved: "
                  "the link with the Euler expansion"),
     "H62": ("L", "the level-2 trace identities for every k and n (LevelTwoTrace.lean). Not proved: the "
                  "identification with modular forms"),
@@ -131,7 +134,7 @@ CORRECTIONS: dict[str, tuple[str, str, str]] = {
             "are 1008 and 1248.", "results/H18.json", "exact finite check, same run"),
     "H20": ("Rational limits are not isolated accidents: the perturbed family also has one; a rank test explains 95 "
             "hits.", "results/H20.json", "observation"),
-    "H21": ("Control, expected false: no congruence of that shape for the primes 11 to 61.", "results/H21.json; H21.lean",
+    "H21": ("Control, expected false: no congruence of that shape for the primes 11 to 61.", "results/H21.json (primes 11 to 61); H21.lean (primes 11 to 31)",
             "the negative statement is what holds"),
     "H30": ("None. The polynomials are not unimodal from M = 11 on (odd M); I have no replacement statement.",
             "none", "no correction"),

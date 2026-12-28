@@ -1,0 +1,23 @@
+=== 1. H42 RATIOS AT m = 60, 110, 160, 210, 260 ===
+  60 last n with M>N in window: 3397 ratio 0.94361 M>N at n>=m^2: [] window 3240 3673
+  110 last n with M>N in window: 11445 ratio 0.94587 M>N at n>=m^2: [] window 10890 12343
+  160 last n with M>N in window: 24235 ratio 0.94668 M>N at n>=m^2: [] window 23040 26113
+  210 last n with M>N in window: 41768 ratio 0.94712 M>N at n>=m^2: [] window 39690 44983
+  260 last n with M>N in window: 64042 ratio 0.94737 M>N at n>=m^2: [] window 60840 68953
+
+=== 2. H45 MUTANTS COUNT (REGISTER.md says '25 of 25 changed copies refused') ===
+  hypothesis_h45 mutants_output.jsonl lines: 26
+  open_item_o6b_e8 mutants_output.jsonl lines: 46
+
+=== 3. ROUND 9 MATHEMATICAL FORMULAS & CONSTANTS ===
+  Computed g'_0..4: [1, -119, 129361, -353851559, 1806970377121]
+  Computed c'_0..3: ['1', '-2', '18', '-820/3']
+  H89.json c'_0..3: ['1', '-2', '18', '-820/3']
+  Computed H88 c_0..c_4: ['1', '-3', '57/2', '-873/2', '74555/8']
+  |PGL_2(F_13)| = 2184, odd primes < 1000 = 167
+  Apery A(0..5): [1, 5, 73, 1445, 33001, 819005]
+  f_2(z) and g_p(y) series expansions verified exact!
+  ABABABABABAC non-zero (k, k^2, rho_k - [2|k]): [(2, 4, Fraction(-1, 6)), (4, 16, Fraction(-1, 6)), (6, 36, Fraction(-1, 6)), (8, 64, Fraction(-1, 6)), (10, 100, Fraction(-1, 6)), (14, 196, Fraction(-1, 6))]
+  Powers of x after dividing by x^4: [(2, 0, '-1/6'), (4, 12, '-1/6'), (6, 32, '-1/6'), (8, 60, '-1/6'), (10, 96, '-1/6'), (14, 192, '-1/6')]
+  Gordon-McIntosh exponent: 3r(1-r)/2 - 1/24 = 191/600, times 10 (since Q = q^10) = 191/60 = 11/60 + 3
+  Gordon-McIntosh prefactor & kernel algebra verified exact! (10 * 191/600 = 191/60 = 3 + 11/60 => q^{11/60} q^3 M(q^4, q^10))

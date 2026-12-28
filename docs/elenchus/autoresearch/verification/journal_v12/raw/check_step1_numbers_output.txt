@@ -1,0 +1,152 @@
+=== 1. HYPOTHESIS RESULT FILES (results/H*.json) ===
+Total H*.json files: 143 (H01 .. H143)
+Overall status counts: {'known': 65, 'false': 22, 'keep': 42, 'discard': 14}
+  Round  1: all=13 keep= 3 known= 9 false= 1 discard= 0 | cum_all= 13 cum_false= 1
+  Round  2: all= 8 keep= 0 known= 4 false= 4 discard= 0 | cum_all= 21 cum_false= 5
+  Round  3: all=34 keep= 3 known=23 false= 7 discard= 1 | cum_all= 55 cum_false=12
+  Round  4: all= 5 keep= 0 known= 1 false= 0 discard= 4 | cum_all= 60 cum_false=12
+  Round  5: all=16 keep= 6 known= 6 false= 4 discard= 0 | cum_all= 76 cum_false=16
+  Round  6: all= 6 keep= 4 known= 0 false= 2 discard= 0 | cum_all= 82 cum_false=18
+  Round  7: all= 5 keep= 2 known= 2 false= 0 discard= 1 | cum_all= 87 cum_false=18
+  Round  8: all= 1 keep= 1 known= 0 false= 0 discard= 0 | cum_all= 88 cum_false=18
+  Round  9: all=21 keep=11 known= 5 false= 2 discard= 3 | cum_all=109 cum_false=20
+  Round 10: all=34 keep=12 known=15 false= 2 discard= 5 | cum_all=143 cum_false=22
+
+=== 2. AXIOM LEDGERS (*_AXIOMS.txt) ===
+  ROUND5_AXIOMS.txt               : entries= 68, with_std_ax= 68, no_ax= 0, stray=0, non_std=[]
+  ROUND8_AXIOMS.txt               : entries=175, with_std_ax=175, no_ax= 0, stray=0, non_std=[]
+  OPEN_ITEMS_AXIOMS.txt           : entries=145, with_std_ax=145, no_ax= 0, stray=0, non_std=[]
+  JOURNAL_V1_AXIOMS.txt           : entries= 56, with_std_ax= 56, no_ax= 0, stray=0, non_std=[]
+  SPHERICAL_DESIGN_AXIOMS.txt     : entries=105, with_std_ax=105, no_ax= 0, stray=0, non_std=[]
+  ROUND9_KERNELS_AXIOMS.txt       : entries= 20, with_std_ax= 20, no_ax= 0, stray=0, non_std=[]
+  E8_SPHERICAL_DESIGN_AXIOMS.txt  : entries=125, with_std_ax=121, no_ax= 4, stray=0, non_std=[]
+  H45_COMPLETE_AXIOMS.txt         : entries= 43, with_std_ax= 43, no_ax= 0, stray=0, non_std=[]
+  Sum across 8 autoresearch ledgers: 737
+  lean-niemeier/AXIOMS.txt            : entries=169, no_ax= 1, stray=0, non_std=[]
+  lean-niemeier/ROOT_DESIGN_AXIOMS.txt: entries= 59, no_ax= 0, stray=0, non_std=[]
+
+=== 2b. COMPARE REGISTER.MD LEAN COUNTS vs COMMENT-STRIPPED DECL COUNTS ===
+  OK H04 H04.lean: 32
+  OK H06 H06.lean: 10
+  OK H07 H07.lean: 27
+  OK H14 H14.lean: 26
+  OK H21 H21.lean: 23
+  OK H26 H26.lean: 15
+  OK H27 H27.lean: 12
+  OK H27 H27Carlitz.lean: 13
+  OK H42 H42.lean: 8
+  OK H45 H45.lean: 24
+  OK H45 H45Complete.lean: 43
+  OK H61 H61.lean: 8
+  OK H61 H61Full.lean: 62
+  OK H61 H61Coefficients.lean: 36
+  OK H62 LevelTwoTrace.lean: 73
+  OK H65 H65.lean: 28
+  OK H71 RealZeros.lean: 25
+  OK H71 RealZeroIntervals.lean: 34
+  OK H76 H76.lean: 32
+  OK H76 ThreeTierChecks.lean: 18
+  OK H83 IntuitionChecks.lean: 15
+  OK H83 IntuitionOpen.lean: 6
+  OK H84 IntuitionOpen.lean: 6
+  OK H85 IntuitionOpen.lean: 6
+  OK H88 H88Checks.lean: 7
+
+=== 3. CI_RUN.JSON CHECK ===
+  started=2026-12-28T09:13:16Z ended=2026-12-28T09:25:20Z wall_diff=724s (12 min 4 s), recorded job duration='11 min 56 s'
+
+=== 4. PROGRAMME & RUST & OPEN_HYPOTHESES_REVIEW OUTPUTS ===
+  explore_mordell5_output.txt: 8 points, raw diffs=['-9.036e-125', '-1.549e-126', '-4.400e-128', '1.000e-129', '3.000e-129', '-1.000e-129', '-2.000e-129', '0.000e+00'], max_float=9.036e-125
+  o1_check_output.txt: pts=['3', '7/10', '1/3', '13/2', '5/4'], max_bound_raw=1.3e-86
+  involution_tower_output.txt last line: {"ok": true, "nmax": 18, "Genocchi numbers G_2..": [-1, 1, -3, 17, -155, 2073, -38227, 929569, -28820619], "linearised law holds modulo u^(nmax+1)": true, "detail": {"2": {"monomials": 0, "lower coefficients vanish": true, "integer coefficients": true, "no pure power of d1": true, "coefficient of d1 d(N-1) is -(N/2-1)": null, "coefficient of d1^(N-3) d3 is G(N-2)": null, "largest |coefficient|": "0"}, "4": {"monomials": 1, "lower coefficients vanish": true, "integer coefficients": true, "no pure power of d1": true, "coefficient of d1 d(N-1) is -(N/2-1)": true, "coefficient of d1^(N-3) d3 is G(N-2)": true, "largest |coefficient|": "1"}, "6": {"monomials": 3, "lower coefficients vanish": true, "integer coefficients": true, "no pure power of d1": true, "coefficient of d1 d(N-1) is -(N/2-1)": true, "coefficient of d1^(N-3) d3 is G(N-2)": true, "largest |coefficient|": "2"}, "8": {"monomials": 5, "lower coefficients vanish": true, "integer coefficients": true, "no pure power of d1": true, "coefficient of d1 d(N-1) is -(N/2-1)": true, "coefficient of d1^(N-3) d3 is G(N-2)": true, "largest |coefficient|": "6"}, "10": {"monomials": 9, "lower coefficients vanish": true, "integer coefficients": true, "no pure power of d1": true, "coefficient of d1 d(N-1) is -(N/2-1)": true, "coefficient of d1^(N-3) d3 is G(N-2)": true, "largest |coefficient|": "45"}, "12": {"monomials": 14, "lower coefficients vanish": true, "integer coefficients": true, "no pure power of d1": true, "coefficient of d1 d(N-1) is -(N/2-1)": true, "coefficient of d1^(N-3) d3 is G(N-2)": true, "largest |coefficient|": "470"}, "14": {"monomials": 21, "lower coefficients vanish": true, "integer coefficients": true, "no pure power of d1": true, "coefficient of d1 d(N-1) is -(N/2-1)": true, "coefficient of d1^(N-3) d3 is G(N-2)": true, "largest |coefficient|": "6777"}, "16": {"monomials": 31, "lower coefficients vanish": true, "integer coefficients": true, "no pure power of d1": true, "coefficient of d1 d(N-1) is -(N/2-1)": true, "coefficient of d1^(N-3) d3 is G(N-2)": true, "largest |coefficient|": "130942"}, "18": {"monomials": 45, "lower coefficients vanish": true, "integer coefficients": true, "no pure power of d1": true, "coefficient of d1 d(N-1) is -(N/2-1)": true, "coefficient of d1^(N-3) d3 is G(N-2)": true, "largest |coefficient|": "3318870"}}}
+  catalan_involution_output.txt: D_coeffs=[1, 0, 0, -1, 0, 0, -1, 0, 0, -2, 0, 0, -5, 0, 0, -14], controls={'mutant d6 = -2 d1 d5 + d1^3 d3 (term d3^2 dropped)': 'fails', 'law for D = 1 - u^3': 'fails'}
+  Rust OUTPUT.meta.json: {'date': '2026-12-27', 'command': 'elenchus_checks 1000000000 1000000', 'rustc': 'rustc 1.97.1 (8bab26f4f 2026-07-14)', 'wall_seconds': 1084.27, 'max_rss_kb': 492268, 'exit_code': 0, 'note': 'wall time and peak memory as printed by /usr/bin/time for this run; exit code of the program'}
+    Rust row: {'check': 'H83 (b): alternating theta series of Z^6 against the divisor formula, exact', 'ok': True, 'range': '1 <= n <= 1000000', 'controls_failed': 1, 'controls_total': 1}
+    Rust row: {'check': 'H84, H85 on the grid p = i/20000, p <= 0.995', 'ok': True, 'controls_failed': 2, 'controls_total': 2}
+    Rust row: {'check': 'H83 (a): zero of the Z^6 function near 3.3149 + 8.9535 i', 'ok': True, 'controls_failed': 2, 'controls_total': 2}
+    Rust row: {'check': 'H87, H88: M - G against the series of cosh(3y)/(2cosh(10y)-1), t = 1/640 .. 1/81920, own multiprecision arithmetic', 'ok': True, 'controls_failed': 3, 'controls_total': 3}
+    Rust row: {'check': 'H71, H81: F = -zeta(s) zeta(s-11)/L(Delta,s) increasing on (9,12); zeros for the 16 Coxeter numbers h >= 4; no zero for h = 0, 2, 3', 'ok': True, 'controls_failed': 1, 'controls_total': 1}
+    Rust row: {'check': 'H76 and the hypothesis of the reduction, exact', 'ok': True, 'range': '1 <= n <= 1000000000', 'controls_failed': 3, 'controls_total': 3}
+    Rust row: {'all_checks_hold_and_all_controls_fail': True}
+
+  --- h12_n_below_160000_output.txt ---
+    first exact: [1, 2, 3, 4, 6, 8, 10, 14, 18, 22, 29, 36, 44, 56, 68]
+    N = 160000 tested {5: 8000, 7: 8572, 11: 9090} violations {5: [], 7: [], 11: []} {5: 0, 7: 0, 11: 0}
+
+  --- h14_D_below_100000_output.txt ---
+    N = 25000 D <  99996 tested {'a': 9999, 'b': 16666, 'c': 16665, 'd': 37498} violations {'a': [], 'b': [], 'c': [], 'd': []}
+    rc=0
+
+  --- h42_m60_to_260_output.txt ---
+    60 last n with M>N in window: 3397 ratio 0.94361 M>N at n>=m^2: [] window 3240 3673
+    61 last n with M>N in window: 3511 ratio 0.94356 M>N at n>=m^2: [] window 3348 3796
+    62 last n with M>N in window: 3628 ratio 0.94381 M>N at n>=m^2: [] window 3459 3921
+    63 last n with M>N in window: 3746 ratio 0.94381 M>N at n>=m^2: [] window 3572 4049
+    64 last n with M>N in window: 3866 ratio 0.94385 M>N at n>=m^2: [] window 3686 4178
+    65 last n with M>N in window: 3988 ratio 0.94391 M>N at n>=m^2: [] window 3802 4310
+    66 last n with M>N in window: 4112 ratio 0.94399 M>N at n>=m^2: [] window 3920 4444
+    67 last n with M>N in window: 4238 ratio 0.94409 M>N at n>=m^2: [] window 4040 4579
+    68 last n with M>N in window: 4366 ratio 0.9442 M>N at n>=m^2: [] window 4161 4717
+    69 last n with M>N in window: 4496 ratio 0.94434 M>N at n>=m^2: [] window 4284 4857
+    70 last n with M>N in window: 4627 ratio 0.94429 M>N at n>=m^2: [] window 4410 4999
+    71 last n with M>N in window: 4761 ratio 0.94446 M>N at n>=m^2: [] window 4536 5142
+    72 last n with M>N in window: 4896 ratio 0.94444 M>N at n>=m^2: [] window 4665 5288
+    73 last n with M>N in window: 5033 ratio 0.94445 M>N at n>=m^2: [] window 4796 5436
+    74 last n with M>N in window: 5172 ratio 0.94449 M>N at n>=m^2: [] window 4928 5586
+    75 last n with M>N in window: 5313 ratio 0.94453 M>N at n>=m^2: [] window 5062 5738
+    76 last n with M>N in window: 5456 ratio 0.9446 M>N at n>=m^2: [] window 5198 5892
+    77 last n with M>N in window: 5601 ratio 0.94468 M>N at n>=m^2: [] window 5336 6048
+    78 last n with M>N in window: 5748 ratio 0.94477 M>N at n>=m^2: [] window 5475 6206
+    79 last n with M>N in window: 5897 ratio 0.94488 M>N at n>=m^2: [] window 5616 6366
+    80 last n with M>N in window: 6047 ratio 0.94484 M>N at n>=m^2: [] window 5760 6529
+    81 last n with M>N in window: 6200 ratio 0.94498 M>N at n>=m^2: [] window 5904 6693
+    82 last n with M>N in window: 6354 ratio 0.94497 M>N at n>=m^2: [] window 6051 6859
+    83 last n with M>N in window: 6510 ratio 0.94498 M>N at n>=m^2: [] window 6200 7027
+    84 last n with M>N in window: 6668 ratio 0.94501 M>N at n>=m^2: [] window 6350 7198
+    85 last n with M>N in window: 6828 ratio 0.94505 M>N at n>=m^2: [] window 6502 7370
+    86 last n with M>N in window: 6990 ratio 0.94511 M>N at n>=m^2: [] window 6656 7544
+    87 last n with M>N in window: 7154 ratio 0.94517 M>N at n>=m^2: [] window 6812 7721
+    88 last n with M>N in window: 7320 ratio 0.94525 M>N at n>=m^2: [] window 6969 7899
+    89 last n with M>N in window: 7487 ratio 0.94521 M>N at n>=m^2: [] window 7128 8080
+
+=== 5. AUDIT_LEAN.PY CHECK (PRINCIPLES.md E1 '22 open targets (sorry)') ===
+  audit_lean.py stdout:
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/HardyRamanujan.lean:14 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/H27.lean:12 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/H06.lean:15 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/H14.lean:19 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/H42.lean:17 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/JacobiCube.lean:8 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/H07.lean:35 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/H21.lean:18 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/Known/H34.lean:14 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/Known/H33.lean:10 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/Known/H08.lean:28 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/Known/H32.lean:10 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/Known/H31.lean:14 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Autoresearch/Known/H23.lean:12 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/LostNotebook/PartitionResidues.lean:29 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean:10 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/LostNotebook/CrankCoefficients.lean:34 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/LostNotebook/PartitionMod5.lean:18 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno74.lean:10 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno70.lean:13 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno70.lean:151 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    WARN: /mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/ram-review-journal-v12/dualscale/lean/DualScale/Elenchus/Candidates/RamanujanOno67.lean:9 [R2 NOTE] Found 'sorry'. Target remains OPEN.
+    
+    Audit passed on 136 file(s).
+    Note: 22 open targets (sorry) remain.
+
+=== 6. CERTIFIED TABLE (H78, H81, H83, H87, H88) & H45/H68/H84/H85/H12/H14/H42 RESULT JSONS ===
+  H12: status=keep before=None round=1 (log_round1_1.tsv) run=None review=Literature first (2026-12-28): the part modulo 5 is Waldherr, arXiv:1003.4433, Theorem 1.1
+  H14: status=keep before=None round=1 (log_round1_1.tsv) run=None review=Literature first (2026-12-28): not found for the coefficients c(D) of 2 phi_{0,1}. No exce
+  H42: status=keep before=None round=3 (log_round3_C.tsv) run={'id': 'H42', 'ok': True, 'range': 'n<=5000, m<=72', 'cases': 362442, 'controls_failed': 7, 'controls_total': 7, 'seconds': 29.2, 'detail': {'bruteforce_formulas_agree_n<=30': True, 'violations_A': [], 'violations_B': [], 'T_m<=12': [0, 7, 10, 17, 22, 27, 36, 45, 58, 73, 90, 111, 132], 'T(m)/m^2': {'10': 0.9, '30': 0.9378, '50': 0.9424, '72': 0.9444}, 'largest_m_with_T_inside_range': 72, 'control_counts': {'reversed_(B):M>=N_for_n>=m^2': 66, 'n>=0.9m^2': 66, 'n>=0.5m^2': 66, 'm>=6_n>=m^2': 1, 'm>=1_n>=m^2': 5, 'A_for_m=1': 1, 'A_for_m=2': 1}}} review=Literature first (2026-12-28): the case m = 0 follows from Chen-Ji-Zang, arXiv:1704.00882 
+  H45: status=keep before=None round=3 (log_round3_C.tsv) run={'id': 'H45', 'ok': True, 'range': 'n<=6000 (probe n<=2500, fresh 3500)', 'cases': 18003, 'controls_failed': 7, 'controls_total': 7, 'seconds': 12.6, 'detail': {'order_violations_a0>a1': [], 'order_violations_a1>a2': [], 'equal_a0_a1': [0, 1, 3, 5, 7, 11], 'equal_a1_a2': [0, 1, 3, 4, 7, 9, 13], 'nonpositive_n': [[2, 6], [], []], 'independent_method_agrees_n<=450': True, 'control_counts': {'reversed_a0>=a1': 5995, 'strict_a0<a1_all_n': 6, 'strict_a1<a2_all_n': 7, 'a1(n)<=a2(n-1)': 2, 'a0>0_all_n': 2, 'a1(n)<=a0(n+1)': 5995, 'a2(n)<=a0(n)+7': 5976}}} review=Proved in Lean for every m (2026-12-28): H45Complete.lean, theorem h45_complete (order a0 
+  H68: status=known before=keep round=5 run={'cases': 25000, 'controls_failed': 3, 'controls_total': 3, 'id': 'H68', 'ok': True, 'range': '8th root: 1 <= n <= 5000; 6th and cube roots: 1 <= n <= 10000', 'seconds': 20.6} review=Known: O.-Y. Chan, Acta Arith. 120 (2005) 107-143, Corollary 2.1.2 (PDF read): Ramanujan's
+  H78: status=keep before=None round=6 run={'cases': 222, 'controls_failed': 3, 'controls_total': 3, 'id': 'H78', 'ok': True, 'range': 's in [6, 12) (and (0, 6] by the functional equation); h = 0, 2, 3', 'seconds': 3.5} review=None
+  H81: status=keep before=None round=6 run={'cases': 147, 'controls_failed': 3, 'controls_total': 3, 'id': 'H81', 'ok': True, 'range': 'u in (-2, 1); s in [9, 12]; Coxeter numbers h >= 4', 'seconds': 5.2} review=None
+  H83: status=keep before=None round=7 run={'cases': 2076, 'controls_failed': 3, 'controls_total': 3, 'id': 'H83', 'ok': True, 'range': '(a) closed disk |s - (3.3149 + 8.9535 i)| <= 1/100; (b) 1 <= n <= 2000', 'seconds': 65.3} review=None
+  H84: status=known before=keep round=7 run={'cases': 318, 'controls_failed': 2, 'controls_total': 2, 'id': 'H84', 'ok': True, 'range': 'p in (0, 1): (0, 2/5] series bound, [3/10, 1) Poisson side, [1/4, 3/4] cells', 'seconds': 0.2} review=Known: Faulhuber, Shafkulovska, Zlotnikov, arXiv:2306.16266, Theorem 1.1 (PDF read): at eq
+  H85: status=known before=keep round=7 run={'cases': 338, 'controls_failed': 2, 'controls_total': 2, 'id': 'H85', 'ok': True, 'range': 'p in (0, 1): (0, 1/2] series bound, [9/20, 1) Poisson side, [2/5, 17/20] cells', 'seconds': 0.4} review=Known from preprints: it follows from the universal optimality of the hexagonal lattice am
+  H87: status=keep before=None round=7 run={'cases': 12, 'controls_failed': 3, 'controls_total': 3, 'id': 'H87', 'ok': True, 'range': 't = 1/(10 * 2^j), j = 0..11', 'seconds': 75.4} review=None
+  H88: status=keep before=None round=8 run={'id': 'H88', 'ok': True, 'range': 't = 1/(10 * 2^j), j = 6..13', 'cases': 8, 'controls_failed': 4, 'controls_total': 4, 'seconds': 488.0} review=None

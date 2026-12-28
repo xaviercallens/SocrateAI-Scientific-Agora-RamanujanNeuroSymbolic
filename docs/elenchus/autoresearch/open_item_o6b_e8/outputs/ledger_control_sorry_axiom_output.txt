@@ -1,0 +1,2 @@
+FAIL: 1 problem(s)
+  DualScale.Elenchus.Autoresearch.SphericalDesign.inner_sq_mul_inner_sq_mul_inner_sq_mem_span: non-standard axiom(s) sorryAx

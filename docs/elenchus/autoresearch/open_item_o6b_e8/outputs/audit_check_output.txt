@@ -1,0 +1,1 @@
+ok: E8SphericalDesignAudit.lean lists 125 names, those of the sources

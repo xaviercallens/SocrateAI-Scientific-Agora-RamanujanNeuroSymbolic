@@ -1,0 +1,216 @@
+ℹ [3423/3427] Replayed DualScale.Elenchus.Autoresearch.SphericalDesign
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:892:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.mem_polyFun_iff_mvPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:893:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMeasure_eq_addHaar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:894:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMeasure_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:895:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:896:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:897:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_radial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:898:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_inner_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:899:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_inner_pow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:900:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:901:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_iff_mvPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:902:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_euclideanSpace_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:903:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:904:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:905:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.sum_pow_eq_of_norm_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:906:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.sum_pow_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:907:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.sum_inner_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:908:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.sum_inner_pow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:909:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.not_isSphericalDesign_one_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:910:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.card_eq_of_second_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:911:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_three_of_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:912:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_three_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:913:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_three_iff_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:914:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_five_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:915:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_five_iff_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesign.lean:916:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.five_of_four_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3424/3427] Replayed DualScale.Elenchus.Autoresearch.SphericalDesignSeven
+info: DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean:278:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.inner_sq_mul_inner_sq_mul_inner_sq_mem_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean:279:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.prodForm_six_mem_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean:280:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_sum_const_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean:281:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_inner_pow_four_mul_inner_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean:282:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_inner_pow_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean:283:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.sum_inner_pow_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean:284:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_seven_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean:285:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_seven_iff_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean:286:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.seven_of_six_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3425/3427] Replayed DualScale.Elenchus.Autoresearch.E8SphericalDesign
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1170:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.card_rootsDoubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1171:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.card_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1172:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_of_mem_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1173:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.neg_mem_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1174:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1175:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1176:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1177:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1178:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1179:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1180:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1181:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.isSphericalDesign_seven_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1182:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_eight_witnessA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1183:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_eight_witnessB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1184:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_eight_witnessA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1185:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_eight_witnessB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1186:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.not_isSphericalDesign_eight_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1187:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.unitRoots_seven_not_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1188:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.isSphericalDesign_unitRoots_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1189:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.span_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1190:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_halfVec_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1191:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.toSpace_eq_smul_halfVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1192:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1193:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.eight_le_sum_sq_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1194:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_iff_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1195:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_unitRoots_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1196:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.control_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1197:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.control_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1198:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.eight_dvd_sum_sq_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1199:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.four_dvd_sum_mul_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1200:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.simpleRoots_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1201:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.gram_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1202:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.det_gram_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1203:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.exists_coeff_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1204:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.latticeE8_eq_closure_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1205:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.linearIndependent_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean:1206:0: 'DualScale.Elenchus.Autoresearch.E8SphericalDesign.latticeE8_eq_closure_rootsDoubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,38 @@
+{"check": "count", "kind": "check", "first_kind": 112, "second_kind": 128, "distinct": 240, "as_expected": true}
+{"check": "construction_equals_lattice_vectors_of_square_sum_8", "kind": "check", "lattice_vectors_in_the_box": 3409, "with_square_sum_8": 240, "as_expected": true}
+{"check": "minimum_in_the_box", "kind": "check", "smallest_square_sums": [0, 8, 16, 24], "box": "{-2,...,2}^8", "as_expected": true}
+{"check": "square_sum_and_opposite", "kind": "check", "as_expected": true}
+{"check": "scalar_products_with_one_root", "kind": "check", "doubled_scalar_product_to_count": {"-8": 1, "-4": 56, "0": 126, "4": 56, "8": 1}, "as_expected": true}
+{"check": "odd_moments_vanish", "kind": "check", "as_expected": true}
+{"check": "moment_two", "kind": "check", "identity": "sum (v.y)^2 = 240 p2", "as_expected": true}
+{"check": "moment_four", "kind": "check", "identity": "sum (v.y)^4 = 576 p2^2", "as_expected": true}
+{"check": "moment_six", "kind": "check", "identity": "sum (v.y)^6 = 1920 p2^3", "monomials": 120, "as_expected": true}
+{"check": "first_kind_formulas", "kind": "check", "identities": "112 p2; 192 p2^2 + 256 p4; 3840 p2 p4 - 2048 p6", "as_expected": true}
+{"check": "second_kind_formulas", "kind": "check", "identities": "128 p2; 384 p2^2 - 256 p4; 1920 p2^3 - 3840 p2 p4 + 2048 p6", "as_expected": true}
+{"check": "moment_eight_is_not_a_multiple_of_p2_to_the_4", "kind": "check", "coefficient_ratios": ["4480", "7296", "8064", "13440"], "coefficient_of_y0_to_y7": 5160960, "as_expected": true}
+{"check": "eighth_moment_at_the_two_witnesses", "kind": "check", "doubled": [40894464, 30572544], "unit_roots": ["9984", "7464"], "value_for_an_8_design_of_240_points": "7680", "as_expected": true}
+{"check": "constants_of_the_unit_roots", "kind": "check", "values": ["30", "9", "15/4"], "scale": "(2 sqrt 2)^-d = 1/8, 1/64, 1/512 for d = 2, 4, 6", "as_expected": true}
+{"check": "sphere_constant_in_dimensions_1_2_3", "kind": "check", "formula": "15/(n(n+2)(n+4))", "values": ["1", "5/16", "1/7"], "as_expected": true}
+{"check": "sums_of_powers_of_the_halves", "kind": "check", "degrees": "0 to 6, for both values of the sign p", "as_expected": true}
+{"check": "polarisation_13_terms", "kind": "check", "identity": "360 u^2 v^2 w^2 = 4 sums - 2 * 6 sums + 4 * 3 sixth powers", "as_expected": true}
+{"check": "polarisation_8_signed_terms", "kind": "check", "identity": "64 abcdef = sum over signs of s1 s2 s3 (a + s1 b)^2 (c + s2 d)^2 (e + s3 f)^2", "as_expected": true}
+{"check": "polarisation_6_terms", "kind": "check", "identity": "360 a^4 e^2 = 16 (a+e)^6 + 16 (a-e)^6 - (a+2e)^6 - (a-2e)^6 - 30 a^6 + 96 e^6", "as_expected": true}
+{"check": "simple_roots", "kind": "check", "gram_is": "4 times the matrix copied from CartanMatrix.E_eight_eq", "as_expected": true}
+{"check": "simple_roots_last_sign", "kind": "check", "vector": [1, -1, -1, -1, -1, -1, -1, -1], "meaning": "with the last sign of the first vector changed the Gram matrix is the same and the vector is not in the lattice: the Gram matrix alone does not fix the eight vectors", "as_expected": true}
+{"check": "lattice_even_and_integral", "kind": "check", "classes_modulo_4": 256, "index_in_Z8": 256, "meaning": "sum of squares divisible by 8 and sums of products divisible by 4, on all pairs of classes", "as_expected": true}
+{"check": "simple_roots_basis", "kind": "check", "determinant_of_the_eight_vectors": "-256", "determinant_of_the_gram_matrix": "65536", "determinant_of_the_cartan_matrix": "1", "meaning": "the eight vectors span a sublattice of index 256 of Z^8, the index of the lattice itself: they generate the lattice", "as_expected": true}
+{"check": "coefficients_on_the_simple_roots", "kind": "check", "lattice_vectors_tested": 3409, "wrong": 0, "meaning": "the integer coefficients written in the Lean proof give back every lattice vector of the box", "as_expected": true}
+{"check": "second_family_without_the_sign", "kind": "check", "vectors": 128, "outside_the_lattice": 64, "example": [-1, -1, -1, 1, -1, -1, -1, -1], "as_expected": true}
+{"check": "the_two_lean_controls", "kind": "check", "as_expected": true}
+{"check": "half_of_the_roots_without_symmetry", "kind": "check", "points": 120, "even_moments": "half of those of the 240 roots, in degrees 2, 4, 6", "sum_of_the_vectors": [92, 24, 20, 16, 12, 8, 4, 0], "meaning": "the moments of degree 2, 4, 6 are those of the sphere for 120 points and the first moment is not zero", "as_expected": true}
+{"check": "sign_convention_changed", "kind": "check", "same_240_vectors": true, "failing_cases_with_the_convention_of_the_file": {"sgn_decide_of_sq_eq_one": 0, "sgn_xor_mul": 0, "sgn_last_of_four_dvd": 0}, "failing_cases_with_the_other_convention": {"sgn_decide_of_sq_eq_one": 2, "sgn_xor_mul": 16, "sgn_last_of_four_dvd": 128}, "meaning": "with -1 for true the set is the same and three statements on the helper are false", "as_expected": true}
+{"check": "a_vector_outside_the_lattice", "kind": "check", "vector": [1, 0, 0, 0, 0, 0, 0, 0], "sum_of_squares": 1, "sum_of_products_with_the_vector_of_ones": 1, "meaning": "e1 is not in the lattice; the eight vectors are in it, and so is every integer combination of them", "as_expected": true}
+{"check": "first_kind_alone_does_not_generate", "kind": "check", "meaning": "the 112 vectors of the first kind have even coordinates; (1,...,1) is in the lattice", "as_expected": true}
+{"check": "heptagon_six_not_seven", "kind": "check", "monomials_of_degree_at_most_6": "the average over the seven vertices is the average over the circle", "degree_7": "x^7 has the average 1/64 over the vertices and 0 over the circle", "own_opposite": false, "meaning": "a 6-design that is not its own opposite and is not a 7-design", "as_expected": true}
+{"check": "control_first_kind_alone_fourth_moment", "kind": "control", "altered": "only the 112 roots of the first kind: the fourth moment is not a multiple of p2^2", "as_expected": true}
+{"check": "control_no_parity_condition_fourth_moment", "kind": "control", "altered": "the 112 roots and all 256 sign vectors: the fourth moment is not a multiple of p2^2", "vectors": 368, "as_expected": true}
+{"check": "control_wrong_constant", "kind": "control", "altered": "577 in place of 576", "as_expected": true}
+{"check": "control_eighth_moment_as_radial", "kind": "control", "altered": "the eighth moment compared with a multiple of p2^4", "as_expected": true}
+{"check": "control_second_family_without_the_sign", "kind": "control", "altered": "the second family without the sign p in its last coordinate: the fourth moment is not 576 p2^2 (the second moment is still 240 p2)", "as_expected": true}
+{"check": "control_one_root_removed", "kind": "control", "altered": "239 roots: the second moment is not 240 p2", "as_expected": true}
+{"summary": true, "rows": 37, "checks": 31, "controls": 6, "not_as_expected": 0}

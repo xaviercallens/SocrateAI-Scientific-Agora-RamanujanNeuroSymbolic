@@ -6,7 +6,7 @@ repository files; nothing there is typed.
   python3 build_paper.py --no-tex   generate and check only
 
 Sources: the Lean files of dualscale/lean/DualScale/Elenchus/Autoresearch and dualscale/lean-niemeier/Niemeier
-(statements copied verbatim, counts, hashes); the eight axiom ledgers of the workflow lean-autoresearch and the ledger
+(statements copied verbatim, counts, hashes); the eight axiom ledgers of the workflow lean-autoresearch and the two ledgers
 of lean-niemeier; the workflow file (the modules it builds); the result files and logs of the loop (through
 ../register/make_register.py); the outputs of the programs of ../programme/ and of dualscale/rust/elenchus_checks;
 ci_run.json (one run of the workflow on a hosted runner, written by record_ci_run.py); verification.json (the
@@ -524,7 +524,8 @@ def generate() -> dict[str, object]:
                       f"verdict \\textbf{{{tex(ver['verdict'])}}}, {len(ver['findings'])} findings. "
                       "Table~\\ref{tab:v2} lists them with what was done."
                       + (f" {tex(ver['earlier'])}" if ver.get("earlier") else "")
-                      + ("" if ver.get("reread_after_corrections") else
+                      + (f" {tex(ver['second_look'])}" if ver.get("second_look") else
+                         "" if ver.get("reread_after_corrections") else
                          " The corrections made after that reading have not been read again by that model."))
         vrows = [f"{tex(f['level'])} & {tex_with_code(f['finding'])} & {tex_with_code(f['action'])} \\\\ "
                  "\\addlinespace[1mm]" for f in ver["findings"]] or ["-- & no finding & -- \\\\"]

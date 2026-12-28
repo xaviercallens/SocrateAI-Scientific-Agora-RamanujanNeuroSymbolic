@@ -27,5 +27,12 @@ it was acted on.
 | 16 | Rust README: 480 MiB truncated, 481 rounded | Both memory figures now rounded. |
 | 17 | French: English notes and BibTeX keys in the bibliography, spaces before colons in references, "fausses fonctions thêta" | Terminology changed to "fonctions mock thêta" and "formes modulaires mock"; one arXiv id set in code font. The English notes, the keys inside notes and the spacing of `plainnat` in French were **not** changed. |
 
-Not covered by this reading: anything changed after commit `bbf9885`, that is, these corrections, unless a second
-look is recorded here.
+## Second look (same reader, commit 9ff8633)
+
+The same model read these corrections and those of the journal (`../second_look_v12/REPORT.md`): **PASS WITH
+NOTES**; of the 17 findings above, 16 fixed and 1 partly fixed (17: the English notes and the spacing of the
+bibliography, left as said). Among its 5 new errors, two concern this folder: the book still said that the journal
+was not read by another family (chapter 11, corrected), and row 8 above said "in every document" while one sentence
+of the journal had been missed (corrected). The corrections made after the second look have not been read again.
+
+Not covered by these readings: anything changed after commit `9ff8633`.

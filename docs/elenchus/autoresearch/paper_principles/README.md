@@ -41,7 +41,7 @@ python3 docs/elenchus/autoresearch/paper_principles/test_build_paper.py
 
 The builder reads the Lean files of `dualscale/lean/DualScale/Elenchus/Autoresearch/` (the index
 `Principles.lean` above all) and of `dualscale/lean-niemeier/Niemeier/`, the eight axiom ledgers of the workflow
-`lean-autoresearch`, the ledger of `lean-niemeier`, the workflow file, the result files and logs of the loop
+`lean-autoresearch`, the two ledgers of `lean-niemeier`, the workflow file, the result files and logs of the loop
 (through `../register/make_register.py`), the outputs of `../programme/` and of `dualscale/rust/elenchus_checks`,
 `ci_run.json`, `verification.json` and the bibliography `dualscale/refs/bib/dualscale.bib`. It stops when:
 

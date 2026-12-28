@@ -6,14 +6,14 @@ this document on 2026-12-28, before publication; see the end of the revision par
 Revised later the same day by the same agent, after four of the ten open statements of the first version (O2, O5,
 O6, O10) were proved in Lean, in six new files. The paragraph on standings, the summary table, sections 3 and 4,
 the rule E3, the tables at the end and "How to check" were revised for that; nothing else was changed. Where a
-standing reads "A (revision)", the statement was accepted by the Lean kernel on one machine and has been read by
-nobody but its producer.
+standing reads "A (revision)", the statement was accepted by the Lean kernel on one machine and had been read by
+nobody but its producer when this paragraph was written (later readings: see the next paragraph).
 
 Revised again on 2026-12-28 by an AI agent (Claude), at the owner's request, after O6b (revised) was proved in Lean,
 after the root shells of the 23 rootful Niemeier lattices were shown in Lean to be spherical 3-designs and not
-4-designs, and after a review of the open hypotheses against the literature (H84 and H85 are known). A model of another
-family (agy, Gemini) read the Lean work of that day, verdict "accept with notes"
-([../verification/thread_e8_h45/](../verification/thread_e8_h45/)), on 2026-12-27. The passages changed are marked
+4-designs, and after a review of the open hypotheses against the literature (H84 and H85 are known). On 2026-12-27 a model of another
+family (agy, Gemini) read the Lean work on E₈ and H45, verdict "accept with notes"
+([../verification/thread_e8_h45/](../verification/thread_e8_h45/)). The passages changed are marked
 "(2026-12-28)". Before publication the same family read this document with the journal, version 1.2
 ([../verification/journal_v12/](../verification/journal_v12/)); the findings on this document were corrected, marked
 "(2026-12-28 note)" where a table row was completed rather than rewritten.
@@ -65,7 +65,7 @@ What was run on them is in [../open_items/README.md](../open_items/README.md) an
 | 5. Analytic part plus finite certificate | a statement = one explicit hypothesis + a finite check | the reduction of H76; the analytic bounds and sign checks of H71 | the sieve to 10⁹; H84, H85 on (0, 1) | Poisson summation for the hexagonal lattice; H84 and H85 themselves (2026-12-28: Faulhuber, Shafkulovska, Zlotnikov 2023; Faulhuber, Petersen 2026, a preprint) | an explicit M₇ | "reduced to a finite threshold" (W: the threshold is the open part) |
 | E1. Kernel against analytic interfaces | algebra in Lean, analysis as explicit hypotheses | no `sorry` outside comments, no custom axiom, no `native_decide`, in either Lean package | Python certificates | | | "Arb / Veridials" (W: not used) |
 | E2. Failures turned into boundaries | a refuted statement is kept with its counterexample and its replacement | the controls listed in section E2 | 23 rows of CORRECTIONS (19 for rounds 1 to 8) | | | "every constant is shown necessary" (W) |
-| E3. Producer ≠ verifier, mutants | a check must reject nearby false statements, and its hypotheses must be satisfiable | 4 new mutants proved false in `Principles.lean`, 6 older ones; instances showing the hypotheses are satisfiable; since the revision, the text's own example mutant proved false with the Catalan involution, and the other changed statements listed under E3 | controls of every experiment | | second-family reading of rounds 6 to 8 and of the six files of the revision; `leanchecker --fresh` | "solid only if 100 % of mutants die" (W as a criterion) |
+| E3. Producer ≠ verifier, mutants | a check must reject nearby false statements, and its hypotheses must be satisfiable | 4 new mutants proved false in `Principles.lean`, 6 older ones; instances showing the hypotheses are satisfiable; since the revision, the text's own example mutant proved false with the Catalan involution, and the other changed statements listed under E3 | controls of every experiment | | (2026-12-28) the journal, which reports rounds 6 to 8 and the six files of the revision, was read by a model of another family in versions 0.1 to 1.2, but its reports do not say that each Lean file was read line by line; `leanchecker --fresh` | "solid only if 100 % of mutants die" (W as a criterion) |
 
 ## 1. Descent to the minimal level
 
@@ -338,7 +338,7 @@ then: the readings of the journal, versions 0.1 to 1.2, and of the Lean work of 
 `lean-autoresearch` builds the modules named in its variable `MODULES`, the index `Principles.lean` and the six
 files of the revision among them, compares the axioms of their theorems and lemmas with committed ledgers
 (`ROUND5_AXIOMS.txt`, `ROUND8_AXIOMS.txt` and, for the six files, `OPEN_ITEMS_AXIOMS.txt`; eight ledgers on
-2026-12-28, listed under "How to check") and replays the modules
+2026-12-28, listed under "Settled on 2026-12-28") and replays the modules
 with `leanchecker`, without `--fresh` (Mathlib is not replayed); `leanchecker --fresh` has never been run. The six
 files entered the workflow with the commit that added them; before that commit they were built and replayed on
 one machine only. Every experiment carries controls that must fail, and all do.
@@ -401,7 +401,7 @@ the test; it proves nothing about the mutants not written.
 ## Closed by the revision of 2026-12-27
 
 The four statements below were open in the first version; their numbers are kept. They were proved by the agent
-that wrote this document, with Lean v4.34.0-rc2 and the Mathlib of the package, and read by nobody else: the runs
+that wrote this document, with Lean v4.34.0-rc2 and the Mathlib of the package, and, when this was written, read by nobody else: the runs
 are in [../open_items/RESULTS.md](../open_items/RESULTS.md). The proofs were written after a second pasted text
 proposed Lean code for the same four statements. That code did not compile as given, except its part on O6;
 [../open_items/README.md](../open_items/README.md) says what was taken from it.

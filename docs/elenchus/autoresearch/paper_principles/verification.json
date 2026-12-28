@@ -8,13 +8,13 @@
  "findings": [
   {
    "level": "ERROR",
-   "finding": "Three new bibliography entries had the placeholder title \"(title not checked here)\", two printed in the PDF.",
+   "finding": "Three new bibliography entries had the placeholder title “(title not checked here)”, two printed in the PDF.",
    "action": "Confirmed by pdftotext. Titles checked on arXiv by the producer and set: FaulhuberPetersen2026, Waldherr2010 (now an article, Proc. Amer. Math. Soc. 139 (2011) 865-879), BaruahBegum2019 (its journal volume not checked, said so)."
   },
   {
    "level": "ERROR",
    "finding": "h45_complete uses a sum for F1 started at n = 0; the text did not say so, and at m = 0 the statement is false for Ramanujan's F1.",
-   "action": "Confirmed in H45Complete.lean (header, a1_eq_sum_succ, a1_zero). The journal now writes the three series and the convention; the register note of H45 says it too."
+   "action": "Confirmed in H45Complete.lean (header, a1_eq_sum_succ, a1_zero). The journal now writes the three series and the convention; the register note of H45 says it too. The result file of H45 and the deposit text were completed after the second look."
   },
   {
    "level": "ERROR",
@@ -23,18 +23,18 @@
   },
   {
    "level": "ERROR",
-   "finding": "\"Of the ten modules added since\": fourteen were added; Round9Kernels.lean was not in the account of the machines.",
+   "finding": "“Of the ten modules added since”: fourteen were added; Round9Kernels.lean was not in the account of the machines.",
    "action": "Corrected to fourteen; Round9Kernels.lean added to that paragraph."
   },
   {
    "level": "ERROR",
-   "finding": "round9.tex said \"Nothing of round 9 is in Lean\" and that the recorded reading predates round 9.",
+   "finding": "round9.tex said “Nothing of round 9 is in Lean” and that the recorded reading predates round 9.",
    "action": "Corrected: the elementary steps of the two proofs are in Round9Kernels.lean; this reading of version 1.2 covers round 9, the earlier ones did not."
   },
   {
    "level": "ERROR",
-   "finding": "\"with round 9 the register holds 143 hypotheses\": 143 and 23 rows include round 10.",
-   "action": "Corrected to \"with rounds 9 and 10\"."
+   "finding": "“with round 9 the register holds 143 hypotheses”: 143 and 23 rows include round 10.",
+   "action": "Corrected to “with rounds 9 and 10”."
   },
   {
    "level": "ERROR",
@@ -59,7 +59,7 @@
   {
    "level": "IMPRECISION",
    "finding": "H85: arXiv:2611.06278 builds on a proof of universal optimality and does not itself give the strict inequality at every p from its abstract.",
-   "action": "Accepted. The journal, PRINCIPLES.md, the register, the bibliography note and the book now say: the weak form follows from universal optimality; the strict form rests on a statement of that preprint whose proof was not read. The primary preprint on universal optimality was not identified here."
+   "action": "Accepted. The journal, PRINCIPLES.md, the register, the bibliography note and the book now say (one sentence of Section 7 of the journal was missed, and corrected after the second look): the weak form follows from universal optimality; the strict form rests on a statement of that preprint whose proof was not read. The primary preprint on universal optimality was not identified here."
   },
   {
    "level": "IMPRECISION",
@@ -73,7 +73,7 @@
   },
   {
    "level": "IMPRECISION",
-   "finding": "PRINCIPLES.md: \"the roots of A2^k are a 3-design\" without k >= 1.",
+   "finding": "PRINCIPLES.md: “the roots of A2^k are a 3-design” without k >= 1.",
    "action": "Corrected."
   },
   {
@@ -94,7 +94,7 @@
   {
    "level": "IMPRECISION",
    "finding": "PRINCIPLES.md and open_hypotheses_review/README.md kept stale statements on readings, CI runs and the register; the summary table put the Lean results on E8 and Niemeier in column L.",
-   "action": "PRINCIPLES.md updated (readings, CI run, summary table columns); the review README has a dated note that the register was changed after it."
+   "action": "PRINCIPLES.md updated (readings, CI run, summary table columns); the review README has a dated note that the register was changed after it. Three more stale lines of PRINCIPLES.md (row E3 of the summary, two sentences saying “read by nobody”) were dated after the second look."
   },
   {
    "level": "IMPRECISION",
@@ -108,7 +108,7 @@
   },
   {
    "level": "STYLE",
-   "finding": "The sentence on the readings was garbled, and the CI sentence began with an \"It\" without antecedent and listed eight PASS lines inline.",
+   "finding": "The sentence on the readings was garbled, and the CI sentence began with an “It” without antecedent and listed eight PASS lines inline.",
    "action": "Both sentences rewritten by the builder: the workflow is named and the PASS lines are summarised by their counts; earlier readings are a separate sentence."
   },
   {
@@ -121,8 +121,10 @@
   "lake build and leanchecker were not run by the reader (the hosted runs did)",
   "paywalled books and the proof bodies of the 2026 preprints",
   "round 10 beyond its counts",
-  "the corrections listed here, unless a second look is recorded below"
+  "the corrections made after the second look (listed above)"
  ],
  "reread_after_corrections": false,
- "report": "docs/elenchus/autoresearch/verification/journal_v12/REPORT.md"
+ "report": "docs/elenchus/autoresearch/verification/journal_v12/REPORT.md",
+ "second_look": "The same model then read the corrections (commit 9ff8633): verdict PASS WITH NOTES, 34 findings fixed, 5 partly fixed, none refused, and 5 new errors (an index error in the Zenodo script, an unqualified H45 claim in the deposit text, a wrong section name and a date splice in PRINCIPLES.md, backward quotation marks in this table). These and the 5 partial fixes were corrected after it; that last set of corrections has not been read again.",
+ "second_look_report": "docs/elenchus/autoresearch/verification/second_look_v12/REPORT.md"
 }

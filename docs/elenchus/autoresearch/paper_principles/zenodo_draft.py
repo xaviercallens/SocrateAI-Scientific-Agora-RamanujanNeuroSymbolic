@@ -112,7 +112,9 @@ def main() -> None:
         sentence = (f"A model of another family ({ver['model']}) read this text and the files it quotes and returned "
                     f"the verdict {ver['verdict']} with {len(ver['findings'])} findings; the PDF lists them with what "
                     "was done with each.")
-        if not ver.get("reread_after_corrections", False):
+        if ver.get("second_look"):
+            sentence += " " + ver["second_look"]
+        elif not ver.get("reread_after_corrections", False):
             sentence += " The corrections made after that reading have not been read again by that model."
         note = f"Cross-family reading: {ver['model']}, verdict {ver['verdict']}, {len(ver['findings'])} findings."
     else:
@@ -133,6 +135,7 @@ def main() -> None:
         return found[0]
     words = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
              "seventeen eighteen nineteen twenty").split()
+    words += ["twenty-" + w for w in words[1:10]]  # up to twenty-nine
     tex_text = (HERE / "main.tex").read_text(encoding="utf-8")
     open_table = tex_text[:tex_text.index("\\label{tab:open}")]
     open_table = open_table[open_table.rindex("\\begin{longtable}"):]

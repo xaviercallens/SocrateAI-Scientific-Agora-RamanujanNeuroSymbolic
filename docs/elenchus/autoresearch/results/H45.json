@@ -78,5 +78,5 @@
   "proof": "T1(n)=(1+q^n)T0(n) for n>=1; T1(n+1)=q^(n+1)T2(n); (1-q^(n+1))T2(n)=q^(n(n+1))/(q^(n+2);q)_n",
   "verdict": "PROVED (elementary), known-status unconfirmed, trivial"
  },
- "review_2026_12_28": "Proved in Lean for every m (2026-12-28): H45Complete.lean, theorem h45_complete (order a0 <= a1 <= a2, the two equality sets, the zeros of a0, a1 and a2 positive); standard axioms only, 43 ledger entries, 25 of 25 changed copies refused; read by a model of another family (agy, Gemini), verdict accept with notes. Literature checked first: not found in the sources read; no novelty claim. See ../hypothesis_h45/README.md."
+ "review_2026_12_28": "Proved in Lean for every m (2026-12-28): H45Complete.lean, theorem h45_complete (order a0 <= a1 <= a2 with F1 summed from n = 0, so a1(0) = 1, unlike Ramanujan's F1 where a1(0) = 0; the two equality sets, the zeros of a0, a1 and a2 positive); standard axioms only, 43 ledger entries, 25 of 25 changed copies refused; read by a model of another family (agy, Gemini), verdict accept with notes. Literature checked first: not found in the sources read; no novelty claim. See ../hypothesis_h45/README.md."
 }

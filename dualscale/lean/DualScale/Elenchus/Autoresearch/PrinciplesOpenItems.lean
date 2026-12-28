@@ -1,5 +1,5 @@
 /-
-# The open items O2, O3, O5, O6, O6b and O10 of the research journal: an index checked by the kernel
+# The open items O2, O3, O5, O6, O6b (with its revised form on `E₈`) and O10 of the research journal: an index checked by the kernel
 
 Companion of `Principles.lean` and of the research journal `docs/elenchus/autoresearch/paper_principles/`.
 Release v4.2 of the journal ended on ten open statements O1 to O10, with O6 in two parts O6 and O6b. Nine
@@ -18,7 +18,11 @@ modules of this folder settle six of them, in the form written below:
 * **O6b** (`A2SphericalDesign.lean`, on `SphericalDesign.lean`, which defines a spherical design by averages over
   the unit sphere): for `k ≥ 2` the roots of `A₂ᵏ`, divided by their norm, form a spherical 3-design and not a
   spherical 4-design; for every `k` and `t` they form a `t`-design exactly when `k = 1` and `t ≤ 5`, or `k ≥ 2`
-  and `t ≤ 3`. The statement on `E₈` is not in Lean.
+  and `t ≤ 3`. The statement on `E₈` was not in Lean when this index was written.
+* **O6b revised** (`E8SphericalDesign.lean`, on `SphericalDesignSeven.lean`; added 2026-12-28): the 240 roots of
+  `E₈`, divided by their norm, form a spherical 7-design and not an 8-design; they form a `t`-design exactly
+  when `t ≤ 7`. The statement is classical: recorded in Nossek (2013, arXiv:1111.0772),
+  which attributes the classification to Martinet (2001), not read here; no novelty claim.
 * **O10** (`CatalanInvolution.lean`): the Catalan solution satisfies the law, and the mutant "drop `d₃²` from
   `d₆`" is false.
 
@@ -37,6 +41,7 @@ import DualScale.Elenchus.Autoresearch.A2Design
 import DualScale.Elenchus.Autoresearch.A2SphericalDesign
 import DualScale.Elenchus.Autoresearch.CatalanInvolution
 import DualScale.Elenchus.Autoresearch.GenocchiCoefficient
+import DualScale.Elenchus.Autoresearch.E8SphericalDesign
 
 namespace DualScale.Elenchus.Autoresearch.PrinciplesOpenItems
 
@@ -138,6 +143,21 @@ theorem principle4_O6b_classification (k t : ℕ) :
     SphericalDesign.IsSphericalDesign t (A2SphericalDesign.unitRoots k) ↔
       (k = 1 ∧ t ≤ 5) ∨ (2 ≤ k ∧ t ≤ 3) :=
   A2SphericalDesign.isSphericalDesign_unitRoots_classification k t
+
+/-! ## O6b revised. The roots of `E₈` -/
+
+/-- **O6b revised.** The 240 roots of `E₈`, divided by their norm, form a spherical 7-design and do not form a
+spherical 8-design. Restatement of `E8SphericalDesign.unitRoots_seven_not_eight`. -/
+theorem principle4_O6b_E8 :
+    SphericalDesign.IsSphericalDesign 7 E8SphericalDesign.unitRoots ∧
+      ¬ SphericalDesign.IsSphericalDesign 8 E8SphericalDesign.unitRoots :=
+  E8SphericalDesign.unitRoots_seven_not_eight
+
+/-- **O6b revised, every strength.** The roots of `E₈` form a spherical `t`-design exactly when `t ≤ 7`.
+Restatement of `E8SphericalDesign.isSphericalDesign_unitRoots_iff`. -/
+theorem principle4_O6b_E8_iff (t : ℕ) :
+    SphericalDesign.IsSphericalDesign t E8SphericalDesign.unitRoots ↔ t ≤ 7 :=
+  E8SphericalDesign.isSphericalDesign_unitRoots_iff t
 
 /-! ## O10. The Catalan solution and the mutant of `d₆` -/
 

@@ -3,7 +3,7 @@
  "commit": "607f3bc",
  "date": "2026-12-28",
  "text_state": "the parts new in version 1.3 draft (Section 9 on round 10 with round10_facts.py, the paragraphs on version 1.3 and the rank form of H45, the bibliography entry CohnKumar2007) and the sentence added to the round-8 article",
- "earlier": "The rest of the text is that of version 1.2, read by the same family at commit bbf9885 (2 findings; verification_v12.json, with its second look). Earlier: version 1.1 (verification_v11.json), 1.0 (verification_v10.json), 0.1 (verification_v01.json).",
+ "earlier": "The rest of the text is that of version 1.2, read by the same family at commit bbf9885 (22 findings; verification_v12.json, with its second look). Earlier: version 1.1 (verification_v11.json), 1.0 (verification_v10.json), 0.1 (verification_v01.json).",
  "verdict": "REJECT",
  "findings": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "level": "ERROR",
-   "finding": "\"No run took more than 40 s\" while H127 took 40.4 s.",
+   "finding": "“No run took more than 40 s” while H127 took 40.4 s.",
    "action": "Confirmed in H127.json. The macro now prints one decimal (40.4)."
   },
   {
@@ -43,7 +43,7 @@
   },
   {
    "level": "IMPRECISION",
-   "finding": "\"Most of the known ones are exact cross-checks of floating-point numbers\" is wrong; some lab values were certified with Arb; the abstract said all known statements were found in the literature.",
+   "finding": "“Most of the known ones are exact cross-checks of floating-point numbers” is wrong; some lab values were certified with Arb; the abstract said all known statements were found in the literature.",
    "action": "Confirmed. The abstract says known (literature, classical or elementary); round10.tex and the round-10 paragraph say several statements recompute lab values, some float, some Arb."
   },
   {
@@ -68,17 +68,17 @@
   },
   {
    "level": "STYLE",
-   "finding": "Two versions were both called \"this version\".",
+   "finding": "Two versions were both called “this version”.",
    "action": "Version 1.2 is no longer called this version."
   },
   {
    "level": "STYLE",
-   "finding": "\"Planar orders\" covered Z^12 and Z^24; \"four questions\" for five paragraphs.",
+   "finding": "“Planar orders” covered Z^12 and Z^24; “four questions” for five paragraphs.",
    "action": "Heading changed; five questions."
   },
   {
    "level": "STYLE",
-   "finding": "ASCII titles in the table, laboratory phrases (\"seen from a copper\", \"not a new material\"), a missing verb in prop:stackfree.",
+   "finding": "ASCII titles in the table, laboratory phrases (“seen from a copper”, “not a new material”), a missing verb in prop:stackfree.",
    "action": "Phrases and the statement corrected. The ASCII titles of the table are the frozen titles of the hypothesis files and are kept as they are."
   },
   {
@@ -95,5 +95,7 @@
   "the H45 dossier and the book, read in a separate reading (its report is in the same folder as this one)"
  ],
  "reread_after_corrections": false,
- "report": "docs/elenchus/autoresearch/verification/round10_v13/REPORT_journal.md"
+ "report": "docs/elenchus/autoresearch/verification/round10_v13/REPORT_journal.md",
+ "second_look": "The same model then read the corrections (commit 79f2595): verdict PASS WITH NOTES, 24 findings fixed, 7 partly fixed, none not fixed, 1 refused (the English notes of the bibliography in the French book), and 8 new findings (3 errors: pole-zero cancellations at s = 4 and s = 1 in the zeros of the E8 sums; a sentence of Section 9 on readings that contradicted this section, with a wrong count of the findings of version 1.2; m >= 1 and the conclusion in chapter 9 of the book). These and the partial fixes were corrected after it; that last set of corrections has not been read again.",
+ "second_look_report": "docs/elenchus/autoresearch/verification/round10_v13/REPORT_second_look.md"
 }

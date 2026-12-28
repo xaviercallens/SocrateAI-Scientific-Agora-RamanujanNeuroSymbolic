@@ -7,7 +7,10 @@ Checks, with exit code 1 if one fails:
  2. M_1(2.2) (1-x)/(1+x) < 1 and M_0(3.3) (1-x)/(1+x) < 4, in interval arithmetic, from the upper ends of the
     enclosures printed in results/H125.json and H126.json (enlarged by 1e-9);
  3. control: the same products without the factor are > 1 and > 4 (they must, by the result files).
-This is a computation after the runs, not a new pre-registered round.
+The enclosures are read from the display floats of the result files, whose relative width is below 1e-6; the
+margin 1e-9 covers the rounding of those floats. Check 1 is a floating-point sanity check: the maximum is proved
+in round10.tex (the squared ratio decreases in cos(theta) for x <= 1/2). This is a computation after the runs,
+not a new pre-registered round.
 
     python3 -I sharper_factor_at_2.py
 """

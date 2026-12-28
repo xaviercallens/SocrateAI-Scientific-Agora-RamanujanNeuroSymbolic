@@ -29,7 +29,7 @@ GROUP = {"CS": [f"H{i}" for i in range(110, 131)],
          "ST": [f"H{i}" for i in range(131, 138)],
          "DE": [f"H{i}" for i in range(138, 143)],
          "RA": ["H143"]}
-# the controls that did not fail, each called a design error in its result file and in round10.tex
+# the six controls that did not fail; round10.tex says why for each (four design errors, H136 and H143 otherwise)
 DESIGN_ERRORS = {"H114": "K3", "H121": "K3", "H125": "K3", "H136": "K3", "H140": "K3", "H143": "K2"}
 # of those, the four whose result file calls the control a design error (round10.tex says "four of them")
 DESIGN_WEAK = ["H114", "H121", "H125", "H140"]

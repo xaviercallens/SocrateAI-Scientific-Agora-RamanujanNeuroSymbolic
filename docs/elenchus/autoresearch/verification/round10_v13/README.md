@@ -27,3 +27,12 @@ dossier and the book:
   of the bibliography in the French book (finding 16), kept.
 
 The corrections were made after the readings and are not covered by them.
+
+**Second look** (`brief_second_look.md`, `REPORT_second_look.md`, commit `79f2595`): verdict **PASS WITH NOTES**;
+of the 32 findings, 24 fixed, 7 partly fixed, 1 refused (the English bibliography notes in the book), and 8 new
+findings, 3 of them errors (pole-zero cancellations at `s = 4` and `s = 1` for the E8 sums; the sentence of
+Section 9 on readings and the count of the findings of version 1.2; `m ≥ 1` and the conclusion in chapter 9 of the
+book). All were confirmed and corrected afterwards, with the partial fixes; that last set of corrections has not
+been read again. The sentences on H119 in `results/H119.json` and `hypotheses/H119.md` (zeros on two lines) are
+left as they were written at the run; the journal gives the correct statement. On the owner's word, H132 is now at
+level C in the register (commit `fe1668a`).

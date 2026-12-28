@@ -104,7 +104,7 @@ A second search, on 2026-12-28, for a dossier meant for a human reader, is in [D
 not found; Hickerson's Theorem 5.0 writes the three functions as differences of Dyson rank counts modulo 7,
 checked here to `m = 60` (`rank_check.py`).
 
-Conclusion: **not found in the sources read**. (Added 2026-12-28: parts 4 and 5, in the language of ranks, are in
+Conclusion: **not found in the sources read**, for the statement as a whole. (Added 2026-12-28: parts 4 and 5, in the language of ranks, are in
 Bringmann and Kane, Math. Res. Lett. 17 (2010), Theorem 1.1(2) and Table 2; see [DOSSIER.md](DOSSIER.md).) The proof is a few lines from the definitions, so the statement
 may well be known to people who work with these functions, or be considered too easy to state. No claim that it
 is new.

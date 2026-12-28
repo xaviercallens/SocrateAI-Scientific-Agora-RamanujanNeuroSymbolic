@@ -62,14 +62,16 @@ B(m) = 16\,\sigma_3(m) - 288\,\sigma_3(m/2) + 512\,\sigma_3(m/4), \\
 (H119, \st{B} on the range; for every $m$ it would follow from the absence of cusp forms of weight~4 on
 $\Gamma_0(4)$, a fact cited and not checked here). The character with kernel $D_8$ gives $\theta_4^8$, the
 alternating sum of $\Z^8$ (H118, known). Both charged sums of $E_8$ are
-$\zeta(s)\zeta(s-3)$ times a polynomial in $2^{-s}$, so their zeros are those of $\zeta(s)$ and $\zeta(s-3)$
-(the non-trivial ones in the strips $0 < \operatorname{Re} s < 1$ and $3 < \operatorname{Re} s < 4$) and those
-of the factors at~2: the line $\operatorname{Re} s = 4$ for $1 - 2^{4-s}$, and, for H119 only, the line
-$\operatorname{Re} s = 1$ for $1 - 2^{1-s}$.
+$\zeta(s)\zeta(s-3)$ times a polynomial in $2^{-s}$. Their zeros are the non-trivial zeros of $\zeta(s)$ and
+$\zeta(s-3)$, in the strips $0 < \operatorname{Re} s < 1$ and $3 < \operatorname{Re} s < 4$; trivial zeros at
+negative integers; the points $4 + 2\pi\mathrm{i}k/\log 2$, $k \ne 0$, of the factor $1 - 2^{4-s}$ (at $s = 4$ its
+zero cancels the pole of $\zeta(s-3)$); and, for H119 only, the points $1 + 2\pi\mathrm{i}k/\log 2$ of
+$1 - 2^{1-s}$, $s = 1$ included (there the pole of $\zeta(s)$ cancels one of the two zeros, the other being that of
+$\zeta(s-3)$ at $s - 3 = -2$; for H118, $s = 1$ is not a zero).
 
 \emph{Planar orders and alternating sums, calibrations} (all known, \st{B} on their ranges). The 120-degree order of the triangular
 lattice and the binary honeycomb crystal have the same sums, with generating function the cubic theta function
-$b(q) = \prod_j (1 - q^j)^3/(1 - q^{3j})$ of \cite{BorweinBorwein1991} and Dirichlet series
+$b(q) = \prod_j (1 - q^j)^3/(1 - q^{3j})$ of \cite{BorweinBorwein1991} (\st{L}) and Dirichlet series
 $3(3^{1-s} - 1)\zeta(s)L(s, \chi_{-3})$ (H120). The order $q = 0$ of the kagome lattice gives
 $2(4^{1-s} - 1)\zeta(s)L(s, \chi_{-3})$ (H121); the CuO$_2$ plane centred at a copper site,
 $-8(1 - 2^{1-s})(1 + 2^{-s})\zeta(s)L(s, \chi_{-4})$, and centred at an oxygen site, the checkerboard of $\Z^2$
@@ -82,8 +84,9 @@ heights of the zeros of a charged sum from its first two non-zero layers (``two-
 Dirichlet series is $N(p^{-s})$ times a plain Euler product, with $N$ a polynomial with rational roots (each
 identity checked for $n \le 4096$, \TenRuleCases{} cases), the rule gives the exact set of heights for
 \TenRuleAgree{} and a different set for \TenRuleDiffer: the kagome order $q = 0$, the order $\cos(2\pi(x+2y)/5)$
-and the uncharged $D_4$. It is exact when the ratio of the first two layers is a power of the prime of $N$ and the signs of the first two
-coefficients are those of the factor; it fails when the first two layers do not see that prime (kagome: layers
+and the uncharged $D_4$. On these eleven sums it is exact when the ratio of the first two layers is a power of the prime of $N$ and the
+signs of the first two coefficients are those of the factor (not a general criterion: when $N$ has two factors it
+can fail with both conditions met, as the reader of another family showed by an example); it fails when the first two layers do not see that prime (kagome: layers
 $1$ and $3$, prime~$2$; the order with $\sqrt5$: layers $1$ and $2$, prime~$5$) or when the second sign is wrong
 ($D_4$: coefficients $24$, $24$ with the factor $1 - 2X$). For the sums that
 are not Euler products (rock salt, caesium chloride, \dots) the rule stays a heuristic (\st{X}).
@@ -97,8 +100,11 @@ $M_1(\sigma) = 2x^2(1+4x)(1-2x)\zeta(\sigma)\zeta(\sigma-1)/(L(\sigma)L(\sigma-1
 $L = L(\cdot, \chi_{-4})$. Rational interval arithmetic gives $M_1(2.3) = \TenMoneLow\ldots < 1 <
 M_1(2.15) = \TenMoneHigh\ldots$, so this sum has no zero with $\operatorname{Re} s \ge 2.3$ (H125; the inequalities \st{B}, the implication a
 written argument). $M_1(2.2) = \TenMoneMid\ldots > 1$, and the result file says that the method cannot reach
-below $2.2$; that is true of $M_1$ only. $M_1$ bounds the factor at~2 by $(1+4x)/(1-x)$, while the maximum of
-$|1-4X|/|1-X|$ on $|X| = x$ is $(1+4x)/(1+x)$, attained at $X = -x$ (found by the reader of another family). With it,
+below $2.2$; that is true of $M_1$ only. $M_1$ bounds the factor at~2, $2X^2(4X-1)/(1-X)$, by $2x^2(1+4x)/(1-x)$, while for $0 < x \le 1/2$ the maximum of
+$|1-4X|/|1-X|$ on $|X| = x$ is $(1+4x)/(1+x)$, attained at $X = -x$ (found by the reader of another family): the
+square $(1 - 8xc + 16x^2)/(1 - 2xc + x^2)$, $c = \cos\theta$, decreases in $c$ since $24x^2 - 6 \le 0$. Each Euler
+factor of the sharpened majorant increases with $p^{-\sigma}$, so the majorant decreases in $\sigma$ and a bound
+on one line holds on the half-plane to its right. With it,
 the bound at $2.2$ is at most $0.7012 < 1$, so there is no zero with $\operatorname{Re} s \ge 2.2$ either (exact
 rational arithmetic on the enclosure of the result file, after the run: \nolinkurl{verification/round10_v13/sharper_factor_at_2.py}). For the Epstein
 zeta function of $\Z^6$, without charges, $16\zeta(s-2)L(s) - 4\zeta(s)L(s-2)$, the same reasoning with
@@ -118,7 +124,7 @@ order by columns, as the laboratory found (2.29 and 2.531), and $(\TenTriBelow, 
 three-state order, below the laboratory's $1.9635$, whose tail bound used $|c| \le 1$ where H111 gives the exact
 coefficients. For caesium chloride and zinc blende the brackets are $(\TenCsclBelow, \TenCsclAbove)$ and
 $(\TenZnsBelow, \TenZnsAbove)$, against certified half-planes of $2.363$ and $2.2065$ in the laboratory. For the
-Leech lattice, $D(13.412) < 1 < D(13.411)$ (H130), given Deligne's bound \cite{Deligne1974} for $\tau$ beyond
+Leech lattice, $D(13.412) < 1 < D(13.411)$ (H130), given Deligne's bound \cite{Deligne1974} (\st{L}) for $\tau$ beyond
 $m = 4000$: the laboratory's $13.412$ is confirmed, and the method cannot give $13.411$. All are \st{B} given the
 coefficient formulas they use beyond the enumerated range (elementary for the cubic structures; for the Leech
 lattice the classical formula of its theta series, \st{L}; none machine-checked).
@@ -258,7 +264,7 @@ was a design error: it was weaker than the statement, or did not change it. In H
 stronger than the statement and still true on the range, so it tested nothing; in H143 limiting the period to 12
 still finds the $\sqrt5$ order, in the variable $-q$, a feature of the search. None is a failure of a statement.
 No run took more than \TenMaxSeconds~s. One program (H130) was corrected after its first launch, with the statement unchanged; the
-correction is in its result file. The reading by a model of another family recorded in Section~\ref{sec:verif} is of version~1.2 and does not
-cover this section. A reading of this section by the same family, on 28 December 2026, is in
-\nolinkurl{docs/elenchus/autoresearch/verification/round10_v13/}; the corrections made after it are not covered by
-it. No human has read this section.
+correction is in its result file. Section~\ref{sec:verif} records a reading of this section by a model of another family (commit
+\lean{607f3bc}), with what was done with each finding; a second look by the same model checked those
+corrections, and what was corrected after it was not read again. The reading of version~1.2 did not cover this
+section. No human has read this section.

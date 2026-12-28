@@ -31,6 +31,8 @@ GROUP = {"CS": [f"H{i}" for i in range(110, 131)],
          "RA": ["H143"]}
 # the controls that did not fail, each called a design error in its result file and in round10.tex
 DESIGN_ERRORS = {"H114": "K3", "H121": "K3", "H125": "K3", "H136": "K3", "H140": "K3", "H143": "K2"}
+# of those, the four whose result file calls the control a design error (round10.tex says "four of them")
+DESIGN_WEAK = ["H114", "H121", "H125", "H140"]
 BUDGET_SECONDS = 300
 CONTROLS = "controls (True = perturbed statement still holds)"
 
@@ -72,6 +74,8 @@ def check(results: dict[str, dict]) -> list[str]:
             bad.append(f"{h}: controls that did not fail: {held}")
         if run["controls_failed"] != run["controls_total"] - len(held):
             bad.append(f"{h}: {run['controls_failed']} of {run['controls_total']} controls failed")
+        if h in DESIGN_ERRORS and (("design error" in d["status_note"]) != (h in DESIGN_WEAK)):
+            bad.append(f"{h}: the result file and round10.tex disagree on whether control {DESIGN_ERRORS[h]} is a design error")
         if h in DESIGN_ERRORS and not re.search(rf"\b{DESIGN_ERRORS[h]}\b[^.]*(did not fail|design error)",
                                                   d["status_note"]):
             bad.append(f"{h}: the result file does not say that control {DESIGN_ERRORS[h]} did not fail")
@@ -147,7 +151,8 @@ def facts(results: dict[str, dict]) -> dict[str, str]:
         "TenDesign": ", ".join(sorted(DESIGN_ERRORS, key=lambda h: int(h[1:]))[:-1]) + " and "
                      + sorted(DESIGN_ERRORS, key=lambda h: int(h[1:]))[-1],
         "TenDesignCount": str(len(DESIGN_ERRORS)),
-        "TenMaxSeconds": f"{max(results[h]['run']['seconds'] for h in IDS):.0f}",
+        "TenDesignWeak": ", ".join(DESIGN_WEAK[:-1]) + " and " + DESIGN_WEAK[-1],
+        "TenMaxSeconds": f"{max(results[h]['run']['seconds'] for h in IDS):.1f}",
         "TenNaclAbove": t6["nacl"][0], "TenNaclBelow": t6["nacl"][1],
         "TenColAbove": t6["col"][0], "TenColBelow": t6["col"][1],
         "TenTriAbove": t6["tri3"][0], "TenTriBelow": t6["tri3"][1],

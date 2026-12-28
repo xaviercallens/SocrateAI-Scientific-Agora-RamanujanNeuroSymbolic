@@ -1,9 +1,11 @@
 # H45 for a human reader: the coefficients of Ramanujan's three seventh-order mock theta functions are ordered
 
 A short dossier for a mathematician asked to read this result. Written 2026-12-28 by an AI agent (Claude), from
-the files of this folder and two literature searches. **No human mathematician has read the statement, the
-proof or the Lean file.** The proof is elementary, and the main inequality is very probably folklore; what is
-asked of a reader is listed in section 6.
+the files of this folder and two literature searches, then corrected after a reading by a model of another family
+(Gemini, through agy; its report is `../verification/round10_v13/REPORT_dossier_book.md`). **No human
+mathematician has read the statement, the proof or the Lean file.** The proof is elementary. In the language of
+Dyson's rank, parts 4 and 5 below are in Bringmann and Kane (2010); parts 1 to 3 were not found, and part 1 is very
+probably folklore. What is asked of a reader is listed in section 6.
 
 ## 1. Statement
 
@@ -40,7 +42,8 @@ By Hickerson's Theorem 5.0 (Invent. Math. 94 (1988) 661–677; read in a scan of
 These three identities were checked here by exact computation for `m ≤ 60` (`rank_check.py`, from the rank
 generating function `Σ q^(n²)/((zq; q)_n (q/z; q)_n)` with coefficients in `Z[z]/(z⁷ − 1)`; a wrong residue is
 refused as a control). They are Hickerson's, not ours. Through them, the statement says for instance
-`N(0, 7, 14) = N(2, 7, 14)` and `N(0, 7, 42) = N(2, 7, 42)`, and part 1 compares rank counts at `7m` and `7m − 1`.
+`N(0, 7, 14) = N(2, 7, 14)` and `N(0, 7, 42) = N(2, 7, 42)`, and part 1 compares rank counts at `7m`, `7m − 1` and
+`7m + 2`.
 
 ## 2. Proof (as in the Lean file)
 
@@ -50,8 +53,9 @@ of `q^m` counts the partitions of `m − e` into parts from that interval; all c
 1. **Two identities, term by term.** For `n ≥ 1`, `(q^n; q)_n = (1 − q^n)(q^(n+1); q)_(n−1)` and
    `(q^(n+1); q)_n = (q^(n+1); q)_(n−1)(1 − q^(2n))`, so the `n`-th term of `F1` is `(1 + q^n)` times that of `F0`.
    The term `n + 1` of `F1` is `q^(n+1)` times the term `n` of `F2`. Hence
-   `F1 − F0 = Σ_{n≥1} q^(n²+n) / (q^(n+1); q)_n` and, up to the constant term,
-   `F2 − F1 = Σ_{n≥1} q^(n²+n) / (q^(n+2); q)_n`. Both have non-negative coefficients: this is part 1.
+   `F1 − F0 = Σ_{n≥1} q^(n²+n) / (q^(n+1); q)_n` and `F2 − F1 = Σ_{n≥1} q^(n²+n) / (q^(n+2); q)_n`, both up to
+   the constant term (with `F1` started at `n = 0`, as in the Lean file, both hold exactly). Both have
+   non-negative coefficients: this is part 1.
 2. **Supports.** In `F1 − F0` the term `n = 1` is `q²/(1 − q²)` (the even numbers from 2), the term `n = 2` is
    `q⁶/((1 − q³)(1 − q⁴))` (the numbers `6 + 3x + 4y`), and the terms `n ≥ 3` start at `q¹²`. In `F2 − F1`:
    `2 + 3x`; `6 + 4x + 5y`; `12 + 5x + 6y + 7z`; then `q²⁰`. In `F0`: 0; the odd numbers; `4 + 3x + 4y`; then `q⁹`.
@@ -100,7 +104,8 @@ python3 -I docs/elenchus/autoresearch/hypothesis_h45/rank_check.py 60 3000
 ## 4. Literature
 
 Searched on 2026-11-30, 2026-12-27 and 2026-12-28 (the last by a separate agent, with zbMATH, arXiv, alphaXiv,
-web search and GitHub code search). **Nothing found states any part of the statement.**
+web search and GitHub code search), then by the reader of another family, who found Bringmann and Kane (2010).
+**Parts 4 and 5 are published in the language of ranks; parts 1 to 3 were not found.**
 
 | Source | Read | What it contains |
 |---|---|---|
@@ -108,22 +113,24 @@ web search and GitHub code search). **Nothing found states any part of the state
 | Garvan, *New fifth and seventh order mock theta function identities*, Ann. Comb. 23 (2019); arXiv:1907.04803 | full text | Hecke–Rogers identities for each function; relations such as `f0(25n+8) = f2(n)` between coefficients of `(q)∞F_j`. No inequality, no zeros. |
 | Andersen, Anderson, arXiv:2509.02777 (2025) | relevant sections | Exact formulas for the coefficients; their leading terms suggest strict order for large `m` (an agent's reading, not a statement of the paper). Observed here: `a0/a2 = 0.4439` and `a1/a2 = 0.7990` at `m = 3000`. |
 | Sharma, Proc. Indian Acad. Sci. Math. Sci. 135 (2025) art. 21 | full text | Partition models for the three functions; no inequality, zeros or equality lists. |
-| OEIS A053275–A053277 | pages | First terms; A053275 recalls the rank form of `F0`. Nothing on order or zeros. |
+| Bringmann, Kane, *Inequalities for differences of Dyson's rank for all odd moduli*, Math. Res. Lett. 17 (2010) 927–942 | Theorem 1.1 and the appendix, in the authors' preprint (found and read by the second reader, re-read here) | Theorem 1.1(2) with Table 2: `N(0,7,n) − N(2,7,n) > 0` for `n ≡ 0 (mod 7)` except `n ∈ {14, 42}`; `N(2,7,n) − N(3,7,n) > 0` for `n ≡ 6` and `N(1,7,n) − N(2,7,n) > 0` for `n ≡ 2`, with no exception. With Hickerson's identities and `a0 ≥ 0`, this is parts 4 and 5. Proof: circle method, then a machine check below an explicit bound. Each difference compares ranks at one `n`; parts 1–3 compare different `n` and are not there. Hickerson 1988 is not cited there. |
+| OEIS A053275–A053277 | pages | First terms; each of the three entries states Hickerson's rank form, and the leading term `sin(kπ/7) exp(π√(2n/21))/√(7n/2)`, `k = 1, 2, 3` (whose ratios `0.4450` and `0.8019` explain the observed ratios above). Nothing on order or zeros. |
 | zbMATH, all 17 records for "seventh order mock theta" | reviews | Nothing on inequalities, positivity or zeros. |
 | Andrews, Dixit, Yee, arXiv:1502.06860; Ballantine et al., arXiv:2202.03329 | full text | Third and fifth order; the same one-factor step gives `χ0 ≤ χ1` for the fifth order, also not found written. |
 | GitHub (Lean, Isabelle, Coq) | code search | One public Lean file defines the coefficients of `F0`, `F1`, `F2` (Skyelabz210/Theory-of-the-One, `formal/universal/MockThetaSeventh.lean`, Nov 2026) with a shift lemma close to step 1; no inequality, no zero set. Other Lean projects cover orders 3, 5, 6, 10. |
 
 **Not read** (a human reader is asked to check the first three): Andrews, *Combinatorics and Ramanujan's "lost"
 notebook*, LMS Lecture Notes 103 (1985), which gives partition interpretations of seventh-order functions;
-Andrews, *Partitions with initial repetitions*, Acta Math. Sin. 25 (2009), Theorem 4; Bringmann and Kane,
-*Inequalities for differences of Dyson's rank for all odd moduli*, Math. Res. Lett. 17 (2010), on signs of
-`N(a, 7, n) − N(b, 7, n)`; Andrews, Trans. AMS 293 (1986) (only its review); Andrews 2014 (tubular partitions);
-Selberg 1938; Andrews–Berndt, *Lost Notebook*, Part V.
+Andrews, *Partitions with initial repetitions*, Acta Math. Sin. 25 (2009), Theorem 4; Andrews, Trans. AMS 293
+(1986) (only its review); Garvan, Trans. AMS 305 (1988) (only its review; Bringmann and Kane say Garvan proved some
+of the inequalities modulo 7 by combinatorial methods); Andrews 2014 (tubular partitions); Selberg 1938;
+Andrews–Berndt, *Lost Notebook*, Part V.
 
 **Conclusion.** Part 1 follows from two term-by-term identities that a specialist would see at once; it is very
-probably folklore, though not found written. Parts 2–5, the complete finite description, were not found. **No
-claim of novelty is made.** If anything here is of interest, it is the complete description, its rank form, and
-a kernel-checked proof.
+probably folklore, though not found written. Parts 4 and 5 are, through Hickerson's identities, the cases
+`(0, 2, 0)`, `(2, 3, 6)` and `(1, 2, 2)` of Bringmann and Kane, proved there by analysis and a computer check; here
+they have a few-line elementary proof and a kernel-checked one. Parts 2 and 3, the two lists of equalities, were
+not found. **No claim of novelty is made.**
 
 ## 5. What is not done
 
@@ -134,8 +141,9 @@ a kernel-checked proof.
 
 ## 6. Questions for a reader
 
-1. Is the statement, or the rank form `N(0,7,7m) ≥ N(2,7,7m)` with its zero set, known (in Andrews 1985 or 2009,
-   in Bringmann–Kane 2010, or elsewhere)?
+1. Are parts 1 to 3 (the order across `7m`, `7m − 1`, `7m + 2` and the two lists of equalities) known, in Andrews
+   1985 or 2009, in Garvan 1988, or elsewhere? Is the elementary proof of the case `(0, 2, 0)` of Bringmann–Kane
+   (and of its exceptions 14 and 42) written somewhere?
 2. Is there a partition-theoretic proof (an injection) of `a0(m) ≤ a1(m)` that explains the lists?
 3. Do the analogous statements hold for the other orders (third, fifth, sixth, eighth, tenth), and would a short
    note treating them together, with Lean proofs, be worth writing?

@@ -7,13 +7,16 @@ version 1.1 added open item O6b (a spherical design in Lean, and the roots of Aâ
 literature, and the workflow with eight ledgers. The Lean work of version 1.2 was read by a model of another family
 (`../verification/thread_e8_h45/`), and so was the whole text of version 1.2 before publication
 (`../verification/journal_v12/`). Written by AI agents (Claude). No human review. No claim of novelty.
-`verification.json` records the verdict of that reading, its findings and what was done with each, and the PDF
-prints them (the last table); `verification_v11.json`, `verification_v10.json` and `verification_v01.json` are the
-readings of the earlier versions.
+`verification_v12.json` records the verdict of that reading, its findings and what was done with each;
+`verification_v11.json`, `verification_v10.json` and `verification_v01.json` are the readings of the earlier
+versions.
 
 **Version 1.3, in preparation (not deposited):** adds the section on round 10 (`round10.tex`, H110 to H143) and
 the rank form of H45 found for the dossier `../hypothesis_h45/DOSSIER.md`. The first page says "1.3 draft" and
-gives the concept DOI until a version DOI is reserved.
+gives the concept DOI until a version DOI is reserved. Its new parts were read by the same model family on
+2026-12-28 at commit 607f3bc (`../verification/round10_v13/`): verdict **REJECT**, 16 findings, six of them errors,
+all confirmed and corrected afterwards; `verification.json` records them and what was done, and the PDF prints them
+(the last table). The corrections have not been read again.
 
 | file | content |
 |---|---|
@@ -29,7 +32,8 @@ gives the concept DOI until a version DOI is reserved.
 | `ci_run.json` | that run: id, commit, conclusion, duration, the steps, the `PASS` lines of the eight axiom ledgers |
 | `ci_run_v11.json` | the run that version 1.1 printed (five ledgers) |
 | `ci_run_v10.json` | the run that version 1.0 printed (eighteen modules, four ledgers, commit 9d0f9f1) |
-| `verification.json` | the cross-family reading: model, commit, verdict, findings and what was done with each (written by the producer after reading the verifier's report) |
+| `verification.json` | the cross-family reading of the parts new in version 1.3: model, commit, verdict, findings and what was done with each (written by the producer after reading the verifier's report) |
+| `verification_v12.json` | the cross-family reading of version 1.2 (commit bbf9885), with its second look |
 | `verification_v10.json` | the cross-family reading of version 1.0 (commit 9d0f9f1), and what was done with its 14 findings |
 | `verification_v01.json` | the earlier cross-family reading, of version 0.1 (commit f07b163), and what was done with its 13 findings |
 | `generated/` | Lean statements copied verbatim, the tables, the facts, the bibliography entries. Written by the builder; not committed. |

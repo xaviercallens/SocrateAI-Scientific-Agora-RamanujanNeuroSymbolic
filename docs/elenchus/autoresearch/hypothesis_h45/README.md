@@ -104,7 +104,8 @@ A second search, on 2026-12-28, for a dossier meant for a human reader, is in [D
 not found; Hickerson's Theorem 5.0 writes the three functions as differences of Dyson rank counts modulo 7,
 checked here to `m = 60` (`rank_check.py`).
 
-Conclusion: **not found in the sources read**. The proof is a few lines from the definitions, so the statement
+Conclusion: **not found in the sources read**. (Added 2026-12-28: parts 4 and 5, in the language of ranks, are in
+Bringmann and Kane, Math. Res. Lett. 17 (2010), Theorem 1.1(2) and Table 2; see [DOSSIER.md](DOSSIER.md).) The proof is a few lines from the definitions, so the statement
 may well be known to people who work with these functions, or be considered too easy to state. No claim that it
 is new.
 
@@ -151,9 +152,8 @@ python3 docs/elenchus/autoresearch/hypothesis_h45/make_report.py --root .
 - The Lean series are formal power series over `ℚ` built from `1/(1 - q^k) = ∑ q^(kj)`; that they are the
   `q`-series of the literature is by reading the definitions (`T0`, `T1`, `T2`, `Q`, `P` of `H45.lean`), and by
   the comparison of 20 coefficients with the OEIS, which is a computation outside Lean.
-- The workflow `lean-autoresearch` does not build the new file: adding it is a change to a file of the main
-  branch, left to the integration.
-- The register row of H45 and the note `deep/H45.md` still say that the lists are not in Lean.
+- (Version of 2026-12-28.) The workflow `lean-autoresearch` now builds `H45Complete.lean`, and the register and
+  `deep/H45.md` say that the lists are in Lean; the two lines that said otherwise are removed.
 
 ## Files
 
@@ -164,6 +164,8 @@ python3 docs/elenchus/autoresearch/hypothesis_h45/make_report.py --root .
 | `dualscale/lean/DualScale/Elenchus/Autoresearch/H45_COMPLETE_AXIOMS.txt` | the ledger: what Lean prints for the audit file |
 | `dualscale/ci/h45_complete_audit.py` | writes the audit file, and checks it against the source |
 | `h45_exact.py`, `run_checks.py`, `mutants.py`, `make_report.py` | the scripts of this folder |
+| `DOSSIER.md` | a short account for a human reader: statement, rank form, proof, Lean, literature, questions |
+| `rank_check.py` | checks Hickerson's rank form of the three functions for m <= 60, exactly |
 | `outputs/` | what the scripts wrote; `RESULTS.md` is made from it |
 
 ## Reading by a model of another family

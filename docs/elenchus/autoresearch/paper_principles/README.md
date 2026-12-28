@@ -2,7 +2,7 @@
 
 Version 1.0 (DOI 10.5281/zenodo.25681688) and version 1.1 (DOI 10.5281/zenodo.25692334) are published on Zenodo;
 version 1.1 added open item O6b (a spherical design in Lean, and the roots of A₂ᵏ). The text of this folder is
-**version 1.2, a draft not deposited** (28 December 2026): the revised O6b (the roots of E₈ are a 7-design and not an
+**version 1.2, published on 28 December 2026 (DOI 10.5281/zenodo.25714906)**: the revised O6b (the roots of E₈ are a 7-design and not an
 8-design), the root designs of the 23 rootful Niemeier lattices, H45 for every m, H84 and H85 found in the
 literature, and the workflow with eight ledgers. The Lean work of version 1.2 was read by a model of another family
 (`../verification/thread_e8_h45/`), and so was the whole text of version 1.2 before publication
@@ -78,5 +78,10 @@ The first page says what the PDF was built from: a commit, or a working tree wit
 <!-- draft-state:begin -->
 ## State of the deposit
 
-Deposit 25692334 on Zenodo, **published** on 2026-12-27 at 16:50 UTC as version 1.1, a new version of deposit 25681688 (version 1.0; concept DOI [10.5281/zenodo.25681687](https://doi.org/10.5281/zenodo.25681687), which resolves to the latest version): DOI [10.5281/zenodo.25692334](https://doi.org/10.5281/zenodo.25692334), record https://zenodo.org/records/25692334. Files: `five_principles_research_journal_v1.1.pdf` (242690 bytes, MD5 `c35554fabbe054f7f3978b7cd038a59f`), built from the files of commit `e852533` (main after the merge of pull request 20) and saying so on its first page; `five_principles_research_journal_v1.1.tex` (58395 bytes); `five_principles_research_journal_latex_sources.zip` (45851 bytes, which compiles on its own with XeLaTeX and BibTeX, 27 pages). Version 1.0 stays published as it was (DOI 10.5281/zenodo.25681688). A published version is permanent: a correction needs a new version of the deposit. `zenodo_draft.py` does not change a published deposit.
+Version 1.2 was published on Zenodo on 2026-12-28 (record 25714906, DOI 10.5281/zenodo.25714906, a new version of
+concept 10.5281/zenodo.25681687), after the corrections of the cross-family reading and of its second look; the record
+was read back: version 1.2, the three files below, nothing else. The PDF (258275 bytes, MD5
+`00202987ac7925f2bc69d3124ac2807e`) was built from the files of commit `89d9f18`. With it: `five_principles_research_journal_v1.2.tex`
+(64186 bytes) and `five_principles_research_journal_latex_sources.zip` (51234 bytes). `zenodo_draft.json` holds the
+state of the draft just before publication.
 <!-- draft-state:end -->

@@ -1,43 +1,43 @@
 {
- "deposition": 25692334,
- "state": "done",
- "submitted": true,
- "page": "https://zenodo.org/deposit/25692334",
- "reserved_doi": "10.5281/zenodo.25692334",
+ "deposition": 25714906,
+ "state": "unsubmitted",
+ "submitted": false,
+ "page": "https://zenodo.org/deposit/25714906",
+ "reserved_doi": "10.5281/zenodo.25714906",
  "file": {
-  "name": "five_principles_research_journal_v1.1.pdf",
-  "bytes": 242690,
-  "md5": "c35554fabbe054f7f3978b7cd038a59f",
-  "sha256": "a93893e570767db303df18c006a7007f735e4ead0020480613490a38aad710c9"
+  "name": "five_principles_research_journal_v1.2.pdf",
+  "bytes": 258275,
+  "md5": "00202987ac7925f2bc69d3124ac2807e",
+  "sha256": "eee4d83b1ceed4cd23bfea8df4e3dcf2d1e3bfe261b3432c38920f3b07b6682f"
  },
  "files": [
   {
-   "name": "five_principles_research_journal_v1.1.pdf",
-   "bytes": 242690,
-   "md5": "c35554fabbe054f7f3978b7cd038a59f",
-   "sha256": "a93893e570767db303df18c006a7007f735e4ead0020480613490a38aad710c9"
+   "name": "five_principles_research_journal_v1.2.pdf",
+   "bytes": 258275,
+   "md5": "00202987ac7925f2bc69d3124ac2807e",
+   "sha256": "eee4d83b1ceed4cd23bfea8df4e3dcf2d1e3bfe261b3432c38920f3b07b6682f"
   },
   {
-   "name": "five_principles_research_journal_v1.1.tex",
-   "bytes": 58395,
-   "md5": "18a1f3dbd46aab03599e0be85fbde98b",
-   "sha256": "03e495ee07a2c8fe0418d727d1d64f437f7b99db6f702c2b02daee8821038558"
+   "name": "five_principles_research_journal_v1.2.tex",
+   "bytes": 64186,
+   "md5": "0dc8a43ca1a381291e57be936e90015c",
+   "sha256": "0821a095968ea8744f22324a913fcee900585e88c200fde381b552385b91b239"
   },
   {
    "name": "five_principles_research_journal_latex_sources.zip",
-   "bytes": 45851,
-   "md5": "20b9b575cf998223fcbe9a0e461b3e42",
-   "sha256": "e914cdf02078a8793b282b20316a7a6a56fb183a2a70e7af2bd6339fe5c03adc"
+   "bytes": 51234,
+   "md5": "139ab2a5bb411cf8f1108cffb11741f5",
+   "sha256": "ef986cd751269df5b52989b23ecc40c78472f7c73b543f179381eadd11f86c07"
   }
  ],
- "built_from_commit": "e852533",
+ "built_from_commit": "89d9f18",
  "built_from_working_tree": false,
  "paths_not_committed": 0,
  "commit_is_pushed": true,
- "version": "1.1",
- "paper_version_printed_in_the_pdf": "1.1",
- "publication_date": "2026-12-27",
- "written": "2026-12-27 16:49 UTC",
+ "version": "1.2",
+ "paper_version_printed_in_the_pdf": "1.2",
+ "publication_date": "2026-12-28",
+ "written": "2026-12-28 11:53 UTC",
  "checks": {
   "not submitted": true,
   "state is unsubmitted": true,
@@ -48,5 +48,5 @@
   "creators": true,
   "notes say what the PDF was built from": true
  },
- "note": "Published on 2026-12-27 at 16:50 UTC as version 1.1, a new version of deposit 25681688 (concept DOI 10.5281/zenodo.25681687); the public record was read back (HTTP 200, DOI 10.5281/zenodo.25692334, version 1.1)."
+ "note": "A draft. The reserved DOI does not resolve until the deposit is published. The PDF says 'version 1.2' on its first page: set the final version, commit, push, rebuild and run this script again with --deposition before any publication."
 }

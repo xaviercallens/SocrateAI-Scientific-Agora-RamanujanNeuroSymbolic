@@ -3,7 +3,7 @@
  "round": 11,
  "date": "2026-12-28",
  "status": "false",
- "status_note": "False as stated, part (b): the four page-54 sums times f(-x) ARE ternary to x^200 (only p022-03 and p022-06/q are not). The reason was available before the run: a Rogers-Slater sum of modulus 20 is a theta series over f(-x) (the snippet of the queries gives sum q^(n^2)/(q;q)_(2n) = (1/(q;q)_inf) sum_k (q^(15k^2+k) - q^(15k^2+11k+2))); the statement did not take it into account. Parts (a) and (c) hold: the ten numerators of page 50 are ternary to m = 400 and equal f(-x) times the components; on the ledger (224 sequences with first coefficient +-1, 40 coefficients) the stage accepts 27, among them the five page-50 near misses, the four page-54 sums and three other near misses (p014-06b, p033-04, p060-08). So the stage is not a separator of 'products' from 'theta sums'; it detects 'theta series over f(-x)', which covers both.",
+ "status_note": "False as stated, part (b): the four page-54 sums times f(-x) ARE ternary to x^200 (only p022-03 and p022-06/q are not). The reason was available before the run: a Rogers-Slater sum of modulus 20 is a theta series over f(-x) (the snippet of the queries gives sum q^(n^2)/(q;q)_(2n) = (1/(q;q)_inf) sum_k (q^(15k^2+k) - q^(15k^2+11k+2))); the statement did not take it into account. Part (a) holds, and part (c) holds as the script reads it: the ten numerators of page 50 are ternary to m = 400 and equal f(-x) times the components; on the ledger, as the script reads it (224 sequences whose first NON-ZERO coefficient is +-1; leading zeros dropped, so 40 minus the shift coefficients) the stage accepts 27, among them the five page-50 near misses, the four page-54 sums and three other near misses (p014-06b, p033-04, p060-08). So the stage is not a separator of 'products' from 'theta sums'; it detects 'theta series over f(-x)', which covers both. Part (c) as written ('first coefficient 1') is also false: 171 sequences qualify, 17 are accepted, and only one of the five page-50 near misses (p050-07) is among them (found by the reader of another family, confirmed here). Part (a) as written says 'numerators' where it means the components with their sign and power of x removed (a numerator over f(-x)); the script multiplies the components, as intended.",
  "score": 3,
  "score_breakdown": {
   "E": 2,
@@ -20,10 +20,10 @@
  "statement": "(a) For each of the ten components of H147 (with their signs and powers of x removed, i.e. the numerators {f(..) +- x^e f(..)}), f(-x) times the component has all coefficients in {-1, 0, 1} for m <= 400;\n(b) for each of the six series of H146, f(-x) times the series has a coefficient of absolute value at least 2 among x^0 .. x^200;\n(c) applied to the 40 coefficients of every ledger sequence that has first coefficient 1 and is not skipped by RAMA, the stage \"f(-x) times the sequence is ternary on its 40 coefficients\" accepts the five page-50 near misses and at most 40 sequences in all.",
  "frozen_statement_sha256": "a402651672291706e862117d97b0a6f84dbe1b42f21de0e77d169d5a24669691",
  "frozen_file_sha256": "a9903f68a269a20631ae1b5525a558037a1656ed547ca0b2efba1eca6894ff51",
- "what_is_and_is_not_shown": "Shown: the counts above. Not shown: that the 27 accepted sequences are theta series over f(-x) beyond 40 coefficients (18 of them are not checked further).",
+ "what_is_and_is_not_shown": "Shown: the counts above. Not shown: that the 27 accepted sequences are theta series over f(-x) beyond 40 coefficients (13 of them are not checked further: p006-03v, p006-05, p008-02, p014-06b, p020-13, p023-08, p031-06, p031-07, p033-04, p034-04, p034-05, p034-07, p060-08; the ten page-50 and four page-54 entries are checked in H147, H144).",
  "evidence": "see run_detail",
  "controls": "3 of 3 perturbed statements are false, as required.",
- "counterexample": "(b) f(-x) times each of the four sums of page 54 is ternary to x^200",
+ "counterexample": "(b) f(-x) times each of the four sums of page 54 is ternary to x^200; (c) as written: only p050-07 of the five page-50 near misses has first coefficient 1",
  "bug_fixes_after_first_run": "None.",
  "protocol_deviations": "None. The first launch used python3 -I, which does not put the script's folder on the path: every script stopped on its first import, before computing anything; rerun without -I.",
  "run": {
@@ -106,7 +106,7 @@
   }
  },
  "statements_tried": 1,
- "novelty_search": "Internal to the tool; the theta form of Rogers-Slater sums is classical. Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Andrews 1981 Ramanujan's lost notebook III Rogers-Ramanujan continued fraction 5-dissection signs coefficients zero' -> Chern and Tang, '5-Dissections and sign patterns of Ramanujan's parameter and its companion', arXiv:2003.12706 (snippets: Ramanujan partly found the 5-dissections, Hirschhorn completed them in 1998; the dissections imply periodic sign patterns with few exceptions; Andrews 1978 proved Szekeres' observation); 'Hirschhorn On the expansion of Ramanujan's continued fraction 1998' -> title and venue not confirmed; 'Slater list ... mod 20' -> Slater (1952) list of 130 identities and its annotated version (Sills et al., arXiv:math/0607202), not opened; a snippet gives sum q^(n^2)/(q;q)_(2n) = (1/(q;q)_inf) sum_k (q^(15k^2+k) - q^(15k^2+11k+2)); 'lost notebook identity sum q^(n(n+1)/2)(-q;q)_n ...' -> the exact identity was not located; Andrews-Berndt volumes not opened.",
+ "novelty_search": "Internal to the tool; the theta form of Rogers-Slater sums is classical. Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Andrews 1981 Ramanujan's lost notebook III Rogers-Ramanujan continued fraction 5-dissection signs coefficients zero' -> Chern and Tang, '5-Dissections and sign patterns of Ramanujan's parameter and its companion', arXiv:2003.12706 (snippets: Ramanujan partly found the 5-dissections, Hirschhorn completed them in 1998; the dissections imply periodic sign patterns with few exceptions; Andrews proved Szekeres' observation (a snippet said 1978; the paper is Andrews 1981, Adv. Math. 41, as results/H03.json already said)); 'Hirschhorn On the expansion of Ramanujan's continued fraction 1998' -> title and venue not confirmed; 'Slater list ... mod 20' -> Slater (1952) list of 130 identities, not opened (arXiv:math/0607202, first given here as an annotated version of the list, is Bowman, McLaughlin and Sills, 'Some more identities of the Rogers-Ramanujan type', according to the reader of another family; the annotated list is McLaughlin, Sills and Zimmer, Electron. J. Combin. DS15); a snippet gives sum q^(n^2)/(q;q)_(2n) = (1/(q;q)_inf) sum_k (q^(15k^2+k) - q^(15k^2+11k+2)); 'lost notebook identity sum q^(n(n+1)/2)(-q;q)_n ...' -> the exact identity was not located; Andrews-Berndt volumes not opened.",
  "lean_plan": "None.",
  "scripts": [
   "experiments/h148.py",
@@ -115,5 +115,15 @@
   "experiments/r11_page50.py",
   "scripts/rama_search.py (unchanged)"
  ],
- "source_of_the_round": "RAMA (scripts/rama_search.py), its near misses"
+ "source_of_the_round": "RAMA (scripts/rama_search.py), its near misses",
+ "corrected_after_reading": {
+  "date": "2026-12-28",
+  "reading": "verification/round11/REPORT.md (Gemini Carbon, agy, commit cba9bd2)",
+  "changes": [
+   "status_note: what 224 counts; (c) as written is false; components, not numerators (findings 1, 8)",
+   "what_is_and_is_not_shown: 13, not 18 (finding 2)",
+   "novelty_search: citations corrected and the reader's locations added (finding 3)"
+  ],
+  "note": "these corrections were not read again"
+ }
 }

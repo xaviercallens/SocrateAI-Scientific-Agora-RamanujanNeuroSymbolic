@@ -31,42 +31,52 @@ ranges and are Ramanujan's own entries or known results (`known`), two were fals
 
 ## Proposals
 
-**P1. A series compiler for the ledger.** The ledger stores 40 coefficients per sequence; a product of period P
-needs about 2P + 6 of them before RAMA can see it. Most ledger entries come with a written left side (a sum of
-q-Pochhammer quotients). A small compiler from that written form (the `latex` field, read once by a human or a
-model and stored as a structured term list) to exact coefficients would give RAMA as many coefficients as it needs.
-*Test:* rerun RAMA with max_period 24 on compiled series of 400 terms; every new candidate is checked against the
-compiled left side to 2000 terms. *Refuted if* new candidates disagree with the compiled sides, or if decoys of
-period > 24 are accepted.
+Revised after the reading by a model of another family (`../autoresearch/verification/round11/REPORT.md`,
+findings 4 to 7 and 9); the revision was not read again. Order suggested by that reading, which we follow: P1 with
+P6 first, then P2, P3, P4, P5. P2 to P5 need the coefficients that P1 provides.
 
-**P2. A theta-sum stage.** Many entries are not products but a theta function, or a sum of two, divided by
-f(-x) = (x;x)_inf (the page-50 dissections, Rogers-Ramanujan type sums). Multiplying by f(-x) and asking for a
-ternary series is a one-line test (H148). The next step is to identify the support: a sum of theta functions
-f(-x^a, -x^b) has its support on quadratic progressions, which can be recognised exactly from the first nonzero
-terms and then checked on all the others. *Refuted if* the stage accepts many sequences whose numerators are not
-theta functions (H148 (c) counts this on the ledger).
+**P1. A series compiler for the ledger.** The ledger stores 40 coefficients per sequence. With the held-out share
+of `rama_search.py` (max(6, L/3) coefficients), a product of period P needs L >= 3P + 4 coefficients before RAMA
+can see it (64 for P = 20, checked on p054-20; 67 in q for p022-03, a series in q^2 of period 10). Most ledger
+entries come with a written left side. A compiler from that written form (stored as a structured term list, read
+once from the page) to exact coefficients would give RAMA as many as it needs. Gates: every compiled left side must
+reproduce the 40 coefficients of the ledger (so that a compiler that copied a right side by mistake is caught);
+the decoy class D must be rebuilt with periods above the new limit (H146). *Test:* RAMA with max_period 24 on
+compiled series of 400 terms; every new candidate checked against the compiled left side to 2000 terms. *Refuted
+if* a candidate disagrees with its compiled side, or if any seeded decoy is accepted.
 
-**P3. A dissection stage.** RAMA reads a sequence as one series. Ramanujan often wrote its m-dissection
-(page 50: five components). A stage that splits a series into its residue classes modulo m = 2, 3, 5, 7 and runs
-the product and theta-sum stages on each component would have found page 50 from u alone. *Test:* the stage, given
-only u = (q,q^4;q^5)/(q^2,q^3;q^5), must return the ten formulas of H147; given decoys, nothing.
+**P2. A theta-sum stage.** Many entries are a theta function, or a sum of two, over f(-x) = (x;x)_inf: the page-50
+components (H147), and also the Rogers-Slater sums of page 54, whose numerators are quintuple products
+f(x^a1, x^b1) - x^e f(x^a2, x^b2) with POSITIVE arguments (found by the reader). Multiplying by f(-x) and asking
+for a ternary series is a one-line test (H148), which accepts both kinds. The next step is to identify the
+support: Ramanujan's f(s_a x^a, s_b x^b) with signs s_a, s_b in {+1, -1}, recognised from the first non-zero terms
+and checked on all the others. On 40 coefficients the supports are mostly invisible (the second theta function of
+every page-50 formula starts beyond x^40), so P2 needs P1. *Refuted if* any seeded decoy (a ternary series that is
+not a sum of at most two theta functions) is accepted.
 
-**P4. A mock theta residual stage.** For a sequence that is a mock theta function plus a product (page 22), subtract
-each fifth- and seventh-order mock theta function of a fixed list, with small shifts and integer multipliers, and
-run the product stage on the residual. *Refuted if* the residuals of random sequences pass at a rate above that
-of the decoys.
+**P3. A dissection stage.** Ramanujan often wrote the m-dissection of a series (page 50: five components of u, five
+of 1/u). A stage that splits a series and its reciprocal into residue classes modulo m = 2, 3, 5, 7 and runs the
+product and theta-sum stages on each component would have found page 50. *Test:* given u = (q,q^4;q^5)/(q^2,q^3;q^5)
+and 1/u, the stage must return the ten formulas of H147; given decoys, nothing. On 40 coefficients a component
+modulo 5 has 8 terms, below the minimum of the search: P3 also needs P1 (about 2000 terms).
 
-**P5. A sign-and-zero miner, then Lean.** H45 (three seventh-order mock theta functions) and H149 (the
-Rogers-Ramanujan continued fraction) have the same shape: in each residue class the coefficients have one sign,
-with finitely many listed zeros. H45 is proved in Lean for every index. A miner that reports, for every component
-of every candidate, the sign pattern and the list of zeros on a long range would produce statements of exactly the
-kind that can go to Lean. *For H149*, the route would be the theta-sum form of H147: each component is a sum of two
-theta series over f(-x), and its sign needs a positivity argument on the quotient, not available in Mathlib today.
-This is a plan, not a claim that it is feasible.
+**P4. A mock theta residual stage.** The page-22 entries of the ledger are already differences of two fifth-order
+mock theta functions, one in q and one in -q^2 or q^2, and RAMA finds them as products once it has enough
+coefficients (H145, H146). A residual stage is for entries that are a single mock theta function plus a product: it
+must try the dilations and twists q -> +-q^2 and shifts, and the orders that occur on the near-miss pages (third
+and sixth on page 13, tenth on page 9), not only fifth and seventh. *Refuted if* the residuals of seeded decoys pass.
 
-**P6. A second family on RAMA's output.** The batch gate (KGE) checks each candidate against its own coefficients.
-Candidates that leave the status OPEN should also be recomputed by a program written by a model of another family,
-from the page, before they enter the register.
+**P5. Signs and zeros, then Lean.** H45 (three seventh-order mock theta functions) and H03/H149 (the Rogers-Ramanujan
+continued fraction, proved by Andrews 1981 and Hirschhorn 1998) have the same shape: one sign per residue class,
+finitely many listed zeros. A miner of such patterns must first look in the register (H149 repeated H03 without
+noticing). For a Lean route on page 50 the reader points out that in the seven classes with a plus sign inside the
+braces, f(-x^a, -x^b)/f(-x) is, by the triple product, a product of factors (1 - x^m)^(-1), with positive coefficients;
+only u_(5m+3), v_(5m+2), v_(5m+4) need Hirschhorn's rearrangement. The triple product is not in Mathlib, so this is
+a plan, not a claim of feasibility. *Refuted if* a mined pattern fails beyond the range where it was found.
+
+**P6. A second family on RAMA's output.** Candidates that leave the status OPEN should be recomputed by a program
+written by a model of another family, from the page, before they enter the register. *Test:* a canary, a seeded
+transcription error in one page reading, must be caught.
 
 ## What is not proposed
 

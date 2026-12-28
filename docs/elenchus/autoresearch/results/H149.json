@@ -3,7 +3,7 @@
  "round": 11,
  "date": "2026-12-28",
  "status": "known",
- "status_note": "True on the range: for 0 <= m <= 2000 the coefficients of u and v have the stated signs in each residue class modulo 5, with zeros exactly at u_3, u_8, u_13, u_23 and v_2, v_4, v_9. Known: periodic sign patterns of the coefficients of R(q) and 1/R(q) (Andrews 1978 for Szekeres' observation; Chern and Tang 2020), from snippets only; the exact list of zeros was not seen in a source.",
+ "status_note": "True on the range: for 0 <= m <= 2000 the coefficients of u and v have the stated signs in each residue class modulo 5, with zeros exactly at u_3, u_8, u_13, u_23 and v_2, v_4, v_9. Known: this is a repetition of H03 (round 1), which tested the same zeros and signs for n < 14000 and recorded that Andrews (1981) and Hirschhorn (1998) prove them for all m. The repetition was not noticed when the statement was written; the reader of another family found it.",
  "score": 3,
  "score_breakdown": {
   "E": 2,
@@ -14,13 +14,13 @@
  "score_reasons": {
   "E": "exact to x^10004, 50 times past the ledger; three controls false",
   "N": "follows from the dissections with a positivity argument",
-  "V": "known (sign patterns); zero list not located",
+  "V": "known (H03)",
   "F": "a general statement; the positivity argument needs theta quotients (a Lean plan like H45 is a proposal, P5)"
  },
  "statement": "With u, v as in H147 and 0 <= m <= 2000:\nu_(5m) > 0, u_(5m+1) < 0, u_(5m+2) > 0, u_(5m+4) < 0 for all m, and u_(5m+3) = 0 exactly for m in {0, 1, 2, 4}, u_(5m+3) < 0 otherwise;\nv_(5m) > 0, v_(5m+1) > 0, v_(5m+3) < 0 for all m, v_(5m+2) = 0 exactly for m = 0 and < 0 otherwise, v_(5m+4) = 0 exactly for m in {0, 1} and < 0 otherwise.",
  "frozen_statement_sha256": "64f48a89f9f49e23d84442577141f0baae1d12cf4065b0692b49f2acb1e9ea8c",
  "frozen_file_sha256": "d39614009a488bfe352a25a0927e3bc67a15932d9c5f851c63beb6cf329177d2",
- "what_is_and_is_not_shown": "Shown: m <= 2000 (coefficients of 46 digits at x^10000). Not shown: for all m; the literature statement of the zeros.",
+ "what_is_and_is_not_shown": "Shown: m <= 2000 (coefficients of 46 digits at x^10000). Not shown: for all m (proved by Andrews 1981 and Hirschhorn 1998 according to H03). Adds nothing to H03, whose range is larger.",
  "evidence": "see run_detail",
  "controls": "3 of 3 perturbed statements are false, as required.",
  "counterexample": null,
@@ -81,7 +81,7 @@
   }
  },
  "statements_tried": 1,
- "novelty_search": "Andrews 1978; Richmond-Szekeres 1978; Chern-Tang arXiv:2003.12706 (snippets only). Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Andrews 1981 Ramanujan's lost notebook III Rogers-Ramanujan continued fraction 5-dissection signs coefficients zero' -> Chern and Tang, '5-Dissections and sign patterns of Ramanujan's parameter and its companion', arXiv:2003.12706 (snippets: Ramanujan partly found the 5-dissections, Hirschhorn completed them in 1998; the dissections imply periodic sign patterns with few exceptions; Andrews 1978 proved Szekeres' observation); 'Hirschhorn On the expansion of Ramanujan's continued fraction 1998' -> title and venue not confirmed; 'Slater list ... mod 20' -> Slater (1952) list of 130 identities and its annotated version (Sills et al., arXiv:math/0607202), not opened; a snippet gives sum q^(n^2)/(q;q)_(2n) = (1/(q;q)_inf) sum_k (q^(15k^2+k) - q^(15k^2+11k+2)); 'lost notebook identity sum q^(n(n+1)/2)(-q;q)_n ...' -> the exact identity was not located; Andrews-Berndt volumes not opened.",
+ "novelty_search": "Andrews 1978; Richmond-Szekeres 1978; Chern-Tang arXiv:2003.12706 (snippets only). Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Andrews 1981 Ramanujan's lost notebook III Rogers-Ramanujan continued fraction 5-dissection signs coefficients zero' -> Chern and Tang, '5-Dissections and sign patterns of Ramanujan's parameter and its companion', arXiv:2003.12706 (snippets: Ramanujan partly found the 5-dissections, Hirschhorn completed them in 1998; the dissections imply periodic sign patterns with few exceptions; Andrews proved Szekeres' observation (a snippet said 1978; the paper is Andrews 1981, Adv. Math. 41, as results/H03.json already said)); 'Hirschhorn On the expansion of Ramanujan's continued fraction 1998' -> title and venue not confirmed; 'Slater list ... mod 20' -> Slater (1952) list of 130 identities, not opened (arXiv:math/0607202, first given here as an annotated version of the list, is Bowman, McLaughlin and Sills, 'Some more identities of the Rogers-Ramanujan type', according to the reader of another family; the annotated list is McLaughlin, Sills and Zimmer, Electron. J. Combin. DS15); a snippet gives sum q^(n^2)/(q;q)_(2n) = (1/(q;q)_inf) sum_k (q^(15k^2+k) - q^(15k^2+11k+2)); 'lost notebook identity sum q^(n(n+1)/2)(-q;q)_n ...' -> the exact identity was not located; Andrews-Berndt volumes not opened. Locations given by the reader of another family, not opened here: Richmond and Szekeres (1978, Acta Sci. Math. (Szeged) 40) asymptotically; Andrews (1981) the zeros v_2, v_4, v_9, u_3, u_8; Hirschhorn (1998) the full pattern with u_13 = u_23 = 0.",
  "lean_plan": "Proposal P5 of docs/elenchus/rama/ROUND11_PROPOSALS.md (not started).",
  "scripts": [
   "experiments/h149.py",
@@ -89,5 +89,14 @@
   "experiments/round5_lib.py",
   "experiments/r11_page50.py"
  ],
- "source_of_the_round": "RAMA (scripts/rama_search.py), its near misses"
+ "source_of_the_round": "RAMA (scripts/rama_search.py), its near misses",
+ "corrected_after_reading": {
+  "date": "2026-12-28",
+  "reading": "verification/round11/REPORT.md (Gemini Carbon, agy, commit cba9bd2)",
+  "changes": [
+   "status_note and what_is_and_is_not_shown: repetition of H03 (finding 9)",
+   "novelty_search: citations corrected and the reader's locations added (finding 3)"
+  ],
+  "note": "these corrections were not read again"
+ }
 }

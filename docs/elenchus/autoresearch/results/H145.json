@@ -51,12 +51,20 @@
   "smallest period, right side of (d)/q": 20
  },
  "statements_tried": 1,
- "novelty_search": "Ramanujan's lost notebook, page 22 (the source itself); proof not located. Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Andrews 1981 Ramanujan's lost notebook III Rogers-Ramanujan continued fraction 5-dissection signs coefficients zero' -> Chern and Tang, '5-Dissections and sign patterns of Ramanujan's parameter and its companion', arXiv:2003.12706 (snippets: Ramanujan partly found the 5-dissections, Hirschhorn completed them in 1998; the dissections imply periodic sign patterns with few exceptions; Andrews 1978 proved Szekeres' observation); 'Hirschhorn On the expansion of Ramanujan's continued fraction 1998' -> title and venue not confirmed; 'Slater list ... mod 20' -> Slater (1952) list of 130 identities and its annotated version (Sills et al., arXiv:math/0607202), not opened; a snippet gives sum q^(n^2)/(q;q)_(2n) = (1/(q;q)_inf) sum_k (q^(15k^2+k) - q^(15k^2+11k+2)); 'lost notebook identity sum q^(n(n+1)/2)(-q;q)_n ...' -> the exact identity was not located; Andrews-Berndt volumes not opened.",
+ "novelty_search": "Ramanujan's lost notebook, page 22 (the source itself); proof not located. Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Andrews 1981 Ramanujan's lost notebook III Rogers-Ramanujan continued fraction 5-dissection signs coefficients zero' -> Chern and Tang, '5-Dissections and sign patterns of Ramanujan's parameter and its companion', arXiv:2003.12706 (snippets: Ramanujan partly found the 5-dissections, Hirschhorn completed them in 1998; the dissections imply periodic sign patterns with few exceptions; Andrews proved Szekeres' observation (a snippet said 1978; the paper is Andrews 1981, Adv. Math. 41, as results/H03.json already said)); 'Hirschhorn On the expansion of Ramanujan's continued fraction 1998' -> title and venue not confirmed; 'Slater list ... mod 20' -> Slater (1952) list of 130 identities, not opened (arXiv:math/0607202, first given here as an annotated version of the list, is Bowman, McLaughlin and Sills, 'Some more identities of the Rogers-Ramanujan type', according to the reader of another family; the annotated list is McLaughlin, Sills and Zimmer, Electron. J. Combin. DS15); a snippet gives sum q^(n^2)/(q;q)_(2n) = (1/(q;q)_inf) sum_k (q^(15k^2+k) - q^(15k^2+11k+2)); 'lost notebook identity sum q^(n(n+1)/2)(-q;q)_n ...' -> the exact identity was not located; Andrews-Berndt volumes not opened. Locations given by the reader of another family, not opened here: these are relations between fifth-order mock theta functions in q and in -q^2 or q^2, proved by Watson (1937, Proc. London Math. Soc. (2) 42) and treated in Andrews and Berndt, Ramanujan's Lost Notebook, Part V, chapter 4.",
  "lean_plan": "None.",
  "scripts": [
   "experiments/h145.py",
   "experiments/round11_lib.py",
   "experiments/round5_lib.py"
  ],
- "source_of_the_round": "RAMA (scripts/rama_search.py), its near misses"
+ "source_of_the_round": "RAMA (scripts/rama_search.py), its near misses",
+ "corrected_after_reading": {
+  "date": "2026-12-28",
+  "reading": "verification/round11/REPORT.md (Gemini Carbon, agy, commit cba9bd2)",
+  "changes": [
+   "novelty_search: citations corrected and the reader's locations added (finding 3)"
+  ],
+  "note": "these corrections were not read again"
+ }
 }

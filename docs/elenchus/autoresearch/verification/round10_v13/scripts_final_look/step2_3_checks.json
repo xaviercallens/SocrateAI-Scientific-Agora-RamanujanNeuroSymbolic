@@ -1,0 +1,75 @@
+{
+  "e8_zeros": {
+    "s_eq_4_nonzero_both": true,
+    "F118_at_4": -12.003348769960883,
+    "F119_at_4": 10.502930184115883,
+    "s_eq_1_H118_nonzero_H119_simple_zero": false,
+    "F118_at_1": -3.4102256238112343,
+    "F119_deriv_at_1": 2.3637882761566646,
+    "all_negative_integers_are_zeros": true,
+    "s_0_2_3_nonzero": true,
+    "line4_k_ne_0_zeros_both": true,
+    "line1_k_ne_0_zeros_H119_only": true,
+    "nontrivial_strips_zeros_both": true
+  },
+  "majorants_monotonicity": {
+    "circle_square_nonincreasing_0_lt_x_le_half": true,
+    "p2_factors_strictly_increasing_in_x": true,
+    "p3mod4_all_taylor_coeffs_strictly_positive_exact_formula": true,
+    "float_display_plus_1e9_strictly_dominates_true_RI_hi": true,
+    "max_float_rounding_gap": 3.9823174325831507e-16
+  },
+  "two_layer_eleven": {
+    "total_cases": 11,
+    "partition_mismatches": []
+  },
+  "metadata_and_register": {
+    "total_hypotheses": 143,
+    "raw_json_count": 143,
+    "rounds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "status_counts_all_143": {
+      "known": 65,
+      "false": 22,
+      "keep": 42,
+      "discard": 14
+    },
+    "kept_levels_all_42": {
+      "F": 21,
+      "L": 7,
+      "C": 14
+    },
+    "status_counts_H01_H88": {
+      "known": 45,
+      "false": 18,
+      "keep": 19,
+      "discard": 6
+    },
+    "open_table_O_remaining": 5,
+    "pp_version_matches": true,
+    "pp_doi": "10.5281/zenodo.25729857",
+    "straight_quotes_in_verification_json": [],
+    "simulated_VERIFICATION_SENTENCE": "A model of another family (Gemini Carbon (High)) read this text and the files it quotes and returned the verdict REJECT with 16 findings; the PDF lists them with what was done with each. The same model then read the corrections (commit 79f2595): verdict PASS WITH NOTES, 24 findings fixed, 7 partly fixed, none not fixed, 1 refused (the English notes of the bibliography in the French book), and 8 new findings (3 errors: pole-zero cancellations at s = 4 and s = 1 in the zeros of the E8 sums; a sentence of Section 9 on readings that contradicted this section, with a wrong count of the findings of version 1.2; m >= 1 and the conclusion in chapter 9 of the book). These and the partial fixes were corrected after it; that last set of corrections has not been read again.",
+    "simulated_VERIFICATION_NOTE": "Cross-family reading: Gemini Carbon (High), verdict REJECT, 16 findings.",
+    "zenodo_pp_says_65_found_in_the_literature": true,
+    "zenodo_pp_claims_reading_covered_this_text": true,
+    "r10_known_non_literature_examples": {
+      "H110": "Elementary; counted as known. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherw",
+      "H114": "Counted as known. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said otherwise): 'Madel",
+      "H116": "Cross-check of the lab's F32; the tri3 bracket is sharper than the lab's value. Queries of the round (2026-12-27, mathem",
+      "H117": "Cross-check and sharpening of the lab's F32 and F41. Queries of the round (2026-12-27, mathematics only, titles and snip",
+      "H127": "Calibration of the method on a classical function. Queries of the round (2026-12-27, mathematics only, titles and snippe",
+      "H130": "Cross-check of the lab's value. Queries of the round (2026-12-27, mathematics only, titles and snippets unless said othe"
+    }
+  }
+}

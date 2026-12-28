@@ -36,3 +36,13 @@ book). All were confirmed and corrected afterwards, with the partial fixes; that
 been read again. The sentences on H119 in `results/H119.json` and `hypotheses/H119.md` (zeros on two lines) are
 left as they were written at the run; the journal gives the correct statement. On the owner's word, H132 is now at
 level C in the register (commit `fe1668a`).
+
+**Final look** (`brief_final_look.md`, `REPORT_final_look.md`, commit `7364a88`: the corrections of `44da1f2` and the
+final versions with their Zenodo metadata): verdict **FAIL**. The corrections were found right (12 fixed, 2 partly
+fixed, 1 refused of the 15 items). Two blocking errors, both in the journal's Zenodo metadata: the sentence that
+`paper_principles/zenodo_draft.py` writes on the readings said the reading covered the whole text and mixed the
+counts; the description said "65 found in the literature" for all known statements. Four smaller points: the
+relation of the round-8 record to the journal (`references`, not `isReferencedBy`), "one sentence" for two in the
+round-8 changelog, the H132 action in `verification.json`, a stale README and docstring, and a pronoun in chapter 9
+of the book. All confirmed and corrected before publication (the scripts the reader wrote are in
+`scripts_final_look/`); these last corrections have not been read again.

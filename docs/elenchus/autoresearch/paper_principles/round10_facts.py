@@ -2,7 +2,7 @@
 
 Called by build_paper.py, like round9_facts.py. Every number printed through a macro \\Ten... comes from
 ../results/H*.json, and the function stops the build when a result file no longer says what round10.tex says in
-words (a status, a run that is not ok, a control that did not fail and is not one of the design errors named in
+words (a status, a run that is not ok, a control that did not fail and is not one of the six named in
 the text, an inequality that is no longer certified, a count)."""
 from __future__ import annotations
 

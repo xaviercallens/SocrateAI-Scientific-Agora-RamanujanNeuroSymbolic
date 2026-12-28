@@ -11,12 +11,14 @@ literature, and the workflow with eight ledgers. The Lean work of version 1.2 wa
 `verification_v11.json`, `verification_v10.json` and `verification_v01.json` are the readings of the earlier
 versions.
 
-**Version 1.3, in preparation (not deposited):** adds the section on round 10 (`round10.tex`, H110 to H143) and
-the rank form of H45 found for the dossier `../hypothesis_h45/DOSSIER.md`. The first page says "1.3 draft" and
-gives the concept DOI until a version DOI is reserved. Its new parts were read by the same model family on
-2026-12-28 at commit 607f3bc (`../verification/round10_v13/`): verdict **REJECT**, 16 findings, six of them errors,
-all confirmed and corrected afterwards; `verification.json` records them and what was done, and the PDF prints them
-(the last table). The corrections have not been read again.
+**Version 1.3** (DOI 10.5281/zenodo.25729857, reserved by the new-version draft; printed on the first page) adds
+the section on round 10 (`round10.tex`, H110 to H143) and the rank form of H45 found for the dossier
+`../hypothesis_h45/DOSSIER.md`. Its new parts were read by the same model family on 2026-12-28 at commit 607f3bc
+(`../verification/round10_v13/`): verdict **REJECT**, 16 findings, six of them errors, all confirmed and corrected
+afterwards; `verification.json` records them and what was done, and the PDF prints them (the last table). A second
+look at the corrections (79f2595, PASS WITH NOTES) and a final look at the next corrections and the Zenodo metadata
+(7364a88, FAIL for two metadata errors) followed; the corrections made after the final look have not been read
+again.
 
 | file | content |
 |---|---|

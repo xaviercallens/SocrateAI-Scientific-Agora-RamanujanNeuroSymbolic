@@ -1,0 +1,10 @@
+overlay: 0 new link(s) to TauCeti's build
+plan: 1 module(s), 1 job(s)
+=== DualScale.Elenchus.Autoresearch.JacobiCube [compat/DualScale/Elenchus/Autoresearch/JacobiCube.lean]: rc=0 14s
+/mnt/data/xdev-cache/worktrees/ram-open-items/dualscale/lean-niemeier/compat/DualScale/Elenchus/Autoresearch/JacobiCube.lean:214:54: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+built 1/1

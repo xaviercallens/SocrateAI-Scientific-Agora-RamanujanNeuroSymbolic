@@ -1,0 +1,14 @@
+overlay: 0 new link(s) to TauCeti's build
+plan: 1 module(s), 1 job(s)
+=== Niemeier.Bridge [Niemeier/Bridge.lean]: rc=0 14s
+'DualScale.Niemeier.representationNumber_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.representationNumber_sub_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.int_representationNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.int_sub_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.int_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.int_mod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.isNiemeierTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.leech_isNiemeierTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.leech_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.leech_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+built 1/1

@@ -1,0 +1,15 @@
+⚠ [8763/8766] Replayed DualScale.Elenchus.Autoresearch.H45
+warning: DualScale/Elenchus/Autoresearch/H45.lean:91:10: This simp argument is unused:
+  coeff_X_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hk.ne'] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: DualScale/Elenchus/Autoresearch/H45.lean:200:0: 'DualScale.Elenchus.Autoresearch.H45.ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DualScale/Elenchus/Autoresearch/H45.lean:201:0: 'DualScale.Elenchus.Autoresearch.H45.a2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8764/8766] Replayed DualScale.Elenchus.Autoresearch.H45Complete
+info: DualScale/Elenchus/Autoresearch/H45Complete.lean:459:0: 'DualScale.Elenchus.Autoresearch.H45.h45_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DualScale/Elenchus/Autoresearch/H45Complete.lean:460:0: 'DualScale.Elenchus.Autoresearch.H45.a1_sub_a0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DualScale/Elenchus/Autoresearch/H45Complete.lean:461:0: 'DualScale.Elenchus.Autoresearch.H45.a2_sub_a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DualScale/Elenchus/Autoresearch/H45Complete.lean:462:0: 'DualScale.Elenchus.Autoresearch.H45.a2_two' depends on axioms: [propext, Classical.choice, Quot.sound]

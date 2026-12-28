@@ -1,0 +1,106 @@
+% De τ aux designs : un parcours autour de Ramanujan, vérifié en Lean 4.
+% Construit par build_book.py (XeLaTeX). Tout ce qui est sous generated/ est écrit par ce script à partir des
+% fichiers du dépôt : énoncés Lean, nombres des contrôles, tables. Aucun énoncé Lean et aucun décompte n'est
+% tapé dans les chapitres.
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage[a4paper,left=30mm,right=30mm,top=28mm,bottom=30mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+\setmathfont{TeX Gyre DejaVu Math}
+\newfontfamily\fallbackfont{STIX Two Math}[Scale=0.85]
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\usepackage{newunicodechar}
+\usepackage{fvextra}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers]{natbib}
+
+% --- couleurs et mise en page ---------------------------------------------------------------------------
+\definecolor{encre}{HTML}{1F2A44}
+\definecolor{ocre}{HTML}{9A5B13}
+\definecolor{gris}{HTML}{5F6672}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+\setlist{itemsep=0.15em,topsep=0.25em}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{gris}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\sffamily\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{gris}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+
+% --- énoncés ---------------------------------------------------------------------------------------------
+% theoreme, proposition, lemme : démontrés en Lean ; le script exige après chacun l'énoncé Lean et une preuve.
+% classique : énoncé de la littérature, non formalisé ici (pas de preuve exigée, une référence à la place).
+\newtheoremstyle{parcours}{0.9em}{0.6em}{\itshape}{}{\sffamily\bfseries\color{encre}}{.}{0.5em}{}
+\newtheoremstyle{parcoursdroit}{0.9em}{0.6em}{}{}{\sffamily\bfseries\color{encre}}{.}{0.5em}{}
+\theoremstyle{parcours}
+\newtheorem{theoreme}{Théorème}[chapter]
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{classique}[theoreme]{Énoncé classique (non formalisé ici)}
+\theoremstyle{parcoursdroit}
+\newtheorem{definition}[theoreme]{Définition}
+\newtheorem{remarque}[theoreme]{Remarque}
+\newtheorem{exemple}[theoreme]{Exemple}
+
+% --- Lean -------------------------------------------------------------------------------------------------
+% \lean{nom} : une déclaration des fichiers Lean cités (vérifiée par le script). \code{...} : tout autre texte
+% de programme. La ponctuation française automatique est coupée dans les deux, et dans les énoncés.
+\DeclareRobustCommand{\lean}[1]{{\XeTeXinterchartokenstate=0\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\DeclareRobustCommand{\code}[1]{{\XeTeXinterchartokenstate=0\ttfamily\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\input{generated/statements.tex}
+\newcommand{\enlean}[1]{%
+  {\XeTeXinterchartokenstate=0
+  \VerbatimInput[fontsize=\small,frame=leftline,framesep=3mm,xleftmargin=4mm,breaklines=true,breakindent=6mm,rulecolor=\color{ocre}]{generated/#1.lean}%
+  \nopagebreak\vspace{-0.3em}
+  {\footnotesize\sffamily\color{gris}\raggedright\hangindent=4mm\hspace*{4mm}Lean : \csname parcours@loc@#1\endcsname\par}}\smallskip}
+
+% caractères que DejaVu Sans Mono n'a pas : pris dans STIX Two Math
+\newcommand{\repli}[1]{{\fallbackfont #1}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ps}[2]{\langle #1, #2\rangle}
+\newcommand{\encadre}[1]{\begin{center}\fcolorbox{ocre}{white}{\parbox{0.93\textwidth}{\small #1}}\end{center}}
+
+\input{generated/facts.tex}
+\input{generated/tables.tex}
+
+\begin{document}
+\frontmatter
+\input{chapitres/c00_titre.tex}
+\tableofcontents
+\mainmatter
+\input{chapitres/c01_parcours.tex}
+\input{chapitres/c02_tau.tex}
+\input{chapitres/c03_reseaux.tex}
+\input{chapitres/c04_racines.tex}
+\input{chapitres/c05_somme.tex}
+\input{chapitres/c06_designs.tex}
+\input{chapitres/c07_fil.tex}
+\input{chapitres/c08_e8.tex}
+\input{chapitres/c09_mock.tex}
+\input{chapitres/c10_verification.tex}
+\input{chapitres/c11_ouvert.tex}
+\appendix
+\input{chapitres/c12_annexes.tex}
+\backmatter
+\bibliographystyle{plainnat}
+\bibliography{generated/depot,parcours}
+\end{document}

@@ -73,7 +73,7 @@ involution with an ideal of anomalies; an inert prime that makes a descent work 
 reduced to one hypothesis and a finite check) and three rules of method. This research journal writes each
 principle as precise statements and records, for each, what is proved in Lean~4 (kernel-checked, standard axioms
 only), what is certified by exact or interval computation, what is read in the literature, what is wrong as
-written, and what is open. Version~0.1 ended on ten open statements, O6 in two parts O6 and O6b; five of them (O2, O3, O5, O6 in the form of the fourth moment, O10) and the part of O6b on the roots of $A_2^k$ are now proved in Lean, O1 is narrowed to a relation without integral, and six remain open, O6b reduced to the statement on $E_8$; the section on round~9 adds eight more (N1 to N8). Made precise, each principle is a classical fact,
+written, and what is open. Version~0.1 ended on ten open statements, O6 in two parts O6 and O6b; six of them (O2, O3, O5, O6 in the form of the fourth moment, O10, and O6b: the roots of $A_2^k$ in version~1.1, those of $E_8$, a spherical 7-design and not an 8-design, in this version~1.2) are now proved in Lean, O1 is narrowed to a relation without integral, and five remain open; the section on round~9 adds eight more (N1 to N8). Version~1.2 also adds, in Lean, that the roots of each of the 23 rootful Niemeier lattices form a spherical 3-design and not a 4-design, and records that two kept inequalities, H84 and H85, are in the literature. Made precise, each principle is a classical fact,
 an elementary lemma or a reading, and none is a new theory. What the programme adds is narrower: its instances are
 machine-checked, its failures are kept with what replaced them, its open parts are written as statements. Among the
 instances: for formal power series over any commutative ring, the law $D(u)\,D(-u/D(u)) = 1$ is equivalent to an
@@ -195,10 +195,26 @@ Lean modules written afterwards settle five of them, O2, O3, O5, O6 and O10, in 
 Section~\ref{sec:open}; their index is \nolinkurl{PrinciplesOpenItems.lean}. A reading of the law of Gordon and
 McIntosh narrows O1 (Section~\ref{sec:p1}).
 
-\paragraph{27 December 2026, evening: this version (1.1).} Two more modules, \nolinkurl{SphericalDesign.lean} and
+\paragraph{27 December 2026, evening: version 1.1.} Two more modules, \nolinkurl{SphericalDesign.lean} and
 \nolinkurl{A2SphericalDesign.lean}, define a spherical design in Lean and settle the part of O6b on the roots of
 $A_2^k$ (Section~\ref{sec:p4}); the statement on $E_8$ stays open. The rest of the text is that of version~1.0,
 with the counts brought up to date.
+
+\paragraph{28 December 2026: this version (1.2).} Two modules, \nolinkurl{SphericalDesignSeven.lean} and
+\nolinkurl{E8SphericalDesign.lean}, prove the criterion for strength~7 of a set equal to its opposite and settle the
+revised O6b: the 240 roots of $E_8$ form a spherical 7-design and not an 8-design (Section~\ref{sec:p4}). That
+statement was formalised before in other Lean projects, with other definitions; this is an independent
+formalisation and no novelty is claimed. Two files of the other package, \nolinkurl{RootDesign.lean} and
+\nolinkurl{RootDesignSpherical.lean}, show that the roots of each rootful Niemeier lattice form a spherical 3-design
+and not a 4-design. A third module, \nolinkurl{H45Complete.lean}, settles the kept statement H45 for every $m$: with
+$a_0(m)$, $a_1(m)$, $a_2(m)$ the coefficients of $q^m$ in three seventh-order mock theta functions, $a_0 \le a_1 \le
+a_2$, with equality and zeros exactly at the values printed below. The three modules of this package entered the
+workflow \lean{lean-autoresearch} with two more ledgers. The same day the kept statements were looked up in the
+literature again: H84 is Theorem~1.1 of \cite{FaulhuberShafkulovskaZlotnikov2023}, H85 follows from a preprint
+\cite{FaulhuberPetersen2026}, and H68 is Corollary~2.1.2 of \cite{Chan2005Cranks}; their status is now
+\emph{known}. The part modulo~5 of H12 is \cite{Waldherr2010}, the case $m = 0$ of H42 follows from
+\cite{ChenJiZang2017}; the rest of H12, H14 and H42 stays open.
+\leaninput{h45}
 
 \section{Principle 1: descent to a minimal level}\label{sec:p1}
 
@@ -607,8 +623,26 @@ quotes it (with the constants of its Lemma~3.1); they are proved in the file. Of
 \cite{Nossek2013} was opened. With it (\nolinkurl{A2SphericalDesign.lean}, \st{A}): for $k \ge 2$ the $6k$ roots of $A_2^k$, divided by
 their norm, form a spherical 3-design and not a 4-design on the sphere of the space of dimension $2k$ that they
 span; for every $k$ and $t$ they form a $t$-design exactly when $k = 1$ and $t \le 5$ (the regular hexagon) or
-$k \ge 2$ and $t \le 3$. The statement on $E_8$ is not in Lean.
+$k \ge 2$ and $t \le 3$.
 \leaninput{o6b}
+
+Since version~1.2 the statement on $E_8$ is in Lean too (\st{A}). For a non-empty set $X = -X$ of unit vectors of
+$\R^d$, the criterion of \cite{Venkov2001} at strength~7 is proved with the constants of the sphere computed without
+an integral: $X$ is a 7-design exactly when its moments of degree 2, 4 and 6 are $|X|/d$, $3|X|/(d(d+2))$ and
+$15|X|/(d(d+2)(d+4))$ times the matching power of $|a|$ (\nolinkurl{SphericalDesignSeven.lean}). The 240 vectors
+$\pm e_i \pm e_j$ and $\frac12(\pm1, \dots, \pm1)$ with an even number of minus signs, divided by $\sqrt2$, satisfy
+it; two vectors with the same norm and different eighth moments show that they are not an 8-design
+(\nolinkurl{E8SphericalDesign.lean}, which also proves that they generate the lattice $E_8$).
+\leaninput{seven}
+\leaninput{e8}
+
+The same holds one level up, for the shell of norm~2 of the 23 rootful Niemeier lattices, without modular forms
+(\st{A}, \nolinkurl{RootDesign.lean} and \nolinkurl{RootDesignSpherical.lean} of the other package): for a
+reflection-closed set of roots with a connected basis the sum $\sum_\alpha (x\cdot\alpha)(y\cdot\alpha)$ is
+$2|S|/n$ times the form; for a sum of root lattices of types $A$, $D$, $E$ it is a multiple of the form exactly when
+all components have one Coxeter number $h$, which the 23 lattices satisfy; so their unit roots are a 3-design, and
+the fourth moment shows they are not a 4-design (\lean{niemeier\_isSphericalDesign\_iff}). The step of Venkov's
+proof that every shell is a 2-design because $S_{14}(\mathrm{SL}_2(\Z)) = 0$ is not formalised.
 
 \section{Principle 5: an analytic part reduced to one hypothesis and a finite check}\label{sec:p5}
 
@@ -640,7 +674,10 @@ inequalities between theta series of the hexagonal lattice on all of $(0,1)$, ce
 series, near $1$ through the Poisson formula for that lattice (\st{L}, taken as known by the certificate and not
 stated in Lean), and a second time on the middle range by interval cells (\st{B}). The two
 inequalities themselves are written as \lean{Prop} definitions in \nolinkurl{IntuitionOpen.lean}, which nothing
-assumes.
+assumes. Since version~1.2 both are known (\st{L}): H84 is Theorem~1.1 of
+\cite{FaulhuberShafkulovskaZlotnikov2023}, and H85 follows from the universal optimality of the hexagonal lattice
+among periodic configurations \cite{FaulhuberPetersen2026}, a preprint whose proof was not read here. The
+certificate is an independent check of the first and of a consequence of the second, not a new result.
 
 \input{generated/round9.tex}
 
@@ -715,7 +752,9 @@ the \NModulesCI{} modules one by one; (3)~searches the build log for \lean{sorry
 \NLedgerCI{} theorems and lemmas and compares the output, line by line, with the ledgers
 \nolinkurl{ROUND5_AXIOMS.txt} (\NLedgerFive{} names), \nolinkurl{ROUND8_AXIOMS.txt} (\NLedgerEight{} names),
 \nolinkurl{OPEN_ITEMS_AXIOMS.txt} (\NLedgerOpen{} names), \nolinkurl{JOURNAL_V1_AXIOMS.txt} (\NLedgerJournal{}
-names) and \nolinkurl{SPHERICAL_DESIGN_AXIOMS.txt} (\NLedgerSphere{} names),
+names), \nolinkurl{SPHERICAL_DESIGN_AXIOMS.txt} (\NLedgerSphere{} names),
+\nolinkurl{ROUND9_KERNELS_AXIOMS.txt} (\NLedgerKernels{} names), \nolinkurl{E8_SPHERICAL_DESIGN_AXIOMS.txt}
+(\NLedgerEEight{} names) and \nolinkurl{H45_COMPLETE_AXIOMS.txt} (\NLedgerHFF{} names),
 through a script that accepts no axiom other than \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound};
 (5)~replays the modules in the kernel with \lean{leanchecker}, without \lean{--fresh}, so Mathlib itself is not
 replayed. Section~\ref{sec:verif} records a run on a hosted runner.
@@ -762,7 +801,8 @@ Table~\ref{tab:certified} and for the exact programs; \st{X} for the exploration
 \section{Open statements}\label{sec:open}
 
 Version~0.1 of this text ended on ten open statements, O1 to O10. Table~\ref{tab:settled} lists the five that are
-now proved in Lean, and the part of O6b that is, in the form proved, with their index in \nolinkurl{PrinciplesOpenItems.lean};
+now proved in Lean, and O6b, in the form proved, with their index in \nolinkurl{PrinciplesOpenItems.lean} (the
+revised O6b, on $E_8$, is not restated in the index);
 Table~\ref{tab:open} lists what is open now. The new modules were built by the producer on one machine;
 Section~\ref{sec:verif} says what else checked them. No human has read them.
 
@@ -788,6 +828,10 @@ norm, form a spherical 3-design and not a 4-design; they form a 4-design exactly
 a $t$-design exactly when $k = 1$ and $t \le 5$, or $k \ge 2$ and $t \le 3$. & \nolinkurl{SphericalDesign.lean},
 \nolinkurl{A2SphericalDesign.lean}; \lean{principle4\_O6b}, \lean{principle4\_O6b\_four\_iff},
 \lean{principle4\_O6b\_classification} \\ \addlinespace[1mm]
+O6b & (Revised, version~1.2.) The 240 roots of $E_8$, divided by their norm, form a spherical 7-design and not an
+8-design; they form a $t$-design exactly when $t \le 7$. & \nolinkurl{SphericalDesignSeven.lean},
+\nolinkurl{E8SphericalDesign.lean}; \lean{unitRoots\_seven\_not\_eight},
+\lean{isSphericalDesign\_unitRoots\_iff} \\ \addlinespace[1mm]
 O10 & The law of Proposition~\ref{prop:catalan} and the closed formula of its coefficients (numerals in Lean up
 to $d_{12}$), and the killing of the text's mutant of $d_6$. &
 \nolinkurl{CatalanInvolution.lean}; \lean{principle3\_O10}, \lean{principle3\_O10\_d6\_mutant} \\
@@ -806,9 +850,6 @@ with that of the law of Gordon and McIntosh, through \cite{McIntosh2012HK}. & a 
 \cite{GordonMcIntosh2003} and \cite{Watson1937} \\ \addlinespace[1mm]
 O4 & An explicit $M_7$ in Theorem~\ref{thm:reduction}: every $M > M_7$ with $M \not\equiv 0, 8 \pmod{16}$ is a sum
 of $7$ squares of Loeschian numbers. & analytic number theory \\ \addlinespace[1mm]
-O6b & (Revised.) The 240 roots of $E_8$, divided by their norm, form a spherical 7-design, in Lean, with the
-definition of \nolinkurl{SphericalDesign.lean}. & Lean; needs the roots of $E_8$ and a criterion for strength 7 \\
-\addlinespace[1mm]
 O7 & Uniqueness of the real zero in $(9, 12)$ for $h \ge 4$ (H81) and its absence for $h \le 3$ (H78), in Lean. &
 Lean, needs $\zeta$ and $L(\Delta, s)$ on the real line, with bounds \\ \addlinespace[1mm]
 O8 & The mass formula for the Niemeier lattices and the bound \lean{AtMost} 24, in Lean. & out of reach today \\
@@ -827,9 +868,16 @@ of O2, O5, O6 and O10 and the two of O6b were built there with \lean{lake}, by t
 compared with their ledger and replayed by \lean{leanchecker} (without \lean{--fresh});
 \nolinkurl{GenocchiCoefficient.lean} and \nolinkurl{PrinciplesOpenItems.lean} were compiled there file by file
 against the built package and compared with their ledger, without \lean{leanchecker}. For version~1.1 the producer of
-this text compiled the two modules of O6b again, file by file, and compared their axioms with their ledger. \CISentence
+this text compiled the two modules of O6b again, file by file, and compared their axioms with their ledger. The
+three modules of version~1.2 were built there by the session that wrote them, compared with their ledgers, and
+tested with changed copies of their statements: every changed copy was refused and every unchanged copy accepted
+(the evidence folders \nolinkurl{open_item_o6b_e8} and \nolinkurl{hypothesis_h45}). \CISentence
 
-\paragraph{A second model family.} \VSentence
+\paragraph{A second model family.} \VSentence{} Separately, the Lean work of version~1.2 (the two modules on
+$E_8$, \nolinkurl{H45Complete.lean} and the two files on Niemeier root designs) was read by the same family through
+\lean{agy} on 28 December 2026, with the brief to refute it: verdict \emph{accept with notes}, no error found in a
+statement or a proof; its notes were acted on (\nolinkurl{verification/thread_e8_h45}). The text of version~1.2
+itself has not been read by a second family.
 
 \begin{longtable}{@{}lp{0.47\textwidth}p{0.38\textwidth}@{}}
 \toprule

@@ -1,0 +1,95 @@
+\chapter{La fonction \texorpdfstring{$\tau$}{τ} et le nombre 691}\label{ch:tau}
+
+\section{Un produit infini}
+
+Ramanujan développe le produit
+\[
+  \Delta(q) \;=\; q\prod_{n\ge 1}(1-q^n)^{24} \;=\; \sum_{n\ge 1}\tau(n)\,q^n
+\]
+et appelle $\tau(n)$ ses coefficients \citep{Ramanujan1916}. Ce sont des entiers ; les premiers sont les suivants
+(recalculés par le programme \code{thread\_exact.py}, en entiers exacts) :
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}\TableTau\end{center}
+
+Dans le dépôt, $\Delta$ est une série formelle à coefficients entiers. Elle est définie à partir de la série
+des nombres pentagonaux d'Euler, $\sum_{k\in\Z}(-1)^k q^{k(3k-1)/2}$, que Mathlib sait égale au produit
+$\prod(1-q^n)$ ; un théorème du même fichier dit que la définition est bien celle du produit.
+
+\begin{definition}[la série $\Delta$ et la fonction $\tau$]
+$\Delta$ est la série formelle $q\,\bigl(\prod_{n\ge1}(1-q^n)\bigr)^{24}$ à coefficients dans $\Z$, et $\tau(n)$
+est son coefficient de $q^n$.
+\end{definition}
+\enlean{tauSeries}
+\enlean{tau}
+
+\begin{lemme}[la définition est celle du produit]
+La série \lean{tauSeries} est égale à $q$ fois la puissance 24 du produit infini $\prod_{n\ge 1}(1-q^n)$, pris
+dans l'anneau des séries formelles.
+\end{lemme}
+\begin{proof}
+Le théorème des nombres pentagonaux d'Euler, qui est dans Mathlib, dit que la série pentagonale est ce produit.
+On remplace.
+\end{proof}
+\enlean{tauProduit}
+
+Ramanujan conjecture dans le même article que $\tau$ est multiplicative, ce que Mordell démontre l'année
+suivante \citep{Mordell1917}, et que $|\tau(p)|\le 2p^{11/2}$ pour $p$ premier, ce qui attendra
+Deligne \citep{Deligne1974}. Ni l'un ni l'autre de ces deux résultats ne sert dans ce livre.
+
+\section{La congruence modulo 691}
+
+Notons $\sigma_k(n)$ la somme des puissances $k$-ièmes des diviseurs de $n$.
+
+\begin{theoreme}[Ramanujan, 1916]\label{th:691}
+Pour tout entier $n\ge 0$, le nombre $691$ divise $\tau(n)-\sigma_{11}(n)$.
+\end{theoreme}
+
+\begin{proof}
+On utilise trois séries d'Eisenstein, écrites comme séries formelles à coefficients entiers :
+\begin{gather*}
+  E_4 = 1+240\sum_{n\ge1}\sigma_3(n)q^n,\qquad
+  E_6 = 1-504\sum_{n\ge1}\sigma_5(n)q^n,\\
+  691\,E_{12} = 691+65520\sum_{n\ge1}\sigma_{11}(n)q^n .
+\end{gather*}
+Deux identités classiques les relient à $\Delta$ :
+\[
+  1728\,\Delta = E_4^3-E_6^2 ,\qquad 691\,E_{12} = 441\,E_4^3+250\,E_6^2 .
+\]
+La première relie le produit infini aux séries d'Eisenstein. La seconde vient de ce que les
+formes modulaires de poids 12 pour $\mathrm{SL}_2(\Z)$ forment un espace de dimension 2 : la différence des deux
+membres est une forme de poids 12 dont le développement commence en $q^2$, donc elle est nulle. En éliminant
+$E_4^3$ entre les deux,
+\[
+  691\,E_{12} \;=\; 441\cdot 1728\,\Delta + 691\,E_6^2 .
+\]
+Lisons le coefficient de $q^n$ pour $n\ge 1$, modulo 691 : $65520\,\sigma_{11}(n)\equiv 441\cdot1728\,\tau(n)$.
+Or $65520$ et $441\cdot 1728 = 762048$ ont le même reste modulo 691, à savoir 566, et 566 est inversible modulo
+le nombre premier 691. Donc $\sigma_{11}(n)\equiv\tau(n)$. Pour $n=0$ les deux nombres sont nuls dans les
+conventions de Lean.
+\end{proof}
+\enlean{ramanujan}
+
+\begin{remarque}[ce que le fichier Lean fait de plus que cette démonstration]
+Les deux identités sont des théorèmes de Mathlib sur des fonctions analytiques du demi-plan. La fonction $\tau$
+du dépôt, elle, est définie par une série formelle. Le fichier \code{Tau691Unconditional.lean} fait le
+raccord : il démontre que le développement en $q$ du discriminant de Mathlib est la série formelle
+\lean{tauSeries} (\lean{qExpansion\_discriminant}), puis les deux identités pour les séries formelles
+(\lean{deltaIdentity}, \lean{e12Identity}). Le passage du produit analytique au produit formel se fait par
+convergence localement uniforme des produits partiels : les coefficients de Taylor convergent, et ceux des
+produits partiels formels sont, à partir d'un certain rang, ceux de la série pentagonale. La congruence
+elle-même, à partir des deux identités prises comme hypothèses, est le théorème \lean{tau\_sigma\_691} du
+fichier \code{Tau691.lean}.
+\end{remarque}
+
+\begin{exemple}
+Pour $n=2$ : $\tau(2)=-24$ et $\sigma_{11}(2)=1+2^{11}=2049$, donc $\tau(2)-\sigma_{11}(2)=-2073=-3\cdot 691$.
+C'est le théorème \lean{tau\_sigma\_691\_two} du dépôt. Le programme de calcul exact a vérifié la congruence
+pour $n$ de 1 à \TauCongruenceJusqua{} ; ce n'est qu'un contrôle, la preuve est le théorème.
+\end{exemple}
+
+\section{Pourquoi 691}
+
+Le nombre 691 est le numérateur du nombre de Bernoulli $B_{12}=-691/2730$, et le coefficient $65520/691$ de
+$E_{12}$ vaut $-24/B_{12}$. La congruence dit donc que $\Delta$ et $E_{12}$, qui sont deux formes modulaires de
+poids 12 différentes, ont les mêmes coefficients modulo 691, à un facteur près. C'est cette coïncidence qui va
+ressortir, au chapitre suivant, dans le décompte des vecteurs des réseaux.

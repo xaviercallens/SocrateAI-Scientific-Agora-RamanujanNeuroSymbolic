@@ -1,0 +1,14 @@
+overlay: 0 new link(s) to TauCeti's build
+plan: 1 module(s), 1 job(s)
+=== Niemeier.RootSystems [Niemeier/RootSystems.lean]: rc=0 130s
+'DualScale.Niemeier.RootSystems.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootSystems.arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootSystems.tbl_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootSystems.row_components' does not depend on any axioms
+'DualScale.Niemeier.RootSystems.types_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootSystems.components_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootSystems.components_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootSystems.existsUnique_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootSystems.ncard_root_systems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootSystems.not_row_a23_a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+built 1/1

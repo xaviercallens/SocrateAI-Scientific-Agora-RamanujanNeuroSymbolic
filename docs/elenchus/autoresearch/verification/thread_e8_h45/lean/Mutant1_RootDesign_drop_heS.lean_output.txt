@@ -1,0 +1,27 @@
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/thread-e8-h45-review/agy_review/lean/Mutant1_RootDesign_drop_heS.lean:151:53: error(lean.unknownIdentifier): Unknown identifier `heS`
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/thread-e8-h45-review/agy_review/lean/Mutant1_RootDesign_drop_heS.lean:153:53: error(lean.unknownIdentifier): Unknown identifier `heS`
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/thread-e8-h45-review/agy_review/lean/Mutant1_RootDesign_drop_heS.lean:162:17: error(lean.unknownIdentifier): Unknown identifier `heS`
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/thread-e8-h45-review/agy_review/lean/Mutant1_RootDesign_drop_heS.lean:165:55: error(lean.unknownIdentifier): Unknown identifier `heS`
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/thread-e8-h45-review/agy_review/lean/Mutant1_RootDesign_drop_heS.lean:167:54: error(lean.unknownIdentifier): Unknown identifier `heS`
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/thread-e8-h45-review/agy_review/lean/Mutant1_RootDesign_drop_heS.lean:387:16: error: Type mismatch
+  (Set.Finite.mem_toFinset ?m.170).mpr (he i)
+has type
+  e i ∈ Set.Finite.toFinset ?m.170
+but is expected to have type
+  ∀ (j : ι), i ≠ j → (L.form (e i)) (e j) = 0 ∨ (L.form (e i)) (e j) = -1
+/mnt/data/xdev-cache/agora-wt/agy/SocrateAI-Scientific-RajMathRecovery/thread-e8-h45-review/agy_review/lean/Mutant1_RootDesign_drop_heS.lean:380:88: error: unsolved goals
+V : Type u_1
+inst✝³ : AddCommGroup V
+inst✝² : Module ℚ V
+L : IntegralLattice V
+hL : L.IsPosDef
+ι : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+e : Module.Basis ι ℚ V
+he : ∀ (i : ι), e i ∈ rootSet L
+hC : ∀ (i j : ι), i ≠ j → (L.form (e i)) (e j) = 0 ∨ (L.form (e i)) (e j) = -1
+hconn : ∀ (f : ι → ℚ), (∀ (i j : ι), (L.form (e i)) (e j) = -1 → f i = f j) → ∀ (i j : ι), f i = f j
+x y : V
+⊢ ↑(Fintype.card ι) * ∑ v ∈ ⋯.toFinset, (L.form v) x * (L.form v) y = 2 * ↑(L.representationNumber 2) * (L.form x) y
+rc=1 26s

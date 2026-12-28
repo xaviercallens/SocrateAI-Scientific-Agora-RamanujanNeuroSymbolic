@@ -1,0 +1,326 @@
+# Axioms of the 125 theorems and lemmas of SphericalDesignSeven.lean and E8SphericalDesign.lean
+# (the statement on E8 that the open item O6b had left aside: the 240 roots, a spherical 7-design).
+# Standard output of `lake lean DualScale/Elenchus/Autoresearch/E8SphericalDesignAudit.lean` (Lean v4.34.0-rc2), 27 December 2026.
+# Compared with what Lean prints by ../../../../lean-niemeier/check_axioms.py.
+# Lines that start with '#' are comments; every other line is part of an entry, exactly as Lean prints it.
+'DualScale.Elenchus.Autoresearch.SphericalDesign.inner_sq_mul_inner_sq_mul_inner_sq_mem_span' depends on axioms: [sorryAx, propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SphericalDesign.prodForm_six_mem_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_sum_const_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_inner_pow_four_mul_inner_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_inner_pow_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.sum_inner_pow_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_seven_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_seven_iff_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.seven_of_six_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sgn_not' does not depend on any axioms
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sgn_sq' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sgn_injective' does not depend on any axioms
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.odd_sgn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.two_mul_sgn_ne_zero' does not depend on any axioms
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.vecA_apply_fst' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.vecA_apply_snd' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.vecA_apply_of_ne' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.even_single' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.even_vecA' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.odd_vecB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.vecA_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.vecB_injective' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.doubled_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.card_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.card_rootsDoubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sqrt_two_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.scale_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.toSpace_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.card_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.inner_toSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_sq_vecA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_sq_vecB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.scale_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.scale_pow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.scale_pow_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.toSpace_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_sq_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_toSpace_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_toSpace_of_sum_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_sq_of_mem_rootsDoubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_of_mem_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.unitRoots_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.toSpace_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.neg_vecA' depends on axioms: [propext, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.neg_vecB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.neg_mem_rootsDoubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.neg_mem_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.dot_vecA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_indexA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.momentA_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.momentA_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.momentA_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.momentA_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.dot_vecB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.halfSum_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.halfSum_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.halfSum_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.halfSum_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.halfSum_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.halfSum_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.halfSum_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_sum_add_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.momentB_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.momentB_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.momentB_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.momentB_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.finrank_space' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.isSphericalDesign_seven_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.scale_pow_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_sq_witnessA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_sq_witnessB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_witnessA_eq_norm_witnessB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_eight_witnessA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.moment_eight_witnessB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_eight_witnessA' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_unitRoots_pow_eight_witnessB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.not_isSphericalDesign_eight_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.unitRoots_seven_not_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.isSphericalDesign_unitRoots_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.span_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.halfVec_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.norm_halfVec_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.toSpace_eq_smul_halfVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_vecA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.four_dvd_two_mul_sgn' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sum_vecB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.four_dvd_sum_signs' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.inE8_of_mem_rootsDoubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sgn_decide_of_sq_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.one_le_sq_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sq_eq_one_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sgn_xor_mul' does not depend on any axioms
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.sgn_last_of_four_dvd' depends on axioms: [propext]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.funext_fin_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_of_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_of_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_of_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.inE8_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.InE8.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.InE8.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_latticeE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.even_sq_sub_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.eight_le_sum_sq_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_iff_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_unitRoots_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.control_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.control_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.eight_dvd_sum_sq_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.four_dvd_sum_mul_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.simpleRoots_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.gram_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.det_gram_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.exists_coeff_of_inE8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.latticeE8_eq_closure_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.linearIndependent_simpleRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Elenchus.Autoresearch.E8SphericalDesign.latticeE8_eq_closure_rootsDoubled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,6 @@
+import DualScale.Elenchus.Autoresearch.E8SphericalDesign
+
+#print axioms DualScale.Elenchus.Autoresearch.E8SphericalDesign.isSphericalDesign_unitRoots_iff
+#print axioms DualScale.Elenchus.Autoresearch.E8SphericalDesign.mem_rootsDoubled_iff_minimal
+#print axioms DualScale.Elenchus.Autoresearch.E8SphericalDesign.latticeE8_eq_closure_simpleRoots
+#print axioms DualScale.Elenchus.Autoresearch.E8SphericalDesign.gram_simpleRoots

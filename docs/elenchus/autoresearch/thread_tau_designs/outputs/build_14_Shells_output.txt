@@ -1,0 +1,19 @@
+overlay: 0 new link(s) to TauCeti's build
+plan: 1 module(s), 1 job(s)
+=== Niemeier.Shells [Niemeier/Shells.lean]: rc=0 13s
+'DualScale.Niemeier.tau_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.leech_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.leech_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_dvd24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.int_mod_thirtysix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_sub_leech_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.thetaZ_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.e8Cubed_d16e8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.card_coxeterNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.neg_ctrl_card_coxeterNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_isometry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+built 1/1

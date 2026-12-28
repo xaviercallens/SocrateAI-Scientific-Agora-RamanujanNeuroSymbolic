@@ -7,8 +7,8 @@ gives.
 Reads `gh run view RUN_ID --json ...` and the log of the run (`gh run view RUN_ID --log`) and keeps: the run id, the
 commit, the event, the conclusion, the start and end of the run and the duration of its job, the conclusion of each
 step, the number of lines `Build completed successfully` and the lines that start with `PASS:` (the comparisons of
-the axioms with the five ledgers). Exit code 1, and no file written, if the run is not a completed and successful run
-of lean-autoresearch or if the log does not hold exactly five PASS lines. The GitHub token of the environment is not
+the axioms with the eight ledgers). Exit code 1, and no file written, if the run is not a completed and successful run
+of lean-autoresearch or if the log does not hold exactly eight PASS lines (one per ledger). The GitHub token of the environment is not
 used: `gh` uses its own login.
 """
 from __future__ import annotations
@@ -49,8 +49,8 @@ def main(argv: list[str]) -> int:
     if run["workflowName"] != "lean-autoresearch" or run["status"] != "completed" or run["conclusion"] != "success":
         print(f"FAIL: run {argv[0]} is {run['workflowName']}, {run['status']}, {run['conclusion']}")
         return 1
-    if len(passes) != 5:
-        print(f"FAIL: {len(passes)} PASS lines in the log, 5 expected")
+    if len(passes) != 8:
+        print(f"FAIL: {len(passes)} PASS lines in the log, 8 expected")
         return 1
     job = run["jobs"][0]
     dur = seconds(job["startedAt"], job["completedAt"])

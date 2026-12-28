@@ -36,6 +36,7 @@ roots = [
   "DualScale.Elenchus.Autoresearch.Tau691Unconditional",
   "DualScale.Elenchus.Autoresearch.Tau691Corollaries",
   "DualScale.Elenchus.Autoresearch.TauDerivative",
+  "DualScale.Elenchus.Autoresearch.SphericalDesign",
 ]
 
 # Copies with proof-only repairs for the newer Mathlib (compat.patch): JacobiCube of ../lean, and
@@ -63,4 +64,7 @@ roots = [
   "Niemeier.RealZeroIntervals",
   "Niemeier.LevelTwoTrace",
   "Niemeier.Audit",
+  "Niemeier.RootDesign",
+  "Niemeier.RootDesignSpherical",
+  "Niemeier.RootDesignAudit",
 ]

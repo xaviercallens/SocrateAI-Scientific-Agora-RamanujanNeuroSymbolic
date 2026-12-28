@@ -1,0 +1,16 @@
+overlay: 0 new link(s) to TauCeti's build
+plan: 1 module(s), 1 job(s)
+=== Niemeier.Ramanujan [Niemeier/Ramanujan.lean]: rc=0 18s
+'DualScale.Niemeier.Ramanujan.ramanujan_E2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.ramanujan_E4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.ramanujan_E6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.tauSeries_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.tauSeries_five_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.tau_mod36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.tau_mod9_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.tau_mod4_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.tau_mod3_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.neg_ctrl_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.sigma_one_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.Ramanujan.sigma_one_three_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+built 1/1

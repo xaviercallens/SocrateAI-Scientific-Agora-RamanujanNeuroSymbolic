@@ -86,5 +86,6 @@
    "limit_prediction": 0.948429
   },
   "script": "docs/elenchus/autoresearch/deep/H42_scratch.py"
- }
+ },
+ "review_2026_12_28": "Literature first (2026-12-28): the case m = 0 follows from Chen-Ji-Zang, arXiv:1704.00882 (bib ChenJiZang2017; the reduction by symmetry is ours). For n >= m^2 and m >= 7 not found; no exception for 60 <= m <= 260 and 0.9 m^2 <= n <= 1.02 m^2, the last n with M > N is about 0.947 m^2. Kept for that part. see ../open_hypotheses_review/README.md"
 }

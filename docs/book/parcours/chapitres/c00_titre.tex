@@ -1,0 +1,62 @@
+% Page de titre et statut du texte.
+\begin{titlepage}
+\centering
+\vspace*{12mm}
+{\sffamily\color{gris}\large Autour du cahier perdu de Ramanujan\par}
+\vspace{14mm}
+{\sffamily\bfseries\color{encre}\fontsize{38}{44}\selectfont De $\tau$ aux designs\par}
+\vspace{7mm}
+{\sffamily\color{encre}\Large Un parcours, des congruences de la fonction~$\tau$\\[1mm]
+aux designs sphériques des réseaux de Niemeier,\\[1mm] vérifié en Lean~4\par}
+\vspace{14mm}
+\begin{tikzpicture}[scale=2.35]
+  \draw[gris!45, line width=0.5pt] (0,0) circle (1);
+  \foreach \k in {0,...,5} {
+    \draw[encre, line width=0.9pt, -{Stealth[length=2.6mm]}] (0,0) -- ({cos(60*\k)},{sin(60*\k)});
+    \fill[ocre] ({cos(60*\k)},{sin(60*\k)}) circle (0.03);
+  }
+  \fill[encre] (0,0) circle (0.022);
+\end{tikzpicture}
+\par\vspace{3mm}
+{\footnotesize\sffamily\color{gris} Les six racines de $A_2$ : un design sphérique de force~5
+(chapitre~\ref{ch:e8}).\par}
+\vfill
+{\sffamily\large Xavier Callens\par}
+\vspace{1mm}
+{\sffamily\color{gris} SocrateAI Lab\par}
+\vspace{4mm}
+{\sffamily\small\color{gris} Texte, démonstrations et programmes rédigés par des agents d'IA\\
+(Claude, d'Anthropic) travaillant pour l'auteur\par}
+\vspace{6mm}
+{\sffamily\small \DateDuLivre\par}
+{\sffamily\small\bfseries\color{ocre} \MentionBrouillon\par}
+\end{titlepage}
+
+\thispagestyle{empty}
+\vspace*{18mm}
+\encadre{\textbf{Statut de ce texte.} Ce livre, les démonstrations qu'il contient, les fichiers Lean et les
+programmes qu'il cite ont été écrits par des agents d'IA (Claude, d'Anthropic) travaillant pour l'auteur.
+\textbf{Aucun mathématicien n'a relu ni le texte ni les énoncés.}
+
+\smallskip
+Le noyau de Lean a vérifié les énoncés Lean reproduits ici, et rien d'autre : il ne dit pas que ces énoncés sont
+les bons, ni que le texte français les traduit fidèlement. Les énoncés Lean sont découpés dans les fichiers
+sources par un programme ; les nombres des contrôles sont lus dans leurs fichiers de sortie. Le
+chapitre~\ref{ch:verification} dit quelles machines et quels modèles ont vérifié quoi.
+
+\smallskip
+\textbf{Aucune nouveauté n'est revendiquée.} Les mathématiques des chapitres~\ref{ch:tau} à~\ref{ch:e8} sont
+classiques (Ramanujan, Niemeier, Venkov, Delsarte, Goethals et Seidel). L'énoncé du chapitre~\ref{ch:mock} n'a pas
+été trouvé dans les sources lues ; sa preuve tient en quelques lignes et il est sans doute connu des
+spécialistes.
+
+\smallskip
+Le chapitre~\ref{ch:ouvert} dit ce qui n'est pas démontré. Ce livre a été construit à partir de \EtatDepot{} ;
+l'annexe~\ref{an:sources} donne l'empreinte de chaque fichier Lean cité.}
+
+\vfill
+{\small\color{gris}
+Dépôt : \nolinkurl{github.com/xaviercallens/SocrateAI-Scientific-Agora-RamanujanNeuroSymbolic}\par
+Sources de ce livre : dossier \nolinkurl{docs/book/parcours} du dépôt ; il se reconstruit par
+\code{python3 build\_book.py --root .}\par}
+\clearpage

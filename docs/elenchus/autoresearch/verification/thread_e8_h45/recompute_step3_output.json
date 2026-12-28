@@ -1,0 +1,337 @@
+{
+  "step3_a_ADE_roots_and_2h_identity": {
+    "A3": {
+      "rank": 3,
+      "coxeter_h": 4,
+      "count_cartan_closure": 12,
+      "count_euclidean": 12,
+      "two_h": 8,
+      "root_sum_eq_2h_form_cartan_basis": true,
+      "root_sum_eq_2h_form_euclidean_span": true
+    },
+    "D4": {
+      "rank": 4,
+      "coxeter_h": 6,
+      "count_cartan_closure": 24,
+      "count_euclidean": 24,
+      "two_h": 12,
+      "root_sum_eq_2h_form_cartan_basis": true,
+      "root_sum_eq_2h_form_euclidean_span": true
+    },
+    "E6": {
+      "rank": 6,
+      "coxeter_h": 12,
+      "count_cartan_closure": 72,
+      "count_euclidean": 72,
+      "two_h": 24,
+      "root_sum_eq_2h_form_cartan_basis": true,
+      "root_sum_eq_2h_form_euclidean_span": true
+    },
+    "E8": {
+      "rank": 8,
+      "coxeter_h": 30,
+      "count_cartan_closure": 240,
+      "count_euclidean": 240,
+      "two_h": 60,
+      "root_sum_eq_2h_form_cartan_basis": true,
+      "root_sum_eq_2h_form_euclidean_span": true
+    }
+  },
+  "step3_b_A1_plus_A2_not_multiple": {
+    "system": "A1 + A2",
+    "rank": 3,
+    "root_count": 8,
+    "form_matrix": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        -1
+      ],
+      [
+        0,
+        -1,
+        2
+      ]
+    ],
+    "root_sum_matrix": [
+      [
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        -6
+      ],
+      [
+        0,
+        -6,
+        12
+      ]
+    ],
+    "diagonal_ratios_Q_over_B": [
+      "4",
+      "6",
+      "6"
+    ],
+    "n_times_sum_at_basis": [
+      24,
+      36,
+      36
+    ],
+    "two_card_form_at_basis": [
+      32,
+      32,
+      32
+    ],
+    "is_multiple_of_form": false
+  },
+  "step3_c_tau_691_and_692": {
+    "tau_1_to_20": {
+      "1": 1,
+      "2": -24,
+      "3": 252,
+      "4": -1472,
+      "5": 4830,
+      "6": -6048,
+      "7": -16744,
+      "8": 84480,
+      "9": -113643,
+      "10": -115920,
+      "11": 534612,
+      "12": -370944,
+      "13": -577738,
+      "14": 401856,
+      "15": 1217160,
+      "16": 987136,
+      "17": -6905934,
+      "18": 2727432,
+      "19": 10661420,
+      "20": -7109760
+    },
+    "first_ten_tau": [
+      1,
+      -24,
+      252,
+      -1472,
+      4830,
+      -6048,
+      -16744,
+      84480,
+      -113643,
+      -115920
+    ],
+    "all_691_div_tau_minus_sigma11_up_to_20": true,
+    "tau_2_minus_sigma11_2": -2073,
+    "tau_2_minus_sigma11_2_over_691": -3,
+    "tau_2_minus_sigma11_2_mod_692": 3,
+    "first_m_where_692_fails": 2,
+    "all_m_up_to_20_where_692_fails": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "leech_norm_4": 196560,
+    "e8_cubed_norm_4": 179280,
+    "d24_norm_4": 170064
+  },
+  "step3_d_E8_moments_2_4_6_8": {
+    "family_A_count": 112,
+    "family_B_count": 128,
+    "total_unit_roots": 240,
+    "in_e8_box_minus2_to_2_count": 3409,
+    "matches_in_e8_norm8": true,
+    "vector_checks": [
+      {
+        "a": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "norm_sq": "1",
+        "sum_sq": "30",
+        "expected_30_norm2": "30",
+        "sum_pow4": "9",
+        "expected_9_norm4": "9",
+        "sum_pow6": "15/4",
+        "expected_15_4_norm6": "15/4",
+        "sum_pow8_doubled": 7296,
+        "sum_pow8_unit": "57/32",
+        "ratio_pow8_over_norm8": "57/32"
+      },
+      {
+        "a": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "norm_sq": "2",
+        "sum_sq": "60",
+        "expected_30_norm2": "60",
+        "sum_pow4": "36",
+        "expected_9_norm4": "36",
+        "sum_pow6": "30",
+        "expected_15_4_norm6": "30",
+        "sum_pow8_doubled": 159744,
+        "sum_pow8_unit": "39",
+        "ratio_pow8_over_norm8": "39/16"
+      },
+      {
+        "a": [
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "norm_sq": "8",
+        "sum_sq": "240",
+        "expected_30_norm2": "240",
+        "sum_pow4": "576",
+        "expected_9_norm4": "576",
+        "sum_pow6": "1920",
+        "expected_15_4_norm6": "1920",
+        "sum_pow8_doubled": 40894464,
+        "sum_pow8_unit": "9984",
+        "ratio_pow8_over_norm8": "39/16"
+      },
+      {
+        "a": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "norm_sq": "8",
+        "sum_sq": "240",
+        "expected_30_norm2": "240",
+        "sum_pow4": "576",
+        "expected_9_norm4": "576",
+        "sum_pow6": "1920",
+        "expected_15_4_norm6": "1920",
+        "sum_pow8_doubled": 30572544,
+        "sum_pow8_unit": "7464",
+        "ratio_pow8_over_norm8": "933/512"
+      },
+      {
+        "a": [
+          1,
+          2,
+          -1,
+          3,
+          0,
+          -2,
+          1,
+          4
+        ],
+        "norm_sq": "36",
+        "sum_sq": "1080",
+        "expected_30_norm2": "1080",
+        "sum_pow4": "11664",
+        "expected_9_norm4": "11664",
+        "sum_pow6": "174960",
+        "expected_15_4_norm6": "174960",
+        "sum_pow8_doubled": 12749930496,
+        "sum_pow8_unit": "3112776",
+        "ratio_pow8_over_norm8": "14411/7776"
+      },
+      {
+        "a": [
+          3,
+          -5,
+          2,
+          1,
+          -1,
+          4,
+          2,
+          -3
+        ],
+        "norm_sq": "69",
+        "sum_sq": "2070",
+        "expected_30_norm2": "2070",
+        "sum_pow4": "42849",
+        "expected_9_norm4": "42849",
+        "sum_pow6": "4927635/4",
+        "expected_15_4_norm6": "4927635/4",
+        "sum_pow8_doubled": 170803022976,
+        "sum_pow8_unit": "1334398617/32",
+        "ratio_pow8_over_norm8": "16474057/8954912"
+      }
+    ],
+    "witnessA_pow8_unit": "9984",
+    "witnessB_pow8_unit": "7464",
+    "eight_design_240_points_at_norm_sq_8": "7680",
+    "deg8_is_multiple_of_norm8": false
+  },
+  "step3_e_niemeier_row_A11_D7_E6": {
+    "chosen_row": "A11 + D7 + E6",
+    "components": [
+      {
+        "component": "A11",
+        "rank": 11,
+        "coxeter_h": 12,
+        "roots": 132
+      },
+      {
+        "component": "D7",
+        "rank": 7,
+        "coxeter_h": 12,
+        "roots": 84
+      },
+      {
+        "component": "E6",
+        "rank": 6,
+        "coxeter_h": 12,
+        "roots": 72
+      }
+    ],
+    "total_rank": 24,
+    "common_coxeter_h": 12,
+    "total_roots": 288,
+    "equals_24_h": true,
+    "full_24x24_root_sum_eq_24_form": true,
+    "deg4_ratio_simple_root": "18",
+    "deg4_ratio_two_component_sum": "9",
+    "enumerated_all_niemeier_rows_count": 23,
+    "distinct_coxeter_numbers_count": 18
+  }
+}

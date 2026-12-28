@@ -1,13 +1,13 @@
 {
- "run": 52137242137,
+ "run": 52250582660,
  "workflow": "lean-autoresearch",
- "commit": "2c0d8c23f2596f39eeb320c36e35f47f37a26a4c",
+ "commit": "ae593781781791c044137be2c01d089b08bebb1a",
  "event": "pull_request",
  "conclusion": "success",
- "started": "2026-12-27T16:24:38Z",
- "ended": "2026-12-27T16:31:59Z",
+ "started": "2026-12-28T07:45:55Z",
+ "ended": "2026-12-28T07:57:55Z",
  "job": "Autoresearch Lean files (build, axiom ledgers, kernel replay)",
- "duration": "7 min 14 s",
+ "duration": "11 min 32 s",
  "steps": [
   [
    "Set up job",
@@ -34,7 +34,7 @@
    "success"
   ],
   [
-   "Build the twenty modules",
+   "Build the twenty-four modules",
    "success"
   ],
   [
@@ -42,11 +42,11 @@
    "success"
   ],
   [
-   "Axioms of the theorems, against the five ledgers",
+   "Axioms of the theorems, against the eight ledgers",
    "success"
   ],
   [
-   "Kernel replay of the twenty modules (leanchecker, imports not replayed)",
+   "Kernel replay of the twenty-four modules (leanchecker, imports not replayed)",
    "success"
   ],
   [
@@ -58,13 +58,16 @@
    "success"
   ]
  ],
- "build_lines": 20,
+ "build_lines": 24,
  "pass_lines": [
   "PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
   "PASS: 175 entries, identical to the ledger; 175 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
   "PASS: 145 entries, identical to the ledger; 145 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
   "PASS: 54 entries, identical to the ledger; 54 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
-  "PASS: 105 entries, identical to the ledger; 105 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom"
+  "PASS: 105 entries, identical to the ledger; 105 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+  "PASS: 20 entries, identical to the ledger; 20 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+  "PASS: 125 entries, identical to the ledger; 121 with no axiom other than propext, Classical.choice, Quot.sound; 4 with no axiom",
+  "PASS: 43 entries, identical to the ledger; 43 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom"
  ],
  "source": "gh run view --json and gh run view --log, read by record_ci_run.py"
 }

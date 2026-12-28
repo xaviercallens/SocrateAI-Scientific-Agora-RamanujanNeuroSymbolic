@@ -395,8 +395,14 @@ def negative_controls(terms: int = 40) -> dict[str, list[int]]:
             "partitions with coefficient 5 changed by 1 (fitted range)": early}
 
 
-def decoys(count: int, seed: int, terms: int = 40) -> dict[str, list[list[int]]]:
-    """Sequences that the search must refuse, by class. Seeded: they are test data, not part of the search."""
+def decoys(count: int, seed: int, terms: int = 40, d_periods: tuple[int, int] = (13, 18),
+           max_period: int = MAX_PERIOD) -> dict[str, list[list[int]]]:
+    """Sequences that the search must refuse, by class. Seeded: they are test data, not part of the search.
+    Class D are true products whose period is above the search limit: with a limit of max_period they must have
+    periods d_periods[0] > max_period (round 11, H146: with the default (13, 18) and a limit of 20 they are
+    products the search is right to accept). The defaults are those of the first version."""
+    if d_periods[0] <= max_period:
+        raise ValueError("class D needs periods above the search limit")
     rng = random.Random(seed)
     fit = terms - max(MIN_HELD_OUT, terms // 3)
 
@@ -404,15 +410,16 @@ def decoys(count: int, seed: int, terms: int = 40) -> dict[str, list[list[int]]]
         while True:
             n = rng.randint(lo, hi)
             period = [rng.randint(-3, 3) for _ in range(n)]
-            if any(period) and smallest_period([Fraction(period[i % n]) for i in range(fit - 1)], MAX_PERIOD) \
-                    == (n if n <= MAX_PERIOD else None):
+            if any(period) and smallest_period([Fraction(period[i % n]) for i in range(fit - 1)], max_period) \
+                    == (n if n <= max_period else None):
                 return product_series(period, terms), n
 
+    d_name = f"D: a product whose period is {d_periods[0]} to {d_periods[1]}"
     out: dict[str, list[list[int]]] = {
         "A: random integers in [-2, 2], first term 1": [],
         "B: a product with one coefficient of the fitted range changed, after the first two periods": [],
         "C: a product with one held-out coefficient changed": [],
-        "D: a product whose period is 13 to 18": [],
+        d_name: [],
     }
     for _ in range(count):
         out["A: random integers in [-2, 2], first term 1"].append([1] + [rng.randint(-2, 2) for _ in range(terms - 1)])
@@ -420,11 +427,11 @@ def decoys(count: int, seed: int, terms: int = 40) -> dict[str, list[list[int]]]
         seq = list(seq)
         seq[rng.randint(2 * n + 3, fit - 1)] += 1
         out["B: a product with one coefficient of the fitted range changed, after the first two periods"].append(seq)
-        seq, _ = true_product(1, MAX_PERIOD)
+        seq, _ = true_product(1, max_period)
         seq = list(seq)
         seq[rng.randint(fit, terms - 1)] += 1
         out["C: a product with one held-out coefficient changed"].append(seq)
-        out["D: a product whose period is 13 to 18"].append(true_product(13, 18)[0])
+        out[d_name].append(true_product(*d_periods)[0])
     return out
 
 

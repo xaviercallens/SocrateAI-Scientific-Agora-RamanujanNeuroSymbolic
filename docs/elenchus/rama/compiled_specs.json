@@ -1,0 +1,757 @@
+{
+ "format": {
+  "sum": "constant + sum over parts; a part is sum_{n >= from} coef * (-1)^n if alternating * q^((A n^2 + B n + C)/D) * prod num / prod den, exp = [A, B, C, D]; a factor [sigma, s0, s1, k, u, v] is (sigma q^(s0 + s1 n); q^k)_(u n + v)",
+  "component": "the coefficients of q^(m k + r), k >= 0, of prod_{n >= 1} (1 - q^n)^(-a_n), a_n = period[(n-1) mod len], or of its reciprocal"
+ },
+ "provenance": "written on 28 December 2026 by an AI agent from the transcriptions (field latex) of docs/elenchus/lost_notebook/sequences.json, not from the page; the gate compares each with the 40 coefficients of the ledger",
+ "specs": [
+  {
+   "id": "p054-20",
+   "kind": "sum",
+   "reading": "sum_{n>=0} x^(n^2)/(x;x)_(2n)",
+   "parts": [
+    {
+     "exp": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       2,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p054-21",
+   "kind": "sum",
+   "reading": "sum_{n>=0} x^(n(n+1))/(x;x)_(2n+1)",
+   "parts": [
+    {
+     "exp": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       2,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p054-22",
+   "kind": "sum",
+   "reading": "sum_{n>=0} x^(n(n+1))/(x;x)_(2n)",
+   "parts": [
+    {
+     "exp": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       2,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p054-23",
+   "kind": "sum",
+   "reading": "sum_{n>=0} x^(n(n+2))/(x;x)_(2n+1)",
+   "parts": [
+    {
+     "exp": [
+      1,
+      2,
+      0,
+      1
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       2,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p022-03",
+   "kind": "sum",
+   "reading": "sum q^(n(n+1)/2) (-q;q)_n - sum q^((2n+1)^2)/(q^2;q^4)_(n+1)",
+   "parts": [
+    {
+     "exp": [
+      1,
+      1,
+      0,
+      2
+     ],
+     "num": [
+      [
+       -1,
+       1,
+       0,
+       1,
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "exp": [
+      4,
+      4,
+      1,
+      1
+     ],
+     "den": [
+      [
+       1,
+       2,
+       0,
+       4,
+       1,
+       1
+      ]
+     ],
+     "coef": -1
+    }
+   ]
+  },
+  {
+   "id": "p022-06",
+   "kind": "sum",
+   "reading": "sum q^((n+1)(n+2)/2) (-q;q)_n - sum q^(4(n+1)^2)/(q^2;q^4)_(n+1)",
+   "parts": [
+    {
+     "exp": [
+      1,
+      3,
+      2,
+      2
+     ],
+     "num": [
+      [
+       -1,
+       1,
+       0,
+       1,
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "exp": [
+      4,
+      8,
+      4,
+      1
+     ],
+     "den": [
+      [
+       1,
+       2,
+       0,
+       4,
+       1,
+       1
+      ]
+     ],
+     "coef": -1
+    }
+   ]
+  },
+  {
+   "id": "p006-03v",
+   "kind": "sum",
+   "reading": "sum_{n>=0} q^n (-q^(n+1);q)_n/(q;q)_n",
+   "parts": [
+    {
+     "exp": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "num": [
+      [
+       -1,
+       1,
+       1,
+       1,
+       1,
+       0
+      ]
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       1,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p006-05",
+   "kind": "sum",
+   "reading": "sum_{n>=0} q^(n(n+1)) (-q^2;q^2)_n/(q;q)_(2n+1)",
+   "parts": [
+    {
+     "exp": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "num": [
+      [
+       -1,
+       2,
+       0,
+       2,
+       1,
+       0
+      ]
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       2,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p008-02",
+   "kind": "sum",
+   "reading": "sum_{n>=1} q^n (-q^2;q^2)_(n-1)/(q;q^2)_n",
+   "parts": [
+    {
+     "exp": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "num": [
+      [
+       -1,
+       2,
+       0,
+       2,
+       1,
+       -1
+      ]
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       2,
+       1,
+       0
+      ]
+     ],
+     "from": 1
+    }
+   ]
+  },
+  {
+   "id": "p014-06b",
+   "kind": "sum",
+   "reading": "sum_{n>=0} q^((n+1)^2) (-q;q^2)_n/(q;q)_(2n+1)  [general term not on the page (only two terms are written): chosen among 12 variants as the one that agrees with the 40 ledger coefficients; the first choice, (-q;q)_n, differed at q^11. Its gate is a fit, not a check]",
+   "parts": [
+    {
+     "exp": [
+      1,
+      2,
+      1,
+      1
+     ],
+     "num": [
+      [
+       -1,
+       1,
+       0,
+       2,
+       1,
+       0
+      ]
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       2,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p020-13",
+   "kind": "sum",
+   "reading": "sum_{n>=1} q^(2n^2)/(q;q^2)_n",
+   "parts": [
+    {
+     "exp": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       2,
+       1,
+       0
+      ]
+     ],
+     "from": 1
+    }
+   ]
+  },
+  {
+   "id": "p023-08",
+   "kind": "sum",
+   "reading": "sum_{m>=0} q^(5m^2)/((q;q^5)_(m+1) (q^4;q^5)_m)",
+   "parts": [
+    {
+     "exp": [
+      5,
+      0,
+      0,
+      1
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       5,
+       1,
+       1
+      ],
+      [
+       1,
+       4,
+       0,
+       5,
+       1,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p031-06",
+   "kind": "sum",
+   "reading": "sum_{n>=0} x^n/(x;x)_(2n)",
+   "parts": [
+    {
+     "exp": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       2,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p031-07",
+   "kind": "sum",
+   "reading": "sum_{n>=0} x^n/(x;x)_(2n+1)",
+   "parts": [
+    {
+     "exp": [
+      0,
+      1,
+      0,
+      1
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       2,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p033-04",
+   "kind": "sum",
+   "reading": "sum_{n>=0} x^(2n^2) (x^3;x^6)_n/((x;x^2)_n (x^2;x^2)_(2n))  [one factor of the page marked [?]]",
+   "parts": [
+    {
+     "exp": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "num": [
+      [
+       1,
+       3,
+       0,
+       6,
+       1,
+       0
+      ]
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       2,
+       1,
+       0
+      ],
+      [
+       1,
+       2,
+       0,
+       2,
+       2,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p034-04",
+   "kind": "sum",
+   "reading": "1 + sum_{n>=1} 2 x^(n^2) (-x;x)_(n-1)/((x;x)_n (x;x^2)_n)",
+   "parts": [
+    {
+     "exp": [
+      1,
+      0,
+      0,
+      1
+     ],
+     "num": [
+      [
+       -1,
+       1,
+       0,
+       1,
+       1,
+       -1
+      ]
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       0,
+       2,
+       1,
+       0
+      ]
+     ],
+     "coef": 2,
+     "from": 1
+    }
+   ],
+   "constant": 1
+  },
+  {
+   "id": "p034-05",
+   "kind": "sum",
+   "reading": "1 + sum_{n>=1} 2 x^(n(n+1)/2) (-x;x)_(n-1)/(x;x)_n",
+   "parts": [
+    {
+     "exp": [
+      1,
+      1,
+      0,
+      2
+     ],
+     "num": [
+      [
+       -1,
+       1,
+       0,
+       1,
+       1,
+       -1
+      ]
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       1,
+       0
+      ]
+     ],
+     "coef": 2,
+     "from": 1
+    }
+   ],
+   "constant": 1
+  },
+  {
+   "id": "p034-07",
+   "kind": "sum",
+   "reading": "1 + sum_{n>=1} 2 x^(n(n+1)) (-x^2;x^2)_(n-1)/(x;x)_(2n)",
+   "parts": [
+    {
+     "exp": [
+      1,
+      1,
+      0,
+      1
+     ],
+     "num": [
+      [
+       -1,
+       2,
+       0,
+       2,
+       1,
+       -1
+      ]
+     ],
+     "den": [
+      [
+       1,
+       1,
+       0,
+       1,
+       2,
+       0
+      ]
+     ],
+     "coef": 2,
+     "from": 1
+    }
+   ],
+   "constant": 1
+  },
+  {
+   "id": "p050-05",
+   "kind": "component",
+   "reading": "u_(5k+0), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u",
+   "period": [
+    -1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "m": 5,
+   "r": 0
+  },
+  {
+   "id": "p050-06",
+   "kind": "component",
+   "reading": "u_(5k+1), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u",
+   "period": [
+    -1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "m": 5,
+   "r": 1
+  },
+  {
+   "id": "p050-07",
+   "kind": "component",
+   "reading": "u_(5k+2), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u",
+   "period": [
+    -1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "m": 5,
+   "r": 2
+  },
+  {
+   "id": "p050-08",
+   "kind": "component",
+   "reading": "u_(5k+3), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u",
+   "period": [
+    -1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "m": 5,
+   "r": 3
+  },
+  {
+   "id": "p050-09",
+   "kind": "component",
+   "reading": "u_(5k+4), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u",
+   "period": [
+    -1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "m": 5,
+   "r": 4
+  },
+  {
+   "id": "p050-10",
+   "kind": "component",
+   "reading": "v_(5k+0), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u",
+   "period": [
+    -1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "m": 5,
+   "r": 0,
+   "reciprocal": true
+  },
+  {
+   "id": "p050-11",
+   "kind": "component",
+   "reading": "v_(5k+1), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u",
+   "period": [
+    -1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "m": 5,
+   "r": 1,
+   "reciprocal": true
+  },
+  {
+   "id": "p050-12",
+   "kind": "component",
+   "reading": "v_(5k+2), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u",
+   "period": [
+    -1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "m": 5,
+   "r": 2,
+   "reciprocal": true
+  },
+  {
+   "id": "p050-13",
+   "kind": "component",
+   "reading": "v_(5k+3), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u",
+   "period": [
+    -1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "m": 5,
+   "r": 3,
+   "reciprocal": true
+  },
+  {
+   "id": "p050-14",
+   "kind": "component",
+   "reading": "v_(5k+4), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u",
+   "period": [
+    -1,
+    1,
+    1,
+    -1,
+    0
+   ],
+   "m": 5,
+   "r": 4,
+   "reciprocal": true
+  }
+ ]
+}

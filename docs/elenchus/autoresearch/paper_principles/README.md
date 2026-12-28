@@ -7,15 +7,24 @@ version 1.1 added open item O6b (a spherical design in Lean, and the roots of Aâ
 literature, and the workflow with eight ledgers. The Lean work of version 1.2 was read by a model of another family
 (`../verification/thread_e8_h45/`), and so was the whole text of version 1.2 before publication
 (`../verification/journal_v12/`). Written by AI agents (Claude). No human review. No claim of novelty.
-`verification.json` records the verdict of that reading, its findings and what was done with each, and the PDF
-prints them (the last table); `verification_v11.json`, `verification_v10.json` and `verification_v01.json` are the
-readings of the earlier versions.
+`verification_v12.json` records the verdict of that reading, its findings and what was done with each;
+`verification_v11.json`, `verification_v10.json` and `verification_v01.json` are the readings of the earlier
+versions.
+
+**Version 1.3, in preparation (not deposited):** adds the section on round 10 (`round10.tex`, H110 to H143) and
+the rank form of H45 found for the dossier `../hypothesis_h45/DOSSIER.md`. The first page says "1.3 draft" and
+gives the concept DOI until a version DOI is reserved. Its new parts were read by the same model family on
+2026-12-28 at commit 607f3bc (`../verification/round10_v13/`): verdict **REJECT**, 16 findings, six of them errors,
+all confirmed and corrected afterwards; `verification.json` records them and what was done, and the PDF prints them
+(the last table). The corrections have not been read again.
 
 | file | content |
 |---|---|
 | `main.tex` | the text (XeLaTeX). Every theorem, proposition, lemma and corollary has a proof environment. |
 | `round9.tex` | the section on round 9 (H89 to H109): calibrations, computed statements, two propositions with written proofs (stackings of triangular layers; the supremum of the real parts of the zeros of the alternating lattice sum of Z^6). Read by `main.tex` through a copy in `generated/`. Read by a second model family with version 1.2. |
 | `round9_facts.py` | the numbers and the table of that section, read from `../results/H89.json` to `H109.json`; stops the build when a result file no longer says what the section says in words |
+| `round10.tex` | the section on round 10 (H110 to H143), around the frustrated-optimality laboratory: charged sums that are Euler products, exact or interval cross-checks of some of the laboratory's thresholds, stackings of layers (with a written proof, Proposition `prop:stackfree`), depleted lattices, a wrong prediction of the product search. Version 1.3. |
+| `round10_facts.py` | the same for round 10, from `../results/H110.json` to `H143.json`; the six controls that did not fail must be exactly those the section names, four of them design errors |
 | `build_paper.py` | writes `generated/` from repository files, checks them and the source, compiles. Prints `BUILD OK` or `BUILD FAILED`. |
 | `test_build_paper.py` | controls of the checks of the builder that the cross-family reading found too weak: inputs that must be refused (a `â‰ ` in a hypothesis of a "mutant", a ledger line that is not an entry, a theorem inside a comment, a commented-out proof) and the real files, which must pass. Exit code 1 if a control fails. |
 | `paper.json` | date and version printed on the first page |
@@ -23,7 +32,8 @@ readings of the earlier versions.
 | `ci_run.json` | that run: id, commit, conclusion, duration, the steps, the `PASS` lines of the eight axiom ledgers |
 | `ci_run_v11.json` | the run that version 1.1 printed (five ledgers) |
 | `ci_run_v10.json` | the run that version 1.0 printed (eighteen modules, four ledgers, commit 9d0f9f1) |
-| `verification.json` | the cross-family reading: model, commit, verdict, findings and what was done with each (written by the producer after reading the verifier's report) |
+| `verification.json` | the cross-family reading of the parts new in version 1.3: model, commit, verdict, findings and what was done with each (written by the producer after reading the verifier's report) |
+| `verification_v12.json` | the cross-family reading of version 1.2 (commit bbf9885), with its second look |
 | `verification_v10.json` | the cross-family reading of version 1.0 (commit 9d0f9f1), and what was done with its 14 findings |
 | `verification_v01.json` | the earlier cross-family reading, of version 0.1 (commit f07b163), and what was done with its 13 findings |
 | `generated/` | Lean statements copied verbatim, the tables, the facts, the bibliography entries. Written by the builder; not committed. |
@@ -61,6 +71,9 @@ The builder reads the Lean files of `dualscale/lean/DualScale/Elenchus/Autoresea
   text calls a mutant or a control does not conclude with a negation;
 - a result file of round 9 has another status than the one `round9.tex` gives it, a control that did not fail, a
   violation, a zero count other than one, or an enclosure that no longer gives the inequality printed;
+- a result file of round 10 has another status than the one `round10.tex` gives it, a control that did not fail
+  other than the six the section names, or a certified inequality or count that the section prints
+  no longer holds;
 - a statement environment is not followed by its own proof before the next statement (LaTeX comments removed), or
   XeLaTeX reports a missing glyph, an undefined reference or an overfull line wider than 15 pt.
 

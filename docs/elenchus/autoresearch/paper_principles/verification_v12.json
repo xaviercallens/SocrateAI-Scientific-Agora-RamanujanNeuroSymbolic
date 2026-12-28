@@ -1,0 +1,130 @@
+{
+ "model": "Gemini Carbon (High)",
+ "commit": "bbf9885",
+ "date": "2026-12-28",
+ "text_state": "the whole of version 1.2 of this text, with PRINCIPLES.md, the register section of 28 December and the new bibliography entries",
+ "earlier": "Earlier readings by the same family: version 1.1 at commit 673291a (6 findings; verification_v11.json), version 1.0 at commit 9d0f9f1 (14 findings; verification_v10.json), version 0.1 at commit f07b163 (13 findings; verification_v01.json).",
+ "verdict": "ACCEPT WITH NOTES",
+ "findings": [
+  {
+   "level": "ERROR",
+   "finding": "Three new bibliography entries had the placeholder title “(title not checked here)”, two printed in the PDF.",
+   "action": "Confirmed by pdftotext. Titles checked on arXiv by the producer and set: FaulhuberPetersen2026, Waldherr2010 (now an article, Proc. Amer. Math. Soc. 139 (2011) 865-879), BaruahBegum2019 (its journal volume not checked, said so)."
+  },
+  {
+   "level": "ERROR",
+   "finding": "h45_complete uses a sum for F1 started at n = 0; the text did not say so, and at m = 0 the statement is false for Ramanujan's F1.",
+   "action": "Confirmed in H45Complete.lean (header, a1_eq_sum_succ, a1_zero). The journal now writes the three series and the convention; the register note of H45 says it too. The result file of H45 and the deposit text were completed after the second look."
+  },
+  {
+   "level": "ERROR",
+   "finding": "The caption of the lean-niemeier table gave 169 audited names and one ledger; the workflow checks two ledgers, 228 names.",
+   "action": "Confirmed in lean_niemeier.yml. The builder now reads AXIOMS.txt and ROOT_DESIGN_AXIOMS.txt; the caption names both."
+  },
+  {
+   "level": "ERROR",
+   "finding": "“Of the ten modules added since”: fourteen were added; Round9Kernels.lean was not in the account of the machines.",
+   "action": "Corrected to fourteen; Round9Kernels.lean added to that paragraph."
+  },
+  {
+   "level": "ERROR",
+   "finding": "round9.tex said “Nothing of round 9 is in Lean” and that the recorded reading predates round 9.",
+   "action": "Corrected: the elementary steps of the two proofs are in Round9Kernels.lean; this reading of version 1.2 covers round 9, the earlier ones did not."
+  },
+  {
+   "level": "ERROR",
+   "finding": "“with round 9 the register holds 143 hypotheses”: 143 and 23 rows include round 10.",
+   "action": "Corrected to “with rounds 9 and 10”."
+  },
+  {
+   "level": "ERROR",
+   "finding": "PRINCIPLES.md listed the Genocchi coefficient as open or B in three tables, and as proved in Lean in another.",
+   "action": "Confirmed (GenocchiCoefficient.genocchi_coeff). The three rows now say it is in Lean since version 1.0 of the journal."
+  },
+  {
+   "level": "ERROR",
+   "finding": "PRINCIPLES.md gave 88 hypotheses, 19 rows of corrections and three ledgers as current.",
+   "action": "The counts are dated (88 and 19 when written; 143 and 23 on 2026-12-28); the eight ledgers are named, Round9Kernels included."
+  },
+  {
+   "level": "ERROR",
+   "finding": "PRINCIPLES.md called the Poisson formula for the hexagonal lattice a Prop of IntuitionOpen.lean.",
+   "action": "Confirmed (IntuitionOpen.lean states the inequalities, not the Poisson formula). Corrected."
+  },
+  {
+   "level": "ERROR",
+   "finding": "zenodo.json still held the metadata of version 1.1.",
+   "action": "Description and version updated to 1.2 (143 statements in ten rounds, 24 modules, 737 names, eight ledgers, E8, Niemeier root designs, H45)."
+  },
+  {
+   "level": "IMPRECISION",
+   "finding": "H85: arXiv:2611.06278 builds on a proof of universal optimality and does not itself give the strict inequality at every p from its abstract.",
+   "action": "Accepted. The journal, PRINCIPLES.md, the register, the bibliography note and the book now say (one sentence of Section 7 of the journal was missed, and corrected after the second look): the weak form follows from universal optimality; the strict form rests on a statement of that preprint whose proof was not read. The primary preprint on universal optimality was not identified here."
+  },
+  {
+   "level": "IMPRECISION",
+   "finding": "H68: Chan's ten tables may not stand on page 61 of the lost notebook.",
+   "action": "Not confirmed either way (the search did not settle the pages). The bibliography and register notes now say that Chan's result covers the lists of page 61 that H68 tests, and that the pages of Chan's tables were not checked."
+  },
+  {
+   "level": "IMPRECISION",
+   "finding": "Section 1 did not name the sources of the three boxes added in version 1.2.",
+   "action": "Corrected: H45Complete.lean, SphericalDesignSeven.lean, E8SphericalDesign.lean."
+  },
+  {
+   "level": "IMPRECISION",
+   "finding": "PRINCIPLES.md: “the roots of A2^k are a 3-design” without k >= 1.",
+   "action": "Corrected."
+  },
+  {
+   "level": "IMPRECISION",
+   "finding": "PRINCIPLES.md described doubled-coordinate theorems on E8 as statements in the usual scale.",
+   "action": "Corrected: doubled coordinates, Gram matrix 4 times the Cartan matrix, determinant 4^8; gram_simpleRoots added."
+  },
+  {
+   "level": "IMPRECISION",
+   "finding": "Table of lean-niemeier files: the equivalence on one Coxeter number is for an orthogonal sum of root lattices, not for a lattice of the list.",
+   "action": "Corrected in the builder."
+  },
+  {
+   "level": "IMPRECISION",
+   "finding": "The agy reading of the Lean work is dated 28 December in the text; its report says 27 December.",
+   "action": "Corrected to 27 December."
+  },
+  {
+   "level": "IMPRECISION",
+   "finding": "PRINCIPLES.md and open_hypotheses_review/README.md kept stale statements on readings, CI runs and the register; the summary table put the Lean results on E8 and Niemeier in column L.",
+   "action": "PRINCIPLES.md updated (readings, CI run, summary table columns); the review README has a dated note that the register was changed after it. Three more stale lines of PRINCIPLES.md (row E3 of the summary, two sentences saying “read by nobody”) were dated after the second look."
+  },
+  {
+   "level": "IMPRECISION",
+   "finding": "README.md cited Table 7 and Table 4 by number; the builder docstring said five ledgers.",
+   "action": "Table numbers replaced by descriptions; docstring says eight."
+  },
+  {
+   "level": "STYLE",
+   "finding": "The DOI on the title page lost its spaces inside \\nolinkurl.",
+   "action": "The note is now outside \\nolinkurl (field doi_note of paper.json)."
+  },
+  {
+   "level": "STYLE",
+   "finding": "The sentence on the readings was garbled, and the CI sentence began with an “It” without antecedent and listed eight PASS lines inline.",
+   "action": "Both sentences rewritten by the builder: the workflow is named and the PASS lines are summarised by their counts; earlier readings are a separate sentence."
+  },
+  {
+   "level": "STYLE",
+   "finding": "Table 7 floated into Section 13; raw ASCII in the titles of Table 2 and Table 10.",
+   "action": "Floats are kept within their section (placeins). The ASCII titles of the round-9 table were not changed."
+  }
+ ],
+ "not_covered": [
+  "lake build and leanchecker were not run by the reader (the hosted runs did)",
+  "paywalled books and the proof bodies of the 2026 preprints",
+  "round 10 beyond its counts",
+  "the corrections made after the second look (listed above)"
+ ],
+ "reread_after_corrections": false,
+ "report": "docs/elenchus/autoresearch/verification/journal_v12/REPORT.md",
+ "second_look": "The same model then read the corrections (commit 9ff8633): verdict PASS WITH NOTES, 34 findings fixed, 5 partly fixed, none refused, and 5 new errors (an index error in the Zenodo script, an unqualified H45 claim in the deposit text, a wrong section name and a date splice in PRINCIPLES.md, backward quotation marks in this table). These and the 5 partial fixes were corrected after it; that last set of corrections has not been read again.",
+ "second_look_report": "docs/elenchus/autoresearch/verification/second_look_v12/REPORT.md"
+}

@@ -1,0 +1,117 @@
+\chapter{Troisième détour : empiler des couches}\label{ch:empilements}
+
+Le dixième tour du registre, le 27 décembre 2026, a figé \TourDixTotal{} hypothèses, H110 à H143, autour d'un
+dépôt voisin du projet, le laboratoire « optimalité frustrée », qui calcule, souvent en virgule flottante, des
+sommes sur des réseaux chargés ainsi que des énergies d'empilement. Bilan : \TourDixGardees{} gardées, \TourDixConnues{}
+connues ou classiques, \TourDixFausses{} réfutées, \TourDixEcartees{} écartées. La plupart sont des
+contre-vérifications exactes de nombres que ce laboratoire avait obtenus en virgule flottante ou certifiés
+autrement. On en retient deux fils qui
+prolongent ce livre : un problème d'empilement, où reviennent les séries thêta du chapitre~\ref{ch:reseaux}, et
+deux sommes « chargées » sur $E_8$, qui prolongent le chapitre~\ref{ch:e8}. Rien de ce chapitre n'est en Lean.
+
+\section{Le problème}
+
+Une couche triangulaire de sphères égales peut se poser sur la précédente dans trois positions, notées $A$, $B$,
+$C$. Un empilement périodique est donc un mot cyclique $s=(s_1,\dots,s_L)$ sur ces trois lettres : $ABC$ répété
+donne l'empilement cubique, $AB$ répété l'empilement hexagonal. Pour $k\in\Z$, posons
+\[
+  \rho_k(s)=\frac1L\,\#\{\,i\in\Z/L : s_i=s_{i+k}\,\},
+\]
+la proportion des couches qui ont, $k$ étages plus haut, une couche dans la même position. Pour une interaction
+gaussienne $e^{-\alpha r^2}$ entre les sphères, et $x=e^{-\alpha h^2}$ où $h$ est la distance entre deux couches,
+le journal du dépôt écrit l'énergie moyenne d'un empilement sous la forme
+\[
+  E_s=c_1+c_2\sum_{k\in\Z}\rho_k(s)\,x^{k^2},\qquad c_2>0,
+\]
+où $c_1$ et $c_2$ ne dépendent pas de $s$ : $c_2$ est la différence de deux séries thêta du réseau triangulaire.
+(Cette formule est vérifiée dans le dépôt par énumération des points pour quatre empilements ; elle n'est pas
+redémontrée ici.) Comparer les énergies revient donc à comparer les sommes $S(s)=\sum_k\rho_k(s)\,x^{k^2}$.
+
+\section{L'empilement cubique est le plus bas}
+
+\begin{papier}\label{pa:empilement}
+Soient $s$ un mot cyclique quelconque sur $\{A,B,C\}$ et $0<x<1$. Alors
+\[
+  \sum_{k\ge1}\bigl(\rho_k(s)-[3\mid k]\bigr)\,x^{k^2}\;\ge\;0,
+\]
+avec égalité exactement quand $s_{i+3}=s_i$ pour tout $i$, avec trois lettres distinctes (une répétition de
+$ABC$ ou de $ACB$). Si de plus deux couches voisines sont toujours dans des positions différentes, alors
+$\sum_{k\ge1}\bigl(\rho_k(s)-[2\mid k]\bigr)\,x^{k^2}\le0$, avec égalité exactement quand $s_{i+2}=s_i$ pour
+tout $i$ (une répétition de $AB$, de $BC$ ou de $CA$).
+\end{papier}
+
+Ici $[d\mid k]$ vaut 1 si $d$ divise $k$ et 0 sinon. Le premier énoncé dit que l'empilement cubique a la plus
+petite énergie gaussienne, à toute échelle ; le second, que l'hexagonal a la plus grande parmi ceux dont les
+couches voisines diffèrent.
+
+\begin{proof}
+\emph{Une mesure.} Pour une lettre $a$, soit $f_a$ l'indicatrice de $\{i: s_i=a\}$ sur $\Z/L$. La formule
+d'inversion de Fourier sur $\Z/L$ donne $\rho_k(s)=\sum_j w_j\cos(2\pi jk/L)$, où les poids
+$w_j=L^{-2}\sum_a|\hat f_a(j)|^2$ sont positifs, de somme $\rho_0=1$, et $w_0=\sum_a(\#\{i:s_i=a\}/L)^2\ge 1/3$
+par l'inégalité de Cauchy--Schwarz. La moyenne $\sum_j w_j\cos(2\pi j/L)$ vaut $\rho_1\ge0$, et $0$ quand les
+couches voisines diffèrent.
+
+\emph{Une fonction convexe.} Par le produit triple de Jacobi, pour $u=\cos\theta$,
+$\sum_{k\in\Z}x^{k^2}\cos(k\theta)=\Theta(u)=\prod_{n\ge1}(1-x^{2n})(1+2x^{2n-1}u+x^{4n-2})$. Chaque facteur est
+affine en $u$, de pente positive, et strictement positif sur $[-1,1]$ ; un produit de telles fonctions est
+positif, strictement croissant et convexe, et ici strictement convexe ; pour le produit infini, chaque facteur
+est au moins $(1-x^{2n})(1-x^{2n-1})^2$ et la somme des $x^{2n}+2x^{2n-1}$ converge, si bien que la limite reste
+strictement positive et que ces propriétés passent à la limite. Avec $u_j=\cos(2\pi j/L)$, on obtient
+$S(s)=\sum_j w_j\,\Theta(u_j)$ : la moyenne de $\Theta$ pour une mesure de probabilité sur $[-1,1]$, de moyenne
+$\rho_1$, qui charge le point $1$ d'au moins $1/3$.
+
+\emph{Minorer.} Écrivons $w=\tfrac13\delta_1+\tfrac23\nu$ : $\nu$ est une mesure de probabilité de moyenne
+$\tfrac32(\rho_1-\tfrac13)\ge-\tfrac12$. L'inégalité de Jensen, puis la croissance de $\Theta$, donnent
+$\int\Theta\,d\nu\ge\Theta(\tfrac32\rho_1-\tfrac12)\ge\Theta(-\tfrac12)$, donc
+$S(s)\ge\tfrac13\Theta(1)+\tfrac23\Theta(-\tfrac12)$, qui est la valeur de $S$ pour $ABC$ ; comme $\rho_0=1$ et
+$\rho_{-k}=\rho_k$, la différence vaut deux fois la première somme de l'énoncé. En cas d'égalité, la croissance
+stricte impose $\rho_1=0$ et la convexité stricte impose $\nu=\delta_{-1/2}$ : alors $\rho_k=[3\mid k]$, et
+$\rho_3=1$ dit que $s_{i+3}=s_i$ pour tout $i$.
+
+\emph{Majorer.} Une fonction convexe est sous sa corde :
+$\Theta(u)\le\tfrac{1+u}2\Theta(1)+\tfrac{1-u}2\Theta(-1)$. Si $\rho_1=0$, on intègre : $S(s)\le\tfrac12\Theta(1)
++\tfrac12\Theta(-1)$, la valeur de $S$ pour $AB$ ; l'égalité force $w$ à ne charger que $u=\pm1$, d'où
+$\rho_k=[2\mid k]$ et $s_{i+2}=s_i$.
+\end{proof}
+
+La minoration avec la condition « couches voisines différentes » est la proposition du tour~9 du journal ; le
+tour~10 a remarqué qu'elle reste vraie sans cette condition, parce que $\Theta$ est croissante. Cette preuve est
+écrite sur le papier ; elle n'est pas en Lean et aucun humain ne l'a relue.
+
+\section{Ce que la machine a vérifié}
+
+\begin{itemize}
+\item \emph{Sans condition} (H132) : pour les \TourDixClassesTrois{} classes de mots de longueur au plus 10 sur trois
+lettres (deux mots de même longueur sont dans la même classe quand ils ont les mêmes $\rho_k$, qui seuls
+comptent ici), la première somme est positive en 19 valeurs de $x$, sauf pour les répétitions de $ABC$, où elle est
+nulle (arithmétique exacte, avec une borne rigoureuse de la queue).
+\item \emph{Couches en nid d'abeilles} (H131) : pour des couches de type graphite, le nombre de paires d'atomes à
+distance donnée suit une formule où intervient $\rho_k(s)$, vérifiée pour six mots et toutes les distances
+carrées jusqu'à 60 (\TourDixPaires{} cas) ; pour tout mot et toute distance, c'est un argument de comptage écrit,
+non vérifié par une machine. Le couplage entre couches devient alors la fonction thêta cubique
+$b(q)=\prod_j(1-q^j)^3/(1-q^{3j})$ des frères Borwein \citep{BorweinBorwein1991}, positive sur $(0,1)$, et le
+même énoncé place l'empilement rhomboédrique $ABC$ sous l'empilement de Bernal $AB$.
+\item \emph{Quatre positions} (H135) : avec quatre positions équivalentes, le cycle $ABCD$ est le seul minimum
+parmi \TourDixClassesQuatre{} classes de mots de longueur au plus 10, mais la preuve ci-dessus ne s'étend pas : sa borne de Jensen n'est
+pas atteinte. C'est une observation, pas un théorème.
+\end{itemize}
+
+Ce sont des énergies gaussiennes de couches idéales, pas des cristaux réels. Le résultat publié le plus proche est
+celui de Bétermin et Petrache \citep{BeterminPetrache2017}, dont six pages ont été lues : il donne le minimum parmi
+tous les empilements périodiques quand l'échelle est assez grande, et pour toute échelle parmi les empilements de
+période bornée. On n'a pas établi si l'énoncé ci-dessus en découle.
+Aucune nouveauté n'est revendiquée.
+
+\section{Retour sur \texorpdfstring{$E_8$}{E8} : deux sommes chargées}
+
+Le chapitre~\ref{ch:e8} comptait les racines de $E_8$. Le tour~10 a pesé ses vecteurs par un signe. Avec la racine
+$v=(1,1,0,\dots,0)$, posons $B(m)=\sum_{x\in E_8,\ \|x\|^2=2m}(-1)^{\ps xv}$. Par énumération de $E_8$ pour
+$1\le m\le10$, puis par les séries thêta pour $1\le m\le2000$ (\TourDixCasEhuit{} cas en tout),
+\[
+  B(m)=16\,\sigma_3(m)-288\,\sigma_3(m/2)+512\,\sigma_3(m/4),
+\]
+où $\sigma_3(n)$ est la somme des cubes des diviseurs de $n$ (et $0$ si $n$ n'est pas entier) (H119). Pour tout $m\ge1$,
+cela découlerait de l'absence de forme parabolique de poids 4 pour $\Gamma_0(4)$, un fait cité et non vérifié
+ici. Avec le caractère de noyau $D_8$, on retrouve la série $\theta_4^8$, la somme alternée de $\Z^8$ (H118,
+classique). Comme pour $\tau$ au chapitre~\ref{ch:tau}, ce sont des sommes de puissances de diviseurs : leurs
+séries de Dirichlet sont des produits eulériens.

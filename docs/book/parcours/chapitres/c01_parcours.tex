@@ -10,7 +10,7 @@ Ce livre suit ce fil d'un bout à l'autre, et il le fait d'une manière particul
 écrit dans le langage de l'assistant de preuve Lean~4 et vérifié par son noyau. Le dépôt dont il est tiré contient
 bien d'autres choses (\RegistreTotal{} hypothèses numérotées, dont \RegistreGardees{} gardées, \RegistreConnues{}
 retrouvées dans la littérature, \RegistreFausses{} réfutées et \RegistreEcartees{} écartées). Ici on ne suit
-qu'une ligne, avec deux détours.
+qu'une ligne, avec trois détours.
 
 \begin{center}
 \begin{tikzpicture}[
@@ -37,14 +37,14 @@ qu'une ligne, avec deux détours.
 \end{tikzpicture}
 \end{center}
 
-Les deux détours : les 240 racines de $E_8$, qui forment un design de force 7 (chapitre~\ref{ch:e8}), et une
+Les trois détours : les 240 racines de $E_8$, qui forment un design de force 7 (chapitre~\ref{ch:e8}) ; une
 hypothèse du registre sur trois fonctions mock thêta de Ramanujan (\emph{mock theta functions}), menée
-jusqu'à une preuve
-(chapitre~\ref{ch:mock}).
+jusqu'à une preuve (chapitre~\ref{ch:mock}) ; et un problème d'empilement de couches tiré du dixième tour du
+registre, où reviennent les séries thêta (chapitre~\ref{ch:empilements}).
 
 \section*{Comment lire ce livre}
 
-On y trouve quatre sortes d'affirmations, et il vaut mieux ne pas les confondre.
+On y trouve cinq sortes d'affirmations, et il vaut mieux ne pas les confondre.
 
 \begin{description}[leftmargin=7mm, style=nextline]
 \item[Théorème, proposition, lemme.] L'énoncé est démontré en Lean. Il est suivi d'une démonstration en mots,
@@ -53,6 +53,8 @@ démonstration en mots est une explication : c'est l'énoncé Lean que le noyau 
 \item[Énoncé classique (non formalisé ici).] Il vient de la littérature et n'est pas en Lean dans ce dépôt. Il
 est là pour situer le reste. Quand une référence de la bibliographie porte une note, celle-ci dit si le texte a été ouvert pour ce
 travail ; une référence sans note ne l'a pas été.
+\item[Énoncé démontré sur le papier (pas en Lean).] Un seul, au chapitre~\ref{ch:empilements} : la preuve est
+écrite en mots, personne ne l'a vérifiée en Lean, et aucun humain ne l'a relue.
 \item[Calcul exact.] Un programme en arithmétique exacte (entiers et fractions) a recalculé le nombre, sans
 partager de code avec les fichiers Lean. C'est un second calcul, pas une preuve.
 \item[Ce qui manque.] Le chapitre~\ref{ch:ouvert} en fait la liste. Le point le plus important est dit dès

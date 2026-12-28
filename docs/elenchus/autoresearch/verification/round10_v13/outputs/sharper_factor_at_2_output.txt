@@ -1,0 +1,7 @@
+H125 sigma=2.2 M_upper=1.0912880408 factor<=0.6425247815 sharpened<=0.7011796107 < 1
+H126 sigma=3.3 M_upper=4.1233643484 factor<=0.8156538511 sharpened<=3.3632380110 < 4
+ok    max of |1-4X|/|1-X| on |X| = x is (1+4x)/(1+x), x = 0.01..0.49
+ok    H125: sharpened bound at 2.2 < 1
+ok    H125: control, the bound of the result file at 2.2 > 1
+ok    H126: sharpened bound at 3.3 < 4
+ok    H126: control, the bound of the result file at 3.3 > 4

@@ -1,0 +1,75 @@
+'DualScale.Niemeier.RootDesign.rootReflection_rootReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.form_rootReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.sum_rootReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootForm_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootForm_rootReflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootForm_of_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootForm_of_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.card_mul_rootForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.diagramConnected_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.diagramConnected_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.diagramConnected_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.mem_rootSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSet_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.ncard_rootSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSum_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootReflection_mem_rootSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.card_mul_rootSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.diagramConnected_cartanMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rank_mul_rootSum_rootLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSet_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSum_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.isPosDef_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSum_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSum_sumRootLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSum_sumRootLattice_of_coxeter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Niemeier.RootDesign.two_mul_numRoots_of_rootSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.exists_numRoots_eq' depends on axioms: [propext]
+'DualScale.Niemeier.RootDesign.rootSum_sumRootLattice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSum_sumRootLattice_iff_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSum_rootLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSet_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.rootSum_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.twelve_mul_rootSum_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.tau_mul_rootSum_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.int_sq_le_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.mem_unitRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.inner_realisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.norm_sq_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.sqrt_two_inv_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.norm_of_mem_unitRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.neg_mem_unitRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.injective_of_isPosDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.injective_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.card_unitRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.sum_inner_mul_inner_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.sum_unitRoots_inner_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.isSphericalDesign_three_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Niemeier.RootDesign.not_isSphericalDesign_four_unitRoots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Niemeier.RootDesign.not_isSphericalDesign_four_unitRoots_of_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Niemeier.RootDesign.niemeier_roots_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.niemeier_isSphericalDesign_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Niemeier.RootDesign.niemeier_not_isSphericalDesign_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Niemeier.RootDesign.niemeier_strength_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.niemeier_isSphericalDesign_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DualScale.Niemeier.RootDesign.tau_to_root_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.niemeier_exists_realisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.RootDesign.niemeier_exists_design' depends on axioms: [propext, Classical.choice, Quot.sound]

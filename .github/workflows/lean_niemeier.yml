@@ -2,7 +2,8 @@ name: lean-niemeier
 
 # Compiles the second Lake package, dualscale/lean-niemeier (Lean v4.36.0; TauCeti, Mathlib and
 # lean-m5 of SocrateAI-Scientific-FrustratedOptimality at the commits of lake-manifest.json),
-# and compares the axioms of its theorems with the committed ledger AXIOMS.txt.
+# and compares the axioms of its theorems with the committed ledgers AXIOMS.txt and
+# ROOT_DESIGN_AXIOMS.txt.
 # dualscale_ci.yml does not build this package.
 #
 # First run, or after a change of toolchain or manifest: Lake compiles about 400 modules of
@@ -13,12 +14,14 @@ on:
     paths:
       - 'dualscale/lean-niemeier/**'
       - 'dualscale/lean/DualScale/Elenchus/**'
+      - 'dualscale/ci/root_design_audit.py'
       - '.github/workflows/lean_niemeier.yml'
   push:
     branches: [ main ]
     paths:
       - 'dualscale/lean-niemeier/**'
       - 'dualscale/lean/DualScale/Elenchus/**'
+      - 'dualscale/ci/root_design_audit.py'
       - '.github/workflows/lean_niemeier.yml'
   workflow_dispatch:
 
@@ -102,6 +105,15 @@ jobs:
         run: |
           lake lean Niemeier/Audit.lean > "$RUNNER_TEMP/audit.out"
           python3 check_axioms.py "$RUNNER_TEMP/audit.out" AXIOMS.txt
+
+      - name: The audit file of the root designs lists the theorems of its two sources
+        working-directory: ${{ github.workspace }}
+        run: python3 dualscale/ci/root_design_audit.py --check
+
+      - name: Axioms of the root designs, against ROOT_DESIGN_AXIOMS.txt
+        run: |
+          lake lean Niemeier/RootDesignAudit.lean > "$RUNNER_TEMP/root_design_audit.out"
+          python3 check_axioms.py "$RUNNER_TEMP/root_design_audit.out" ROOT_DESIGN_AXIOMS.txt
 
       - name: Static audit of the sources (sorry, admit, axiom declarations)
         working-directory: ${{ github.workspace }}

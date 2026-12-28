@@ -1,0 +1,12 @@
+overlay: 0 new link(s) to TauCeti's build
+plan: 1 module(s), 1 job(s)
+=== Niemeier.Frustrated [Niemeier/Frustrated.lean]: rc=0 18s
+'DualScale.Niemeier.niemeier_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.frustrated_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.abs_tau_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.leechCoeff_eq_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.int_representationNumber_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.leech_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+built 1/1

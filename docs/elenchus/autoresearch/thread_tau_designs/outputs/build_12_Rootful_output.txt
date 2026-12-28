@@ -1,0 +1,13 @@
+overlay: 0 new link(s) to TauCeti's build
+plan: 1 module(s), 1 job(s)
+=== Niemeier.Rootful [Niemeier/Rootful.lean]: rc=0 12s
+'DualScale.Niemeier.niemeier_isNiemeierTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_sub_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_mod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.e8Cubed_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_eq_leech_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_representationNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.niemeier_four_lt_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+built 1/1

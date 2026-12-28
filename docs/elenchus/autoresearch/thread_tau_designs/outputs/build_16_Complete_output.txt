@@ -1,0 +1,12 @@
+overlay: 0 new link(s) to TauCeti's build
+plan: 1 module(s), 1 job(s)
+=== Niemeier.Complete [Niemeier/Complete.lean]: rc=0 38s
+'DualScale.Niemeier.not_atMost_twentyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.complete_of_atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.thetaZ_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.thetaZ_of_atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.leech_of_no_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.roots_le_of_atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.represents_of_atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DualScale.Niemeier.roots_d24' depends on axioms: [propext, Classical.choice, Quot.sound]
+built 1/1

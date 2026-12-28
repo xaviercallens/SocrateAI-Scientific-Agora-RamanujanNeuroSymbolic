@@ -1,0 +1,275 @@
+⚠ [6397/6407] Replayed DualScale.Elenchus.LostNotebook.RogersRamanujan
+warning: ../lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean: imports `Mathlib.RingTheory.PowerSeries.PiTopology` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean: imports `Mathlib.RingTheory.PowerSeries.NoZeroDivisors` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean: imports `Mathlib.Combinatorics.Enumerative.Partition.Glaisher` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6398/6407] Ran DualScale.Elenchus.LostNotebook.RogersRamanujan:irArts
+warning: ../lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean: imports `Mathlib.RingTheory.PowerSeries.PiTopology` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean: imports `Mathlib.RingTheory.PowerSeries.NoZeroDivisors` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/LostNotebook/RogersRamanujan.lean: imports `Mathlib.Combinatorics.Enumerative.Partition.Glaisher` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6405/6407] Replayed DualScale.Elenchus.Autoresearch.JacobiCube
+warning: compat/DualScale/Elenchus/Autoresearch/JacobiCube.lean: imports `Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: compat/DualScale/Elenchus/Autoresearch/JacobiCube.lean:214:54: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6406/6407] Ran DualScale.Elenchus.Autoresearch.JacobiCube:irArts
+warning: compat/DualScale/Elenchus/Autoresearch/JacobiCube.lean: imports `Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18282] Replayed DualScale.Elenchus.Autoresearch.H06
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.RingTheory.PowerSeries.Expand` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.RingTheory.PowerSeries.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.RingTheory.PowerSeries.Trunc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.FieldTheory.Finite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18282] Ran DualScale.Elenchus.Autoresearch.H06:irArts
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.RingTheory.PowerSeries.Expand` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.RingTheory.PowerSeries.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.RingTheory.PowerSeries.Trunc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/H06.lean: imports `Mathlib.FieldTheory.Finite.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19058/19105] Replayed FrustratedOptimality.LeechCoeff
+warning: ../lean/FrustratedOptimality/LeechCoeff.lean: imports `Mathlib.NumberTheory.LSeries.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/FrustratedOptimality/LeechCoeff.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Misc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/FrustratedOptimality/LeechCoeff.lean: imports `Mathlib.Analysis.PSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19059/19105] Ran FrustratedOptimality.LeechCoeff:irArts
+warning: ../lean/FrustratedOptimality/LeechCoeff.lean: imports `Mathlib.NumberTheory.LSeries.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/FrustratedOptimality/LeechCoeff.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Misc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/FrustratedOptimality/LeechCoeff.lean: imports `Mathlib.Analysis.PSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19060/19105] Replayed FrustratedOptimality.LeechTau
+warning: compat/FrustratedOptimality/LeechTau.lean: imports `Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19061/19105] Ran FrustratedOptimality.LeechTau:irArts
+warning: compat/FrustratedOptimality/LeechTau.lean: imports `Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [19062/19105] Replayed LeechM5.Bridge
+info: LeechM5/Bridge.lean:59:0: 'FrustratedOptimality.Leech.leechCoeff_eq_representationNumber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LeechM5/Bridge.lean:60:0: 'FrustratedOptimality.Leech.LSeries_leechCoeff_eq_representationNumber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: LeechM5/Bridge.lean:61:0: 'FrustratedOptimality.Leech.leechLattice_LSeriesSummable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LeechM5/Bridge.lean:62:0: 'FrustratedOptimality.Leech.leechLattice_LSeries_ne_zero_of_fourteen_le_re' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [19064/19105] Replayed FrustratedOptimality.LeechHecke
+warning: compat/FrustratedOptimality/LeechHecke.lean: imports `Mathlib.NumberTheory.ModularForms.Petersson` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: compat/FrustratedOptimality/LeechHecke.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: compat/FrustratedOptimality/LeechHecke.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19065/19105] Ran FrustratedOptimality.LeechHecke:irArts
+warning: compat/FrustratedOptimality/LeechHecke.lean: imports `Mathlib.NumberTheory.ModularForms.Petersson` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: compat/FrustratedOptimality/LeechHecke.lean: imports `Mathlib.Analysis.Real.Pi.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: compat/FrustratedOptimality/LeechHecke.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19066/19105] Replayed FrustratedOptimality.LeechZeta
+warning: ../lean/FrustratedOptimality/LeechZeta.lean: imports `Mathlib.NumberTheory.LSeries.Dirichlet` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/FrustratedOptimality/LeechZeta.lean: imports `Mathlib.NumberTheory.LSeries.Linearity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/FrustratedOptimality/LeechZeta.lean: imports `Mathlib.NumberTheory.ModularForms.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19067/19105] Ran FrustratedOptimality.LeechZeta:irArts
+warning: ../lean/FrustratedOptimality/LeechZeta.lean: imports `Mathlib.NumberTheory.LSeries.Dirichlet` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/FrustratedOptimality/LeechZeta.lean: imports `Mathlib.NumberTheory.LSeries.Linearity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/FrustratedOptimality/LeechZeta.lean: imports `Mathlib.NumberTheory.ModularForms.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19068/19105] Replayed DualScale.Elenchus.Autoresearch.SphericalDesign
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.MeasureTheory.Constructions.HaarToSphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.MeasureTheory.Integral.Average` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Reflection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Analysis.Normed.Lp.MeasurableSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Algebra.MvPolynomial.Degrees` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Algebra.MvPolynomial.Eval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:892:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.mem_polyFun_iff_mvPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:893:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMeasure_eq_addHaar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:894:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMeasure_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:895:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:896:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:897:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_radial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:898:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_inner_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:899:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.sphereMean_inner_pow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:900:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:901:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_iff_mvPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:902:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_euclideanSpace_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:903:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:904:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:905:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.sum_pow_eq_of_norm_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:906:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.sum_pow_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:907:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.sum_inner_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:908:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.sum_inner_pow_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:909:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.not_isSphericalDesign_one_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:910:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.card_eq_of_second_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:911:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_three_of_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:912:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_three_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:913:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_three_iff_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:914:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_five_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:915:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.isSphericalDesign_five_iff_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean:916:0: 'DualScale.Elenchus.Autoresearch.SphericalDesign.IsSphericalDesign.five_of_four_of_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [19069/19105] Ran DualScale.Elenchus.Autoresearch.SphericalDesign:irArts
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.MeasureTheory.Constructions.HaarToSphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.MeasureTheory.Integral.Average` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Reflection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Analysis.Normed.Lp.MeasurableSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Algebra.MvPolynomial.Degrees` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Algebra.MvPolynomial.Eval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19072/19105] Replayed DualScale.Elenchus.LostNotebook.PartitionMod5
+warning: ../lean/DualScale/Elenchus/LostNotebook/PartitionMod5.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19073/19105] Ran DualScale.Elenchus.LostNotebook.PartitionMod5:irArts
+warning: ../lean/DualScale/Elenchus/LostNotebook/PartitionMod5.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19078/19105] Replayed DualScale.Elenchus.Autoresearch.Tau691
+warning: ../lean/DualScale/Elenchus/Autoresearch/Tau691.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Misc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19079/19105] Ran DualScale.Elenchus.Autoresearch.Tau691:irArts
+warning: ../lean/DualScale/Elenchus/Autoresearch/Tau691.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Misc` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19080/19105] Replayed DualScale.Elenchus.Autoresearch.Tau691Unconditional
+warning: ../lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean: imports `Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean: imports `Mathlib.Analysis.Complex.LocallyUniformLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19081/19105] Ran DualScale.Elenchus.Autoresearch.Tau691Unconditional:irArts
+warning: ../lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean: imports `Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean: imports `Mathlib.Analysis.Complex.LocallyUniformLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ../lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean: imports `Mathlib.Analysis.Calculus.Deriv.Polynomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [19082/19105] Replayed DualScale.Elenchus.Autoresearch.Tau691Corollaries
+warning: ../lean/DualScale/Elenchus/Autoresearch/Tau691Corollaries.lean:101:21: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: ../lean/DualScale/Elenchus/Autoresearch/Tau691Corollaries.lean:101:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [19086/19105] Replayed Niemeier.Bridge
+info: Niemeier/Bridge.lean:194:0: 'DualScale.Niemeier.representationNumber_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Bridge.lean:195:0: 'DualScale.Niemeier.representationNumber_sub_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Bridge.lean:196:0: 'DualScale.Niemeier.int_representationNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Bridge.lean:197:0: 'DualScale.Niemeier.int_sub_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Bridge.lean:198:0: 'DualScale.Niemeier.int_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Bridge.lean:199:0: 'DualScale.Niemeier.int_mod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Bridge.lean:200:0: 'DualScale.Niemeier.isNiemeierTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Bridge.lean:201:0: 'DualScale.Niemeier.leech_isNiemeierTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Bridge.lean:202:0: 'DualScale.Niemeier.leech_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Bridge.lean:203:0: 'DualScale.Niemeier.leech_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19088/19105] Replayed Niemeier.Rootful
+info: Niemeier/Rootful.lean:119:0: 'DualScale.Niemeier.niemeier_isNiemeierTheta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Rootful.lean:120:0: 'DualScale.Niemeier.niemeier_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Rootful.lean:121:0: 'DualScale.Niemeier.niemeier_sub_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Rootful.lean:122:0: 'DualScale.Niemeier.niemeier_mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Rootful.lean:123:0: 'DualScale.Niemeier.niemeier_mod_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Rootful.lean:124:0: 'DualScale.Niemeier.e8Cubed_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Rootful.lean:125:0: 'DualScale.Niemeier.niemeier_eq_leech_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Rootful.lean:126:0: 'DualScale.Niemeier.niemeier_representationNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Rootful.lean:127:0: 'DualScale.Niemeier.niemeier_four_lt_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [19090/19105] Replayed Niemeier.Ramanujan
+warning: Niemeier/Ramanujan.lean: imports `Mathlib.NumberTheory.ModularForms.RamanujanFormula` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Niemeier/Ramanujan.lean:438:0: 'DualScale.Niemeier.Ramanujan.ramanujan_E2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:440:0: 'DualScale.Niemeier.Ramanujan.ramanujan_E4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:442:0: 'DualScale.Niemeier.Ramanujan.ramanujan_E6' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:444:0: 'DualScale.Niemeier.Ramanujan.tauSeries_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:446:0: 'DualScale.Niemeier.Ramanujan.tauSeries_five_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:448:0: 'DualScale.Niemeier.Ramanujan.tau_mod36' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:450:0: 'DualScale.Niemeier.Ramanujan.tau_mod9_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:452:0: 'DualScale.Niemeier.Ramanujan.tau_mod4_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:454:0: 'DualScale.Niemeier.Ramanujan.tau_mod3_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:456:0: 'DualScale.Niemeier.Ramanujan.neg_ctrl_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:458:0: 'DualScale.Niemeier.Ramanujan.sigma_one_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Ramanujan.lean:460:0: 'DualScale.Niemeier.Ramanujan.sigma_one_three_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [19091/19105] Ran Niemeier.Ramanujan:irArts
+warning: Niemeier/Ramanujan.lean: imports `Mathlib.NumberTheory.ModularForms.RamanujanFormula` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [19092/19105] Replayed Niemeier.Shells
+info: Niemeier/Shells.lean:286:0: 'DualScale.Niemeier.tau_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:288:0: 'DualScale.Niemeier.leech_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:290:0: 'DualScale.Niemeier.leech_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:292:0: 'DualScale.Niemeier.niemeier_dvd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:294:0: 'DualScale.Niemeier.niemeier_dvd24' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:296:0: 'DualScale.Niemeier.niemeier_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:298:0: 'DualScale.Niemeier.int_mod_thirtysix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:300:0: 'DualScale.Niemeier.niemeier_sub_leech_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:302:0: 'DualScale.Niemeier.thetaZ_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:304:0: 'DualScale.Niemeier.e8Cubed_d16e8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:306:0: 'DualScale.Niemeier.card_coxeterNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:308:0: 'DualScale.Niemeier.neg_ctrl_card_coxeterNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:310:0: 'DualScale.Niemeier.niemeier_isometry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:312:0: 'DualScale.Niemeier.niemeier_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Shells.lean:314:0: 'DualScale.Niemeier.niemeier_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19094/19105] Replayed Niemeier.Frustrated
+info: Niemeier/Frustrated.lean:168:0: 'DualScale.Niemeier.niemeier_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Frustrated.lean:169:0: 'DualScale.Niemeier.niemeier_LSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Frustrated.lean:170:0: 'DualScale.Niemeier.niemeier_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Frustrated.lean:171:0: 'DualScale.Niemeier.frustrated_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Frustrated.lean:172:0: 'DualScale.Niemeier.abs_tau_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Frustrated.lean:173:0: 'DualScale.Niemeier.leechCoeff_eq_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Frustrated.lean:174:0: 'DualScale.Niemeier.int_representationNumber_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Frustrated.lean:175:0: 'DualScale.Niemeier.leech_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19096/19105] Replayed Niemeier.Complete
+info: Niemeier/Complete.lean:181:0: 'DualScale.Niemeier.not_atMost_twentyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Complete.lean:183:0: 'DualScale.Niemeier.complete_of_atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Complete.lean:185:0: 'DualScale.Niemeier.thetaZ_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Complete.lean:187:0: 'DualScale.Niemeier.thetaZ_of_atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Complete.lean:189:0: 'DualScale.Niemeier.leech_of_no_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Complete.lean:191:0: 'DualScale.Niemeier.roots_le_of_atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Complete.lean:193:0: 'DualScale.Niemeier.represents_of_atMost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/Complete.lean:195:0: 'DualScale.Niemeier.roots_d24' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19098/19105] Replayed Niemeier.RootSystems
+info: Niemeier/RootSystems.lean:383:0: 'DualScale.Niemeier.RootSystems.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/RootSystems.lean:385:0: 'DualScale.Niemeier.RootSystems.arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/RootSystems.lean:387:0: 'DualScale.Niemeier.RootSystems.tbl_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/RootSystems.lean:389:0: 'DualScale.Niemeier.RootSystems.row_components' does not depend on any axioms
+info: Niemeier/RootSystems.lean:391:0: 'DualScale.Niemeier.RootSystems.types_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/RootSystems.lean:393:0: 'DualScale.Niemeier.RootSystems.components_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/RootSystems.lean:395:0: 'DualScale.Niemeier.RootSystems.components_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/RootSystems.lean:397:0: 'DualScale.Niemeier.RootSystems.existsUnique_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/RootSystems.lean:399:0: 'DualScale.Niemeier.RootSystems.ncard_root_systems' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Niemeier/RootSystems.lean:401:0: 'DualScale.Niemeier.RootSystems.not_row_a23_a1' depends on axioms: [propext, Classical.choice, Quot.sound]

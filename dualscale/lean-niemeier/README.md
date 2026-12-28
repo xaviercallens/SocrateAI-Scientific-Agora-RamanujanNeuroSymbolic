@@ -17,6 +17,10 @@ none of them and recomputed the arithmetic with its own exact scripts: no wrong 
 statement; one rounded bound corrected in `H71.md`; the header of `RealZeroIntervals` reworded
 ("a real zero", not "the real zero": uniqueness is not proved). Its report is summarised in
 `docs/elenchus/autoresearch/DISCOVERIES.md`, section (viii.2).
+Two files were added on 2026-12-27, `RootDesign` and `RootDesignSpherical` (the roots of the 23
+lattices as a spherical design). Their checks, and what a model of another family read of them,
+are in `docs/elenchus/autoresearch/thread_tau_designs/README.md`; the paragraphs of this file dated
+2026-12-25 and 2026-12-26 do not cover them.
 A second AI agent read TauCeti's definitions of the 23 lattices, and a third read the
 statements of `Ramanujan`, `Shells`, `Hecke`, `Zeros` and `Complete` against this file
 (`REVIEW_DEFINITIONS.md`, sections 1 to 5 and section 6). The statements of `Bridge`, `Rootful`
@@ -40,7 +44,7 @@ imports four things:
 
 | from | what |
 |---|---|
-| `../lean` | the integer `tau` (coefficients of `X ∏ (1 - Xⁿ)^24`), `IsNiemeierTheta`, the congruences |
+| `../lean` | the integer `tau` (coefficients of `X ∏ (1 - Xⁿ)^24`), `IsNiemeierTheta`, the congruences; since 2026-12-27 the definition of a spherical design (`SphericalDesign.lean`, used by `RootDesignSpherical.lean` only) |
 | TauCeti | the Leech lattice, the 23 Niemeier lattices with roots, modularity of theta series, the rank-24 formula over `ℂ`, pairwise non-isometry of the 24, the Hecke relations for the discriminant |
 | FrustratedOptimality | `leechCoeff`, the analytic `tau`, the Hecke bound `‖τ(n)‖ ≤ (6/5) n⁶` (M2e), the Leech Dirichlet series (M2), the certified zero (M3), the bridge M5 |
 | Mathlib (November 2026) | Ramanujan's differential equations for `E₂, E₄, E₆` on the upper half-plane |
@@ -281,6 +285,10 @@ forms of weight 14); (3) the uniqueness of the lattice with a given root system 
 for `A₁²⁴` the uniqueness of the Golay code) and the uniqueness of the Leech lattice (Conway).
 Completeness of the table of 24 therefore still rests on the hypothesis `AtMost 24` of
 `Complete.lean`. Experiment H70 checks the content of (1) on explicit roots, outside Lean.
+Since 2026-12-27 `RootDesign.lean` (below) has the algebraic half of (1) for orthogonal sums of
+root lattices: the sum over the roots is a multiple of the form exactly when all components
+have one Coxeter number. The analytic half of (1), and the fact that the roots of a lattice
+form such a sum, are still missing.
 
 ### `Niemeier/RealZeroIntervals.lean` (one unit interval that contains a real zero; hypothesis H71; added 2026-12-26)
 
@@ -347,6 +355,56 @@ Not proved: that `phi` is a modular form for `Γ₀(2)`, and the reading of `Tr`
 One `#print axioms` line for each of the 169 theorems printed by the fourteen files above.
 `AXIOMS.txt` is its output.
 
+### `Niemeier/RootDesign.lean`, `Niemeier/RootDesignSpherical.lean` (the roots of the 23 lattices as a spherical design; added 2026-12-27)
+
+The whole line from the congruence modulo 691 to these two files, the proofs in words, the
+checks and what is missing: `docs/elenchus/autoresearch/thread_tau_designs/README.md`. A root is a
+vector of norm 2; `h` is the Coxeter number of a row and `N` its lattice.
+
+`RootDesign.lean` (lattices and bilinear forms over `ℚ`; no real space):
+
+- `card_mul_rootForm`: for a symmetric non-degenerate bilinear form `B` over `ℚ` and a finite set
+  `S` of vectors with `B(v, v) = 2` in a space of
+  dimension `n`, closed under its reflections, that holds a basis whose vectors are pairwise at
+  0 or -1 with a connected graph: `n ∑_{v ∈ S} B(v, x) B(v, y) = 2 |S| B(x, y)`.
+- `rank_mul_rootSum_rootLattice`: for TauCeti's root lattice of a valid simply laced type,
+  `rank · rootSum = 2 · numRoots · form`, where `rootSum L x y` is the sum of `(v, x)(v, y)`
+  over the roots `v` of `L`.
+- `rootSum_sumRootLattice_iff`: for a list of components, the root sum of the orthogonal sum of
+  their root lattices is a multiple of the form if and only if all components have one Coxeter
+  number. `rootSum_sumRootLattice_iff_row`: with total rank 24, if and only if the list is that
+  of a row of the table (through `components_iff` of `RootSystems.lean`).
+- `rootSum_lattice`: for each row, `rootSum N = 2h · form`. `tau_mul_rootSum_lattice`: for
+  every `m` (both sides vanish at `m = 0`), `12 τ(m) · rootSum N = (r_N(2m) - r_Λ(2m)) · form`.
+
+`RootDesignSpherical.lean` (the same in a real Euclidean space, with `IsSphericalDesign` of
+`../lean`):
+
+- `unitRoots L hL φ`: the finite set of the `φ(v)/√2`, `v` a root of the positive definite
+  lattice `L`, for a `ℤ`-linear map `φ` from the lattice to a Euclidean space. The statements
+  ask that `φ` keeps the scalar product ("a realisation").
+- `isSphericalDesign_three_unitRoots`: for a positive definite lattice that has a root and
+  whose root sum is a multiple of the form, in a realisation that spans the space, the unit
+  roots are a spherical 3-design. `not_isSphericalDesign_four_unitRoots`: in a space of
+  dimension 10 or more the unit roots of a positive definite integral lattice are not a
+  4-design.
+- `niemeier_isSphericalDesign_three`, `niemeier_not_isSphericalDesign_four`,
+  `niemeier_isSphericalDesign_iff`: for each row, in every such realisation that spans, the unit
+  roots are a `t`-design exactly for `t ≤ 3`. `niemeier_exists_design`: a realisation exists.
+- `tau_to_root_design`: the congruence modulo 691, the divisibility by 65520, the relation
+  between the theta series, the number of roots, the two design statements and the product of
+  the two sides, in one statement.
+
+Reading. The design property is proved from the root systems, row by row; no modular form is
+used. The last part of `tau_to_root_design` is the conjunction of two facts proved separately:
+it does not derive the design from `τ`. Venkov's argument, which gives the identity of
+`rootSum_lattice` for every even unimodular lattice of rank 24 from the absence of cusp forms of
+weight 14, is not formalised.
+
+`Niemeier/RootDesignAudit.lean` holds one `#print axioms` line for each theorem and lemma of the
+two files; it is written by `dualscale/ci/root_design_audit.py`, and `ROOT_DESIGN_AXIOMS.txt` is
+its output. `Audit.lean` and `AXIOMS.txt` are unchanged and do not list these two files.
+
 ## What must be trusted
 
 - The Lean kernel, `propext`, `Classical.choice`, `Quot.sound` (see `AXIOMS.txt`).
@@ -362,13 +420,19 @@ One `#print axioms` line for each of the 169 theorems printed by the fourteen fi
 - For `ComplexZero.lean`: the general certificate checker `LeechZeroGen` of FrustratedOptimality
   (its `lean/` directory), compiled here from a copy with three added `set_option` lines (see
   "compat"), and the two `decide +kernel` evaluations, which the kernel replays.
+- For `RootDesign.lean` and `RootDesignSpherical.lean`: the definitions `IsSphericalDesign`,
+  `polyFun`, `sphereMean` of `../lean` (`SphericalDesign.lean`), and the definitions of the two
+  files: `rootReflection`, `rootSet`, `rootSum`, `DiagramConnected`, `sumRootLattice`,
+  `unitRoots`. `ROOT_DESIGN_AXIOMS.txt` lists their axioms.
 
 ## What is NOT proved
 
 - **Completeness of the table of 24** (Niemeier's classification). `Complete.lean` proves it
   only from the hypothesis `AtMost 24`. `RootSystems.lean` proves the enumeration step (23
   root systems) and nothing else: Venkov's lemma and the uniqueness of the lattice for each
-  root system are not formalised. An earlier version of this file also said that
+  root system are not formalised (since 2026-12-27 `RootDesign.lean` has the algebraic half of
+  Venkov's lemma for orthogonal sums of root lattices, and not the analytic half). An earlier
+  version of this file also said that
   nothing proves the 23 lattices distinct: that was wrong. TauCeti proves that the 24 rows are
   pairwise non-isometric, and `Shells.lean` restates it.
 - That the root system of a row is, as an abstract root system, the one in its name; and the
@@ -394,7 +458,8 @@ One `#print axioms` line for each of the 169 theorems printed by the fourteen fi
 `compat/DualScale/Elenchus/Autoresearch/JacobiCube.lean` is a copy of the file of `../lean` with
 four proof-only edits, needed because the constant `Polynomial.coeff` is no longer accepted in
 function position by the newer Mathlib. No statement changes. The exact difference is
-`compat.patch`. The nine other files of `../lean` compile unchanged under Lean v4.36.0.
+`compat.patch`. The other files of `../lean` named in `lakefile.toml` compile unchanged under
+Lean v4.36.0: nine until 2026-12-26, and `SphericalDesign.lean` since 2026-12-27.
 
 The files of FrustratedOptimality that need repairs are taken from that repository's own
 `lean-m5/compat`.
@@ -411,6 +476,9 @@ before `norm_value_leG` and before `slope_dataG`. No statement changes. The diff
 ## Build
 
 Two routes were run on 2026-12-25 and again on 2026-12-26 after the four new files. Neither downloads anything.
+Both were run again on 2026-12-27 for `RootDesign`, `RootDesignSpherical` and their audit file;
+what ran and its numbers are in `docs/elenchus/autoresearch/thread_tau_designs/RESULTS.md` (sections "The
+chain of modules" and "The second route"), and the results below are those of the earlier dates.
 
 ### Route 1: `build_local.py` (one `lean` per module)
 
@@ -561,6 +629,12 @@ the standard output (a message of Lake, or a warning of `Audit.lean` itself, whi
 the standard output), the step would fail and name the lines. The reports of the verifier and the
 producer's checks: `docs/elenchus/autoresearch/verification/round5/`.
 
+**2026-12-27.** Two steps were added for the two files of the root designs:
+`python3 dualscale/ci/root_design_audit.py --check`, and `lake lean Niemeier/RootDesignAudit.lean`
+compared with `ROOT_DESIGN_AXIOMS.txt` by `check_axioms.py`. The workflow had not run on a hosted
+runner with these two steps when this was written. The same commands were run offline, through
+`lake_local.py` (`docs/elenchus/autoresearch/thread_tau_designs/lake_route.py`).
+
 `lake env lean Niemeier/Audit.lean` does not work in this package: the module
 `FrustratedOptimality.LeechZeroGen` of the library `DualScaleCompat` is then looked up in the
 build directory of `lean-m5`. `lake lean Niemeier/Audit.lean` works.
@@ -579,6 +653,10 @@ alone, it passes. Not done: `leanchecker --fresh` (imports replayed too); a repl
 `.olean` files written by `lake build` (the replay is on those of route 1); a replay of the
 TauCeti modules that were already compiled, and of Mathlib.
 
+On 2026-12-27 `SphericalDesign` (of `../lean`), `RootDesign` and `RootDesignSpherical` were
+replayed the same way; the lines are in `docs/elenchus/autoresearch/thread_tau_designs/RESULTS.md`, and
+`REPLAY.md` does not list them.
+
 ### Other checks
 
 Run after the last source change of 2026-12-26: `python3 dualscale/ci/audit_lean.py` on
@@ -590,6 +668,9 @@ repository, none of them used here) and the mathesis gate on
 `../lean/DualScale/Elenchus/Autoresearch` (all checks pass). Under the main toolchain (Lean v4.34.0-rc2),
 `lake build` of `TauDerivative` and `TauStabilisation` in `../lean`, which recompiles the two
 files whose comments changed and everything that imports them: rc 0, no new warning.
+
+Run on 2026-12-27 with the three new files: `python3 dualscale/ci/audit_lean.py` on `Niemeier/`
+(the step `static_audit` of `docs/elenchus/autoresearch/thread_tau_designs/RESULTS.md`).
 
 Sources read on 2026-12-25: TauCeti at `d91980bd`; FrustratedOptimality at `c4df5a5` (the files
 used are identical in the working tree used by `build_local.py`).

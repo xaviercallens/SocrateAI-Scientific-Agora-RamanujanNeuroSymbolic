@@ -1,0 +1,10 @@
+overlay: 0 new link(s) to TauCeti's build
+plan: 1 module(s), 1 job(s)
+=== DualScale.Elenchus.Autoresearch.Tau691Corollaries [../lean/DualScale/Elenchus/Autoresearch/Tau691Corollaries.lean]: rc=0 19s
+/mnt/data/xdev-cache/worktrees/ram-open-items/dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691Corollaries.lean:101:21: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/mnt/data/xdev-cache/worktrees/ram-open-items/dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691Corollaries.lean:101:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+built 1/1

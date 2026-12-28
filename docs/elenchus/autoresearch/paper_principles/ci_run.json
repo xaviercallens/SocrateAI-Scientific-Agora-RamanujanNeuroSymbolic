@@ -1,13 +1,13 @@
 {
- "run": 52250582660,
+ "run": 52263753377,
  "workflow": "lean-autoresearch",
- "commit": "ae593781781791c044137be2c01d089b08bebb1a",
+ "commit": "67a1dadfd5c21ef56834e6c5fd9fbe775df15fb8",
  "event": "pull_request",
  "conclusion": "success",
- "started": "2026-12-28T07:45:55Z",
- "ended": "2026-12-28T07:57:55Z",
+ "started": "2026-12-28T09:13:16Z",
+ "ended": "2026-12-28T09:25:20Z",
  "job": "Autoresearch Lean files (build, axiom ledgers, kernel replay)",
- "duration": "11 min 32 s",
+ "duration": "11 min 56 s",
  "steps": [
   [
    "Set up job",
@@ -63,7 +63,7 @@
   "PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
   "PASS: 175 entries, identical to the ledger; 175 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
   "PASS: 145 entries, identical to the ledger; 145 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
-  "PASS: 54 entries, identical to the ledger; 54 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+  "PASS: 56 entries, identical to the ledger; 56 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
   "PASS: 105 entries, identical to the ledger; 105 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
   "PASS: 20 entries, identical to the ledger; 20 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
   "PASS: 125 entries, identical to the ledger; 121 with no axiom other than propext, Classical.choice, Quot.sound; 4 with no axiom",

@@ -421,7 +421,7 @@ proposed Lean code for the same four statements. That code did not compile as gi
 
 | Id | What is done | Where | What is left |
 |---|---|---|---|
-| O6b (revised) | The 240 roots of E₈, divided by √2, are a spherical 7-design and not an 8-design, with the definition of `SphericalDesign.lean`; the criterion for strength 7 of a set X = −X is proved on the way. Formalised before in other Lean projects with other definitions; no novelty claim | `SphericalDesignSeven.lean`, `E8SphericalDesign.lean`; ledger `E8_SPHERICAL_DESIGN_AXIOMS.txt` (`dualscale/ci/e8_spherical_design_audit.py`); checks in [../open_item_o6b_e8/](../open_item_o6b_e8/) | not restated in the index `PrinciplesOpenItems.lean` |
+| O6b (revised) | The 240 roots of E₈, divided by √2, are a spherical 7-design and not an 8-design, with the definition of `SphericalDesign.lean`; the criterion for strength 7 of a set X = −X is proved on the way. Formalised before in other Lean projects with other definitions; no novelty claim | `SphericalDesignSeven.lean`, `E8SphericalDesign.lean`; ledger `E8_SPHERICAL_DESIGN_AXIOMS.txt` (`dualscale/ci/e8_spherical_design_audit.py`); checks in [../open_item_o6b_e8/](../open_item_o6b_e8/); index `PrinciplesOpenItems.principle4_O6b_E8`, `principle4_O6b_E8_iff` (added 2026-12-28) | — |
 
 The same day, outside the list of open statements: the root shells of the 23 rootful Niemeier lattices
 (section 4; [../thread_tau_designs/](../thread_tau_designs/)) and H45 for every m
@@ -429,7 +429,7 @@ The same day, outside the list of open statements: the root shells of the 23 roo
 `H45Complete.lean` are in two more ledgers, `E8_SPHERICAL_DESIGN_AXIOMS.txt` and `H45_COMPLETE_AXIOMS.txt`, which
 the workflow `lean-autoresearch` checks since that day; those of lean-niemeier in `ROOT_DESIGN_AXIOMS.txt`.
 
-The index `PrinciplesOpenItems.lean` restates O2, O3, O5, O6, O6b and O10; its axioms and those of
+The index `PrinciplesOpenItems.lean` restates O2, O3, O5, O6, O6b, O6b revised (on E₈, since 2026-12-28) and O10; its axioms and those of
 `GenocchiCoefficient.lean` are in a fourth ledger, `JOURNAL_V1_AXIOMS.txt` (`dualscale/ci/journal_v1_audit.py`).
 The axioms of `SphericalDesign.lean` and `A2SphericalDesign.lean` are in a fifth, `SPHERICAL_DESIGN_AXIOMS.txt`
 (`dualscale/ci/spherical_design_audit.py`).

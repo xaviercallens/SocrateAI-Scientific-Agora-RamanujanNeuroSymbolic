@@ -88,8 +88,12 @@ def main() -> None:
     out.append("The crate has no dependency. It contains three programs.")
     out.append("")
     out.append("- `elenchus_checks` recomputes, with code that shares nothing with the Python experiments, the numerical "
-               "content of the kept hypotheses H71, H76, H81, H83, H84, H85, H87 and H88. It prints one JSON line per "
-               "check and exits with code 1 unless every check holds and every control fails.")
+               "content of the hypotheses H71, H76, H81, H83, H84, H85, H87 and H88. All were kept when the crate was "
+               "written; since the review of 28 December 2026, H84 and H85 have the status known in the register "
+               "(H84: Faulhuber, Shafkulovska and Zlotnikov, arXiv:2306.16266, Theorem 1.1; H85: a consequence of a "
+               "2026 preprint, Faulhuber and Petersen, arXiv:2611.06278, whose proof was not read), so for them the "
+               "check is a recomputation of known inequalities. It prints one JSON line per check and exits with "
+               "code 1 unless every check holds and every control fails.")
     out.append("- `mordell_probe` is an exploration in double precision of the formula P1 of "
                "`docs/elenchus/autoresearch/programme/PROGRAMME.md`. It is not a check of a kept statement.")
     out.append("- `norm_squares` recomputes, by another recurrence, the tables behind H107, H108 and H109 of round 9 "

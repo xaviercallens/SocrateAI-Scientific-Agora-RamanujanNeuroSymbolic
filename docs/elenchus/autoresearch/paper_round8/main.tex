@@ -65,7 +65,8 @@ from \TreeState. Section~\ref{sec:open} lists what is not proved.}}
 \begin{abstract}
 A hypothesis loop run on a Lean~4 formalisation project around Ramanujan's work has produced \NHyp{} statements in
 eight rounds. Each was written and frozen before its first test and tested in exact or interval arithmetic:
-\NKeep{} were kept, \NKnown{} were found in the literature, \NFalse{} were refuted and \NDiscard{} discarded. This
+\NKeep{} are kept, \NKnown{} were found in the literature, \NFalse{} were refuted and \NDiscard{} discarded (statuses
+of 28 December 2026, after a review of the literature). This
 text (1)~gives the register of the kept statements by level of evidence and says what replaced each refuted one;
 (2)~proves in Lean~4, for formal power series over any commutative ring, that the law $D(u)\,D(-u/D(u)) = 1$
 satisfied by the series attached to the zeros of Ramanujan's entire Rogers--Ramanujan function is equivalent to
@@ -76,7 +77,7 @@ of an asymptotic formula for the fifth-order mock theta function $\psi_1$, whose
 $\cosh 3y\,\cosh 5y/\cosh 15y$, and an uncertified computation to more than 120 digits of an exact formula in
 which this tail is a Mordell integral; its main term is the classical transformation formula of the fifth-order
 functions, and the comparison of the integral with the literature is owed; (4)~reports a second
-computation of eight kept statements by a program in Rust, including an exact sieve to $10^9$ for sums of squares
+computation of eight statements, kept when the program ran, by a program in Rust, including an exact sieve to $10^9$ for sums of squares
 of Loeschian numbers.
 \end{abstract}
 
@@ -97,7 +98,14 @@ not found in the sources searched, which is weaker than ``new'' and much weaker 
 \nolinkurl{docs/elenchus/autoresearch/paper_round5} of the repository) gave Lean proofs for five statements. Since then:
 the law of H61 has been proved in Lean for full formal power series (round~6); rounds 6 to 8 added twelve
 hypotheses; the files of Section~\ref{sec:lean} are new. Tables~\ref{tab:themes} to~\ref{tab:corr} are the
-register.
+register, restricted to H01--H88; later rounds of the loop are not described here.
+
+\paragraph{Changes in version 0.2 (28 December 2026).} A review of open statements, literature first, changed
+three statuses: H68 is in published work \cite{Chan2005Cranks}, H84 too \cite{FaulhuberShafkulovskaZlotnikov2023},
+and H85 follows from a 2026 preprint whose proof was not read \cite{FaulhuberPetersen2026}; the three are now
+``known''. H45 is now proved in Lean for every $m$, equality sets and zeros included (file
+\lean{H45Complete.lean}). The tables are generated again from the register, so their counts differ from
+version 0.1.
 
 \section{The register}\label{sec:register}
 
@@ -505,7 +513,8 @@ not computed.
 \section{A second computation in Rust}\label{sec:rust}
 
 The crate \lean{dualscale/rust/elenchus\_checks} has no dependency and shares no code with the Python experiments.
-One run (\RustCompiler; \RustWall~s on eight cores) recomputes the numerical content of eight kept statements:
+One run (\RustCompiler; \RustWall~s on eight cores) recomputes the numerical content of eight statements that were kept when it ran (two of them, H84 and H85,
+have since been found in the literature; see Section~\ref{sec:register}):
 \RustChecks{} checks and \RustControls{} controls, every check holds and every control fails.
 
 \begin{table}[h]

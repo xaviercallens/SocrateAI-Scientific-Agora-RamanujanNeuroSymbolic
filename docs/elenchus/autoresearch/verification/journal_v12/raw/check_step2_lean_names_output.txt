@@ -1,0 +1,32 @@
+Indexed 162 Lean files across dualscale/lean and dualscale/lean-niemeier.
+
+=== CHECKING \lean{} AND \nolinkurl{} IN TEX FILES ===
+  [MISSING DECL] main.tex: DualScale.Elenchus.Autoresearch.PrinciplesOpenItems
+  [PATH CHECK] main.tex: ROUND5_AXIOMS.txt (candidates checked: ['ROUND5_AXIOMS.txt', 'docs/elenchus/autoresearch/ROUND5_AXIOMS.txt', 'docs/elenchus/autoresearch/paper_principles/ROUND5_AXIOMS.txt', 'docs/elenchus/autoresearch/programme/ROUND5_AXIOMS.txt'])
+  [PATH CHECK] main.tex: ROUND8_AXIOMS.txt (candidates checked: ['ROUND8_AXIOMS.txt', 'docs/elenchus/autoresearch/ROUND8_AXIOMS.txt', 'docs/elenchus/autoresearch/paper_principles/ROUND8_AXIOMS.txt', 'docs/elenchus/autoresearch/programme/ROUND8_AXIOMS.txt'])
+  [PATH CHECK] main.tex: OPEN_ITEMS_AXIOMS.txt (candidates checked: ['OPEN_ITEMS_AXIOMS.txt', 'docs/elenchus/autoresearch/OPEN_ITEMS_AXIOMS.txt', 'docs/elenchus/autoresearch/paper_principles/OPEN_ITEMS_AXIOMS.txt', 'docs/elenchus/autoresearch/programme/OPEN_ITEMS_AXIOMS.txt'])
+  [PATH CHECK] main.tex: JOURNAL_V1_AXIOMS.txt (candidates checked: ['JOURNAL_V1_AXIOMS.txt', 'docs/elenchus/autoresearch/JOURNAL_V1_AXIOMS.txt', 'docs/elenchus/autoresearch/paper_principles/JOURNAL_V1_AXIOMS.txt', 'docs/elenchus/autoresearch/programme/JOURNAL_V1_AXIOMS.txt'])
+  [PATH CHECK] main.tex: SPHERICAL_DESIGN_AXIOMS.txt (candidates checked: ['SPHERICAL_DESIGN_AXIOMS.txt', 'docs/elenchus/autoresearch/SPHERICAL_DESIGN_AXIOMS.txt', 'docs/elenchus/autoresearch/paper_principles/SPHERICAL_DESIGN_AXIOMS.txt', 'docs/elenchus/autoresearch/programme/SPHERICAL_DESIGN_AXIOMS.txt'])
+  [PATH CHECK] main.tex: ROUND9_KERNELS_AXIOMS.txt (candidates checked: ['ROUND9_KERNELS_AXIOMS.txt', 'docs/elenchus/autoresearch/ROUND9_KERNELS_AXIOMS.txt', 'docs/elenchus/autoresearch/paper_principles/ROUND9_KERNELS_AXIOMS.txt', 'docs/elenchus/autoresearch/programme/ROUND9_KERNELS_AXIOMS.txt'])
+  [PATH CHECK] main.tex: E8_SPHERICAL_DESIGN_AXIOMS.txt (candidates checked: ['E8_SPHERICAL_DESIGN_AXIOMS.txt', 'docs/elenchus/autoresearch/E8_SPHERICAL_DESIGN_AXIOMS.txt', 'docs/elenchus/autoresearch/paper_principles/E8_SPHERICAL_DESIGN_AXIOMS.txt', 'docs/elenchus/autoresearch/programme/E8_SPHERICAL_DESIGN_AXIOMS.txt'])
+  [PATH CHECK] main.tex: H45_COMPLETE_AXIOMS.txt (candidates checked: ['H45_COMPLETE_AXIOMS.txt', 'docs/elenchus/autoresearch/H45_COMPLETE_AXIOMS.txt', 'docs/elenchus/autoresearch/paper_principles/H45_COMPLETE_AXIOMS.txt', 'docs/elenchus/autoresearch/programme/H45_COMPLETE_AXIOMS.txt'])
+  [MISSING DECL] main.tex: open_item_o6b_e8
+  [MISSING DECL] main.tex: hypothesis_h45
+  [MISSING DECL] tables.tex: main.tex
+Checked 75 code-font Lean identifiers/modules across TeX files.
+
+=== CHECKING BACKTICKED LEAN NAMES & FILES IN MARKDOWN FILES ===
+  [UNRESOLVED IDENT] PRINCIPLES.md: `SphericalDesign.isSphericalDesign_seven_iff_of_symmetric`
+Checked 260 Lean file/declaration spans across Markdown files.
+
+=== HYPOTHESIS_H45 MUTANTS BREAKDOWN ===
+  {'id': 'control', 'module': 'H45Complete', 'source_sha256': 'aa17c747594e405207a2b7b31e755da772248fb4cc8b72e89cb4f44596bfd588', 'script_sha256': '8c1ed5233efe4603df61a30abf3d00956c78bd90b623d6862f624f478bd3f15e', 'expected': 'ok', 'why': 'no change: the harness must accept the original'}
+  {'id': 'zeros_without_six', 'module': 'H45Complete', 'source_sha256': 'aa17c747594e405207a2b7b31e755da772248fb4cc8b72e89cb4f44596bfd588', 'script_sha256': '8c1ed5233efe4603df61a30abf3d00956c78bd90b623d6862f624f478bd3f15e', 'expected': 'fail', 'why': 'a0(6) = 0 and 6 is not 2 (h45_exact.py: mutant_zeros, zeros_of_a0)'}
+  {'id': 'zeros_eight_for_six', 'module': 'H45Complete', 'source_sha256': 'aa17c747594e405207a2b7b31e755da772248fb4cc8b72e89cb4f44596bfd588', 'script_sha256': '8c1ed5233efe4603df61a30abf3d00956c78bd90b623d6862f624f478bd3f15e', 'expected': 'fail', 'why': 'a0(8) = 1, and a0(6) = 0 (h45_exact.py: mutant_zeros)'}
+  {'id': 'value_a1_at_two', 'module': 'H45Complete', 'source_sha256': 'aa17c747594e405207a2b7b31e755da772248fb4cc8b72e89cb4f44596bfd588', 'script_sha256': '8c1ed5233efe4603df61a30abf3d00956c78bd90b623d6862f624f478bd3f15e', 'expected': 'fail', 'why': 'a1(2) = 1 (h45_exact.py: mutant_values, values_at_2)'}
+  {'id': 'value_a2_at_two', 'module': 'H45Complete', 'source_sha256': 'aa17c747594e405207a2b7b31e755da772248fb4cc8b72e89cb4f44596bfd588', 'script_sha256': '8c1ed5233efe4603df61a30abf3d00956c78bd90b623d6862f624f478bd3f15e', 'expected': 'fail', 'why': 'a2(2) = 2 (h45_exact.py: mutant_values, values_at_2)'}
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/agora-wt/agy-review-journal-v12-out/check_step2_lean_names.py", line 136, in <module>
+    print("  control vs mutant keys:", Counter(r.get("kind", r.get("name", "?").split("_")[0]) for r in muts) if muts else {})
+                                       ^^^^^^^
+NameError: name 'Counter' is not defined

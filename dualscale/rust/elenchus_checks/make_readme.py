@@ -90,8 +90,10 @@ def main() -> None:
     out.append("- `elenchus_checks` recomputes, with code that shares nothing with the Python experiments, the numerical "
                "content of the hypotheses H71, H76, H81, H83, H84, H85, H87 and H88. All were kept when the crate was "
                "written; since the review of 28 December 2026, H84 and H85 have the status known in the register "
-               "(H84: Faulhuber, Shafkulovska and Zlotnikov, arXiv:2306.16266, Theorem 1.1; H85: a consequence of a "
-               "2026 preprint, Faulhuber and Petersen, arXiv:2611.06278, whose proof was not read), so for them the "
+               "(H84: Faulhuber, Shafkulovska and Zlotnikov, arXiv:2306.16266, Theorem 1.1; H85: in its weak form a "
+               "consequence of the universal optimality of the hexagonal lattice, on which a 2026 preprint, Faulhuber and "
+               "Petersen, arXiv:2611.06278, builds; the strict form rests on a statement of that preprint whose proof was "
+               "not read), so for them the "
                "check is a recomputation of known inequalities. It prints one JSON line per check and exits with "
                "code 1 unless every check holds and every control fails.")
     out.append("- `mordell_probe` is an exploration in double precision of the formula P1 of "
@@ -114,7 +116,7 @@ def main() -> None:
     out.append(f"## The run of {meta['date']}")
     out.append("")
     out.append(f"Command: `{meta['command']}`. Compiler: {meta['rustc']}. Wall time {meta['wall_seconds']} s, "
-               f"largest resident memory {meta['max_rss_kb'] // 1024} MiB, exit code {meta['exit_code']}. "
+               f"largest resident memory {round(meta['max_rss_kb'] / 1024)} MiB, exit code {meta['exit_code']}. "
                f"{len(checks)} checks of kinds {', '.join(kinds)}; {n_controls} controls, all of which fail as they must.")
     out.append("")
     out.append("| check | kind | what is computed | holds | controls that fail | seconds |")

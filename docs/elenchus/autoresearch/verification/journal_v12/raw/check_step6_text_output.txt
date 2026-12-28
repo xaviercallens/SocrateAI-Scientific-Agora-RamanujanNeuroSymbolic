@@ -1,0 +1,34 @@
+=== 1. REPEATED WORDS CHECK ===
+  paper_pdftotext.txt:2027: 'OPEN
+OPEN' in: 62
+  paper_pdftotext.txt:2036: 'OPEN
+OPEN' in: ROUND5
+  paper_pdftotext.txt:2038: 'OPEN
+OPEN' in: ROUND8
+  paper_pdftotext.txt:2046: 'SPHERE
+SPHERE' in: 32
+  paper_pdftotext.txt:2060: 'none
+none' in: OPEN
+  paper_pdftotext.txt:2066: 'none
+none' in: 15
+
+=== 2. TABLE ORDER IN RENDERED PDF ===
+  line  312: Table 1: The rounds of the loop. Dates from the result files, or from the commit that added
+  line 1395: Table 2: The 21 statements of round 9. “Controls”: perturbed statements found false, out of those
+  line 1915: Table 3: Open statements of round 9.
+  line 2137: Table 4: The 24 modules of dualscale/lean/DualScale/Elenchus/Autoresearch that the workflow
+  line 2210: Table 5: Files of the folder dualscale/lean-niemeier/Niemeier that the principles cite, with their
+  line 2278: Table 6: Kept statements of the loop that the principles use, certified in exact or interval
+  line 2366: Table 8: Open statements of version 0.1 now proved in Lean (A).
+  line 2413: Table 9: What is open now, written as statements.
+  line 2498: Table 7: Programs written for the principles. Generated from their output files.
+  line 2608: Table 10: Findings of the cross-family reading, each confirmed by the producer with a command before
+
+=== 3. GLUED / SUSPICIOUS TOKENS IN PDF TEXT (nolinkurl spaces, raw quotes, ?? refs) ===
+  line    9: DOI 10.5281/zenodo.25681687(concept;version1.2notdeposited)
+  line 1333: For which n the circulant ’triad graph’
+  line 1338: Signs of the coefficients of the ’Deep
+  line 1340: Size of the ’Deep Burn’ coefficients
+  line 1346: The Apery numbers of the ’S12’ certificate and the weight-4 form eta(2z)^4
+  line 2660: [13] M. Faulhuber and P. Petersen. arXiv:2611.06278 (title not checked here), 2026.
+  line 2703: [26] M. Waldherr. arXiv:1003.4433 (title not checked here), 2010. arXiv:1003.4433. PDF

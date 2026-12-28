@@ -1,0 +1,69 @@
+=== 1. STATUS & LEVEL OF KEY HYPOTHESES ACROSS REGISTER & RESULTS ===
+  H11 : status=keep    before=None  level=F title=number of Rademacher terms for the nearest integer, heterotic deg
+  H12 : status=keep    before=None  level=F title=Legendre-type congruences for the third-order omega(q) modulo 5, 
+  H14 : status=keep    before=None  level=F title=divisibility of the K3 elliptic genus (weak Jacobi form) coeffici
+  H27 : status=keep    before=None  level=L title=Cyclotomic factors of the finite Rogers-Ramanujan polynomials
+  H42 : status=keep    before=None  level=F title=Rank-crank inequality: M(m,n) <= N(m,n) for n >= m^2 (m >= 7) and
+  H45 : status=keep    before=None  level=L title=Seventh-order mock theta coefficients are ordered: a0(n) <= a1(n)
+  H61 : status=keep    before=None  level=L title=An involution law for the zeros of Ramanujan's entire Rogers-Rama
+  H62 : status=keep    before=None  level=L title=Exact level-2 trace identities behind Ramanujan's odd and even su
+  H63 : status=false   before=None  level=- title=The non-cyclotomic cofactor of Schur's polynomials is irreducible
+  H64 : status=false   before=None  level=- title=Ramanujan's unknown s in the fourth-powers letter is 8, with an e
+  H65 : status=keep    before=None  level=L title=Page 52, the modulus of degree 9: exact with 2^(1/3), false with 
+  H68 : status=known   before=keep  level=- title=The crank tables of page 61 are complete far beyond n = 320
+  H69 : status=false   before=None  level=- title=The Siegel choir: the mass formula in ranks 8, 16, 24 and its fir
+  H70 : status=known   before=None  level=- title=The 23 Niemeier root systems are exactly the rank-24 ADE root sys
+  H71 : status=keep    before=None  level=L title=Where the real zeros of the Niemeier zeta functions are: one unit
+  H74 : status=known   before=None  level=- title=The Siegel choir with the corrected order for A7^2 D5^2 (replaces
+  H75 : status=keep    before=None  level=F title=Schur's polynomials, 6 <= M <= 24: the cofactor of the cyclotomic
+  H76 : status=keep    before=None  level=L title=Sums of squares of Loeschian numbers: the exceptional numbers are
+  H77 : status=false   before=None  level=- title=The real zero of the Niemeier zeta function in (9, 12) is unique,
+  H78 : status=keep    before=None  level=C title=No real zero in (0, 12) for the Leech lattice, A1^24 and A2^12
+  H80 : status=keep    before=None  level=C title=The zeta function of A2^12 has no zero with Re s >= 12.001 and |I
+  H81 : status=keep    before=None  level=C title=H77 with the count corrected: 16 distinct Coxeter numbers h >= 4,
+  H82 : status=keep    before=None  level=F title=The rank of the Euler-product table of eta^46 on a tripled window
+  H83 : status=keep    before=None  level=C title=The function attached to the alternating-charge sum of Z^6 has a 
+  H84 : status=known   before=keep  level=- title=Honeycomb against triangular lattice: a(p^2) + a(p^6) > 2 a(p^3) 
+  H85 : status=known   before=keep  level=- title=Kagome against triangular lattice: 2 a(p^3) + a(p^12) > 3 a(p^4) 
+  H86 : status=discard before=None  level=- title=The tail of the lost-notebook asymptotic formula for sum q^(n(n+1
+  H87 : status=keep    before=None  level=C title=The coefficient of t^3 in the tail of the asymptotic formula for 
+  H88 : status=keep    before=None  level=C title=The tail of the asymptotic formula for sum q^(n(n+1)/2) (-q; q)_n
+  H89 : status=keep    before=None  level=C title=Tail of the asymptotic formula of the fifth-order mock theta func
+  H90 : status=keep    before=None  level=F title=A companion of the lost-notebook identity p025-05, with phi_1 in 
+  H91 : status=known   before=None  level=- title=The three page-21 identities for psi_0 and psi_1 over the triangu
+  H92 : status=discard before=None  level=- title=Two lost-notebook series with the same first four coefficients: a
+  H93 : status=discard before=None  level=- title=The page-48 series for the zero of the Rogers-Ramanujan numerator
+  H94 : status=keep    before=None  level=F title=Log-concavity of the coefficients of phi_0(-q)/phi(-q) (entry p02
+  H95 : status=discard before=None  level=- title=For which n the circulant 'triad graph' of the dual-scale certifi
+  H96 : status=known   before=None  level=- title=An actual Ramanujan graph for the dual-scale programme: the LPS g
+  H97 : status=keep    before=None  level=F title=Signs of the coefficients of the 'Deep Burn' eta quotient follow 
+  H98 : status=false   before=None  level=- title=Size of the 'Deep Burn' coefficients near n = 1000
+  H99 : status=known   before=None  level=- title=The Rogers-Ramanujan continued fraction at roots of unity of orde
+  H100: status=known   before=None  level=- title=The Apery numbers of the 'S12' certificate and the weight-4 form 
+  H101: status=keep    before=None  level=C title=A zero-free half-plane for the charged lattice sum of Z^6, with t
+  H102: status=keep    before=None  level=C title=A zero of the charged Z^6 sum further right than the one of H83, 
+  H103: status=keep    before=None  level=C title=Among all stackings of triangular layers, the cubic one minimises
+  H104: status=keep    before=None  level=C title=Among all stackings of triangular layers, the hexagonal one maxim
+  H105: status=keep    before=None  level=F title=The order of two polytypes (9R and double hexagonal) reverses wit
+  H106: status=known   before=None  level=- title=In dimensions 4 and 8 the charged lattice sum is a single Euler p
+  H107: status=keep    before=None  level=F title=Sums of squares of Gaussian norms: six always suffice up to 10^7
+  H108: status=false   before=None  level=- title=Sums of squares of norms of Z[sqrt(-2)]: five always suffice up t
+  H109: status=keep    before=None  level=F title=Sums of squares of norms of the ring of integers of Q(sqrt(-7)): 
+
+=== 2. OPEN ITEMS O1..O10 MENTIONS IN PRINCIPLES.MD vs MAIN.TEX ===
+  O1 : PRINCIPLES.md lines [390, 416] | main.tex lines [76, 196, 329, 803, 847]
+  O2 : PRINCIPLES.md lines [5, 198, 216, 406, 432] | main.tex lines [76, 194, 458, 814, 867]
+  O3 : PRINCIPLES.md lines [406, 415, 432] | main.tex lines [76, 194, 467, 819]
+  O4 : PRINCIPLES.md lines [391] | main.tex lines [670, 851]
+  O5 : PRINCIPLES.md lines [5, 407, 432] | main.tex lines [76, 194, 573, 821, 867]
+  O6 : PRINCIPLES.md lines [6, 401, 408, 432] | main.tex lines [76, 194, 610, 823, 867]
+  O6b: PRINCIPLES.md lines [11, 275, 383, 408, 418, 424, 432] | main.tex lines [76, 130, 199, 205, 804, 805, 826, 831, 867, 871]
+  O7 : PRINCIPLES.md lines [392] | main.tex lines [853]
+  O8 : PRINCIPLES.md lines [393] | main.tex lines [855]
+  O9 : PRINCIPLES.md lines [394] | main.tex lines [857]
+  O10: PRINCIPLES.md lines [6, 409, 432] | main.tex lines [76, 194, 527, 803, 835, 867]
+
+=== 3. OVERCLAIM KEYWORD SCAN IN MAIN.TEX, ROUND9.TEX, PRINCIPLES.MD ===
+  main.tex:680: certificate is an independent check of the first and of a consequence of the second, not a new result.
+  PRINCIPLES.md:181: is the Riemann hypothesis for that function. What holds for I01 and I02 is weaker and unconditional: the zeros of
+  PRINCIPLES.md:303: | H84, H85: two inequalities on all of (0, 1), the tails p → 0 and p → 1 controlled by Poisson summation, the middle by intervals | B, given the Poisson formula for the hexagonal lattice (L; a `Prop` in `IntuitionOpen.lean`); (2026-12-28) L: both are in the literature, H84 by Faulhuber, Shafkulovska and Zlotnikov (arXiv:2306.16266, Theorem 1.1), H85 from the universal optimality of the hexagonal lattice (Faulhuber, Petersen, arXiv:2611.06278, a preprint whose proof was not read). The computation is an independent check, not a new result | H84, H85; `../open_hypotheses_review/` |

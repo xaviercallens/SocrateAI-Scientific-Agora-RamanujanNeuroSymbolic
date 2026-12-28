@@ -88,7 +88,7 @@ exponents where two of them are equal, or on the zeros of the coefficients of `F
 - OEIS A053275 (`F0`), A053276 (`F1`), A053277 (`F2`), read through a page fetch: no comment on positivity, on
   zeros or on a comparison between the three sequences. The first 20 terms displayed there are those computed
   here (RESULTS.md, lines `oeis_first_terms`).
-- N. Sharma, "A new class of partitions for seventh-order mock theta functions", Proc. Indian Acad. Sci. Math.
+- S. Sharma, "A new class of partitions for seventh-order mock theta functions", Proc. Indian Acad. Sci. Math.
   Sci. 135 (2025), article 21, read in full: partition models for the three functions; no inequality between
   the three sequences, no list of zeros or of equalities.
 - A search of preprints (alphaXiv: seventh order mock theta functions, coefficients, inequalities, positivity),

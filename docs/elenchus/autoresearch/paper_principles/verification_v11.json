@@ -1,0 +1,47 @@
+{
+ "model": "Gemini Carbon (High)",
+ "commit": "673291a",
+ "date": "2026-12-27",
+ "text_state": "version 1.1 of this text, the part it adds to version 1.0 (open item O6b); version 1.0 was read at commit 9d0f9f1 (14 findings, all handled; record verification_v10.json) and version 0.1 at commit f07b163 (13 findings; record verification_v01.json)",
+ "verdict": "PASS WITH NOTES",
+ "findings": [
+  {
+   "level": "ERROR",
+   "finding": "PRINCIPLES.md, row O6b of the settled items, links to `../open_item_o6b/`, a folder that is not in the commit read.",
+   "action": "Confirmed: `git ls-tree` of commit 673291a lists no file under `open_item_o6b/`. The folder (23 files: the evidence of the session that wrote the two modules, its scripts, outputs and RESULTS.md) is now committed; the sha256 of each file were checked against that session's hand-over note."
+  },
+  {
+   "level": "ERROR",
+   "finding": "The title page of version 1.1 printed the DOI of version 1.0 (10.5281/zenodo.25681688), which names the published record of version 1.0 only.",
+   "action": "Confirmed in `paper.json` at 673291a. `paper.json` now holds the DOI that Zenodo reserved for the new version of the deposit."
+  },
+  {
+   "level": "GAP",
+   "finding": "The text says the two modules of O6b were replayed by `leanchecker` by the session that wrote them; no output of that replay was in the commit read.",
+   "action": "Confirmed: no replay output in the tree at 673291a. The outputs of that session (`replay_SphericalDesign_output.txt`, `replay_A2SphericalDesign_output.txt`, `lake_steps.jsonl`, exit code 0) are now committed in `open_item_o6b/outputs/`, and the workflow run 52133718958 on commit 673291a replayed the twenty modules (`ci_run.json`)."
+  },
+  {
+   "level": "NIT",
+   "finding": "The paragraph on the Lean quotations still spoke of five open statements and named only the namespace of `Principles.lean`.",
+   "action": "Confirmed by a search of `main.tex`. Rewritten: both files and both namespaces are named, and the part of O6b is counted."
+  },
+  {
+   "level": "NIT",
+   "finding": "The text before the box of O6b states the classification for every k and t, which the box did not quote.",
+   "action": "Confirmed in `build_paper.py`. The box now also quotes `principle4_O6b_classification`."
+  },
+  {
+   "level": "NIT",
+   "finding": "The Zenodo description said that the roots of A2^k form a 3-design without the bound k >= 1 (for k = 0 the set is empty and is not a design).",
+   "action": "Confirmed. The description now says: a 3-design for k >= 1 and not a 4-design for k >= 2."
+  }
+ ],
+ "not_covered": [
+  "The proofs of `SphericalDesign.lean` and `A2SphericalDesign.lean` were read at the level of their statements; the reader elaborated the audit files and its mutants from compiled modules and did not run `leanchecker`.",
+  "The XeLaTeX build and the PDF; the literature was judged from the model's own knowledge, without network.",
+  "The folder `open_item_o6b/` (not in the commit read): its README, RESULTS.md and scripts.",
+  "Everything changed after the report: the corrections this table lists, a comment of the header of `A2Design.lean`, two rows of section 4 of PRINCIPLES.md, a note in `open_items/README.md`, the DOI on the title page, and the Zenodo files."
+ ],
+ "reread_after_corrections": false,
+ "report": "docs/elenchus/autoresearch/verification/journal_v11/REPORT.md"
+}

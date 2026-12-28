@@ -5,6 +5,9 @@ still open, check in the literature that each is not already known, then push ea
 counter-example. No human has read this. Nothing here is a novelty claim. The register itself is not changed:
 changing a status is the owner's decision.
 
+**Update, later on 2026-12-28.** The owner then asked to finalise: the register now gives H68, H84 and H85 the
+status `known` and H45 the level L (register section 4). The list below is the state before that change.
+
 ## Which hypotheses are open
 
 Of the 88 hypotheses of rounds 1 to 8 (register on `main`, `docs/elenchus/autoresearch/REGISTER.md`), these are

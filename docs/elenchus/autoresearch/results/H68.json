@@ -92,5 +92,5 @@
  "round": 5,
  "date": "2026-12-26",
  "status_before_review": "keep",
- "review_2026_12_28": "Known: O.-Y. Chan, Acta Arith. 120 (2005) 107-143, Corollary 2.1.2 (PDF read): Ramanujan's ten crank tables of page 61 are complete, with the member 214 that the loop had found added. bib: Chan2005Cranks. see ../open_hypotheses_review/README.md"
+ "review_2026_12_28": "Known: O.-Y. Chan, Acta Arith. 120 (2005) 107-143, Corollary 2.1.2 (PDF read): Ramanujan's ten crank tables are complete, with the member 214 that the loop had found added; this covers the lists of page 61 that H68 tests (on which pages Chan's tables stand was not checked). bib: Chan2005Cranks. see ../open_hypotheses_review/README.md"
 }

@@ -1,0 +1,5 @@
+lean scan: 162 files of the two packages, no sorry, admit, native_decide or axiom declaration
+generated: {"facts": {"PaperVersion": "1.2 draft", "TreeState": "commit \\lean{bbf9885} of the repository", "NHyp": 143, "NIndex": 30, "NModulesCI": 24, "NLedgerCI": 737}, "cite_keys": ["AhlgrenOno2000", "AndrewsBerndtV", "BeterminPetrache2017", "Beukers1987", "BowmanMcLaughlin2004", "Chan2005Cranks", "ChenJiZang2017", "ConwaySloane1988", "Davenport1939", "DeSalvoPak2015", "DelsarteGoethalsSeidel1977", "DeshouillersDress1993", "FaulhuberPetersen2026", "FaulhuberShafkulovskaZlotnikov2023", "GordonMcIntosh2003", "LubotzkyPhillipsSarnak1988", "McIntosh2012HK", "Narosa1988", "Niemeier1973", "Nossek2013", "Schreiber2024", "Schur1917", "TauCeti2026", "Venkov1978", "Venkov2001", "Waldherr2010", "Watson1937", "Zwegers2002"], "ci_run": true, "cross_family_reading": true}
+source check: 16 statements, 16 proofs, 0 error(s)
+compiled: 29 pages, 0 overfull boxes (0 over 15pt)
+BUILD OK

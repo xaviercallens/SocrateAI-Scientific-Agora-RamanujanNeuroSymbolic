@@ -27,8 +27,9 @@ copies inchangées acceptées & \FilTemoinsAcceptes{} / \FilTemoins & \EhuitTemo
 \bottomrule\end{tabular}
 \end{center}
 
-Pour le fil, une seconde construction complète a été faite avec \code{lake build} et le fichier de projet du
-paquet, hors réseau : \FilLakeJobs{} tâches, dont \FilLakeModules{} modules recompilés, puis les étapes du flux
+Pour le fil, une seconde construction a été faite avec \code{lake build} et le fichier de projet du
+paquet, hors réseau : \FilLakeJobs{} tâches, toutes reprises de compilations déjà faites (modules recompilés :
+\FilLakeModules), puis les étapes du flux
 d'intégration continue qui ne demandent pas le réseau (\FilLakeEtapes{} étapes en tout). Le 28 décembre 2026, les flux \code{lean-niemeier} et \code{lean-autoresearch} (qui compile aussi
 $E_8$ et H45) ont réussi sur un serveur de GitHub (commit \code{ae59378}).
 

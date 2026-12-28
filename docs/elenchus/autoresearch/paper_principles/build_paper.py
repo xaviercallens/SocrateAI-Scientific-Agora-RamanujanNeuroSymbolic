@@ -6,7 +6,7 @@ repository files; nothing there is typed.
   python3 build_paper.py --no-tex   generate and check only
 
 Sources: the Lean files of dualscale/lean/DualScale/Elenchus/Autoresearch and dualscale/lean-niemeier/Niemeier
-(statements copied verbatim, counts, hashes); the five axiom ledgers of the workflow lean-autoresearch and the ledger
+(statements copied verbatim, counts, hashes); the eight axiom ledgers of the workflow lean-autoresearch and the two ledgers
 of lean-niemeier; the workflow file (the modules it builds); the result files and logs of the loop (through
 ../register/make_register.py); the outputs of the programs of ../programme/ and of dualscale/rust/elenchus_checks;
 ci_run.json (one run of the workflow on a hosted runner, written by record_ci_run.py); verification.json (the
@@ -101,8 +101,8 @@ NIEMEIER_FILES: list[tuple[str, str]] = [  # (file, use in LaTeX)
     ("RealZeros.lean", r"Principle 2: the sign at $s = 9$; a real zero in $(9, 12)$ for $h \ge 4$"),
     ("RealZeroIntervals.lean", r"Principles 2 and 5: the unit interval of the zero, from bounds proved in Lean"),
     ("Complete.lean", r"Principle 2: completeness of the list of 24 under the hypothesis \lean{AtMost} 24"),
-    ("RootDesign.lean", r"Principle 4: the root sum of a lattice of the list is $2h$ times the form exactly when all "
-                        r"its components have one Coxeter number $h$"),
+    ("RootDesign.lean", r"Principle 4: an orthogonal sum of simply-laced root lattices has root sum $2h$ times the "
+                        r"form exactly when its components have one Coxeter number $h$; each lattice of the list does"),
     ("RootDesignSpherical.lean", r"Principle 4: the unit roots of each of the 23 lattices are a $t$-design exactly "
                                  r"when $t \le 3$; the chain from $\tau$ modulo 691 in one statement"),
 ]
@@ -401,8 +401,8 @@ def generate() -> dict[str, object]:
     if set(modules) != set().union(*(a.FILES for a, _, _ in AUDITS.values())):
         raise SystemExit("the workflow builds other modules than the audit files list")
     ledgers = {led: ledger(REPO / M / led) for _, _, led in AUDITS.values()}
-    niemeier = ledger(REPO / "dualscale/lean-niemeier/AXIOMS.txt")
-    for name, entries in list(ledgers.items()) + [("AXIOMS.txt", niemeier)]:
+    niemeier = ledger(REPO / "dualscale/lean-niemeier/AXIOMS.txt") + ledger(REPO / "dualscale/lean-niemeier/ROOT_DESIGN_AXIOMS.txt")
+    for name, entries in list(ledgers.items()) + [("AXIOMS.txt and ROOT_DESIGN_AXIOMS.txt", niemeier)]:
         bad = [n for n, ax in entries if not set(ax) <= STANDARD]
         if bad:
             raise SystemExit(f"{name}: non-standard axioms in {bad[:3]}")
@@ -494,13 +494,15 @@ def generate() -> dict[str, object]:
         for line, (name, entries) in zip(ci["pass_lines"], ledgers.items()):
             if not line.startswith(f"PASS: {len(entries)} entries, identical to the ledger"):
                 raise SystemExit(f"ci_run.json: {line!r} does not match {name}")
-        ci_sentence = (f"It ran on a GitHub-hosted runner on commit \\lean{{{ci['commit'][:7]}}} (run {ci['run']}, "
-                       f"event \\lean{{{tex(ci['event'])}}}, {tex(day(ci['started'][:10]))}): conclusion "
-                       f"\\lean{{{tex(ci['conclusion'])}}} in {tex(ci['duration'])}, "
-                       f"{ci['build_lines']} lines \\lean{{Build completed successfully}} in its log, and the "
-                       f"{len(ci['pass_lines'])} lines "
-                       + ", ".join(f"\\lean{{{tex(x)}}}" for x in ci["pass_lines"][:-1])
-                       + f" and \\lean{{{tex(ci['pass_lines'][-1])}}}.")
+        counts_ci = [re.match(r"PASS: (\d+) entries", x).group(1) for x in ci["pass_lines"]]
+        ci_sentence = (f"The workflow \\lean{{lean-autoresearch}} ran on a GitHub-hosted runner on commit "
+                       f"\\lean{{{ci['commit'][:7]}}} (run {ci['run']}, event \\lean{{{tex(ci['event'])}}}, "
+                       f"{tex(day(ci['started'][:10]))}): conclusion \\lean{{{tex(ci['conclusion'])}}} in "
+                       f"{tex(ci['duration'])}, {ci['build_lines']} lines \\lean{{Build completed successfully}} in "
+                       f"its log, and {len(ci['pass_lines'])} lines \\lean{{PASS}}, one per ledger, with "
+                       + ", ".join(counts_ci[:-1]) + f" and {counts_ci[-1]} entries, each identical to its ledger "
+                       "and using no axiom other than \\lean{propext}, \\lean{Classical.choice} and "
+                       "\\lean{Quot.sound}.")
     else:
         ci_sentence = "It has not yet run on a hosted runner for the commit this text was built from."
     if ver is not None:
@@ -517,11 +519,13 @@ def generate() -> dict[str, object]:
                    "the reading does not cover the difference)")
         v_sentence = (f"On {tex(day(ver['date'], full=True))} a model of another family ({tex(ver['model'])}, through "
                       "the \\lean{agy} command line, on the producer's workstation, in an isolated worktree) read "
-                      f"{tex(ver['text_state'])} and the files it quotes at commit "
+                      f"{tex(ver['text_state'])}, with the files it quotes, at commit "
                       f"\\lean{{{tex(ver['commit'][:7])}}}{rel}: "
                       f"verdict \\textbf{{{tex(ver['verdict'])}}}, {len(ver['findings'])} findings. "
                       "Table~\\ref{tab:v2} lists them with what was done."
-                      + ("" if ver.get("reread_after_corrections") else
+                      + (f" {tex(ver['earlier'])}" if ver.get("earlier") else "")
+                      + (f" {tex(ver['second_look'])}" if ver.get("second_look") else
+                         "" if ver.get("reread_after_corrections") else
                          " The corrections made after that reading have not been read again by that model."))
         vrows = [f"{tex(f['level'])} & {tex_with_code(f['finding'])} & {tex_with_code(f['action'])} \\\\ "
                  "\\addlinespace[1mm]" for f in ver["findings"]] or ["-- & no finding & -- \\\\"]
@@ -535,7 +539,7 @@ def generate() -> dict[str, object]:
     r5_v2 = next(c for c in r5["checks"] if c["check"] == "Cross-family verification (V2)")
     facts = {
         "RFiveCommit": r5["reviewed_commit"], "RFiveVerdict": r5_v2["result"],
-        "PaperDate": paper["paper_date"], "PaperVersion": paper["paper_version"], "PaperDOI": paper["doi"], "TreeState": tree,
+        "PaperDate": paper["paper_date"], "PaperVersion": paper["paper_version"], "PaperDOI": paper["doi"], "PaperDOINote": paper.get("doi_note", ""), "TreeState": tree,
         "BaseCommit": head[:7],
         "ToolchainMain": "Lean " + (REPO / "dualscale/lean/lean-toolchain").read_text().strip().split(":")[-1],
         "ToolchainNiemeier": "Lean " + (REPO / "dualscale/lean-niemeier/lean-toolchain").read_text().strip().split(":")[-1],

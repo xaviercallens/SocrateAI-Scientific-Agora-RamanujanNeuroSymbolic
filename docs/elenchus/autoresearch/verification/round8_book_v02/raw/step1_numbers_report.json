@@ -1,0 +1,943 @@
+{
+  "mismatches": [
+    {
+      "label": "thread_tau_designs all changed mutants returncode != 0",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "label": "thread_tau_designs all intact witnesses returncode == 0",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "label": "open_item_o6b_e8 all changed mutants returncode != 0",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "label": "open_item_o6b_e8 all intact witnesses returncode == 0",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "label": "hypothesis_h45 all changed mutants returncode != 0",
+      "actual": false,
+      "expected": true
+    },
+    {
+      "label": "hypothesis_h45 all intact witnesses returncode == 0",
+      "actual": false,
+      "expected": true
+    }
+  ],
+  "checks": [
+    {
+      "label": "Total result files H01..H143",
+      "actual": 143,
+      "expected": 143,
+      "ok": true
+    },
+    {
+      "label": "Full register keep",
+      "actual": 42,
+      "expected": 42,
+      "ok": true
+    },
+    {
+      "label": "Full register known",
+      "actual": 65,
+      "expected": 65,
+      "ok": true
+    },
+    {
+      "label": "Full register false",
+      "actual": 22,
+      "expected": 22,
+      "ok": true
+    },
+    {
+      "label": "Full register discard",
+      "actual": 14,
+      "expected": 14,
+      "ok": true
+    },
+    {
+      "label": "Restricted register H01..H88 count",
+      "actual": 88,
+      "expected": 88,
+      "ok": true
+    },
+    {
+      "label": "H01..H88 keep",
+      "actual": 19,
+      "expected": 19,
+      "ok": true
+    },
+    {
+      "label": "H01..H88 known",
+      "actual": 45,
+      "expected": 45,
+      "ok": true
+    },
+    {
+      "label": "H01..H88 false",
+      "actual": 18,
+      "expected": 18,
+      "ok": true
+    },
+    {
+      "label": "H01..H88 discard",
+      "actual": 6,
+      "expected": 6,
+      "ok": true
+    },
+    {
+      "label": "Rounds 6..8 count (H77..H88)",
+      "actual": 12,
+      "expected": 12,
+      "ok": true
+    },
+    {
+      "label": "Max ID in rounds 1..8 is 88",
+      "actual": 88,
+      "expected": 88,
+      "ok": true
+    },
+    {
+      "label": "Min ID in rounds >8 is 89",
+      "actual": 89,
+      "expected": 89,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H27",
+      "actual": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H45",
+      "actual": 9,
+      "expected": 9,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H61",
+      "actual": 6,
+      "expected": 6,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H62",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H65",
+      "actual": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H71",
+      "actual": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H76",
+      "actual": 6,
+      "expected": 6,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H78",
+      "actual": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H80",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H81",
+      "actual": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H83",
+      "actual": 6,
+      "expected": 6,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H87",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H88",
+      "actual": 6,
+      "expected": 6,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H11",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H12",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H14",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H42",
+      "actual": 6,
+      "expected": 6,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H75",
+      "actual": 5,
+      "expected": 5,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 2 score for H82",
+      "actual": 4,
+      "expected": 4,
+      "ok": true
+    },
+    {
+      "label": "H68.json status on 2026-12-28",
+      "actual": "known",
+      "expected": "known",
+      "ok": true
+    },
+    {
+      "label": "H68.json has review_2026_12_28",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "label": "H84.json status on 2026-12-28",
+      "actual": "known",
+      "expected": "known",
+      "ok": true
+    },
+    {
+      "label": "H84.json has review_2026_12_28",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "label": "H85.json status on 2026-12-28",
+      "actual": "known",
+      "expected": "known",
+      "ok": true
+    },
+    {
+      "label": "H85.json has review_2026_12_28",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "label": "H45.json status on 2026-12-28",
+      "actual": "keep",
+      "expected": "keep",
+      "ok": true
+    },
+    {
+      "label": "H45.json has review_2026_12_28",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "label": "H12.json status on 2026-12-28",
+      "actual": "keep",
+      "expected": "keep",
+      "ok": true
+    },
+    {
+      "label": "H12.json has review_2026_12_28",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "label": "H14.json status on 2026-12-28",
+      "actual": "keep",
+      "expected": "keep",
+      "ok": true
+    },
+    {
+      "label": "H14.json has review_2026_12_28",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "label": "H42.json status on 2026-12-28",
+      "actual": "keep",
+      "expected": "keep",
+      "ok": true
+    },
+    {
+      "label": "H42.json has review_2026_12_28",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "label": "ROUND5_AXIOMS.txt nonstandard axioms == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "ci_run.json pass_lines[0] vs ROUND5_AXIOMS.txt",
+      "actual": "PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "expected": "PASS: 68 entries, identical to the ledger; 68 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "ok": true
+    },
+    {
+      "label": "ROUND8_AXIOMS.txt nonstandard axioms == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "ci_run.json pass_lines[1] vs ROUND8_AXIOMS.txt",
+      "actual": "PASS: 175 entries, identical to the ledger; 175 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "expected": "PASS: 175 entries, identical to the ledger; 175 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "ok": true
+    },
+    {
+      "label": "OPEN_ITEMS_AXIOMS.txt nonstandard axioms == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "ci_run.json pass_lines[2] vs OPEN_ITEMS_AXIOMS.txt",
+      "actual": "PASS: 145 entries, identical to the ledger; 145 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "expected": "PASS: 145 entries, identical to the ledger; 145 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "ok": true
+    },
+    {
+      "label": "JOURNAL_V1_AXIOMS.txt nonstandard axioms == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "ci_run.json pass_lines[3] vs JOURNAL_V1_AXIOMS.txt",
+      "actual": "PASS: 56 entries, identical to the ledger; 56 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "expected": "PASS: 56 entries, identical to the ledger; 56 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "ok": true
+    },
+    {
+      "label": "SPHERICAL_DESIGN_AXIOMS.txt nonstandard axioms == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "ci_run.json pass_lines[4] vs SPHERICAL_DESIGN_AXIOMS.txt",
+      "actual": "PASS: 105 entries, identical to the ledger; 105 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "expected": "PASS: 105 entries, identical to the ledger; 105 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "ok": true
+    },
+    {
+      "label": "ROUND9_KERNELS_AXIOMS.txt nonstandard axioms == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "ci_run.json pass_lines[5] vs ROUND9_KERNELS_AXIOMS.txt",
+      "actual": "PASS: 20 entries, identical to the ledger; 20 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "expected": "PASS: 20 entries, identical to the ledger; 20 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "ok": true
+    },
+    {
+      "label": "E8_SPHERICAL_DESIGN_AXIOMS.txt nonstandard axioms == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "ci_run.json pass_lines[6] vs E8_SPHERICAL_DESIGN_AXIOMS.txt",
+      "actual": "PASS: 125 entries, identical to the ledger; 121 with no axiom other than propext, Classical.choice, Quot.sound; 4 with no axiom",
+      "expected": "PASS: 125 entries, identical to the ledger; 121 with no axiom other than propext, Classical.choice, Quot.sound; 4 with no axiom",
+      "ok": true
+    },
+    {
+      "label": "H45_COMPLETE_AXIOMS.txt nonstandard axioms == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "ci_run.json pass_lines[7] vs H45_COMPLETE_AXIOMS.txt",
+      "actual": "PASS: 43 entries, identical to the ledger; 43 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "expected": "PASS: 43 entries, identical to the ledger; 43 with no axiom other than propext, Classical.choice, Quot.sound; 0 with no axiom",
+      "ok": true
+    },
+    {
+      "label": "ROOT_DESIGN_AXIOMS.txt nonstandard == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "lean-niemeier AXIOMS.txt nonstandard == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "Book FilEntrees vs ROOT_DESIGN_AXIOMS.txt",
+      "actual": 59,
+      "expected": 59,
+      "ok": true
+    },
+    {
+      "label": "Book FilSansAxiome vs ROOT_DESIGN_AXIOMS.txt",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "Book EhuitEntrees vs E8_SPHERICAL_DESIGN_AXIOMS.txt",
+      "actual": 125,
+      "expected": 125,
+      "ok": true
+    },
+    {
+      "label": "Book EhuitSansAxiome vs E8_SPHERICAL_DESIGN_AXIOMS.txt",
+      "actual": 4,
+      "expected": 4,
+      "ok": true
+    },
+    {
+      "label": "Book & H45.md MockEntrees vs H45_COMPLETE_AXIOMS.txt",
+      "actual": 43,
+      "expected": 43,
+      "ok": true
+    },
+    {
+      "label": "Book MockSansAxiome vs H45_COMPLETE_AXIOMS.txt",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "H45.md run 52250582660 in commit 92fe7ff",
+      "actual": 52250582660,
+      "expected": 52250582660,
+      "ok": true
+    },
+    {
+      "label": "c10_verification.tex commit ae59378 in run 52250582660",
+      "actual": "ae59378",
+      "expected": "ae59378",
+      "ok": true
+    },
+    {
+      "label": "run 52250582660 conclusion",
+      "actual": "success",
+      "expected": "success",
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 H61Full.lean sha256[:12]",
+      "actual": "1eddb721861f",
+      "expected": "1eddb721861f",
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 H61Full.lean thm count",
+      "actual": 62,
+      "expected": 62,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 H61Full.lean #print axioms count",
+      "actual": 62,
+      "expected": 62,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 H61Coefficients.lean sha256[:12]",
+      "actual": "c501dcf10ed0",
+      "expected": "c501dcf10ed0",
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 H61Coefficients.lean thm count",
+      "actual": 36,
+      "expected": 36,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 H61Coefficients.lean #print axioms count",
+      "actual": 14,
+      "expected": 14,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 H88Checks.lean sha256[:12]",
+      "actual": "2bac9ca43862",
+      "expected": "2bac9ca43862",
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 H88Checks.lean thm count",
+      "actual": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 H88Checks.lean #print axioms count",
+      "actual": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 ThreeTierChecks.lean sha256[:12]",
+      "actual": "0900b3d3413e",
+      "expected": "0900b3d3413e",
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 ThreeTierChecks.lean thm count",
+      "actual": 18,
+      "expected": 18,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 ThreeTierChecks.lean #print axioms count",
+      "actual": 18,
+      "expected": 18,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 ThreeTierChecks2.lean sha256[:12]",
+      "actual": "5825545d8810",
+      "expected": "5825545d8810",
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 ThreeTierChecks2.lean thm count",
+      "actual": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 ThreeTierChecks2.lean #print axioms count",
+      "actual": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 IntuitionOpen.lean sha256[:12]",
+      "actual": "ae3d82f14ac6",
+      "expected": "ae3d82f14ac6",
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 IntuitionOpen.lean thm count",
+      "actual": 6,
+      "expected": 6,
+      "ok": true
+    },
+    {
+      "label": "Paper Table 10 IntuitionOpen.lean #print axioms count",
+      "actual": 6,
+      "expected": 6,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/TauCongruences.lean sha256[:12]",
+      "actual": "833dde988194",
+      "expected": "833dde988194",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/TauCongruences.lean line count",
+      "actual": 363,
+      "expected": 363,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691.lean sha256[:12]",
+      "actual": "78584e624a18",
+      "expected": "78584e624a18",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691.lean line count",
+      "actual": 280,
+      "expected": 280,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean sha256[:12]",
+      "actual": "7a38f2d38f19",
+      "expected": "7a38f2d38f19",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/Tau691Unconditional.lean line count",
+      "actual": 325,
+      "expected": 325,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean-niemeier/Niemeier/Bridge.lean sha256[:12]",
+      "actual": "1ec6c46fcd32",
+      "expected": "1ec6c46fcd32",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean-niemeier/Niemeier/Bridge.lean line count",
+      "actual": 203,
+      "expected": 203,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean-niemeier/Niemeier/Rootful.lean sha256[:12]",
+      "actual": "262641788200",
+      "expected": "262641788200",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean-niemeier/Niemeier/Rootful.lean line count",
+      "actual": 127,
+      "expected": 127,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean-niemeier/Niemeier/RootSystems.lean sha256[:12]",
+      "actual": "174bd3dfa53a",
+      "expected": "174bd3dfa53a",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean-niemeier/Niemeier/RootSystems.lean line count",
+      "actual": 401,
+      "expected": 401,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean-niemeier/Niemeier/RootDesign.lean sha256[:12]",
+      "actual": "3147c8f621fe",
+      "expected": "3147c8f621fe",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean-niemeier/Niemeier/RootDesign.lean line count",
+      "actual": 639,
+      "expected": 639,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean-niemeier/Niemeier/RootDesignSpherical.lean sha256[:12]",
+      "actual": "0aed9f2b4a60",
+      "expected": "0aed9f2b4a60",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean-niemeier/Niemeier/RootDesignSpherical.lean line count",
+      "actual": 402,
+      "expected": 402,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean sha256[:12]",
+      "actual": "ece6910cdfd4",
+      "expected": "ece6910cdfd4",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesign.lean line count",
+      "actual": 918,
+      "expected": 918,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/A2SphericalDesign.lean sha256[:12]",
+      "actual": "911f16fcb413",
+      "expected": "911f16fcb413",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/A2SphericalDesign.lean line count",
+      "actual": 460,
+      "expected": 460,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean sha256[:12]",
+      "actual": "116954d246bc",
+      "expected": "116954d246bc",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/SphericalDesignSeven.lean line count",
+      "actual": 288,
+      "expected": 288,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean sha256[:12]",
+      "actual": "3d9e2c52b09d",
+      "expected": "3d9e2c52b09d",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/E8SphericalDesign.lean line count",
+      "actual": 1208,
+      "expected": 1208,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean sha256[:12]",
+      "actual": "798bdcd5b55e",
+      "expected": "798bdcd5b55e",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/H45.lean line count",
+      "actual": 201,
+      "expected": 201,
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean sha256[:12]",
+      "actual": "aa17c747594e",
+      "expected": "aa17c747594e",
+      "ok": true
+    },
+    {
+      "label": "Book Appendix B dualscale/lean/DualScale/Elenchus/Autoresearch/H45Complete.lean line count",
+      "actual": 462,
+      "expected": 462,
+      "ok": true
+    },
+    {
+      "label": "Book BibDuDepotSha",
+      "actual": "59f6a4df505486dc",
+      "expected": "59f6a4df505486dc",
+      "ok": true
+    },
+    {
+      "label": "H45.json round2 N == 12000",
+      "actual": 12000,
+      "expected": 12000,
+      "ok": true
+    },
+    {
+      "label": "H45.json round2 seconds rounds to 186",
+      "actual": 186,
+      "expected": 186,
+      "ok": true
+    },
+    {
+      "label": "H45.json round1 range n<=6000",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "label": "H45.json score == 9",
+      "actual": 9,
+      "expected": 9,
+      "ok": true
+    },
+    {
+      "label": "H45.json subscores E3 N1 V2 F3",
+      "actual": {
+        "E": 3,
+        "N": 1,
+        "V": 2,
+        "F": 3
+      },
+      "expected": {
+        "E": 3,
+        "N": 1,
+        "V": 2,
+        "F": 3
+      },
+      "ok": true
+    },
+    {
+      "label": "thread_tau_designs audit_output.txt entries vs step",
+      "actual": 59,
+      "expected": 59,
+      "ok": true
+    },
+    {
+      "label": "thread_tau_designs audit_output.txt no_axiom vs step",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "thread_tau_designs audit_output.txt nonstd == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "thread_tau_designs exact rows count",
+      "actual": 125,
+      "expected": 125,
+      "ok": true
+    },
+    {
+      "label": "thread_tau_designs all changed mutants returncode != 0",
+      "actual": false,
+      "expected": true,
+      "ok": false
+    },
+    {
+      "label": "thread_tau_designs all intact witnesses returncode == 0",
+      "actual": false,
+      "expected": true,
+      "ok": false
+    },
+    {
+      "label": "open_item_o6b_e8 audit_output.txt entries vs step",
+      "actual": 125,
+      "expected": 125,
+      "ok": true
+    },
+    {
+      "label": "open_item_o6b_e8 audit_output.txt no_axiom vs step",
+      "actual": 4,
+      "expected": 4,
+      "ok": true
+    },
+    {
+      "label": "open_item_o6b_e8 audit_output.txt nonstd == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "open_item_o6b_e8 exact rows count",
+      "actual": 37,
+      "expected": 37,
+      "ok": true
+    },
+    {
+      "label": "open_item_o6b_e8 all changed mutants returncode != 0",
+      "actual": false,
+      "expected": true,
+      "ok": false
+    },
+    {
+      "label": "open_item_o6b_e8 all intact witnesses returncode == 0",
+      "actual": false,
+      "expected": true,
+      "ok": false
+    },
+    {
+      "label": "hypothesis_h45 audit_output.txt entries vs step",
+      "actual": 43,
+      "expected": 43,
+      "ok": true
+    },
+    {
+      "label": "hypothesis_h45 audit_output.txt no_axiom vs step",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "hypothesis_h45 audit_output.txt nonstd == 0",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "label": "hypothesis_h45 exact rows count",
+      "actual": 40,
+      "expected": 40,
+      "ok": true
+    },
+    {
+      "label": "hypothesis_h45 all changed mutants returncode != 0",
+      "actual": false,
+      "expected": true,
+      "ok": false
+    },
+    {
+      "label": "hypothesis_h45 all intact witnesses returncode == 0",
+      "actual": false,
+      "expected": true,
+      "ok": false
+    }
+  ],
+  "rounds_le88": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "rounds_gt88": [
+    "9",
+    "10"
+  ],
+  "open_hyp_outputs_preview": {
+    "h12": "first exact: [1, 2, 3, 4, 6, 8, 10, 14, 18, 22, 29, 36, 44, 56, 68]\nN = 160000 tested {5: 8000, 7: 8572, 11: 9090} violations {5: [], 7: [], 11: []} {5: 0, 7: 0, 11: 0}",
+    "h14": "N = 25000 D <  99996 tested {'a': 9999, 'b': 16666, 'c': 16665, 'd': 37498} violations {'a': [], 'b': [], 'c': [], 'd': []}\nrc=0",
+    "h42_tail": "253 last n with M>N in window: 60639 ratio 0.94735 M>N at n>=m^2: [] window 57608 65290\n254 last n with M>N in window: 61119 ratio 0.94735 M>N at n>=m^2: [] window 58064 65807\n255 last n with M>N in window: 61602 ratio 0.94736 M>N at n>=m^2: [] window 58522 66326\n256 last n with M>N in window: 62086 ratio 0.94736 M>N at n>=m^2: [] window 58982 66847\n257 last n with M>N in window: 62572 ratio 0.94736 M>N at n>=m^2: [] window 59444 67370\n258 last n with M>N in window: 63060 ratio 0.94736 M>N at n>=m^2: [] window 59907 67896\n259 last n with M>N in window: 63551 ratio 0.94738 M>N at n>=m^2: [] window 60372 68423\n260 last n with M>N in window: 64042 ratio 0.94737 M>N at n>=m^2: [] window 60840 68953"
+  },
+  "rust_rss_note": {
+    "elenchus_checks_kb": 492268,
+    "elenchus_checks_exact_mib": 480.73046875,
+    "elenchus_checks_floor_mib": 480,
+    "norm_squares_kb": 34692,
+    "norm_squares_exact_mib": 33.87890625,
+    "norm_squares_round_mib": 34
+  },
+  "thread_tau_designs_exact_controls_check": {
+    "summary_controls": 14,
+    "heuristic_ctrl_rows": 6
+  },
+  "open_item_o6b_e8_exact_controls_check": {
+    "summary_controls": 6,
+    "heuristic_ctrl_rows": 7
+  },
+  "hypothesis_h45_exact_controls_check": {
+    "summary_controls": 11,
+    "heuristic_ctrl_rows": 11
+  }
+}

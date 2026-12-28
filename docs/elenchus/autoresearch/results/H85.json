@@ -210,5 +210,5 @@
  "round": 7,
  "date": "2026-12-26",
  "status_before_review": "keep",
- "review_2026_12_28": "Known from preprints: it follows from the universal optimality of the hexagonal lattice among periodic configurations; Faulhuber-Petersen, arXiv:2611.06278 (abstract read, proof not read). bib: FaulhuberPetersen2026. see ../open_hypotheses_review/README.md"
+ "review_2026_12_28": "Known from preprints: the weak inequality follows from the universal optimality of the hexagonal lattice, on which Faulhuber-Petersen, arXiv:2611.06278, build; the strict inequality for every p rests on a statement of that preprint whose proof was not read (abstract read). bib: FaulhuberPetersen2026. see ../open_hypotheses_review/README.md"
 }

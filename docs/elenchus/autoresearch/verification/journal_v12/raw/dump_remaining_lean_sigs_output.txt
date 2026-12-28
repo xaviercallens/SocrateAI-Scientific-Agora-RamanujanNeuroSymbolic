@@ -1,0 +1,421 @@
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/A2Design.lean ================
+theorem moment_one {k : ℕ} (x : Fin k → Fin 3 → K) : moment 1 x = 0
+---
+theorem moment_two {k : ℕ} (x : Fin k → Fin 3 → K) (hx : InSpan x) : moment 2 x = 6 * dot x x
+---
+theorem moment_three {k : ℕ} (x : Fin k → Fin 3 → K) : moment 3 x = 0
+---
+theorem moment_four {k : ℕ} (x : Fin k → Fin 3 → K) (hx : InSpan x) :
+    moment 4 x = 9 * ∑ j, dot3 (x j) (x j) ^ 2
+---
+theorem moment_four_rank_one (x : Fin 1 → Fin 3 → K) (hx : InSpan x) : moment 4 x = 9 * dot x x ^ 2
+---
+theorem not_four_design {k : ℕ} (hk : 2 ≤ k) (h72 : (72 : K) ≠ 0) :
+    ¬ ∃ C : K, ∀ x : Fin k → Fin 3 → K, InSpan x → moment 4 x = C * dot x x ^ 2
+---
+theorem moment_four_not_radial {k : ℕ} (hk : 2 ≤ k) (h216 : (216 : K) ≠ 0) :
+    ∃ x y : Fin k → Fin 3 → K, InSpan x ∧ InSpan y ∧ dot x x = dot y y ∧ moment 4 x ≠ moment 4 y
+---
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/SymmetricInvolution.lean ================
+theorem family (A : R⟦X⟧) :
+    ∃ D : R⟦X⟧ˣ, constantCoeff (D : R⟦X⟧) = 1 ∧ Law D ∧
+      (D : R⟦X⟧) = 1 + X * A.subst (-X ^ 2 * ((D⁻¹ : R⟦X⟧ˣ) : R⟦X⟧))
+---
+theorem family_unique (A : R⟦X⟧) (D D' : R⟦X⟧ˣ)
+    (h : (D : R⟦X⟧) = 1 + X * A.subst (-X ^ 2 * ((D⁻¹ : R⟦X⟧ˣ) : R⟦X⟧)))
+    (h' : (D' : R⟦X⟧) = 1 + X * A.subst (-X ^ 2 * ((D'⁻¹ : R⟦X⟧ˣ) : R⟦X⟧))) : D = D'
+---
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/OddDetermination.lean ================
+theorem even_coeff_determined (h2 : ∀ r : R, 2 * r = 0 → r = 0) (D D' : R⟦X⟧ˣ)
+    (h0 : constantCoeff (D : R⟦X⟧) = 1) (h0' : constantCoeff (D' : R⟦X⟧) = 1) (law : Law D)
+    (law' : Law D') (n : ℕ)
+    (hodd : ∀ m, m < n → coeff (2 * m + 1) (D : R⟦X⟧) = coeff (2 * m + 1) (D' : R⟦X⟧)) :
+    coeff (2 * n) (D : R⟦X⟧) = coeff (2 * n) (D' : R⟦X⟧)
+---
+theorem eq_of_odd_coeffs (hodd : ∀ m, coeff (2 * m + 1) D = coeff (2 * m + 1) D') : D = D'
+---
+theorem perturb {A A' W W' : R⟦X⟧} (hW : IsFix A W) (hW' : IsFix A' W') {m : ℕ}
+    (hA : X ^ m ∣ A' - A) :
+    X ^ (2 * m + 1) ∣ Dof A' W' - Dof A W ∧
+      coeff (2 * m + 1) (Dof A' W' - Dof A W) = (-1) ^ m * coeff m (A' - A)
+---
+theorem exists_law_with_odd_coeffs (c : ℕ → R) :
+    ∃ D : R⟦X⟧ˣ, constantCoeff (D : R⟦X⟧) = 1 ∧ Law D ∧ ∀ m, coeff (2 * m + 1) (D : R⟦X⟧) = c m
+---
+theorem even_coeff_eq_eval₂ (h2 : ∀ r : R, 2 * r = 0 → r = 0) (D : R⟦X⟧ˣ)
+    (h0 : constantCoeff (D : R⟦X⟧) = 1) (law : Law D) (n : ℕ) :
+    coeff (2 * n) (D : R⟦X⟧)
+      = MvPolynomial.eval₂Hom (Int.castRingHom R) (fun m => coeff (2 * m + 1) (D : R⟦X⟧)) (E n)
+---
+theorem E_mem_span (n : ℕ) (hn : 1 ≤ n) :
+    E n ∈ Ideal.span ((MvPolynomial.X : ℕ → MvPolynomial ℕ ℤ) '' {m : ℕ | 1 ≤ m})
+---
+theorem even_coeff_mem_span (h2 : ∀ r : R, 2 * r = 0 → r = 0) (D : R⟦X⟧ˣ)
+    (h0 : constantCoeff (D : R⟦X⟧) = 1) (law : Law D) (n : ℕ) (hn : 1 ≤ n) :
+    coeff (2 * n) (D : R⟦X⟧) ∈ Ideal.span (Set.range fun m : ℕ => coeff (2 * m + 3) (D : R⟦X⟧))
+---
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/OddDeterminationChecks.lean ================
+theorem two_torsion_counterexample :
+    ∃ D D' : (ZMod 4)⟦X⟧ˣ,
+      constantCoeff (D : (ZMod 4)⟦X⟧) = 1 ∧ constantCoeff (D' : (ZMod 4)⟦X⟧) = 1 ∧ Law D ∧ Law D' ∧
+      (∀ m, coeff (2 * m + 1) (D : (ZMod 4)⟦X⟧) = coeff (2 * m + 1) (D' : (ZMod 4)⟦X⟧)) ∧
+      coeff 2 (D : (ZMod 4)⟦X⟧) ≠ coeff 2 (D' : (ZMod 4)⟦X⟧)
+---
+theorem O2 :
+    ∃ E : ℕ → MvPolynomial ℕ ℤ,
+      (∀ n, E n ∈ MvPolynomial.supported ℤ {m : ℕ | m < n}) ∧
+      (∀ n, 1 ≤ n →
+        E n ∈ Ideal.span ((MvPolynomial.X : ℕ → MvPolynomial ℕ ℤ) '' {m : ℕ | 1 ≤ m})) ∧
+      ∀ (R : Type u) [CommRing R], (∀ r : R, 2 * r = 0 → r = 0) → ∀ D : R⟦X⟧ˣ,
+        constantCoeff (D : R⟦X⟧) = 1 → Law D → ∀ n,
+          coeff (2 * n) (D : R⟦X⟧)
+            = MvPolynomial.eval₂Hom (Int.castRingHom R) (fun m => coeff (2 * m + 1) (D : R⟦X⟧)) (E n)
+---
+theorem E_mem_supported (n : ℕ) : E n ∈ MvPolynomial.supported ℤ {m : ℕ | m < n}
+---
+theorem E_unique (E' : ℕ → 𝔓)
+    (h : ∀ D : 𝔓⟦X⟧ˣ, constantCoeff (D : 𝔓⟦X⟧) = 1 → Law D → ∀ n,
+      coeff (2 * n) (D : 𝔓⟦X⟧)
+        = MvPolynomial.eval₂Hom (Int.castRingHom 𝔓) (fun m => coeff (2 * m + 1) (D : 𝔓⟦X⟧)) (E' n)) :
+    E' = E
+---
+theorem E_low :
+    E 1 = 0 ∧
+    E 2 = -(MvPolynomial.X 0 * MvPolynomial.X 1) ∧
+    E 3 = -(2 * (MvPolynomial.X 0 * MvPolynomial.X 2)) - MvPolynomial.X 1 ^ 2
+      + MvPolynomial.X 0 ^ 3 * MvPolynomial.X 1 ∧
+    E 4 = -(3 * (MvPolynomial.X 1 * MvPolynomial.X 2)) - 3 * (MvPolynomial.X 0 * MvPolynomial.X 3)
+      + 6 * (MvPolynomial.X 0 ^ 2 * MvPolynomial.X 1 ^ 2) + 5 * (MvPolynomial.X 0 ^ 3 * MvPolynomial.X 2)
+      - 3 * (MvPolynomial.X 0 ^ 5 * MvPolynomial.X 1)
+---
+theorem E_coeff_pure_power (n : ℕ) (hn : 1 ≤ n) (k : ℕ) :
+    MvPolynomial.coeff (Finsupp.single 0 k) (E n) = 0
+---
+theorem E_two_not_mem_span_two :
+    E 2 ∉ Ideal.span ((MvPolynomial.X : ℕ → 𝔓) '' {m : ℕ | 2 ≤ m})
+---
+theorem E_zero_not_mem_span :
+    E 0 ∉ Ideal.span ((MvPolynomial.X : ℕ → 𝔓) '' {m : ℕ | 1 ≤ m})
+---
+theorem rogersRamanujan_even_coeffs :
+    ∃ D : (PowerSeries (PowerSeries ℤ))ˣ,
+      constantCoeff (D : PowerSeries (PowerSeries ℤ)) = 1 ∧
+      H61Full.Gsum H61Full.qpochInv D X = 0 ∧
+      (∀ n, coeff (2 * n) (D : PowerSeries (PowerSeries ℤ))
+        = MvPolynomial.eval₂Hom (Int.castRingHom (PowerSeries ℤ))
+            (fun m => coeff (2 * m + 1) (D : PowerSeries (PowerSeries ℤ))) (E n)) ∧
+      ∀ n, 1 ≤ n → coeff (2 * n) (D : PowerSeries (PowerSeries ℤ))
+        ∈ Ideal.span (Set.range fun m : ℕ => coeff (2 * m + 3) (D : PowerSeries (PowerSeries ℤ)))
+---
+theorem affine_of_odd_coeffs_zero (h2 : ∀ r : R, 2 * r = 0 → r = 0) (D : R⟦X⟧ˣ)
+    (h0 : constantCoeff (D : R⟦X⟧) = 1) (law : Law D)
+    (hz : ∀ m, 1 ≤ m → coeff (2 * m + 1) (D : R⟦X⟧) = 0) :
+    (D : R⟦X⟧) = 1 + C (coeff 1 (D : R⟦X⟧)) * X
+---
+theorem truncation_not_law (D : ℤ⟦X⟧ˣ) (hD : (D : ℤ⟦X⟧) = 1 - X ^ 3) : ¬ Law D
+---
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/CatalanInvolution.lean ================
+theorem cat_eq : cat R = 1 + X * cat R ^ 2
+---
+theorem catalan_relation : X + -X * cat3 R + X ^ 2 * (-X * cat3 R) ^ 2 = (0 : R⟦X⟧)
+---
+theorem catalan_involution : (-X * cat3 R).subst (-X * cat3 R) = X
+---
+theorem Dcat_mul_cat3 : Dcat R * cat3 R = 1
+---
+theorem catalan_law : Dcat R * (Dcat R).subst (-X * cat3 R) = 1
+---
+theorem catUnit_law : Law (catUnit R)
+---
+theorem catalan_coeffs :
+    coeff 1 (Dcat R) = 0 ∧ coeff 2 (Dcat R) = 0 ∧ coeff 3 (Dcat R) = -1 ∧ coeff 4 (Dcat R) = 0 ∧
+      coeff 5 (Dcat R) = 0 ∧ coeff 6 (Dcat R) = -1 ∧ coeff 9 (Dcat R) = -2 ∧
+      coeff 12 (Dcat R) = -5
+---
+theorem d6_mutant :
+    ¬ ∀ D : 𝔅ˣ, constantCoeff (D : 𝔅) = 1 →
+      (D : 𝔅) * (D : 𝔅).subst (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)) = 1 →
+      coeff 6 (D : 𝔅) =
+        -(2 * (coeff 1 (D : 𝔅) * coeff 5 (D : 𝔅))) + coeff 1 (D : 𝔅) ^ 3 * coeff 3 (D : 𝔅)
+---
+theorem d6_mutant_direct [Nontrivial R] :
+    ¬ ∀ D : R⟦X⟧ˣ, constantCoeff (D : R⟦X⟧) = 1 → Law D →
+      coeff 6 (D : R⟦X⟧) =
+        -(2 * (coeff 1 (D : R⟦X⟧) * coeff 5 (D : R⟦X⟧))) + coeff 1 (D : R⟦X⟧) ^ 3 * coeff 3 (D : R⟦X⟧)
+---
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/GenocchiCoefficient.lean ================
+noncomputable def genocchi (n : ℕ) : ℚ := 2 * (1 - 2 ^ n) * bernoulli n
+---
+theorem genocchiSeries_mul :
+    genocchiSeries * (exp ℚ + 1) = C 2 * X
+---
+theorem genocchi_coeff (n : ℕ) (hn : 2 ≤ n) :
+    ((MvPolynomial.coeff (Finsupp.single 0 (2 * n - 3) + Finsupp.single 1 1) (E n) : ℤ) : ℚ)
+      = genocchi (2 * n - 2)
+---
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/OddDescent.lean ================
+theorem terms_divisible {c : ℤ} (hc : c % 2 = 1) (l : List ℤ) (hl : ∀ x ∈ l, IsValue c x)
+    (hlen : l.length ≤ 7) (h8 : (l.map (· ^ 2)).sum % 8 = 0) : ∀ x ∈ l, x ^ 2 % 16 = 0
+---
+theorem descent_odd_c {c : ℤ} (hc : c % 2 = 1) {k : ℕ} (hk : k ≤ 7) (n : ℤ) :
+    IsSumOfNormSq c k (16 * n) ↔ IsSumOfNormSq c k n
+---
+theorem descent_odd_c_pow {c : ℤ} (hc : c % 2 = 1) {k : ℕ} (hk : k ≤ 7) (j : ℕ) (n : ℤ) :
+    IsSumOfNormSq c k (16 ^ j * n) ↔ IsSumOfNormSq c k n
+---
+theorem four_496 : IsSumOfNormSq 2 4 (16 * 31)
+---
+theorem not_four_31 : ¬ IsSumOfNormSq 2 4 31
+---
+theorem even_c_mutant : ¬ ∀ n : ℤ, (IsSumOfNormSq 2 4 (16 * n) ↔ IsSumOfNormSq 2 4 n)
+---
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/H65.lean ================
+theorem ink_reading_ne :
+    (Real.sqrt 5 + 1) / (2 * Real.sqrt 5) *
+        (((2 : ℝ) ^ ((1 : ℝ) / 3) - 1) /
+          (1 + (1 + Real.sqrt 5) / 2 * ((2 : ℝ) ^ ((1 : ℝ) / 3)) ^ 2)) ^ 8 *
+        (1 - (Real.sqrt 5 + 1) / (2 * Real.sqrt 5) *
+          (((2 : ℝ) ^ ((1 : ℝ) / 3) - 1) /
+            (1 + (1 + Real.sqrt 5) / 2 * ((2 : ℝ) ^ ((1 : ℝ) / 3)) ^ 2)) ^ 8) ≠
+      1 / 5 * (((2 : ℝ) ^ ((1 : ℝ) / 3) - 1) / (((2 : ℝ) ^ ((1 : ℝ) / 3)) ^ 2 + 1)) ^ 8
+---
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean ================
+/-
+H88, the arithmetic only. Written 2026-12-27 by an AI agent; compiled, not reviewed by a human.
+
+H88 (`docs/elenchus/autoresearch/hypotheses/H88.md`) says that the difference between Ramanujan's asymptotic
+formula `M(t)` and the series `G(t) = ∑ q^(n(n+1)/2) (-q; q)_n`, `q = e^(-t)`, is, at eight points, what the
+series `e^(11t/60) ∑ g_k (t/60)^k / k!` predicts, where `∑ g_k y^(2k)/(2k)! = cosh(3y) / (2 cosh(10y) - 1)`.
+The certificate of H88 is an interval computation in Python. This file contains NOTHING about `G`, `M` or any
+asymptotic expansion. It checks, in the kernel, the three pieces of arithmetic that the statement relies on:
+
+  * `cosh_fifteen`, `genFun_eq`: `cosh(3y) cosh(5y) / cosh(15y) = cosh(3y) / (2 cosh(10y) - 1)` for every real `y`
+    (the search that found the function returned it in the first form);
+  * `g_recurrence`: the nine integers `g_0, ..., g_8` satisfy
+    `g_k + 2 ∑_{j=1}^{k} C(2k, 2j) 100^j g_(k-j) = 9^k`, which is the coefficient of `y^(2k)/(2k)!` in
+    `(2 cosh(10y) - 1) ∑ g_k y^(2k)/(2k)! = cosh(3y)`;
+  * `c_values`: `c_k = ∑_{j ≤ k} (11/60)^(k-j)/(k-j)! · g_j/(60^j j!)` are the nine rationals of the statement,
+    `1, -3, 57/2, -873/2, 74555/8, ...`;
+  * `c_three_control`: the coefficient of `t^3` is `-873/2` and not `-921/2`, the value of the reading "one real
+    character" that H87 contradicted.
+
+The link between the recurrence and the function (a product of two power series) is stated in this comment and is
+not formalised.
+-/
+import Mathlib
+
+namespace DualScale.Elenchus.Autoresearch.H88Checks
+
+/-- `cosh(15y) = cosh(5y) (2 cosh(10y) - 1)`. -/
+theorem cosh_fifteen (y : ℝ) :
+    Real.cosh (15 * y) = Real.cosh (5 * y) * (2 * Real.cosh (10 * y) - 1) := by
+  have h3 := Real.cosh_three_mul (5 * y)
+  have h2 := Real.cosh_two_mul (5 * y)
+  have hs := Real.cosh_sq (5 * y)
+  rw [show (15 : ℝ) * y = 3 * (5 * y) by ring, show (10 : ℝ) * y = 2 * (5 * y) by ring, h3, h2]
+  linear_combination 2 * Real.cosh (5 * y) * hs
+
+/-- The two forms of the generating function agree for every real `y`. -/
+theorem genFun_eq (y : ℝ) :
+    Real.cosh (3 * y) * Real.cosh (5 * y) / Real.cosh (15 * y)
+      = Real.cosh (3 * y) / (2 * Real.cosh (10 * y) - 1) := by
+  have h5 : Real.cosh (5 * y) ≠ 0 := (Real.cosh_pos _).ne'
+  rw [cosh_fifteen, mul_comm (Real.cosh (5 * y)) (2 * Real.cosh (10 * y) - 1), mul_div_mul_right _ _ h5]
+
+/-- The denominator `2 cosh(10y) - 1` is at least `1`: the function has no real pole. -/
+theorem denominator_ge_one (y : ℝ) : 1 ≤ 2 * Real.cosh (10 * y) - 1 := by
+  have := Real.one_le_cosh (10 * y)
+  linarith
+
+/-- `g_0, ..., g_8`. -/
+def gList : List ℤ :=
+  [1, -191, 209281, -572542271, 2923739324161, -23995175399189951, 288828885377921984641,
+    -4793522567122965662663231, 104908042148519134864244190721]
+
+def g (k : ℕ) : ℤ := gList.getD k 0
+
+/-- `g_k + 2 ∑_{j=1}^{k} C(2k, 2j) 100^j g_(k-j)`. -/
+def gLeft (k : ℕ) : ℤ :=
+  g k + 2 * ((List.range k).map fun i => (Nat.choose (2 * k) (2 * (i + 1)) : ℤ) * 100 ^ (i + 1) * g (k - (i + 1))).sum
+
+theorem g_recurrence : ∀ k < 9, gLeft k = 9 ^ k := by decide +kernel
+
+/-- Non-vacuity: with `g_1 = -190` the recurrence fails at `k = 1`. -/
+theorem g_recurrence_control : (-190 : ℤ) + 2 * ((Nat.choose 2 2 : ℤ) * 100 ^ 1 * 1) ≠ 9 ^ 1 := by decide
+
+/-- `c_k = ∑_{j ≤ k} (11/60)^(k-j)/(k-j)! · g_j/(60^j j!)`. -/
+def c (k : ℕ) : ℚ :=
+  ((List.range (k + 1)).map fun j =>
+    (11 / 60 : ℚ) ^ (k - j) / (Nat.factorial (k - j) : ℚ) * ((g j : ℚ) / ((60 : ℚ) ^ j * (Nat.factorial j : ℚ)))).sum
+
+theorem c_values :
+    (List.range 9).map c =
+      [1, -3, 57 / 2, -873 / 2, 74555 / 8, -10217361 / 40, 684086113 / 80, -189382318291 / 560,
+        41472649672847 / 2688] := by
+  decide +kernel
+
+/-- The coefficient of `t^3` is `-873/2`; the value `-921/2` of the refuted reading differs from it by `24`. -/
+theorem c_three_control : c 3 = -873 / 2 ∧ c 3 ≠ -921 / 2 ∧ c 3 - (-921 / 2) = 24 := by decide +kernel
+
+end DualScale.Elenchus.Autoresearch.H88Checks
+
+section AxiomCheck
+open DualScale.Elenchus.Autoresearch.H88Checks
+#print axioms cosh_fifteen
+#print axioms genFun_eq
+#print axioms denominator_ge_one
+#print axioms g_recurrence
+#print axioms g_recurrence_control
+#print axioms c_values
+#print axioms c_three_control
+end AxiomCheck
+
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/H61Full.lean ================
+theorem H61_rogersRamanujan :
+    ∃ D : 𝔅ˣ, constantCoeff (D : 𝔅) = 1 ∧ Gsum qpochInv D X = 0 ∧
+      (∀ D' : 𝔅ˣ, constantCoeff (D' : 𝔅) = 1 → Gsum qpochInv D' X = 0 → D' = D) ∧
+      (D : 𝔅) * (D : 𝔅).subst (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)) = 1
+---
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/H61Coefficients.lean ================
+theorem rogersRamanujan_coeff_tower :
+    ∃ D : (PowerSeries (PowerSeries ℤ))ˣ,
+      constantCoeff (D : PowerSeries (PowerSeries ℤ)) = 1 ∧ Gsum qpochInv D X = 0 ∧
+      coeff 2 (D : PowerSeries (PowerSeries ℤ)) = 0 ∧
+      coeff 4 (D : PowerSeries (PowerSeries ℤ)) =
+        -(coeff 1 (D : PowerSeries (PowerSeries ℤ)) * coeff 3 (D : PowerSeries (PowerSeries ℤ)))
+---
+theorem coeff_tower (h2 : ∀ r : PowerSeries S, 2 * r = 0 → r = 0) (D : 𝔅ˣ)
+    (h0 : constantCoeff (D : 𝔅) = 1)
+    (law : (D : 𝔅) * (D : 𝔅).subst (-X * ((D⁻¹ : 𝔅ˣ) : 𝔅)) = 1) :
+    coeff 2 (D : 𝔅) = 0 ∧
+    coeff 4 (D : 𝔅) = -(coeff 1 (D : 𝔅) * coeff 3 (D : 𝔅)) ∧
+    coeff 6 (D : 𝔅) = -(2 * (coeff 1 (D : 𝔅) * coeff 5 (D : 𝔅))) - coeff 3 (D : 𝔅) ^ 2
+      + coeff 1 (D : 𝔅) ^ 3 * coeff 3 (D : 𝔅) ∧
+    coeff 8 (D : 𝔅) = -(3 * (coeff 3 (D : 𝔅) * coeff 5 (D : 𝔅))) - 3 * (coeff 1 (D : 𝔅) * coeff 7 (D : 𝔅))
+      + 6 * (coeff 1 (D : 𝔅) ^ 2 * coeff 3 (D : 𝔅) ^ 2) + 5 * (coeff 1 (D : 𝔅) ^ 3 * coeff 5 (D : 𝔅))
+      - 3 * (coeff 1 (D : 𝔅) ^ 5 * coeff 3 (D : 𝔅))
+---
+================ dualscale/lean/DualScale/Elenchus/Autoresearch/H76.lean ================
+theorem eight_2192 : IsSumOfLoeschSq 8 2192
+---
+theorem family_mod_sixteen (j : ℕ) {m : ℕ} (hm : m % 16 = 8) :
+    ¬ IsSumOfLoeschSq 7 (16 ^ j * m)
+---
+theorem family_121 (j : ℕ) :
+    ¬ IsSumOfLoeschSq 7 (16 ^ j * 121) ∧ IsSumOfLoeschSq 8 (16 ^ j * 121)
+---
+theorem family_137 (j : ℕ) :
+    ¬ IsSumOfLoeschSq 7 (16 ^ j * 137) ∧ IsSumOfLoeschSq 8 (16 ^ (j + 1) * 137)
+---
+theorem pow_sixteen_mul_iff {k n : ℕ} (hk : k ≤ 7) (j : ℕ) :
+    IsSumOfLoeschSq k (16 ^ j * n) ↔ IsSumOfLoeschSq k n
+---
+================ dualscale/lean-niemeier/Niemeier/LevelTwoTrace.lean ================
+theorem trace_identity : ∀ k : ℕ, E6 ^ k * Tr k = G k
+---
+lemma G_succ (k : ℕ) : G (k + 3) = 3 * E4 * G (k + 2) - 4 * E6 ^ 2 * G k
+---
+theorem h62_i (n : ℕ) :
+    3 * coeff n (E4 * invE6) + coeff n invPhi = 4 * coeff (2 * n) invPhi
+---
+theorem h62_ii (n : ℕ) :
+    9 * coeff n (E4 ^ 2 * invE6 ^ 2) = coeff n (invPhi ^ 2) + 8 * coeff (2 * n) (invPhi ^ 2)
+---
+theorem neg_ctrl_i :
+    ¬ ∀ n : ℕ, 3 * coeff n (E4 * invE6) + coeff n invPhi = 2 * coeff (2 * n) invPhi
+---
+lemma roots_vieta :
+    V E6 * (-(V invPhi) + 2 * invPhi + 2 * rescale (-1 : ℤ) invPhi) = 3 * V E4 ∧
+      -(V invPhi) * (2 * invPhi) + -(V invPhi) * (2 * rescale (-1 : ℤ) invPhi) +
+        2 * invPhi * (2 * rescale (-1 : ℤ) invPhi) = 0
+---
+================ dualscale/lean-niemeier/Niemeier/RealZeros.lean ================
+theorem zExt_nine_pos {h : ℕ} (hh : 4 ≤ h) : 0 < (zExt h ((9 : ℝ) : ℂ)).re
+---
+theorem zExt_nine_neg {h : ℕ} (hh : h ≤ 3) : (zExt h ((9 : ℝ) : ℂ)).re < 0
+---
+theorem niemeier_real_zero (r : RootfulNiemeierType) (hr : 4 ≤ r.coxeterNumber) :
+    ∃ x : ℝ, 9 < x ∧ x < 12 ∧ zExt r.coxeterNumber (x : ℂ) = 0
+---
+================ dualscale/lean-niemeier/Niemeier/RealZeroIntervals.lean ================
+theorem niemeier_real_zero_interval (r : RootfulNiemeierType) :
+    (r.coxeterNumber = 4 → ∃ x : ℝ, 9 < x ∧ x < 10 ∧ zExt r.coxeterNumber (x : ℂ) = 0) ∧
+    (r.coxeterNumber = 5 → ∃ x : ℝ, 10 < x ∧ x < 11 ∧ zExt r.coxeterNumber (x : ℂ) = 0) ∧
+    (6 ≤ r.coxeterNumber → ∃ x : ℝ, 11 < x ∧ x < 12 ∧ zExt r.coxeterNumber (x : ℂ) = 0)
+---
+=== A2Design moment_four_not_radial snippet ===
+);
+  * `not_four_design`: for `k ≥ 2` no constant `C` gives `Σ_α (x·α)⁴ = C |x|⁴` on the span;
+  * `moment_four_not_radial`: for `k ≥ 2` two vectors of the span with the same norm have different fourth
+    moments (360 and 576 for `|x|² = 8`).
+
+What is NOT in this file (both are in `SphericalDesign.lean` and `A2SphericalDesign.lean` since version 1.1 of
+the research journal, 27 December 2026): the definition of a spherical design (the average over the finite set equals the average
+over the sphere, for every polynomial of degree at most `t`) and its link with these moments.
+  * "Not a 4-design" needs only the easy direction. If `X` is a 4-design, then for every `x` the sum
+    `Σ_{α ∈ X} (x·α)⁴` is `|X|` times the average of `u ↦ (x·u)⁴` over the sphere, and that average does not
+    change when `x` is rotated; so the sum depends only on `|x|` (and is then `C |x|⁴`, by homogeneity).
+    `moment_four_not_radial_real` and `not_four_design_real` contradict this for `k ≥ 2`. That argument i
+=== dualscale/lean/DualScale/Elenchus/Autoresearch/H88Checks.lean: g_recurrence_control ===
+theorem g_recurrence_control : (-190 : ℤ) + 2 * ((Nat.choose 2 2 : ℤ) * 100 ^ 1 * 1) ≠ 9 ^ 1 :=
+=== dualscale/lean-niemeier/Niemeier/Shells.lean: neg_ctrl_card_coxeterNumber ===
+theorem neg_ctrl_card_coxeterNumber :
+    (Finset.univ.image RootfulNiemeierType.coxeterNumber).card ≠ 19 :=
+=== dualscale/lean/DualScale/Elenchus/Autoresearch/ThreeTierChecks2.lean: threshold_between ===
+theorem threshold_between : (3 : ℚ) < 2730 / 691 ∧ (2730 : ℚ) / 691 < 4 :=
+=== RealZeros.lean header (first 55 lines) ===
+/-
+Real zeros of the Dirichlet series of the Niemeier lattices with roots, to the left of the
+abscissa of convergence: the series continues analytically to `Re s > 7` (one pole, at 12), and
+for a Coxeter number `h ≥ 4` the continuation has a real zero in `(9, 12)`.
+-/
+import Niemeier.Zeros
+import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+
+/-!
+# A real zero in `(9, 12)` for 21 of the 23 Niemeier lattices with roots
+
+`Z_N(s) = ∑ r_N(2m) m^{-s}` converges for `Re s > 12` only. For `Re s > 12`
+(`niemeier_LSeries`, `Niemeier/Frustrated.lean`)
+
+`Z_N(s) = (65520/691) ζ(s) ζ(s - 11) + (24 h - 65520/691) L(Δ, s)`.
+
+The right-hand side, `zExt h s`, makes sense for `Re s > 7`: `ζ` is Mathlib's `riemannZeta`,
+defined on all of `ℂ`, and `L(Δ, s) = ∑ τ(n) n^{-s}` converges absolutely for `Re s > 7`
+(FrustratedOptimality, from the Hecke bound).
+
+## What is proved
+
+* `analyticOnNhd_zExt`: `zExt h` is analytic on `{Re s > 7, s ≠ 12}`.
+* `niemeier_LSeries_eq_zExt`, `leech_LSeries_eq_zExt`: it is `Z_N` for `Re s > 12`
+  (`h = 0` for the Leech lattice).
+* `norm_LSeries_tau_sub_one_le_of_nine`: `‖L(Δ, s) - 1‖ ≤ 3/5` for `Re s ≥ 9`; hence
+  `L(Δ, s) ≠ 0` there (`LSeries_tau_ne_zero_of_nine`), which extends `LSeries_tau_ne_zero`
+  of `Niemeier/Zeros.lean` from `Re s ≥ 12` to `Re s ≥ 9`.
+* `zExt_nine_re`: at `s = 9` the zeta term vanishes, because `ζ(-2) = 0`:
+  `zExt h 9 = (24 h - 65520/691) L(Δ, 9)`, which has the sign of `24 h - 65520/691`.
+  That number is positive exactly when `h ≥ 4` (`65520/691 = 94.8…`, `24 · 3 = 72`).
+* `eventually_zExt_re_neg`: `zExt h x < 0` for real `x < 12` close to 12 (the pole of
+  `ζ(s - 11)` at `s = 12`, with `ζ(12) > 0`).
+* `zExt_real_zero`: for `h ≥ 4` there is a real `x`, `9 < x < 12`, with `zExt h x = 0`.
+* `niemeier_any_continuation_real_zero`: the same statement without `zExt`. If `G` is analytic
+  on `{Re s > 7, s ≠ 12}` and equals `Z_N` for `Re s > 12`, and the Coxeter number of `N` is at
+  least 4, then `G` has a real zero in `(9, 12)`. The domain is connected
+  (`isPreconnected_domain`), so `G = zExt h` there.
+* `card_coxeter_ge_four`: 21 of the 23 rows of the table have `h ≥ 4`; the two others are
+  `A₁²⁴` (`h = 2`) and `A₂¹²` (`h = 3`).
+* `zExt_nine_neg`: for `h ≤ 3` (Leech, `A₁²⁴`, `A₂¹²`) the value at 9 is negative, like the
+  values near 12: the argument above gives no zero.
+
+## What is NOT proved
+
+* No zero of `Z_N` for `Re s > 12` in this file. Two zeros of the series of `A₁²⁴` in
+  `Re s > 12` are certified in `Niemeier/ComplexZero.lean` (near `12.366 + 14.008 i` and
+  `12.100 + 168.991 i`).
+* No real zero for `A₁²⁴` and `A₂¹²`, and no zero of any kind for `A₂¹²`. A floating-point scan
+  of `(7, 12)` shows no sign change for `h = 0, 2, 3`; this is not proved.
+* Uniqueness of the real zero in `(9, 12)`, and its location (floating point: `9.29…` for
+  `h = 4`, `11.91…` for `h = 46`).
+* Nothing for `Re s ≤ 7`: that needs the analytic continuation of `L(Δ, s)`, which is not used.
+
+No custom axiom, no unfinished proof.

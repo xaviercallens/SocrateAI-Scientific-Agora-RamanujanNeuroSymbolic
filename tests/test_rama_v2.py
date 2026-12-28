@@ -37,3 +37,18 @@ def test_compiler_gate_on_all_specs() -> None:
 def test_class_d_must_be_above_the_limit() -> None:
     with pytest.raises(ValueError):
         rs.decoys(1, 1, 200, d_periods=(13, 18), max_period=20)
+
+
+def test_pochhammer_with_minus_one() -> None:
+    # sum_{n>=0} q^n (-1; q)_n = 1 + 2q + 2q^2 + 4q^3 + ... (reading of round 12, finding 2)
+    spec = {"kind": "sum", "parts": [{"exp": [0, 1, 0, 1], "num": [[-1, 0, 0, 1, 1, 0]]}]}
+    assert v.compile_spec(spec, 6)[:4] == [1, 2, 2, 4]
+
+
+def test_sparse_monomials_are_not_a_theta_function() -> None:
+    # (1 + x^90 + x^140) / f(-x) was accepted as f(x^90, x^140) / f(-x) (reading of round 12, finding 5)
+    n = 400
+    num = [0] * n
+    for e in (0, 90, 140):
+        num[e] = 1
+    assert v.theta_stage(v.mul(num, v.inverse(v.denominators(n)["f(-x)"], n), n)) is None

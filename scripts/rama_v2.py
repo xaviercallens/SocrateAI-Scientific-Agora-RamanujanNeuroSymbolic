@@ -122,8 +122,9 @@ def _exponent(exp: list[int], k: int) -> int:
 
 
 def _poch_into(s: list[int], fac: list[int], k: int, n: int, invert: bool) -> list[int] | None:
-    """Multiply (or divide) s by (sigma x^(s0 + s1 k); x^step)_(u k + v). Returns None if the symbol has a factor
-    (1 - x^0), i.e. is zero or undefined."""
+    """Multiply (or divide) s by (sigma x^(s0 + s1 k); x^step)_(u k + v). A factor at x^0 is the constant 1 - sigma:
+    if sigma = 1 the symbol is zero (None is returned), if sigma = -1 the factor is 2 (reading of round 12,
+    finding 2: the first version returned None for both)."""
     sigma, s0, s1, step, u, v = fac
     length = u * k + v
     if length < 0:
@@ -134,7 +135,15 @@ def _poch_into(s: list[int], fac: list[int], k: int, n: int, invert: bool) -> li
         if e >= n:
             break
         if e == 0:
-            return None
+            if sigma == 1:
+                return None
+            if invert:
+                if any(x % 2 for x in s):
+                    raise ValueError("division by 2 leaves a non-integer coefficient")
+                s = [x // 2 for x in s]
+            else:
+                s = [2 * x for x in s]
+            continue
         s = times_factor(s, sigma, e, n, invert)
     return s
 
@@ -351,6 +360,14 @@ def describe_terms(terms: list[tuple]) -> str:
     return s[2:] if s.startswith("+ ") else s
 
 
+def _overdetermined(t: tuple, window: int) -> bool:
+    """A theta term is read from its first three exponents (e, e + a, e + b); it is checked only if a fourth one,
+    e + 3a + b (or e + 4a when a = b), lies in the identification window (reading of round 12, finding 5: without
+    this, 1 + x^90 + x^140 over f(-x) was accepted as f(x^90, x^140) / f(-x) on 400 coefficients)."""
+    e, _, a, b, _, _ = t
+    return e + (4 * a if a == b else 3 * a + b) < window
+
+
 def theta_stage(series: list[int], denoms: dict[str, list[int]] | None = None) -> dict | None:
     """Accept if, for one denominator D of the list, D * series has a numerator of at most two theta terms that is
     identified on the first two thirds of the coefficients and agrees with every coefficient after them."""
@@ -362,6 +379,8 @@ def theta_stage(series: list[int], denoms: dict[str, list[int]] | None = None) -
         if any(abs(v) > 2 * MAX_TERMS for v in num[:window]):
             continue
         for sol in identify(num, window):
+            if not all(_overdetermined(t, window) for t in sol):
+                continue
             full = {}
             for t in sol:
                 for k, v in _theta_sparse(*t, n).items():
@@ -388,14 +407,15 @@ def _normalise(comp: list[int]) -> tuple[int, int, list[int]] | None:
 def classify(series: list[int], max_period: int = MAX_PERIOD_V2) -> dict:
     """The product search, then the theta-sum stage, on one series (after its leading zeros and sign are taken
     out)."""
+    if any(series):
+        cand, _ = rs.search(series, max_period)
+        if cand is not None:
+            return {"stage": "product", "expression": cand.expression, "period": len(cand.period),
+                    "dilation": cand.dilation, "twist": cand.twist, "shift": cand.shift}
     norm = _normalise(series)
     if norm is None:
-        return {"stage": None, "why": "no leading coefficient +-1"}
+        return {"stage": None, "why": "no product; no leading coefficient +-1 for the theta-sum stage"}
     shift, sgn, body = norm
-    cand, _ = rs.search(series, max_period)
-    if cand is not None:
-        return {"stage": "product", "expression": cand.expression, "period": len(cand.period),
-                "dilation": cand.dilation, "twist": cand.twist, "shift": cand.shift}
     th = theta_stage(body)
     if th is not None:
         return {"stage": "theta", "shift": shift, "sign": sgn, **th}
@@ -423,8 +443,14 @@ def dissection_stage(series: list[int], ms: tuple[int, ...] = (2, 3, 5, 7),
 # self-test
 # --------------------------------------------------------------------------------------------------------------
 def _random_theta_term(rng: random.Random, n: int) -> tuple:
-    a = rng.randint(1, 30)
-    return (rng.randint(0, 20), rng.choice((1, -1)), a, rng.randint(a, 45), rng.choice((1, -1)), rng.choice((1, -1)))
+    """A random term +-x^e f(sa x^a, sb x^b), 1 <= a <= 30, a <= b <= 45. f(x^a, -x^a) is redrawn: it is
+    phi(-x^4a), whose fourth exponent 16a may lie beyond the range, so that it cannot be told from a polynomial
+    there (added after the reading of round 12, when the overdetermination rule refused one such case)."""
+    while True:
+        a = rng.randint(1, 30)
+        t = (rng.randint(0, 20), rng.choice((1, -1)), a, rng.randint(a, 45), rng.choice((1, -1)), rng.choice((1, -1)))
+        if not (t[2] == t[3] and t[4] != t[5]):
+            return t
 
 
 def _series_from_terms(terms: list[tuple], dname: str, n: int) -> list[int]:
@@ -458,7 +484,16 @@ def selftest(seed: int = 1729, count: int = 50, n: int = 400) -> dict:
             t2 = (1,) + t2[1:]
         s = _series_from_terms([t1, t2], dname, n)
         r = theta_stage(s)
-        acc_true += r is not None
+        if r is not None:
+            want = mul(s, denominators(n)[dname], n)
+            got = [0] * n
+            for t in r["numerator"]:
+                for k, x in _theta_sparse(*t, n).items():
+                    got[k] += x
+            # the numerator found must give the series back over the denominator found (the terms may be a
+            # different but equal form, e.g. f(x^a, -x^a) = f(-x^4a, -x^4a))
+            acc_true += mul(got, inverse(denominators(n)[r["denominator"]], n), n) == s \
+                and (r["denominator"] != dname or got == want)
         s2 = list(s)
         s2[rng.randint(n - n // 3, n - 1)] += 1
         acc_changed += theta_stage(s2) is not None
@@ -466,7 +501,17 @@ def selftest(seed: int = 1729, count: int = 50, n: int = 400) -> dict:
         if t3[0] in (t1[0], t2[0]):
             t3 = (t3[0] + 21,) + t3[1:]
         acc_three += theta_stage(_series_from_terms([t1, t2, t3], dname, n)) is not None
-    rep["theta_true_two_term_accepted"] = f"{acc_true}/{count}"
+    rep["theta_true_two_term_accepted_with_a_right_numerator"] = f"{acc_true}/{count}"
+    sparse_fakes = 0
+    for _ in range(count):
+        # three monomials whose "theta" reading has its fourth exponent beyond the range: must be refused
+        a = rng.randint(n // 5, n // 3)
+        b = rng.randint(a + 1, n // 2)
+        num = [0] * n
+        for e in (0, a, b):
+            num[e] = 1
+        sparse_fakes += theta_stage(mul(num, inverse(denominators(n)["f(-x)"], n), n)) is not None
+    rep["theta_sparse_three_monomials_accepted"] = f"{sparse_fakes}/{count}"
     rep["theta_changed_held_out_accepted"] = f"{acc_changed}/{count}"
     rep["theta_three_term_accepted"] = f"{acc_three}/{count}"
     # product search at the new limit: decoys of class D with periods above it must be refused
@@ -496,7 +541,7 @@ def selftest(seed: int = 1729, count: int = 50, n: int = 400) -> dict:
     gate = compiler_gate(load_specs())
     rep["compiler_gate"] = {k: gate[k] for k in ("specs", "agree", "canaries_refused", "ok")}
     rep["ok"] = (rep["compiler_rogers_ramanujan_G"] and rep["theta_G"]
-                 and acc_true == count and acc_changed == 0 and acc_three == 0
+                 and acc_true == count and acc_changed == 0 and acc_three == 0 and sparse_fakes == 0
                  and rep["product_class_D_above_limit_accepted"] == f"0/{count}" and rep["product_period_20_found"]
                  and rep["dissection_two_products"] and rand_acc == 0 and gate["ok"])
     return rep

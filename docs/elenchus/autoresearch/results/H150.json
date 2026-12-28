@@ -3,7 +3,7 @@
  "round": 12,
  "date": "2026-12-28",
  "status": "false",
- "status_note": "False as stated, because of a design error of the statement: p031-06 and p031-07 are found as products (period 16; in x = -q, period 8), which (a) did not list and (b) said would be refused. They were already OPEN candidates of the first version of RAMA on their 40 ledger coefficients (docs/elenchus/rama/ledger_candidates.jsonl, period 8 with the twist q -> -q); the statement was written from H148's list of leads without reading the candidate ledger. With 1200 compiled coefficients both products still agree (experiments/h150_h152_after_run.py). Everything else holds: the 13 predicted entries are found, each with a period dividing the predicted one (p033-04: 18; p054: 20; p022-03, -06: 10 in x = q^2; p006-03v: 6; p006-05: 12; p014-06b: 12; p034-04: 6; p034-05: 4; p034-07: 12), the other 13 are refused, and every candidate rebuilds exactly to 400 coefficients.",
+ "status_note": "False as stated, because of a design error of the statement: p031-06 and p031-07 are found as products (period 16; in x = -q, period 8), which (a) did not list and (b) said would be refused. They were already OPEN candidates of the first version of RAMA on their 40 ledger coefficients (docs/elenchus/rama/ledger_candidates.jsonl, period 8 with the twist q -> -q); the statement was written from H148's list of leads without reading the candidate ledger. With 1200 compiled coefficients both products still agree (experiments/h150_h152_after_run.py). Everything else holds: the 13 predicted entries (8 of them near misses of the first version, 5 already its candidates: p006-03v, p006-05, p034-04, p034-05, p034-07) are found, each with a period dividing the predicted one (p033-04: 18; p054: 20; p022-03, -06: 10 in x = q^2; p006-03v: 6; p006-05: 12; p014-06b: 12; p034-04: 6; p034-05: 4; p034-07: 12), the other 13 are refused, and every candidate rebuilds exactly to 400 coefficients.",
  "score": 3,
  "score_breakdown": {
   "E": 2,
@@ -21,7 +21,7 @@
  "frozen_statement_sha256": "a09ebd48ae4706713c2da258fcc8e083fe5d9cb2db35f8d2103146c214b062d1",
  "frozen_file_sha256": "db7a7a46c971da22ddfe5cddaebef434d5720c94ef1ccdb1504c9c621ce6b3e3",
  "frozen_script_sha256": "8def427e4136188c0ebf5746c0606d47573077caaba7508c8f8bb126e5672b10",
- "what_is_and_is_not_shown": "Shown: with 400 compiled coefficients the product search reaches every near miss whose written right side is a product or a quotient of single theta functions, at the periods read from the page with the triple product. Not shown: anything for all n; the product forms of p031-06 and p031-07 as identities (they agree to x^1199 only).",
+ "what_is_and_is_not_shown": "Shown: with 400 compiled coefficients the product search reaches every compiled near miss (13 of the 25 of the ledger were compiled) whose written right side is a product or a quotient of single theta functions, at the periods read from the page with the triple product. Not shown: anything for all n; the product forms of p031-06 and p031-07 as identities (they agree to x^1199 only).",
  "evidence": "see run_detail",
  "controls": "3 of 3 perturbed statements are false, as required.",
  "counterexample": "p031-06 and p031-07 found (period 16), not in the list of (a)",
@@ -300,7 +300,7 @@
   }
  },
  "statements_tried": 1,
- "novelty_search": "Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Ramanujan lost notebook sum q^n/(q;q)_{2n} theta function identity phi(-q)' (nothing exact; arXiv:1901.05326 and arXiv:0712.4087 have related sums); 'Slater identity q^n/(q;q)_{2n} product modulus 16' (nothing exact; Sills' list of Slater-type identities and arXiv:1812.07542 not opened); 'Hirschhorn 2-dissection Rogers-Ramanujan continued fraction and its reciprocal' (a snippet of Chern-Tang, Czechoslovak Math. J. 71 (2021), attributes 2-dissections of q^(-1/5)R(q) and its reciprocal to Ramanujan and Andrews); '3-dissection of the Rogers-Ramanujan continued fraction R(q) infinite products' (nothing explicit; arXiv:2503.08517 and arXiv:1906.11978, McLaughlin, treat m-dissections of products; not opened). Absence of a hit is not novelty.",
+ "novelty_search": "Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Ramanujan lost notebook sum q^n/(q;q)_{2n} theta function identity phi(-q)' (nothing exact; arXiv:1901.05326 and arXiv:0712.4087 have related sums); 'Slater identity q^n/(q;q)_{2n} product modulus 16' (nothing exact; Sills' list of Slater-type identities and arXiv:1812.07542 not opened); 'Hirschhorn 2-dissection Rogers-Ramanujan continued fraction and its reciprocal' (a snippet of Chern-Tang, Czechoslovak Math. J. 71 (2021), attributes 2-dissections of q^(-1/5)R(q) and its reciprocal to Ramanujan and Andrews); '3-dissection of the Rogers-Ramanujan continued fraction R(q) infinite products' (nothing explicit; arXiv:2503.08517 and arXiv:1906.11978, McLaughlin, treat m-dissections of products; not opened). Absence of a hit is not novelty. The reader of round 12 (not opened here) identifies p031-06 and p031-07 as classical: by the quintuple product the page-31 numerators are (x;x^2)_inf f(x^3,x^5) and (x;x^2)_inf f(x,x^7), so the sums equal f(x^3,x^5)/f(-x) and f(x,x^7)/f(-x) (Rogers 1917; Slater 1952, identities (38)-(39), the pairing not certain; Andrews and Berndt, Lost Notebook Part II).",
  "lean_plan": "None.",
  "scripts": [
   "experiments/h150.py",
@@ -310,5 +310,15 @@
   "docs/elenchus/rama/compiled_specs.json",
   "experiments/h150_h152_after_run.py"
  ],
- "source_of_the_round": "RAMA v2 (scripts/rama_v2.py), built from the proposals of round 11"
+ "source_of_the_round": "RAMA v2 (scripts/rama_v2.py), built from the proposals of round 11",
+ "corrected_after_reading": {
+  "date": "2026-12-29",
+  "reading": "verification/round12/REPORT.md (Gemini Carbon, agy, commit 433175b)",
+  "changes": [
+   "status_note: 8 of the 13 predicted entries were near misses, 5 were already candidates of the first version (finding 1)",
+   "what_is_and_is_not_shown: only the 13 compiled near misses (finding 3)",
+   "novelty_search: the reader's identification of p031-06 and p031-07 as classical added, not opened"
+  ],
+  "note": "these corrections were not read again"
+ }
 }

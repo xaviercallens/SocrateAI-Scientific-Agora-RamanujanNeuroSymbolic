@@ -650,7 +650,7 @@
   }
  },
  "statements_tried": 1,
- "novelty_search": "Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Ramanujan lost notebook sum q^n/(q;q)_{2n} theta function identity phi(-q)' (nothing exact; arXiv:1901.05326 and arXiv:0712.4087 have related sums); 'Slater identity q^n/(q;q)_{2n} product modulus 16' (nothing exact; Sills' list of Slater-type identities and arXiv:1812.07542 not opened); 'Hirschhorn 2-dissection Rogers-Ramanujan continued fraction and its reciprocal' (a snippet of Chern-Tang, Czechoslovak Math. J. 71 (2021), attributes 2-dissections of q^(-1/5)R(q) and its reciprocal to Ramanujan and Andrews); '3-dissection of the Rogers-Ramanujan continued fraction R(q) infinite products' (nothing explicit; arXiv:2503.08517 and arXiv:1906.11978, McLaughlin, treat m-dissections of products; not opened). Absence of a hit is not novelty.",
+ "novelty_search": "Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Ramanujan lost notebook sum q^n/(q;q)_{2n} theta function identity phi(-q)' (nothing exact; arXiv:1901.05326 and arXiv:0712.4087 have related sums); 'Slater identity q^n/(q;q)_{2n} product modulus 16' (nothing exact; Sills' list of Slater-type identities and arXiv:1812.07542 not opened); 'Hirschhorn 2-dissection Rogers-Ramanujan continued fraction and its reciprocal' (a snippet of Chern-Tang, Czechoslovak Math. J. 71 (2021), attributes 2-dissections of q^(-1/5)R(q) and its reciprocal to Ramanujan and Andrews); '3-dissection of the Rogers-Ramanujan continued fraction R(q) infinite products' (nothing explicit; arXiv:2503.08517 and arXiv:1906.11978, McLaughlin, treat m-dissections of products; not opened). Absence of a hit is not novelty. According to the reader of round 12 (not opened here): the 2-dissection is classical (Andrews 1981; the even component of u is entry p050-15 of the ledger); for m = 3 it was not sure whether the period-15 products are stated in Hirschhorn, The Power of q (2017), Baruah-Talukdar arXiv:2410.17110 or Baruah-Sarma arXiv:2503.08517.",
  "lean_plan": "None.",
  "scripts": [
   "experiments/h152.py",
@@ -659,5 +659,14 @@
   "scripts/rama_v2.py",
   "experiments/h150_h152_after_run.py"
  ],
- "source_of_the_round": "RAMA v2 (scripts/rama_v2.py), built from the proposals of round 11"
+ "source_of_the_round": "RAMA v2 (scripts/rama_v2.py), built from the proposals of round 11",
+ "corrected_after_reading": {
+  "date": "2026-12-29",
+  "reading": "verification/round12/REPORT.md (Gemini Carbon, agy, commit 433175b)",
+  "changes": [
+   "novelty_search: the reader's references added, not opened",
+   "three m = 7 components were refused before the product search because their first coefficient is not +-1; the product search now runs first (finding 7); rerun after the fix: same verdicts (experiments/outputs_round12/after_fix/)"
+  ],
+  "note": "these corrections were not read again"
+ }
 }

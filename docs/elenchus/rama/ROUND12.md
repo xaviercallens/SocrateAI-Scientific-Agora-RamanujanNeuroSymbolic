@@ -22,7 +22,7 @@ Built from the proposals of round 11 (`ROUND11_PROPOSALS.md`, as revised after i
   identical).
 
 Self-test (`python3 scripts/rama_v2.py --selftest`, 400 coefficients, seed 1729): the compiled Rogers-Ramanujan
-sum equals its product; 50 of 50 random two-theta quotients found with the right numerator; 0 of 50 with a
+sum equals its product; 50 of 50 random two-theta quotients found with a numerator that gives the series back (checked since the reading of round 12; before, only acceptance was counted); 0 of 50 sparse three-monomial numerators accepted; 0 of 50 with a
 changed held-out coefficient and 0 of 50 three-theta numerators accepted; 0 of 50 products of period 25 to 30
 accepted; a period-20 product found; a two-product 2-dissection found; 0 of 340 components of random series
 accepted. Unit tests: `tests/test_rama_v2.py`.
@@ -31,9 +31,11 @@ accepted. Unit tests: `tests/test_rama_v2.py`.
 
 | id | status | what happened |
 |---|---|---|
-| H150 | false | the 13 predicted near misses are found at the predicted periods with 400 compiled coefficients; but p031-06 and p031-07 are products too (period 16), which the statement listed as refused: they were already candidates of the first version (a design error: the candidate ledger was not read) |
-| H151 | known | the theta-sum stage reads 22 written numerators with their signs (page 50, page 31, page 54 with positive arguments, six single-theta quotients) |
+| H150 | false | the 13 predicted entries (8 near misses of the first version, 5 already its candidates) are found at the predicted periods with 400 compiled coefficients; but p031-06 and p031-07 are products too (period 16), which the statement listed as refused: they were already candidates of the first version (a design error: the candidate ledger was not read) |
+| H151 | known | the theta-sum stage reads 22 numerators with their signs (18 written on the page: page 50, page 31, six single-theta quotients; 4 for page 54, with positive arguments, from the reader of round 11) |
 | H152 | false | from u and 1/u alone the dissection stage returns the ten formulas of page 50; but, unpredicted, four of the six components of the 3-dissection are products of period 15 (to 2000 coefficients each); the four 2-dissection components are products of period 10 |
+
+Corrections after the reading of round 12 (`../autoresearch/verification/round12/README.md`): the compiler now handles a factor (-1; q) (it returned zero terms), the theta-sum stage requires a fourth exponent of each theta term inside the identification window (it accepted 1 + x^90 + x^140 over f(-x)), the product search runs before the +-1 check. The three experiments rerun with the fixed tool give the same verdicts.
 
 Leads for round 13 (not results): the m = 3 products of H152 (literature not located, snippets only), with a
 literature search first; P4 (mock theta residuals) was not built; uniqueness of a two-theta numerator is not

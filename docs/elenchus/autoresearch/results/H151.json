@@ -3,7 +3,7 @@
  "round": 12,
  "date": "2026-12-28",
  "status": "known",
- "status_note": "True on the range: with one named denominator, the theta-sum stage identifies on the first 266 of 400 coefficients, and checks on all 400, exactly the written numerators of the ten page-50 components (over f(-x)), of p031-06 and p031-07 (two theta functions with positive arguments over phi(-x)), of the four page-54 sums (the quintuple forms given by the reader of round 11, positive arguments, over f(-x)) and of six single-theta quotients. Known: the identities are Ramanujan's right sides (page 50 proved by Hirschhorn 1998 according to the reader of round 11); what is shown is that the stage reads them.",
+ "status_note": "True on the range: with one named denominator, the theta-sum stage identifies on the first two thirds (267 of 400 coefficients for 18 series; 265 or 266 for the four with a leading power of x, checked on 397 to 399), and checks on all of them, exactly the written numerators of the ten page-50 components (over f(-x)), of p031-06 and p031-07 (two theta functions with positive arguments over phi(-x)), of the four page-54 sums (numerators not written by Ramanujan, who wrote products there: the quintuple forms given by the reader of round 11, positive arguments, over f(-x)) and of six single-theta quotients. Known: the identities are Ramanujan's right sides (page 50 proved by Hirschhorn 1998 according to the reader of round 11); what is shown is that the stage reads them.",
  "score": 3,
  "score_breakdown": {
   "E": 2,
@@ -21,7 +21,7 @@
  "frozen_statement_sha256": "6f32a58365e11373a42c08dd870e53009acd683937d4176e0b44d9ecbb1202ff",
  "frozen_file_sha256": "0ec84667a6b4187161c88e457afa9cadc9ee1bc324a43b4db5f6ccf46a876414",
  "frozen_script_sha256": "d43fbd309eb8ac405e9880e449eec1bb2e7e263afa6ae6bd709c55d341b78dfc",
- "what_is_and_is_not_shown": "Shown: the stage reads 22 written numerators, with their signs, from 400 coefficients. Not shown: the identities for all n; uniqueness of a two-theta numerator (the first one found in a fixed order is returned).",
+ "what_is_and_is_not_shown": "Shown: the stage reads 22 numerators (18 written on the page, 4 by the reader of round 11), with their signs, from 400 coefficients. Not shown: the identities for all n; uniqueness of a two-theta numerator (the first one found in a fixed order is returned).",
  "evidence": "see run_detail",
  "controls": "3 of 3 perturbed statements are false, as required.",
  "counterexample": "none",
@@ -237,5 +237,14 @@
   "scripts/rama_v2.py",
   "docs/elenchus/rama/compiled_specs.json"
  ],
- "source_of_the_round": "RAMA v2 (scripts/rama_v2.py), built from the proposals of round 11"
+ "source_of_the_round": "RAMA v2 (scripts/rama_v2.py), built from the proposals of round 11",
+ "corrected_after_reading": {
+  "date": "2026-12-29",
+  "reading": "verification/round12/REPORT.md (Gemini Carbon, agy, commit 433175b)",
+  "changes": [
+   "status_note: the identification window is 267 coefficients, or 265-266 for the shifted series (finding 4)",
+   "status_note and what_is_and_is_not_shown: 18 numerators are on the page, the four of page 54 come from the reader of round 11 (finding 7)"
+  ],
+  "note": "these corrections were not read again"
+ }
 }

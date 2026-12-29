@@ -1,0 +1,19 @@
+{
+ "name": "zb_trisection_rr",
+ "date": "2026-12-29",
+ "source": "zbMATH Open",
+ "query": "trisection Rogers-Ramanujan",
+ "url": "https://api.zbmath.org/v1/document/_search?search_string=trisection+Rogers-Ramanujan&results_per_page=50",
+ "total": 1,
+ "hits": [
+  {
+   "id": "1142.33005",
+   "year": "2008",
+   "authors": [
+    "Chu, Wenchang",
+    "Wang, Chenying"
+   ],
+   "title": "The multisection method for triple products and identities of Rogers-Ramanujan type"
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "name": "zb_dissection_rr_cf",
+ "date": "2026-12-29",
+ "source": "zbMATH Open",
+ "query": "dissection Ramanujan continued fraction",
+ "url": "https://api.zbmath.org/v1/document/_search?search_string=dissection+Ramanujan+continued+fraction&results_per_page=50",
+ "total": 17,
+ "hits": [
+  {
+   "id": "1231.11010",
+   "year": "2011",
+   "authors": [
+    "Hirschhorn, Michael D."
+   ],
+   "title": "On the 2- and 4-dissections of Ramanujan's continued fraction and its reciprocal"
+  },
+  {
+   "id": "1023.11005",
+   "year": "2000",
+   "authors": [
+    "Lewis, Richard",
+    "Liu, Zhi-Guo"
+   ],
+   "title": "A conjecture of Hirschhorn on the 4-dissection of Ramanujan's continued fraction"
+  },
+  {
+   "id": "arXiv:2609.13131",
+   "year": "2026",
+   "authors": [
+    "Bishnu Paudel",
+    "James A. Sellers",
+    "Haiyang Wang"
+   ],
+   "title": "Eta-Quotient Representations for a Three Parameter Family of Modular Functions Associated with the Rogers-Ramanujan Continued Fraction"
+  },
+  {
+   "id": "0921.05007",
+   "year": "1998",
+   "authors": [
+    "Schilling, Anne",
+    "Warnaar, S. Ole"
+   ],
+   "title": "Supernomial coefficients, polynomial identities and \\(q\\)-series"
+  },
+  {
+   "id": "1208.11061",
+   "year": "2010",
+   "authors": [
+    "Cao, Zhu"
+   ],
+   "title": "On Somos' dissection identities"
+  },
+  {
+   "id": "1231.11009",
+   "year": "2011",
+   "authors": [
+    "Baruah, Nayandeep Deka",
+    "Ojah, Kanan Kumari"
+   ],
+   "title": "Some congruences deducible from Ramanujan's cubic continued fraction"
+  },
+  {
+   "id": "1254.11008",
+   "year": "2012",
+   "authors": [
+    "Yuttanan, Boonrod"
+   ],
+   "title": "New properties for the Ramanujan-Göllnitz-Gordon continued fraction"
+  },
+  {
+   "id": "1539.11038",
+   "year": "2023",
+   "authors": [
+    "Guruprasad, P. S.",
+    "Dharmendra, B. N."
+   ],
+   "title": "On the Ramanujan-type function \\(k(q) = \\chi (q) \\chi (-q^2)\\)"
+  },
+  {
+   "id": "1573.11302",
+   "year": "2025",
+   "authors": [
+    "Guadalupe, Russelle"
+   ],
+   "title": "A note on congruences for the difference between even cranks and odd cranks"
+  },
+  {
+   "id": "1549.11103",
+   "year": "2021",
+   "authors": [
+    "Chern, Shane",
+    "Tang, Dazhao"
+   ],
+   "title": "5-dissections and sign patterns of Ramanujan's parameter and its companion."
+  },
+  {
+   "id": "1231.11011",
+   "year": "2011",
+   "authors": [
+    "Xia, Ernest X. W.",
+    "Yao, X. M."
+   ],
+   "title": "The 8-dissection of the Ramanujan-Göllnitz-Gordon continued fraction by an iterative method"
+  },
+  {
+   "id": "1318.11006",
+   "year": "2014",
+   "authors": [
+    "Xia, Ernest X. W.",
+    "Yao, X. M."
+   ],
+   "title": "4-dissections and 8-dissections for some infinite products"
+  },
+  {
+   "id": "1543.11006",
+   "year": "2023",
+   "authors": [
+    "Rajkhowa, Shraddha",
+    "Saikia, Nipen"
+   ],
+   "title": "On Ramanujan's continued fractions of order twenty-four"
+  },
+  {
+   "id": "1481.11101",
+   "year": "2021",
+   "authors": [
+    "Baruah, Nayandeep Deka",
+    "Das, Hirakjyoti"
+   ],
+   "title": "Families of congruences for fractional partition functions modulo powers of primes"
+  },
+  {
+   "id": "1558.30003",
+   "year": "2024",
+   "authors": [
+    "Rajkhowa, Shraddha",
+    "Saikia, Nipen"
+   ],
+   "title": "Some results on continued fractions of order thirty-two"
+  },
+  {
+   "id": "1481.11104",
+   "year": "2020",
+   "authors": [
+    "Tang, Dazhao"
+   ],
+   "title": "Congruences for overpartition pairs and 5 dots bracelet partitions modulo 25"
+  },
+  {
+   "id": "1219.11011",
+   "year": "2007",
+   "authors": [
+    "Srivasta, Bhaskar"
+   ],
+   "title": "On 2-dissection and 4-dissection of Ramanujan's cubic continued fraction and identities"
+  }
+ ]
+}

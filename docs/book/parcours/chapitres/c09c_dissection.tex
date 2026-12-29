@@ -202,6 +202,33 @@ recalculées. Elles donnent trois faits, vérifiés par un calcul exact sur les 
 
 Les composantes $B_i$ et la phase fluide n'ont pas été comparées.
 
+\paragraph{Le dur et le mou (H167, rejetée).} L'intuition du propriétaire est que « le mélange de dureté et de mou
+dans les réseaux s'équilibre ». Elle a été figée avant tout calcul, sous la forme suivante.
+\begin{itemize}
+\item On compare deux façons de remplir le réseau triangulaire. Les deux sont prises à la même variable
+  $x=e^{-2\pi s}$.
+  \begin{itemize}
+  \item \emph{Dure} : les hexagones durs, avec la fraction $r_H=\rho_1/(\rho_1+2\rho_2)=A_0/(A_0+2x^2A_2)$ de la
+    densité sur le sous-réseau occupé.
+  \item \emph{Molle} : le poids gaussien $q^{|v|^2/2}$ sur le réseau $A_2$, avec la fraction
+    $r_S=\theta_0/(\theta_0+2\theta_1)$ de la série thêta portée par la classe de l'origine.
+  \end{itemize}
+\item Les deux fractions vont de $1$ à $1/3$.
+\item Prédictions : elles se croisent une seule fois, et en un point de symétrie (point fixe de $W_{15}$, $W_3$,
+  $W_5$ ou $S$).
+\end{itemize}
+
+Le calcul réfute le croisement. Sur $s\in[0{,}02;3]$, $r_H-r_S$ reste positif, avec un maximum de $0{,}47$ en
+$s=0{,}2246$ : le gaz dur est toujours plus ordonné que le gaz mou. Les contrôles et les trois mutants se
+comportent comme prévu. Une des limites échoue de peu : $r_H(0{,}02)-1/3=1{,}0\times10^{-3}$, pour une borne
+de $10^{-3}$.
+
+Observation faite après coup, qui n'est pas un résultat : les deux fractions ne se rejoignent qu'à la limite
+$s\to0$, au point critique $z_c=\varphi^5$ des hexagones durs. Elles y tendent comme $e^{-c/s}$, avec
+$c\approx2\pi/45$ pour le dur et $c\approx2\pi/9$ pour le mou, soit un rapport voisin de~5. L'équilibre aurait
+donc lieu à la criticité, avec un rapport des vitesses égal au niveau des fonctions de Rogers--Ramanujan. Il
+faudra le figer en un nouvel énoncé avant de le tester (dossier \code{hypotheses/H167.md}).
+
 \paragraph{En astrophysique.} Aucune application n'a été trouvée, et aucune n'est avancée. Ces fonctions vivent en
 mécanique statistique à deux dimensions ; un chemin de là vers une observable astrophysique serait une idée
 nouvelle, pas une conséquence du théorème.

@@ -127,6 +127,21 @@ formulas as quoted in \cite{Campbell2024RRStatMech}, not the original paper.
   involution $\tau \mapsto -1/(15\tau)$, up to the factor $-(\sqrt5/3)\,x^{-1/3}$. This is a one-line eta
   computation, checked numerically to $10^{-40}$.
 \item \emph{Left open.} The component $A_1$ is not identified. The $B_i$ are not compared with the fluid phase.
+\item \emph{Hard against soft (H167, \texttt{discard}).} The owner's intuition was that ``the mixture of hard and
+  soft in lattices balances''. It was fixed before any computation as follows. Compare, at the same nome
+  $x = e^{-2\pi s}$:
+  \begin{itemize}
+  \item the hard fraction $r_H = \rho_1/(\rho_1+2\rho_2) = A_0/(A_0+2x^2A_2)$;
+  \item the soft fraction $r_S = \theta_0/(\theta_0+2\theta_1)$ of the theta series of $A_2$ on its three classes
+    modulo the index-3 sublattice.
+  \end{itemize}
+  Both go from $1$ to $1/3$. The predictions were that they cross exactly once, and at a fixed point of $W_{15}$,
+  $W_3$, $W_5$ or $S$. The run refutes the crossing: on $s\in[0.02,3]$ the difference $r_H - r_S$ stays positive,
+  with a maximum of $0.47$ at $s = 0.2246$. The controls and the three mutants behave as fixed. One limit fails
+  narrowly: $r_H(0.02) - 1/3 = 1.0\times10^{-3}$. Post hoc, and not a result: both fractions reach $1/3$ only as
+  $s\to0$, which for the hard hexagons is the critical point $z_c = \phi^5$. They approach it like $e^{-c/s}$ with
+  $c\approx 2\pi/45$ (hard) and $c\approx 2\pi/9$ (soft), a ratio near~5. This is to be fixed as a new statement
+  before it is tested.
 \end{itemize}
 
 Beyond this identification, nothing about physics in these files is a result. What it changes in the register: the corrected statement of H152 (four of the

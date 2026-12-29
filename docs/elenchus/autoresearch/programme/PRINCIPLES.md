@@ -169,6 +169,14 @@ Consequences:
   (massless gauge bosons) of the lattice CFT. Its Siegel mean is 24 + 65520/691 = 24(1 + h*). The script checks
   this for E₈³ (744) and Leech (24).
 
+**A "hard and soft" reading (the owner's intuition, 2026-12-29; an interpretation).** In
+Θ_N = E₁₂ + (24h − 65520/691)Δ:
+- E₁₂ is the soft genus average, the same for every lattice;
+- the Δ term is the hard deviation that comes from the roots.
+
+The Siegel identity above says that hard and soft balance exactly on average. On the triangular lattice, a hard gas
+(hard hexagons) and a soft one (the Gaussian on A₂) meet only at the critical limit (H167, `discard`).
+
 The text says "unicité d'un zéro réel sur (9, 12) pour les 21 réseaux h ≥ 4". That is H81: certified, not in Lean.
 21 lattices share 16 distinct Coxeter numbers; H77 was refuted for saying 19.
 

@@ -259,7 +259,7 @@ def main() -> None:
     for theme, name in THEMES.items():
         sel = [r for r in rows if THEME_OF[r["id"]] == theme]
         c = Counter(r["status"] for r in sel)
-        out.append(f"### {theme}. {name} ({len(sel)}: " + ", ".join(f"{c[s]} {s}" for s in ("keep", "known", "false", "discard") if c[s]) + ")")
+        out.append(f"### {theme}. {name} ({len(sel)}: " + ", ".join(f"{c[s]} {s}" for s in ("keep", "known", "false", "discard", "inconclusive") if c[s]) + ")")
         out.append("")
         out.append("| id | status | score | round | statement in short | Lean |")
         out.append("|---|---|---|---|---|---|")

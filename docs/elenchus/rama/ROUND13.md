@@ -9,8 +9,11 @@ Written by an AI agent. No human review; the reading by a model of another famil
   C = c x^s X + Y, with X in a pool and Y any product accepted by the product search (held-out third included).
   The pool: each product B found at the same modulus (series and reciprocal), and each B t_a / t_b, where the t_r
   are the generalised eta atoms of B's period. X carries the leading term, or a later term x^e (e <= 12). A cheap
-  integer filter on 72 Euler exponents runs before the full search. A sum of two products whose terms are both
-  outside the pool is not seen (the self-test checks that such sums are refused, not mis-identified).
+  integer filter on 72 Euler exponents runs before the full search; it is narrower than the product search (leading
+  coefficient at most 8 in absolute value, exponents at most 12, no dilation), so a remainder of the form
+  x^s Y(x^d) with d >= 2 and dP above the period limit is not seen (reading of round 13, finding 4). When m does not
+  divide the length, the components are cut to the shortest one (finding 1, fixed after the reading). A sum of two products whose terms are both
+  outside the pool is not seen (the self-test requires that an acceptance of such a sum at least rebuild it exactly; with seed 4181 all six are refused).
 - **P8, Cramer stage.** For the 3-dissections u = A0 + q A1 + q^2 A2, 1/u = B0 + q B1 + q^2 B2, two of the three
   convolution identities of u (1/u) = 1 are linear in (A0, B1); the stage returns the determinant
   D = A1 B0 - x A2 B2 and the two numerators.
@@ -57,11 +60,23 @@ x = q^3, [r] = (x^r; x^15)_inf, u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf = A0(x) + 
 - B2 = x [1]^2[4]^2[6][9][11]^2[14]^2 / Db
 - A1 B0 - x A2 B2 = -(x^3;x^3)_inf (x^15;x^15)_inf / (x^5;x^5)_inf^2
 
-Checked on 3000 coefficients of each series, exact, by two methods. Not proved. After the run (not frozen, an
-observation): [7][8] - x[2][13] is not a single product of period at most 60. A proof would go through modular
-functions of level 15 (the setting of Chern and Tang) or a dissection of the quintuple product.
+Checked on 3000 coefficients of each series, exact, by two methods. Not proved by us. The reader of another
+family (`../autoresearch/verification/round13/`) gave a proof sketch: Jacobi's triple product splits the numerator
+and denominator thetas of u modulo 3 as f(-q,-q^4) = j6 - q(j4 + x j1) and f(-q^2,-q^3) = (j7 - x j2) - q^2 j3
+(j_r = [r][15-r][15]); rationalising by the conjugates under q -> wq (w^3 = 1) gives A0, A2, B0 and a second form
+B1 = B0([4][11] + x[1][14])/([6][9]); five instances of Weierstrass's three-term relation give the rest and D.
+We checked the ten identities it rests on to x^1199 with separate code (all true). Two of them (the cube norms)
+are derived by the reader, not quoted; the sketch has not been read by a human, so H161 stays OPEN. After the run (not frozen, an
+observation): [7][8] - x[2][13] is not a single product of period at most 60; it is (j7 - x j2)/[15], the
+0-component of f(-q^2,-q^3) (the reader). 
+## The reading by a model of another family
+
+Gemini Carbon (High) through agy, report copied unchanged in `../autoresearch/verification/round13/`: ACCEPT WITH
+NOTES, 7 findings (3 errors, 3 imprecisions, 1 style), each confirmed by a command and corrected in separate commits
+(see the README there). The reader re-ran h155, h156, h159 and h161 (identical outputs) and recomputed the seven
+series to 3000 coefficients with its own code.
 
 ## Not done
 
-Reading of the fixes by a second model family beyond this report; any Lean; human review; the books not opened;
+A second reading of the fixes; any Lean; human review; the books not opened;
 the refused components of GG, R_(7,2) and the 6-dissection.

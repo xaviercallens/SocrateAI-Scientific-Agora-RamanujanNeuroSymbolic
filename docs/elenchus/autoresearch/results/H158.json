@@ -15,7 +15,7 @@
   "E": "exact; three controls false",
   "N": "a negative finding",
   "V": "internal",
-  "F": "modular functions of level 15 or 21 or 24: machinery absent from Mathlib"
+  "F": "a false count"
  },
  "statement": "u to q^5999. In `rama_v3.dissection_v3(u, (6,))` (max period 30) at least four of the twelve components of u and 1/u modulo 6 are accepted by the product stage.",
  "frozen_statement_sha256": "d61409b651f42ed8f42df84ffb40754907c6b1d9e3cda0a326cb2943cde64b87",
@@ -237,11 +237,12 @@
  },
  "statements_tried": "9 in round 13 (H153 to H161); H161 written after seeing H154 and H155",
  "novelty_search": "Searched 2026-12-29 before the statements were fixed (docs/elenchus/rama/prior_art/README.md): OEIS (six components of the 3-dissections of u and 1/u: no hit), zbMATH Open (four queries), alphaXiv and web searches; read: Berndt-Rebak survey (arXiv:2512.19952), Chern-Tang (Bull. Aust. Math. Soc. 2021), McLaughlin (Ramanujan J. 2021, m prime to 6 only), Hirschhorn-Roselin (2010), Somos's multisection essay. No 3-dissection of R(q) located. MathSciNet, Andrews-Berndt Lost Notebook I and Hirschhorn's The Power of q not opened. Not a claim of novelty.",
- "lean_plan": "none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.",
+ "lean_plan": "none: a false count, nothing to prove.",
  "scripts": [
   "experiments/h158.py",
   "experiments/r13_common.py",
   "experiments/r13_count.py"
  ],
- "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases"
+ "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases",
+ "corrected_after_reading": "lean_plan and score_reasons.F rewritten after the reading of round 13 (finding 6: they named level 15, which concerns only H154, H155, H161)."
 }

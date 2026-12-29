@@ -88,7 +88,7 @@ The presence of a Lean file does not say what it proves: for H04 to H45 read the
 | H41 | `known` | 4 | 3 | Log-concavity of k-coloured partition numbers for k >= 3 |  |
 | H47 | `known` | 5 | 3 | Monotonicity and increment bound for k-coloured partitions |  |
 
-### B. Rogers-Ramanujan functions and Schur's polynomials (26: 4 keep, 14 known, 5 false, 1 discard)
+### B. Rogers-Ramanujan functions and Schur's polynomials (26: 4 keep, 14 known, 5 false, 1 discard, 2 inconclusive)
 
 | id | status | score | round | statement in short | Lean |
 |---|---|---|---|---|---|

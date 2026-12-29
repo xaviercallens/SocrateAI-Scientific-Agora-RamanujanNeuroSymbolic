@@ -15,7 +15,7 @@
   "E": "exact; 2 of 3 controls false (K3 a design error)",
   "N": "not an obvious corollary",
   "V": "not found in the searched sources",
-  "F": "modular functions of level 15 or 21 or 24: machinery absent from Mathlib"
+  "F": "modular functions of level 15: theta-function machinery absent from Mathlib"
  },
  "statement": "u to q^5999; D = A1 B0 - x A2 B2 to x^1999 (`rama_v3.cramer_components`). Then D is accepted by the product search (rama_search.search, max period 30), and A0 D and B1 D equal the two Cramer numerators to x^1999.",
  "frozen_statement_sha256": "e531333d9f0ce31c6e3a3db24333eda47e988c62f419f272b75f9f62cd0f9dd5",

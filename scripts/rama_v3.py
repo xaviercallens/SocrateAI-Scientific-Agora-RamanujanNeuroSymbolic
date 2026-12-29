@@ -259,17 +259,23 @@ def dissection_v3(series: list[int], ms: tuple[int, ...], max_period: int = MAX_
             bases = [(f"{row['of']} r={row['r']}", comp, len(row["exponents"])) for row, comp in block
                      if row["stage"] == "product"]
             if bases:
-                pool_n = max(len(c) for _, c in block)
-                pool = pool_members(bases, pool_n)
+                # The components differ in length by one when m does not divide len(series). A pool member is
+                # known only as far as its base, so everything is cut to the shortest component (reading of
+                # round 13, finding 1: with the longest length the stage indexed past the end of a base and
+                # B t_a / t_b had a wrong last coefficient). "length_used" records the cut.
+                pool_n = min(len(c) for _, c in block)
+                pool = pool_members([(k, c[:pool_n], p) for k, c, p in bases], pool_n)
                 for row, comp in block:
                     if row["stage"] is None:
-                        hit = two_product_stage(comp, [(k, s[:len(comp)]) for k, s in pool], max_period)
+                        cut = comp[:pool_n]
+                        hit = two_product_stage(cut, pool, max_period)
+                        row["pool_size"] = len(pool)
                         if hit is not None:
-                            ok = rebuild_two(len(comp), [(k, s[:len(comp)]) for k, s in pool], hit) == comp
-                            row.update({**hit, "rebuilt_equal": ok, "pool_size": len(pool)})
+                            ok = rebuild_two(pool_n, pool, hit) == cut
+                            row.update({**hit, "rebuilt_equal": ok, "length_used": pool_n})
                             row.pop("why", None)
                         else:
-                            row["pool_size"] = len(pool)
+                            row["why"] = row.get("why", "") + "; refused by the two-product stage"
         rows += [row for row, _ in block]
     return rows
 

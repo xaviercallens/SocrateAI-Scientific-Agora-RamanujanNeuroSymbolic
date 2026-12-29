@@ -15,7 +15,7 @@
   "E": "exact; three controls false; second method on new data",
   "N": "no derivation found; one from level-15 theory may be short",
   "V": "not found in the searched sources",
-  "F": "modular functions of level 15 or 21 or 24: machinery absent from Mathlib"
+  "F": "modular functions of level 15: theta-function machinery absent from Mathlib"
  },
  "statement": "Let u = H(q)/G(q) to q^8999, with G = sum q^(k^2)/(q;q)_k and H = sum q^(k^2+k)/(q;q)_k summed term by term (the Rogers-Ramanujan sums, not the product), and 1/u = G/H. Each of the seven series A0, A1, A2, B0, B1, B2 (3000 coefficients each, the components of u and 1/u modulo 3) and D = A1 B0 - x A2 B2 (computed from the components) equals the closed form above, built factor by factor by `r13_common.poch`, over all 3000 coefficients.",
  "frozen_statement_sha256": "1543643e7f988bc6cec3abe761c061db6176c90f72d1717684ccc36a94a900af",
@@ -61,5 +61,6 @@
   "experiments/h161.py",
   "experiments/r13_common.py"
  ],
- "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases"
+ "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases",
+ "after_the_reading": "After the reading of round 13: the reader (Gemini Carbon) gave a proof sketch for all q (verification/round13/REPORT.md, step 2). With j_r = [r][15-r][15]: f(-q,-q^4) = j_6 - q (j_4 + x j_1) and f(-q^2,-q^3) = (j_7 - x j_2) - q^2 j_3 (Jacobi's triple product split modulo 3); multiplying u = N/D by the two conjugates D(wq) D(w^2 q) (w a cube root of 1) and using D0^3 + x^2 D2^3 = (x;x)^2 Da [15]/([2][3]^2[7][8][12]^2[13]) gives A0 and A2, the same for 1/u gives B0 and B1 = B0([4][11] + x[1][14])/([6][9]); five instances of Weierstrass's three-term relation give the other forms and D. The ten identities the sketch rests on were checked by the producer to x^1199 with separate code (verification/round13/producer_check_of_the_sketch.py, all true); the two cube identities are not instances of a quoted theorem but were derived by the reader, so the sketch is not a proof until a human reads it. Status unchanged (keep, OPEN; no promotion by an AI). The factor [7][8] - x[2][13] of A0 is (j_7 - x j_2)/[15], the 0-component of f(-q^2,-q^3)."
 }

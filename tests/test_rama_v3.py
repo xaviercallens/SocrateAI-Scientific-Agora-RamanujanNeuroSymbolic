@@ -39,3 +39,13 @@ def test_euler_int_matches_rama_search():
 def test_selftest_small():
     rep = w.selftest(seed=7, count=2, n=300)
     assert rep["ok"], rep
+
+
+def test_dissection_v3_length_not_divisible_by_m():
+    """Reading of round 13, finding 1: with len(series) % m != 0 the stage indexed past the end of a base."""
+    for n in (300, 301, 302):
+        rows = w.dissection_v3(w.family("u", n), (3,), max_period=15)
+        stages = sorted((row["of"], row["r"], row["stage"]) for row in rows)
+        assert stages == [("1/s", 0, "product"), ("1/s", 1, "two products"), ("1/s", 2, "product"),
+                          ("s", 0, "two products"), ("s", 1, "product"), ("s", 2, "product")]
+        assert all(row["rebuilt_equal"] and row["length_used"] == 100 for row in rows if row["stage"] == "two products")

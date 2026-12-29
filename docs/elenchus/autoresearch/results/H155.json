@@ -1,0 +1,100 @@
+{
+ "id": "H155",
+ "round": 13,
+ "date": "2026-12-29",
+ "status": "inconclusive",
+ "status_note": "The statement holds: D = A1 B0 - x A2 B2 = -(x^3;x^3)_inf (x^15;x^15)_inf / (x^5;x^5)_inf^2, an eta quotient, on 2000 coefficients; the Cramer formulas give back A0 and B1. K1 and K2 are false as required, but K3 (D from 150 coefficients of u is a product) is TRUE: the same design error as in H154 (50 coefficients suffice for period 15). Re-tested on new data under H161. Reported: neither Cramer numerator is a single product (period <= 30).",
+ "score": 4,
+ "score_breakdown": {
+  "E": 1,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact; 2 of 3 controls false (K3 a design error)",
+  "N": "not an obvious corollary",
+  "V": "not found in the searched sources",
+  "F": "modular functions of level 15: theta-function machinery absent from Mathlib"
+ },
+ "statement": "u to q^5999; D = A1 B0 - x A2 B2 to x^1999 (`rama_v3.cramer_components`). Then D is accepted by the product search (rama_search.search, max period 30), and A0 D and B1 D equal the two Cramer numerators to x^1999.",
+ "frozen_statement_sha256": "e531333d9f0ce31c6e3a3db24333eda47e988c62f419f272b75f9f62cd0f9dd5",
+ "frozen_file_sha256": "cdb2b1157526c9d2b8c4d4913772060d7a7d11d10486264a488d6c3fab0911b4",
+ "frozen_script_sha256": "4c68ad4f0a36efd9e38813799c68728274811cd49e85404a1deeb00d87145805",
+ "what_is_and_is_not_shown": "Shown: D is an eta quotient on 2000 coefficients. Not shown: a proof.",
+ "evidence": "see run_detail",
+ "controls": "2 of 3 perturbed statements are false; K3 is not, a design error of the control (see status_note).",
+ "counterexample": "none",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None: statement and script committed together before the run (0e2f2b2).",
+ "run": {
+  "cases": 1,
+  "controls_failed": 2,
+  "controls_total": 3,
+  "id": "H155",
+  "ok": true,
+  "range": "u to q^5999, D to x^1999",
+  "seconds": 111.6
+ },
+ "exit_code": 1,
+ "run_detail": {
+  "(reported) numerators": {
+   "numerator of A0": null,
+   "numerator of B1": null
+  },
+  "Cramer formulas give back A0 and B1": [
+   true,
+   true
+  ],
+  "D is a product": {
+   "exponents": [
+    0,
+    0,
+    -1,
+    0,
+    2,
+    -1,
+    0,
+    0,
+    -1,
+    2,
+    0,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "expression": "-1 * (x^3;x^3)_inf (x^5;x^5)_inf^-2 (x^15;x^15)_inf  with x = q",
+   "period": 15,
+   "scale": "-1",
+   "shift": 0
+  },
+  "controls": {
+   "K1 A1 B0 + x A2 B2 (sign changed) is a product": false,
+   "K2 D with its last coefficient + 1 is a product": false,
+   "K3 D from 150 coefficients of u is a product": true
+  },
+  "first coefficients of D": [
+   -1,
+   0,
+   0,
+   1,
+   0,
+   -2,
+   1,
+   0,
+   2,
+   0,
+   -5,
+   2
+  ]
+ },
+ "statements_tried": "9 in round 13 (H153 to H161); H161 written after seeing H154 and H155",
+ "novelty_search": "Searched 2026-12-29 before the statements were fixed (docs/elenchus/rama/prior_art/README.md): OEIS (six components of the 3-dissections of u and 1/u: no hit), zbMATH Open (four queries), alphaXiv and web searches; read: Berndt-Rebak survey (arXiv:2512.19952), Chern-Tang (Bull. Aust. Math. Soc. 2021), McLaughlin (Ramanujan J. 2021, m prime to 6 only), Hirschhorn-Roselin (2010), Somos's multisection essay. No 3-dissection of R(q) located. MathSciNet, Andrews-Berndt Lost Notebook I and Hirschhorn's The Power of q not opened. Not a claim of novelty.",
+ "lean_plan": "none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.",
+ "scripts": [
+  "experiments/h155.py",
+  "experiments/r13_common.py"
+ ],
+ "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases"
+}

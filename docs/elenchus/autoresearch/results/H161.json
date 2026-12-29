@@ -1,0 +1,66 @@
+{
+ "id": "H161",
+ "round": 13,
+ "date": "2026-12-29",
+ "status": "keep",
+ "status_note": "Holds: with u computed from the Rogers-Ramanujan sums (H/G), the six components of the 3-dissections of u and 1/u and D equal the closed forms, built factor by factor, over 3000 coefficients each; coefficients 2000 to 2999 were not used to find them. Controls 3/3 false as required. With x = q^3 and [r] = (x^r;x^15)_inf: A1 = -[2]^2[3][7]^2[8]^2[12][13]^2/Da, A2 = [2][3]^3[7][8][12]^3[13]/Da, A0 = ([2][3]^2[7]^2[8]^2[12]^2[13] - x[2]^2[3]^2[7][8][12]^2[13]^2)/Da, Da = [1][4][5]^2[6][9][10]^2[11][14]; B0 = [1][4][6]^3[9]^3[11][14]/Db, B2 = x[1]^2[4]^2[6][9][11]^2[14]^2/Db, B1 = B0[2][13]/([3][12]) + x[1][6][9][14]/([5][7][8][10]), Db = [2][3][5]^2[7][8][10]^2[12][13]; D = -[3][6][9][12]/([5]^2[10]^2). OPEN: no proof, no source located.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact; three controls false; second method on new data",
+  "N": "no derivation found; one from level-15 theory may be short",
+  "V": "not found in the searched sources",
+  "F": "modular functions of level 15: theta-function machinery absent from Mathlib"
+ },
+ "statement": "Let u = H(q)/G(q) to q^8999, with G = sum q^(k^2)/(q;q)_k and H = sum q^(k^2+k)/(q;q)_k summed term by term (the Rogers-Ramanujan sums, not the product), and 1/u = G/H. Each of the seven series A0, A1, A2, B0, B1, B2 (3000 coefficients each, the components of u and 1/u modulo 3) and D = A1 B0 - x A2 B2 (computed from the components) equals the closed form above, built factor by factor by `r13_common.poch`, over all 3000 coefficients.",
+ "frozen_statement_sha256": "1543643e7f988bc6cec3abe761c061db6176c90f72d1717684ccc36a94a900af",
+ "frozen_file_sha256": "1ce511fb9bc3f1ffae575c43defe8324b6ae2bacd82b4419108dec8ad1bce721",
+ "frozen_script_sha256": "3881f3d3ebe510338895dcfecee703075db5c63b3e1f163f364fca1f0cfe8fc1",
+ "what_is_and_is_not_shown": "Shown: a full conjectural 3-dissection of the Rogers-Ramanujan continued fraction and its reciprocal, on 3000 coefficients per component, by two methods. Not shown: a proof (a proof would go through modular functions of level 15 or the quintuple product); that it is not in Andrews-Berndt or Hirschhorn's book (not opened).",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": "none",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "Frozen after the run of H153 to H160 (which suggested it) and before its own run (commit 19541bc).",
+ "run": {
+  "cases": 7,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H161",
+  "ok": true,
+  "range": "u = H/G to q^8999; components to x^2999",
+  "seconds": 112.2
+ },
+ "exit_code": 0,
+ "run_detail": {
+  "controls": {
+   "K1 A0 with the sign of its second term changed agrees": false,
+   "K2 B1 with its second term at x^2 instead of x agrees": false,
+   "K3 D with (x^10;x^15)^2 replaced by (x^10;x^15) agrees": false
+  },
+  "equal to x^2999": {
+   "A0": true,
+   "A1": true,
+   "A2": true,
+   "B0": true,
+   "B1": true,
+   "B2": true,
+   "D": true
+  },
+  "u from H/G equals 1/(1/u)": true
+ },
+ "statements_tried": "9 in round 13 (H153 to H161); H161 written after seeing H154 and H155",
+ "novelty_search": "Searched 2026-12-29 before the statements were fixed (docs/elenchus/rama/prior_art/README.md): OEIS (six components of the 3-dissections of u and 1/u: no hit), zbMATH Open (four queries), alphaXiv and web searches; read: Berndt-Rebak survey (arXiv:2512.19952), Chern-Tang (Bull. Aust. Math. Soc. 2021), McLaughlin (Ramanujan J. 2021, m prime to 6 only), Hirschhorn-Roselin (2010), Somos's multisection essay. No 3-dissection of R(q) located. MathSciNet, Andrews-Berndt Lost Notebook I and Hirschhorn's The Power of q not opened. Not a claim of novelty.",
+ "lean_plan": "none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.",
+ "scripts": [
+  "experiments/h161.py",
+  "experiments/r13_common.py"
+ ],
+ "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases",
+ "after_the_reading": "After the reading of round 13: the reader (Gemini Carbon) gave a proof sketch for all q (verification/round13/REPORT.md, step 2). With j_r = [r][15-r][15]: f(-q,-q^4) = j_6 - q (j_4 + x j_1) and f(-q^2,-q^3) = (j_7 - x j_2) - q^2 j_3 (Jacobi's triple product split modulo 3); multiplying u = N/D by the two conjugates D(wq) D(w^2 q) (w a cube root of 1) and using D0^3 + x^2 D2^3 = (x;x)^2 Da [15]/([2][3]^2[7][8][12]^2[13]) gives A0 and A2, the same for 1/u gives B0 and B1 = B0([4][11] + x[1][14])/([6][9]); five instances of Weierstrass's three-term relation give the other forms and D. The ten identities the sketch rests on were checked by the producer to x^1199 with separate code (verification/round13/producer_check_of_the_sketch.py, all true); the two cube identities are not instances of a quoted theorem but were derived by the reader, so the sketch is not a proof until a human reads it. Status unchanged (keep, OPEN; no promotion by an AI). The factor [7][8] - x[2][13] of A0 is (j_7 - x j_2)/[15], the 0-component of f(-q^2,-q^3)."
+}

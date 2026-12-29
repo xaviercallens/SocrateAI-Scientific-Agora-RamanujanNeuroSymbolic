@@ -1,0 +1,30 @@
+=== Step 2: Independent recomputation & algebraic proof verification ===
+[OK] Kronecker big-int poly_mul and Newton poly_inv match schoolbook exactly.
+[OK] u(q) and 1/u(q) match across Jacobi quotient, log-derivative product, and RR sums H/G to q^8999.
+[OK] A0 matches closed form across all 3000 coefficients (first 8: [1, 0, -1, -1, 2, 4, -1, -7], c[2999]=5819229753716739682502821535785871482238656).
+[OK] A1 matches closed form across all 3000 coefficients (first 8: [-1, -1, 1, 2, 0, -4, -3, 5], c[2999]=-576591297286338430469629260695992321134527).
+[OK] A2 matches closed form across all 3000 coefficients (first 8: [1, 1, 0, -3, -2, 3, 6, 0], c[2999]=-4949202253296167690633000248385139276265958).
+[OK] B0 matches closed form across all 3000 coefficients (first 8: [1, -1, 1, 0, -1, 3, -5, 5], c[2999]=-3877991326104547511627114961655165288511811).
+[OK] B1 matches closed form across all 3000 coefficients (first 8: [1, 0, -1, 2, -3, 3, -1, -3], c[2999]=-9089105528455073583245571923867127341171645).
+[OK] B2 matches closed form across all 3000 coefficients (first 8: [0, 1, -2, 2, -1, -2, 6, -8], c[2999]=-1726721773956224835858298634445753459055104).
+[OK] D matches closed form across all 3000 coefficients (first 8: [-1, 0, 0, 1, 0, -2, 1, 0], c[2999]=0).
+[OK] Both Cramer linear equations and Cramer's rule D*A0, D*B1 hold identically to x^2999.
+
+=== Verifying steps of complete elementary algebraic proof of H161 ===
+[Proof Step A OK] N(q) = j6 - q*(j4 + x*j1) (no q^2 term); D_RR(q) = (j7 - x*j2) - q^2*j3 (no q^1 term).
+[Proof Step B OK] Lattice index-5 identity: N0*D0 - x*N1*D2 == (x; x)_inf^2.
+[Proof Step C OK] Cubic norm products D0^3 + x^2 D2^3 and N0^3 + x N1^3 verified -> proves A0, A2, B0, and symmetric B1!
+[Proof Step D OK] B1 = B0*([4][11]+x[1][14])/([6][9]); equivalence to H161's 2-product B1 is:
+    j4*j6*(j3*(j4 + x*j1) - j2*j6) == x * j2 * j3^2 * j5!
+[Proof Step E OK] Cramer D is Weierstrass 3-term identity at (a,b,c,d) = (x^7, x^4, x, x^2), Q = x^15:
+    j2*j7*j6^2 - j3*j6*j5^2 == -x^2 * j1*j4*j3^2.
+[Proof Step F1 OK] Eq2 cleared of (A2*B0)/(j3^2*j6^2) holds:
+    j2*j4*j6*j7 + x*j1*j2*j6*j7 - x*j1*j3*j4*j7 + x^2*j1*j2*j3*j4 == j3^2*j6^2.
+[Proof Step F2 OK] Eq1 cleared of (A2*B0)/(j3^2*j6^2) holds:
+    j2*j7*j6^2 - x^2*j1*j4*j3^2 == j3*j6*(j7 - x*j2)*(j4 + x*j1).
+
+--- Useful Weierstrass 3-term specializations in {j1..j7} (Q = x^15) ---
+  (a,b,c,d)=(1,2,4,7): (1, -8, (3, 5, 5, 6))  -  (1, -8, (2, 6, 6, 7))  ==  (1, -6, (1, 3, 3, 4))
+  (a,b,c,d)=(1,4,5,7): (1, -7, (3, 4, 4, 6))  -  (1, -7, (1, 6, 6, 7))  ==  (1, -6, (2, 3, 3, 5))
+
+Step 2 completed in 86.43s.

@@ -1,0 +1,35 @@
+=== Step 6: Prose, count, and metadata audit ===
+[1] f(x^3,x^5)/f(-x): Euler period in +x = 16, Euler period in -x = 8
+[2] H153.md above '## Result' contains 'below': True
+[2] H154.md above '## Result' contains 'below': False
+[2] H155.md above '## Result' contains 'below': False
+[3.H153] m=2,3 len=10 products=10 lengths=[1000, 1500]; m=4 len=8 products=7 two_prod=0 refused=[('s', 1, 209)] eq4_all=True
+[3.H154] len=6 products=[('s', 1, 15), ('s', 2, 15), ('1/s', 0, 15), ('1/s', 2, 15)] two_prod=[('s', 0, 's r=1 * t3[15] / t2[15]', -1, 15, True, 228), ('1/s', 1, '1/s r=0 * t2[15] / t3[15]', 1, 15, True, 228)]
+[3.H155] D={'exponents': [0, 0, -1, 0, 2, -1, 0, 0, -1, 2, 0, -1, 0, 0, 0], 'expression': '-1 * (x^3;x^3)_inf (x^5;x^5)_inf^-2 (x^15;x^15)_inf  with x = q', 'period': 15, 'scale': '-1', 'shift': 0} numerators={'numerator of A0': None, 'numerator of B1': None}
+[3.H156] products=[('s', 2, 24), ('1/s', 0, 24)] two_prod=[('1/s', 1, 24, True)] refused=[('s', 0, 314), ('s', 1, 314), ('1/s', 2, 314)]
+[3.H157.R71] products=[('s', 1, 21), ('s', 2, 21), ('1/s', 0, 21)] two_prod=[('s', 0, 21, True), ('1/s', 1, 21, True), ('1/s', 2, 21, True)] refused=[]
+[3.H157.R72] products=[('s', 0, 21), ('s', 1, 21), ('1/s', 1, 21)] two_prod=[('s', 2, 21, True), ('1/s', 0, 21, True)] refused=[('1/s', 2, 333, 'refused by both stages')]
+[3.H157.R73] products=[('s', 0, 21), ('s', 2, 21), ('1/s', 2, 21)] two_prod=[('s', 1, 21, True), ('1/s', 0, 21, True), ('1/s', 1, 21, True)] refused=[]
+[3.H158] products=[('s', 3, 30), ('1/s', 1, 30)] two_prod=[('s', 5, 30, True), ('1/s', 3, 30, True)] refused=[('s', 0, 482, 'refused by both stages'), ('s', 1, 482, 'refused by both stages'), ('s', 2, 482, 'refused by both stages'), ('s', 4, 482, 'refused by both stages'), ('1/s', 0, 482, 'refused by both stages'), ('1/s', 2, 482, 'no product; no leading coefficient +-1 for the theta-sum stage'), ('1/s', 4, 482, 'no product; no leading coefficient +-1 for the theta-sum stage'), ('1/s', 5, 482, 'refused by both stages')]
+
+=== 4. Checking hypotheses/H153..H161.md Result sections vs results/H153..H161.json ===
+  [H153] md<->json verbatim OK | score_F_reason='modular functions of level 15 or 21 or 24: machinery absent from Mathlib' | lean_plan='none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.'
+  [H154] md<->json verbatim OK | score_F_reason='modular functions of level 15 or 21 or 24: machinery absent from Mathlib' | lean_plan='none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.'
+  [H155] md<->json verbatim OK | score_F_reason='modular functions of level 15 or 21 or 24: machinery absent from Mathlib' | lean_plan='none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.'
+  [H156] md<->json verbatim OK | score_F_reason='modular functions of level 15 or 21 or 24: machinery absent from Mathlib' | lean_plan='none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.'
+  [H157] md<->json verbatim OK | score_F_reason='modular functions of level 15 or 21 or 24: machinery absent from Mathlib' | lean_plan='none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.'
+  [H158] md<->json verbatim OK | score_F_reason='modular functions of level 15 or 21 or 24: machinery absent from Mathlib' | lean_plan='none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.'
+  [H159] md<->json verbatim OK | score_F_reason='modular functions of level 15 or 21 or 24: machinery absent from Mathlib' | lean_plan='none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.'
+  [H160] md<->json verbatim OK | score_F_reason='modular functions of level 15 or 21 or 24: machinery absent from Mathlib' | lean_plan='none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.'
+  [H161] md<->json verbatim OK | score_F_reason='modular functions of level 15 or 21 or 24: machinery absent from Mathlib' | lean_plan='none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.'
+
+=== 5. Checking REGISTER.md and CORRECTIONS.md counts ===
+Total results/*.json: 161 -> {'known': 73, 'false': 29, 'keep': 43, 'discard': 14, 'inconclusive': 2}
+  Theme A (Partitions and congruences): stated total=13, breakdown='1 keep, 10 known, 2 false', sum=13, match=True
+  Theme B (Rogers-Ramanujan functions and Schur's polynomials): stated total=26, breakdown='4 keep, 14 known, 5 false, 1 discard', sum=24, match=False
+  Theme C (Mock theta functions, rank and crank, asymptotic formulas): stated total=21, breakdown='9 keep, 8 known, 2 false, 2 discard', sum=21, match=True
+  Theme D (The tau function, Eisenstein series, eta powers): stated total=20, breakdown='4 keep, 9 known, 7 false', sum=20, match=True
+  Theme E (Lattices, theta series and their zeta functions): stated total=56, breakdown='22 keep, 20 known, 4 false, 10 discard', sum=56, match=True
+  Theme F (Sums of powers, series for 1/pi, continued fractions, others): stated total=25, breakdown='3 keep, 12 known, 9 false, 1 discard', sum=25, match=True
+CORRECTIONS.md H-rows: 30 (expected 29 false + 1 H86 = 30)
+[6] [7][8] - x[2][13] product up to period 60: None; opposite-sign [7][8] + x[2][13] product: (x^2;x^15)_inf (x^3;x^15)_inf (x^5;x^15)_inf (x^7;x^15)_inf (x^8;x^15)_inf (x^10;x^15)_inf (x^12;x^15)_inf (x^13;x^15)_inf / ((x^1;x^15)_inf (x^4;x^15)_inf (x^6;x^15)_inf (x^9;x^15)_inf (x^11;x^15)_inf (x^14;x^15)_inf)  with x = q (period 15)

@@ -1,0 +1,18 @@
+{
+ "name": "zb_3dissection_rr",
+ "date": "2026-12-29",
+ "source": "zbMATH Open",
+ "query": "3-dissection Rogers-Ramanujan",
+ "url": "https://api.zbmath.org/v1/document/_search?search_string=3-dissection+Rogers-Ramanujan&results_per_page=50",
+ "total": 1,
+ "hits": [
+  {
+   "id": "1208.11061",
+   "year": "2010",
+   "authors": [
+    "Cao, Zhu"
+   ],
+   "title": "On Somos' dissection identities"
+  }
+ ]
+}

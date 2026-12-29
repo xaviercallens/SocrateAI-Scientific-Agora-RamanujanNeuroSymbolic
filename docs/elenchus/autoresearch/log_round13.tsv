@@ -1,0 +1,10 @@
+id	iter	change	metric	kept|discarded
+H153	1	first design, frozen with its script	ok=True; 10 cases; controls false 3/3; 134.4 s; score 3 (E2 N0 V0 F1)	discarded (known)
+H154	1	first design, frozen with its script	ok=True; 6 cases; controls false 2/3; 346.6 s; score 4 (E1 N1 V1 F1)	discarded (inconclusive)
+H155	1	first design, frozen with its script	ok=True; 1 cases; controls false 2/3; 111.6 s; score 4 (E1 N1 V1 F1)	discarded (inconclusive)
+H156	1	first design, frozen with its script	ok=False; 6 cases; controls false 3/3; 122.0 s; score 4 (E2 N1 V1 F0)	discarded (false)
+H157	1	first design, frozen with its script	ok=False; 18 cases; controls false 3/3; 269.6 s; score 4 (E2 N1 V1 F0)	discarded (false)
+H158	1	first design, frozen with its script	ok=False; 12 cases; controls false 3/3; 237.0 s; score 4 (E2 N1 V1 F0)	discarded (false)
+H159	1	first design, frozen with its script	ok=True; 4 cases; controls false 3/3; 68.9 s; score 3 (E2 N0 V0 F1)	discarded (known)
+H160	1	first design, frozen with its script	ok=True; 2 cases; controls false 3/3; 438.8 s; score 3 (E2 N0 V0 F1)	discarded (known)
+H161	1	frozen after the run of H154, H155, before its own run	ok=True; 7 cases; controls false 3/3; 112.2 s; score 6 (E3 N1 V1 F1)	kept

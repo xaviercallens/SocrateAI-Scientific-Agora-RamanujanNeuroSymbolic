@@ -33,12 +33,12 @@ THEMES: dict[str, str] = {
 THEME_OF: dict[str, str] = {}
 for theme, ids in {
     "A": [1, 6, 7, 10, 14, 31, 34, 35, 36, 39, 40, 41, 47],
-    "B": [2, 3, 4, 5, 22, 23, 24, 25, 26, 27, 28, 29, 30, 61, 63, 75, 99, 144, 147, 149],
+    "B": [2, 3, 4, 5, 22, 23, 24, 25, 26, 27, 28, 29, 30, 61, 63, 75, 99, 144, 147, 149, 152],
     "C": [8, 9, 11, 12, 13, 15, 42, 43, 44, 45, 46, 68, 86, 87, 88, 89, 90, 91, 92, 94, 145],
     "D": [16, 17, 21, 38, 48, 53, 54, 56, 62, 65, 66, 67, 72, 79, 82, 97, 98, 100, 128, 129],
     "E": [57, 58, 59, 60, 69, 70, 71, 73, 74, 77, 78, 80, 81, 83, 84, 85, 95, 96, 101, 102, 103, 104, 105, 106,
           110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143],
-    "F": [18, 19, 20, 32, 33, 37, 49, 50, 51, 52, 55, 64, 76, 93, 107, 108, 109, 146, 148],
+    "F": [18, 19, 20, 32, 33, 37, 49, 50, 51, 52, 55, 64, 76, 93, 107, 108, 109, 146, 148, 150, 151],
 }.items():
     for i in ids:
         THEME_OF[f"H{i:02d}"] = theme
@@ -166,6 +166,9 @@ CORRECTIONS: dict[str, tuple[str, str, str]] = {
     # round 10
     "H134": ('Among the balanced words of length 12 with adjacent letters different, the word ABABACACBCBC maximises the stacking energy at the three scales x = 1/20, 1/2, 19/20.', 'results/H134.json', 'exact rationals at three points; not re-tested under a new id, other periods not tried'),
     "H143": ('Fourteen of the 24 series are infinite products with exponents of period at most 24: the twelve predicted ones, the kagome q = 0 order (theta_4(q) theta_4(q^3)) and the CuO2 plane seen from a copper.', 'results/H143.json, experiments/h143_after_run.py', 'candidates rebuilt on 160 coefficients; the two unpredicted products checked modulo q^2001; not re-tested under a new id'),
+    # round 12
+    "H150": ('With 400 compiled coefficients the product search finds the 13 predicted entries (8 near misses of the first version, 5 already its candidates) at the predicted periods, but also p031-06 and p031-07 (period 16), which the statement had wrongly listed as refused: they were already candidates of the first version on 40 coefficients.', 'results/H150.json, experiments/h150_h152_after_run.py', 'exact on 400 (1200 for p031) coefficients; not re-tested under a new id'),
+    "H152": ('The dissection stage finds page 50 from u and 1/u, but also products of period 15 for four of the six components of the 3-dissection (to 2000 coefficients each), which part (b) said would not exist; the 2-dissection gives four products of period 10.', 'results/H152.json, experiments/h150_h152_after_run.py', 'OPEN; to be frozen as a new hypothesis with a literature search'),
     # round 11
     "H146": ('With max_period 20 and 200 computed coefficients RAMA finds the six period-20 series of page 54 and page 22 and none from the 40 coefficients of the ledger; the two of page 22 are series in q^2 of period 10, found with max_period 12 as soon as 200 coefficients are given. Decoys of class D must be rebuilt above any new period limit.', 'results/H146.json, experiments/h146_after_run.py', 'exact on 200 coefficients; not re-tested under a new id'),
     "H148": ('f(-x) times a series is ternary for the ten components of page 50 (each a sum of two theta functions over f(-x)) and also for the Rogers-Slater sums of page 54 (theta series over f(-x) as well); on the ledger the stage accepts 27 of the 224 sequences whose first non-zero coefficient is +-1.', 'results/H148.json', 'exact to x^200 and on the 40 coefficients of the ledger; not re-tested under a new id'),

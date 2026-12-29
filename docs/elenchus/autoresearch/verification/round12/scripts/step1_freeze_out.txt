@@ -1,0 +1,49 @@
+HEAD   = 433175b4bb57b4c6fb528a1abcbc28facd65415b
+FREEZE = 3eb3cbcee2ac64a79d7069695c3f559c1622dbf4
+
+--- git diff --name-status 3eb3cbc..HEAD ---
+M	docs/elenchus/autoresearch/CORRECTIONS.md
+M	docs/elenchus/autoresearch/REGISTER.md
+A	docs/elenchus/autoresearch/experiments/h150_h152_after_run.py
+A	docs/elenchus/autoresearch/experiments/outputs_round12/H150.json
+A	docs/elenchus/autoresearch/experiments/outputs_round12/H151.json
+A	docs/elenchus/autoresearch/experiments/outputs_round12/H152.json
+A	docs/elenchus/autoresearch/experiments/outputs_round12/after_run_output.txt
+A	docs/elenchus/autoresearch/experiments/outputs_round12/h150_stderr.txt
+A	docs/elenchus/autoresearch/experiments/outputs_round12/h151_stderr.txt
+A	docs/elenchus/autoresearch/experiments/outputs_round12/h152_stderr.txt
+M	docs/elenchus/autoresearch/hypotheses/H150.md
+M	docs/elenchus/autoresearch/hypotheses/H151.md
+M	docs/elenchus/autoresearch/hypotheses/H152.md
+A	docs/elenchus/autoresearch/log_round12.tsv
+M	docs/elenchus/autoresearch/register/make_register.py
+A	docs/elenchus/autoresearch/results/H150.json
+A	docs/elenchus/autoresearch/results/H151.json
+A	docs/elenchus/autoresearch/results/H152.json
+M	docs/elenchus/rama/README.md
+A	docs/elenchus/rama/ROUND12.md
+
+round12_frozen_sha256.tsv unchanged since 3eb3cbc: True
+
+--- Checking rows of round12_frozen_sha256.tsv ---
+[H150] script docs/elenchus/autoresearch/experiments/h150.py: tsv==freeze=True, freeze==HEAD=True (8def427e4136188c0ebf5746c0606d47573077caaba7508c8f8bb126e5672b10)
+[H150] hyp at 3eb3cbc == sha256_file_at_freeze: True (db7a7a46c971da22ddfe5cddaebef434d5720c94ef1ccdb1504c9c621ce6b3e3)
+[H150] HEAD.startswith(freeze_bytes)=True, before_'## Result\n' == freeze_bytes: False, suffix starts with: b'\n## Result\n\nAdded after the run; nothing abov'
+[H150] Result quotes exact freeze sha256: True
+[H150] statement_text freeze==HEAD: True, sha256_statement_text match: ['strip'] (tsv=a09ebd48ae4706713c2da258fcc8e083fe5d9cb2db35f8d2103146c214b062d1)
+[H151] script docs/elenchus/autoresearch/experiments/h151.py: tsv==freeze=True, freeze==HEAD=True (d43fbd309eb8ac405e9880e449eec1bb2e7e263afa6ae6bd709c55d341b78dfc)
+[H151] hyp at 3eb3cbc == sha256_file_at_freeze: True (0ec84667a6b4187161c88e457afa9cadc9ee1bc324a43b4db5f6ccf46a876414)
+[H151] HEAD.startswith(freeze_bytes)=True, before_'## Result\n' == freeze_bytes: False, suffix starts with: b'\n## Result\n\nAdded after the run; nothing abov'
+[H151] Result quotes exact freeze sha256: True
+[H151] statement_text freeze==HEAD: True, sha256_statement_text match: ['strip'] (tsv=6f32a58365e11373a42c08dd870e53009acd683937d4176e0b44d9ecbb1202ff)
+[H152] script docs/elenchus/autoresearch/experiments/h152.py: tsv==freeze=True, freeze==HEAD=True (49e31f299f193b8da583cbc4ee20bbbc7c9db8483b85caf642e1ea0a333f789e)
+[H152] hyp at 3eb3cbc == sha256_file_at_freeze: True (0b947831c27f413687baed32a182e3636d98389510bcd02f1c1bff48686695da)
+[H152] HEAD.startswith(freeze_bytes)=True, before_'## Result\n' == freeze_bytes: False, suffix starts with: b'\n## Result\n\nAdded after the run; nothing abov'
+[H152] Result quotes exact freeze sha256: True
+[H152] statement_text freeze==HEAD: True, sha256_statement_text match: ['strip'] (tsv=3d4f218e4299f4b32cf0385a6daacb4ab2f14d59dbd1739e7daa2a983c635177)
+[shared] script docs/elenchus/autoresearch/experiments/r12_common.py: tsv==freeze=True, freeze==HEAD=True (ee3553487033946a5c38dd46716c33ea553dff147531789c8cfc29f6583b148c)
+[shared] script scripts/rama_v2.py: tsv==freeze=True, freeze==HEAD=True (96c7adb196bf2528b30c1412b1367383db2d381fccd744e6386f2e7f2bb5024b)
+[shared] script scripts/rama_search.py: tsv==freeze=True, freeze==HEAD=True (76772740428af4957a8896e64bb8066faa26ae7029a1f47e55d809281ffc362a)
+[shared] script docs/elenchus/rama/compiled_specs.json: tsv==freeze=True, freeze==HEAD=True (95e0e7b617f0f10ce96e05c5f6af84ef4a8a7a67b81197a3a4b0f46d8e9cec7b)
+
+OVERALL STEP 1 FREEZE CHECK: FAIL

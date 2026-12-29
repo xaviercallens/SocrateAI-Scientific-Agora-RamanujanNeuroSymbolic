@@ -1,0 +1,90 @@
+Loaded 28 specs from compiled_specs.json; 451 entries in sequences.json.
+
+=== ALL 28 SPECS: LATEX TRANSCRIPTION vs SPEC READING & INDEPENDENT 40-COEFF CHECK ===
+[01] p054-20 (page=54, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=0} x^(n^2)/(x;x)_(2n)
+     ledger.latex : 1 + x/((1)(2)) + x^4/((1)(2)(3)(4)) + ... = 1/{(1-x)(1-x^3)(1-x^5)...} . 1/{(1-x^4)(1-x^16)(1-x^24)...}
+[02] p054-21 (page=54, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=0} x^(n(n+1))/(x;x)_(2n+1)
+     ledger.latex : 1/(1) + x^2/((1)(2)(3)) + x^6/((1)(2)(3)(4)(5)) + ... = 1/{(1-x)(1-x^3)(1-x^5)...} . 1/{(1-x^2)(1+x^3)(1+x^7)...}
+[03] p054-22 (page=54, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=0} x^(n(n+1))/(x;x)_(2n)
+     ledger.latex : 1 + x^2/((1)(2)) + x^6/((1)(2)(3)(4)) + ... = 1/{(1-x)(1-x^3)(1-x^5)...} . 1/{(1+x)(1-x^4)(1-x^6)...}
+[04] p054-23 (page=54, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=0} x^(n(n+2))/(x;x)_(2n+1)
+     ledger.latex : 1/(1) + x^3/((1)(2)(3)) + x^8/((1)(2)(3)(4)(5)) + ... = 1/{(1-x)(1-x^3)(1-x^5)...} . 1/{(1-x^8)(1-x^12)(1-x^28)...}
+[05] p022-03 (page=22, kind=mock_theta): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum q^(n(n+1)/2) (-q;q)_n - sum q^((2n+1)^2)/(q^2;q^4)_(n+1)
+     ledger.latex : \sum q^{n(n+1)/2}(-q;q)_n - \sum\frac{q^{(2n+1)^2}}{(q^2;q^4)_{n+1}} = \frac{\sum_{m\ge0}q^{m(m+1)}}{(q^4,q^{16};q^{20})_\infty}
+[06] p022-06 (page=22, kind=mock_theta): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum q^((n+1)(n+2)/2) (-q;q)_n - sum q^(4(n+1)^2)/(q^2;q^4)_(n+1)
+     ledger.latex : \sum q^{(n+1)(n+2)/2}(-q;q)_n - \sum\frac{q^{4(n+1)^2}}{(q^2;q^4)_{n+1}} = q\frac{\sum_{m\ge0}q^{m(m+1)}}{(q^8,q^{12};q^{20})_\infty}
+[07] p006-03v (page=6, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=0} q^n (-q^(n+1);q)_n/(q;q)_n
+     ledger.latex : [not on the page: variant of entry 03 with the factor (1+q+q^3+q^6+...) removed] 1 + q(1+q^2)/(1-q) + q^2(1+q^3)(1+q^4)/((1-q)(1-q^2)) + ... = (1 - q - q^5 + q^8 + ...) / (1 - 2q + 2q^4 - 2q^9 + ...)
+[08] p006-05 (page=6, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=0} q^(n(n+1)) (-q^2;q^2)_n/(q;q)_(2n+1)
+     ledger.latex : 1/(1-q) + q^2(1+q^2)/((1-q)(1-q^2)(1-q^3)) + q^6(1+q^2)(1+q^4)/((1-q)(1-q^2)(1-q^3)(1-q^4)(1-q^5)) + ... = (1 + q + q^5 + q^8 + ...) / (1 - 2q^2 + 2q^8 - ...)
+[09] p008-02 (page=8, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=1} q^n (-q^2;q^2)_(n-1)/(q;q^2)_n
+     ledger.latex : q/(1-q) + q^2(1+q^2)/((1-q)(1-q^3)) + q^3(1+q^2)(1+q^4)/((1-q)(1-q^3)(1-q^5)) + ... = q/(1-q)^2 + q^4(1+q)/((1-q)^2(1-q^3)^2) + q^9(1+q)(1+q^3)/((1-q)^2(1-q^3)^2(1-q^5)^2) + ...
+[10] p014-06b (page=14, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=0} q^((n+1)^2) (-q;q^2)_n/(q;q)_(2n+1)  [general term not on the page (only two terms are written): chosen among 12 variants as the one that agrees with the 40 ledger coefficients; the first choice, (-q;q)_n, differed at q^11. Its gate is a fit, not a check]
+     ledger.latex : corrected p014-06: q/(1-q) + q^4 (1+q)/((1-q)(1-q^2)(1-q^3)) + ... = q (1 + q^6 + q^18 + ...)/(1 - q - q^3 + ...)
+[11] p020-13 (page=20, kind=mock_theta): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=1} q^(2n^2)/(q;q^2)_n
+     ledger.latex : \sum_{n\ge1}\frac{q^{2n^2}}{(q;q^2)_n} = \phi(q) - q\frac{\sum_{m\ge0}q^{5m(m+1)/2}}{(q^4,q^6;q^{10})_\infty}
+[12] p023-08 (page=23, kind=mock_theta): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{m>=0} q^(5m^2)/((q;q^5)_(m+1) (q^4;q^5)_m)
+     ledger.latex : \sum_{m\ge0}\frac{q^{5m^2}}{(q;q^5)_{m+1}(q^4;q^5)_m} = 1 + \sum_{n\ge1}\frac{q^{2n^2}}{(q;q^2)_n} + q\frac{\sum_{m\ge0}q^{5m(m+1)/2}}{(q^4,q^6;q^{10})_\infty}
+[13] p031-06 (page=31, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=0} x^n/(x;x)_(2n)
+     ledger.latex : I. [(1 + x^11 + x^13 + ...) - x(1 + x^5 + x^19 + ...)] / (1 - 2x + 2x^4 - 2x^9 + ...) = 1 + x/((1-x)(1-x^2)) + x^2/((1-x)(1-x^2)(1-x^3)(1-x^4)) + ... [Reading: sum_{n>=0} x^n/(x;x)_{2n} = [sum_{n>=0} x^{12n^2+n}(1 + x^{22n+11}) - x sum_{n>=0} x^{12n^2+7n}(1 + x^{10n+5})] / phi(-x)]
+[14] p031-07 (page=31, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=0} x^n/(x;x)_(2n+1)
+     ledger.latex : II. [(1 + x^7 + x^17 + ...) - x^2(1 + x + x^23 + ...)] / (1 - 2x + 2x^4 - 2x^9[?] + ...) = 1/(1-x) + x/((1-x)(1-x^2)(1-x^3)) + x^2/((1-x)...(1-x^5)) + ... [Reading: sum_{n>=0} x^n/(x;x)_{2n+1} = [sum_{n>=0} x^{12n^2+5n}(1 + x^{14n+7}) - x^2 sum_{n>=0} x^{12n^2+11n}(1 + x^{2n+1})] / phi(-x)]
+[15] p033-04 (page=33, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : sum_{n>=0} x^(2n^2) (x^3;x^6)_n/((x;x^2)_n (x^2;x^2)_(2n))  [one factor of the page marked [?]]
+     ledger.latex : 1 + x^2(1-x^3)/((1-x)(1-x^2)(1-x^4)) + x^8(1-x^3)(1-x^9)/((1-x)(1-x^2)(1-x^3)[?](1-x^4)(1-x^6)(1-x^8)) + ... = (1 - x - x^5 + x^8 + ...)/(1 - x - x^2 + x^5 + ...) (1-x^9)(1-x^27)...
+[16] p034-04 (page=34, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : 1 + sum_{n>=1} 2 x^(n^2) (-x;x)_(n-1)/((x;x)_n (x;x^2)_n)
+     ledger.latex : (1 - 2x^3 + 2x^12 - 2x^27 + ...)/(1 - 2x + 2x^4 - 2x^9 + ...) = 1 + 2x/(1-x) . 1/(1-x) + 2x^4(1+x)/((1-x)(1-x^2)) . 1/((1-x)(1-x^3)) + 2x^9(1+x)(1+x^2)/((1-x)(1-x^2)(1-x^3)) . 1/((1-x)(1-x^3)(1-x^5)) + ...
+[17] p034-05 (page=34, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : 1 + sum_{n>=1} 2 x^(n(n+1)/2) (-x;x)_(n-1)/(x;x)_n
+     ledger.latex : (1 - 2x^2 + 2x^8 - 2x^18 + ...)/(1 - 2x + 2x^4 - 2x^9 + ...) = 1 + 2x/(1-x) + 2x^3(1+x)/((1-x)(1-x^2)) + 2x^6(1+x)(1+x^2)/((1-x)(1-x^2)(1-x^3)) + ...
+[18] p034-07 (page=34, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : 1 + sum_{n>=1} 2 x^(n(n+1)) (-x^2;x^2)_(n-1)/(x;x)_(2n)
+     ledger.latex : (1 + 2x^3 + 2x^12 + 2x^27 + ...)/(1 - 2x^2 + 2x^8 - 2x^18 + ...) = 1 + 2x^2/((1-x)(1-x^2)) + 2x^6(1+x^2)/((1-x)(1-x^2)(1-x^3)(1-x^4)) + 2x^12(1+x^2)(1+x^4)/((1-x)(1-x^2)...(1-x^6)) + ...
+[19] p050-05 (page=50, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : u_(5k+0), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u
+     ledger.latex : u_0 + u_5 x + u_10 x^2 + ... = {f(-x^34,-x^41) + x^3 f(-x^16,-x^59)} / f(-x)
+[20] p050-06 (page=50, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : u_(5k+1), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u
+     ledger.latex : u_1 + u_6 x + u_11 x^2 + ... = - {f(-x^31,-x^44) + x^2 f(-x^19,-x^56)} / f(-x)
+[21] p050-07 (page=50, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : u_(5k+2), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u
+     ledger.latex : u_2 + u_7 x + u_12 x^2 + ... = {f(-x^29,-x^46) + x^7 f(-x^4,-x^71)} / f(-x)
+[22] p050-08 (page=50, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : u_(5k+3), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u
+     ledger.latex : u_3 + u_8 x + u_13 x^2 + ... = - x^3 . {f(-x^14,-x^61) - x f(-x^11,-x^64)} / f(-x)
+[23] p050-09 (page=50, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : u_(5k+4), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u
+     ledger.latex : u_4 + u_9 x + u_14 x^2 + ... = - {f(-x^26,-x^49) + x^8 f(-x,-x^74)} / f(-x)
+[24] p050-10 (page=50, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : v_(5k+0), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u
+     ledger.latex : v_0 + v_5 x + v_10 x^2 + ... = {f(-x^37,-x^38) + x^4 f(-x^13,-x^62)} / f(-x)
+[25] p050-11 (page=50, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : v_(5k+1), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u
+     ledger.latex : v_1 + v_6 x + v_11 x^2 + ... = {f(-x^32,-x^43) + x^6 f(-x^7,-x^68)} / f(-x)
+[26] p050-12 (page=50, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : v_(5k+2), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u
+     ledger.latex : v_2 + v_7 x + v_12 x^2 + ... = - x . {f(-x^23,-x^52) - x^7 f(-x^2,-x^73)} / f(-x)
+[27] p050-13 (page=50, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : v_(5k+3), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u
+     ledger.latex : v_3 + v_8 x + v_13 x^2 + ... = - {f(-x^28,-x^47) + x f(-x^22,-x^53)} / f(-x)
+[28] p050-14 (page=50, kind=q_series): ledger_40_match=True, rv2_400_match=True
+     spec.reading : v_(5k+4), u = (q,q^4;q^5)_inf/(q^2,q^3;q^5)_inf, v = 1/u
+     ledger.latex : v_4 + v_9 x + v_14 x^2 + ... = - x^2 . {f(-x^17,-x^58) - x^3 f(-x^8,-x^67)} / f(-x)
+
+SUMMARY: 28/28 match ledger 40 coeffs; 28/28 match rama_v2 to 400 coeffs.
+All 5 test functions in tests/test_rama_v2.py verified: PASS

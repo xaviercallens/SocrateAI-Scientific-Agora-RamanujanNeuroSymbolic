@@ -1,0 +1,324 @@
+{
+ "id": "H150",
+ "round": 12,
+ "date": "2026-12-28",
+ "status": "false",
+ "status_note": "False as stated, because of a design error of the statement: p031-06 and p031-07 are found as products (period 16; in x = -q, period 8), which (a) did not list and (b) said would be refused. They were already OPEN candidates of the first version of RAMA on their 40 ledger coefficients (docs/elenchus/rama/ledger_candidates.jsonl, period 8 with the twist q -> -q); the statement was written from H148's list of leads without reading the candidate ledger. With 1200 compiled coefficients both products still agree (experiments/h150_h152_after_run.py). Everything else holds: the 13 predicted entries (8 of them near misses of the first version, 5 already its candidates: p006-03v, p006-05, p034-04, p034-05, p034-07) are found, each with a period dividing the predicted one (p033-04: 18; p054: 20; p022-03, -06: 10 in x = q^2; p006-03v: 6; p006-05: 12; p014-06b: 12; p034-04: 6; p034-05: 4; p034-07: 12), the other 13 are refused, and every candidate rebuilds exactly to 400 coefficients.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "exact; three controls false; frozen with its script",
+  "N": "a fact about the tool",
+  "V": "internal",
+  "F": "no general statement"
+ },
+ "statement": "Compile each of the 28 specs to 400 coefficients and run `rama_search.search(series, max_period=24)`. Then:\n(a) a candidate is returned for exactly these 13 entries, and its period (of the series after the dilation read by the search) divides the number given: p054-20, -21, -22, -23: 20; p022-03, p022-06: 10, with dilation 2; p006-03v: 6; p006-05: 12; p014-06b: 12; p033-04: 18; p034-04: 6; p034-05: 4; p034-07: 12;\n(b) no candidate is returned for the other 15: p008-02, p020-13, p023-08, p031-06, p031-07, p050-05 .. p050-14;\n(c) every candidate, rebuilt from its fields to 400 coefficients, equals the compiled series.",
+ "frozen_statement_sha256": "a09ebd48ae4706713c2da258fcc8e083fe5d9cb2db35f8d2103146c214b062d1",
+ "frozen_file_sha256": "db7a7a46c971da22ddfe5cddaebef434d5720c94ef1ccdb1504c9c621ce6b3e3",
+ "frozen_script_sha256": "8def427e4136188c0ebf5746c0606d47573077caaba7508c8f8bb126e5672b10",
+ "what_is_and_is_not_shown": "Shown: with 400 compiled coefficients the product search reaches every compiled near miss (13 of the 25 of the ledger were compiled) whose written right side is a product or a quotient of single theta functions, at the periods read from the page with the triple product. Not shown: anything for all n; the product forms of p031-06 and p031-07 as identities (they agree to x^1199 only).",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": "p031-06 and p031-07 found (period 16), not in the list of (a)",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None: statement and script committed together before the run (3eb3cbc). The after-run script was written after the run.",
+ "run": {
+  "cases": 28,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H150",
+  "ok": false,
+  "range": "28 compiled specs, 400 coefficients, max_period 24",
+  "seconds": 37.3
+ },
+ "run_detail": {
+  "(a) holds": false,
+  "(b) holds": false,
+  "(c) holds": true,
+  "by entry, max_period 24": {
+   "p006-03v": {
+    "dilation": 1,
+    "expression": "(x^1;x^1)_inf^-1 (x^3;x^3)_inf^-1 (x^6;x^6)_inf^2  with x = q",
+    "period": 6,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p006-05": {
+    "dilation": 1,
+    "expression": "(x^1;x^1)_inf^-1 (x^3;x^3)_inf (x^6;x^6)_inf^-1 (x^12;x^12)_inf  with x = q",
+    "period": 12,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p008-02": null,
+   "p014-06b": {
+    "dilation": 1,
+    "expression": "q^1 * (x^1;x^1)_inf^-1 (x^2;x^2)_inf (x^4;x^4)_inf^-1 (x^6;x^6)_inf^-1 (x^12;x^12)_inf^2  with x = q",
+    "period": 12,
+    "rebuilt_equal": true,
+    "shift": 1,
+    "twist": false
+   },
+   "p020-13": null,
+   "p022-03": {
+    "dilation": 2,
+    "expression": "(x^4;x^10)_inf (x^6;x^10)_inf (x^10;x^10)_inf / ((x^1;x^10)_inf (x^3;x^10)_inf (x^5;x^10)_inf (x^7;x^10)_inf (x^9;x^10)_inf)  with x = q^2",
+    "period": 10,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p022-06": {
+    "dilation": 2,
+    "expression": "q^1 * (x^2;x^10)_inf (x^8;x^10)_inf (x^10;x^10)_inf / ((x^1;x^10)_inf (x^3;x^10)_inf (x^5;x^10)_inf (x^7;x^10)_inf (x^9;x^10)_inf)  with x = q^2",
+    "period": 10,
+    "rebuilt_equal": true,
+    "shift": 1,
+    "twist": false
+   },
+   "p023-08": null,
+   "p031-06": {
+    "dilation": 1,
+    "expression": "1 / ((x^1;x^16)_inf (x^2;x^16)_inf (x^3;x^16)_inf^2 (x^4;x^16)_inf (x^5;x^16)_inf^2 (x^7;x^16)_inf (x^9;x^16)_inf (x^11;x^16)_inf^2 (x^12;x^16)_inf (x^13;x^16)_inf^2 (x^14;x^16)_inf (x^15;x^16)_inf)  with x = q",
+    "period": 16,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p031-07": {
+    "dilation": 1,
+    "expression": "1 / ((x^1;x^16)_inf^2 (x^3;x^16)_inf (x^4;x^16)_inf (x^5;x^16)_inf (x^6;x^16)_inf (x^7;x^16)_inf^2 (x^9;x^16)_inf^2 (x^10;x^16)_inf (x^11;x^16)_inf (x^12;x^16)_inf (x^13;x^16)_inf (x^15;x^16)_inf^2)  with x = q",
+    "period": 16,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p033-04": {
+    "dilation": 1,
+    "expression": "(x^2;x^2)_inf^-1 (x^3;x^3)_inf^-1 (x^6;x^6)_inf^2 (x^9;x^9)_inf (x^18;x^18)_inf^-1  with x = q",
+    "period": 18,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p034-04": {
+    "dilation": 1,
+    "expression": "(x^1;x^1)_inf^-2 (x^2;x^2)_inf (x^3;x^3)_inf^2 (x^6;x^6)_inf^-1  with x = q",
+    "period": 6,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p034-05": {
+    "dilation": 1,
+    "expression": "(x^1;x^1)_inf^-2 (x^2;x^2)_inf^3 (x^4;x^4)_inf^-1  with x = q",
+    "period": 4,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p034-07": {
+    "dilation": 1,
+    "expression": "(x^2;x^2)_inf^-2 (x^3;x^3)_inf^-2 (x^4;x^4)_inf (x^6;x^6)_inf^5 (x^12;x^12)_inf^-2  with x = q",
+    "period": 12,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p050-05": null,
+   "p050-06": null,
+   "p050-07": null,
+   "p050-08": null,
+   "p050-09": null,
+   "p050-10": null,
+   "p050-11": null,
+   "p050-12": null,
+   "p050-13": null,
+   "p050-14": null,
+   "p054-20": {
+    "dilation": 1,
+    "expression": "1 / ((x^1;x^20)_inf (x^3;x^20)_inf (x^4;x^20)_inf (x^5;x^20)_inf (x^7;x^20)_inf (x^9;x^20)_inf (x^11;x^20)_inf (x^13;x^20)_inf (x^15;x^20)_inf (x^16;x^20)_inf (x^17;x^20)_inf (x^19;x^20)_inf)  with x = q",
+    "period": 20,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p054-21": {
+    "dilation": 1,
+    "expression": "1 / ((x^1;x^20)_inf (x^2;x^20)_inf (x^5;x^20)_inf (x^6;x^20)_inf (x^8;x^20)_inf (x^9;x^20)_inf (x^11;x^20)_inf (x^12;x^20)_inf (x^14;x^20)_inf (x^15;x^20)_inf (x^18;x^20)_inf (x^19;x^20)_inf)  with x = q",
+    "period": 20,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p054-22": {
+    "dilation": 1,
+    "expression": "1 / ((x^2;x^20)_inf (x^3;x^20)_inf (x^4;x^20)_inf (x^5;x^20)_inf (x^6;x^20)_inf (x^7;x^20)_inf (x^13;x^20)_inf (x^14;x^20)_inf (x^15;x^20)_inf (x^16;x^20)_inf (x^17;x^20)_inf (x^18;x^20)_inf)  with x = q",
+    "period": 20,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   },
+   "p054-23": {
+    "dilation": 1,
+    "expression": "1 / ((x^1;x^20)_inf (x^3;x^20)_inf (x^5;x^20)_inf (x^7;x^20)_inf (x^8;x^20)_inf (x^9;x^20)_inf (x^11;x^20)_inf (x^12;x^20)_inf (x^13;x^20)_inf (x^15;x^20)_inf (x^17;x^20)_inf (x^19;x^20)_inf)  with x = q",
+    "period": 20,
+    "rebuilt_equal": true,
+    "shift": 0,
+    "twist": false
+   }
+  },
+  "controls": {
+   "K1 (a) holds with max_period 12": false,
+   "K2 canary accepted": false,
+   "K3 the 13 found from the 40 ledger coefficients": false
+  },
+  "found with max_period 12": [
+   "p006-03v",
+   "p006-05",
+   "p014-06b",
+   "p022-03",
+   "p022-06",
+   "p031-06",
+   "p031-07",
+   "p034-04",
+   "p034-05",
+   "p034-07"
+  ],
+  "after_run (experiments/h150_h152_after_run.py)": {
+   "p031-06": {
+    "period": 16,
+    "exponents": [
+     1,
+     1,
+     2,
+     1,
+     2,
+     0,
+     1,
+     0,
+     1,
+     0,
+     2,
+     1,
+     2,
+     1,
+     1,
+     0
+    ],
+    "equal_to_x^1199": true,
+    "max_period_12 genome": {
+     "period": 8,
+     "twist": true,
+     "dilation": 1
+    }
+   },
+   "p031-07": {
+    "period": 16,
+    "exponents": [
+     2,
+     0,
+     1,
+     1,
+     1,
+     1,
+     2,
+     0,
+     2,
+     1,
+     1,
+     1,
+     1,
+     0,
+     2,
+     0
+    ],
+    "equal_to_x^1199": true,
+    "max_period_12 genome": {
+     "period": 8,
+     "twist": true,
+     "dilation": 1
+    }
+   },
+   "s m=2 r=0": {
+    "period": 10,
+    "expression": "(x^2;x^10)_inf^2 (x^8;x^10)_inf^2 / ((x^1;x^10)_inf (x^5;x^10)_inf^2 (x^9;x^10)_inf)  with x = q",
+    "checked_coefficients": 3000,
+    "equal": true
+   },
+   "s m=2 r=1": {
+    "period": 10,
+    "expression": "-1 * (x^2;x^10)_inf (x^3;x^10)_inf (x^7;x^10)_inf (x^8;x^10)_inf / ((x^4;x^10)_inf (x^5;x^10)_inf^2 (x^6;x^10)_inf)  with x = q",
+    "checked_coefficients": 3000,
+    "equal": true
+   },
+   "s m=3 r=0": null,
+   "s m=3 r=1": {
+    "period": 15,
+    "expression": "-1 * (x^2;x^15)_inf^2 (x^3;x^15)_inf (x^7;x^15)_inf^2 (x^8;x^15)_inf^2 (x^12;x^15)_inf (x^13;x^15)_inf^2 / ((x^1;x^15)_inf (x^4;x^15)_inf (x^5;x^15)_inf^2 (x^6;x^15)_inf (x^9;x^15)_inf (x^10;x^15)_inf^2 (x^11;x^15)_inf (x^14;x^15)_inf)  with x = q",
+    "checked_coefficients": 2000,
+    "equal": true
+   },
+   "s m=3 r=2": {
+    "period": 15,
+    "expression": "(x^2;x^15)_inf (x^3;x^15)_inf^3 (x^7;x^15)_inf (x^8;x^15)_inf (x^12;x^15)_inf^3 (x^13;x^15)_inf / ((x^1;x^15)_inf (x^4;x^15)_inf (x^5;x^15)_inf^2 (x^6;x^15)_inf (x^9;x^15)_inf (x^10;x^15)_inf^2 (x^11;x^15)_inf (x^14;x^15)_inf)  with x = q",
+    "checked_coefficients": 2000,
+    "equal": true
+   },
+   "1/s m=2 r=0": {
+    "period": 10,
+    "expression": "(x^4;x^10)_inf^2 (x^6;x^10)_inf^2 / ((x^3;x^10)_inf (x^5;x^10)_inf^2 (x^7;x^10)_inf)  with x = q",
+    "checked_coefficients": 3000,
+    "equal": true
+   },
+   "1/s m=2 r=1": {
+    "period": 10,
+    "expression": "(x^1;x^10)_inf (x^4;x^10)_inf (x^6;x^10)_inf (x^9;x^10)_inf / ((x^2;x^10)_inf (x^5;x^10)_inf^2 (x^8;x^10)_inf)  with x = q",
+    "checked_coefficients": 3000,
+    "equal": true
+   },
+   "1/s m=3 r=0": {
+    "period": 15,
+    "expression": "(x^1;x^15)_inf (x^4;x^15)_inf (x^6;x^15)_inf^3 (x^9;x^15)_inf^3 (x^11;x^15)_inf (x^14;x^15)_inf / ((x^2;x^15)_inf (x^3;x^15)_inf (x^5;x^15)_inf^2 (x^7;x^15)_inf (x^8;x^15)_inf (x^10;x^15)_inf^2 (x^12;x^15)_inf (x^13;x^15)_inf)  with x = q",
+    "checked_coefficients": 2000,
+    "equal": true
+   },
+   "1/s m=3 r=1": null,
+   "1/s m=3 r=2": {
+    "period": 15,
+    "expression": "q^1 * (x^1;x^15)_inf^2 (x^4;x^15)_inf^2 (x^6;x^15)_inf (x^9;x^15)_inf (x^11;x^15)_inf^2 (x^14;x^15)_inf^2 / ((x^2;x^15)_inf (x^3;x^15)_inf (x^5;x^15)_inf^2 (x^7;x^15)_inf (x^8;x^15)_inf (x^10;x^15)_inf^2 (x^12;x^15)_inf (x^13;x^15)_inf)  with x = q",
+    "checked_coefficients": 2000,
+    "equal": true
+   }
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Ramanujan lost notebook sum q^n/(q;q)_{2n} theta function identity phi(-q)' (nothing exact; arXiv:1901.05326 and arXiv:0712.4087 have related sums); 'Slater identity q^n/(q;q)_{2n} product modulus 16' (nothing exact; Sills' list of Slater-type identities and arXiv:1812.07542 not opened); 'Hirschhorn 2-dissection Rogers-Ramanujan continued fraction and its reciprocal' (a snippet of Chern-Tang, Czechoslovak Math. J. 71 (2021), attributes 2-dissections of q^(-1/5)R(q) and its reciprocal to Ramanujan and Andrews); '3-dissection of the Rogers-Ramanujan continued fraction R(q) infinite products' (nothing explicit; arXiv:2503.08517 and arXiv:1906.11978, McLaughlin, treat m-dissections of products; not opened). Absence of a hit is not novelty. The reader of round 12 (not opened here) identifies p031-06 and p031-07 as classical: by the quintuple product the page-31 numerators are (x;x^2)_inf f(x^3,x^5) and (x;x^2)_inf f(x,x^7), so the sums equal f(x^3,x^5)/f(-x) and f(x,x^7)/f(-x) (Rogers 1917; Slater 1952, identities (38)-(39), the pairing not certain; Andrews and Berndt, Lost Notebook Part II).",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h150.py",
+  "experiments/r12_common.py",
+  "scripts/rama_v2.py",
+  "scripts/rama_search.py",
+  "docs/elenchus/rama/compiled_specs.json",
+  "experiments/h150_h152_after_run.py"
+ ],
+ "source_of_the_round": "RAMA v2 (scripts/rama_v2.py), built from the proposals of round 11",
+ "corrected_after_reading": {
+  "date": "2026-12-29",
+  "reading": "verification/round12/REPORT.md (Gemini Carbon, agy, commit 433175b)",
+  "changes": [
+   "status_note: 8 of the 13 predicted entries were near misses, 5 were already candidates of the first version (finding 1)",
+   "what_is_and_is_not_shown: only the 13 compiled near misses (finding 3)",
+   "novelty_search: the reader's identification of p031-06 and p031-07 as classical added, not opened"
+  ],
+  "note": "these corrections were not read again"
+ }
+}

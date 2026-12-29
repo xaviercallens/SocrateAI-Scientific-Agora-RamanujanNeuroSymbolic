@@ -79,3 +79,5 @@ the product form breaks (a sparse correction, or a coefficient of the ledger to 
 
 The near misses were read again in round 11 of the autoresearch loop (H144 to H149); what RAMA missed and why,
 and six proposals for its next version, are in `ROUND11_PROPOSALS.md`.
+
+RAMA v2 and round 12: `ROUND12.md`.

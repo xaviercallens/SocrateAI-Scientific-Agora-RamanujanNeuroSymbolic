@@ -1,0 +1,16 @@
+1. rama_search.py --selftest summary:
+   printed: {"batch_gate_canary_refused": true, "calibrations": 7, "decoys": 800, "decoys_falsely_accepted": 0, "found_by_random_baseline": 2, "found_by_search": 7, "negative_controls": 6, "ok": true, "refused": 6, "stage_removal_monotone": true}
+   stored : {"batch_gate_canary_refused": true, "calibrations": 7, "decoys": 800, "decoys_falsely_accepted": 0, "found_by_random_baseline": 2, "found_by_search": 7, "negative_controls": 6, "ok": true, "refused": 6, "stage_removal_monotone": true}
+   strict_equal: True
+   full selftest.json strict_equal: True
+2. Brute-force check of theta() and _theta_sparse() over 100 parameter quadruples: True
+   Denominators f(-x), f(-x^2), phi(-x), phi(-x^2), psi(-x) match definitions: True
+3. In rama_v2.selftest (50 random 2-theta quotients): exact (denom + tuple set)=47/50, same denom + identical numerator series=50/50, diff_denom=0, diff_terms=3
+   diff_terms example: (26, 'f(-x^2)', [(0, 1, 23, 23, 1, -1), (20, 1, 20, 40, 1, 1)], {'denominator': 'f(-x^2)', 'numerator': [[0, 1, 92, 92, -1, -1], [20, 1, 20, 40, 1, 1]], 'expression': '[f(-x^92, -x^92) + x^20 f(x^20, x^40)] / f(-x^2)', 'identified_below': 267, 'checked_below': 400})
+   diff_terms example: (27, 'psi(-x)', [(0, 1, 5, 24, 1, 1), (18, 1, 1, 1, -1, 1)], {'denominator': 'psi(-x)', 'numerator': [[0, 1, 5, 24, 1, 1], [18, 1, 4, 4, -1, -1]], 'expression': '[f(x^5, x^24) + x^18 f(-x^4, -x^4)] / psi(-x)', 'identified_below': 267, 'checked_below': 400})
+   diff_terms example: (36, 'phi(-x)', [(0, 1, 10, 10, 1, -1), (13, -1, 23, 45, 1, -1)], {'denominator': 'phi(-x)', 'numerator': [[0, 1, 40, 40, -1, -1], [13, -1, 23, 45, 1, -1]], 'expression': '[f(-x^40, -x^40) - x^13 f(x^23, -x^45)] / phi(-x)', 'identified_below': 267, 'checked_below': 400})
+4. Sparse 3-monomial numerator (1 + x^90 + x^140)/f(-x) at n=400 accepted by theta_stage:
+   {'denominator': 'f(-x)', 'numerator': [[0, 1, 90, 140, 1, 1]], 'expression': '[f(x^90, x^140)] / f(-x)', 'identified_below': 267, 'checked_below': 400}
+   Perturbed Rogers-Ramanujan G + (x^200 + 2x^250)/f(-x) at n=400 accepted by theta_stage:
+   {'denominator': 'f(-x)', 'numerator': [[0, 1, 2, 3, -1, -1], [200, 1, 50, 50, 1, 1]], 'expression': '[f(-x^2, -x^3) + x^200 f(x^50, x^50)] / f(-x)', 'identified_below': 267, 'checked_below': 400}
+5. Compiler edge case sum_{n>=0} q^n (-1; q)_n -> compile_spec gives: [1, 0, 0, 0, 0, 0] (expected [1, 2, 2, 4, ...])

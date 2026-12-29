@@ -1,0 +1,250 @@
+{
+ "id": "H151",
+ "round": 12,
+ "date": "2026-12-28",
+ "status": "known",
+ "status_note": "True on the range: with one named denominator, the theta-sum stage identifies on the first two thirds (267 of 400 coefficients for 18 series; 265 or 266 for the four with a leading power of x, checked on 397 to 399), and checks on all of them, exactly the written numerators of the ten page-50 components (over f(-x)), of p031-06 and p031-07 (two theta functions with positive arguments over phi(-x)), of the four page-54 sums (numerators not written by Ramanujan, who wrote products there: the quintuple forms given by the reader of round 11, positive arguments, over f(-x)) and of six single-theta quotients. Known: the identities are Ramanujan's right sides (page 50 proved by Hirschhorn 1998 according to the reader of round 11); what is shown is that the stage reads them.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact; three controls false; frozen with its script",
+  "N": "Ramanujan's own right sides",
+  "V": "internal",
+  "F": "one general lesson"
+ },
+ "statement": "For each series below, compiled to 400 coefficients and with its leading power of x and its leading sign taken out, `theta_stage` with the single denominator named accepts, and the theta terms it identifies (on the first 266 coefficients, checked on all 400) are exactly the written ones, as a set of terms (e, sign, {a, b}, signs of the arguments), with f(A, B) = f(B, A):\n(a) the ten components p050-05 .. p050-14 over f(-x): the numerators of H147 (FORMULAS);\n(b) p031-06 over phi(-x): f(x^11, x^13) - x f(x^5, x^19); p031-07 over phi(-x): f(x^7, x^17) - x^2 f(x, x^23);\n(c) p054-20 .. p054-23 over f(-x): f(x^14, x^16) - x^2 f(x^4, x^26); f(x^11, x^19) - x^3 f(x, x^29); f(x^13, x^17) - x f(x^7, x^23); f(x^8, x^22) - x^2 f(x^2, x^28);\n(d) the seven single-theta quotients of H150 over their written denominator: p006-03v f(-x,-x^5)/phi(-x); p006-05 f(x,x^5)/phi(-x^2); p014-06b x f(x^6,x^18)/psi(-x); p034-04 f(-x^3,-x^3)/phi(-x); p034-05 f(-x^2,-x^2)/phi(-x); p034-07 f(x^3,x^3)/phi(-x^2) (one theta term each); p033-04 is excluded (its right side has a product factor).",
+ "frozen_statement_sha256": "6f32a58365e11373a42c08dd870e53009acd683937d4176e0b44d9ecbb1202ff",
+ "frozen_file_sha256": "0ec84667a6b4187161c88e457afa9cadc9ee1bc324a43b4db5f6ccf46a876414",
+ "frozen_script_sha256": "d43fbd309eb8ac405e9880e449eec1bb2e7e263afa6ae6bd709c55d341b78dfc",
+ "what_is_and_is_not_shown": "Shown: the stage reads 22 numerators (18 written on the page, 4 by the reader of round 11), with their signs, from 400 coefficients. Not shown: the identities for all n; uniqueness of a two-theta numerator (the first one found in a fixed order is returned).",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": "none",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None: statement and script committed together before the run (3eb3cbc).",
+ "run": {
+  "cases": 22,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H151",
+  "ok": true,
+  "range": "22 compiled series, 400 coefficients, one denominator each",
+  "seconds": 24.6
+ },
+ "run_detail": {
+  "by entry": {
+   "p006-03v": {
+    "accepted": true,
+    "expression": "[f(-x^1, -x^5)] / phi(-x)",
+    "matches": true,
+    "part": "d",
+    "shift": 0,
+    "sign": 1
+   },
+   "p006-05": {
+    "accepted": true,
+    "expression": "[f(x^1, x^5)] / phi(-x^2)",
+    "matches": true,
+    "part": "d",
+    "shift": 0,
+    "sign": 1
+   },
+   "p014-06b": {
+    "accepted": true,
+    "expression": "[f(x^6, x^18)] / psi(-x)",
+    "matches": true,
+    "part": "d",
+    "shift": 1,
+    "sign": 1
+   },
+   "p031-06": {
+    "accepted": true,
+    "expression": "[f(x^11, x^13) - x^1 f(x^5, x^19)] / phi(-x)",
+    "matches": true,
+    "part": "b",
+    "shift": 0,
+    "sign": 1
+   },
+   "p031-07": {
+    "accepted": true,
+    "expression": "[f(x^7, x^17) - x^2 f(x^1, x^23)] / phi(-x)",
+    "matches": true,
+    "part": "b",
+    "shift": 0,
+    "sign": 1
+   },
+   "p034-04": {
+    "accepted": true,
+    "expression": "[f(-x^3, -x^3)] / phi(-x)",
+    "matches": true,
+    "part": "d",
+    "shift": 0,
+    "sign": 1
+   },
+   "p034-05": {
+    "accepted": true,
+    "expression": "[f(-x^2, -x^2)] / phi(-x)",
+    "matches": true,
+    "part": "d",
+    "shift": 0,
+    "sign": 1
+   },
+   "p034-07": {
+    "accepted": true,
+    "expression": "[f(x^3, x^3)] / phi(-x^2)",
+    "matches": true,
+    "part": "d",
+    "shift": 0,
+    "sign": 1
+   },
+   "p050-05": {
+    "accepted": true,
+    "expression": "[f(-x^34, -x^41) + x^3 f(-x^16, -x^59)] / f(-x)",
+    "matches": true,
+    "part": "a",
+    "shift": 0,
+    "sign": 1
+   },
+   "p050-06": {
+    "accepted": true,
+    "expression": "[f(-x^31, -x^44) + x^2 f(-x^19, -x^56)] / f(-x)",
+    "matches": true,
+    "part": "a",
+    "shift": 0,
+    "sign": -1
+   },
+   "p050-07": {
+    "accepted": true,
+    "expression": "[f(-x^29, -x^46) + x^7 f(-x^4, -x^71)] / f(-x)",
+    "matches": true,
+    "part": "a",
+    "shift": 0,
+    "sign": 1
+   },
+   "p050-08": {
+    "accepted": true,
+    "expression": "[f(-x^14, -x^61) - x^1 f(-x^11, -x^64)] / f(-x)",
+    "matches": true,
+    "part": "a",
+    "shift": 3,
+    "sign": -1
+   },
+   "p050-09": {
+    "accepted": true,
+    "expression": "[f(-x^26, -x^49) + x^8 f(-x^1, -x^74)] / f(-x)",
+    "matches": true,
+    "part": "a",
+    "shift": 0,
+    "sign": -1
+   },
+   "p050-10": {
+    "accepted": true,
+    "expression": "[f(-x^37, -x^38) + x^4 f(-x^13, -x^62)] / f(-x)",
+    "matches": true,
+    "part": "a",
+    "shift": 0,
+    "sign": 1
+   },
+   "p050-11": {
+    "accepted": true,
+    "expression": "[f(-x^32, -x^43) + x^6 f(-x^7, -x^68)] / f(-x)",
+    "matches": true,
+    "part": "a",
+    "shift": 0,
+    "sign": 1
+   },
+   "p050-12": {
+    "accepted": true,
+    "expression": "[f(-x^23, -x^52) - x^7 f(-x^2, -x^73)] / f(-x)",
+    "matches": true,
+    "part": "a",
+    "shift": 1,
+    "sign": -1
+   },
+   "p050-13": {
+    "accepted": true,
+    "expression": "[f(-x^28, -x^47) + x^1 f(-x^22, -x^53)] / f(-x)",
+    "matches": true,
+    "part": "a",
+    "shift": 0,
+    "sign": -1
+   },
+   "p050-14": {
+    "accepted": true,
+    "expression": "[f(-x^17, -x^58) - x^3 f(-x^8, -x^67)] / f(-x)",
+    "matches": true,
+    "part": "a",
+    "shift": 2,
+    "sign": -1
+   },
+   "p054-20": {
+    "accepted": true,
+    "expression": "[f(x^14, x^16) - x^2 f(x^4, x^26)] / f(-x)",
+    "matches": true,
+    "part": "c",
+    "shift": 0,
+    "sign": 1
+   },
+   "p054-21": {
+    "accepted": true,
+    "expression": "[f(x^11, x^19) - x^3 f(x^1, x^29)] / f(-x)",
+    "matches": true,
+    "part": "c",
+    "shift": 0,
+    "sign": 1
+   },
+   "p054-22": {
+    "accepted": true,
+    "expression": "[f(x^13, x^17) - x^1 f(x^7, x^23)] / f(-x)",
+    "matches": true,
+    "part": "c",
+    "shift": 0,
+    "sign": 1
+   },
+   "p054-23": {
+    "accepted": true,
+    "expression": "[f(x^8, x^22) - x^2 f(x^2, x^28)] / f(-x)",
+    "matches": true,
+    "part": "c",
+    "shift": 0,
+    "sign": 1
+   }
+  },
+  "controls": {
+   "K1 (a) with phi(-x)": false,
+   "K2 canary p050-07 accepted": false,
+   "K3 p031-06 with negative arguments": false
+  },
+  "parts": {
+   "a": true,
+   "b": true,
+   "c": true,
+   "d": true
+  }
+ },
+ "statements_tried": 1,
+ "novelty_search": "Queries of the round (2026-12-28, web search, titles and snippets only; no paper was opened): 'Ramanujan lost notebook sum q^n/(q;q)_{2n} theta function identity phi(-q)' (nothing exact; arXiv:1901.05326 and arXiv:0712.4087 have related sums); 'Slater identity q^n/(q;q)_{2n} product modulus 16' (nothing exact; Sills' list of Slater-type identities and arXiv:1812.07542 not opened); 'Hirschhorn 2-dissection Rogers-Ramanujan continued fraction and its reciprocal' (a snippet of Chern-Tang, Czechoslovak Math. J. 71 (2021), attributes 2-dissections of q^(-1/5)R(q) and its reciprocal to Ramanujan and Andrews); '3-dissection of the Rogers-Ramanujan continued fraction R(q) infinite products' (nothing explicit; arXiv:2503.08517 and arXiv:1906.11978, McLaughlin, treat m-dissections of products; not opened). Absence of a hit is not novelty.",
+ "lean_plan": "None.",
+ "scripts": [
+  "experiments/h151.py",
+  "experiments/r12_common.py",
+  "experiments/r11_page50.py",
+  "scripts/rama_v2.py",
+  "docs/elenchus/rama/compiled_specs.json"
+ ],
+ "source_of_the_round": "RAMA v2 (scripts/rama_v2.py), built from the proposals of round 11",
+ "corrected_after_reading": {
+  "date": "2026-12-29",
+  "reading": "verification/round12/REPORT.md (Gemini Carbon, agy, commit 433175b)",
+  "changes": [
+   "status_note: the identification window is 267 coefficients, or 265-266 for the shifted series (finding 4)",
+   "status_note and what_is_and_is_not_shown: 18 numerators are on the page, the four of page 54 come from the reader of round 11 (finding 7)"
+  ],
+  "note": "these corrections were not read again"
+ }
+}

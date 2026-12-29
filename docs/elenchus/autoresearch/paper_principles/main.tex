@@ -977,6 +977,65 @@ Not covered by that reading:
 installed on the machine where this text was built, no repository of that name is in the author's GitHub account,
 and a web search for the name found no tool. Nothing in this text was checked with it.
 
+\paragraph{Automatic Lean provers (29 December 2026).} Four open-weight prover models were tried on the project's
+GPU (a Tesla T4, node1) by another Claude session. The figures below are that session's report; they were not
+reproduced by the producer of this text.
+
+Protocol:
+\begin{itemize}
+\item one attempt per statement, temperature 0;
+\item each proof pasted back under the exact statement;
+\item \lean{sorry}, \lean{native\_decide} and \lean{axiom} refused;
+\item axioms limited to \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+\end{itemize}
+
+Results:
+\begin{itemize}
+\item On a bench of three toy statements:
+  \begin{itemize}
+  \item Pythagoras-Prover 4B proved 2;
+  \item Goedel-Prover-V2 8B proved 2;
+  \item the project's jepa-leanlm v3 proved 0 (it invents tactics and writes Lean~3 syntax);
+  \item DeepSeek-Prover-V2 7B did not fit in the memory left on the card.
+  \end{itemize}
+\item On three calibration statements of this programme, jepa-leanlm proved none, with three attempts each and the
+  Lean error returned.
+\item It proved the case $x = 7$ of item~(2) of \lean{ono75} at the first attempt, on the repository's unchanged
+  definition. The proof is the worked case $x = 6$ it had been shown, adapted. A negative control (the lower
+  bound reversed) fails, as it should. This is one special case, not item~(2).
+\end{itemize}
+
+\paragraph{rama-check.} A fast verification phase for the candidates of the discovery engine (Namagiri) is now in
+the repository (\nolinkurl{src/lean/rama_check.py}).
+\begin{itemize}
+\item \emph{The cascade.} The statement is fixed by the caller. The phase tries a battery of tactics first, then
+  jepa-leanlm (three attempts, with the last Lean error and a neighbour lemma), then the two other provers.
+\item \emph{Acceptance.} A proof is accepted only if all of the following hold:
+  \begin{itemize}
+  \item it compiles;
+  \item it declares nothing;
+  \item it contains no forbidden token;
+  \item its axioms are the three standard ones;
+  \item a \emph{negative control} fails: the same proof on a false variant of the statement.
+  \end{itemize}
+  Without a negative control nothing is accepted. An accepted candidate is ``verified in Lean'' (tier C).
+\item \emph{What was tested.} 19 unit tests with a simulated Lean, and a run with a real core Lean~4.33. On that
+  run \lean{omega} and \lean{decide} were accepted, a missing control was refused, and a negative control that was
+  in fact true was refused.
+\item \emph{What was not.} The phase has not been run with Mathlib, with the models, or with the warm Lean server
+  it expects on node1.
+\end{itemize}
+
+\paragraph{Neighbouring repositories.} Checking this programme's links led to two corrections elsewhere, both
+merged on 29 December 2026.
+\begin{itemize}
+\item The Mathieu moonshine coefficients $A_6$--$A_8$ in \nolinkurl{SocrateAI-Scientific-AutoEvolve-K3xT2} were
+  wrong: they were 26880, 57960 and 117760, and should be 27830, 61686 and 131100. The correct values were
+  recomputed exactly from $H = (-2E_2 + 48F_2^{(2)})/\eta^3$.
+\item A lattice result retracted in its source repository ($\rho = 4$, $T = 18$) was still listed as established
+  in a public README.
+\end{itemize}
+
 \paragraph{People.} No human mathematician has read this text or the files it quotes.
 
 \appendix

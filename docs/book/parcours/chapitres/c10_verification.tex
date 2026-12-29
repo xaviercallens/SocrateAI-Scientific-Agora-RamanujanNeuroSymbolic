@@ -79,6 +79,69 @@ Le chapitre~\ref{ch:dissection} et l'annexe~\ref{an:registre} ont été écrits 
 lectures. Le même modèle avait relu les calculs du tour~13 (\code{verification/round13/}) et proposé l'esquisse
 de preuve ; ni la preuve complète, ni ce chapitre, ni l'annexe n'ont été relus par lui ou par un humain.
 
+\section{Des prouveurs automatiques, et une phase de contrôle}
+
+\paragraph{Les prouveurs essayés le 29 décembre 2026.} Une autre session Claude a essayé quatre modèles ouverts
+de preuve Lean sur le GPU du projet (une Tesla T4). Les chiffres qui suivent sont ceux de son rapport ; ils n'ont
+pas été refaits ici.
+
+Le protocole :
+\begin{itemize}
+\item une tentative par énoncé, à température~0 ;
+\item chaque preuve recollée sous l'énoncé exact ;
+\item \code{sorry}, \code{native\_decide} et \code{axiom} refusés ;
+\item seuls les trois axiomes standard admis.
+\end{itemize}
+
+Les résultats :
+\begin{itemize}
+\item Sur trois énoncés d'essai :
+  \begin{itemize}
+  \item Pythagoras-Prover~4B en prouve deux ;
+  \item Goedel-Prover-V2~8B en prouve deux ;
+  \item jepa-leanlm~v3, le modèle du projet, n'en prouve aucun : il invente des tactiques et écrit en Lean~3 ;
+  \item DeepSeek-Prover-V2~7B ne tient pas dans la mémoire de la carte.
+  \end{itemize}
+\item Sur trois énoncés d'étalonnage du programme, jepa-leanlm n'en prouve aucun, même avec trois tentatives et
+  l'erreur Lean renvoyée.
+\item Il prouve en revanche, du premier coup, le cas $x=7$ de l'item~(2) d'\code{ono75}, sur la définition du
+  dépôt inchangée. C'est l'exemple $x=6$ qu'on lui avait montré, adapté. Un contrôle négatif (la borne inférieure
+  inversée) échoue, comme il le doit. C'est un cas particulier, pas l'item~(2).
+\end{itemize}
+
+\paragraph{rama-check.} Le moteur de découverte du projet, Namagiri, a désormais une phase de vérification Lean
+rapide (\code{src/lean/rama\_check.py}). L'énoncé est fixé par l'appelant. La phase essaie d'abord une batterie
+de tactiques automatiques, puis jepa-leanlm (trois tentatives, avec l'erreur Lean et un lemme voisin), puis les
+deux autres prouveurs.
+
+Une preuve n'est acceptée que si toutes les conditions suivantes sont réunies :
+\begin{itemize}
+\item elle compile ;
+\item elle ne déclare rien ;
+\item elle ne contient aucun mot interdit ;
+\item ses axiomes sont les trois standard ;
+\item un \emph{contrôle négatif} échoue : la même preuve, appliquée à une variante fausse de l'énoncé, ne doit
+  pas passer. Sans contrôle négatif, rien n'est accepté.
+\end{itemize}
+Le candidat accepté est alors « vérifié en Lean » (palier~C).
+
+Elle a été testée de deux façons :
+\begin{itemize}
+\item par 19~tests avec un Lean simulé ;
+\item sur un vrai Lean~4.33 sans Mathlib. \code{omega} et \code{decide} y ont été acceptés, un candidat sans
+  contrôle a été refusé, et un contrôle négatif mal choisi, qui était en fait vrai, a été refusé lui aussi.
+\end{itemize}
+Elle n'a pas encore tourné avec Mathlib, avec les modèles, ni avec le serveur Lean « à chaud » qu'elle attend.
+
+\paragraph{Deux corrections dans des dépôts voisins.} En vérifiant les liens de ce programme, deux erreurs ont été
+trouvées ailleurs et corrigées le 29 décembre 2026.
+\begin{itemize}
+\item Les coefficients $A_6$ à $A_8$ du moonshine de Mathieu étaient faux dans un dépôt K3$\times$T$^2$ : 26880,
+  57960 et 117760 au lieu de 27830, 61686 et 131100. Les bonnes valeurs ont été recalculées exactement.
+\item Un résultat sur les réseaux ($\rho=4$, $T=18$), rétracté dans son dépôt d'origine, était encore présenté
+  comme établi sur une page publique.
+\end{itemize}
+
 Aucun mathématicien n'a relu les énoncés. Les définitions de TauCeti (le réseau de Leech, les 23 constructions,
 les notions de réseau pair et unimodulaire) sont prises comme base de confiance : deux agents d'IA les ont
 comparées à une source imprimée secondaire, aucun humain ne les a lues.

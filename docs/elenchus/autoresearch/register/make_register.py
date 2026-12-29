@@ -33,12 +33,15 @@ THEMES: dict[str, str] = {
 THEME_OF: dict[str, str] = {}
 for theme, ids in {
     "A": [1, 6, 7, 10, 14, 31, 34, 35, 36, 39, 40, 41, 47],
-    "B": [2, 3, 4, 5, 22, 23, 24, 25, 26, 27, 28, 29, 30, 61, 63, 75, 99, 144, 147, 149, 152, 154, 155, 158, 159, 161],
+    "B": [2, 3, 4, 5, 22, 23, 24, 25, 26, 27, 28, 29, 30, 61, 63, 75, 99, 144, 147, 149, 152, 154, 155, 158, 159, 161,
+          164, 167, 168],
     "C": [8, 9, 11, 12, 13, 15, 42, 43, 44, 45, 46, 68, 86, 87, 88, 89, 90, 91, 92, 94, 145],
     "D": [16, 17, 21, 38, 48, 53, 54, 56, 62, 65, 66, 67, 72, 79, 82, 97, 98, 100, 128, 129],
     "E": [57, 58, 59, 60, 69, 70, 71, 73, 74, 77, 78, 80, 81, 83, 84, 85, 95, 96, 101, 102, 103, 104, 105, 106,
-          110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143],
-    "F": [18, 19, 20, 32, 33, 37, 49, 50, 51, 52, 55, 64, 76, 93, 107, 108, 109, 146, 148, 150, 151, 153, 156, 157, 160],
+          110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
+          165],
+    "F": [18, 19, 20, 32, 33, 37, 49, 50, 51, 52, 55, 64, 76, 93, 107, 108, 109, 146, 148, 150, 151, 153, 156, 157, 160,
+          162, 163, 166],
 }.items():
     for i in ids:
         THEME_OF[f"H{i:02d}"] = theme
@@ -52,8 +55,11 @@ LEVELS: dict[str, str] = {
 }
 LEVEL_OF: dict[str, tuple[str, str]] = {
     "H11": ("F", "number of Rademacher terms, finite range"),
-    "H161": ("F", "the 3-dissections of the Rogers-Ramanujan continued fraction and its reciprocal, 3000 coefficients per "
-                  "component by two methods (round 13); no proof, no source located"),
+    "H161": ("C", "the closed forms of the 3-dissections of the Rogers-Ramanujan continued fraction and its reciprocal for "
+                  "every q by a written proof (hypothesis_h161/PROOF.md; check_proof.py; read by a model of another family on 2026-12-29, accept with notes, verification/h161_proof), after 3000 "
+                  "coefficients per component by two methods (round 13); not in Lean, not read by a human; not found in "
+                  "the sources searched (Andrews-Berndt and Hirschhorn's book not opened). Worded 'proved' and level "
+                  "changed from F to C on 2026-12-29, on the owner's word"),
     "H12": ("F", "the part modulo 7, checked for n < 160000; the part modulo 5 is Waldherr's theorem and the part modulo 11 follows from an identity of Wang (review of 2026-12-28)"),
     "H14": ("F", "finite range (0 < D < 99996); a Lean file proves part (a) under stated hypotheses; not found in the literature "
                  "(review of 2026-12-28)"),
@@ -111,6 +117,11 @@ LEVEL_OF: dict[str, tuple[str, str]] = {
     "H135": ('F', 'words of length <= 10 over four equivalent registries, 19 scales: the 4-cycle ABCD is the only minimiser; the Jensen proof of the three-registry case does not apply'),
     "H137": ('F', 'square layers with the four registries of the half lattice, words of length <= 8: the minimiser is the body-centred alternation at (1/2, 1/2) and a 4-cycle at (1/100, 1/2)'),
     "H138": ('F', '32 sublattices of Z^2 of index <= 6, 19 scales: removing one class always costs Gaussian energy at equal density (equality only for D2); the closest paper (Betermin 2021) was not read'),
+    # round 14
+    "H162": ('F', 'the three closed forms of round 13 for the 3-dissections of the Goellnitz-Gordon continued fraction and its reciprocal (two single products of period 24, one sum of two products), 3000 coefficients per component, 2000 new; corrects H156'),
+    "H163": ('F', "the seventeen closed forms of round 13 for the 3-dissections of McLaughlin's R_(7,t) and their reciprocals (nine single products of period 21, eight sums of two products), 3000 coefficients per component, 2000 new; corrects H157"),
+    "H164": ('F', 'the four closed forms of round 13 for the 6-dissections of u and 1/u (two single products of period 30, two sums of two products), 3000 coefficients per component, 2000 new, u = H/G; corrects H158'),
+    "H166": ('F', 'n <= 4*10^7; squares of the norms of Z[sqrt(-2)]: five suffice, and the n needing five are 27 numbers up to 1559 and 4^a m (a >= 1, m in 59, 286, 466), the three above 10^7 predicted by value; corrects H108'),
     "H141": ('F', '39 scales: at equal density the kagome lattice has lower Gaussian energy than the honeycomb lattice for p <= 30/40 and higher for p >= 31/40'),
 }
 LEAN_FILES: dict[str, list[str]] = {
@@ -164,17 +175,17 @@ CORRECTIONS: dict[str, tuple[str, str, str]] = {
             "cosh(3y)/(2cosh(10y) - 1) (H88).", "H87 (keep), H88 (keep)", "certified computation at 12 and 8 points; not a proof of an expansion"),
     # round 9
     "H98": ('The growth rate of the prediction is right (cusp of denominator 3, as H97 confirms); its constant is too large by about 10^6. The exact values are in the result file.', 'results/H98.json', 'no corrected statement; the constant of the leading term was not re-derived'),
-    "H108": ('Five elements suffice for n <= 10^7, and the numbers that need five and are divisible by 4 are 59 * 4^a, 286 * 4^a and 466 * 4^a (a >= 1), not 71 * 4^a.', 'results/H108.json', 'observation from the same exact table; not re-tested under a new id'),
+    "H108": ('Five elements suffice for n <= 10^7, and the numbers that need five and are divisible by 4 are 59 * 4^a, 286 * 4^a and 466 * 4^a (a >= 1), not 71 * 4^a.', 'H166 (keep), results/H108.json', 'exact finite check to 4*10^7 under a new id (round 14): the three new exceptions above 10^7 predicted by value'),
     # round 10
-    "H134": ('Among the balanced words of length 12 with adjacent letters different, the word ABABACACBCBC maximises the stacking energy at the three scales x = 1/20, 1/2, 19/20.', 'results/H134.json', 'exact rationals at three points; not re-tested under a new id, other periods not tried'),
+    "H134": ('Among the balanced words of length 12 with adjacent letters different, the word ABABACACBCBC maximises the stacking energy at the three scales x = 1/20, 1/2, 19/20.', 'H165 (discard), results/H134.json', 'exact rationals at eight more points under a new id (round 14), the maximiser certified at each; score 4, below the cut; other periods not tried'),
     "H143": ('Fourteen of the 24 series are infinite products with exponents of period at most 24: the twelve predicted ones, the kagome q = 0 order (theta_4(q) theta_4(q^3)) and the CuO2 plane seen from a copper.', 'results/H143.json, experiments/h143_after_run.py', 'candidates rebuilt on 160 coefficients; the two unpredicted products checked modulo q^2001; not re-tested under a new id'),
     # round 12
     "H150": ('With 400 compiled coefficients the product search finds the 13 predicted entries (8 near misses of the first version, 5 already its candidates) at the predicted periods, but also p031-06 and p031-07 (period 16), which the statement had wrongly listed as refused: they were already candidates of the first version on 40 coefficients.', 'results/H150.json, experiments/h150_h152_after_run.py', 'exact on 400 (1200 for p031) coefficients; not re-tested under a new id'),
-    "H152": ('The dissection stage finds page 50 from u and 1/u, but also products of period 15 for four of the six components of the 3-dissection (to 2000 coefficients each), which part (b) said would not exist; the 2-dissection gives four products of period 10.', 'results/H152.json, experiments/h150_h152_after_run.py', 'OPEN; to be frozen as a new hypothesis with a literature search'),
+    "H152": ('The dissection stage finds page 50 from u and 1/u, but also products of period 15 for four of the six components of the 3-dissection (to 2000 coefficients each), which part (b) said would not exist; the 2-dissection gives four products of period 10.', 'H161 (keep), results/H152.json, experiments/h150_h152_after_run.py', 'consequence of the proved H161: the four products of period 15 are its A1, A2, B0, B2 (written proof for all q, hypothesis_h161/PROOF.md; not in Lean, not read by a human)'),
     # round 13
-    "H156": ('Two of the six components of the 3-dissections of GG(q) and 1/GG(q) are single products (period 24) and a third is a sum of two products; three are refused. The analogy with u does not carry over in this form.', 'results/H156.json', 'exact on 1000 coefficients per component; not re-tested under a new id'),
-    "H157": ('For each t = 1, 2, 3, three of the six components of the 3-dissections of R_(7,t) and its reciprocal are single products of period 21; eight of the nine others are sums of two products (rebuilt exactly), one is refused.', 'results/H157.json', 'exact on 1000 coefficients per component; not re-tested under a new id'),
-    "H158": ('Two of the twelve components of the 6-dissections of u and 1/u are single products of period 30 and two are sums of two products; eight are refused.', 'results/H158.json', 'exact on 1000 coefficients per component; not re-tested under a new id'),
+    "H156": ('Two of the six components of the 3-dissections of GG(q) and 1/GG(q) are single products (period 24) and a third is a sum of two products; three are refused. The analogy with u does not carry over in this form.', 'H162 (keep), results/H156.json', 'the three closed forms exact on 3000 coefficients per component, 2000 new, under a new id (round 14); the refusals not re-tested'),
+    "H157": ('For each t = 1, 2, 3, three of the six components of the 3-dissections of R_(7,t) and its reciprocal are single products of period 21; eight of the nine others are sums of two products (rebuilt exactly), one is refused.', 'H163 (keep), results/H157.json', 'the seventeen closed forms exact on 3000 coefficients per component, 2000 new, under a new id (round 14); the refusal not re-tested'),
+    "H158": ('Two of the twelve components of the 6-dissections of u and 1/u are single products of period 30 and two are sums of two products; eight are refused.', 'H164 (keep), results/H158.json', 'the four closed forms exact on 3000 coefficients per component, 2000 new, u by a second method, under a new id (round 14); the refusals not re-tested'),
     # round 11
     "H146": ('With max_period 20 and 200 computed coefficients RAMA finds the six period-20 series of page 54 and page 22 and none from the 40 coefficients of the ledger; the two of page 22 are series in q^2 of period 10, found with max_period 12 as soon as 200 coefficients are given. Decoys of class D must be rebuilt above any new period limit.', 'results/H146.json, experiments/h146_after_run.py', 'exact on 200 coefficients; not re-tested under a new id'),
     "H148": ('f(-x) times a series is ternary for the ten components of page 50 (each a sum of two theta functions over f(-x)) and also for the Rogers-Slater sums of page 54 (theta series over f(-x) as well); on the ledger the stage accepts 27 of the 224 sequences whose first non-zero coefficient is +-1.', 'results/H148.json', 'exact to x^200 and on the 40 coefficients of the ledger; not re-tested under a new id'),
@@ -284,7 +295,7 @@ def main() -> None:
     for r in reviewed:
         out.append(f"| {r['id']} | `{r['before'] or r['status']}` | `{r['status']}` | {md(r['review'])} |")
     out.append("")
-    (AR / "REGISTER.md").write_text("\n".join(out), encoding="utf-8")
+    (AR / "REGISTER.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
 
     cor: list[str] = []
     cor.append("# What replaced the refuted statements")
@@ -320,7 +331,7 @@ def main() -> None:
     cor.append("H30, H35 and H43 are plainly false and I have no better statement to offer. H21 and H54 were controls "
                "written to be false. Nothing in this table is a proof unless the last column says Lean.")
     cor.append("")
-    (AR / "CORRECTIONS.md").write_text("\n".join(cor), encoding="utf-8")
+    (AR / "CORRECTIONS.md").write_text("\n".join(cor), encoding="utf-8", newline="\n")
     print(f"REGISTER.md: {len(rows)} hypotheses, {dict(counts)}; CORRECTIONS.md: {len(CORRECTIONS)} rows, {n_new} with a new id, {n_none} without correction")
 
 

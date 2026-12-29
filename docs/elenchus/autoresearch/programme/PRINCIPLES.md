@@ -149,6 +149,34 @@ for every shell, is still not formalised.
 | exactly one real zero in (9, 12) for each of the 16 distinct Coxeter numbers h ≥ 4 | B | H81 |
 | no real zero in (0, 12) for the Leech lattice, A₁²⁴, A₂¹² (h = 0, 2, 3) | B | H78 |
 
+**Why 2730/691: the threshold is the Siegel mean (added 2026-12-29).** h* = 2730/691 = −1/B₁₂.
+Weight each Niemeier lattice by 1/|Aut N| (Conway–Sloane table, with |G₂(A₇²D₅²)| = 4 as in H74). Then three exact
+identities hold (`check_691_siegel.py`; standing L + exact computation, not in Lean):
+- Σ 1/|Aut N| is exactly the Minkowski–Siegel mass (|B₁₂|/24)·Π_{j≤11}|B₂ⱼ|/(4j);
+- the weighted mean of h is exactly 2730/691;
+- the weighted mean of the cusp coefficient 24h − 65520/691 is exactly 0.
+
+This is Siegel–Weil: the weighted mean of Θ_N is E₁₂, which has no Δ term. So "h ≥ 4", "positive Δ
+coefficient" and "a real zero in (9, 12)" all mean "more roots than the genus average 65520/691 ≈ 94.8". A₃⁸ (h = 4)
+is the lattice nearest the mean and carries 42.6 % of the mass. H74 recorded "mean of h = 2730/691" without this
+link.
+
+Consequences:
+- **What 691 forces.** Because 65520/691 is not an integer, the genus cannot have a single root count: it must
+  have lattices on both sides of the threshold (Leech, A₁²⁴, A₂¹² below; 21 above). In ranks 8 and 16 the same
+  mean is 240 and 480.
+- **Physics reading (classical).** Θ_N/Δ = J + 24(h + 1), and 24(h + 1) is the dimension of the weight-one space
+  (massless gauge bosons) of the lattice CFT. Its Siegel mean is 24 + 65520/691 = 24(1 + h*). The script checks
+  this for E₈³ (744) and Leech (24).
+
+**A "hard and soft" reading (the owner's intuition, 2026-12-29; an interpretation).** In
+Θ_N = E₁₂ + (24h − 65520/691)Δ:
+- E₁₂ is the soft genus average, the same for every lattice;
+- the Δ term is the hard deviation that comes from the roots.
+
+The Siegel identity above says that hard and soft balance exactly on average. On the triangular lattice, a hard gas
+(hard hexagons) and a soft one (the Gaussian on A₂) meet only at the critical limit (H167, `discard`).
+
 The text says "unicité d'un zéro réel sur (9, 12) pour les 21 réseaux h ≥ 4". That is H81: certified, not in Lean.
 21 lattices share 16 distinct Coxeter numbers; H77 was refuted for saying 19.
 

@@ -1,0 +1,271 @@
+\chapter[Quatrième détour : la 3-dissection de la fraction de Rogers--Ramanujan]{Quatrième détour : la 3-dissection de la fraction continue de Rogers--Ramanujan}\label{ch:dissection}
+\markboth{\thechapter.\ La 3-dissection de Rogers--Ramanujan}{}
+
+Ce détour ne doit rien aux réseaux : il vient de la page~50 du cahier perdu, où Ramanujan découpe la fraction
+continue de Rogers--Ramanujan selon les restes des exposants modulo~2 et modulo~5. Les tours~12 et~13 du registre,
+les 28 et 29 décembre 2026, ont cherché le découpage modulo~3 avec un programme de recherche exacte (RAMA), et en
+ont tiré sept formules fermées : c'est l'hypothèse H161. Le 29 décembre, une preuve sur le papier en a été
+écrite. Rien de ce chapitre n'est en Lean, et aucun humain n'a lu ni les formules ni la preuve.
+
+\section{La fraction continue et ses dissections}
+
+Posons
+\[
+  G(q)=\sum_{k\ge0}\frac{q^{k^2}}{(q;q)_k},\qquad H(q)=\sum_{k\ge0}\frac{q^{k^2+k}}{(q;q)_k},\qquad u=\frac HG,
+\]
+avec $(a;q)_k=(1-a)(1-aq)\cdots(1-aq^{k-1})$ et $(a;q)_\infty=\prod_{k\ge0}(1-aq^k)$. La fraction continue de
+Rogers--Ramanujan est
+\[
+  R(q)=\cfrac{q^{1/5}}{1+\cfrac{q}{1+\cfrac{q^2}{1+\cfrac{q^3}{1+\cdots}}}}=q^{1/5}\,u(q),
+\]
+et les identités de Rogers--Ramanujan donnent $u=(q,q^4;q^5)_\infty/(q^2,q^3;q^5)_\infty$, où
+$(a,b;q)_\infty=(a;q)_\infty(b;q)_\infty$. (Ces deux identités sont démontrées en Lean dans le dépôt, fichier
+\code{LostNotebook/RogersRamanujan.lean}, qui n'est pas reproduit ici.)
+
+Une \emph{$m$-dissection} d'une série $f(q)$ est son écriture $f(q)=\sum_{r=0}^{m-1}q^r F_r(q^m)$ : on regroupe
+les termes selon le reste de l'exposant modulo~$m$. Toute série en a une ; la question est de savoir si les
+composantes $F_r$ ont une forme fermée, par exemple un produit infini. Pour $u$ et $1/u$, les dissections
+modulo~2 et modulo~5 sont sur la page~50 du cahier perdu, démontrées par Andrews \citep{Andrews1981LN3} ; celles
+modulo~5 ont été améliorées par Hirschhorn \citep{Hirschhorn1998}, qui avait aussi conjecturé celles modulo~4,
+démontrées ensuite par Lewis et Liu \citep{LewisLiu2000} (relevé de \citet{HirschhornRoselin2010}). Un article de
+McLaughlin sur les $m$-dissections, pour $m$ premier à~6 d'après le dossier de H161, n'a pas été ouvert pour ce
+livre ; sa référence est donnée de trois façons différentes dans le dépôt.
+
+\section{Les sept formules}
+
+Posons $x=q^3$ et, pour $1\le r\le15$, $[r]=(x^r;x^{15})_\infty$. Écrivons
+\[
+  u=A_0(x)+q\,A_1(x)+q^2A_2(x),\qquad \frac1u=B_0(x)+q\,B_1(x)+q^2B_2(x),
+\]
+et posons $D_a=[1][4][5]^2[6][9][10]^2[11][14]$, $D_b=[2][3][5]^2[7][8][10]^2[12][13]$.
+
+\begin{papier}\label{pa:dissection}
+Comme séries formelles en $q$ (et donc pour $|q|<1$) :
+\begin{align*}
+  A_0&=\frac{[2][3]^2[7]^2[8]^2[12]^2[13]-x\,[2]^2[3]^2[7][8][12]^2[13]^2}{D_a},\\
+  A_1&=-\frac{[2]^2[3][7]^2[8]^2[12][13]^2}{D_a},\qquad
+  A_2=\frac{[2][3]^3[7][8][12]^3[13]}{D_a},\\
+  B_0&=\frac{[1][4][6]^3[9]^3[11][14]}{D_b},\qquad
+  B_2=x\,\frac{[1]^2[4]^2[6][9][11]^2[14]^2}{D_b},\\
+  B_1&=B_0\,\frac{[2][13]}{[3][12]}+x\,\frac{[1][6][9][14]}{[5][7][8][10]},
+\end{align*}
+et
+\[
+  A_1B_0-x\,A_2B_2=-\frac{[3][6][9][12]}{[5]^2[10]^2}=-\frac{(x^3;x^3)_\infty(x^{15};x^{15})_\infty}{(x^5;x^5)_\infty^2}.
+\]
+\end{papier}
+
+Quatre des six composantes sont des produits ; $A_0$ et $B_1$ sont des sommes de deux produits. La combinaison
+$A_1B_0-xA_2B_2$ est le déterminant du système que l'on obtient en écrivant $u\cdot(1/u)=1$ composante par
+composante (c'est par la règle de Cramer que RAMA l'a rencontrée) ; c'est un quotient de fonctions êta.
+
+\section{Comment elles ont été trouvées}
+
+Au tour~12, l'étape de dissection de RAMA, à qui l'on ne donnait que les coefficients de $u$ et de $1/u$, a
+retrouvé la page~50, mais aussi des produits de période~15 pour quatre des six composantes modulo~3. L'hypothèse
+H152 disait qu'il n'y en aurait pas : elle a été réfutée pour cette raison. Au tour~13, deux nouvelles étapes de
+RAMA ont reconnu $A_0$ et $B_1$ comme sommes de deux produits, et le quotient ci-dessus (H154, H155). L'énoncé
+H161 a alors été figé, puis testé sur des données neuves : $u$ calculé à partir des sommes $G$ et $H$ (et non des
+produits), \DissectionSerieU{} coefficients, soit \DissectionCoefficients{} coefficients par composante, dont un
+tiers n'avait servi à aucune recherche. Les sept formules tiennent ; les \DissectionTemoins{} énoncés témoins,
+modifiés exprès, sont tous faux, comme il le fallait. Le statut de H161 au registre est \DissectionStatut.
+
+Un modèle d'une autre famille (Gemini Carbon, par l'outil \code{agy}) a relu ce tour, refait les calculs avec son
+propre code et proposé une esquisse de preuve. La preuve ci-dessous la complète.
+
+\section{La preuve, sur le papier}
+
+\begin{proof}[Esquisse ; le texte complet est \code{hypothesis\_h161/PROOF.md} dans le dépôt]
+Notons $E=(x;x)_\infty$ et, pour $1\le r\le7$, $j_r=[r][15-r][15]$.
+
+\emph{1. Découper le numérateur et le dénominateur modulo~3.} Par le produit triple de Jacobi en base $q^5$,
+$N=(q,q^4,q^5;q^5)_\infty=\sum_n(-1)^nq^{(5n^2-3n)/2}$ et $T=(q^2,q^3,q^5;q^5)_\infty=\sum_n(-1)^nq^{(5n^2-n)/2}$,
+et $u=N/T$. En écrivant $n=3k+s$ et en appliquant de nouveau le produit triple, en base $x^{15}$ cette fois :
+\[
+  N=j_6-q\,M,\qquad T=K-q^2j_3,\qquad M=j_4+x\,j_1,\quad K=j_7-x\,j_2.
+\]
+$N$ n'a pas de terme en $q^2$, et $T$ pas de terme en $q$.
+
+\emph{2. Une identité pour $E^2$.} On a $E^2=j_6K-x\,j_3M$. Pour le voir, on élève au carré le théorème
+pentagonal d'Euler, ce qui donne une somme double sur $(m,n)\in\Z^2$, et l'on pose $a=2m+n$, $b=m-2n$ : c'est une
+bijection de $\Z^2$ sur les couples avec $b\equiv3a\pmod5$, qui sépare l'exposant en une partie en $a$ et une
+partie en $b$. Selon le reste de $a$ modulo~5, la somme se coupe en cinq produits de deux séries thêta ; l'un est
+nul, les quatre autres donnent $j_6j_7-x\,j_2j_6-x\,j_3j_4-x^2j_1j_3$.
+
+\emph{3. Deux normes.} Soit $\omega$ une racine cubique primitive de l'unité. Le produit des $T(\omega^kq)$,
+$k=0,1,2$, vaut $K^3-x^2j_3^3$ d'après l'étape~1 ; calculé sur la forme produit de $T$, il vaut
+$E^2P$ avec $P=j_1j_4j_5^2j_6/(j_2j_3^2j_7)$. De même, le produit des $N(\omega^kq)$ vaut $j_6^3-x\,M^3=E^2Q$ avec
+$Q=j_2j_3j_5^2j_7/(j_1j_4j_6^2)$. L'esquisse de la relecture affirmait ces deux identités ; ici, elles sont
+démontrées par ce calcul de produits.
+
+\emph{4. Les composantes.} On multiplie $N$ par $1/T=(K^2+Ky+y^2)/(K^3-y^3)$, où $y=q^2j_3$, et l'on range les
+termes selon la puissance de $q$ ; avec l'étape~2, il vient $A_0=K/P$ et $A_2=j_3/P$. Pour $1/u=T/N$, on obtient
+de même $B_0=j_6/Q$ et $B_1=M/Q$.
+
+\emph{5. Les autres formes.} La relation à trois termes de Weierstrass entre fonctions thêta, prise en six choix
+de paramètres, donne six relations entre les $j_r$. Trois identités de polynômes en $x,j_1,\dots,j_7$, dont chaque
+membre droit est une combinaison de ces six relations, donnent la forme de $A_1$, celle de $B_2$ et la forme de
+$B_1$ en deux produits ; une sixième relation donne le quotient $A_1B_0-xA_2B_2$.
+
+\emph{6. Retour aux crochets.} En remplaçant $j_r$ par $[r][15-r][15]$, les puissances de $[15]$ se simplifient et
+l'on retrouve les formules de l'énoncé.
+\end{proof}
+
+Cette preuve utilise sans les démontrer le produit triple de Jacobi, le théorème pentagonal d'Euler, les
+identités de Rogers--Ramanujan et la relation de Weierstrass. Cette dernière est citée de mémoire (Whittaker et
+Watson, \emph{A Course of Modern Analysis}, §~20.53, pour les fonctions sigma), sans que le livre ait été ouvert.
+
+\section{Ce qui a été vérifié, et ce qui ne l'a pas été}
+
+\begin{itemize}
+\item \emph{Par une machine.} Le programme \code{hypothesis\_h161/check\_proof.py} (bibliothèque standard de
+Python, entiers seulement) refait les comptes de la preuve : les exposants des étapes~1 et~2 comme polynômes, les
+exposants des crochets aux étapes~3 à~6, les six relations comme cas de la relation de Weierstrass et les trois
+identités de polynômes. Il compare aussi, à titre de contrôle seulement, chaque identité et les sept formules
+comme séries jusqu'à $x^{\DissectionTermesMoinsUn}$. La construction de ce livre le relance : \DissectionVerifs{}
+vérifications, toutes justes, dont \DissectionControlesPreuve{} énoncés modifiés exprès, tous rejetés.
+\item \emph{Par un modèle d'une autre famille.} Le 29~décembre 2026, Gemini (par \code{agy}) a lu la preuve et
+son programme sur une copie des fichiers : « accepté avec remarques », sept remarques, toutes suivies d'une
+correction. Il a refait chaque étape et recalculé les sept formules avec son propre code sur 1600~coefficients
+(dossier \code{verification/h161\_proof}). Les corrections n'ont pas été relues, ni ce chapitre.
+\item \emph{Par personne.} Aucun humain n'a lu la preuve. Rien n'est en Lean. Le 29~décembre 2026, l'auteur a décidé
+de la formule : \emph{résultat prouvé (preuve écrite), introuvable dans les sources consultées}. Le registre la
+reprend en la datant et en la lui attribuant, comme le veut sa règle : une IA ne promeut pas ses propres résultats.
+\item \emph{Dans la littérature.} Aucune 3-dissection de $R(q)$ n'a été trouvée dans les sources lues : l'OEIS
+(les six composantes), zbMATH Open, l'article de Hirschhorn et Roselin \citep{HirschhornRoselin2010}, lu en entier
+(il traite de la fraction continue \emph{cubique} de Ramanujan et ne cite, pour $R(q)$, que les dissections
+modulo~2, 4 et~5), et, d'après le relevé du tour~13, d'autres articles récents sur le même sujet. Les volumes d'Andrews et Berndt sur le cahier perdu \citep{AndrewsBerndtI},
+le livre de Hirschhorn \emph{The Power of q} (2017) et MathSciNet n'ont pas été ouverts : le résultat y est
+peut-être. « Introuvable dans les sources consultées » ne veut donc pas dire « nouveau ».
+\end{itemize}
+
+\section{À quoi ce théorème peut servir}
+
+Le dossier \code{hypothesis\_h161/IMPLICATIONS.md} du dépôt détaille ce qui suit et dit, pour chaque phrase, si
+c'est démontré, calculé, lu ou seulement espéré. Les sources de physique y sont citées de mémoire, sans avoir été
+ouvertes.
+
+\paragraph{En théorie des nombres.} Trois conséquences sortent de la preuve par un calcul et sont vérifiées
+exactement sur 400~coefficients par \code{corollaries\_check.py} :
+\[
+  A_2B_0=\Delta^2,\qquad A_1B_2=-x\,\frac{j_1j_2j_4j_7}{j_5^4},\qquad
+  \frac{A_0}{A_2}=\frac{j_7-xj_2}{j_3},\quad \frac{B_1}{B_0}=\frac{j_4+xj_1}{j_6},
+\]
+où $\Delta=A_1B_0-xA_2B_2$ est le quotient de fonctions êta de l'énoncé. Les coefficients de $u$ d'indice
+$3n+1$ et $3n+2$, et ceux de $1/u$ d'indice $3n$ et $3n+2$, sont donc des coefficients de produits infinis de
+période~15 : les outils connus pour les produits (signes, zéros, congruences) s'y appliquent. La méthode
+elle-même (scinder modulo $m$, prendre une norme sur les racines de l'unité, chercher les relations de Weierstrass
+par algèbre linéaire) n'a rien de propre au module~5 ni à $m=3$ ; l'essayer sur les fractions continues où la
+recherche a échoué (H156 à H158) est la suite naturelle. Rien de cela n'est fait.
+
+\paragraph{En physique.} Les séries $G$ et $H$ sont celles de la solution exacte du modèle des hexagones durs
+par Baxter \citep{Baxter1980,Andrews1981HardHexagon}, un gaz sur le réseau triangulaire qui s'ordonne sur l'un de
+\emph{trois} sous-réseaux, et, à des puissances de $q$ près, les deux caractères de la théorie conforme de la
+singularité de Lee et Yang \citep{Cardy1985}. La 3-dissection range les états de chaque caractère selon leur
+niveau modulo~3.
+
+Les formules de Baxter pour les densités, telles que les cite \citet{Campbell2024RRStatMech}, ont été
+recalculées. Elles donnent trois faits, vérifiés par un calcul exact sur les séries mais non relus par un humain
+(dossier \code{hypothesis\_h161/PHYSIQUE\_2026-12-29.md}).
+
+\begin{enumerate}
+\item \emph{Les densités sont des composantes de $u$.} Dans la phase ordonnée, l'activité vaut
+  $z=G^5/(xH^5)$, donc $u=H/G=(xz)^{-1/5}$, où $x$ est la variable de Baxter. On écrit
+  $u(x)=A_0(x^3)+xA_1(x^3)+x^2A_2(x^3)$. Alors la densité $\rho_1$ sur le sous-réseau occupé et la densité
+  $\rho_2=\rho_3$ sur les deux autres valent
+  \[
+    \rho_1=C\,A_0(x^3),\qquad \rho_2=\rho_3=C\,x^2A_2(x^3),\qquad
+    C=\frac{f(-x,-x^4)\,P(x^3)}{(x^3;x^3)_\infty^2},
+  \]
+  où $P$ est le facteur de norme de la preuve. Les trois classes modulo~3 de la dissection répondent aux trois
+  sous-réseaux.
+  \begin{itemize}
+  \item La seule étape~1 (le produit triple) donne déjà le rapport $\rho_1/\rho_2$.
+  \item Le théorème ajoute que le facteur commun $C$ est un produit simple.
+  \item La composante $A_1$ n'a pas été reconnue.
+  \end{itemize}
+\item \emph{$\Delta$ est le paramètre d'ordre vu par Fricke.} Le paramètre d'ordre de Baxter est
+  $\rho_1-\rho_2=\eta(\tau)\eta(5\tau)/\eta(3\tau)^2$. On a
+  \[
+    \Delta(\tau)=-\tfrac{\sqrt5}{3}\,x^{-1/3}\,\frac{\eta(\tau')\eta(5\tau')}{\eta(3\tau')^2},
+    \qquad \tau'=-\frac{1}{15\tau}.
+  \]
+  C'est un calcul d'une ligne, vérifié numériquement à $10^{-40}$ près. Qu'une telle transformation relie
+  le paramètre d'ordre au voisinage du point critique est une lecture, pas un résultat.
+\item \emph{Deux réserves.}
+  \begin{itemize}
+  \item Les formules de Baxter sont contrôlées par deux tests : $\rho_1-\rho_2$ redonne le paramètre d'ordre,
+    et la densité moyenne égale $z\,d\ln\kappa/dz$ sur 40~termes. L'article original n'a pas été ouvert.
+  \item Les développements imprimés par Campbell diffèrent des formules produit au terme en $z^{-5}$.
+  \end{itemize}
+\end{enumerate}
+
+Les composantes $B_i$ et la phase fluide n'ont pas été comparées.
+
+\paragraph{Le dur et le mou (H167, rejetée).} L'intuition du propriétaire est que « le mélange de dureté et de mou
+dans les réseaux s'équilibre ». Elle a été figée avant tout calcul, sous la forme suivante.
+\begin{itemize}
+\item On compare deux façons de remplir le réseau triangulaire. Les deux sont prises à la même variable
+  $x=e^{-2\pi s}$.
+  \begin{itemize}
+  \item \emph{Dure} : les hexagones durs, avec la fraction $r_H=\rho_1/(\rho_1+2\rho_2)=A_0/(A_0+2x^2A_2)$ de la
+    densité sur le sous-réseau occupé.
+  \item \emph{Molle} : le poids gaussien $q^{|v|^2/2}$ sur le réseau $A_2$, avec la fraction
+    $r_S=\theta_0/(\theta_0+2\theta_1)$ de la série thêta portée par la classe de l'origine.
+  \end{itemize}
+\item Les deux fractions vont de $1$ à $1/3$.
+\item Prédictions : elles se croisent une seule fois, et en un point de symétrie (point fixe de $W_{15}$, $W_3$,
+  $W_5$ ou $S$).
+\end{itemize}
+
+Le calcul réfute le croisement. Sur $s\in[0{,}02;3]$, $r_H-r_S$ reste positif, avec un maximum de $0{,}47$ en
+$s=0{,}2246$ : le gaz dur est toujours plus ordonné que le gaz mou. Les contrôles et les trois mutants se
+comportent comme prévu. Une des limites échoue de peu : $r_H(0{,}02)-1/3=1{,}0\times10^{-3}$, pour une borne
+de $10^{-3}$.
+
+Observation faite après coup, qui n'est pas un résultat : les deux fractions ne se rejoignent qu'à la limite
+$s\to0$, au point critique $z_c=\varphi^5$ des hexagones durs. Elles y tendent comme $e^{-c/s}$, avec
+$c\approx2\pi/45$ pour le dur et $c\approx2\pi/9$ pour le mou, soit un rapport voisin de~5. L'équilibre aurait
+donc lieu à la criticité, avec un rapport des vitesses égal au niveau des fonctions de Rogers--Ramanujan. Il
+faudra le figer en un nouvel énoncé avant de le tester (dossier \code{hypotheses/H167.md}).
+
+\paragraph{L'équilibre à la criticité (H168, vraie et connue).} Cette observation a été figée avant tout nouveau calcul,
+puis testée en $1/s=80,100,\dots,160$, à 120~chiffres.
+\begin{itemize}
+\item Les vitesses locales sont constantes à 11--12~chiffres et valent exactement $2\pi/45$ pour le dur et
+  $2\pi/9$ pour le mou. Leur rapport vaut $5$, et les trois mutants (rapports 3 et 9, vitesse $2\pi/15$) échouent.
+\item L'explication est modulaire ; c'est une esquisse, non relue par un humain.
+  \begin{itemize}
+  \item Pour le mou, $r_S-\frac13=\frac23\,b/a$ avec $b=\eta(\tau)^3/\eta(3\tau)$, d'exposant dominant $1/9$ à la
+    pointe~0.
+  \item Pour le dur, $r_H-\frac13$ est proportionnel au paramètre d'ordre $\eta(\tau)\eta(5\tau)/\eta(3\tau)^2$,
+    d'exposant dominant $(1+\frac15-\frac23)/24=1/45$.
+  \item Le facteur 5 vient donc de $\eta(5\tau)$, c'est-à-dire du niveau des fonctions de Rogers--Ramanujan.
+  \end{itemize}
+\item Calcul fait après coup : $z-z_c$ décroît comme $e^{-2\pi/(5s)}$. Donc
+  $r_H-\frac13\sim(z-z_c)^{1/9}$, et $1/9$ est l'exposant critique $\beta$ du paramètre d'ordre des hexagones
+  durs, cité de mémoire.
+\end{itemize}
+L'intuition « le dur et le mou s'équilibrent » trouve donc ici une forme exacte. L'équilibre a lieu au point
+critique. Le gaz dur y arrive avec l'exposant de Baxter, le gaz mou cinq fois plus vite dans la variable
+modulaire.
+
+\paragraph{Les autres dissections (round 14, retenues).} Trois énoncés voisins avaient dû être corrigés. Ils ont été
+refigés sous un nouveau numéro, puis vérifiés sur 3000~coefficients par composante, dont 2000~neufs. Les trois
+tiennent (statut \code{keep}).
+\begin{itemize}
+\item \textbf{H162.} La 3-dissection de la fraction continue de Göllnitz--Gordon et de son inverse : deux composantes
+  sont des produits simples de période~24, une troisième est une somme de deux produits. L'analogie avec $u$ ne
+  vaut donc que pour trois composantes sur six.
+\item \textbf{H163.} Les 3-dissections des quotients septiques $R_{(7,t)}$ de McLaughlin : neuf produits simples
+  de période~21 et huit sommes de deux produits.
+\item \textbf{H164.} La 6-dissection de $u$ et de $1/u$ : deux produits simples de période~30 et deux sommes de deux
+  produits.
+\end{itemize}
+Seule la 3-dissection de $u$ et de $1/u$ (H161) a une preuve pour tout $q$. Les trois autres sont des
+vérifications exactes sur un nombre fini de coefficients. La liste de toutes les hypothèses valides du registre
+est en annexe~\ref{an:hypotheses}.
+
+\paragraph{En astrophysique.} Aucune application n'a été trouvée, et aucune n'est avancée. Ces fonctions vivent en
+mécanique statistique à deux dimensions ; un chemin de là vers une observable astrophysique serait une idée
+nouvelle, pas une conséquence du théorème.

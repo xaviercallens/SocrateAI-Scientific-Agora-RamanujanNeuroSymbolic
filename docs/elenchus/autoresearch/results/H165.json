@@ -1,0 +1,92 @@
+{
+ "id": "H165",
+ "round": 14,
+ "date": "2026-12-29",
+ "status": "discard",
+ "status_note": "Holds: the class of ABABACACBCBC is the certified maximiser of D_s over the balanced words of length 12 at each of the eight points 1/10, 1/5, 1/4, 1/3, 2/3, 3/4, 4/5, 9/10. Controls 2/2 false as required. Score 4: below the cut, hence discard (true on the points tested).",
+ "score": 4,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "exact rationals with certified tails at eight new points; two controls false",
+  "N": "the Jensen argument of H132 settles the minimiser, not this maximiser among balanced words",
+  "V": "nearest theorem as for H132 (Betermin-Petrache 2017, minimisers); round-10 queries of 2026-12-27; no new search",
+  "F": "finite set of points; no general statement tested"
+ },
+ "statement": "Let W be the cyclic words of length 12 over {A, B, C} with adjacent letters different (cyclically) and each letter four times, and D_s(x) = sum_(k >= 1) (rho_k(s) - [3 | k]) x^(k^2) as in H134. At each of the eight points x = 1/10, 1/5, 1/4, 1/3, 2/3, 3/4, 4/5, 9/10, the autocorrelation class of ABABACACBCBC is the certified maximiser of D_s(x) over W (its lower bound exceeds the upper bounds of the twelve other classes; exact rationals with the tail bound of round10_lib).",
+ "frozen_statement_sha256": "fdc57b9d5c7c2482499e164cae4aa0831de8266799d13d078a96be5a9ce3310e",
+ "frozen_file_sha256": "618329e49ce5dc2af3c12fdcf9d407a968b8ba3cb61cbe4d065d4c6d468625c9",
+ "frozen_script_sha256": "2896420c1009b33ce2d2a0ecf24722a0a6fa19734af1b6ca10bb1af997b06b99",
+ "what_is_and_is_not_shown": "Shown: a universal maximiser at eleven scales in all (with H134), period 12 only. Not shown: every x; other periods.",
+ "evidence": "see run_detail",
+ "controls": "2 of 2 perturbed statements are false, as required.",
+ "counterexample": "none",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "Frozen by sha256 in round14_frozen_sha256.tsv at 2026-12-29T12:55 (local time), before any run, but not by a separate commit: the worker that ran the round was not allowed to commit; statement, script and results reach git in the same commit. First launch through Start-Process lost the exit codes; every script was run a second time to record them, outputs identical except 'seconds'.",
+ "run": {
+  "cases": 104,
+  "controls_failed": 2,
+  "controls_total": 2,
+  "id": "H165",
+  "ok": true,
+  "range": "balanced words of length 12, eight new scales",
+  "seconds": 0.2
+ },
+ "exit_code": 0,
+ "run_detail": {
+  "ABABACACBCBC maximises at all eight": true,
+  "autocorrelation classes": 13,
+  "controls (True = perturbed statement still holds)": {
+   "K1 the class of ABCABCABCABC maximises at one of the eight points": false,
+   "K2 the maximiser at 1/10 has hexagonality below 8/12": false
+  },
+  "every maximiser certified": true,
+  "per point": {
+   "1/10": {
+    "certified": true,
+    "maximiser": "ABABACACBCBC"
+   },
+   "1/3": {
+    "certified": true,
+    "maximiser": "ABABACACBCBC"
+   },
+   "1/4": {
+    "certified": true,
+    "maximiser": "ABABACACBCBC"
+   },
+   "1/5": {
+    "certified": true,
+    "maximiser": "ABABACACBCBC"
+   },
+   "2/3": {
+    "certified": true,
+    "maximiser": "ABABACACBCBC"
+   },
+   "3/4": {
+    "certified": true,
+    "maximiser": "ABABACACBCBC"
+   },
+   "4/5": {
+    "certified": true,
+    "maximiser": "ABABACACBCBC"
+   },
+   "9/10": {
+    "certified": true,
+    "maximiser": "ABABACACBCBC"
+   }
+  },
+  "words in W (first letter A)": 268
+ },
+ "statements_tried": "5 in round 14 (H162 to H166), each a re-test of a recorded correction; none changed after a run",
+ "novelty_search": "Not repeated this round. The queries of round 10 (2026-12-27; see results/H132.json: Betermin-Petrache, arXiv:1607.08716, minimality of the period-|H| stackings under a condition on the scale) are about minimisers; nothing on a maximiser among balanced words was seen. Absence of a hit is not novelty.",
+ "lean_plan": "none: exact rationals at finitely many points.",
+ "scripts": [
+  "experiments/h165.py"
+ ],
+ "source_of_the_round": "user request of 2026-12-29: correct the false hypotheses where possible; round 14 re-tests, under new ids and on new data, the corrections recorded as 'not re-tested under a new id'",
+ "replaces_the_correction_of": "H134"
+}

@@ -1,0 +1,8 @@
+{
+ "name": "oeis_r14_GG_m3_inv_r0",
+ "date": "2026-12-29",
+ "source": "OEIS",
+ "query": "1,0,-1,2,-2,0,4,-6,5,0,-9,16,-14,0,21",
+ "url": "https://oeis.org/search?fmt=json&q=1%2C0%2C-1%2C2%2C-2%2C0%2C4%2C-6%2C5%2C0%2C-9%2C16%2C-14%2C0%2C21",
+ "hits": []
+}

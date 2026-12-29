@@ -8,7 +8,11 @@ Everything under generated/ is written by this script from files of the reposito
 * the counts (modules, entries of the ledgers, exact rows, mutants) are read from the output files of the three
   evidence folders, and the tables (the first values of tau, the 23 root systems, the first coefficients of
   the three mock theta functions) from the same files;
-* the bibliography is the file given by --bib (default: dualscale/refs/bib/dualscale.bib) plus parcours.bib.
+* the bibliography is the file given by --bib (default: dualscale/refs/bib/dualscale.bib) plus parcours.bib;
+* the facts of the chapter on H161 are read from results/H161.json and from a run of
+  hypothesis_h161/check_proof.py (which must exit 0);
+* the appendix of the established hypotheses is cut out of the register (REGISTER.md): the kept ones by level
+  of evidence, the known ones; a register whose layout is not the expected one stops the build.
 
 usage:  python3 -I docs/book/parcours/build_book.py --root . [--bib FILE] [--register FILE] [--draft] [--no-pdf]
 
@@ -306,6 +310,146 @@ def listed_mutants(root: Path, folder: str) -> int | None:
     return len(re.findall(r"^    \(\s*\"", m.group(1), re.M))
 
 
+def dissection_facts(facts: Facts, root: Path) -> list[str]:
+    """Facts of chapter c09c, from results/H161.json and from a run of hypothesis_h161/check_proof.py."""
+    problems: list[str] = []
+    names = ["DissectionStatut", "DissectionSerieU", "DissectionCoefficients", "DissectionTemoins"]
+    try:
+        d = json.loads((root / EVID / "results" / "H161.json").read_text(encoding="utf-8"))
+        run = d["run"]
+        if run.get("ok") is not True or run["controls_failed"] != run["controls_total"]:
+            raise ValueError("the run is not ok or a control did not fail")
+        if not all(d["run_detail"]["equal to x^2999"].values()):
+            raise ValueError("a closed form does not hold")
+        m = re.fullmatch(r"u = H/G to q\^(\d+); components to x\^(\d+)", run["range"])
+        if not m:
+            raise ValueError(f"range not understood: {run['range']}")
+        facts.raw("DissectionStatut", "\\code{" + tex(d["status"]) + "}")
+        facts.put("DissectionSerieU", int(m.group(1)) + 1)
+        facts.put("DissectionCoefficients", int(m.group(2)) + 1)
+        facts.put("DissectionTemoins", run["controls_total"])
+    except (OSError, KeyError, ValueError, TypeError, AttributeError) as err:
+        problems.append(f"H161: results/H161.json: {err}")
+        facts.missing(names, "see above")
+    names = ["DissectionVerifs", "DissectionControlesPreuve", "DissectionTermesMoinsUn"]
+    checker = root / EVID / "hypothesis_h161" / "check_proof.py"
+    try:
+        run = subprocess.run([sys.executable, "-I", str(checker)], capture_output=True, text=True, check=False,
+                             timeout=300)
+        out = json.loads(run.stdout[run.stdout.index("{"): run.stdout.rindex("}") + 1])
+        if run.returncode != 0 or out.get("ok") is not True or out.get("failed"):
+            raise ValueError(f"exit code {run.returncode}, failed: {out.get('failed')}")
+        facts.put("DissectionVerifs", out["checks"])
+        facts.put("DissectionControlesPreuve", out["controls"])
+        facts.put("DissectionTermesMoinsUn", out["series_terms"] - 1)
+    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as err:
+        problems.append(f"H161: check_proof.py: {err}")
+        facts.missing(names, "see above")
+    return problems
+
+
+def register_tables(text: str) -> tuple[list[tuple[str, str, list[str]]], dict[str, list[str]], dict[str, int]]:
+    """The rows of REGISTER.md.
+
+    Returns the kept rows of section 1 as (level letter, level description, cells), the rows of status `known`
+    of section 2 by id, and the counts of the line ``**N hypotheses**: ...``.  Raises ValueError when the layout
+    is not the one expected (a level whose count disagrees with its rows, a row with another number of cells).
+    """
+    m = re.search(r"\*\*(\d+) hypotheses\*\*: ((?:\d+ `\w+`(?:, )?)+)", text)
+    if not m:
+        raise ValueError("no line of counts")
+    counts = {s: int(n) for n, s in re.findall(r"(\d+) `(\w+)`", m.group(2))}
+    kept: list[tuple[str, str, list[str]]] = []
+    known: dict[str, list[str]] = {}
+    section, level, declared = "", None, {}
+    for line in text.splitlines():
+        if line.startswith("## "):
+            section = line[3:].split(".")[0].strip()
+        elif line.startswith("### Level "):
+            lm = re.fullmatch(r"### Level (\w+): (.*) \((\d+)\)", line.strip())
+            if not lm:
+                raise ValueError(f"level heading not understood: {line[:60]}")
+            level = (lm.group(1), lm.group(2))
+            declared[lm.group(1)] = int(lm.group(3))
+        elif line.startswith("| H") and section in ("1", "2"):
+            cells = [c.strip() for c in line.strip()[1:-1].split("|")]
+            if len(cells) != 6:
+                raise ValueError(f"{len(cells)} cells in the row {cells[0]}")
+            if section == "1":
+                if level is None:
+                    raise ValueError(f"row {cells[0]} before any level")
+                kept.append((level[0], level[1], cells))
+            elif section == "2" and cells[1] == "`known`":
+                known[cells[0]] = cells
+    for lev, n in declared.items():
+        if sum(1 for k in kept if k[0] == lev) != n:
+            raise ValueError(f"level {lev}: {n} declared")
+    if len(kept) != counts.get("keep") or len(known) != counts.get("known"):
+        raise ValueError(f"{len(kept)} kept and {len(known)} known rows, the counts say {counts}")
+    return kept, known, counts
+
+
+def register_text(cell: str) -> str:
+    """A cell of the register, for the book: backticks removed, escaped for LaTeX."""
+    return tex(cell.replace("`", "").replace("∣", "|"))
+
+
+def register_annex(facts: Facts, root: Path, register: Path) -> list[str]:
+    """Write generated/table_registre.tex: the kept hypotheses (proved in Lean, proved on paper, computed) and
+    the known ones, as the register states them.  A kept hypothesis is "proved on paper" when its folder
+    hypothesis_hNNN/ holds a PROOF.md or when the note of the register says the argument is written."""
+    names = ["AnnexeLean", "AnnexePapier", "AnnexeCalcul", "AnnexeConnues"]
+    try:
+        kept, known, _ = register_tables(register.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as err:
+        facts.missing(names, "see above")
+        (GEN / "table_registre.tex").write_text("??\n", encoding="utf-8")
+        return [f"register: annex: {err}"]
+    key = lambda h: int(h[1:])  # noqa: E731
+    lean, paper, computed = [], [], []
+    for lev, desc, cells in kept:
+        hid, note = cells[0], cells[4]
+        has_proof = (root / EVID / f"hypothesis_{hid.lower()}" / "PROOF.md").exists()
+        if lev == "L":
+            lean.append(cells)
+        elif has_proof or re.search(r"\bwritten\b", note) or (lev not in ("C", "F") and re.search(r"written|paper", desc)):
+            paper.append(cells + [("preuve écrite (PROOF.md)" if has_proof else "argument écrit")])
+        else:
+            computed.append(cells + [{"C": "calcul certifié", "F": "vérification finie"}.get(lev, tex(desc))])
+    col = ">{\\raggedright\\arraybackslash}p"
+
+    def table(rows: list[str], spec: str, head: str) -> list[str]:
+        return (["{\\footnotesize\\setlength{\\tabcolsep}{3pt}\\begin{longtable}{@{}" + spec + "@{}}",
+                 "\\toprule " + head + " \\\\ \\midrule \\endhead", "\\bottomrule \\endfoot"]
+                + rows + ["\\end{longtable}}"])
+
+    out = ["% Written by build_book.py from the register. Do not edit."]
+    out.append("\\section{Démontrées en Lean (niveau L), non trouvées dans les sources}")
+    out += table([f"{c[0]} & {c[2]} & {register_text(c[3])} & {register_text(c[4])} & {register_text(c[5])} \\\\"
+                  for c in sorted(lean, key=lambda c: key(c[0]))],
+                 f"l r {col}{{0.27\\textwidth}} {col}{{0.38\\textwidth}} {col}{{0.18\\textwidth}}",
+                 "id & tour & énoncé en bref & ce qui est établi & fichiers Lean")
+    out.append("\\section{Démontrées sur le papier, en tout ou en partie, non trouvées dans les sources}")
+    out += table([f"{c[0]} & {c[2]} & {register_text(c[3])} & {register_text(c[4])} & {tex(c[6])} \\\\"
+                  for c in sorted(paper, key=lambda c: key(c[0]))],
+                 f"l r {col}{{0.3\\textwidth}} {col}{{0.4\\textwidth}} {col}{{0.13\\textwidth}}",
+                 "id & tour & énoncé en bref & ce qui est établi & preuve")
+    out.append("\\section{Établies par le calcul seulement, non trouvées dans les sources}")
+    out += table([f"{c[0]} & {c[2]} & {register_text(c[3])} & {register_text(c[4])} & {c[6]} \\\\"
+                  for c in sorted(computed, key=lambda c: key(c[0]))],
+                 f"l r {col}{{0.3\\textwidth}} {col}{{0.4\\textwidth}} {col}{{0.13\\textwidth}}",
+                 "id & tour & énoncé en bref & ce qui est établi & nature")
+    out.append("\\section{Connues : retrouvées dans la littérature}")
+    out += table([f"{c[0]} & {c[3]} & {register_text(c[4])} & {register_text(c[5])} \\\\"
+                  for c in sorted(known.values(), key=lambda c: key(c[0]))],
+                 f"l r {col}{{0.62\\textwidth}} {col}{{0.18\\textwidth}}",
+                 "id & tour & énoncé en bref & fichiers Lean")
+    (GEN / "table_registre.tex").write_text("\n".join(out) + "\n", encoding="utf-8")
+    for name, value in zip(names, (len(lean), len(paper), len(computed), len(known))):
+        facts.put(name, value)
+    return []
+
+
 def generate(root: Path, bib: Path, register: Path, draft: bool) -> list[str]:
     """Write generated/ and return the list of problems."""
     problems: list[str] = []
@@ -505,6 +649,12 @@ def generate(root: Path, bib: Path, register: Path, draft: bool) -> list[str]:
     except (OSError, ValueError, KeyError) as err:
         problems.append(f"round 10: {err}")
         facts.missing(ten_names, "see above")
+
+    # --- H161 (chapter c09c): the run of round 13 and the checker of the written proof -----------------------
+    problems += dissection_facts(facts, root)
+
+    # --- the register (appendix an:registre): the hypotheses that are established ------------------------
+    problems += register_annex(facts, root, register)
 
     # --- the bibliography ---------------------------------------------------------------------------------
     shutil.copyfile(bib, GEN / "depot.bib")

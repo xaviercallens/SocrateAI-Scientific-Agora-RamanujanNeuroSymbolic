@@ -1,0 +1,8 @@
+{
+ "name": "oeis_r14_R71_m3_s_r2",
+ "date": "2026-12-29",
+ "source": "OEIS",
+ "query": "-1,1,-1,2,-1,0,0,-3,5,-5,7,-5,1,2,-11",
+ "url": "https://oeis.org/search?fmt=json&q=-1%2C1%2C-1%2C2%2C-1%2C0%2C0%2C-3%2C5%2C-5%2C7%2C-5%2C1%2C2%2C-11",
+ "hits": []
+}

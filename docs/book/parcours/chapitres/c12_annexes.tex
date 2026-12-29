@@ -6,6 +6,23 @@ construction à partir des lignes du calcul exact.
 
 \begin{center}\small\TableNiemeier\end{center}
 
+\chapter{Les hypothèses établies du registre}\label{an:registre}
+
+Le registre du dépôt compte \RegistreTotal{} hypothèses. Ce livre n'en suit que quelques-unes ; voici toutes celles
+qui sont établies, sous une forme ou une autre : les \RegistreGardees{} hypothèses gardées, qui n'ont pas été
+trouvées dans les sources consultées, et les \RegistreConnues{} hypothèses connues, retrouvées dans la littérature.
+« Non trouvée dans les sources » n'est pas une revendication de nouveauté : la recherche a ses limites, que
+chaque fichier de résultat décrit.
+
+Parmi les gardées, \AnnexeLean{} ont un énoncé général démontré en Lean (niveau L du registre), \AnnexePapier{} une
+preuve ou un argument écrit sur le papier, pour tout l'énoncé ou pour une partie (ni en Lean, ni relu par un
+humain), et \AnnexeCalcul{} ne reposent que sur un calcul : certifié (arithmétique exacte ou par intervalles), ou
+fini. Pour les connues, la source est dans leur fichier de résultat. Les énoncés et les notes sont copiés du
+registre tels quels, en anglais : les traduire aurait risqué d'en changer le sens.
+Ces tables sont découpées dans le registre par le programme de construction ; rien n'y est tapé à la main.
+
+\input{generated/table_registre.tex}
+
 \chapter{Les fichiers Lean cités}\label{an:sources}
 
 Les énoncés reproduits dans ce livre sont découpés dans les fichiers suivants. La dernière colonne est le début de

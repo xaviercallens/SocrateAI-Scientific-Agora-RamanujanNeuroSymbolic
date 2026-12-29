@@ -96,5 +96,6 @@
   "experiments/h155.py",
   "experiments/r13_common.py"
  ],
- "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases"
+ "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases",
+ "after_the_written_proof_of_H161": "Its statement D = A1 B0 - x A2 B2 = -(x^3;x^3)(x^15;x^15)/(x^5;x^5)^2 is a consequence of the proved H161 (written proof for all q, hypothesis_h161/PROOF.md, section 5, instance R6 of Weierstrass's three-term relation; not in Lean, not read by a human). Status unchanged (inconclusive): the run of this id is what it was."
 }

@@ -1,0 +1,27 @@
+{
+ "name": "zb_r14_gollnitz_gordon_dissection",
+ "date": "2026-12-29",
+ "source": "zbMATH Open",
+ "query": "dissection Gollnitz-Gordon continued fraction",
+ "url": "https://api.zbmath.org/v1/document/_search?search_string=dissection+Gollnitz-Gordon+continued+fraction&results_per_page=50",
+ "total": 2,
+ "hits": [
+  {
+   "id": "1254.11008",
+   "year": "2012",
+   "authors": [
+    "Yuttanan, Boonrod"
+   ],
+   "title": "New properties for the Ramanujan-Göllnitz-Gordon continued fraction"
+  },
+  {
+   "id": "1231.11011",
+   "year": "2011",
+   "authors": [
+    "Xia, Ernest X. W.",
+    "Yao, X. M."
+   ],
+   "title": "The 8-dissection of the Ramanujan-Göllnitz-Gordon continued fraction by an iterative method"
+  }
+ ]
+}

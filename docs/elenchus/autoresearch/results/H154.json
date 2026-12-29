@@ -190,5 +190,6 @@
   "experiments/h154.py",
   "experiments/r13_common.py"
  ],
- "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases"
+ "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases",
+ "after_the_written_proof_of_H161": "Its missing statement (A0 as a sum of two products; B1 as B0 [2][13]/([3][12]) + x [1][6][9][14]/([5][7][8][10])) is a consequence of the proved H161 (written proof for all q, hypothesis_h161/PROOF.md; not in Lean, not read by a human). Status unchanged (inconclusive): the run of this id is what it was."
 }

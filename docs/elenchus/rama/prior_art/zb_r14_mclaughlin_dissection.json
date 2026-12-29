@@ -1,0 +1,59 @@
+{
+ "name": "zb_r14_mclaughlin_dissection",
+ "date": "2026-12-29",
+ "source": "zbMATH Open",
+ "query": "m-dissections infinite products",
+ "url": "https://api.zbmath.org/v1/document/_search?search_string=m-dissections+infinite+products&results_per_page=50",
+ "total": 5,
+ "hits": [
+  {
+   "id": "1506.05030",
+   "year": "2022",
+   "authors": [
+    "Mc Laughlin, James"
+   ],
+   "title": "\\(m\\)-dissections of some infinite products and related identities"
+  },
+  {
+   "id": null,
+   "year": "2026",
+   "authors": [
+    "Huber, Tim",
+    "Mc Laughlin, James",
+    "Ye, Dongxi"
+   ],
+   "title": "Dissection of the quintuple product, with applications"
+  },
+  {
+   "id": "1499.11310",
+   "year": "2019",
+   "authors": [
+    "Shrivastav, Akash Kumar",
+    "Herbert, Neera A.",
+    "Kaur, Harwinder"
+   ],
+   "title": "Certain Rogers-Ramanujan type multi sum identities and ratio of infinite products"
+  },
+  {
+   "id": null,
+   "year": "2026",
+   "authors": [
+    "Huang, Zeyu",
+    "Huber, Timothy",
+    "McLaughlin, James",
+    "Wang, Pengjun",
+    "Xu, Yan",
+    "Ye, Dongxi"
+   ],
+   "title": "Sign patterns of certain infinite products"
+  },
+  {
+   "id": "1573.11049",
+   "year": "2024",
+   "authors": [
+    "Mc Laughlin, James"
+   ],
+   "title": "Some observations on Lambert series, vanishing coefficients and dissections of infinite products and series"
+  }
+ ]
+}

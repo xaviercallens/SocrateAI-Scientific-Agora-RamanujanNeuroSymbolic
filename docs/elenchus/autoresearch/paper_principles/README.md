@@ -20,8 +20,17 @@ look at the corrections (79f2595, PASS WITH NOTES) and a final look at the next 
 (7364a88, FAIL for two metadata errors) followed; the corrections made after the final look have not been read
 again.
 
+**Version 1.4** (29 December 2026, no DOI reserved yet; the first page prints the DOI of version 1.3 and says so)
+adds the section on rounds 11 to 13 (`round13.tex`, H144 to H161) and Theorem `thm:h161`, the closed forms of the
+3-dissections of the Rogers-Ramanujan continued fraction and its reciprocal, with a written proof
+(`../hypothesis_h161/PROOF.md`; its checker `check_proof.py` runs in every build). The proof is not in Lean and no
+human and no second model family has read it or this section. Building the section found that the runs of H154
+(346.6 s) and H160 (438.8 s) went over the budget of 300 s without a recorded deviation; the section says so.
+
 | file | content |
 |---|---|
+| `round13.tex` | the section on rounds 11 to 13 (H144 to H161) and the written proof of H161. Version 1.4. |
+| `round13_facts.py` | the numbers and the table of that section, read from `../results/H144.json` to `H161.json`, and the run of `../hypothesis_h161/check_proof.py`; stops the build when a result file no longer says what the section says in words (status, round, controls, the two runs over budget) or when the checker fails |
 | `main.tex` | the text (XeLaTeX). Every theorem, proposition, lemma and corollary has a proof environment. |
 | `round9.tex` | the section on round 9 (H89 to H109): calibrations, computed statements, two propositions with written proofs (stackings of triangular layers; the supremum of the real parts of the zeros of the alternating lattice sum of Z^6). Read by `main.tex` through a copy in `generated/`. Read by a second model family with version 1.2. |
 | `round9_facts.py` | the numbers and the table of that section, read from `../results/H89.json` to `H109.json`; stops the build when a result file no longer says what the section says in words |

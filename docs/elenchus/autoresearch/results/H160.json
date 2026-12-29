@@ -1,0 +1,64 @@
+{
+ "id": "H160",
+ "round": 13,
+ "date": "2026-12-29",
+ "status": "known",
+ "status_note": "Holds: p031-06 = f(x^3,x^5)/f(-x) and p031-07 = f(x,x^7)/f(-x) over 1200 coefficients, and both specs agree with the 40 coefficients of the ledger. The reader's references (Slater 1952, (38) and (39)) were not opened by us: the attribution is the reader's.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact; three controls false",
+  "N": "a correction",
+  "V": "Slater 1952 per the reader of round 12 (not opened)",
+  "F": "modular functions of level 15 or 21 or 24: machinery absent from Mathlib"
+ },
+ "statement": "The specs p031-06 and p031-07 of compiled_specs.json, compiled to x^1199, are equal, one each, to f(x^3,x^5)/f(-x) and f(x,x^7)/f(-x) (f Ramanujan's theta function, f(-x) = (x;x)_inf, built by rama_v2.theta); and both specs equal the 40 coefficients of the ledger.",
+ "frozen_statement_sha256": "669ddabdbd8d7262a17fc8cadbc7fd33955a82e1c8c374ba0f3a5490dd90b144",
+ "frozen_file_sha256": "8989183712f1e7a654d970651dde0f14a0c83008e5a8a1ab8c9c49d913ad8b5e",
+ "frozen_script_sha256": "7e5c9c8b272d88651daa31cb684e38aa463b0ddf93e3ec67f1987ca47ab1e4d7",
+ "what_is_and_is_not_shown": "Shown: the two entries are these theta quotients, on 1200 coefficients. Not shown: the Slater numbering (not opened).",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": "none",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "None: statement and script committed together before the run (0e2f2b2).",
+ "run": {
+  "cases": 2,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H160",
+  "ok": true,
+  "range": "p031-06, p031-07 to x^1199",
+  "seconds": 438.8
+ },
+ "exit_code": 0,
+ "run_detail": {
+  "controls": {
+   "K1 a sign changed (f(-x^a, x^b)) matches an entry": false,
+   "K2 denominator f(-x^2) matches an entry": false,
+   "K3 the two quotients with the coefficient of x^1199 changed match an entry": false
+  },
+  "matches": {
+   "p031-06": [
+    "f(x^3,x^5)/f(-x)"
+   ],
+   "p031-07": [
+    "f(x,x^7)/f(-x)"
+   ]
+  },
+  "specs equal to the ledger on 40 coefficients": true
+ },
+ "statements_tried": "9 in round 13 (H153 to H161); H161 written after seeing H154 and H155",
+ "novelty_search": "Searched 2026-12-29 before the statements were fixed (docs/elenchus/rama/prior_art/README.md): OEIS (six components of the 3-dissections of u and 1/u: no hit), zbMATH Open (four queries), alphaXiv and web searches; read: Berndt-Rebak survey (arXiv:2512.19952), Chern-Tang (Bull. Aust. Math. Soc. 2021), McLaughlin (Ramanujan J. 2021, m prime to 6 only), Hirschhorn-Roselin (2010), Somos's multisection essay. No 3-dissection of R(q) located. MathSciNet, Andrews-Berndt Lost Notebook I and Hirschhorn's The Power of q not opened. Not a claim of novelty.",
+ "lean_plan": "none this round: the identities are between modular functions of level 15; a Lean proof needs theta-function machinery absent from Mathlib.",
+ "scripts": [
+  "experiments/h160.py",
+  "experiments/r13_common.py"
+ ],
+ "source_of_the_round": "user request of 2026-12-29: continue the lead of round 12 (period-15 products), RAMA v3, more hypotheses to find and to correct, reading by Gemini, search in math databases"
+}

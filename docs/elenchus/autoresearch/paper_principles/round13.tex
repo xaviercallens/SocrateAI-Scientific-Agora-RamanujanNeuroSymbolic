@@ -142,7 +142,7 @@ formulas as quoted in \cite{Campbell2024RRStatMech}, not the original paper.
   $s\to0$, which for the hard hexagons is the critical point $z_c = \phi^5$. They approach it like $e^{-c/s}$ with
   $c\approx 2\pi/45$ (hard) and $c\approx 2\pi/9$ (soft), a ratio near~5. This is to be fixed as a new statement
   before it is tested.
-\item \emph{Balance at criticality (H168, \texttt{keep}).} The observation above was fixed before any further
+\item \emph{Balance at criticality (H168, \texttt{known}).} The observation above was fixed before any further
   computation, then tested at $1/s = 80, 100, \dots, 160$ with 120 digits.
   \begin{itemize}
   \item The local rates are constant to 11--12 digits: exactly $2\pi/45$ (hard) and $2\pi/9$ (soft), so the ratio
@@ -159,6 +159,27 @@ formulas as quoted in \cite{Campbell2024RRStatMech}, not the original paper.
 Beyond this identification, nothing about physics in these files is a result. What it changes in the register: the corrected statement of H152 (four of the
 six components are single products of period~15) and the statements of H154 and H155 are consequences of
 Theorem~\ref{thm:h161}.
+
+\subsection{Round 14: the corrections retested (H162 to H166)}
+
+Round 14 retested, each under a new id and on new data, four statements that rounds 13 and earlier had to
+correct. All four hold (\texttt{keep}, score 5 or 6; full records in \nolinkurl{results/}).
+\begin{itemize}
+\item \textbf{H162} (corrects H156). The three closed forms found for the 3-dissections of the
+  G\"ollnitz--Gordon continued fraction and its reciprocal: two single products of period 24, and one sum of two
+  products. They hold on 3000 coefficients per component, 2000 of them new. The analogy with $u$ holds for three of
+  the six components only.
+\item \textbf{H163} (corrects H157). The seventeen closed forms for the 3-dissections of McLaughlin's quotients
+  $R_{(7,t)}$ and their reciprocals: nine single products of period 21, and eight sums of two products. Same data.
+\item \textbf{H164} (corrects H158). The four closed forms for the 6-dissections of $u$ and $1/u$: two single
+  products of period 30, and two sums of two products. Same data.
+\item \textbf{H166} (corrects H108). For $n \le 4\cdot10^7$, five squares of norms of $\mathbb{Z}[\sqrt{-2}]$
+  suffice. Exactly 52 numbers need five: 27 numbers up to 1559, and $4^a m$ ($a\ge1$, $m\in\{59,286,466\}$). The three
+  of them above $10^7$ were predicted by value. This is an exact finite check.
+\end{itemize}
+H165 (a stacking word maximising an energy at eight further scales) holds but scores 4, below the cut, and is
+\texttt{discard}. H167 is \texttt{discard} and H168 \texttt{known} (above). Appendix~\ref{app:valid} lists every
+hypothesis of the register whose status is \texttt{keep} or \texttt{known}.
 
 \subsection{What rounds 11 to 13 leave open, and who checked them}
 

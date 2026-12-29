@@ -1,55 +1,80 @@
 {
- "statement": "H168",
- "inv_s": [
-  80,
-  100,
-  120,
-  140,
-  160
- ],
- "values_rH_minus_third": [
-  "1.51977906019e-5",
-  "9.31111038301e-7",
-  "5.70456448805e-8",
-  "3.49497048791e-9",
-  "2.14123597638e-10"
- ],
- "values_rS_minus_third": [
-  "1.11032564769e-24",
-  "9.58419112823e-31",
-  "8.2729530542e-37",
-  "7.14110886576e-43",
-  "6.16411521963e-49"
- ],
- "local_rates_hard": [
-  "0.13962634016",
-  "0.13962634016",
-  "0.13962634016",
-  "0.13962634016"
- ],
- "local_rates_soft": [
-  "0.698131700798",
-  "0.698131700798",
-  "0.698131700798",
-  "0.698131700798"
- ],
- "Q0": true,
- "Q0_parts": {
-  "precision": true,
-  "positive": true,
-  "monotone_hard": true,
-  "monotone_soft": true
+ "id": "H168",
+ "round": "15",
+ "date": "2026-12-29",
+ "status": "known",
+ "status_note": "Holds: c_H = 2pi/45 and c_S = 2pi/9 to 11-12 digits, ratio 5; mutants (ratio 3, ratio 9, rate 2pi/15) false. Status known, not keep: the rates are consequences of the eta exponents at the cusp 0 (classical), and after the run z - z_c ~ exp(-2pi/(5s)) gives r_H - 1/3 ~ (z - z_c)^(1/9), Baxter's beta.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 0
  },
- "c_H": "0.13962634016",
- "c_S": "0.698131700798",
- "ratio": "5.0",
- "2pi/45": "0.13962634016",
- "2pi/9": "0.698131700798",
- "Q1": true,
- "Q2": true,
- "Q3": true,
- "N1_ratio3_holds": false,
- "N2_ratio9_holds": false,
- "N3_rate_2pi15_holds": false,
- "seconds": 3.1
+ "score_reasons": {
+  "E": "local rates constant to 11-12 digits on four pairs, 120 digits, precision control at 90, three mutants false",
+  "N": "follows from classical facts: eta exponents at the cusp 0 (1/45 for eta(t)eta(5t)/eta(3t)^2, 1/9 for eta(t)^3/eta(3t)) and Baxter's beta = 1/9",
+  "V": "no literature search for this exact statement",
+  "F": "numerical rates, not a proof"
+ },
+ "statement": "H168: the hard and the soft fractions reach the balance 1/3 at rates 2 pi/45 and 2 pi/9 (ratio 5)",
+ "frozen_commit": "28a6e09",
+ "scripts": [
+  "experiments/h168_rates.py"
+ ],
+ "run": {
+  "statement": "H168",
+  "inv_s": [
+   80,
+   100,
+   120,
+   140,
+   160
+  ],
+  "values_rH_minus_third": [
+   "1.51977906019e-5",
+   "9.31111038301e-7",
+   "5.70456448805e-8",
+   "3.49497048791e-9",
+   "2.14123597638e-10"
+  ],
+  "values_rS_minus_third": [
+   "1.11032564769e-24",
+   "9.58419112823e-31",
+   "8.2729530542e-37",
+   "7.14110886576e-43",
+   "6.16411521963e-49"
+  ],
+  "local_rates_hard": [
+   "0.13962634016",
+   "0.13962634016",
+   "0.13962634016",
+   "0.13962634016"
+  ],
+  "local_rates_soft": [
+   "0.698131700798",
+   "0.698131700798",
+   "0.698131700798",
+   "0.698131700798"
+  ],
+  "Q0": true,
+  "Q0_parts": {
+   "precision": true,
+   "positive": true,
+   "monotone_hard": true,
+   "monotone_soft": true
+  },
+  "c_H": "0.13962634016",
+  "c_S": "0.698131700798",
+  "ratio": "5.0",
+  "2pi/45": "0.13962634016",
+  "2pi/9": "0.698131700798",
+  "Q1": true,
+  "Q2": true,
+  "Q3": true,
+  "N1_ratio3_holds": false,
+  "N2_ratio9_holds": false,
+  "N3_rate_2pi15_holds": false,
+  "seconds": 3.1
+ }
 }

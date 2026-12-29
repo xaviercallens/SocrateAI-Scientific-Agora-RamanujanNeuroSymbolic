@@ -1,0 +1,19 @@
+{
+ "name": "zb_r14_6dissection_rr",
+ "date": "2026-12-29",
+ "source": "zbMATH Open",
+ "query": "6-dissection Rogers-Ramanujan continued fraction",
+ "url": "https://api.zbmath.org/v1/document/_search?search_string=6-dissection+Rogers-Ramanujan+continued+fraction&results_per_page=50",
+ "total": 1,
+ "hits": [
+  {
+   "id": "1543.11006",
+   "year": "2023",
+   "authors": [
+    "Rajkhowa, Shraddha",
+    "Saikia, Nipen"
+   ],
+   "title": "On Ramanujan's continued fractions of order twenty-four"
+  }
+ ]
+}

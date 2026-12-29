@@ -1,0 +1,71 @@
+{
+ "id": "H166",
+ "round": 14,
+ "date": "2026-12-29",
+ "status": "keep",
+ "status_note": "Holds: g(n) <= 5 for 1 <= n <= 4*10^7, and exactly 52 numbers need five: the 27 not divisible by 4 and the 4^a m (a >= 1, m in 59, 286, 466); above 10^7 exactly the three predicted (15466496, 18743296, 30539776). Controls 2/2 false as required.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "4*10^7 exact cases, three of them new exceptions predicted by value, two controls false, second method for n <= 20000",
+  "N": "not a corollary of a known result that I can name",
+  "V": "not found in the searched sources (round-9 queries for this family)",
+  "F": "finite check"
+ },
+ "statement": "For every 1 <= n <= 4 * 10^7, n is a sum of at most five elements of T_2, and the n <= 4 * 10^7 that need exactly five are the 27 numbers 51, 59, 71, 79, 111, 151, 183, 191, 223, 231, 263, 271, 286, 331, 391, 403, 431, 439, 466, 471, 543, 551, 571, 611, 683, 799, 1559 and the numbers 4^a m with a >= 1 and m in {59, 286, 466}; above 10^7 these are 59 * 4^9, 286 * 4^8 and 466 * 4^8.",
+ "frozen_statement_sha256": "e1090e4f95d663686580376d975c5e7ad301019d8221664f3cc17f81f7c2d67f",
+ "frozen_file_sha256": "cd05c07d73ac7beba9a510c8bc044441da9059f62dcc4a6e0bc8ef7a72e17780",
+ "frozen_script_sha256": "0907f8f898cc068a57a9037f9eaa87ae6b68d641b8b6f9e24c330964fbacc5fe",
+ "what_is_and_is_not_shown": "Shown: the corrected statement of H108 on three times the range, with the three new exceptions predicted by value. Not shown: why the three families persist; anything above 4*10^7.",
+ "evidence": "see run_detail",
+ "controls": "2 of 2 perturbed statements are false, as required.",
+ "counterexample": "none",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "Frozen by sha256 in round14_frozen_sha256.tsv at 2026-12-29T12:55 (local time), before any run, but not by a separate commit: the worker that ran the round was not allowed to commit; statement, script and results reach git in the same commit. First launch through Start-Process lost the exit codes; every script was run a second time to record them, outputs identical except 'seconds'.",
+ "run": {
+  "cases": 40000000,
+  "controls_failed": 2,
+  "controls_total": 2,
+  "id": "H166",
+  "ok": true,
+  "range": "1 <= n <= 4*10^7 (new: 10^7 < n)",
+  "seconds": 50.5
+ },
+ "exit_code": 0,
+ "run_detail": {
+  "controls (True = perturbed statement still holds)": {
+   "K1 four always suffice (n <= 4 * 10^7)": false,
+   "K2 71 * 4^a needs five for every a >= 1 (n <= 4 * 10^7)": false
+  },
+  "elements of the set": 2053,
+  "how many need five": 52,
+  "maximum of g": 5,
+  "missing from the prediction": [],
+  "needing five above 10^7": [
+   15466496,
+   18743296,
+   30539776
+  ],
+  "predicted above 10^7": [
+   15466496,
+   18743296,
+   30539776
+  ],
+  "predicted but not needing five": [],
+  "predicted list equal": true,
+  "second method equal for n <= 20000": true
+ },
+ "statements_tried": "5 in round 14 (H162 to H166), each a re-test of a recorded correction; none changed after a run",
+ "novelty_search": "The queries of round 9 for this family (2026-12-27, results/H107.json and H109.json: OEIS has the sets, not the least number of terms; nothing on the norms of Z[sqrt(-2)]). Not repeated this round. Absence of a hit is not novelty.",
+ "lean_plan": "None planned; a descent for the three families would be the Lean target.",
+ "scripts": [
+  "experiments/h166.py"
+ ],
+ "source_of_the_round": "user request of 2026-12-29: correct the false hypotheses where possible; round 14 re-tests, under new ids and on new data, the corrections recorded as 'not re-tested under a new id'",
+ "replaces_the_correction_of": "H108"
+}

@@ -1,0 +1,45 @@
+{
+ "name": "zb_r14_gordon_cf_dissection",
+ "date": "2026-12-29",
+ "source": "zbMATH Open",
+ "query": "dissection Gordon continued fraction",
+ "url": "https://api.zbmath.org/v1/document/_search?search_string=dissection+Gordon+continued+fraction&results_per_page=50",
+ "total": 4,
+ "hits": [
+  {
+   "id": "0921.05007",
+   "year": "1998",
+   "authors": [
+    "Schilling, Anne",
+    "Warnaar, S. Ole"
+   ],
+   "title": "Supernomial coefficients, polynomial identities and \\(q\\)-series"
+  },
+  {
+   "id": "1254.11008",
+   "year": "2012",
+   "authors": [
+    "Yuttanan, Boonrod"
+   ],
+   "title": "New properties for the Ramanujan-Göllnitz-Gordon continued fraction"
+  },
+  {
+   "id": "1231.11011",
+   "year": "2011",
+   "authors": [
+    "Xia, Ernest X. W.",
+    "Yao, X. M."
+   ],
+   "title": "The 8-dissection of the Ramanujan-Göllnitz-Gordon continued fraction by an iterative method"
+  },
+  {
+   "id": "1318.11006",
+   "year": "2014",
+   "authors": [
+    "Xia, Ernest X. W.",
+    "Yao, X. M."
+   ],
+   "title": "4-dissections and 8-dissections for some infinite products"
+  }
+ ]
+}

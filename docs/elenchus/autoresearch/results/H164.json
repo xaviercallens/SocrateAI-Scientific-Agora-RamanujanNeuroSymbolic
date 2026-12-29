@@ -1,0 +1,77 @@
+{
+ "id": "H164",
+ "round": 14,
+ "date": "2026-12-29",
+ "status": "keep",
+ "status_note": "Holds: the four closed forms of round 13 for the 6-dissections of u and 1/u (s r=3 and 1/s r=1 single products of period 30, s r=5 and 1/s r=3 sums of two products) agree over 3000 coefficients per component, 2000 of them new, with u = H/G from the Rogers-Ramanujan sums. Controls 3/3 false as required.",
+ "score": 6,
+ "score_breakdown": {
+  "E": 3,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact; three controls false; 2000 new coefficients per component; u by a second method (H/G instead of the product)",
+  "N": "no derivation found; the 6-dissection components are the 2-dissections of the 3-dissection components of H161, so a proof may follow from H161 and 2-dissections of theta quotients",
+  "V": "not found in the searched sources (one hit, not opened)",
+  "F": "theta quotients of level 30: machinery absent from Mathlib"
+ },
+ "statement": "Let u = H(q)/G(q) to q^17999, with G = sum q^(k^2)/(q;q)_k and H = sum q^(k^2+k)/(q;q)_k summed term by term, and 1/u = G/H. Each of the four components named under the key `u` of `experiments/r14_forms.py` (s r=3 and 1/s r=1, single products of period 30 in x = q^6; s r=5 and 1/s r=3, sums of two products) equals its closed form, built factor by factor, over all 3000 coefficients x^0 to x^2999.",
+ "frozen_statement_sha256": "37d311a15c60db679730ac072f5dfa853662be9072ab7752c803cac8661d1d97",
+ "frozen_file_sha256": "824bcf90c694dceb594e38c53fde460b622ffe9f0c902bf2877c8890a12a8149",
+ "frozen_script_sha256": "cead3f40cb04afe1ad734d06695c75f21ec1ce5d837b9d97d9c4b9d355e238e7",
+ "what_is_and_is_not_shown": "Shown: the part of the 6-dissection of u found in round 13 holds on new data, by a second method for u. Not shown: a proof; the eight refused components.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": "none",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "Frozen by sha256 in round14_frozen_sha256.tsv at 2026-12-29T12:55 (local time), before any run, but not by a separate commit: the worker that ran the round was not allowed to commit; statement, script and results reach git in the same commit. First launch through Start-Process lost the exit codes; every script was run a second time to record them, outputs identical except 'seconds'.",
+ "run": {
+  "cases": 4,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H164",
+  "ok": true,
+  "range": "u = H/G to q^17999; components to x^2999 (new: x^1000 to x^2999)",
+  "seconds": 55.9
+ },
+ "exit_code": 0,
+ "run_detail": {
+  "controls": {
+   "K1 s r=3 with one more factor (x^1;x^30) agrees": false,
+   "K2 s r=5 with its first coefficient negated agrees": false,
+   "K3 s r=5 with its second product one power of x later agrees": false
+  },
+  "equal": {
+   "1/s r=1 (single product)": {
+    "all": true,
+    "new": true
+   },
+   "1/s r=3 (sum of two products)": {
+    "all": true,
+    "new": true
+   },
+   "s r=3 (single product)": {
+    "all": true,
+    "new": true
+   },
+   "s r=5 (sum of two products)": {
+    "all": true,
+    "new": true
+   }
+  },
+  "u times 1/u is 1 to q^49": true
+ },
+ "statements_tried": "5 in round 14 (H162 to H166), each a re-test of a recorded correction; none changed after a run",
+ "novelty_search": "Searched 2026-12-29 before the statement was fixed (docs/elenchus/rama/prior_art/, files *_r14_*): OEIS, first 15 terms of each single-product component of the round (13 queries): no hit; zbMATH Open, five queries: 'dissection Gollnitz-Gordon continued fraction' (2 hits: the 8-dissection, 2011; 'New properties for the Ramanujan-Gollnitz-Gordon continued fraction', 2012), 'dissection Gordon continued fraction' (4), 'm-dissections infinite products' (5, among them McLaughlin 2022 and 'Dissection of the quintuple product, with applications', 2026), '6-dissection Rogers-Ramanujan continued fraction' (1: continued fractions of order twenty-four, 2023), '3-dissection continued fraction' (1: Somos' dissection identities, 2010). The hits were not opened. Round 13's search (prior_art/README.md) applies to u. Not a claim of novelty.",
+ "lean_plan": "none: identities between theta quotients; theta-function machinery absent from Mathlib (see H161 for the route of a written proof).",
+ "scripts": [
+  "experiments/h164.py",
+  "experiments/r14_common.py",
+  "experiments/r14_forms.py",
+  "experiments/r13_common.py"
+ ],
+ "source_of_the_round": "user request of 2026-12-29: correct the false hypotheses where possible; round 14 re-tests, under new ids and on new data, the corrections recorded as 'not re-tested under a new id'",
+ "replaces_the_correction_of": "H158"
+}

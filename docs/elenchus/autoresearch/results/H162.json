@@ -1,0 +1,73 @@
+{
+ "id": "H162",
+ "round": 14,
+ "date": "2026-12-29",
+ "status": "keep",
+ "status_note": "Holds: the three closed forms of round 13 for the 3-dissections of GG and 1/GG (s r=2 and 1/s r=0 single products of period 24, 1/s r=1 a sum of two products) agree over 3000 coefficients per component, 2000 of them new. Controls 3/3 false as required.",
+ "score": 5,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 1,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "exact; three controls false; 2000 new coefficients per component",
+  "N": "no derivation found; the method of the written proof of H161 may extend",
+  "V": "not found in the searched sources (hits not opened)",
+  "F": "theta quotients of level 24: machinery absent from Mathlib"
+ },
+ "statement": "With GG(q) = (q,q^7;q^8)_inf/(q^3,q^5;q^8)_inf to q^8999 and 1/GG, each of the three components named under the key `GG` of `experiments/r14_forms.py` (s r=2 and 1/s r=0, single products of period 24 in x = q^3; 1/s r=1, a sum of two products: 1/s r=0 times t7[24]/t9[24] plus a product of period 24 times x^2) equals its closed form, built factor by factor, over all 3000 coefficients x^0 to x^2999.",
+ "frozen_statement_sha256": "a6a9b70e2e7e17686787980f0c67d93ed889313c90137ebe12c37667f2dff7d2",
+ "frozen_file_sha256": "3d303288cb0f8beee21b7c6c848fb82b89d7b5103593eb2996e09a2aa0109167",
+ "frozen_script_sha256": "2f605552f73c66578bd2ca2a717836f2fc8ee88cc311ba6c53c423efb088a741",
+ "what_is_and_is_not_shown": "Shown: the part of the 3-dissection of GG found in round 13 holds on new data. Not shown: a proof; anything about the three refused components.",
+ "evidence": "see run_detail",
+ "controls": "3 of 3 perturbed statements are false, as required.",
+ "counterexample": "none",
+ "bug_fixes_after_first_run": "None.",
+ "protocol_deviations": "Frozen by sha256 in round14_frozen_sha256.tsv at 2026-12-29T12:55 (local time), before any run, but not by a separate commit: the worker that ran the round was not allowed to commit; statement, script and results reach git in the same commit. First launch through Start-Process lost the exit codes; every script was run a second time to record them, outputs identical except 'seconds'.",
+ "run": {
+  "cases": 3,
+  "controls_failed": 3,
+  "controls_total": 3,
+  "id": "H162",
+  "ok": true,
+  "range": "GG to q^8999; components to x^2999 (new: x^1000 to x^2999)",
+  "seconds": 13.9
+ },
+ "exit_code": 0,
+ "run_detail": {
+  "1/GG times GG is 1": true,
+  "controls": {
+   "K1 s r=2 with one more factor (x^1;x^24) agrees": false,
+   "K2 1/s r=1 with its first coefficient negated agrees": false,
+   "K3 1/s r=1 with its second product one power of x later agrees": false
+  },
+  "equal": {
+   "1/s r=0 (single product)": {
+    "all": true,
+    "new": true
+   },
+   "1/s r=1 (sum of two products)": {
+    "all": true,
+    "new": true
+   },
+   "s r=2 (single product)": {
+    "all": true,
+    "new": true
+   }
+  }
+ },
+ "statements_tried": "5 in round 14 (H162 to H166), each a re-test of a recorded correction; none changed after a run",
+ "novelty_search": "Searched 2026-12-29 before the statement was fixed (docs/elenchus/rama/prior_art/, files *_r14_*): OEIS, first 15 terms of each single-product component of the round (13 queries): no hit; zbMATH Open, five queries: 'dissection Gollnitz-Gordon continued fraction' (2 hits: the 8-dissection, 2011; 'New properties for the Ramanujan-Gollnitz-Gordon continued fraction', 2012), 'dissection Gordon continued fraction' (4), 'm-dissections infinite products' (5, among them McLaughlin 2022 and 'Dissection of the quintuple product, with applications', 2026), '6-dissection Rogers-Ramanujan continued fraction' (1: continued fractions of order twenty-four, 2023), '3-dissection continued fraction' (1: Somos' dissection identities, 2010). The hits were not opened. Round 13's search (prior_art/README.md) applies to u. Not a claim of novelty.",
+ "lean_plan": "none: identities between theta quotients; theta-function machinery absent from Mathlib (see H161 for the route of a written proof).",
+ "scripts": [
+  "experiments/h162.py",
+  "experiments/r14_common.py",
+  "experiments/r14_forms.py",
+  "experiments/r13_common.py"
+ ],
+ "source_of_the_round": "user request of 2026-12-29: correct the false hypotheses where possible; round 14 re-tests, under new ids and on new data, the corrections recorded as 'not re-tested under a new id'",
+ "replaces_the_correction_of": "H156"
+}

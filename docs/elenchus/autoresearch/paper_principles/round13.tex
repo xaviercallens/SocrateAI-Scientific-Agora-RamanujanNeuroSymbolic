@@ -1,0 +1,144 @@
+% Section of rounds 11 to 13 (H144 to H161) and of the written proof of H161. Read by main.tex through
+% generated/round13.tex, a copy that build_paper.py writes. Every number printed through a macro \Thir... comes from
+% the result files or from the checker of the proof (round13_facts.py); the build stops when a result file no
+% longer says what this text says in words, or when the checker fails.
+\section{Rounds 11 to 13: the Rogers--Ramanujan continued fraction, and a written proof}\label{sec:round13}
+
+\paragraph{The rounds.} Rounds 11 to 13 followed the near misses of the project's exact search for infinite
+products (RAMA) on the lost notebook. Round~11 (\ThirElevenCount{} statements) asked why RAMA missed some entries of
+pages 22, 50 and 54; round~12 (\ThirTwelveCount{}) gave RAMA a compiler of the written right sides and a stage that
+splits a series by residue classes (a dissection stage); round~13 (\ThirThirteenCount{}) added a stage for sums of
+two products and turned to the 3-dissection of the Rogers--Ramanujan continued fraction, which round~12 had found
+by accident. Of the \ThirAll{} statements H144 to H161, each frozen before its first run, \ThirKeep{} was kept,
+\ThirKnown{} are known, \ThirFalse{} are false and \ThirInconclusive{} inconclusive (Table~\ref{tab:round13}). The
+kept one, H161, now has a written proof for every $q$ (Theorem~\ref{thm:h161}); it is not in Lean and no human has
+read it.
+
+{\small
+\begin{longtable}{@{}lrlp{0.36\textwidth}lrrr@{}}
+\toprule
+id & round & group & title of the hypothesis file & status & cases & controls & seconds \\
+\midrule
+\endhead
+\RoundThirteenRows
+\bottomrule
+\caption{The \ThirAll{} statements of rounds 11 to 13. Groups: RR, the Rogers--Ramanujan continued fraction; RA,
+the search engine RAMA; PG, other pages of the notebook; OF, other continued fractions. ``Controls'': perturbed
+statements found false, out of those written before the run. Generated from the result files.}\label{tab:round13}
+\end{longtable}}
+
+\subsection{What the known and the false statements say}
+
+Most statements of the three rounds are known: RAMA, given more coefficients or a larger period, recovers what
+Ramanujan wrote. The four sums of page~54 and two identities of page~22 are products of period~20 (H144, H145);
+the ten formulas of page~50 are the 5-dissections of the continued fraction \cite{Andrews1981LN3,Hirschhorn1998}
+(H147); the signs and zeros of its coefficients are those of \cite{Andrews1981LN3,Hirschhorn1998} (H149); the
+products found for the 2-dissection are Ramanujan's own (H159); the cubic continued fraction has the 2- and
+3-dissections of \cite{HirschhornRoselin2010} (H153). Seven statements are false, and each says something about
+the engine rather than about Ramanujan: the period was not what limited RAMA (H146); a stage that multiplies by
+$f(-x)$ accepts more than predicted (H148); two entries of page~31 were already products (H150); the 3-dissections
+of the Göllnitz--Gordon continued fraction, of McLaughlin's septic quotients and the 6-dissection of $u$ hold fewer
+single products than predicted (H156 to H158). H152 is false in the most useful way: asked to recover page~50 from
+$u$ alone, the dissection stage also returned single products of period~15 for four of the six components of the
+3-dissection, which the statement said would not exist. H154 and H155 found the two remaining components and a
+determinant; each had a control that did not fail, a design error (50 coefficients per component already show a
+period of~15). H161 then tested all seven closed forms on \ThirHseconds~s of computation, with $u$ built another
+way and on 1000 coefficients per component never used to find them.
+
+\subsection{The 3-dissection of the Rogers--Ramanujan continued fraction}
+
+Let $u = H(q)/G(q) = (q, q^4; q^5)_\infty/(q^2, q^3; q^5)_\infty$, where $G$ and $H$ are the Rogers--Ramanujan
+series; $q^{1/5}u$ is the continued fraction. Put $x = q^3$, $[r] = (x^r; x^{15})_\infty$ for $1 \le r \le 15$,
+$D_a = [1][4][5]^2[6][9][10]^2[11][14]$ and $D_b = [2][3][5]^2[7][8][10]^2[12][13]$, and write
+$u = A_0 + qA_1 + q^2A_2$, $1/u = B_0 + qB_1 + q^2B_2$ with $A_i$, $B_i$ series in $x$.
+
+\begin{theorem}[H161; written proof, not in Lean]\label{thm:h161}
+As formal power series in $x$,
+\begin{align*}
+A_0 &= \bigl([2][3]^2[7]^2[8]^2[12]^2[13] - x\,[2]^2[3]^2[7][8][12]^2[13]^2\bigr)/D_a, &
+B_0 &= [1][4][6]^3[9]^3[11][14]/D_b,\\
+A_1 &= -[2]^2[3][7]^2[8]^2[12][13]^2/D_a, &
+B_1 &= B_0\,\frac{[2][13]}{[3][12]} + x\,\frac{[1][6][9][14]}{[5][7][8][10]},\\
+A_2 &= [2][3]^3[7][8][12]^3[13]/D_a, &
+B_2 &= x\,[1]^2[4]^2[6][9][11]^2[14]^2/D_b,
+\end{align*}
+and $A_1B_0 - xA_2B_2 = -(x^3; x^3)_\infty(x^{15}; x^{15})_\infty/(x^5; x^5)_\infty^2$.
+\end{theorem}
+
+\begin{proof}
+Write $j_r = [r][15-r][15]$, $E = (x; x)_\infty$, $N = (q, q^4, q^5; q^5)_\infty$, $T = (q^2, q^3, q^5; q^5)_\infty$,
+so that $u = N/T$. (i) Jacobi's triple product in base $q^5$, split by $n$ modulo~3, gives $N = j_6 - qM$ and
+$T = K - q^2j_3$ with $M = j_4 + xj_1$ and $K = j_7 - xj_2$. (ii) Squaring Euler's pentagonal series and changing
+variables by $a = 2m+n$, $b = m-2n$, a bijection of $\Z^2$ onto $\{(a,b) : b \equiv 3a \pmod 5\}$, splits $E^2$
+into five products of theta series; with the triple product this is $E^2 = j_6K - xj_3M$. (iii) With $w$ a
+primitive cube root of unity, $\prod_k (1-(w^kq)^n)$ is $1-x^n$ when $3 \nmid n$ and $(1-x^{n/3})^3$ when $3 \mid n$;
+applied to the products $N$ and $T$, and compared with (i), this gives $K^3 - x^2j_3^3 = E^2P$ and
+$j_6^3 - xM^3 = E^2R$, with $P = j_1j_4j_5^2j_6/(j_2j_3^2j_7)$ and $R = j_2j_3j_5^2j_7/(j_1j_4j_6^2)$.
+(iv) $1/T = (K^2 + Kq^2j_3 + q^4j_3^2)/(K^3 - x^2j_3^3)$, and the same for $1/N$; collecting powers of $q$ and using
+(ii) gives $A_0 = K/P$, $A_2 = j_3/P$, $B_0 = j_6/R$, $B_1 = M/R$, while $E^2PA_1 = xj_6j_3^2 - MK^2$ and
+$E^2RB_2 = KM^2 - j_3j_6^2$. (v) Weierstrass's three-term relation for the theta function of modulus $x^{15}$,
+at $(a,b,c,d) = (6,4,2,1)$, $(6,4,3,1)$, $(6,4,1,0)$, $(6,5,4,1)$, $(6,4,3,0)$ and $(6,5,3,0)$, gives six relations
+$R_1, \dots, R_6$ of degree three or four in the $j_r$, and three polynomial identities, with $W = j_6K - xj_3M$ (equal to $E^2$ by (ii)), write
+$j_3(MK^2 - xj_6j_3^2) - j_2j_7W$, $j_6(KM^2 - j_3j_6^2) - xj_1j_4W$ and
+$Mj_3j_4j_6 - j_2j_4j_6^2 - xj_2j_3^2j_5$ as combinations of them; hence $A_1$, $B_2$ and the second form of
+$B_1$, and $R_6$ gives the determinant. Replacing $j_r$ by $[r][15-r][15]$ gives the brackets of the statement.
+The steps, with the bookkeeping, are in \nolinkurl{docs/elenchus/autoresearch/hypothesis_h161/PROOF.md}. Its checker
+\nolinkurl{check_proof.py}, run by the build of this text, verifies \ThirProofChecks{} items exactly (the two
+splittings, the lattice change of variables, the exponents of the norms and of the brackets, the six relations as
+instances of the three-term relation, the three identities as polynomial identities), and as a sanity check
+\ThirProofSeries{} identities as power series ($E^2 = W$, the six relations, the seven forms) on
+\ThirProofTerms{} coefficients; \ThirProofControls{} altered statements must be, and are,
+rejected.
+\end{proof}
+
+\paragraph{Standing of the theorem.} The triple product, Euler's pentagonal theorem and Weierstrass's relation are
+used as classical (\st{L}); the Rogers--Ramanujan identities are proved in Lean in this project. The proof completes
+a sketch given by the reader of another family of round~13; the two cube identities, which that sketch derived,
+are proved here by the norm in step~(iii). No human has read the proof, and it is not in Lean. On 29 December 2026
+the owner decided the wording: \emph{proved (written proof), not found in the sources searched}; the register
+records it with that date and as his word, and keeps the status \emph{keep}. The 2-, 4- and 5-dissections of the continued fraction are classical
+\cite{Andrews1981LN3,Hirschhorn1998,LewisLiu2000}; the 3-dissection was not found in the sources searched, among
+them \cite{HirschhornRoselin2010}, which lists the known dissections of $u$ in 2010 (the 2-, 4- and
+5-dissections). A paper of McLaughlin on $m$-dissections, for $m$ prime to~6, is listed as read in the result file
+of H161; its reference is given in three different ways by that file and the two readers, and it was not opened
+for this text. The volumes of Andrews and Berndt and Hirschhorn's book were not opened: ``not found in the sources searched'' is not a claim of novelty. Four consequences follow by algebra and
+are checked exactly on 400 coefficients (\nolinkurl{hypothesis_h161/corollaries_check.py}): with
+$\Delta = A_1B_0 - xA_2B_2$, $A_2B_0 = \Delta^2$, $A_1B_2 = -x\,j_1j_2j_4j_7/j_5^4$, $A_0/A_2 = (j_7 - xj_2)/j_3$
+and $B_1/B_0 = (j_4 + xj_1)/j_6$. Where the theorem might be used (number theory; the hard-hexagon model of
+\cite{Baxter1980} and the Lee--Yang conformal field theory \cite{Cardy1985}, where the same functions occur; no
+application to astrophysics was found) is discussed, with each sentence tagged, in
+\nolinkurl{hypothesis_h161/IMPLICATIONS.md}; nothing there about physics is a result. What it changes in the register: the corrected statement of H152 (four of the
+six components are single products of period~15) and the statements of H154 and H155 are consequences of
+Theorem~\ref{thm:h161}.
+
+\subsection{What rounds 11 to 13 leave open, and who checked them}
+
+\begin{longtable}{@{}lp{0.62\textwidth}p{0.23\textwidth}@{}}
+\toprule
+id & statement & kind of work \\
+\midrule
+\endhead
+R1 & A human reading of the proof of Theorem~\ref{thm:h161}, and the volumes of Andrews and Berndt and
+Hirschhorn's book, to see whether it is known. & read \\ \addlinespace[1mm]
+R2 & Theorem~\ref{thm:h161} in Lean: the algebraic steps (iv) and (v) are polynomial identities; the triple
+product and the three-term relation are not in Mathlib. & Lean \\ \addlinespace[1mm]
+R3 & The components of the 3-dissections of the Göllnitz--Gordon continued fraction and of McLaughlin's septic
+quotients, and of the 6-dissection of $u$, that RAMA did not identify (H156 to H158). & a search, then the method of
+Theorem~\ref{thm:h161} \\
+\bottomrule
+\caption{Open statements of rounds 11 to 13.}\label{tab:open13}
+\end{longtable}
+
+\paragraph{Who checked this section.} One AI agent (Claude) wrote the \ThirAll{} statements, their programs, the
+proof of Theorem~\ref{thm:h161} and this section. Two runs went over the budget of 300~s that the protocol sets:
+H154 took \ThirOverOne~s and H160 \ThirOverTwo~s. Their result files record no deviation, and the reading of
+round~13 did not notice it; it was found while this section was written. Neither verdict depends on the time taken,
+but the budget was not kept. No other run took more than \ThirMaxSeconds~s. Round~13 was read by
+a model of another family (Gemini, through \lean{agy}; verdict ``accept with notes'', seven
+findings, all corrected; \nolinkurl{docs/elenchus/autoresearch/verification/round13/}); that reader wrote the
+sketch of the proof. The written proof, its checker and this section were then read by the same family on
+29 December 2026, on a copy of the files (\nolinkurl{docs/elenchus/autoresearch/verification/h161_proof/}): ``accept
+with notes'', seven findings (two errors of wording in this section, four imprecisions, one of style), all acted
+on; it re-derived each step and recomputed the seven forms with its own code on 1600 coefficients. The
+corrections were not read again, and the paragraph on consequences was added after that reading. No human has
+read any of it.

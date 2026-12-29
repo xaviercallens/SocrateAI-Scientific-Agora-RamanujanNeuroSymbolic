@@ -1,8 +1,10 @@
 # H161: a written proof of the 3-dissections of u and 1/u, for all q
 
 Written 2026-12-29 by an AI agent. It completes the sketch given by the reader of round 13
-(`../verification/round13/REPORT.md`, step 2). **Not read by a human. The status of H161 is
-unchanged (`keep`, OPEN); nothing here is in Lean and nothing here is a novelty claim.**
+(`../verification/round13/REPORT.md`, step 2). **Not read by a human; nothing here is in Lean.** Wording decided by
+the owner on 2026-12-29: *proved (written proof), not found in the sources searched*; the register status stays
+`keep`. "Not found in the sources searched" is not a novelty claim (section 7). Consequences and possible uses:
+`IMPLICATIONS.md`, with `corollaries_check.py`.
 
 What this adds to the sketch: the two cube identities are proved (section 3, a norm computed on
 the products), the coset computation is written out (section 2), and A1, B1, B2, D follow from
@@ -13,12 +15,17 @@ explicit polynomial certificates (section 5), without the determinant argument o
 ## 0. Notation
 
 All series are formal, in Z[[q]] or, where a cube root of unity w is used, in Z[w][[q]]. Both are
-integral domains, and a series with constant term 1 is a unit.
+integral domains, and a series with constant term 1 is a unit. Some intermediate expressions leave these rings:
+(JTP) below for r outside 0..15 is a Laurent series in x, the single sums of section 2 carry powers x^(k/5), and
+s(r) in section 5 carries x^(k/30). They live in Z((x^(1/30))); every identity that is used afterwards is, once
+the common monomial is removed, an identity in Z[[x]].
 
 - x = q^3; [r] = (x^r; x^15)_inf for 1 <= r <= 15; E = (x; x)_inf = [1][2]...[15].
 - j_r = [r][15-r][15] for 1 <= r <= 7, and j_(15-r) = j_r. Each j_r has constant term 1.
 - N = (q, q^4, q^5; q^5)_inf and T = (q^2, q^3, q^5; q^5)_inf.
 - By the Rogers-Ramanujan identities, u = H/G = N/T.
+- u = A0 + q A1 + q^2 A2 and 1/u = B0 + q B1 + q^2 B2 with A_i, B_i series in x (the 3-dissections), and
+  D = A1 B0 - x A2 B2.
 
 Jacobi's triple product gives, for every integer r (both sides are 0 when 15 divides r),
 
@@ -106,7 +113,11 @@ s(r+15) = -s(r), and
     s(a+b)s(a-b)s(c+d)s(c-d) - s(a+c)s(a-c)s(b+d)s(b-d) + s(a+d)s(a-d)s(b+c)s(b-c) = 0.
 
 (Classical; Whittaker and Watson, *A Course of Modern Analysis*, section 20.53, for sigma functions.
-Cited from memory, not opened for this file.) Six instances, after division by the common factor shown:
+Cited from memory, not opened for this file; the reader of 2026-12-29 gives it as Example 5 of that section.)
+From sigma to s: with x^15 = e^(2 pi i tau) and z = r pi tau / 15, s(r) is a constant times x^(r^2/30) times
+theta_1(z, tau), and theta_1 is sigma times a constant times a Gaussian factor exp(c z^2). In each of the three
+terms the squares of the four arguments add up to 2(a^2 + b^2 + c^2 + d^2), so both Gaussian factors are common
+to the three terms and cancel. The relation is an identity of analytic functions for |x| < 1, hence of series. Six instances, after division by the common factor shown:
 
 | | (a,b,c,d) | divided by | relation, = 0 |
 |---|---|---|---|
@@ -138,7 +149,7 @@ Replace j_r by [r][15-r][15]. The powers of [15] cancel and the seven forms are 
 - A0 = ([2][3]^2[7]^2[8]^2[12]^2[13] - x [2]^2[3]^2[7][8][12]^2[13]^2) / Da;
 - B0 = [1][4][6]^3[9]^3[11][14] / Db and B2 = x [1]^2[4]^2[6][9][11]^2[14]^2 / Db;
 - B1 = B0 [2][13]/([3][12]) + x [1][6][9][14]/([5][7][8][10]);
-- D = -[3][6][9][12]/([5]^2[10]^2) = -(x^3;x^3)(x^15;x^15)/(x^5;x^5)^2,
+- D = -[3][6][9][12]/([5]^2[10]^2) = -(x^3;x^3)_inf (x^15;x^15)_inf / (x^5;x^5)_inf^2,
 
 with Da = [1][4][5]^2[6][9][10]^2[11][14] and Db = [2][3][5]^2[7][8][10]^2[12][13].
 
@@ -150,12 +161,21 @@ Weierstrass's three-term relation.
 
 **Checked by `check_proof.py`** (Python standard library, integers only):
 
-1. the two tables of sections 1 and 2, as equalities of quadratic polynomials in k;
-2. the exponent bookkeeping of sections 3 to 6;
-3. R1 to R6 derived from the three-term relation, and (C1) to (C3) as polynomial identities;
-4. as a sanity check only, every numbered identity and the seven forms as power series to x^299;
-5. seven altered statements, each of which must be rejected.
+1. the table of section 1 entry by entry, and for section 2 the change of variables (exponent, sign, inverse,
+   image) and the sum of the five products, not each single sum of the table;
+2. the exponents of the brackets in sections 3 to 6, without the signs and the powers of x of section 6, which
+   only item 4 sees, and the two forms of D;
+3. R1 to R6 derived from the three-term relation, (C1) to (C3) and the six components of section 4 as
+   polynomial identities;
+4. as a sanity check only, as power series to x^299: E^2 = W, R1 to R6, and the seven forms (not (JTP) and not
+   the two cubes of section 3 directly);
+5. eight altered statements, each of which must be rejected.
 
-**Not done:** no reading by a human or by a second model family of this text; no Lean; the
+**Read by a model of another family** on 2026-12-29 (Gemini, through `agy`, on a copy of this folder): ACCEPT
+WITH NOTES, seven findings (two errors of wording in the journal section, four imprecisions, one of style), all
+acted on; its report is in `../verification/h161_proof/`. It recomputed the seven forms with its own code to
+1600 coefficients and re-derived every section. The corrections were not read again.
+
+**Not done:** no reading by a human; no Lean; the
 references and the books on the subject (Andrews-Berndt, Hirschhorn) were not opened, so the result
 may be known.

@@ -128,6 +128,29 @@ def main() -> int:
     res["R10: an enclosure of M_0(3.35) that reaches 4 is refused"] = refused(
         r10.check, altered10("H126", lambda d: d["run_detail"][
             "M_0(3.3), M_0(3.35), M_0(3.4), M_0(3.45) (display of the enclosures)"].__setitem__(1, [3.9, 4.0])))
+    # rounds 11 to 13: the same checks for round13.tex, the runs over budget it names, and the proof of H161
+    cut13 = full.index("\\begin{proof}", full.index("\\label{thm:h161}"))
+    res["R13: a commented-out proof of Theorem H161 is refused"] = refused(
+        bp.check_source, full[:cut13] + "% " + full[cut13:])
+    r13, good13 = bp.r13, bp.r13.load()
+
+    def altered13(hid: str, change) -> dict:  # noqa: ANN001
+        bad = copy.deepcopy(good13)
+        change(bad[hid])
+        return bad
+
+    res["R13: the real result files pass"] = not refused(r13.check, good13)
+    res["R13: H161 no longer kept is refused"] = refused(
+        r13.check, altered13("H161", lambda d: d.update(status="known")))
+    res["R13: a control that did not fail outside H154 and H155 is refused"] = refused(
+        r13.check, altered13("H156", lambda d: d["run"].update(controls_failed=d["run"]["controls_total"] - 1)))
+    res["R13: a run over the budget that the text does not name is refused"] = refused(
+        r13.check, altered13("H161", lambda d: d["run"].update(seconds=301.0)))
+    res["R13: a named run over the budget that is now within it is refused"] = refused(
+        r13.check, altered13("H160", lambda d: d["run"].update(seconds=12.0)))
+    res["R13: a round that is not the one of the text is refused"] = refused(
+        r13.check, altered13("H150", lambda d: d.update(round=11)))
+    res["R13: the checker of the proof of H161 passes"] = not refused(r13.proof_check)
     for name, ok in res.items():
         print(("ok    " if ok else "WRONG ") + name)
     print(f"{sum(res.values())} of {len(res)} controls pass")

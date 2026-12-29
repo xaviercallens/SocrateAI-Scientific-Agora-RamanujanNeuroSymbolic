@@ -57,18 +57,34 @@ check("1: splitting of N and T modulo 3", section1(TN, TT))
 
 
 # ---------------------------------------------------------------- section 2
-def lattice_ok():
-    # exponent identity as a polynomial identity in m, n: compare the coefficients
-    # a = 2m+n, b = m-2n; 10*exponent = 3a^2-3a+3b^2+b ; expected 5(3m^2-m+3n^2-n)
-    m2, mn, n2 = 3 * 4 + 3 * 1, 3 * 4 + 3 * (-4), 3 * 1 + 3 * 4
-    m1, n1 = -3 * 2 + 1, -3 * 1 - 2
-    if (m2, mn, n2, m1, n1) != (15, 0, 15, -5, -5):
+def lattice_ok(amap=((2, 1), (1, -2)), inverse=((2, 1), (1, -2))):
+    """a = 2m+n, b = m-2n. Linear forms are pairs (coefficient of m, of n); quadratics are dicts on monomials."""
+    def lin_mul(p, q):
+        return {"mm": p[0] * q[0], "mn": p[0] * q[1] + p[1] * q[0], "nn": p[1] * q[1]}
+
+    def comb(*terms):
+        out = {}
+        for c, d in terms:
+            for k, v in d.items():
+                out[k] = out.get(k, 0) + c * v
+        return out
+    a, b = amap
+    # exponent: 3a^2 - 3a + 3b^2 + b = 5 (3m^2 - m + 3n^2 - n), as polynomials in m, n
+    got = comb((3, lin_mul(a, a)), (3, lin_mul(b, b)), (1, {"m": -3 * a[0] + b[0], "n": -3 * a[1] + b[1]}))
+    if got != {"mm": 15, "mn": 0, "nn": 15, "m": -5, "n": -5}:
         return False
-    # sign: a+b = 3m-n = m+n (mod 2). Image: inverse map m = (2a+b)/5, n = (a-2b)/5 is integral
-    # exactly when b = 3a (mod 5); this depends on residues only.
-    for a in range(5):
-        for b in range(5):
-            if ((2 * a + b) % 5 == 0 and (a - 2 * b) % 5 == 0) != ((b - 3 * a) % 5 == 0):
+    # sign: a + b = m + n modulo 2, coefficient by coefficient
+    if (a[0] + b[0] - 1) % 2 or (a[1] + b[1] - 1) % 2:
+        return False
+    # inverse: 5m = 2a + b and 5n = a - 2b, by composing the two maps
+    comp = [(inverse[i][0] * a[0] + inverse[i][1] * b[0], inverse[i][0] * a[1] + inverse[i][1] * b[1]) for i in (0, 1)]
+    if comp != [(5, 0), (0, 5)]:
+        return False
+    # image: (2a+b)/5 and (a-2b)/5 are integers exactly when b = 3a (mod 5); depends on residues only
+    for ra in range(5):
+        for rb in range(5):
+            integral = all((inverse[i][0] * ra + inverse[i][1] * rb) % 5 == 0 for i in (0, 1))
+            if integral != ((rb - 3 * ra) % 5 == 0):
                 return False
     return True
 
@@ -153,6 +169,14 @@ FORMS = {  # name: (vector from the proof, vector of the statement of H161)
 }
 for name, (a, b) in FORMS.items():
     check("6: " + name, a == b)
+
+
+def eta(d, e=1):
+    """(x^d; x^d)_inf^e as exponents of the brackets, d dividing 15."""
+    return br({r: e for r in range(d, 16, d)})
+
+
+check("6: D as an eta quotient, (x^3;x^3)(x^15;x^15)/(x^5;x^5)^2", FORMS["D"][1] == plus(eta(3), eta(15), eta(5, -2)))
 # monomials in the j_r used in section 5
 A1v = plus(jv({2: 1, 7: 1, 3: -1}), iP)
 A2v, B0v, B2v = FORMS["A2"][0], FORMS["B0"][0], FORMS["B2"][0]
@@ -368,11 +392,14 @@ CONTROLS = {
     "(C1) without its R2 term": C1L == mul(K, REL["R1"]),
     "(C2) with R4 multiplied by j4 only": C2L == add(mul(J(6), REL["R3"]), scal(mul(X, J(4), REL["R4"]), -1)),
     "series: A0 with the other sign": A[0] == lin(ser(S["A0, first term"]), ser(S["A0, second term"], 1), 1),
+    "section 2 with a = 2m - n": lattice_ok(amap=((2, -1), (1, -2))),
 }
 for n, accepted in CONTROLS.items():
     check("control rejected: " + n, not accepted)
 
-print(json.dumps({"ok": not FAIL, "checks": len(LOG), "controls": len(CONTROLS), "series_terms": L, "failed": FAIL}, indent=1))
+N_SERIES = sum(1 for n, _ in LOG if n.startswith("series:"))
+print(json.dumps({"ok": not FAIL, "checks": len(LOG), "exact": len(LOG) - N_SERIES - len(CONTROLS), "series": N_SERIES,
+                  "controls": len(CONTROLS), "series_terms": L, "failed": FAIL}, indent=1))
 if "-v" in sys.argv:
     for n, ok in LOG:
         print("ok  " if ok else "FAIL", n)

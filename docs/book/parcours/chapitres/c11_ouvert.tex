@@ -45,6 +45,20 @@ inégalité de Jensen.
 vérifiée par énumération sur quatre empilements seulement.
 \end{itemize}
 
+\section{Sur la 3-dissection}
+
+\begin{itemize}
+\item La preuve sur le papier de l'énoncé~\ref{pa:dissection} (H161) attend une lecture par un humain ; d'ici là, le
+registre garde H161 ouverte.
+\item Rien n'en est en Lean : ni le produit triple de Jacobi ni la relation de Weierstrass ne sont dans Mathlib.
+Le cœur algébrique de la preuve (les identités de polynômes des étapes~4 et~5) serait, lui, à la portée de
+tactiques comme \code{ring}, une fois ces deux résultats posés en hypothèses.
+\item La littérature : les volumes d'Andrews et Berndt sur le cahier perdu et le livre de Hirschhorn
+\emph{The Power of q} n'ont pas été ouverts.
+\item Les dissections voisines : modulo~6 (H158) et pour d'autres fractions continues (H156, H157), seules
+quelques composantes sont des produits ; aucune forme fermée complète n'est connue ici.
+\end{itemize}
+
 \section{Les autres hypothèses ouvertes du registre}
 
 Après H45, les autres hypothèses gardées sans preuve générale parmi H01 à H88 ont été reprises de la même façon :

@@ -142,6 +142,18 @@ formulas as quoted in \cite{Campbell2024RRStatMech}, not the original paper.
   $s\to0$, which for the hard hexagons is the critical point $z_c = \phi^5$. They approach it like $e^{-c/s}$ with
   $c\approx 2\pi/45$ (hard) and $c\approx 2\pi/9$ (soft), a ratio near~5. This is to be fixed as a new statement
   before it is tested.
+\item \emph{Balance at criticality (H168, \texttt{keep}).} The observation above was fixed before any further
+  computation, then tested at $1/s = 80, 100, \dots, 160$ with 120 digits.
+  \begin{itemize}
+  \item The local rates are constant to 11--12 digits: exactly $2\pi/45$ (hard) and $2\pi/9$ (soft), so the ratio
+    is $5$. The three mutants fail (ratio 3, ratio 9, rate $2\pi/15$).
+  \item Sketch (not read by a human). $r_S - \frac13 = \frac23\, b/a$ with $b = \eta(\tau)^3/\eta(3\tau)$, whose
+    leading exponent at the cusp 0 is $1/9$. And $r_H - \frac13$ is proportional to Baxter's order parameter
+    $\eta(\tau)\eta(5\tau)/\eta(3\tau)^2$, whose leading exponent there is $1/45$. The factor 5 therefore comes from
+    $\eta(5\tau)$.
+  \item Computed after the run: $z - z_c$ decays like $e^{-2\pi/(5s)}$. Hence $r_H - \frac13 \sim (z - z_c)^{1/9}$,
+    the exponent $\beta = 1/9$ of the hard-hexagon order parameter (quoted from memory).
+  \end{itemize}
 \end{itemize}
 
 Beyond this identification, nothing about physics in these files is a result. What it changes in the register: the corrected statement of H152 (four of the

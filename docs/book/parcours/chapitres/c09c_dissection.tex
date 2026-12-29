@@ -229,6 +229,27 @@ $c\approx2\pi/45$ pour le dur et $c\approx2\pi/9$ pour le mou, soit un rapport v
 donc lieu à la criticité, avec un rapport des vitesses égal au niveau des fonctions de Rogers--Ramanujan. Il
 faudra le figer en un nouvel énoncé avant de le tester (dossier \code{hypotheses/H167.md}).
 
+\paragraph{L'équilibre à la criticité (H168, retenue).} Cette observation a été figée avant tout nouveau calcul,
+puis testée en $1/s=80,100,\dots,160$, à 120~chiffres.
+\begin{itemize}
+\item Les vitesses locales sont constantes à 11--12~chiffres et valent exactement $2\pi/45$ pour le dur et
+  $2\pi/9$ pour le mou. Leur rapport vaut $5$, et les trois mutants (rapports 3 et 9, vitesse $2\pi/15$) échouent.
+\item L'explication est modulaire ; c'est une esquisse, non relue par un humain.
+  \begin{itemize}
+  \item Pour le mou, $r_S-\frac13=\frac23\,b/a$ avec $b=\eta(\tau)^3/\eta(3\tau)$, d'exposant dominant $1/9$ à la
+    pointe~0.
+  \item Pour le dur, $r_H-\frac13$ est proportionnel au paramètre d'ordre $\eta(\tau)\eta(5\tau)/\eta(3\tau)^2$,
+    d'exposant dominant $(1+\frac15-\frac23)/24=1/45$.
+  \item Le facteur 5 vient donc de $\eta(5\tau)$, c'est-à-dire du niveau des fonctions de Rogers--Ramanujan.
+  \end{itemize}
+\item Calcul fait après coup : $z-z_c$ décroît comme $e^{-2\pi/(5s)}$. Donc
+  $r_H-\frac13\sim(z-z_c)^{1/9}$, et $1/9$ est l'exposant critique $\beta$ du paramètre d'ordre des hexagones
+  durs, cité de mémoire.
+\end{itemize}
+L'intuition « le dur et le mou s'équilibrent » trouve donc ici une forme exacte. L'équilibre a lieu au point
+critique. Le gaz dur y arrive avec l'exposant de Baxter, le gaz mou cinq fois plus vite dans la variable
+modulaire.
+
 \paragraph{En astrophysique.} Aucune application n'a été trouvée, et aucune n'est avancée. Ces fonctions vivent en
 mécanique statistique à deux dimensions ; un chemin de là vers une observable astrophysique serait une idée
 nouvelle, pas une conséquence du théorème.

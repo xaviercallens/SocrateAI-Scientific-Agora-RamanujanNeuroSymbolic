@@ -105,7 +105,31 @@ $\Delta = A_1B_0 - xA_2B_2$, $A_2B_0 = \Delta^2$, $A_1B_2 = -x\,j_1j_2j_4j_7/j_5
 and $B_1/B_0 = (j_4 + xj_1)/j_6$. Where the theorem might be used (number theory; the hard-hexagon model of
 \cite{Baxter1980} and the Lee--Yang conformal field theory \cite{Cardy1985}, where the same functions occur; no
 application to astrophysics was found) is discussed, with each sentence tagged, in
-\nolinkurl{hypothesis_h161/IMPLICATIONS.md}; nothing there about physics is a result. What it changes in the register: the corrected statement of H152 (four of the
+\nolinkurl{hypothesis_h161/IMPLICATIONS.md}.
+
+\paragraph{Hard hexagons.} One physical identification has since been checked by exact series computation
+(\nolinkurl{hypothesis_h161/PHYSIQUE_2026-12-29.md}). It is not read by a human, and it uses Baxter's density
+formulas as quoted in \cite{Campbell2024RRStatMech}, not the original paper.
+\begin{itemize}
+\item \emph{Densities.} In the ordered phase of the hard-hexagon model, $u = H/G = (xz)^{-1/5}$, where $z$ is the
+  activity and $x$ Baxter's variable. The sublattice densities are
+  \[
+    \rho_1 = C\,A_0(x^3), \qquad \rho_2 = \rho_3 = C\,x^2 A_2(x^3), \qquad
+    C = \frac{f(-x,-x^4)\,P(x^3)}{(x^3;x^3)_\infty^2},
+  \]
+  with $P$ the norm factor of the proof. These identities hold on 84--87 coefficients.
+\item \emph{Checks on the quoted formulas.} $\rho_1 - \rho_2$ is Baxter's order parameter
+  $\eta(\tau)\eta(5\tau)/\eta(3\tau)^2$. The mean density equals $z\,d\ln\kappa/dz$ on 40 coefficients, after
+  correcting the prefactor of $\kappa$ to $x^{-1/3}$.
+\item \emph{What is new.} The ratio $\rho_1/\rho_2$ already follows from the triple-product step. What the theorem
+  adds is that the common factor $C$ is a single product.
+\item \emph{$\Delta$ and the order parameter.} $\Delta$ is the image of the order parameter under the Fricke
+  involution $\tau \mapsto -1/(15\tau)$, up to the factor $-(\sqrt5/3)\,x^{-1/3}$. This is a one-line eta
+  computation, checked numerically to $10^{-40}$.
+\item \emph{Left open.} The component $A_1$ is not identified. The $B_i$ are not compared with the fluid phase.
+\end{itemize}
+
+Beyond this identification, nothing about physics in these files is a result. What it changes in the register: the corrected statement of H152 (four of the
 six components are single products of period~15) and the statements of H154 and H155 are consequences of
 Theorem~\ref{thm:h161}.
 

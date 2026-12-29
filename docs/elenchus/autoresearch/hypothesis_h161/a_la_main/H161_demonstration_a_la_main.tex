@@ -663,10 +663,85 @@ qu'elles soient connues.
 \item \textbf{La méthode} (découpage des numérateurs thêta modulo $m$, norme sur les racines $m$-ièmes, relations
 de Weierstrass trouvées par algèbre linéaire) n'a rien de propre à $m=3$ ni au module~5 ; c'est une piste pour
 les dissections que le programme RAMA n'a pas su fermer (H156 à H158), non essayée.
-\item \textbf{Physique (pistes, pas des résultats) :} $G$ et $H$ apparaissent dans le modèle des hexagones durs de
-Baxter (où le nombre 3 des sous-réseaux est naturel) et, à des puissances de $q$ près, comme les deux caractères
-du modèle minimal de Lee--Yang $M(2,5)$ ; la 3-dissection y trie les états par niveau modulo 3. Aucune
-application à l'astrophysique n'a été trouvée.
+\item \textbf{Physique :} $G$ et $H$ apparaissent dans le modèle des hexagones durs de Baxter et, à des
+puissances de $q$ près, comme les deux caractères du modèle minimal de Lee--Yang $M(2,5)$. Le lien avec les
+hexagones durs a été précisé et vérifié par le calcul (sous-section suivante). Aucune application à
+l'astrophysique n'a été trouvée.
+\end{itemize}
+
+\subsection{Une implication physique : les hexagones durs}
+
+\paragraph{Le modèle.} On pose des particules sur les sommets du réseau triangulaire, sans que deux particules
+soient voisines. Chaque particule « occupe » l'hexagone formé par ses six voisins, d'où le nom. On donne à chaque
+particule un poids $z>0$, appelé activité. Le réseau se partage en trois sous-réseaux tels que deux sommets d'un
+même sous-réseau ne sont jamais voisins. À grande activité, les particules s'entassent sur l'un des trois : c'est
+la phase ordonnée. Baxter (1980) a résolu ce modèle exactement, et la solution s'écrit avec $G$ et $H$.
+
+\paragraph{Les formules de Baxter.} Dans la phase ordonnée, Baxter paramètre tout par une variable $x$ :
+\[
+  z=\frac{G(x)^5}{x\,H(x)^5},\qquad\text{donc}\qquad u(x)=\frac{H(x)}{G(x)}=(xz)^{-1/5}.
+\]
+La fonction $u$ de notre théorème est donc, à un facteur près, une puissance de l'activité. Les densités locales
+de particules sont, avec $Q(x)=(x;x)_\infty$ :
+\[
+  \rho_1=\frac{f(-x,-x^4)\bigl(f(-x^2,-x^3)+x^2f(-x^9,-x^{36})\bigr)}{Q(x^3)^2}
+  \quad\text{(sous-réseau occupé)},
+\]
+\[
+  \rho_2=\rho_3=\frac{x^2\,f(-x,-x^4)\,f(-x^9,-x^{36})}{Q(x^3)^2}
+  \quad\text{(sous-réseaux vides)}.
+\]
+Ce sont les formules citées par Campbell (arXiv 2405.08425, §5.1), écrites avec $H(x)Q(x)=f(-x,-x^4)$ et
+$G(x)Q(x)=f(-x^2,-x^3)$. L'article de Baxter n'a pas été ouvert.
+
+\paragraph{Le calcul, à la main.} Posons $y=x^3$, et notons $j_r$, $K$ comme dans la preuve, en la variable $y$.
+\begin{itemize}
+\item D'après le produit triple, $f(-x^9,-x^{36})=(y^3,y^{12},y^{15};y^{15})_\infty=j_3$.
+\item L'étape~1, appliquée en remplaçant $q$ par $x$, donne $f(-x^2,-x^3)=K-x^2j_3$. Donc
+  \[f(-x^2,-x^3)+x^2f(-x^9,-x^{36})=K.\]
+\item Les densités deviennent $\rho_1=f(-x,-x^4)\,K/Q(y)^2$ et $\rho_2=x^2f(-x,-x^4)\,j_3/Q(y)^2$.
+\item Or le théorème dit que $A_0=K/P$ et $A_2=j_3/P$. Donc
+\[
+  \boxed{\;\rho_1=C\,A_0(x^3),\qquad \rho_2=\rho_3=C\,x^2A_2(x^3),\qquad
+  C=\frac{f(-x,-x^4)\,P(x^3)}{Q(x^3)^2}.\;}
+\]
+\end{itemize}
+Ainsi, la densité sur le sous-réseau occupé et la densité sur les deux autres sont, à un facteur commun près, les
+composantes d'indice~0 et~2 de la 3-dissection de $(xz)^{-1/5}$. Les trois classes modulo~3 répondent aux trois
+sous-réseaux.
+
+\paragraph{Contrôle à la main.} Développons pour $x$ petit.
+\begin{itemize}
+\item $A_0\equiv1$ et $A_2\equiv1$ à l'ordre~0. Donc $\rho_1/\rho_2\approx1/x^2$ : la densité sur le
+  sous-réseau occupé est bien plus grande.
+\item On calcule aussi $C=1-x+x^3-2x^4+\cdots$.
+\item Le programme \texttt{baxter\_densites.py} vérifie ces identités sur 87~coefficients exacts. Le programme
+  \texttt{kappa\_check2.py} vérifie les formules de Baxter elles-mêmes : la densité moyenne
+  $(\rho_1+2\rho_2)/3$ égale $z\,\frac{d\ln\kappa}{dz}$ sur 40~coefficients, où $\kappa$ est la fonction de
+  partition par site.
+\end{itemize}
+
+\paragraph{Le paramètre d'ordre et $D$.} Le paramètre d'ordre de Baxter est
+$\rho_1-\rho_2=Q(x)Q(x^5)/Q(x^3)^2$. En fonctions êta, avec $x=e^{2i\pi\tau}$, c'est
+$\eta(\tau)\eta(5\tau)/\eta(3\tau)^2$. La formule $\eta(-1/z)=\sqrt{z/i}\,\eta(z)$, appliquée à
+$\tau'=-1/(15\tau)$, échange $\eta(\tau)\leftrightarrow\eta(15\tau)$ et $\eta(3\tau)\leftrightarrow\eta(5\tau)$.
+On obtient
+\[
+  D(\tau)=-\frac{\sqrt5}{3}\,x^{-1/3}\,\frac{\eta(\tau')\eta(5\tau')}{\eta(3\tau')^2}.
+\]
+Cette égalité est vérifiée numériquement à $10^{-40}$ près (\texttt{fricke\_check.py}). Dans les modèles de Baxter,
+une telle transformation relie le régime loin du point critique au régime proche de lui. Y voir « $D$ est le
+paramètre d'ordre vu du point critique » est une lecture, pas un théorème.
+
+\paragraph{Ce qui est nouveau, et ce qui reste ouvert.}
+\begin{itemize}
+\item Le rapport $\rho_1/\rho_2=K/(x^2j_3)$ découle déjà de l'étape~1, c'est-à-dire du produit triple, qui est
+  classique.
+\item Le théorème ajoute que le facteur commun $C$ est un produit simple.
+\item On n'a pas reconnu $A_1$.
+\item Les composantes $B_i$ de $1/u$ n'ont pas été comparées à la phase fluide.
+\item Il reste un écart dans la source citée : les développements que Campbell imprime au terme en $z^{-5}$
+  diffèrent des formules produit. Le contrôle thermodynamique donne raison aux formules produit.
 \end{itemize}
 
 %======================================================================

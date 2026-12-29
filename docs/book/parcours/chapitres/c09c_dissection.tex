@@ -162,9 +162,45 @@ recherche a échoué (H156 à H158) est la suite naturelle. Rien de cela n'est f
 par Baxter \citep{Baxter1980,Andrews1981HardHexagon}, un gaz sur le réseau triangulaire qui s'ordonne sur l'un de
 \emph{trois} sous-réseaux, et, à des puissances de $q$ près, les deux caractères de la théorie conforme de la
 singularité de Lee et Yang \citep{Cardy1985}. La 3-dissection range les états de chaque caractère selon leur
-niveau modulo~3. Savoir si $\Delta$ ou les composantes $A_i$, $B_i$ sont des grandeurs du modèle des hexagones
-durs est une question précise, qu'une lecture de l'article de Baxter trancherait ; elle n'a pas été faite, et
-aucun lien n'est affirmé ici.
+niveau modulo~3.
+
+Les formules de Baxter pour les densités, telles que les cite \citet{Campbell2024RRStatMech}, ont été
+recalculées. Elles donnent trois faits, vérifiés par un calcul exact sur les séries mais non relus par un humain
+(dossier \code{hypothesis\_h161/PHYSIQUE\_2026-12-29.md}).
+
+\begin{enumerate}
+\item \emph{Les densités sont des composantes de $u$.} Dans la phase ordonnée, l'activité vaut
+  $z=G^5/(xH^5)$, donc $u=H/G=(xz)^{-1/5}$, où $x$ est la variable de Baxter. On écrit
+  $u(x)=A_0(x^3)+xA_1(x^3)+x^2A_2(x^3)$. Alors la densité $\rho_1$ sur le sous-réseau occupé et la densité
+  $\rho_2=\rho_3$ sur les deux autres valent
+  \[
+    \rho_1=C\,A_0(x^3),\qquad \rho_2=\rho_3=C\,x^2A_2(x^3),\qquad
+    C=\frac{f(-x,-x^4)\,P(x^3)}{(x^3;x^3)_\infty^2},
+  \]
+  où $P$ est le facteur de norme de la preuve. Les trois classes modulo~3 de la dissection répondent aux trois
+  sous-réseaux.
+  \begin{itemize}
+  \item La seule étape~1 (le produit triple) donne déjà le rapport $\rho_1/\rho_2$.
+  \item Le théorème ajoute que le facteur commun $C$ est un produit simple.
+  \item La composante $A_1$ n'a pas été reconnue.
+  \end{itemize}
+\item \emph{$\Delta$ est le paramètre d'ordre vu par Fricke.} Le paramètre d'ordre de Baxter est
+  $\rho_1-\rho_2=\eta(\tau)\eta(5\tau)/\eta(3\tau)^2$. On a
+  \[
+    \Delta(\tau)=-\tfrac{\sqrt5}{3}\,x^{-1/3}\,\frac{\eta(\tau')\eta(5\tau')}{\eta(3\tau')^2},
+    \qquad \tau'=-\frac{1}{15\tau}.
+  \]
+  C'est un calcul d'une ligne, vérifié numériquement à $10^{-40}$ près. Qu'une telle transformation relie
+  le paramètre d'ordre au voisinage du point critique est une lecture, pas un résultat.
+\item \emph{Deux réserves.}
+  \begin{itemize}
+  \item Les formules de Baxter sont contrôlées par deux tests : $\rho_1-\rho_2$ redonne le paramètre d'ordre,
+    et la densité moyenne égale $z\,d\ln\kappa/dz$ sur 40~termes. L'article original n'a pas été ouvert.
+  \item Les développements imprimés par Campbell diffèrent des formules produit au terme en $z^{-5}$.
+  \end{itemize}
+\end{enumerate}
+
+Les composantes $B_i$ et la phase fluide n'ont pas été comparées.
 
 \paragraph{En astrophysique.} Aucune application n'a été trouvée, et aucune n'est avancée. Ces fonctions vivent en
 mécanique statistique à deux dimensions ; un chemin de là vers une observable astrophysique serait une idée

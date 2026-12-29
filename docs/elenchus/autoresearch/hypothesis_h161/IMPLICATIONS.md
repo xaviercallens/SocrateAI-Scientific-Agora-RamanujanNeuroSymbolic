@@ -59,9 +59,22 @@ would have to be compared with.
    the order parameter of the ordered phase is a quotient of the shape Q(x)Q(x^5)/Q(x^3)^2 with
    Q(x) = (x;x)_inf, in Baxter's own variable. **[Literature, from memory, not opened; the exact formula must be
    checked before any use]** The determinant D of the theorem is -Q(x^3)Q(x^15)/Q(x^5)^2: the same three
-   ingredients (Q at arguments in ratio 1, 3, 5 up to a dilation), in another arrangement. Whether D, or the
-   components A_i and B_i, are sublattice quantities of the hard-hexagon model in some regime is a precise
-   question that one reading of Baxter's paper would settle. **[Conjecture]**
+   ingredients (Q at arguments in ratio 1, 3, 5 up to a dilation), in another arrangement.
+   **Update, 2026-12-29: partly settled.** Details, scripts and caveats are in `PHYSIQUE_2026-12-29.md` § 1.
+   The source is Baxter's formulas as quoted by [Campbell2024RRStatMech]; the original paper was not opened.
+   - **[Layer-0] Densities.** In the ordered regime, u = H/G = (xz)^(-1/5), where z is the activity. The
+     sublattice densities are rho1 = C A0(x^3) and rho2 = rho3 = C x^2 A2(x^3), with
+     C = f(-x,-x^4) P(x^3) / Q(x^3)^2 and P the norm factor of the proof. This holds on 84-87 exact
+     coefficients.
+   - **[Layer-0] Checks on the quoted formulas.** rho1 - rho2 gives the order parameter quoted above. The mean
+     density (rho1 + 2 rho2)/3 equals z dln(kappa)/dz on 40 coefficients, once the prefactor of kappa is
+     corrected to x^(-1/3).
+   - **[Proof] + [Layer-0] D and the order parameter.** D is the order parameter
+     eta(t)eta(5t)/eta(3t)^2 under the Fricke involution t -> -1/(15t), times -(sqrt5/3) x^(-1/3). This is a
+     one-line eta computation, checked numerically to 1e-40.
+   - **[Interpretation] What H161 adds.** The ratio rho1/rho2 already follows from step 1 of the proof. What
+     H161 adds is that the common factor C is a single product.
+   - **[Conjecture] Still open.** Is A1 a Baxter quantity? Do the B_i match quantities of the fluid phase?
 2. **The Lee-Yang conformal field theory.** Up to powers of q, G and H are the two characters of the minimal
    model M(2,5), which describes the Yang-Lee edge singularity. **[Literature: Cardy1985; the identification of the
    characters is standard and quoted from memory]** The 3-dissection sorts the states of each character by their

@@ -1,0 +1,18 @@
+=== 1. Comparing live re-runs against experiments/outputs_round13/ ===
+  [H155] exit_code=1 (stored=1, match=True), stderr_empty=True, seconds=120.2s (stored=111.6s), strict_json_diffs=0
+  [H156] exit_code=2 (stored=2, match=True), stderr_empty=True, seconds=136.3s (stored=122.0s), strict_json_diffs=0
+  [H159] exit_code=0 (stored=0, match=True), stderr_empty=True, seconds=68.0s (stored=68.9s), strict_json_diffs=0
+  [H161] exit_code=0 (stored=0, match=True), stderr_empty=True, seconds=322.2s (stored=112.2s), strict_json_diffs=0
+
+=== 2. Cross-checking all 9 outputs_round13 vs results/*.json and log_round13.tsv ===
+  [H153] status=known (ok=True), exit=0 (ok=True), run_diffs=0, detail_diffs=0, log_metric_ok=True, log_disp_ok=True, score_sum_ok=True, stderr_0=True
+  [H154] status=inconclusive (ok=True), exit=1 (ok=True), run_diffs=0, detail_diffs=0, log_metric_ok=True, log_disp_ok=True, score_sum_ok=True, stderr_0=True
+  [H155] status=inconclusive (ok=True), exit=1 (ok=True), run_diffs=0, detail_diffs=0, log_metric_ok=True, log_disp_ok=True, score_sum_ok=True, stderr_0=True
+  [H156] status=false (ok=True), exit=2 (ok=True), run_diffs=0, detail_diffs=0, log_metric_ok=True, log_disp_ok=True, score_sum_ok=True, stderr_0=True
+  [H157] status=false (ok=True), exit=2 (ok=True), run_diffs=0, detail_diffs=0, log_metric_ok=True, log_disp_ok=True, score_sum_ok=True, stderr_0=True
+  [H158] status=false (ok=True), exit=2 (ok=True), run_diffs=0, detail_diffs=0, log_metric_ok=True, log_disp_ok=True, score_sum_ok=True, stderr_0=True
+  [H159] status=known (ok=True), exit=0 (ok=True), run_diffs=0, detail_diffs=0, log_metric_ok=True, log_disp_ok=True, score_sum_ok=True, stderr_0=True
+  [H160] status=known (ok=True), exit=0 (ok=True), run_diffs=0, detail_diffs=0, log_metric_ok=True, log_disp_ok=True, score_sum_ok=True, stderr_0=True
+  [H161] status=keep (ok=True), exit=0 (ok=True), run_diffs=0, detail_diffs=0, log_metric_ok=True, log_disp_ok=True, score_sum_ok=True, stderr_0=True
+
+ALL STEP 5 RE-RUN AND OUTPUT CONSISTENCY CHECKS PASSED.

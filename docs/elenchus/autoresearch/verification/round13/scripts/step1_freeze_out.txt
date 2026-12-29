@@ -1,0 +1,33 @@
+HEAD    = 34e2c2709dc7dd4aba83df2358468b91f336d953
+0e2f2b2 = 0e2f2b28f12c3622e2c2c4b5948c36f269ac0b17
+19541bc = 19541bc8e0a1b972e5c0f7cb6649cc49a094c2b5
+34e2c27 = 34e2c2709dc7dd4aba83df2358468b91f336d953
+commit 0e2f2b2: 0e2f2b28f12c3622e2c2c4b5948c36f269ac0b17 2026-12-29 08:04:11 +0100 | feat(rama): RAMA v3 (two-product stage, Cramer stage, families, prior-art lookups) and round 13 frozen (H153 to H160) before any run
+commit 19541bc: 19541bc8e0a1b972e5c0f7cb6649cc49a094c2b5 2026-12-29 08:13:56 +0100 | feat(elenchus): H161 frozen after the run of H153 to H160 and before its own run: the closed forms of the 3-dissections on new data, u from the Rogers-Ramanujan sums
+commit 34e2c27: 34e2c2709dc7dd4aba83df2358468b91f336d953 2026-12-29 08:17:27 +0100 | feat(elenchus): run of round 13 (H153 to H161): results, log, register; the closed-form 3-dissection of u and 1/u kept as OPEN (H161)
+outputs/results present at 0e2f2b2: 0
+outputs/results present at 19541bc: 0
+TSV unchanged between 19541bc and HEAD (34e2c27): OK
+TSV diff 0e2f2b2 -> 19541bc: +1 / -0
+
+Checking 15 rows from round13_frozen_sha256.tsv:
+  [H153] freeze@0e2f2b2: file==prefix OK, stmt_sha OK, inline_sha OK, script==HEAD OK
+  [H154] freeze@0e2f2b2: file==prefix OK, stmt_sha OK, inline_sha OK, script==HEAD OK
+  [H155] freeze@0e2f2b2: file==prefix OK, stmt_sha OK, inline_sha OK, script==HEAD OK
+  [H156] freeze@0e2f2b2: file==prefix OK, stmt_sha OK, inline_sha OK, script==HEAD OK
+  [H157] freeze@0e2f2b2: file==prefix OK, stmt_sha OK, inline_sha OK, script==HEAD OK
+  [H158] freeze@0e2f2b2: file==prefix OK, stmt_sha OK, inline_sha OK, script==HEAD OK
+  [H159] freeze@0e2f2b2: file==prefix OK, stmt_sha OK, inline_sha OK, script==HEAD OK
+  [H160] freeze@0e2f2b2: file==prefix OK, stmt_sha OK, inline_sha OK, script==HEAD OK
+  [H161] freeze@19541bc: file==prefix OK, stmt_sha OK, inline_sha OK, script==HEAD OK
+  [shared] docs/elenchus/autoresearch/experiments/r13_common.py: freeze==HEAD==TSV (c12b450620f9...) OK
+  [shared] docs/elenchus/autoresearch/experiments/r13_count.py: freeze==HEAD==TSV (b42e00bf4e24...) OK
+  [shared] scripts/rama_v3.py: freeze==HEAD==TSV (7631a6ed0464...) OK
+  [shared] scripts/rama_v2.py: freeze==HEAD==TSV (df30d0d34a19...) OK
+  [shared] scripts/rama_search.py: freeze==HEAD==TSV (76772740428a...) OK
+  [shared] docs/elenchus/rama/compiled_specs.json: freeze==HEAD==TSV (95e0e7b617f0...) OK
+
+Files touched in 19541bc: ['docs/elenchus/autoresearch/experiments/h161.py', 'docs/elenchus/autoresearch/hypotheses/H161.md', 'docs/elenchus/autoresearch/round13_frozen_sha256.tsv']
+Experiment/tool scripts touched in 34e2c27: []
+
+ALL STEP 1 FREEZE CHECKS PASSED.

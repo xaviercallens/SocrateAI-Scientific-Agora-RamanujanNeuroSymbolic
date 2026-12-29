@@ -1,0 +1,25 @@
+=== Step 4: Adversarial tool review of scripts/rama_v3.py ===
+[1] _euler_int exact for c[0]==1 (including negative floor div); on c=[2,4,6,8] (c[0]!=1) returns [4, -4, 4].
+[2a] dissection_v3(u[:151], (3,)) result: IndexError: list index out of range
+[2b] pool_members with len(ser)=100, pool_n=101 on 's r=1 * t3[15] / t2[15]': len(bare)=100, idx100_got=353417 vs true=-1292287 (corrupted=True)
+[3] Dilated Y (dilation=2, period=16 <= 30): rs.search accepts=True (dilation=2, len(period)=16), _passes_filter=False, two_product_stage accepts=False
+[4] Exponent=15: rs.search=True, _passes_filter=False; Scale=9: rs.search=True, _passes_filter=False
+[5] Unshifted sum C = X + Y (C[0] = 2, e = 0): two_product_stage accepts=False
+
+--- Exact coefficient thresholds around 50 per component (P = 15) ---
+  L=47 (3L=141): H154 stages={('s', 0): None, ('s', 1): None, ('s', 2): None, ('1/s', 0): None, ('1/s', 1): None, ('1/s', 2): None}, H155 D accepted=False
+  L=48 (3L=144): H154 stages={('s', 0): None, ('s', 1): None, ('s', 2): None, ('1/s', 0): None, ('1/s', 1): None, ('1/s', 2): None}, H155 D accepted=False
+  L=49 (3L=147): H154 stages={('s', 0): 'two products', ('s', 1): 'product', ('s', 2): 'product', ('1/s', 0): 'product', ('1/s', 1): 'two products', ('1/s', 2): None}, H155 D accepted=True
+  L=50 (3L=150): H154 stages={('s', 0): 'two products', ('s', 1): 'product', ('s', 2): 'product', ('1/s', 0): 'product', ('1/s', 1): 'two products', ('1/s', 2): 'product'}, H155 D accepted=True
+  L=51 (3L=153): H154 stages={('s', 0): 'two products', ('s', 1): 'product', ('s', 2): 'product', ('1/s', 0): 'product', ('1/s', 1): 'two products', ('1/s', 2): 'product'}, H155 D accepted=True
+selftest ok: True kmul: True cal: 12 / 12 late: 6 / 6 decoys: 0 / 12 canaries: 0 / 12 outside_pool: 0 / 6
+PASS: test_cramer_formulas_fail_on_a_changed_series
+PASS: test_cramer_formulas_hold
+PASS: test_euler_int_matches_rama_search
+PASS: test_family_u_is_round12_u
+PASS: test_kmul_equals_schoolbook
+PASS: test_selftest_small
+L= 49 s 0 first= s r=1 * t3[15] / t7[15] coef= 1 shift= 1 late= True per2= 15 second= (x^2;x^15)_inf (x^3;x^15)_inf^2 (x^7;x^15)_inf^2 (x^8;x^15)_inf^2 (x^12;x^15)_inf^2 (x^13;x^15)_inf / ((x^1;x^15)_inf (x^4;x^15)_inf (x^5;x^15)_inf^2 (x^6;x^15)_inf (x^9;x^15)_inf (x^10;x^15)_inf^2 (x^11;x^15)_inf (x^14;x^15)_inf)  with x = q
+L= 49 1/s 1 first= 1/s r=0 * t1[15] / t6[15] coef= 1 shift= 1 late= True per2= 15 second= (x^1;x^15)_inf (x^4;x^15)_inf^2 (x^6;x^15)_inf^2 (x^9;x^15)_inf^2 (x^11;x^15)_inf^2 (x^14;x^15)_inf / ((x^2;x^15)_inf (x^3;x^15)_inf (x^5;x^15)_inf^2 (x^7;x^15)_inf (x^8;x^15)_inf (x^10;x^15)_inf^2 (x^12;x^15)_inf (x^13;x^15)_inf)  with x = q
+L= 50 s 0 first= s r=1 * t3[15] / t2[15] coef= -1 shift= 0 late= False per2= 15 second= -1 * q^1 * (x^2;x^15)_inf^2 (x^3;x^15)_inf^2 (x^7;x^15)_inf (x^8;x^15)_inf (x^12;x^15)_inf^2 (x^13;x^15)_inf^2 / ((x^1;x^15)_inf (x^4;x^15)_inf (x^5;x^15)_inf^2 (x^6;x^15)_inf (x^9;x^15)_inf (x^10;x^15)_inf^2 (x^11;x^15)_inf (x^14;x^15)_inf)  with x = q
+L= 50 1/s 1 first= 1/s r=0 * t2[15] / t3[15] coef= 1 shift= 0 late= False per2= 15 second= q^1 * (x^1;x^15)_inf (x^6;x^15)_inf (x^9;x^15)_inf (x^14;x^15)_inf / ((x^5;x^15)_inf (x^7;x^15)_inf (x^8;x^15)_inf (x^10;x^15)_inf)  with x = q

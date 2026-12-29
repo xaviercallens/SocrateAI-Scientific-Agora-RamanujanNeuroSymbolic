@@ -1,0 +1,800 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{corollaire}[theoreme]{Corollaire}
+\theoremstyle{definition}
+\newtheorem{definition}[theoreme]{Définition}
+\newtheorem{rappel}[theoreme]{Rappel}
+\newtheorem{exemple}[theoreme]{Exemple}
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\poch}[2]{(#1;#2)_\infty}
+
+\lstdefinelanguage{lean}{
+  morekeywords={theorem,def,namespace,end,by,let,intro,have,at,simp,only,rw,grind,constructor,Int,Prop,fun},
+  sensitive=true, morecomment=[l]{--}, morecomment=[n]{/-}{-/}, morestring=[b]"}
+\lstset{language=lean,basicstyle=\ttfamily\small,keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,columns=fullflexible,frame=single,
+  backgroundcolor=\color{gray!6},breaklines=true,showstringspaces=false}
+
+\newenvironment{statut}{\begin{center}\begin{minipage}{0.93\linewidth}\hrule\smallskip\small}{\smallskip\hrule\end{minipage}\end{center}}
+
+\title{Une 3-dissection de la fraction continue\\ de Rogers--Ramanujan\\[4pt]
+\large Démonstration à la main, avec les rappels, les calculs et Lean~4}
+\author{Projet SocrateAI -- Ramanujan neuro-symbolique (hypothèse H161)\\ \small rédigé par un agent IA (Claude), 29 décembre 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{statut}
+\textbf{Statut.} Résultat \emph{prouvé (preuve écrite), introuvable dans les sources consultées}. Ce n'est pas une
+revendication de nouveauté : les sources consultées sont l'article de Hirschhorn et Roselin (2010), lu en entier,
+qui donne les 2-, 4- et 5-dissections mais pas la 3-dissection ; les livres d'Andrews--Berndt et de Hirschhorn
+n'ont \emph{pas} été ouverts. La preuve a été relue par un modèle d'une autre famille (Gemini, via \texttt{agy}) ;
+elle n'a été relue par aucun humain. Ce document en est la version détaillée : chaque calcul numérique
+présenté ici a été refait par un script en arithmétique entière exacte. Les identités polynomiales de la preuve
+sont vérifiées par Lean~4 (section~\ref{sec:lean}) ; les deux théorèmes classiques utilisés (produit triple de
+Jacobi, relation de Weierstrass) ne sont pas formalisés ici.
+\end{statut}
+
+\tableofcontents
+
+%======================================================================
+\section{Ce que dit le théorème, en une page}
+%======================================================================
+
+La fraction continue de Rogers--Ramanujan, sans son facteur $q^{1/5}$, est la série
+\[
+u(q)\;=\;\cfrac{1}{1+\cfrac{q}{1+\cfrac{q^2}{1+\cfrac{q^3}{1+\cdots}}}}
+\;=\;1-q+q^2-q^4+q^5-q^6+q^7-q^9+2q^{10}-3q^{11}+\cdots
+\]
+Toute série $f=\sum c_nq^n$ se découpe selon le reste de $n$ modulo $3$ :
+\[
+f(q)=F_0(q^3)+q\,F_1(q^3)+q^2F_2(q^3),\qquad F_i(x)=\sum_{k\ge 0}c_{3k+i}\,x^k .
+\]
+C'est la \emph{3-dissection} de $f$. Ramanujan a écrit, dans son \og cahier perdu\fg, la \emph{5-dissection} de
+$u$ et de $1/u$ : chaque morceau y est un produit infini simple. La question de H161 était : \emph{que vaut la
+3-dissection ?} La réponse, démontrée ci-dessous pour toute valeur de $q$ (au sens des séries formelles), est :
+
+\begin{theoreme}[H161]\label{thm:principal}
+On pose $x=q^3$, $\br{r}=\poch{x^r}{x^{15}}=\prod_{n\ge0}(1-x^{r+15n})$ et $j_r=\br{r}\br{15-r}\br{15}$. Écrivons
+\[
+u=A_0+qA_1+q^2A_2,\qquad \frac1u=B_0+qB_1+q^2B_2,\qquad A_i,B_i\in\Z[[x]].
+\]
+Alors
+\begin{align*}
+A_0&=\frac{j_7-x\,j_2}{P}, & A_1&=-\frac{j_2^2\,j_3\,j_7^2}{j_1\,j_4\,j_5^2\,j_6}, & A_2&=\frac{j_3}{P},\\[4pt]
+B_0&=\frac{j_1\,j_4\,j_6^3}{j_2\,j_3\,j_5^2\,j_7}, & B_1&=B_0\,\frac{j_2}{j_3}+x\,\frac{j_1\,j_6}{j_5\,j_7}, &
+B_2&=x\,\frac{j_1^2\,j_4^2\,j_6}{j_2\,j_3\,j_5^2\,j_7},
+\end{align*}
+avec $P=\dfrac{j_1\,j_4\,j_5^2\,j_6}{j_2\,j_3^2\,j_7}$. De plus
+\[
+D:=A_1B_0-x\,A_2B_2=-\frac{j_3\,j_6}{j_5^2}=-\frac{\poch{x^3}{x^3}\,\poch{x^{15}}{x^{15}}}{\poch{x^5}{x^5}^2}.
+\]
+\end{theoreme}
+
+Quatre des six morceaux ($A_1,A_2,B_0,B_2$) sont des produits infinis simples ; les deux autres ($A_0$, $B_1$)
+sont des sommes de deux produits. Le nombre $D$ est un \og quotient êta\fg{} de niveau~15.
+
+\paragraph{Plan de la preuve.} Six étapes, toutes élémentaires sauf une :
+\begin{enumerate}[label=\arabic*.,nosep]
+\item découper le numérateur $N$ et le dénominateur $T$ de $u=N/T$ modulo 3 (produit triple de Jacobi) ;
+\item une identité de \og réseau\fg{} : $E^2=j_6K-x\,j_3M$ (deux séries d'Euler multipliées) ;
+\item la norme : $\prod_{\omega^3=1}T(\omega q)$ et $\prod N(\omega q)$ calculées de deux façons ;
+\item la division $u=N/T$ par la méthode de la quantité conjuguée : $A_0,A_2,B_0,B_1$ tombent ;
+\item six relations à trois termes (Weierstrass) et trois \og certificats\fg{} polynomiaux : $A_1,B_2,D$ ;
+\item réécriture avec les crochets $\br r$.
+\end{enumerate}
+Le seul ingrédient non élémentaire est la relation à trois termes de Weierstrass (étape~5), admise ici.
+
+%======================================================================
+\section{Rappels}
+%======================================================================
+
+\subsection{Séries formelles}
+
+\begin{rappel}
+$\Z[[q]]$ est l'anneau des suites $(c_n)_{n\ge0}$ d'entiers, notées $\sum c_nq^n$, avec le produit de Cauchy
+$\bigl(\sum a_nq^n\bigr)\bigl(\sum b_nq^n\bigr)=\sum_n\bigl(\sum_{k=0}^n a_kb_{n-k}\bigr)q^n$. Aucune question de
+convergence : chaque coefficient d'un produit est une somme \emph{finie}. C'est un anneau intègre (regarder les
+termes de plus bas degré).
+\end{rappel}
+
+\begin{lemme}\label{lem:inv}
+Une série $f=1+c_1q+c_2q^2+\cdots$ de terme constant $1$ est inversible dans $\Z[[q]]$.
+\end{lemme}
+\begin{proof}
+On cherche $g=\sum d_nq^n$ avec $fg=1$ : $d_0=1$ et, pour $n\ge1$, $\sum_{k=0}^nc_kd_{n-k}=0$, soit
+$d_n=-\sum_{k=1}^nc_kd_{n-k}$. Récurrence : les $d_n$ existent, sont uniques et entiers.
+\end{proof}
+
+\begin{exemple}
+$1/(1-q)=1+q+q^2+\cdots$ ; et $1/(1-q^2-q^3)=1+q^2+q^3+q^4+2q^5+2q^6+3q^7+\cdots$
+(récurrence $d_n=d_{n-2}+d_{n-3}$).
+\end{exemple}
+
+\begin{definition}[produits infinis]
+Pour $a\in\{q,q^2,\dots\}$ (ou plus généralement $a$ sans terme constant), on pose
+$\poch{a}{q}=\prod_{n\ge0}(1-aq^n)$ et $(a,b,c;q)_\infty=\poch aq\poch bq\poch cq$.
+Le produit a un sens : modulo $q^m$, seuls les facteurs $1-aq^n$ avec $aq^n$ de degré $<m$ comptent,
+et il y en a un nombre fini.
+\end{definition}
+
+Avec $x=q^3$, on utilisera les quinze séries $\br r=\poch{x^r}{x^{15}}$, $1\le r\le15$, et
+\[
+E:=\poch xx=\prod_{n\ge1}(1-x^n)=\br1\br2\cdots\br{15}
+\]
+(chaque entier $n\ge1$ a un unique reste $r\in\{1,\dots,15\}$ modulo 15). Enfin
+$j_r=\br r\br{15-r}\br{15}$ pour $1\le r\le7$, et l'on prolonge par $j_{15-r}=j_r$. Chaque $j_r$ a pour terme
+constant~1. Pour les calculs à la main, on retiendra :
+\[
+j_1\equiv1-x,\quad j_2\equiv1-x^2,\quad j_3\equiv1-x^3,\quad j_4\equiv j_5\equiv j_6\equiv j_7\equiv1\pmod{x^4}.
+\]
+
+\subsection{La fraction continue et les identités de Rogers--Ramanujan}
+
+Les deux \emph{fonctions de Rogers--Ramanujan} sont
+\[
+G(q)=\sum_{n\ge0}\frac{q^{n^2}}{(q;q)_n},\qquad H(q)=\sum_{n\ge0}\frac{q^{n^2+n}}{(q;q)_n},\qquad
+(q;q)_n=(1-q)\cdots(1-q^n).
+\]
+\begin{rappel}[identités de Rogers--Ramanujan, 1894--1917]
+\[
+G(q)=\frac{1}{\poch{q}{q^5}\poch{q^4}{q^5}},\qquad H(q)=\frac{1}{\poch{q^2}{q^5}\poch{q^3}{q^5}}.
+\]
+\end{rappel}
+Elles sont démontrées en Lean dans une formalisation incluse dans le dépôt (section~\ref{sec:lean}). Le lien avec
+la fraction continue est classique : $u=H/G$. En multipliant le haut et le bas par $\poch{q^5}{q^5}$,
+\[
+u=\frac HG=\frac{N}{T},\qquad N=(q,q^4,q^5;q^5)_\infty,\qquad T=(q^2,q^3,q^5;q^5)_\infty .
+\]
+
+\subsection{Le produit triple de Jacobi}
+
+\begin{rappel}[Jacobi, 1829]
+Pour $p$ et $z$ tels que tout ait un sens (séries formelles en $p$, $z$ une puissance positive de $p$, ou $|p|<1$,
+$z\ne0$) :
+\[
+\sum_{n\in\Z}(-1)^nz^n\,p^{n(n-1)/2}=(z,\;p/z,\;p\,;\,p)_\infty .
+\]
+\end{rappel}
+\emph{Idée de preuve.} Le produit $F(z)$ du membre de droite vérifie $F(pz)=-z^{-1}F(z)$ (décaler $n$ d'un cran
+dans chaque facteur). Si $F(z)=\sum a_nz^n$, cela donne $a_{n}=-p^{\,n-1}a_{n-1}$, d'où
+$a_n=(-1)^np^{n(n-1)/2}a_0$ ; la constante $a_0=1$ demande un argument de plus (classique ; voir par exemple
+Hardy et Wright, \emph{An Introduction to the Theory of Numbers}, ch.~19 -- référence citée de mémoire).
+
+\paragraph{Application 1 : $N$ et $T$ comme séries.} Base $p=q^5$, $z=q$ : $(q,q^4,q^5;q^5)_\infty=N$ et l'exposant
+vaut $n+5n(n-1)/2=(5n^2-3n)/2$. Avec $z=q^2$, l'exposant vaut $(5n^2-n)/2$ :
+\[
+N=\sum_{n\in\Z}(-1)^nq^{(5n^2-3n)/2},\qquad T=\sum_{n\in\Z}(-1)^nq^{(5n^2-n)/2}.
+\]
+\emph{À la main} : pour $n=0,1,-1,2,-2$ on trouve les exposants $0,1,4,7,13$ pour $N$ et $0,2,3,9,11$ pour $T$ :
+\[
+N\equiv1-q-q^4+q^7,\qquad T\equiv1-q^2-q^3+q^9+q^{11}\pmod{q^{13}}.
+\]
+
+\paragraph{Application 2 : la forme (JTP) utilisée partout.} Base $x^{15}$, $z=x^r$ :
+\[
+\boxed{\;\sum_{k\in\Z}(-1)^k\,x^{(15k^2+(2r-15)k)/2}=j(x^r):=(x^r,x^{15-r},x^{15};x^{15})_\infty\;}
+\tag{JTP}
+\]
+Pour $1\le r\le 14$, $j(x^r)=j_r$. Pour $r=0$ les deux membres sont nuls (le facteur $1-x^0$ à droite ; à gauche
+les termes $k$ et $1-k$ se compensent).
+
+\paragraph{Application 3 : Euler.} Base $x^3$, $z=x$ : $(x,x^2,x^3;x^3)_\infty=\poch xx=E$, d'où le théorème
+pentagonal
+\[
+E=\sum_{m\in\Z}(-1)^m x^{(3m^2-m)/2}=1-x-x^2+x^5+x^7-\cdots
+\]
+
+\subsection{Racines cubiques de l'unité}\label{ssec:omega}
+
+Soit $\omega=e^{2i\pi/3}$. Alors $1+\omega+\omega^2=0$ et, pour tout $y$,
+\[
+(1-y)(1-\omega y)(1-\omega^2y)=1-y^3 .
+\]
+(Les racines du polynôme $1-Y^3$ sont $1,\omega^{-1},\omega^{-2}$.) Plus généralement
+$(A-y)(A-\omega y)(A-\omega^2y)=A^3-y^3$. Conséquence : pour $n\ge1$,
+\[
+\prod_{k=0}^{2}\bigl(1-(\omega^kq)^n\bigr)=
+\begin{cases}1-q^{3n}=1-x^n & \text{si } 3\nmid n,\\ (1-q^n)^3=(1-x^{n/3})^3 & \text{si } 3\mid n.\end{cases}
+\tag{$\star$}
+\]
+(Si $3\nmid n$, $\omega^n$ est une racine primitive et l'on applique la formule à $y=q^n$ ; si $3\mid n$, les
+trois facteurs sont égaux.) La substitution $q\mapsto\omega q$ est un automorphisme de l'anneau $\Z[\omega][[q]]$,
+qui fixe toute série en $x=q^3$.
+
+\subsection{Dissection}
+
+\begin{definition}
+Toute $f\in\Z[[q]]$ s'écrit de façon \emph{unique} $f=F_0(x)+qF_1(x)+q^2F_2(x)$ avec $F_i\in\Z[[x]]$, $x=q^3$ :
+les exposants de $F_0(x)$, $qF_1(x)$, $q^2F_2(x)$ sont respectivement $\equiv0,1,2\pmod3$.
+\end{definition}
+C'est cette unicité qu'on utilise : dès qu'on a écrit $u$ sous la forme $X_0+qX_1+q^2X_2$ avec des $X_i$ séries
+en $x$, on a $X_i=A_i$.
+
+\subsection{La relation à trois termes de Weierstrass (admise)}\label{ssec:W}
+
+Pour $r\in\Z$ on pose
+\[
+s(r)=x^{(r^2-15r)/30}\,j(x^r),\qquad j(x^r)=(x^r,x^{15-r},x^{15};x^{15})_\infty ,
+\]
+(avec les conventions $\poch{x^{-m}}{x^{15}}=(1-x^{-m})\poch{x^{15-m}}{x^{15}}$ etc. : ce sont des séries de
+Laurent en $x^{1/30}$).
+
+\begin{lemme}\label{lem:s}
+$s(-r)=-s(r)$, $s(r+15)=-s(r)$, $s(15-r)=s(r)$, $s(0)=s(15)=0$.
+\end{lemme}
+\begin{proof}
+On a $\poch{x^{-r}}{x^{15}}=(1-x^{-r})\poch{x^{15-r}}{x^{15}}$ et
+$\poch{x^{15+r}}{x^{15}}=\poch{x^r}{x^{15}}/(1-x^r)$, donc
+\begin{gather*}
+j(x^{-r})=\frac{1-x^{-r}}{1-x^r}\,j(x^r)=-x^{-r}j(x^r),\\
+s(-r)=x^{(r^2+15r)/30}\cdot(-x^{-r})\,j(x^r)=-x^{(r^2-15r)/30}j(x^r)=-s(r).
+\end{gather*}
+Même calcul pour $r+15$ : $j(x^{r+15})=-x^{-r}j(x^r)$ et l'exposant devient
+$\frac{(r+15)^2-15(r+15)}{30}-r=\frac{r^2-15r}{30}$. Enfin $s(15-r)=-s(-r)=s(r)$, et $j(1)=0$.
+\end{proof}
+
+\begin{rappel}[relation à trois termes]
+Pour tous entiers $a,b,c,d$ :
+\[
+s(a{+}b)s(a{-}b)s(c{+}d)s(c{-}d)-s(a{+}c)s(a{-}c)s(b{+}d)s(b{-}d)+s(a{+}d)s(a{-}d)s(b{+}c)s(b{-}c)=0.
+\tag{W}
+\]
+\end{rappel}
+C'est la relation classique entre fonctions $\sigma$ de Weierstrass (Whittaker et Watson, \emph{A Course of Modern
+Analysis}, §20.53 -- cité de mémoire, le livre n'a pas été ouvert). Passage de $\sigma$ à $s$ : avec
+$x^{15}=e^{2i\pi\tau}$ et $z=r\pi\tau/15$, $s(r)$ est une constante fois $x^{r^2/30}\theta_1(z,\tau)$, et
+$\theta_1$ est $\sigma$ multipliée par une constante et un facteur gaussien $e^{cz^2}$. Dans chacun des trois
+termes, la somme des carrés des quatre arguments vaut $2(a^2+b^2+c^2+d^2)$ : les facteurs gaussiens et les
+$x^{r^2/30}$ sont communs aux trois termes et s'en vont. L'annexe~\ref{ann:W} donne l'idée de la preuve.
+
+%======================================================================
+\section{Étape 1 : $N$ et $T$ modulo 3}
+%======================================================================
+
+\begin{proposition}\label{prop:etape1}
+Avec $M=j_4+x\,j_1$ et $K=j_7-x\,j_2$ :
+\[
+N=j_6-q\,M,\qquad T=K-q^2\,j_3 .
+\]
+\end{proposition}
+\begin{proof}
+Dans $N=\sum(-1)^nq^{(5n^2-3n)/2}$, on écrit $n=3k+s$ avec $s\in\{0,1,-1\}$. Alors $(-1)^n=(-1)^k(-1)^s$ et
+\[
+\frac{5(3k+s)^2-3(3k+s)}{2}=3\cdot\frac{15k^2+(10s-3)k}{2}+\frac{5s^2-3s}{2}.
+\]
+Donc la partie $s$ vaut $(-1)^sq^{(5s^2-3s)/2}\sum_k(-1)^kx^{(15k^2+(10s-3)k)/2}$. On reconnaît (JTP) avec
+$2r-15=10s-3$, soit $r=5s+6$ :
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$s$ & $r=5s+6$ & préfacteur $(-1)^sq^{(5s^2-3s)/2}$ & contribution\\
+\midrule
+$0$ & $6$ & $1$ & $j_6$\\
+$1$ & $11$ & $-q$ & $-q\,j_{11}=-q\,j_4$\\
+$-1$ & $1$ & $-q^4=-q\,x$ & $-q\,x\,j_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+D'où $N=j_6-q(j_4+xj_1)$. Pour $T$, l'exposant $(5n^2-n)/2$ donne $2r-15=10s-1$, $r=5s+7$ :
+$s=0\mapsto j_7$ ; $s=1\mapsto r=12$, préfacteur $-q^2$, contribution $-q^2j_3$ ;
+$s=-1\mapsto r=2$, préfacteur $-q^3=-x$, contribution $-x\,j_2$. D'où $T=(j_7-xj_2)-q^2j_3$.
+\end{proof}
+
+\paragraph{Vérification à la main (mod $x^4$).} $K\equiv1-x(1-x^2)=1-x+x^3$ et $M\equiv1+x(1-x)=1+x-x^2$.
+Alors $j_6-qM\equiv1-q-q^4+q^7$ (car $qM=q+qx-qx^2=q+q^4-q^7$) : c'est bien $N$ jusqu'à $q^{11}$.
+De même $K-q^2j_3\equiv1-q^3+q^9-q^2+q^{11}$ : c'est $T$.
+
+%======================================================================
+\section{Étape 2 : l'identité $E^2=j_6K-x\,j_3M$}
+%======================================================================
+
+\begin{proposition}\label{prop:etape2}
+$E^2=j_6\,K-x\,j_3\,M$.
+\end{proposition}
+\begin{proof}
+\emph{(a) Le carré d'Euler.} Par le théorème pentagonal,
+\[
+E^2=\sum_{(m,n)\in\Z^2}(-1)^{m+n}x^{(3m^2-m+3n^2-n)/2}.
+\]
+\emph{(b) Changement de variables.} On pose $a=2m+n$, $b=m-2n$. Deux identités se vérifient en développant :
+\[
+a^2+b^2=5(m^2+n^2),\qquad 3a-b=5(m+n).
+\]
+L'application $(m,n)\mapsto(a,b)$ est injective (déterminant $-5$), et son image est
+$\{(a,b):b\equiv3a\pmod5\}$ : si $b\equiv3a$, alors $m=(2a+b)/5$ et $n=(a-2b)/5$ sont entiers
+($2a+b\equiv5a\equiv0$ et $a-2b\equiv-5a\equiv0$). L'exposant devient
+\[
+\frac{3(m^2+n^2)-(m+n)}{2}=\frac{\tfrac35(a^2+b^2)-\tfrac15(3a-b)}{2}=\frac{3a^2-3a}{10}+\frac{3b^2+b}{10},
+\]
+et le signe $(-1)^{m+n}=(-1)^{(3a-b)/5}=(-1)^{3a-b}=(-1)^{a+b}$ (car $5$ est impair). Donc
+\[
+E^2=\sum_{c\bmod5}\Bigl(\sum_{a\equiv c}(-1)^ax^{(3a^2-3a)/10}\Bigr)\Bigl(\sum_{b\equiv3c}(-1)^bx^{(3b^2+b)/10}\Bigr).
+\]
+(On travaille dans les séries en $x^{1/5}$ ; tout est licite car, pour chaque exposant, il n'y a qu'un nombre fini
+de couples : la forme quadratique est définie positive.)
+
+\emph{(c) Chaque somme simple par (JTP).} Pour $a=5k+c$ :
+\[
+\frac{3a^2-3a}{10}=\frac{15k^2+(6c-3)k}{2}+\frac{3c^2-3c}{10},
+\]
+donc $2r-15=6c-3$, $r=3c+6$, préfacteur $(-1)^cx^{(3c^2-3c)/10}$. Pour $b=5k+d$ :
+$\frac{3b^2+b}{10}=\frac{15k^2+(6d+1)k}{2}+\frac{3d^2+d}{10}$, donc $r=3d+8$, préfacteur
+$(-1)^dx^{(3d^2+d)/10}$. On choisit $c,d\in\{-2,\dots,2\}$ avec $d\equiv3c$ :
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$c$ & $d$ & somme sur $a$ ($r=3c+6$) & somme sur $b$ ($r=3d+8$) & produit\\
+\midrule
+$0$ & $0$ & $j_6$ & $j_8=j_7$ & $j_6j_7$\\
+$1$ & $-2$ & $-j_9=-j_6$ & $x\,j_2$ & $-x\,j_2j_6$\\
+$2$ & $1$ & $x^{3/5}j_{12}=x^{3/5}j_3$ & $-x^{2/5}j_{11}=-x^{2/5}j_4$ & $-x\,j_3j_4$\\
+$-1$ & $2$ & $-x^{3/5}j_3$ & $x^{7/5}j_{14}=x^{7/5}j_1$ & $-x^2j_1j_3$\\
+$-2$ & $-1$ & $0$ \ ($r=0$) & & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{(d) Somme.} $j_6j_7-xj_2j_6-xj_3j_4-x^2j_1j_3=j_6(j_7-xj_2)-xj_3(j_4+xj_1)=j_6K-xj_3M$.
+\end{proof}
+
+\paragraph{Vérification à la main (mod $x^4$).} $E\equiv1-x-x^2$, donc $E^2\equiv1-2x-x^2+2x^3$. Et
+$j_6K-xj_3M\equiv(1-x+x^3)-x(1+x-x^2)=1-2x-x^2+2x^3$. \checkmark
+
+Dans la suite on note $W=j_6K-xj_3M$ ; on vient de voir que $W=E^2$.
+
+%======================================================================
+\section{Étape 3 : les deux cubes}
+%======================================================================
+
+\begin{proposition}\label{prop:etape3}
+\[
+K^3-x^2j_3^3=E^2P,\qquad j_6^3-xM^3=E^2R,\qquad
+P=\frac{j_1j_4j_5^2j_6}{j_2j_3^2j_7},\quad R=\frac{j_2j_3j_5^2j_7}{j_1j_4j_6^2}.
+\]
+\end{proposition}
+\begin{proof}
+On calcule $\prod_{k=0}^2T(\omega^kq)$ de deux façons.
+
+\emph{Par l'étape 1.} $K$ et $j_3$ sont des séries en $x$, invariantes par $q\mapsto\omega q$, et $q^2\mapsto
+\omega^{2k}q^2$. Donc $\prod_k(K-\omega^{2k}q^2j_3)=K^3-q^6j_3^3=K^3-x^2j_3^3$ (section~\ref{ssec:omega}, avec $y=q^2j_3$ ;
+$\omega^{2k}$ parcourt aussi les trois racines).
+
+\emph{Par le produit.} $T=\prod_{n\ge1,\;n\equiv0,2,3\,(5)}(1-q^n)$. Par $(\star)$ :
+\[
+\prod_kT(\omega^kq)=\prod_{\substack{n\equiv0,2,3\,(5)\\3\nmid n}}(1-x^n)\;\cdot\prod_{\substack{m\ge1\\3m\equiv0,2,3\,(5)}}(1-x^m)^3 .
+\]
+Or $3m\equiv0,2,3\pmod5\iff m\equiv0,4,1\pmod5$ ($3\cdot4=12\equiv2$, $3\cdot1=3$). Passons aux restes modulo 15.
+Les $n\equiv0,2,3\pmod5$ ont pour restes $\{2,3,5,7,8,10,12,13,15\}$ ; on retire les multiples de~3
+($3,12,15$) : il reste $\{2,5,7,8,10,13\}$. Les $m\equiv0,1,4\pmod5$ ont pour restes
+$\{1,4,5,6,9,10,11,14,15\}$. Donc
+\[
+K^3-x^2j_3^3=\br2\br5\br7\br8\br{10}\br{13}\cdot\bigl(\br1\br4\br5\br6\br9\br{10}\br{11}\br{14}\br{15}\bigr)^3 .
+\]
+On compare à $E^2=\prod_{r=1}^{15}\br r^2$ en comptant les exposants :
+\begin{center}\small
+\begin{tabular}{l*{15}{c}}
+\toprule
+$r$ & 1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+\midrule
+exposant dans $K^3-x^2j_3^3$ & 3&1&0&3&4&3&1&1&3&4&3&0&1&3&3\\
+moins 2 (division par $E^2$) & 1&$-1$&$-2$&1&2&1&$-1$&$-1$&1&2&1&$-2$&$-1$&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+La dernière ligne est exactement celle de $P=j_1j_4j_5^2j_6/(j_2j_3^2j_7)$ : par exemple $\br{15}$ apparaît
+$5$ fois au numérateur ($j_1,j_4,j_5^2,j_6$) et $4$ fois au dénominateur, soit $1$. Même calcul pour $N$ :
+$N=\prod_{n\equiv0,1,4\,(5)}(1-q^n)$, $\prod_kN(\omega^kq)=\prod_k(j_6-\omega^kqM)=j_6^3-xM^3$, les restes de
+$n$ hors multiples de 3 sont $\{1,4,5,10,11,14\}$, ceux de $m$ ($m\equiv0,2,3\pmod5$) sont
+$\{2,3,5,7,8,10,12,13,15\}$, et l'on trouve $E^2R$.
+\end{proof}
+
+\paragraph{Vérification à la main (mod $x^4$).} $P\equiv\dfrac{1-x}{(1-x^2)(1-x^3)^2}\equiv(1-x)(1+x^2)(1+2x^3)
+\equiv1-x+x^2+x^3$. Alors $E^2P\equiv(1-2x-x^2+2x^3)(1-x+x^2+x^3)\equiv1-3x+2x^2+2x^3$, et
+$K^3-x^2j_3^3\equiv(1-x+x^3)^3-x^2\equiv1-3x+3x^2-x^3+3x^3-x^2=1-3x+2x^2+2x^3$. \checkmark
+
+%======================================================================
+\section{Étape 4 : la quantité conjuguée ; $A_0$, $A_2$, $B_0$, $B_1$}
+%======================================================================
+
+Comme au lycée, $\dfrac1{K-y}=\dfrac{K^2+Ky+y^2}{K^3-y^3}$. Avec $y=q^2j_3$ et $q^3=x$, $q^4=qx$, $q^5=q^2x$ :
+\begin{align*}
+(j_6-qM)(K^2+q^2j_3K+q^4j_3^2)
+&=j_6K^2+q^2j_3j_6K+q^4j_3^2j_6-qMK^2-q^3Mj_3K-q^5Mj_3^2\\
+&=\underbrace{K(j_6K-xj_3M)}_{q^0}+q\underbrace{(xj_3^2j_6-MK^2)}_{q^1}+q^2\underbrace{j_3(j_6K-xj_3M)}_{q^2}.
+\end{align*}
+Le dénominateur vaut $K^3-x^2j_3^3=E^2P$ (étape 3), le numérateur contient $W=E^2$ (étape 2). Par unicité de
+la dissection :
+\[
+A_0=\frac{KW}{E^2P}=\frac KP,\qquad A_1=\frac{xj_3^2j_6-MK^2}{E^2P},\qquad A_2=\frac{j_3W}{E^2P}=\frac{j_3}P.
+\]
+De même $1/u=T/N$ et $\frac1{j_6-z}=\frac{j_6^2+j_6z+z^2}{j_6^3-z^3}$ avec $z=qM$ :
+\[
+(K-q^2j_3)(j_6^2+qMj_6+q^2M^2)=j_6W+q\,MW+q^2(KM^2-j_3j_6^2),
+\]
+d'où
+\[
+B_0=\frac{j_6}{R},\qquad B_1=\frac MR,\qquad B_2=\frac{KM^2-j_3j_6^2}{E^2R}.
+\]
+Les formules de $A_0$, $A_2$, $B_0$ du théorème~\ref{thm:principal} en découlent ($B_0=j_6/R=j_1j_4j_6^3/(j_2j_3j_5^2j_7)$).
+Il reste $A_1$ et $B_2$ (dont le numérateur n'est pas visiblement un multiple de $E^2$), et la forme de $B_1$.
+
+\paragraph{Vérification à la main (mod $x^4$).} $A_0=K/P$ : on écrit
+$A_0=K\cdot\frac{j_2j_3^2j_7}{j_1j_4j_5^2j_6}\equiv\frac{1-x+x^3}{1-x}(1-x^2)(1-2x^3)$. Comme
+$\frac{1-x+x^3}{1-x}=1+\frac{x^3}{1-x}\equiv1+x^3$, on obtient $(1+x^3)(1-x^2)(1-2x^3)\equiv1-x^2-x^3$.
+Et $A_2=j_3/P\equiv\frac{(1-x^2)(1-3x^3)}{1-x}\equiv(1+x)(1-3x^3)\equiv1+x-3x^3$
+(car $(1-x^2)/(1-x)=1+x$).
+
+%======================================================================
+\section{Étape 5 : les relations de Weierstrass et les certificats}
+%======================================================================
+
+\subsection{Six relations à trois termes}
+
+Pour appliquer (W), on a besoin des exposants $e(r)=(r^2-15r)/30$ ; on les écrit en trentièmes :
+\begin{center}
+\begin{tabular}{l*{8}{c}}
+\toprule
+$r$ & 0&1&2&3&4&5&6&7\\
+\midrule
+$30\,e(r)$ & 0&$-14$&$-26$&$-36$&$-44$&$-50$&$-54$&$-56$\\
+\bottomrule
+\end{tabular}
+\end{center}
+avec $e(15-r)=e(r)$, de sorte que $s(r)=x^{e(r)}j_r$ pour $0\le r\le15$ (lemme~\ref{lem:s}).
+
+\begin{lemme}[R1]
+$j_3j_4j_7-j_2j_6j_7-x^2j_1j_2j_3=0$.
+\end{lemme}
+\begin{proof}[Démonstration à la main]
+(W) avec $(a,b,c,d)=(6,4,2,1)$. Les arguments sont
+$a\pm b=10,2$ ; $c\pm d=3,1$ ; $a\pm c=8,4$ ; $b\pm d=5,3$ ; $a\pm d=7,5$ ; $b\pm c=6,2$, tous entre $0$ et $15$,
+donc sans signe. Les trois termes :
+\begin{align*}
+s(10)s(2)s(3)s(1)&=x^{-(50+26+36+14)/30}\,j_5j_2j_3j_1=x^{-126/30}\,j_1j_2j_3j_5,\\
+s(8)s(4)s(5)s(3)&=x^{-(56+44+50+36)/30}\,j_7j_4j_5j_3=x^{-186/30}\,j_3j_4j_5j_7,\\
+s(7)s(5)s(6)s(2)&=x^{-(56+50+54+26)/30}\,j_7j_5j_6j_2=x^{-186/30}\,j_2j_5j_6j_7 .
+\end{align*}
+(W) donne $x^{-126/30}j_1j_2j_3j_5-x^{-186/30}j_3j_4j_5j_7+x^{-186/30}j_2j_5j_6j_7=0$. On multiplie par
+$x^{186/30}/j_5$ (et $186-126=60$, soit $x^2$) : $x^2j_1j_2j_3-j_3j_4j_7+j_2j_6j_7=0$.
+\end{proof}
+
+Le même calcul, avec les quadruplets suivants, donne :
+\begin{center}
+\begin{tabular}{clcl}
+\toprule
+& $(a,b,c,d)$ & divisé par & relation $=0$\\
+\midrule
+R1 & $(6,4,2,1)$ & $j_5$ & $j_3j_4j_7-j_2j_6j_7-x^2j_1j_2j_3$\\
+R2 & $(6,4,3,1)$ & $j_5$ & $j_3^2j_6-j_1j_7^2-x\,j_2^2j_4$\\
+R3 & $(6,4,1,0)$ & $j_5$ & $j_4^2j_7-j_3j_6^2-x^3j_1^2j_2$\\
+R4 & $(6,5,4,1)$ & $j_5$ & $j_2j_4j_6-j_1j_6j_7-x\,j_1j_3j_4$\\
+R5 & $(6,4,3,0)$ & $1$ & $j_3j_4^2j_6-j_1j_6^2j_7-x\,j_2j_3^2j_5$\\
+R6 & $(6,5,3,0)$ & $1$ & $j_3j_5^2j_6-j_2j_6^2j_7-x^2j_1j_3^2j_4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Exercice} (fait par le script) : pour R2, les trois termes valent $x^{-73/15}j_2^2j_4j_5$,
+$x^{-88/15}j_3^2j_5j_6$ et $x^{-88/15}j_1j_5j_7^2$.
+
+\paragraph{Contrôle à la main de R1 (mod $x^4$).} $j_3j_4j_7\equiv1-x^3$, $j_2j_6j_7\equiv1-x^2$,
+$x^2j_1j_2j_3\equiv x^2(1-x)=x^2-x^3$. Et $(1-x^3)-(1-x^2)-(x^2-x^3)=0$. \checkmark
+
+\subsection{Le certificat (C1) et la composante $A_1$}
+
+\begin{lemme}[C1]
+En posant $W=j_6K-xj_3M$, on a l'identité polynomiale (en $x,j_1,\dots,j_7$ indépendants)
+\[
+j_3\,(MK^2-x\,j_6j_3^2)-j_2j_7\,W\;=\;K\cdot\mathrm{R1}-x\,j_3\cdot\mathrm{R2}.
+\]
+\end{lemme}
+\begin{proof}[Démonstration à la main]
+Développons. À gauche :
+$j_3MK^2-xj_3^3j_6-j_2j_6j_7K+xj_2j_3j_7M$. À droite :
+\[
+Kj_3j_4j_7-Kj_2j_6j_7-x^2Kj_1j_2j_3-xj_3^3j_6+xj_1j_3j_7^2+x^2j_2^2j_3j_4 .
+\]
+Les termes $-xj_3^3j_6$ et $-j_2j_6j_7K$ sont communs. Il reste à voir, après division par $j_3$ :
+\[
+M(K^2+xj_2j_7)\overset?=Kj_4j_7-x^2Kj_1j_2+xj_1j_7^2+x^2j_2^2j_4 .
+\]
+On remplace $j_7=K+xj_2$ à droite :
+\begin{align*}
+&Kj_4(K+xj_2)-x^2Kj_1j_2+xj_1(K+xj_2)^2+x^2j_2^2j_4\\
+&=K^2(j_4+xj_1)+xKj_2(j_4+xj_1)+x^2j_2^2(j_4+xj_1)=M\,(K^2+xKj_2+x^2j_2^2),
+\end{align*}
+et à gauche $K^2+xj_2j_7=K^2+xj_2(K+xj_2)$ : c'est la même chose.
+\end{proof}
+
+\begin{corollaire}
+$A_1=-\dfrac{j_2^2j_3j_7^2}{j_1j_4j_5^2j_6}$.
+\end{corollaire}
+\begin{proof}
+R1 $=$ R2 $=0$, donc $j_3(MK^2-xj_6j_3^2)=j_2j_7W=j_2j_7E^2$. Par l'étape 4,
+$E^2PA_1=xj_3^2j_6-MK^2=-j_2j_7E^2/j_3$, d'où $A_1=-\dfrac{j_2j_7}{j_3P}=-\dfrac{j_2j_7\cdot j_2j_3^2j_7}{j_3\cdot j_1j_4j_5^2j_6}$.
+\end{proof}
+
+\paragraph{Vérification à la main (mod $x^4$).}
+$A_1\equiv-\frac{(1-x^2)^2(1-x^3)}{1-x}\equiv-(1-2x^2-x^3)(1+x+x^2+x^3)\equiv-(1+x-x^2-2x^3)$, soit
+$A_1\equiv-1-x+x^2+2x^3$. Or les coefficients $c_1,c_4,c_7,c_{10}$ de $u$ sont $-1,-1,1,2$. \checkmark
+
+\subsection{Les certificats (C2), (C3) ; $B_2$, $B_1$ et $D$}
+
+De la même façon (développer, puis remplacer $j_7=K+xj_2$, $j_4=M-xj_1$), on vérifie :
+\begin{align*}
+\text{(C2)}\quad& j_6(KM^2-j_3j_6^2)-xj_1j_4W=j_6\cdot\mathrm{R3}-x\,M\cdot\mathrm{R4},\\
+\text{(C3)}\quad& Mj_3j_4j_6-j_2j_4j_6^2-xj_2j_3^2j_5=\mathrm{R5}-j_6\cdot\mathrm{R4}.
+\end{align*}
+Ces trois certificats sont vérifiés par Lean (section~\ref{sec:lean}).
+
+\begin{itemize}
+\item \textbf{$B_2$.} (C2) donne $KM^2-j_3j_6^2=xj_1j_4W/j_6$, donc
+$B_2=\dfrac{xj_1j_4}{j_6R}=x\dfrac{j_1^2j_4^2j_6}{j_2j_3j_5^2j_7}$.
+\item \textbf{$B_1$.} $B_1=M/R$. Par (C3), $Mj_3j_4j_6=j_2j_4j_6^2+xj_2j_3^2j_5$ ; on divise par $j_3j_4j_6$ et
+par $R$ : $B_1=\dfrac{j_2j_6}{j_3R}+x\dfrac{j_2j_3j_5}{j_4j_6R}=B_0\dfrac{j_2}{j_3}+x\dfrac{j_1j_6}{j_5j_7}$.
+\item \textbf{$D$.} Avec les formules obtenues,
+\[
+A_1B_0=-\frac{j_2j_6^2j_7}{j_5^4},\qquad xA_2B_2=\frac{x^2j_1j_3^2j_4}{j_5^4},
+\qquad D=-\frac{j_2j_6^2j_7+x^2j_1j_3^2j_4}{j_5^4}=-\frac{j_3j_5^2j_6}{j_5^4}=-\frac{j_3j_6}{j_5^2}
+\]
+par R6.
+\end{itemize}
+
+\paragraph{Vérification à la main (mod $x^4$).}
+$B_0\equiv\frac{1-x}{(1-x^2)(1-x^3)}\equiv1-x+x^2$ ;
+$B_2\equiv x\frac{(1-x)^2}{1-x^2}\equiv x\frac{1-x}{1+x}\equiv x-2x^2+2x^3$ ;
+$B_1\equiv(1-x+x^2)\frac{1-x^2}{1-x^3}+x(1-x)\equiv(1-x+2x^3)+(x-x^2)=1-x^2+2x^3$ ;
+$D\equiv-(1-x^3)$. Et les coefficients de $1/u=1+q-q^3+q^5+q^6-q^7-2q^8+2q^{10}+2q^{11}+\cdots$ donnent bien
+$B_0\equiv1-x+x^2+0x^3$, $B_1\equiv1+0x-x^2+2x^3$, $B_2\equiv0+x-2x^2+2x^3$. \checkmark
+
+%======================================================================
+\section{Étape 6 : retour aux crochets}
+%======================================================================
+
+On remplace $j_r=\br r\br{15-r}\br{15}$ ; les puissances de $\br{15}$ se simplifient. Avec
+\[
+D_a=\br1\br4\br5^2\br6\br9\br{10}^2\br{11}\br{14},\qquad D_b=\br2\br3\br5^2\br7\br8\br{10}^2\br{12}\br{13},
+\]
+on obtient :
+\begin{align*}
+A_1&=-\br2^2\br3\br7^2\br8^2\br{12}\br{13}^2/D_a, \qquad A_2=\br2\br3^3\br7\br8\br{12}^3\br{13}/D_a,\\
+A_0&=\bigl(\br2\br3^2\br7^2\br8^2\br{12}^2\br{13}-x\,\br2^2\br3^2\br7\br8\br{12}^2\br{13}^2\bigr)/D_a,\\
+B_0&=\br1\br4\br6^3\br9^3\br{11}\br{14}/D_b,\qquad B_2=x\,\br1^2\br4^2\br6\br9\br{11}^2\br{14}^2/D_b,\\
+B_1&=B_0\,\frac{\br2\br{13}}{\br3\br{12}}+x\,\frac{\br1\br6\br9\br{14}}{\br5\br7\br8\br{10}},\qquad
+D=-\frac{\br3\br6\br9\br{12}}{\br5^2\br{10}^2}.
+\end{align*}
+Pour $D$ : $\poch{x^3}{x^3}=\br3\br6\br9\br{12}\br{15}$, $\poch{x^5}{x^5}=\br5\br{10}\br{15}$,
+$\poch{x^{15}}{x^{15}}=\br{15}$. \qed
+
+%======================================================================
+\section{Récapitulatif des contrôles numériques à la main}
+%======================================================================
+
+\paragraph{$u$ par division longue.} De $uT=N$ et $T\equiv1-q^2-q^3+q^9+q^{11}$ on tire la récurrence
+\[
+c_n=N_n+c_{n-2}+c_{n-3}-c_{n-9}-c_{n-11}\qquad(c_m=0\text{ pour }m<0),
+\]
+avec $N_0=1$, $N_1=N_4=-1$, $N_7=1$, les autres nuls jusqu'à $N_{12}$ :
+\begin{center}
+\begin{tabular}{l*{12}{c}}
+\toprule
+$n$ & 0&1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+$c_n$ & 1&$-1$&1&0&$-1$&1&$-1$&1&0&$-1$&2&$-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Par exemple $c_9=c_7+c_6-c_0=1-1-1=-1$ et $c_{11}=c_9+c_8-c_2-c_0=-1+0-1-1=-3$.
+
+\paragraph{Les six composantes.}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+composante & coefficients de $u$ (ou $1/u$) & formule mod $x^4$\\
+\midrule
+$A_0$ & $c_0,c_3,c_6,c_9=1,0,-1,-1$ & $1-x^2-x^3$\\
+$A_1$ & $c_1,c_4,c_7,c_{10}=-1,-1,1,2$ & $-1-x+x^2+2x^3$\\
+$A_2$ & $c_2,c_5,c_8,c_{11}=1,1,0,-3$ & $1+x-3x^3$\\
+$B_0$ & $1,-1,1,0$ & $1-x+x^2$\\
+$B_1$ & $1,0,-1,2$ & $1-x^2+2x^3$\\
+$B_2$ & $0,1,-2,2$ & $x-2x^2+2x^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le script (\texttt{verif\_main.py}) refait ces égalités sur 20 coefficients en $x$, et la vérification
+d'origine (\texttt{check\_proof.py}) sur 300.
+
+%======================================================================
+\section{Corollaires immédiats}
+%======================================================================
+
+\begin{corollaire}\label{cor:D2}
+$A_2B_0=D^2=\dfrac{j_3^2j_6^2}{j_5^4}$ et $A_1B_2=-x\dfrac{j_1j_2j_4j_7}{j_5^4}$.
+\end{corollaire}
+\begin{proof}
+$A_2B_0=\frac{j_2j_3^3j_7}{j_1j_4j_5^2j_6}\cdot\frac{j_1j_4j_6^3}{j_2j_3j_5^2j_7}=\frac{j_3^2j_6^2}{j_5^4}$ ; idem
+pour $A_1B_2$. \emph{À la main mod $x^4$} : $(1+x-3x^3)(1-x+x^2)=1-2x^3=(1-x^3)^2$. \checkmark
+\end{proof}
+
+\begin{corollaire}[relations de $u\cdot u^{-1}=1$]
+En séparant $\bigl(\sum q^iA_i\bigr)\bigl(\sum q^iB_i\bigr)=1$ selon les restes modulo 3 :
+\[
+A_0B_0+x(A_1B_2+A_2B_1)=1,\qquad A_0B_1+A_1B_0+xA_2B_2=0,\qquad A_0B_2+A_1B_1+A_2B_0=0 .
+\]
+\end{corollaire}
+\emph{Contrôle à la main de la troisième (mod $x^4$)} : $A_0B_2\equiv x-2x^2+x^3$,
+$A_1B_1\equiv-1-x+2x^2+x^3$, $A_2B_0\equiv1-2x^3$ ; la somme est nulle. \checkmark
+
+\begin{corollaire}
+$\dfrac{A_0}{A_2}=\dfrac{j_7-xj_2}{j_3}$ et $\dfrac{B_1}{B_0}=\dfrac{j_4+xj_1}{j_6}$ : les deux composantes qui ne
+sont pas des produits sont un produit fois une composante de la 3-dissection de $f(-q^2,-q^3)=T$, resp.
+$f(-q,-q^4)=N$ (étape~1).
+\end{corollaire}
+
+%======================================================================
+\section{Ce qui est nouveau, ce qui ne l'est pas, à quoi cela peut servir}
+%======================================================================
+
+\begin{itemize}
+\item \textbf{Classique :} les identités de Rogers--Ramanujan, le produit triple, le théorème pentagonal, la
+relation de Weierstrass ; les 2-, 4-, 5-dissections de $u$ (Ramanujan, Andrews, Hirschhorn).
+\item \textbf{Introuvable dans les sources consultées :} les sept formules du théorème~\ref{thm:principal} et la
+valeur de $D$. Comme les livres d'Andrews--Berndt et de Hirschhorn n'ont pas été ouverts, il est possible
+qu'elles soient connues.
+\item \textbf{La méthode} (découpage des numérateurs thêta modulo $m$, norme sur les racines $m$-ièmes, relations
+de Weierstrass trouvées par algèbre linéaire) n'a rien de propre à $m=3$ ni au module~5 ; c'est une piste pour
+les dissections que le programme RAMA n'a pas su fermer (H156 à H158), non essayée.
+\item \textbf{Physique (pistes, pas des résultats) :} $G$ et $H$ apparaissent dans le modèle des hexagones durs de
+Baxter (où le nombre 3 des sous-réseaux est naturel) et, à des puissances de $q$ près, comme les deux caractères
+du modèle minimal de Lee--Yang $M(2,5)$ ; la 3-dissection y trie les états par niveau modulo 3. Aucune
+application à l'astrophysique n'a été trouvée.
+\end{itemize}
+
+%======================================================================
+\section{Lean 4 : ce qui est vérifié par machine, et comment le lire}\label{sec:lean}
+%======================================================================
+
+\subsection{Qu'est-ce que Lean ?}
+
+Lean~4 est un \emph{assistant de preuve} : un langage où l'on écrit des énoncés et leurs preuves, et un programme
+qui vérifie chaque pas. Trois idées suffisent pour lire un fichier Lean.
+\begin{enumerate}[nosep]
+\item \textbf{Énoncés = types, preuves = termes.} \texttt{theorem C1 (x j1 : Int) : A = B := preuve} déclare que
+pour tous entiers \texttt{x}, \texttt{j1}, \ldots{} on a $A=B$ ; \og \texttt{:=}\fg{} introduit la preuve. Lean
+vérifie que la preuve a bien le type annoncé (correspondance de Curry--Howard).
+\item \textbf{Le noyau.} Toute preuve se réduit à un terme vérifié par un petit noyau ; c'est lui seul qu'il faut
+croire. Les \emph{tactiques} (\texttt{simp}, \texttt{rw}, \texttt{grind}, \ldots) sont des programmes qui
+\emph{fabriquent} ce terme ; si elles se trompent, le noyau refuse.
+\item \textbf{Les axiomes.} La commande \texttt{\#print axioms} liste les axiomes dont dépend un théorème. Les
+trois axiomes standard sont \texttt{propext} (deux propositions équivalentes sont égales),
+\texttt{Quot.sound} (quotients) et \texttt{Classical.choice} (choix). Une preuve trichée ferait apparaître
+\texttt{sorryAx} ou un axiome ajouté à la main ; les règles du projet interdisent \texttt{axiom}, \texttt{sorry}
+et \texttt{native\_decide} (qui fait confiance au compilateur).
+\end{enumerate}
+
+\subsection{Ce que le dépôt contient déjà}
+
+Le dépôt inclut une formalisation externe, \og Formalized q-series : the Rogers--Ramanujan identities and
+beyond\fg{} (arXiv 2607.01544), sous \texttt{docs/lean\_foundations/RogersRamanujan/}, écrite avec Mathlib
+(Lean~4.31). Elle démontre notamment :
+\begin{itemize}[nosep]
+\item \texttt{jacobi\_triple\_product} : $(q;q)_\infty(-a;q)_\infty(-b;q)_\infty=\sum_{n\in\Z}\ldots$ dès que
+$ab=q$, pour $q$ topologiquement nilpotent dans un anneau topologique complet (hypothèses exactes dans
+le fichier) ;
+\item \texttt{tsum\_qPochhammerInf\_self} : le théorème pentagonal d'Euler ;
+\item \texttt{first\_rogers\_ramanujan}, \texttt{second\_rogers\_ramanujan} : les deux identités.
+\end{itemize}
+Je n'ai pas recompilé ce projet ici (il demande Mathlib) ; ses énoncés sont cités tels qu'ils figurent dans les
+fichiers.
+
+\subsection{Ce qui a été vérifié pour H161}
+
+Le fichier \texttt{H161Certificats.lean} (joint au dépôt avec ce document) vérifie les identités
+\emph{polynomiales} de la preuve, sans Mathlib, avec Lean~4.33.0-rc2. Extrait :
+
+\begin{lstlisting}
+def M (x j1 j4 : Int) : Int := j4 + x * j1
+def K (x j2 j7 : Int) : Int := j7 - x * j2
+def W (x j1 j2 j3 j4 j6 j7 : Int) : Int :=
+  j6 * K x j2 j7 - x * j3 * M x j1 j4
+def R1 (x j1 j2 j3 j4 j6 j7 : Int) : Int := j3*j4*j7 - j2*j6*j7 - x^2*j1*j2*j3
+def R2 (x j1 j2 j3 j4 j6 j7 : Int) : Int := j3^2*j6 - j1*j7^2 - x*j2^2*j4
+
+/-- (C1) : donne A1. -/
+theorem C1 (x j1 j2 j3 j4 j6 j7 : Int) :
+    j3 * (M x j1 j4 * (K x j2 j7)^2 - x * j6 * j3^2) - j2 * j7 * W x j1 j2 j3 j4 j6 j7
+      = K x j2 j7 * R1 x j1 j2 j3 j4 j6 j7 - x * j3 * R2 x j1 j2 j3 j4 j6 j7 := by
+  simp only [M, K, W, R1, R2]   -- deplie les definitions
+  grind                          -- resout l'egalite d'anneau commutatif
+
+/-- Consequence : si R1 = R2 = 0, alors j3 (M K^2 - x j6 j3^2) = j2 j7 W. -/
+theorem A1_cle (x j1 j2 j3 j4 j6 j7 : Int)
+    (h1 : R1 x j1 j2 j3 j4 j6 j7 = 0) (h2 : R2 x j1 j2 j3 j4 j6 j7 = 0) :
+    j3 * (M x j1 j4 * (K x j2 j7)^2 - x * j6 * j3^2) = j2 * j7 * W x j1 j2 j3 j4 j6 j7 := by
+  have h := C1 x j1 j2 j3 j4 j6 j7
+  rw [h1, h2] at h
+  grind
+\end{lstlisting}
+
+\paragraph{Lecture.} \texttt{def} définit $M$, $K$, $W$, R1, R2 comme fonctions de variables entières. Le
+théorème \texttt{C1} est exactement le lemme (C1) ; \texttt{simp only [\ldots]} remplace chaque nom par sa
+définition, puis \texttt{grind} (procédure de décision de Lean~4 qui sait, entre autres, normaliser les
+polynômes dans un anneau commutatif) conclut. \texttt{A1\_cle} montre comment on s'en sert : en remplaçant R1 et
+R2 par 0 (hypothèses \texttt{h1}, \texttt{h2}), on obtient la clé du calcul de $A_1$.
+
+Le fichier contient aussi : le changement de variables de l'étape~2 ($a^2+b^2=5(m^2+n^2)$, $3a-b=5(m+n)$),
+l'identité $(A-y)(A^2+Ay+y^2)=A^3-y^3$, les deux développements de l'étape~4 (avec $x:=q^3$), et (C2), (C3).
+
+\paragraph{Ce qui a été exécuté.}
+\begin{itemize}[nosep]
+\item compilation : \texttt{lean H161Certificats.lean} sous Lean~4.33.0-rc2, sans erreur, en 12~s ;
+\item \texttt{\#print axioms} sur \texttt{C1}, \texttt{A1\_cle}, \texttt{numerateur\_u} : seulement
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} ;
+\item contrôle négatif : en changeant un signe dans (C1) ($-x\,j_3\mathrm{R2}$ devient $+x\,j_3\mathrm{R2}$),
+\texttt{grind} échoue, comme il doit.
+\end{itemize}
+
+\subsection{Ce qui manque pour une preuve entièrement formelle}
+
+\begin{enumerate}[nosep]
+\item Travailler dans \texttt{PowerSeries} $\Z$ (séries formelles de Mathlib) au lieu de variables libres, et
+y définir $\br r$, $j_r$, $N$, $T$.
+\item Brancher le produit triple déjà formalisé sur la forme (JTP), et faire l'étape~1 (découpage $n=3k+s$ d'une
+somme sur $\Z$) et l'étape~2 (le changement de variables sur $\Z^2$) : c'est le travail le plus long.
+\item L'étape~3 demande l'anneau $\Z[\omega]$ et la substitution $q\mapsto\omega q$, ou bien une version sans
+racines de l'unité (comparer directement les produits).
+\item La relation de Weierstrass n'est pas dans Mathlib ; on peut la prendre comme \emph{hypothèse} explicite
+du théorème (pas comme axiome), ou bien ne prendre que R1 à R6 comme hypothèses : le reste est déjà vérifié
+ci-dessus.
+\item L'unicité de la dissection et la division par les séries de terme constant~1 (lemme~\ref{lem:inv}) sont
+faciles dans Mathlib.
+\end{enumerate}
+Un théorème Lean \og H161 sous les hypothèses R1--R6\fg{} est donc à portée ; il n'est pas fait.
+
+%======================================================================
+\appendix
+\section{Idée de la preuve de la relation de Weierstrass}\label{ann:W}
+%======================================================================
+
+Soit $\theta(z)=\theta_1(z,\tau)$ : fonction entière, impaire, avec $\theta(z+\pi)=-\theta(z)$ et
+$\theta(z+\pi\tau)=-e^{-i\pi\tau}e^{-2iz}\theta(z)$, et ses zéros sont exactement les $m\pi+n\pi\tau$. Fixons
+$b,c,d$ et regardons, comme fonction de $a$,
+\[
+\Phi(a)=\frac{\theta(a{+}b)\theta(a{-}b)\theta(c{+}d)\theta(c{-}d)+\theta(a{+}d)\theta(a{-}d)\theta(b{+}c)\theta(b{-}c)}
+{\theta(a{+}c)\theta(a{-}c)\theta(b{+}d)\theta(b{-}d)} .
+\]
+Chaque produit $\theta(a+y)\theta(a-y)$ a le même facteur multiplicatif par $a\mapsto a+\pi\tau$ (il ne dépend
+pas de $y$), donc $\Phi$ est elliptique (périodes $\pi$, $\pi\tau$). Ses pôles possibles sont en $a=\pm c$ ; en
+$a=c$, le numérateur vaut
+$\theta(c{+}b)\theta(c{-}b)\theta(c{+}d)\theta(c{-}d)+\theta(c{+}d)\theta(c{-}d)\theta(b{+}c)\theta(b{-}c)=0$
+car $\theta(c-b)=-\theta(b-c)$. Même chose en $a=-c$. Donc $\Phi$ est elliptique sans pôle, donc constante
+(Liouville) ; en $a=b$ elle vaut $1$. On obtient l'identité, d'où (W) après le changement de normalisation
+expliqué à la section~\ref{ssec:W}.
+
+\vspace{1em}
+\begin{statut}
+\textbf{Fichiers.} Preuve de référence : \texttt{PROOF.md} ; vérifications exactes : \texttt{check\_proof.py}
+(50 contrôles) et \texttt{corollaries\_check.py} ; ce document, \texttt{verif\_main.py} et
+\texttt{H161Certificats.lean} : dossier \texttt{docs/elenchus/autoresearch/hypothesis\_h161/} de la PR~\#38.
+\end{statut}
+
+\end{document}

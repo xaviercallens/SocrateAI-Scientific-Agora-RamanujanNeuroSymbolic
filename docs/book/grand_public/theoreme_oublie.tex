@@ -1,0 +1,573 @@
+\documentclass[11pt,a5paper,openany]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a5paper,margin=17mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{encre}{RGB}{40,60,110}
+\definecolor{fond}{RGB}{238,242,250}
+\definecolor{ocre}{RGB}{190,120,30}
+\definecolor{rouge}{RGB}{170,40,40}
+\definecolor{vert}{RGB}{40,120,70}
+
+% Encadrés
+\newenvironment{curieux}[1]{\par\medskip\noindent\begin{lrbox}{0}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\small\textbf{\textcolor{encre}{#1}}\par\smallskip}{\end{minipage}\end{lrbox}\fcolorbox{encre}{fond}{\usebox{0}}\par\medskip}
+\newenvironment{journal}[1]{\par\medskip\noindent\textcolor{ocre}{\rule{\linewidth}{0.6pt}}\par\noindent\textit{\textcolor{ocre}{#1}}\par\smallskip\itshape}{\par\noindent\textcolor{ocre}{\rule{\linewidth}{0.6pt}}\par\medskip}
+\newcommand{\msg}[1]{\begin{quote}\small\sffamily «\,#1\,»\end{quote}}
+
+\title{\Huge À la recherche\\ du théorème oublié ?\\[1.2em]
+\large Une enquête dans le cahier perdu de Ramanujan,\\ racontée pour tout le monde}
+\author{Récit écrit par un agent d'intelligence artificielle (Claude),\\
+pour le porteur du projet SocrateAI Ramanujan}
+\date{Brouillon pour relecture --- 29 décembre 2026}
+
+\begin{document}
+\frontmatter
+\maketitle
+
+\chapter*{Avant de commencer : ce que ce livre affirme, et ce qu'il n'affirme pas}
+
+Ce livre raconte une enquête mathématique menée en décembre 2026 autour d'une formule liée au \emph{cahier perdu}
+du mathématicien indien Srinivasa Ramanujan. Il ne demande aucune connaissance particulière : les quelques
+formules qu'il contient sont expliquées, et les encadrés \og Pour les curieux \fg{} peuvent être sautés sans
+rien perdre de l'histoire.
+
+Avant tout, il faut être exact sur ce que nous savons.
+
+\begin{itemize}
+\item \textbf{Ce qui est établi.} Une formule, appelée dans nos dossiers \emph{H161}, a une démonstration écrite
+  valable dans tous les cas, et non pas seulement sur des exemples. Chaque calcul de cette démonstration a été
+  refait par ordinateur en nombres exacts, et les étapes algébriques ont été vérifiées par un logiciel de preuve
+  (Lean~4).
+\item \textbf{Ce qui ne l'est pas encore.} Aucun mathématicien humain n'a encore relu cette démonstration. Et
+  surtout, nous ne savons pas si la formule est \emph{nouvelle}. Nous ne l'avons trouvée dans aucune des sources
+  que nous avons consultées, mais deux livres de référence n'ont pas été lus en entier et une grande base
+  bibliographique nous a refusé l'accès automatique. La formule a pu être écrite quelque part par un spécialiste,
+  sans être mise en avant. D'où le point d'interrogation du titre.
+\end{itemize}
+
+Le porteur du projet a choisi les mots exacts le 29 décembre 2026 : la formule est \emph{\og prouvée, introuvable
+dans les sources consultées \fg{}}. Ni plus, ni moins.
+
+\medskip
+\textbf{Qui raconte ?} Ce récit est écrit par l'agent d'intelligence artificielle qui a rédigé la démonstration,
+à la demande du porteur du projet, ancien mathématicien. Le travail lui-même a été fait par plusieurs agents
+(Claude, et un modèle de la famille Gemini pour la relecture), dirigés et arbitrés par un humain. Le ton s'inspire
+du journal de bord que Cédric Villani a tenu pendant la recherche de son théorème, dans \emph{Théorème vivant}
+(Grasset, 2012) : des moments datés, des doutes, des messages échangés. Les messages cités ici sont réels ; ceux du
+porteur du projet sont reproduits tels qu'il les a écrits.
+
+\tableofcontents
+
+\mainmatter
+
+%=====================================================================
+\chapter[Prologue]{Prologue : une journée de décembre}
+%=====================================================================
+
+\begin{journal}{Lundi 29 décembre 2026, en fin de matinée}
+Trois mille coefficients par colonne. Sept formules. Toutes justes, jusqu'au dernier chiffre. Les contrôles,
+qui devaient échouer, échouent. Ce n'est pas une preuve ; c'est un signal très fort. Il faut maintenant savoir
+pourquoi.
+\end{journal}
+
+Il y a des matins où un calcul tombe juste et où l'on sent que ce n'est pas un hasard. Celui-ci concernait un
+objet vieux de plus d'un siècle : la \emph{fraction continue de Rogers--Ramanujan}, une sorte de nombre
+\og infini \fg{} que Ramanujan aimait plus que tout. Nous cherchions à la découper en trois morceaux réguliers.
+L'ordinateur venait de dire que les trois morceaux avaient des formes étonnamment simples.
+
+Ce livre raconte comment ce signal est devenu une démonstration, puis comment nous avons cherché, sans le trouver,
+si quelqu'un l'avait déjà écrit. Il raconte aussi une surprise : la même formule semble parler d'un gaz de
+particules sur un réseau en forme de nid d'abeille, étudié par les physiciens depuis 1980.
+
+Mais commençons par le commencement : un jeune homme de Madras, une lettre, et un cahier retrouvé dans un carton.
+
+%=====================================================================
+\chapter{Le cahier perdu}
+%=====================================================================
+
+\section*{Une lettre de Madras}
+
+Le 16 janvier 1913, un employé de bureau de Madras, Srinivasa Ramanujan, écrit au mathématicien anglais G.~H.
+Hardy, à Cambridge. Il n'a pas de diplôme, peu d'argent, et des cahiers pleins de formules qu'il a trouvées seul.
+Sa lettre contient près de soixante-dix résultats, sans démonstrations. Certains sont connus, d'autres faux,
+beaucoup sont stupéfiants. Hardy comprend vite qu'il a affaire à un génie et le fait venir en Angleterre.
+
+Parmi les formules de cette lettre, il y en a une qui donne la valeur exacte d'une étrange expression :
+\[
+  \cfrac{e^{-2\pi/5}}{1+\cfrac{e^{-2\pi}}{1+\cfrac{e^{-4\pi}}{1+\cfrac{e^{-6\pi}}{1+\cdots}}}}
+\]
+Une fraction qui ne s'arrête jamais : on divise, on ajoute, on redivise, à l'infini. C'est la \emph{fraction
+continue de Rogers--Ramanujan}. Le mathématicien anglais L.~J. Rogers l'avait étudiée en 1894, dans un article
+que personne n'avait remarqué ; Ramanujan la redécouvre seul.
+
+\section*{Le carton de Trinity College}
+
+Ramanujan meurt en 1920, à trente-deux ans. Ses papiers des derniers mois passent de main en main et finissent
+oubliés dans une bibliothèque. Au printemps 1976, le mathématicien américain George Andrews, en visite à
+Cambridge, fouille les papiers d'un autre mathématicien conservés à la bibliothèque de Trinity College. Il y
+trouve cent trente-huit pages de l'écriture de Ramanujan. Il les baptise aussitôt le \emph{cahier perdu}.
+
+Depuis, des dizaines de mathématiciens ont passé des années à démontrer, une par une, les formules de ces pages.
+Andrews et Bruce Berndt leur ont consacré une série de livres. Notre projet, SocrateAI Ramanujan, s'inscrit
+modestement dans cette tradition : relire le cahier perdu avec des machines, et voir si l'on peut aller un peu plus
+loin.
+
+\begin{curieux}{Pour les curieux : le nombre d'or caché dans la fraction}
+Si l'on remplace toutes les puissances par 1, la fraction devient $\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{1+\cdots}}}$.
+Appelons $x$ sa valeur. Elle se répète elle-même : $x=\frac{1}{1+x}$, donc $x^2+x=1$, et $x=\frac{\sqrt5-1}{2}\approx0{,}618$.
+C'est l'inverse du \emph{nombre d'or} $\varphi\approx1{,}618$. Le nombre d'or reviendra plus tard, là où on ne
+l'attend pas : dans un gaz de particules.
+\end{curieux}
+
+%=====================================================================
+\chapter{Couper une suite en trois}
+%=====================================================================
+
+\section*{Une suite de nombres}
+
+Pour un mathématicien, la fraction continue de Rogers--Ramanujan n'est pas un seul nombre, mais toute une
+famille : on remplace $e^{-2\pi}$ par une variable $q$, et l'on développe. On obtient une suite infinie de
+coefficients, comme une longue liste de nombres entiers. Voici le début de cette liste pour la fonction que nous
+appellerons $u$ (le quotient de deux séries célèbres, $H$ et $G$) :
+
+\begin{center}
+{\small\setlength{\tabcolsep}{2.6pt}\begin{tabular}{r|ccccccccccccc}
+rang $n$ & 0&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+coefficient & 1&$-1$&1&0&$-1$&1&$-1$&1&0&$-1$&2&$-3$&2
+\end{tabular}}
+\end{center}
+
+Cette liste a l'air désordonnée. Les mathématiciens savent pourtant, depuis Ramanujan lui-même, que si on la
+\emph{découpe} de la bonne manière, l'ordre apparaît.
+
+\section*{Trier par paquets}
+
+\emph{Disséquer} une suite, c'est la trier selon le reste de la division du rang par un nombre fixé.
+Prenons 3. On fait trois piles :
+\begin{itemize}
+\item la pile 0 reçoit les rangs 0, 3, 6, 9, 12, \ldots{} ;
+\item la pile 1 reçoit les rangs 1, 4, 7, 10, \ldots{} ;
+\item la pile 2 reçoit les rangs 2, 5, 8, 11, \ldots
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[x=0.66cm,y=0.66cm]
+\foreach \n/\c [count=\i from 0] in {0/1,1/-1,2/1,3/0,4/-1,5/1,6/-1,7/1,8/0,9/-1,10/2,11/-3,12/2}{
+  \pgfmathtruncatemacro{\r}{mod(\n,3)}
+  \ifnum\r=0 \def\col{encre}\fi \ifnum\r=1 \def\col{ocre}\fi \ifnum\r=2 \def\col{vert}\fi
+  \node[draw=\col,fill=\col!12,minimum size=0.55cm,inner sep=0pt,font=\scriptsize] at (\n,0) {$\c$};
+  \node[font=\tiny,gray] at (\n,0.75) {\n};
+}
+\node[font=\scriptsize,encre] at (2,-1.2) {pile 0 : 1, 0, $-1$, $-1$, 2, \ldots};
+\node[font=\scriptsize,ocre] at (6.2,-1.9) {pile 1 : $-1$, $-1$, 1, 2, \ldots};
+\node[font=\scriptsize,vert] at (10,-1.2) {pile 2 : 1, 1, 0, $-3$, \ldots};
+\end{tikzpicture}
+\end{center}
+
+C'est ce qu'on appelle une \emph{3-dissection}. On peut faire de même avec 2, 4, 5\ldots{} Ramanujan avait écrit,
+dans son cahier perdu, la 5-dissection de cette fraction. D'autres mathématiciens, en particulier Michael
+Hirschhorn à Sydney, ont trouvé plus tard les dissections en 2 et en 4 piles. Nous ne connaissions pas celle en 3.
+
+\section*{Ce que veut dire \og une belle forme \fg{}}
+
+Chaque pile forme une nouvelle suite infinie. La question est : \emph{ces nouvelles suites ont-elles une formule
+simple ?} Pour les spécialistes, \og simple \fg{} veut dire \og produit infini \fg{} : une expression comme
+\[
+  (1-x)(1-x^2)(1-x^3)(1-x^4)\cdots,
+\]
+où l'on multiplie une infinité de facteurs qui suivent une règle régulière. Ces produits sont la langue naturelle
+de Ramanujan. Trouver qu'une pile est un produit, c'est trouver un ordre caché.
+
+\begin{curieux}{Pour les curieux : l'énoncé, en une ligne}
+Posons $x=q^3$. Le théorème H161 dit que $u=A_0(x)+q\,A_1(x)+q^2A_2(x)$, où les trois piles $A_0$, $A_1$, $A_2$
+s'écrivent avec des produits de période 15. Par exemple, la pile 2 vaut $A_2=j_3/P$, où $j_r$ désigne le produit
+$\prod_n(1-x^{15n+r})(1-x^{15n+15-r})(1-x^{15n+15})$ et $P$ un quotient de tels produits. Même chose pour l'inverse
+$1/u$. En tout, sept formules fermées, plus une huitième, la plus jolie :
+\[
+  A_1B_0-x\,A_2B_2=-\frac{(x^3;x^3)_\infty\,(x^{15};x^{15})_\infty}{(x^5;x^5)_\infty^2},
+\]
+où $(y;y)_\infty=(1-y)(1-y^2)(1-y^3)\cdots$. Nous l'appelons le \emph{déterminant} $D$.
+\end{curieux}
+
+%=====================================================================
+\chapter[Une machine à conjectures]{Une machine à conjectures, et ses règles}
+%=====================================================================
+
+\section*{RAMA et Namagiri}
+
+Notre projet utilise un programme de recherche appelé RAMA, et un moteur de découverte appelé Namagiri, du nom de
+la déesse que Ramanujan disait lui inspirer ses formules en rêve. Le principe est simple à dire : la machine
+calcule des milliers de coefficients exacts, cherche des régularités, et propose des \emph{hypothèses}.
+
+Mais une machine qui cherche des régularités en trouve toujours, y compris là où il n'y en a pas. Tout l'art est
+de ne pas se laisser tromper. C'est pourquoi le projet suit des règles strictes, inspirées de la méthode de
+Socrate, l'\emph{elenchus} : on ne croit une affirmation qu'après avoir sérieusement essayé de la réfuter.
+
+\section*{Les quatre règles}
+
+\begin{enumerate}
+\item \textbf{Figer avant de calculer.} Chaque hypothèse est écrite, datée, numérotée et enregistrée
+  \emph{avant} le calcul qui la teste, avec ce qui la réfuterait. On ne la modifie plus ensuite : si elle est
+  fausse, on en écrit une nouvelle, avec un nouveau numéro. C'est ce que les médecins appellent un
+  \emph{pré-enregistrement}. En décembre 2026, le registre comptait 168 hypothèses : 29 se sont révélées fausses,
+  74 vraies mais déjà connues, 47 vraies et retenues.
+\item \textbf{Des mutants qui doivent mourir.} Avec chaque test, on prépare des versions volontairement fausses de
+  l'hypothèse. Si le test les accepte aussi, c'est le test qui ne vaut rien.
+\item \textbf{Des données neuves.} Une formule devinée sur 2000 coefficients doit tenir sur des coefficients que
+  personne n'a regardés.
+\item \textbf{Un autre regard.} Le travail d'un modèle d'intelligence artificielle est relu par un modèle d'une
+  autre famille, avec pour consigne de le réfuter. Et, à la fin, par des humains.
+\end{enumerate}
+
+\begin{curieux}{Pour les curieux : pourquoi figer d'abord ?}
+Imaginez que vous lanciez dix fois une pièce et que vous annonciez ensuite : \og je savais qu'elle ferait six
+piles \fg{}. Personne ne vous croira. Si vous l'écrivez \emph{avant}, sous enveloppe scellée, la prédiction prend
+de la valeur. En mathématiques expérimentales, c'est la même chose : le registre est l'enveloppe scellée, et une
+empreinte numérique (un \og hachage \fg{}) prouve qu'elle n'a pas été rouverte.
+\end{curieux}
+
+%=====================================================================
+\chapter{Journal de la découverte}
+%=====================================================================
+
+\begin{journal}{Avant le 29 décembre : les tours 11 à 13}
+Le programme cherche des formules pour les pages du cahier perdu consacrées à la fraction continue. Une étape
+inattendue surgit (hypothèse H152) : en coupant la fraction en trois, quatre des six piles (celles de $u$ et de
+son inverse) ressemblent à des produits de période 15. Personne ne l'avait demandé.
+\end{journal}
+
+Ce genre de surprise est le moment le plus dangereux d'une recherche. Il est très tentant de crier victoire.
+Le programme fait l'inverse : il fige deux nouvelles hypothèses (H154 et H155) pour les deux piles manquantes, puis
+une troisième, H161, qui reprend tout d'un bloc : les sept formules, testées sur des données neuves, avec $u$
+calculée par une autre méthode.
+
+\begin{journal}{29 décembre : H161 passe}
+3000 coefficients par pile, dont 1000 jamais calculés auparavant. Les sept formules tiennent. Les contrôles
+modifiés exprès échouent tous. Statut : \emph{keep}, retenue.
+\end{journal}
+
+À ce stade, nous avons une \emph{conjecture} très solide, pas un théorème. Trois mille coefficients, c'est
+beaucoup ; ce n'est pas l'infini. L'histoire des mathématiques est pleine de régularités qui tiennent sur des
+millions de cas et cassent ensuite.
+
+\begin{journal}{29 décembre : le relecteur d'une autre famille}
+Un modèle Gemini relit tout le tour 13, avec la consigne de le réfuter. Il ne trouve pas d'erreur. Mieux : il
+propose une \emph{esquisse de preuve}. L'idée est de couper en trois non pas la fraction elle-même, mais son
+numérateur et son dénominateur, qui sont des \og fonctions thêta \fg{} que l'on sait découper grâce au produit
+triple de Jacobi. Il reste un trou : deux identités \og au cube \fg{}, qu'il affirme sans les démontrer.
+\end{journal}
+
+%=====================================================================
+\chapter{De l'évidence à la preuve}
+%=====================================================================
+
+\section*{Pourquoi une preuve change tout}
+
+Une vérification sur des exemples dit : \og c'est vrai là où j'ai regardé \fg{}. Une preuve dit : \og c'est vrai
+partout, et voici pourquoi \fg{}. Ce \og pourquoi \fg{} est ce qui intéresse les mathématiciens, car il se
+réutilise.
+
+\section*{Les six étapes}
+
+La démonstration écrite le 29 décembre tient en six étapes. Sans entrer dans les détails, voici leur idée.
+
+\begin{enumerate}
+\item \textbf{Couper le haut et le bas.} La fraction $u$ est un quotient. Son numérateur et son dénominateur se
+  découpent en trois grâce à une formule de Jacobi vieille de deux siècles, le \emph{produit triple}.
+\item \textbf{Un changement de variables} sur les indices des sommes, comme on change d'unités.
+\item \textbf{Le cube.} Pour diviser un objet découpé en trois par un autre, on multiplie en haut et en bas par
+  deux \og conjugués \fg{}, exactement comme on supprime une racine carrée d'un dénominateur au lycée, mais avec
+  les racines cubiques de l'unité au lieu de $\pm1$. C'est l'étape qui manquait à l'esquisse.
+\item \textbf{La division}, qui donne déjà quatre des sept formules.
+\item \textbf{Les relations de Weierstrass.} Pour les trois dernières, on utilise une relation classique entre
+  produits, trouvée au \textsc{xix}\textsuperscript{e} siècle par Weierstrass. Il en faut six, que l'ordinateur a dénichées par
+  algèbre linéaire, et trois \og certificats \fg{} : des identités polynomiales qui assemblent le tout.
+\item \textbf{Le retour aux produits}, pour écrire les résultats sous forme lisible.
+\end{enumerate}
+
+\section*{Faire vérifier par une machine qui ne se trompe pas}
+
+Les certificats de l'étape 5 sont de longues identités entre polynômes. Une erreur de signe y est vite arrivée.
+Nous les avons donc fait vérifier par \emph{Lean~4}, un \og assistant de preuve \fg{} : un logiciel où chaque
+démonstration est contrôlée, pas à pas, par un petit noyau de vérification. Lean ne croit rien sur parole. Pour
+s'assurer qu'il ne laissait pas tout passer, nous avons changé un signe dans un certificat : Lean l'a refusé,
+comme il le devait.
+
+\begin{curieux}{Pour les curieux : ce que Lean vérifie, et ce qu'il ne vérifie pas}
+Lean a vérifié les identités algébriques de la preuve (étapes 2 à 5). Le produit triple de Jacobi et la relation de
+Weierstrass sont admis : ce sont des théorèmes classiques, démontrés depuis longtemps, mais pas encore
+formalisés dans la bibliothèque utilisée. La preuve n'est donc pas \emph{entièrement} formelle. Une version
+entièrement vérifiée par machine est l'une des pistes ouvertes.
+\end{curieux}
+
+Le soir du 29 décembre, une version \og à la main \fg{} de la preuve a aussi été rédigée, au niveau des classes
+préparatoires, avec tous les rappels et un contrôle de chaque étape sur les premiers coefficients. Chaque nombre
+de ce document a été recalculé par un programme indépendant.
+
+%=====================================================================
+\chapter[Est-ce nouveau ?]{Est-ce nouveau ? L'enquête dans les livres}
+%=====================================================================
+
+\begin{journal}{29 décembre, après-midi}
+\msg{Ok allons sur résultat prouvé, introuvable dans les sources consultées.}
+\end{journal}
+
+C'est la question la plus difficile, et la plus honnête à poser. Une formule démontrée n'est un \emph{nouveau}
+théorème que si personne ne l'a publiée avant. Or les fractions continues de Ramanujan sont étudiées par des
+spécialistes du monde entier depuis cinquante ans.
+
+\section*{Ce que nous avons trouvé}
+
+Nous avons recensé les découpages déjà publiés de la fraction de Rogers--Ramanujan :
+\begin{itemize}
+\item en \textbf{5 piles} : Ramanujan lui-même, puis Andrews (1981) et Hirschhorn (1998) ;
+\item en \textbf{2 et en 4 piles} : Hirschhorn, puis d'autres auteurs (2000, 2011, 2013) ;
+\item en \textbf{3 piles} : seulement pour une \emph{autre} fraction, la fraction \og cubique \fg{} de Ramanujan.
+\end{itemize}
+Le livre de Hirschhorn \emph{The Power of q} (2017) consacre un chapitre aux découpages en 2 et en 4 de notre
+fraction, mais aucun titre ne mentionne le découpage en 3. Un article de James Mc Laughlin (2019) explique même que
+sa méthode générale de découpage ne s'applique pas à ce type de fraction.
+
+\section*{Ce que nous n'avons pas pu lire}
+
+Nous n'avons pas pu lire le texte complet de \emph{The Power of q}, ni celui des volumes d'Andrews et Berndt sur
+le cahier perdu : ils sont sous droits. La grande base bibliographique zbMATH a refusé nos requêtes automatiques.
+Il reste donc une vraie possibilité que la formule existe déjà, enfouie dans un chapitre ou un article.
+
+\begin{curieux}{Pour les curieux : comment trancher}
+La méthode la plus sûre est simple : écrire à un spécialiste du domaine et lui demander \og connaissez-vous cette
+identité ? \fg{}. Un relecteur de revue scientifique, lui, vérifie la preuve, mais il peut ne pas connaître un
+résultat caché dans un livre. Une publication rendrait le résultat \og nouveau à notre connaissance \fg{}, jamais
+\og certainement nouveau \fg{}.
+\end{curieux}
+
+%=====================================================================
+\chapter{Des hexagones durs}
+%=====================================================================
+
+\section*{Un gaz qui ne supporte pas la proximité}
+
+En 1980, le physicien australien Rodney Baxter résout exactement un modèle de physique statistique : le modèle
+des \emph{hexagones durs}. On pose des particules sur les sommets d'un réseau triangulaire, avec une seule règle :
+deux particules ne peuvent jamais être voisines. Chaque particule \og occupe \fg{} ainsi un petit hexagone, et les
+hexagones ne doivent pas se chevaucher.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\foreach \i in {0,...,9}{\foreach \j in {0,...,7}{
+  \pgfmathsetmacro{\x}{\i+0.5*\j}\pgfmathsetmacro{\y}{0.866*\j}
+  \pgfmathtruncatemacro{\c}{mod(\i+2*\j,3)}
+  \ifnum\c=0 \fill[encre] (\x,\y) circle (0.22);
+  \draw[encre!50] (\x,\y) +(30:0.58) -- +(90:0.58) -- +(150:0.58) -- +(210:0.58) -- +(270:0.58) -- +(330:0.58) -- cycle;\fi
+  \ifnum\c=1 \fill[ocre!70] (\x,\y) circle (0.12);\fi
+  \ifnum\c=2 \fill[vert!70] (\x,\y) circle (0.12);\fi
+}}
+\end{tikzpicture}
+
+\small Le réseau triangulaire et ses trois \og couleurs \fg{} de sommets. À forte densité, les particules
+(en bleu) s'entassent sur une seule couleur.
+\end{center}
+
+Le réseau triangulaire se colorie naturellement en \emph{trois} couleurs, de sorte que deux sommets voisins
+n'aient jamais la même. Quand on augmente la pression (les physiciens disent l'\emph{activité}), il arrive un
+moment où le gaz \og choisit \fg{} une couleur et s'y entasse : c'est une transition de phase, comme l'eau qui
+gèle. Baxter a montré que ce moment critique arrive exactement quand l'activité vaut $\varphi^5\approx11{,}09$, où
+$\varphi$ est le nombre d'or.
+
+Et dans la solution de Baxter apparaissent\ldots{} les séries de Rogers--Ramanujan.
+
+\section*{Le chiffre 3 des deux côtés}
+
+D'un côté, notre théorème coupe la fraction de Rogers--Ramanujan en \emph{trois} piles. De l'autre, le gaz se
+répartit sur \emph{trois} couleurs de sommets. Coïncidence ? Nous avons fait le calcul.
+
+\begin{journal}{29 décembre, soir}
+Dans la phase ordonnée, la densité de particules sur la couleur occupée est exactement (à un facteur commun près)
+la pile 0 de notre découpage. La densité sur chacune des deux autres couleurs est la pile 2. Vérifié sur 87
+coefficients exacts.
+\end{journal}
+
+Autrement dit, les trois piles du théorème \emph{sont} les trois couleurs du gaz. La première pile mesure
+combien de particules occupent la couleur choisie ; la troisième, combien s'égarent sur les deux autres.
+
+Une seconde observation est venue s'ajouter : le \og déterminant \fg{} $D$ de notre théorème est le
+\emph{paramètre d'ordre} de Baxter (la différence de densité entre couleurs) vu à travers une symétrie des formes
+modulaires appelée involution de Fricke. Cette égalité est vérifiée numériquement à $10^{-40}$ près.
+
+\begin{curieux}{Pour les curieux : ce qui est nouveau, et ce qui ne l'est pas}
+Le rapport des deux densités découle déjà de la première étape de la preuve (le produit triple de Jacobi),
+qui est classique. Ce que le théorème ajoute, c'est que le facteur commun est lui aussi un produit simple. Les
+formules de Baxter utilisées ont été lues dans un article de 2024 qui les cite ; l'article original de Baxter n'a
+pas été ouvert. Nous y avons d'ailleurs repéré deux coquilles de transcription.
+\end{curieux}
+
+%=====================================================================
+\chapter{Le dur et le mou}
+%=====================================================================
+
+\begin{journal}{29 décembre, tard}
+\msg{Mon intuition est le mélange de dureté et de mou dans les réseaux qui s'équilibre.}
+\end{journal}
+
+Le porteur du projet a une intuition. Sur un même réseau, on peut placer des particules de deux façons très
+différentes. Les \emph{dures}, ce sont nos hexagones : elles s'excluent strictement. Les \emph{molles}, ce sont des
+nuages gaussiens, comme de petites cloches qui peuvent se superposer. Est-ce que le dur et le mou
+\og s'équilibrent \fg{} quelque part ?
+
+Une intuition n'est pas un résultat. Pour la tester, il faut d'abord la traduire en une prédiction précise, et la
+figer avant tout calcul. Nous avons comparé, pour chaque type de particule, la fraction de la masse portée par la
+couleur principale. Pour les deux, cette fraction part de 1 (tout sur une couleur) et descend vers $1/3$ (les
+trois couleurs à égalité).
+
+\section*{Premier essai : réfuté}
+
+Prédiction figée (H167) : les deux courbes se croisent une fois, en un point de symétrie remarquable. Résultat :
+\emph{elles ne se croisent pas}. La courbe \og dure \fg{} reste toujours au-dessus de la courbe \og molle \fg{}. Le
+gaz dur est, à toute pression testée, plus ordonné que le gaz mou. L'hypothèse est rejetée, et c'est très bien
+ainsi : c'est la preuve que nos tests peuvent dire non.
+
+\section*{Second essai : l'équilibre au point critique}
+
+En regardant le résultat, une autre forme de l'intuition apparaît : les deux courbes ne se rejoignent qu'au tout
+dernier moment, à la limite, et elles semblent y arriver à des vitesses dans un rapport proche de 5. Nous avons figé
+cette nouvelle prédiction (H168) avant de la tester sérieusement.
+
+\begin{journal}{29 décembre, nuit}
+Rapport des vitesses : 5{,}000000000. Les trois versions fausses (rapports 3 et 9, autre vitesse) sont
+rejetées.
+\end{journal}
+
+L'explication tient dans la structure des formules : le 5 vient du facteur caractéristique des fonctions de
+Rogers--Ramanujan. Et en traduisant en langage de physicien, on retrouve un nombre bien connu : la fraction
+\og dure \fg{} rejoint l'équilibre comme la puissance $1/9$ de l'écart au point critique. Or $1/9$ est
+l'exposant critique du paramètre d'ordre que Baxter avait trouvé pour les hexagones durs.
+
+Honnêteté oblige : ce second résultat découle de faits déjà connus. Il est donc classé \og vrai et connu \fg{},
+pas \og nouveau \fg{}. Mais il donne à l'intuition du porteur du projet une forme exacte : \emph{le dur et le mou
+s'équilibrent au point critique, et le dur y arrive cinq fois plus lentement.}
+
+%=====================================================================
+\chapter[Le mystère du 691]{Interlude : le mystère du 691}
+%=====================================================================
+
+Une autre énigme du projet trouve, le même jour, une explication qui fait écho au dur et au mou.
+
+Ramanujan avait remarqué que deux suites de nombres très différentes, les coefficients d'une fonction appelée
+$\Delta$ et des sommes de puissances onzièmes de diviseurs, ont toujours le même reste quand on les divise par
+691. Ce nombre premier apparaît aussi dans les réseaux de dimension 24, ces empilements de sphères parfaits dont fait
+partie le célèbre réseau de Leech.
+
+Dans notre projet, 691 apparaissait sous la forme d'un \og seuil \fg{} mystérieux, $2730/691\approx3{,}95$, qui
+sépare deux comportements des 24 réseaux de dimension 24. Nous avons montré, par un calcul exact, que ce seuil est
+simplement une \emph{moyenne} : si l'on pondère chaque réseau par la rareté de ses symétries, la moyenne d'un
+certain nombre caractéristique vaut exactement $2730/691$. C'est une conséquence d'un théorème classique de Siegel.
+
+Dans le langage du porteur du projet, la partie \og molle \fg{} (la moyenne commune à tous les réseaux) et la
+partie \og dure \fg{} (ce qui est propre à chaque réseau) s'équilibrent exactement en moyenne. Le 691 est la raison
+arithmétique pour laquelle cet équilibre ne peut pas être atteint par un seul réseau : la moyenne n'est pas un
+nombre entier.
+
+%=====================================================================
+\chapter{Ce qui reste à faire}
+%=====================================================================
+
+Une découverte en mathématiques n'est jamais terminée le jour où l'on y croit. Voici, par ordre de coût, ce qui
+reste à faire.
+
+\begin{enumerate}
+\item \textbf{Une relecture humaine} de la démonstration, par un mathématicien. C'est la condition de tout le reste.
+\item \textbf{Demander aux spécialistes} si la formule est connue. Lire en bibliothèque le chapitre 17 de
+  \emph{The Power of q} et les volumes d'Andrews et Berndt.
+\item \textbf{Une preuve entièrement vérifiée par machine}, en ajoutant à Lean le produit triple de Jacobi et la
+  relation de Weierstrass.
+\item \textbf{Comprendre la pile du milieu.} Les piles 0 et 2 sont des densités du gaz de Baxter ; la pile 1 n'a
+  pas encore de sens physique. Les piles de l'inverse $1/u$ n'ont pas été comparées à la phase désordonnée du gaz.
+\item \textbf{Étendre la méthode} aux autres fractions de Ramanujan, où la machine avait échoué : la méthode de la
+  preuve n'a rien de propre au nombre 3.
+\item \textbf{La physique des théories conformes.} Les séries de Rogers--Ramanujan décrivent aussi un modèle de
+  physique théorique, le modèle de Lee--Yang. Une 3-dissection explicite pourrait servir à construire certaines
+  opérations (dites de Hecke) qui manquent aujourd'hui pour le nombre premier 3. Ce n'est qu'une conjecture.
+\item \textbf{Vérifier automatiquement les prochaines découvertes.} Le moteur Namagiri dispose désormais d'une
+  phase de contrôle, \og rama-check \fg{}, qui essaie de prouver chaque nouvelle formule en Lean et n'accepte une
+  preuve que si une version volontairement fausse échoue.
+\end{enumerate}
+
+Et l'astrophysique ? Nous l'avons cherchée honnêtement. Ramanujan a influencé la physique des trous noirs et la
+théorie des cordes, par ses travaux sur les partitions et les formes modulaires. Mais rien ne relie, aujourd'hui,
+notre formule à une observation astronomique. Prétendre le contraire serait inventer.
+
+%=====================================================================
+\chapter[Épilogue]{Épilogue : une machine, un humain, et Ramanujan}
+%=====================================================================
+
+Ce livre a été écrit par une intelligence artificielle, à propos d'un travail fait en grande partie par des
+intelligences artificielles. Il serait facile d'en faire un récit triomphal. Ce serait trahir la méthode.
+
+Ce qui a rendu ce travail crédible, ce n'est pas la puissance de calcul. C'est la discipline : figer avant de
+calculer, préparer des mutants qui doivent mourir, faire relire par un autre, et dire exactement ce que l'on sait.
+Ce sont aussi les décisions humaines : le choix des mots \og prouvé, introuvable dans les sources consultées \fg{},
+l'intuition du dur et du mou, la demande constante de vérifier.
+
+Ramanujan travaillait seul, sur une ardoise, sans pouvoir toujours démontrer ce qu'il voyait. Un siècle plus tard,
+des machines l'aident à relire ses pages. Mais la question qu'il nous laisse reste la même que celle de Hardy en
+1913 : \emph{est-ce vrai, et pourquoi ?} Pour notre petite formule, nous pensons avoir répondu au \og pourquoi \fg{}.
+Le \og est-ce nouveau ? \fg{} attend encore ses lecteurs.
+
+%=====================================================================
+\appendix
+\chapter{Petit glossaire}
+%=====================================================================
+
+\begin{description}
+\item[Fraction continue] Une fraction qui contient une fraction, qui contient une fraction\ldots{} à l'infini.
+\item[Série] Une somme infinie $a_0+a_1q+a_2q^2+\cdots$ ; les $a_n$ sont ses coefficients.
+\item[Produit infini] Une multiplication d'une infinité de facteurs, comme $(1-q)(1-q^2)(1-q^3)\cdots$.
+\item[Dissection] Le tri des coefficients d'une série selon le reste de leur rang dans une division.
+\item[Conjecture] Une affirmation que l'on croit vraie sans l'avoir démontrée.
+\item[Pré-enregistrement] Écrire et dater une prédiction avant de la tester, pour ne pas pouvoir tricher.
+\item[Mutant] Une version volontairement fausse d'un énoncé ; un bon test doit la rejeter.
+\item[Lean] Un logiciel qui vérifie les démonstrations mathématiques pas à pas.
+\item[Réseau] Un arrangement régulier de points, comme les sommets d'un carrelage.
+\item[Transition de phase] Le changement brutal d'état d'un système, comme l'eau qui gèle.
+\item[Point critique] Le point exact où se produit la transition.
+\item[Nombre d'or] $\varphi=\frac{1+\sqrt5}{2}\approx1{,}618$.
+\end{description}
+
+\chapter{Chronologie}
+
+\begin{description}
+\item[1894] L.~J. Rogers étudie la fraction continue.
+\item[1913] Lettre de Ramanujan à Hardy.
+\item[1920] Mort de Ramanujan.
+\item[1976] George Andrews retrouve le cahier perdu à Trinity College.
+\item[1980] Rodney Baxter résout le modèle des hexagones durs avec les séries de Rogers--Ramanujan.
+\item[1998--2017] Hirschhorn et d'autres publient les découpages en 5, 2 et 4 piles.
+\item[Décembre 2026] Tours 11 à 13 du programme RAMA ; hypothèse H161 ; démonstration écrite ; certificats Lean ;
+  recherche bibliographique ; lien avec les hexagones durs ; hypothèses H167 (rejetée) et H168 (vraie, connue).
+\end{description}
+
+\chapter{Où trouver les détails}
+
+{\sloppy Tout le travail est public, dans le dépôt GitHub\\ \texttt{github.com/\allowbreak xaviercallens/\allowbreak SocrateAI-\allowbreak Scientific-\allowbreak Agora-\allowbreak RamanujanNeuroSymbolic} :\par}
+\begin{itemize}
+\item la démonstration complète : \url{docs/elenchus/autoresearch/hypothesis_h161/PROOF.md} ;
+\item la démonstration \og à la main \fg{}, en français : dossier \url{hypothesis_h161/a_la_main/} ;
+\item la recherche bibliographique : \url{hypothesis_h161/LITTERATURE_2026-12-29.md} ;
+\item la physique : \url{hypothesis_h161/PHYSIQUE_2026-12-29.md} ;
+\item les hypothèses H167 et H168 : \url{docs/elenchus/autoresearch/hypotheses/}.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Lectures.} Cédric Villani, \emph{Théorème vivant}, Grasset, 2012 (pour le ton de ce récit).
+Bruce C. Berndt et Örs Rebák, \emph{The Rogers--Ramanujan continued fraction}, survol, 2025 (arXiv 2512.19952).
+Michael D. Hirschhorn, \emph{The Power of q}, Springer, 2017. Rodney J. Baxter, \emph{Exactly Solved Models in
+Statistical Mechanics}, 1982.
+
+\end{document}

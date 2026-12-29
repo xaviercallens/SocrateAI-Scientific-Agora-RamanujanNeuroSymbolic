@@ -402,6 +402,29 @@ $(9,10)$, $(10,11)$ or $(11,12)$ according to $h$ (\lean{niemeier\_real\_zero}, 
 (H78) are certified computations (\st{B}, Table~\ref{tab:certified}); 21 lattices share 16 distinct Coxeter
 numbers.
 
+\paragraph{Why $2730/691$: the threshold is the Siegel mean.} $h^* = 2730/691 = -1/B_{12}$. Weight each Niemeier
+lattice by $1/|\mathrm{Aut}\,N|$ (Conway--Sloane, with $|G_2(A_7^2D_5^2)| = 4$ as in H74). Three identities then
+hold exactly (\nolinkurl{programme/check_691_siegel.py}; \st{L} plus an exact computation, not in Lean):
+\begin{itemize}
+\item $\sum_N 1/|\mathrm{Aut}\,N|$ equals the Minkowski--Siegel mass;
+\item the weighted mean of $h$ is $2730/691$;
+\item the weighted mean of $24h - \frac{65520}{691}$ is $0$.
+\end{itemize}
+This is the Siegel--Weil formula: the weighted mean of $\Theta_N$ is $E_{12}$, which has no $\Delta$ term. Being
+above the threshold, having a positive cusp coefficient, and having a real zero in $(9,12)$ therefore all mean the
+same thing: having more roots than the genus average $65520/691$. $A_3^8$ is the lattice nearest that mean, and it
+carries $42.6\%$ of the mass.
+
+Two consequences follow.
+\begin{itemize}
+\item \emph{What $691$ forces.} The average number of roots, $65520/691$, is not an integer. The genus must therefore
+  contain lattices on both sides of the threshold: three below and 21 above. In ranks 8 and 16 the same mean is
+  $240$ and $480$.
+\item \emph{Massless states (classical).} $\Theta_N/\Delta = J + 24(h+1)$, and $24(h+1)$ is the dimension of the
+  weight-one space of the lattice vertex algebra. Its Siegel mean is $24(1 + h^*)$, so the threshold compares a
+  lattice's gauge-algebra dimension with its genus average.
+\end{itemize}
+
 \subsection{Closure by saturation}
 
 \begin{lemma}\label{lem:saturation}

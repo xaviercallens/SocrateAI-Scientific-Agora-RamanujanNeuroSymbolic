@@ -107,5 +107,55 @@ Dans le second énoncé, \code{rootCount} est le nombre de racines de la ligne, 
 (\lean{rootCount\_eq}). L'annexe~\ref{an:niemeier} donne la table des 23 lignes, avec $h$, le nombre de racines et
 le nombre $196560-576h$ de vecteurs de norme 4 (\lean{niemeier\_four}).
 
+\section{Le seuil \texorpdfstring{$2730/691$}{2730/691} est une moyenne}
+
+Écrite sur la base $E_{12}$, $\Delta$, la série thêta d'un réseau de Niemeier vaut
+$\Theta_N=E_{12}+\bigl(24h-\tfrac{65520}{691}\bigr)\Delta$. Le coefficient de $\Delta$ change de signe en
+$h^*=2730/691\approx3{,}95$, c'est-à-dire entre $h=3$ et $h=4$. D'autres chapitres du programme s'appuient sur
+ce seuil : le signe de la fonction zêta du réseau en $s=9$, ou ses zéros réels sur $(9,12)$. Or
+$h^*=2730/691=-1/B_{12}$ n'a rien d'accidentel.
+
+\begin{classique}[Siegel, Weil]
+Si l'on pondère chaque réseau de Niemeier par $1/|\mathrm{Aut}\,N|$, la moyenne des séries thêta est $E_{12}$. La
+somme des poids est la masse de Minkowski--Siegel
+\[
+  \sum_N\frac1{|\mathrm{Aut}\,N|}=\frac{|B_{12}|}{24}\prod_{j=1}^{11}\frac{|B_{2j}|}{4j}.
+\]
+\end{classique}
+
+La moyenne de $\Theta_N$ n'a donc pas de terme en $\Delta$, ce qui donne la moyenne de $h$.
+
+\begin{proposition}[calcul exact, \code{programme/check\_691\_siegel.py}]
+On pondère les 24 réseaux de Niemeier par $1/|\mathrm{Aut}\,N|$ (table de Conway et Sloane, avec
+$|G_2(A_7^2D_5^2)|=4$, voir H74). Alors :
+\begin{itemize}
+\item la somme des poids est exactement la masse ci-dessus ;
+\item la moyenne pondérée de $h$ vaut exactement $2730/691=h^*$ ;
+\item la moyenne pondérée du coefficient $24h-\frac{65520}{691}$ vaut exactement $0$.
+\end{itemize}
+\end{proposition}
+
+Le seuil n'est donc pas un hasard : c'est la moyenne du genre. Un réseau est « au-dessus du seuil » quand il a
+plus de racines que la moyenne pondérée, $65520/691\approx94{,}8$. Le réseau $A_3^8$ ($h=4$) en est le plus
+proche ; il porte à lui seul 42,6\,\% de la masse.
+
+Trois remarques, de statuts différents.
+\begin{enumerate}
+\item \emph{Ce que force le 691 (calcul).} La moyenne $65520/691$ n'est pas un entier, alors que chaque réseau a
+  un nombre entier de racines. Le genre ne peut donc pas avoir un seul nombre de racines : il contient
+  nécessairement des réseaux des deux côtés du seuil. Ce sont ici Leech, $A_1^{24}$ et $A_2^{12}$ en dessous, et
+  les 21~autres au-dessus. En rangs 8 et 16, la même moyenne vaut 240 et 480 : des entiers.
+\item \emph{Les états sans masse (classique).} On a $\Theta_N/\Delta=J+24(h+1)$, où $J=j-744$. Le terme constant
+  $24(h+1)$ est le rang plus le nombre de racines, c'est-à-dire la dimension de l'espace de poids~1 de la théorie
+  conforme du réseau, les « bosons de jauge sans masse » de la corde. Pour $E_8^3$, c'est $744=3\cdot248$ ; pour
+  Leech, c'est $24$. Le calcul le vérifie.
+\item \emph{La moyenne de ces états.} La moyenne de Siegel de ce terme constant vaut
+  $24+65520/691=24(1+h^*)$. Le seuil compare donc la dimension de l'algèbre de jauge d'un réseau à sa moyenne sur
+  le genre.
+\end{enumerate}
+
+Le 691 qui apparaît dans la congruence de Ramanujan (chapitre précédent) est le même que celui du seuil : c'est
+le numérateur de $B_{12}$.
+
 Le même nombre $h$ va maintenant apparaître d'une tout autre manière : non plus en comptant les vecteurs de
 norme $2m$, mais en regardant comment les racines sont disposées dans l'espace.

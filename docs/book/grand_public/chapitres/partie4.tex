@@ -1,0 +1,254 @@
+\part{La méthode, et ce qu'elle protège}
+
+%=====================================================================
+\chapter{La méthode}\label{ch:methode}
+%=====================================================================
+
+\epigraph{Ce n'est pas assez d'avoir l'esprit bon, le principal est de l'appliquer bien.}{--- René Descartes,
+\emph{Discours de la méthode}}
+
+\lettrine[lines=2]{C}{e qui a rendu} ce travail crédible, ce n'est pas la puissance de calcul. C'est une discipline,
+apprise à force d'erreurs. Elle tient en quatre règles, et une cinquième qui les résume.
+
+\begin{enumerate}
+\item \textbf{Figer avant de calculer.} Chaque hypothèse est écrite, datée, numérotée et enregistrée \emph{avant} le
+  calcul qui la teste, avec ce qui la réfuterait. On ne la modifie plus ensuite : si elle est fausse, ou si le test
+  était mal conçu, on en écrit une nouvelle, avec un nouveau numéro. H169, mal conçue, est restée dans le registre
+  avec son échec ; H170 l'a remplacée. Une empreinte numérique (un \og hachage \fg{}) prouve que l'enveloppe n'a pas
+  été rouverte.
+\item \textbf{Des mutants qui doivent mourir.} Avec chaque test, on prépare des versions volontairement fausses de
+  l'hypothèse. Si le test les accepte aussi, c'est le test qui ne vaut rien. Avec chaque preuve Lean, rama-check
+  essaie la même preuve sur un énoncé modifié ; elle doit échouer.
+\item \textbf{Des données neuves.} Une formule devinée sur deux mille coefficients doit tenir sur des coefficients que
+  personne n'a regardés.
+\item \textbf{Un autre regard.} Le travail d'un modèle est relu par un modèle d'une autre famille, avec pour consigne
+  de le réfuter. Et, à la fin, par des humains : c'est ce qui manque encore.
+\item \textbf{Dire exactement ce que l'on sait, et pas un mot de plus.} C'est la règle du porteur du projet, et c'est
+  celle qui a tout changé. \og Prouvé, introuvable dans les sources consultées \fg{} : six mots, chacun pesé.
+\end{enumerate}
+
+\section*{Deux familles de machines}
+
+Le projet a fait travailler ensemble deux familles de modèles de langage, Claude (Anthropic) et Gemini (Google). Il
+serait faux de dire que l'une est rigoureuse et l'autre non : les deux se sont trompées, et souvent. Ce qui compte,
+c'est qu'elles ne se trompent pas de la même façon.
+\begin{itemize}
+\item \textbf{Claude a surtout produit} : le code, les preuves, les textes, ce livre. Ses erreurs typiques sont des
+  excès d'assurance. Le mot \og certifié \fg{} d'août, des théorèmes Lean vides, des \og états fantômes \fg{} niés,
+  une phrase qui disait \og lu \fg{} pour une source seulement entrevue.
+\item \textbf{Gemini a surtout relu.} Il a trouvé des erreurs que le producteur ne voyait plus, jusqu'à des chiffres
+  faux dans des métadonnées de publication. Il a aussi eu la meilleure idée du 29 décembre, l'esquisse de la preuve de
+  H161, avec un trou réel qu'il affirmait comblé. Dans sa version rapide, utilisée en août pour lire les images du
+  cahier, il perdait les trois quarts des énoncés.
+\item \textbf{Le principe}, enfin : celui qui produit n'est jamais celui qui vérifie. Ce n'est pas une affaire de
+  marque ; c'est la règle de Hardy, appliquée à des machines.
+\end{itemize}
+
+\section*{Ce que fait rama-check}
+
+Le 30 décembre, la phase de vérification de Namagiri a vérifié treize énoncés tirés de neuf hypothèses, et refusé
+chacune de leurs versions fausses. Une preuve n'est acceptée que si le noyau de Lean l'accepte ; si elle ne contient
+aucun mot interdit (\texttt{sorry}, \og admis \fg{}) ; si elle ne repose que sur les trois axiomes standard ; si elle
+ne modifie pas l'énoncé ; et si la même preuve échoue sur la version fausse. C'est modeste : ce sont des cas finis.
+Mais c'est exactement le travail de Hardy, fait par une machine qui ne se fatigue pas et ne se laisse pas impressionner.
+
+%=====================================================================
+\chapter{Le danger : des machines qui croient ce qu'elles écrivent}
+%=====================================================================
+
+\lettrine[lines=2]{I}{l faut} maintenant parler franchement d'un risque. Les modèles de langage sont devenus capables
+d'écrire des mathématiques qui \emph{ont l'air} justes. Ce livre en est un exemple, et le registre en est un autre :
+29 hypothèses sur 170 étaient fausses, et une bonne partie des \og découvertes \fg{} étaient déjà connues.
+
+\section*{Pourquoi les modèles se trompent avec assurance}
+
+Une étude de 2025, \emph{Why Language Models Hallucinate} (Kalai et collaborateurs, arXiv 2509.04664), propose une
+explication simple. Les modèles sont entraînés puis évalués sur des tests qui récompensent la réponse plutôt que
+l'aveu d'ignorance. Un étudiant qui répond au hasard à un QCM gagne en moyenne plus de points qu'un étudiant qui laisse
+la case vide. Les modèles apprennent à répondre au hasard avec aplomb. En mathématiques, cela donne des références
+inventées, des théorèmes \og qui devraient exister \fg{}, des preuves qui sautent une étape.
+
+\section*{Le cercle vicieux}
+
+Le danger grandit avec le temps. Les énoncés faux publiés aujourd'hui deviendront demain des données d'entraînement.
+Une étude publiée dans \emph{Nature} en 2024 (Shumailov et collaborateurs, cité de mémoire) a montré que des modèles
+entraînés de façon répétée sur des textes produits par d'autres modèles se dégradent : ils perdent d'abord les cas
+rares, puis la diversité, puis le contact avec la réalité. Les chercheurs ont appelé cela l'\emph{effondrement des
+modèles}. En mathématiques, les cas rares sont souvent les plus importants : un contre-exemple, une condition oubliée,
+le cas $n=36$ où Ramanujan lu à la lettre se trompe.
+
+Imaginons un monde où des milliers d'agents publient chaque jour des \og théorèmes \fg{} non vérifiés, avec des
+références plausibles. Les moteurs de recherche les indexent ; les modèles suivants les apprennent ; les relecteurs
+humains, débordés, n'en lisent qu'une fraction. La littérature se remplit d'énoncés faux qui se citent entre eux.
+C'est un risque réel, et il ne se corrige pas avec plus de calcul.
+
+\section*{L'épisode Erdős}
+
+En octobre 2025, des chercheurs d'une grande entreprise d'intelligence artificielle annoncèrent qu'un modèle avait
+\og résolu \fg{} dix problèmes d'Erdős réputés ouverts. Le mathématicien qui tient le site de référence de ces
+problèmes, Thomas Bloom, répondit que l'annonce déformait gravement les faits : le modèle avait \emph{trouvé dans la
+littérature} des articles qui résolvaient déjà ces problèmes, et que lui-même ne connaissait pas. L'annonce fut
+retirée. Le modèle avait fait un excellent travail de détective bibliographique ; il n'avait rien démontré de nouveau.
+
+C'est exactement la distinction que fait le registre entre \og retenu \fg{} et \og connu \fg{}, et exactement pourquoi
+ce livre porte un point d'interrogation. \og Introuvable dans mes sources \fg{} et \og nouveau \fg{} sont deux
+affirmations différentes. La confusion des deux est l'hallucination la plus tentante, parce qu'elle flatte tout le
+monde.
+
+\section*{Les garde-fous}
+
+Ce que ce projet a appris tient en peu de choses, qui valent pour toute recherche assistée par des machines :
+\begin{itemize}
+\item calculer en nombres exacts, jamais en nombres approchés appelés \og exacts \fg{} ;
+\item faire vérifier les preuves par un noyau qui ne croit rien, et tester ce noyau avec des énoncés faux ;
+\item figer les prédictions avant de les tester, et publier les échecs ;
+\item ouvrir la source citée, ou écrire \og cité de mémoire \fg{} ;
+\item faire relire par une autre famille, puis par des humains ;
+\item ne jamais laisser une machine changer elle-même le statut de ses propres résultats.
+\end{itemize}
+
+%=====================================================================
+\chapter{Dans la tête d'un mathématicien}
+%=====================================================================
+
+\epigraph{Au moment où je mettais le pied sur le marchepied, l'idée me vint.}{--- Henri Poincaré,
+\emph{Science et méthode} (1908), à propos de l'omnibus de Coutances}
+
+\lettrine[lines=2]{H}{enri Poincaré} raconte qu'il cherchait depuis quinze jours, sans succès, quand il partit en
+excursion. En montant dans un omnibus, à Coutances, l'idée qui résolvait son problème lui vint d'un coup, sans que
+rien dans ses pensées du moment ne parût l'y préparer. Il ne vérifia pas tout de suite ; il était sûr. De retour chez
+lui, il vérifia, et c'était juste.
+
+Jacques Hadamard a recueilli des témoignages de ce genre dans un livre publié en anglais en 1945, traduit sous le
+titre \emph{Essai sur la psychologie de l'invention dans le domaine mathématique}. Il y distingue quatre temps : la préparation, longue et consciente ;
+l'incubation, où l'on pense à autre chose ; l'illumination, soudaine ; puis la vérification, laborieuse et
+indispensable. L'illumination n'est rien sans les deux autres.
+
+\section*{Ce que ressent un mathématicien}
+
+\begin{itemize}
+\item \textbf{Le doute.} Presque tous les témoignages parlent de longues périodes où rien ne marche, où l'on se sent
+  incapable. Le silence de septembre à novembre, dans notre journal, ressemble à une incubation ; il ressemble aussi à
+  un découragement. Les deux sont souvent la même chose.
+\item \textbf{La beauté.} Hardy pensait que la beauté est le premier critère d'un résultat mathématique. Ramanujan
+  aussi, d'une autre façon : ses formules sont belles avant d'être vraies. Le danger, pour un humain comme pour une
+  machine, est de croire qu'une formule belle est forcément vraie.
+\item \textbf{La patience.} Alexandre Grothendieck décrivait deux façons d'ouvrir une noix : la frapper au marteau, ou
+  la laisser tremper si longtemps qu'elle s'ouvre d'elle-même. Les grandes théories sont souvent de la seconde sorte.
+\item \textbf{La solitude, et le besoin de l'autre.} Ramanujan seul se trompait parfois ; Hardy seul n'aurait jamais
+  vu ces formules. La recherche est solitaire dans l'instant et collective dans la durée.
+\end{itemize}
+
+\section*{Et la machine ?}
+
+Une machine n'a ni doute ni incubation. Elle n'a pas d'omnibus. Elle produit en une seconde ce que Poincaré attendait
+quinze jours, et elle le produit avec la même assurance, juste ou faux. Il lui manque exactement le temps que les
+mathématiciens décrivent comme le plus pénible : celui de la vérification.
+
+C'est pourquoi la méthode de ce projet ressemble à une psychologie artificielle. Le registre est une mémoire qui ne
+s'arrange pas avec le passé. Les mutants sont un doute organisé. La relecture par une autre famille est un ami
+exigeant. Et le porteur du projet, qui choisit les mots et refuse de dire \og nouveau \fg{}, joue le rôle de la
+conscience. Ce n'est pas le génie qui manque aux machines ; c'est le scrupule.
+
+%=====================================================================
+\chapter{Trois conjectures pour continuer la chasse}\label{ch:conjectures}
+%=====================================================================
+
+\lettrine[lines=2]{U}{ne chasse au trésor} ne s'arrête pas quand on trouve un coffre. Voici trois énoncés tirés du
+cahier perdu et du registre, que nous croyons vrais et que nous ne savons pas démontrer. Ils sont offerts aux
+lecteurs, avec leur premier pas. Aucun n'est présenté comme nouveau ; chacun peut être déjà connu, ou faux.
+
+\section*{Conjecture 1 : une congruence modulo 7 pour la fausse fonction thêta $\omega$}
+
+Ramanujan a défini, dans sa dernière lettre, la fausse fonction thêta d'ordre trois
+\[
+\omega(q)=\sum_{n\ge0}\frac{q^{2n(n+1)}}{(1-q)^2(1-q^3)^2\cdots(1-q^{2n+1})^2}=\sum_{n\ge0}c(n)q^n .
+\]
+\begin{quote}
+\emph{Si $n\equiv7$ modulo 8 et si $3n+2$ est un carré non nul modulo 7, alors 7 divise $c(n)$.}
+\end{quote}
+Vérifié pour tous les $n$ jusqu'à 2,1 millions. La même loi modulo 5 est un théorème de Waldherr (2010) ; modulo 11,
+elle découle d'une identité de Wang. Modulo 7, l'énoncé a été ramené à une congruence entre formes modulaires de
+niveau 2. \emph{Premier pas :} calculer la borne de Sturm de cette congruence et la vérifier jusqu'à cette borne.
+
+\section*{Conjecture 2 : le rang contre le \emph{crank}, point par point}
+
+Freeman Dyson a défini en 1944 le \emph{rang} d'une partition (sa plus grande part moins son nombre de parts) ; le
+\emph{crank}, qu'il avait prédit, fut trouvé par Andrews et Garvan en 1988. Ramanujan en avait les tables dans le
+cahier perdu, sans les noms. Soit $N(m,n)$ le nombre de partitions de $n$ de rang $m$, et $M(m,n)$ le nombre de
+partitions de $n$ de crank $m$.
+\begin{quote}
+\emph{Pour tout $m\ge7$ et tout $n\ge m^2$, on a $M(m,n)\le N(m,n)$.}
+\end{quote}
+Vérifié exactement pour $n\le5000$ et $m\le72$. Le seuil $n\approx0{,}948\,m^2$ où l'inégalité commence à valoir
+s'explique par un point d'inflexion. \emph{Premier pas :} les termes du second ordre des développements
+asymptotiques de Bringmann--Dousse et Dousse--Mertens, avec des bornes d'erreur explicites.
+
+\section*{Conjecture 3 : l'unification}
+
+\begin{quote}
+\emph{Pour chacune des fractions de T1, T5 et T6, il existe un gaz sur le réseau triangulaire, à trois sous-réseaux
+et soluble exactement, dont les densités de sous-réseau sont, à un facteur commun près, les piles de la
+3-dissection.}
+\end{quote}
+Vrai pour T1 (les hexagones durs de Baxter). Faux, au niveau 7, pour le modèle le plus simple (H170). \emph{Premier
+pas :} lire les articles d'Andrews et Baxter sur les hexagones durs généralisés (\emph{Journal of Statistical Physics},
+1986), écrire leurs densités en produits, et refaire le test H170 avec elles.
+
+\section*{Comment participer}
+
+Il n'y a pas besoin d'être un génie de Madras. Prenez une fiche, une seule, et cherchez l'erreur ; si vous en trouvez
+une, elle sera corrigée en public, avec votre nom. Cherchez ces formules dans une bibliothèque universitaire : les
+volumes d'Andrews et Berndt, \emph{The Power of q} de Hirschhorn, les articles de Chern et Tang sur le niveau 15.
+Écrivez en Lean le produit triple de Jacobi et la relation de Weierstrass : avec eux, les dissections deviendraient
+vérifiables de bout en bout. Il faut de la patience, un crayon, et l'envie de savoir si c'est vrai.
+
+%=====================================================================
+\chapter{Conclusion : hommage à l'esprit humain}
+%=====================================================================
+
+\lettrine[lines=2]{R}{amanujan} avait une ardoise, de la craie, et des cahiers de papier bon marché. Il n'avait pas de
+diplôme, presque pas de livres, et il est mort à trente-deux ans. Il a laissé près de quatre mille résultats, dont
+certains demanderont un siècle de travail à des générations de mathématiciens.
+
+Pour rapporter cinq petites formules de sa carte, il nous a fallu des cartes graphiques louées dans le nuage, un
+ordinateur personnel, des dizaines d'agents logiciels, deux familles de grands modèles de langage, un logiciel de
+preuve, cent soixante-dix hypothèses, vingt-neuf erreurs reconnues, et un humain pour dire non. Et nous ne savons
+toujours pas si ces formules sont nouvelles.
+
+Il y a dans ce contraste quelque chose qui devrait rendre modeste toute personne qui travaille sur l'intelligence
+artificielle. La machine calcule plus vite que Ramanujan, et de loin. Elle lit plus de livres que Hardy, et de loin.
+Mais elle n'a pas encore vu ce que Ramanujan voyait : la forme d'un objet que personne n'avait imaginé, juste avant que
+quiconque puisse le justifier. Ce que nous avons fait, c'est le travail de Hardy, un peu, et le travail de Ramanujan,
+presque pas.
+
+Ce n'est pas une raison de désespérer des machines. C'est une raison d'admirer davantage l'esprit humain, qui a fait
+autant avec si peu ; et de construire des machines qui l'aident sans le tromper. Si ce livre a un message, c'est
+celui-ci : la découverte n'est pas la puissance, c'est la rencontre d'une intuition et d'une exigence. Ramanujan et
+Hardy en étaient les deux moitiés. Nous avons essayé, modestement, de reconstruire la seconde moitié pour servir la
+première.
+
+\begin{reve}{Le dernier jour de l'année}
+Le porteur du projet ferme l'ordinateur. Sur une feuille, il a recopié à la main la formule de la pile 2, $A_2=j_3/P$,
+comme Ramanujan recopiait dans ses cahiers ce qu'il avait trouvé sur l'ardoise. Il sait qu'elle est peut-être déjà
+écrite quelque part. Cela ne lui retire rien. Il l'a comprise.
+\end{reve}
+
+%=====================================================================
+\chapter*{Chronologie}\addcontentsline{toc}{chapter}{Chronologie}
+%=====================================================================
+\begin{description}[style=nextline,leftmargin=1.5em,font=\normalfont\bfseries]
+\item[1894] L.~J. Rogers étudie la fraction continue.
+\item[1913] Lettre de Ramanujan à Hardy. \textbf{1920 :} dernière lettre, sur les fausses fonctions thêta ; mort de
+  Ramanujan.
+\item[1976] George Andrews retrouve le cahier perdu à Trinity College.
+\item[1980] Rodney Baxter résout le modèle des hexagones durs.
+\item[1996] Strominger et Vafa comptent les états d'un trou noir avec la surface K3.
+\item[2002] Thèse de Zwegers : les fausses fonctions thêta sont comprises.
+\item[9 -- 14 août 2026] Naissance du dépôt ; \og certifié \fg{} ; premières corrections.
+\item[28 août -- 27 nov.] Quatre-vingt-onze jours de silence.
+\item[27 -- 30 nov.] Les règles R1 à R5 ; le grand ménage ; une lecture de Ramanujan réfutée en $n=36$.
+\item[25 -- 28 déc.] Revue du moteur génétique ; états fantômes ; relectures croisées ; 152 hypothèses.
+\item[29 déc.] H161, sa démonstration, ses certificats Lean, les hexagones durs, H167 et H168.
+\item[30 déc.] rama-check ; littérature ; cinq théorèmes démontrés par écrit ; H169 et H170.
+\end{description}

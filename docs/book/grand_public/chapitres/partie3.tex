@@ -1,0 +1,288 @@
+\part{Le trésor}
+
+%=====================================================================
+\chapter{Les cinq pièces}\label{ch:cinq}
+%=====================================================================
+
+\lettrine[lines=2]{V}{oici} les cinq énoncés que la chasse a rapportés. Chacun est démontré par écrit, dans sa fiche
+du dépôt et, sous une forme accessible, dans les annexes de ce livre. Trois précautions valent pour tous : les
+démonstrations ont été écrites par des agents d'intelligence artificielle ; aucun humain ne les a encore relues ;
+\og introuvable \fg{} ne veut pas dire \og nouveau \fg{}.
+
+\section*{1. La fraction de Rogers--Ramanujan, coupée en trois (T1, H161)}
+
+C'est le héros du livre. On écrit $u=H/G=q^{-1/5}R(q)$ et l'on trie ses coefficients en trois piles selon le reste
+de leur rang modulo 3 (figure~\ref{fig:piles}). Chaque pile est une nouvelle série, en la variable $x=q^3$. Le
+théorème dit que les trois piles, et celles de l'inverse $1/u$, ont des formes fermées : des produits infinis de
+période 15, ou des sommes de deux tels produits. Une huitième formule, le \og déterminant \fg{} $D$, est la plus
+jolie : un quotient de trois produits d'Euler. La démonstration complète est en annexe~\ref{an:t1}.
+
+\section*{2. Tout empilement est coincé entre deux cristaux (T2)}
+
+Empilez des couches d'oranges. Chaque couche peut se poser de trois façons, $A$, $B$ ou $C$, au-dessus des creux de la
+précédente. L'empilement $ABCABC\ldots$ donne le cristal cubique (comme le cuivre), $ABAB\ldots$ le cristal hexagonal
+(comme le magnésium), et il y a une infinité d'autres façons, $ABAC$, $ABCACB$\ldots{} Le théorème : pour des
+particules qui se repoussent par une interaction gaussienne, et à \emph{toute} échelle, l'énergie de \emph{tout}
+empilement est comprise entre celle du cubique, la plus basse, et celle de l'hexagonal, la plus haute
+(figure~\ref{fig:empilements}). Bétermin et Petrache l'avaient démontré pour les interactions courtes ; le porteur du
+projet l'avait obtenu de son côté, dans un autre dépôt, quelques jours plus tôt. La preuve (annexe~\ref{an:t2}) tient
+en trois idées : une analyse de Fourier sur les trois positions, le produit triple de Jacobi, une inégalité de
+convexité.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{fig_empilements.pdf}
+\caption{L'excès d'énergie de deux empilements sur le cubique, rapporté à celui de l'hexagonal, en fonction de
+l'échelle. Les deux courbes restent entre 0 et 1, comme le prédit le théorème ; leur ordre entre elles, lui, peut
+dépendre de l'échelle.}\label{fig:empilements}
+\end{figure}
+
+\section*{3. La fraction de Göllnitz--Gordon, coupée en trois (T5, H162)}
+
+Une cousine de la fraction de Ramanujan, de période 8 :
+\[
+\mathrm{GG}(q)=\frac{(1-q)(1-q^7)(1-q^9)(1-q^{15})\cdots}{(1-q^3)(1-q^5)(1-q^{11})(1-q^{13})\cdots}.
+\]
+Ses piles se découpent par la même méthode, en plus simple : une identité-clé, démontrée par une bijection tirée du
+théorème pentagonal d'Euler, remplace les relations de Weierstrass (annexe~\ref{an:t5}).
+
+\section*{4. Le niveau 7 : dix-huit formules, une symétrie (T6, H163)}
+
+Trois fractions de période 7, introduites par James Mc Laughlin, et leurs inverses : dix-huit piles en tout. Les
+dix-huit ont une forme fermée. Une symétrie d'ordre 3 permute les trois fractions et réduit le travail de dix-huit à
+six. Certains certificats comptent plusieurs centaines de termes : ils sont vérifiables par machine, pas lisibles à la
+main (annexe~\ref{an:t6}). Mc Laughlin avait noté que sa propre méthode ne permettait pas le découpage en trois.
+
+\section*{5. Les nombres de la surface K3 et leurs diviseurs (T8, H14)}
+
+La surface K3 est une forme géométrique à quatre dimensions réelles, au cœur de la théorie des cordes. Une suite de
+nombres entiers $c(D)$, son \og genre elliptique \fg{}, y compte des états de particules : 2, 20, $-128$, 216,
+$-1026$, 1616\ldots{} Le théorème : 18 divise $c(D)$ quand $D$ a pour reste 1 dans la division par 3 ; pour $D$
+multiple de 3, 3 divise $c(D)$ exactement quand $D$ n'est pas de la forme $3m^2$ ; et 8 divise $c(D)$ pour
+certains restes de $D$ modulo 8 (figure~\ref{fig:k3}, annexe~\ref{an:t8}). En s'appuyant sur un théorème de Terry
+Gannon (2016), ce n'est pas 18 mais 27 qui divise, et $2^7$ dans l'autre cas ; cette partie dépend de son théorème.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{fig_k3.pdf}
+\caption{La puissance de 3 qui divise $c(D)$, pour $D<240$. Les points bleus ($D\equiv1$ modulo 3) ne descendent
+jamais sous 3 : $3^3=27$ divise toujours (ce qui est démontré sans condition est $3^2\cdot2=18$). Les points orange
+touchent 0 exactement en $D=3,12,27,48,\ldots=3m^2$.}\label{fig:k3}
+\end{figure}
+
+\begin{curieux}{Pour les curieux : et les autres ?}
+Le registre contient d'autres énoncés retenus, sans démonstration complète. Une congruence modulo 7 pour une fausse
+fonction thêta, vérifiée jusqu'à 2,1 millions ; une inégalité entre deux statistiques des partitions, le rang et le
+\emph{crank} ; des listes d'exceptions pour des sommes de carrés. Trois d'entre eux deviennent, au
+chapitre~\ref{ch:conjectures}, des conjectures offertes aux lecteurs.
+\end{curieux}
+
+%=====================================================================
+\chapter{Ce qui les relie}\label{ch:lien}
+%=====================================================================
+
+\epigraph{Les mathématiques sont l'art de donner le même nom à des choses différentes.}{--- Henri Poincaré}
+
+\lettrine[lines=2]{Q}{uand} le porteur du projet a demandé s'il y avait un lien entre les théorèmes, la réponse est
+venue des preuves elles-mêmes. Toutes font la même opération : elles \emph{moyennent sur les trois racines cubiques de
+l'unité}.
+
+\section*{Le chiffre 3, partout}
+
+Soit $\omega=e^{2i\pi/3}$, de sorte que $1+\omega+\omega^2=0$. Pour une série $f(q)=\sum c_nq^n$, la pile $r$ de sa
+3-dissection est
+\[
+\sum_{n\equiv r\ (3)}c_nq^n=\frac13\sum_{j=0}^{2}\omega^{-jr}f(\omega^jq).
+\]
+Couper en trois, c'est donc regarder comment $f$ se transforme quand on tourne $q$ d'un tiers de tour. C'est ce que
+font T1, T5 et T6, et toutes leurs preuves passent par la \og norme \fg{} $f(q)f(\omega q)f(\omega^2q)$.
+
+Les empilements de T2 font la même chose avec un autre décor : les trois positions $A$, $B$, $C$ forment le groupe
+$\mathbb Z/3$, et la preuve décompose l'empilement selon les caractères $1,\omega,\omega^2$ de ce groupe. Pour les
+couches en nid d'abeille, le couplage entre couches est la fonction thêta du réseau triangulaire \emph{tordue} par
+$\omega$ :
+\[
+b(q)=\sum_{m,n\in\mathbb Z}\omega^{m-n}q^{m^2+mn+n^2}.
+\]
+Et pour K3, la loi modulo 3 vient d'une symétrie $g$ d'ordre 3 de la surface : le genre elliptique \og tordu \fg{}
+par $g$ est encore une trace pondérée par $\omega$ et $\omega^2$, et il s'annule exactement là où 3 divise $c(D)$.
+
+Le dictionnaire commun est un trio de fonctions découvert par les frères Borwein en 1991 : les fonctions thêta
+cubiques $a$, $b$, $c$, liées par $a^3=b^3+c^3$, un petit cousin de l'équation de Fermat. La fonction $a$ est le réseau
+triangulaire, $b$ sa version tordue par $\omega$, $c$ sa version décalée. Les niveaux des théorèmes le confirment :
+15 $=5\times3$, 21 $=7\times3$, 24 $=8\times3$. On multiplie chaque fois le niveau naturel par 3.
+
+\section*{Le rêve d'une unification, et son premier test}
+
+La physique suggère une lecture plus ambitieuse. Pour les hexagones durs, le \og 3 \fg{} de la dissection est
+\emph{physique} : ce sont les trois sous-réseaux du réseau triangulaire, et les piles 0 et 2 de T1 sont les densités
+de particules sur ces sous-réseaux. Or les fractions de T1, T5 et T6 sont toutes des quotients de \og caractères \fg{}
+de théories conformes sœurs. D'où une conjecture :
+
+\begin{quote}
+\emph{Pour chacune de ces fractions, les piles de la 3-dissection devraient être, à un facteur commun près, les
+densités de sous-réseau d'un gaz sur réseau à trois sous-réseaux dont la phase fluide a ces caractères pour fonctions
+de partition.}
+\end{quote}
+
+Le 30 décembre au soir, cette conjecture est figée (H169), puis testée au niveau 7 avec le modèle le plus simple
+possible : les sommes de configurations de Baxter, avec la règle d'exclusion de Gordon au lieu de celle des hexagones
+durs. Voici le compte rendu, sans fard.
+\begin{itemize}
+\item \textbf{H169 ne conclut rien.} La comparaison figée ne permettait pas un changement de variable ($y^3\mapsto y$)
+  pourtant nécessaire. C'est une erreur de conception du narrateur. Elle est consignée, et le test corrigé reçoit un
+  nouveau numéro, comme le veut la règle.
+\item \textbf{H170, le contrôle réussit.} Une seule famille de poids reproduit les trois sommes de Baxter publiées ;
+  avec elle, on retrouve exactement les deux relations de T1 entre piles et densités. Au passage, le test tranche une
+  question laissée ouverte la veille : le signe dans une formule citée de seconde main était le bon dans notre preuve.
+\item \textbf{H170, le niveau 7 échoue.} Aucun des trente rapports de piles des fractions de niveau 7 n'est un
+  rapport de sommes de configurations. Les sommes obtenues ne sont même pas des produits : ce n'est pas le bon modèle.
+\end{itemize}
+
+La conjecture n'est donc pas réfutée : le vrai modèle physique du niveau 7, celui des \og hexagones durs généralisés
+\fg{} d'Andrews et Baxter (1986), est hors de la famille testée, et leur article n'a pas pu être lu. Mais sa forme la
+plus naïve est écartée. Le lien entre les cinq théorèmes est donc aujourd'hui un fait de méthode (tous moyennent sur
+$\mathbb Z/3$) et une question de physique ouverte. C'est la troisième des conjectures du chapitre~\ref{ch:conjectures}.
+
+%=====================================================================
+\chapter{Ce que le trésor dit du monde}\label{ch:physique}
+%=====================================================================
+
+\lettrine[lines=2]{U}{ne formule} sur des séries infinies peut-elle parler du monde ? Parfois, et de façon
+surprenante. Pour chaque théorème, voici les liens que nous avons trouvés, avec une étiquette honnête :
+\textbf{direct} (l'objet mathématique \emph{est} une grandeur physique dans un modèle connu), \textbf{plausible}
+(un modèle où il devrait apparaître, non vérifié), \textbf{spéculatif} (une piste sans appui), \textbf{aucun}.
+
+\section*{T1 : un gaz qui ne supporte pas la proximité}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{fig_hexagones.pdf}
+\caption{Les hexagones durs de Baxter : densité de particules sur la couleur occupée et sur chacune des deux autres,
+en fonction de l'activité $z$, dans la phase ordonnée. Calculé avec les formules produits (citées par Campbell, 2024).
+Sous $z_c$, les trois couleurs sont à égalité.}\label{fig:hexagones}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Les densités des sous-réseaux (direct).} Posez des particules sur un réseau triangulaire, avec une seule
+  règle : jamais deux voisines. Le réseau se colorie en trois couleurs ; à forte pression, les particules choisissent
+  une couleur et s'y entassent (figure~\ref{fig:hexagones}). Rodney Baxter a résolu ce modèle exactement en 1980. Le
+  rapport des densités, couleur occupée sur couleur vide, est exactement le rapport des piles 0 et 2 de T1.
+\item \textbf{Le point critique et le nombre d'or (direct, connu).} La transition arrive quand l'activité vaut
+  $\varphi^5\approx11{,}09$, où $\varphi$ est le nombre d'or. Près de ce point, la différence de densité s'annule
+  comme la puissance $1/9$ de l'écart : c'est l'exposant critique $\beta=1/9$ de Baxter. Notre déterminant $D$ est le
+  paramètre d'ordre de Baxter vu à travers une symétrie des formes modulaires, l'involution de Fricke.
+\item \textbf{Lee et Yang (direct pour la fraction, aucun pour le découpage).} Les deux séries $G$ et $H$ sont, à des
+  puissances de $q$ près, les deux caractères du plus simple des modèles conformes non unitaires, celui de la
+  \og singularité de Lee--Yang \fg{}. Cette singularité décrit les zéros de la fonction de partition d'un aimant dans
+  un champ imaginaire ; des physiciens les ont observés en laboratoire, par résonance magnétique, en 2015 (Peng et
+  collaborateurs, \emph{Physical Review Letters}, cité de mémoire). Notre découpage n'y ajoute rien de connu.
+\end{enumerate}
+
+\section*{T2 : des colloïdes aux étoiles mortes}
+
+\begin{enumerate}
+\item \textbf{La matière molle (direct).} L'interaction gaussienne est celle du \og modèle à cœur gaussien \fg{} des
+  physiciens, qui décrit des polymères en étoile, des microgels, des colloïdes enrobés. Le théorème y dit, sans
+  approximation : à température nulle et parmi les empilements de couches compactes, le cubique est toujours le plus
+  bas et l'hexagonal toujours le plus haut.
+\item \textbf{Les polytypes (direct).} L'énergie d'un empilement s'écrit exactement comme celle d'un modèle d'Ising
+  axial, avec des couplages $J_k$ proportionnels à $x^{k^2}$. Ce type de modèle sert à classer les polytypes des
+  cristaux, comme ceux du carbure de silicium ; mais pour ce matériau réel, les couplages changent de signe et le
+  théorème ne s'applique pas.
+\item \textbf{Les naines blanches (plausible).} Le théorème vaut pour toute répulsion \og complètement monotone \fg{},
+  en particulier pour le potentiel de Yukawa, $e^{-\kappa r}/r$, qui décrit des charges écrantées. C'est le cas dans les
+  plasmas poussiéreux de laboratoire et dans la matière très dense des étoiles mortes. On sait depuis 2019, grâce au
+  satellite Gaia, que le cœur des naines blanches cristallise en se refroidissant (Tremblay et collaborateurs,
+  \emph{Nature}, cité de mémoire). Si ces cristaux se forment en couches compactes, le théorème range leurs
+  empilements. Mais la structure cubique centrée y est souvent plus favorable, et les effets quantiques et thermiques
+  sont ignorés : c'est une piste, pas une prédiction.
+\end{enumerate}
+
+\section*{T5 : la supersymétrie}
+
+\begin{enumerate}
+\item \textbf{Un quotient de caractères (direct).} La fraction de Göllnitz--Gordon, en $q^{1/2}$, est exactement le
+  quotient des deux caractères du secteur de Neveu--Schwarz du modèle superconforme $SM(2,8)$, une théorie à deux
+  dimensions avec supersymétrie. Vérifié coefficient par coefficient jusqu'au rang 1499 à partir des formules de
+  Melzer (1994).
+\item \textbf{Une théorie non unitaire.} Sa charge centrale vaut $-21/4$ et sa charge effective $3/4$. Selon Melzer,
+  elle est équivalente à un modèle minimal ordinaire, $M(3,8)$.
+\item \textbf{Le découpage (spéculatif).} Couper en trois revient à tourner la variable modulaire d'un tiers de
+  période. Deux des piles sont, à un facteur près, des quotients de caractères pris en $q^{3/2}$ et $q^{9/2}$. Aucune
+  source ne donne un sens physique à cela.
+\end{enumerate}
+
+\section*{T6 : le niveau 7}
+
+\begin{enumerate}
+\item \textbf{Les caractères de $M(2,7)$ (direct).} Les trois fractions de Mc Laughlin sont exactement les quotients des
+  trois caractères du modèle minimal $M(2,7)$, de charge centrale $-68/7$. La symétrie d'ordre 3 de T6 les permute
+  cycliquement.
+\item \textbf{Les modèles à hauteurs (plausible).} Andrews, Baxter et Forrester ont montré en 1984 que les
+  probabilités locales de certains modèles de réseau à hauteurs mènent aux identités de Gordon, celles du niveau 7.
+\item \textbf{Le test des densités (négatif dans le modèle le plus simple).} C'est H170, raconté au chapitre
+  précédent.
+\end{enumerate}
+
+\section*{T8 : les trous noirs}
+
+\begin{enumerate}
+\item \textbf{Un indice d'états (direct).} Les nombres $c(D)$ comptent, avec des signes, les états \og BPS \fg{} d'une
+  théorie conforme sur la surface K3 ; c'est le système \og D1--D5 \fg{} de la théorie des cordes.
+\item \textbf{L'entropie des trous noirs (direct, pour un trou noir théorique).} En 1996, Andrew Strominger et Cumrun
+  Vafa ont compté ces états pour un trou noir de la théorie des cordes construit avec K3, et retrouvé exactement
+  l'entropie de Bekenstein et Hawking : le logarithme de $|c(D)|$ croît comme $\pi\sqrt D$, et cette croissance
+  \emph{est} l'aire de l'horizon. Notre théorème dit quelque chose de l'arithmétique de ces nombres : ils sont
+  divisibles par 18 sur un tiers des valeurs de $D$.
+\item \textbf{La symétrie qui explique (direct pour 18, plausible pour 27).} Une symétrie d'ordre 3 de la surface agit
+  sur les états. L'indice \og tordu \fg{} par cette symétrie s'annule exactement sur $D\equiv1$ modulo 3 : les états y
+  viennent par familles qui se compensent. Le facteur 27 passe par le groupe de Mathieu $M_{24}$ et le \og Mathieu
+  moonshine \fg{} découvert par Eguchi, Ooguri et Tachikawa en 2010 ; mais aucune théorie physique connue n'a ce
+  groupe pour symétrie.
+\end{enumerate}
+
+%=====================================================================
+\chapter{L'infini, de Ramanujan aux trous noirs}
+%=====================================================================
+
+\epigraph{Le silence éternel de ces espaces infinis m'effraie.}{--- Blaise Pascal, \emph{Pensées}}
+
+\lettrine[lines=2]{R}{amanujan} n'a jamais parlé d'astrophysique. Pourtant ses fonctions vivent aujourd'hui à la
+frontière de l'infiniment petit et de l'infiniment grand. Comment ?
+
+\section*{Le miroir modulaire}
+
+Le secret tient dans une symétrie. Les fonctions que Ramanujan aimait, les fonctions modulaires, ont une propriété
+étrange : leur valeur en $q$ proche de 0 détermine leur valeur en $q$ proche du bord du disque, là où la série
+explose. Si l'on écrit $q=e^{-2\pi s}$, la transformation $s\mapsto1/s$ échange les deux régimes. C'est un miroir
+entre l'infiniment petit et l'infiniment grand.
+
+En physique statistique, ce miroir échange les basses et les hautes températures. Pour les hexagones durs,
+$q\to0$ est le cristal parfait, et $q\to1$ est le point critique, là où les fluctuations s'étendent à l'infini. C'est
+par ce miroir que l'exposant $1/9$ se lit sur les formules, et c'est par lui que notre déterminant $D$ devient le
+paramètre d'ordre de Baxter (figure~\ref{fig:hexagones}). Le test H168 en a donné une version chiffrée : le dur et
+le mou rejoignent l'équilibre au point critique avec des vitesses exactement dans le rapport 5.
+
+\section*{De la croissance des partitions à l'entropie}
+
+La formule de Hardy et Ramanujan dit que le nombre de partitions $p(n)$ croît comme $e^{\pi\sqrt{2n/3}}$. C'est le même
+miroir : la croissance des coefficients se lit sur le comportement de la série près du bord. En physique, cette
+croissance compte des états, et le logarithme d'un nombre d'états est une entropie. Une corde qui vibre a ainsi une
+température maximale, dite de Hagedorn. Et les trous noirs de Strominger et Vafa ont exactement l'entropie que donne
+la croissance de nos $c(D)$.
+
+\section*{Ce que l'on peut dire honnêtement de l'astrophysique}
+
+\begin{itemize}
+\item \textbf{Les trous noirs.} Le lien passe par la théorie des cordes, par le comptage des micro-états, par les
+  fausses fonctions thêta de la dernière lettre (Dabholkar, Murthy et Zagier, 2012). Il concerne des trous noirs
+  \emph{théoriques}, supersymétriques, pas ceux que l'on observe dans le ciel. T8 est le seul de nos théorèmes à
+  toucher ces nombres.
+\item \textbf{Les étoiles mortes.} T2 range les empilements de cristaux de Yukawa, qui existent peut-être au cœur des
+  naines blanches. C'est une piste plausible, pas une prédiction.
+\item \textbf{Le reste.} Aucune observation astronomique n'est reliée aujourd'hui à T1, T5 ou T6. Prétendre le
+  contraire serait inventer.
+\end{itemize}
+
+Il reste une chose que l'on peut dire sans rien inventer. Un employé de Madras, avec une ardoise, a écrit des
+fonctions qui, un siècle plus tard, comptent les états d'un trou noir. Ce n'est pas de l'astrophysique. C'est
+peut-être mieux : c'est la preuve que l'infini que l'on voit dans le ciel et l'infini que l'on voit sur une page sont
+parfois le même.

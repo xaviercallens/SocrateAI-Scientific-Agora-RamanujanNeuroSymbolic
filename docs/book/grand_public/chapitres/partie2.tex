@@ -1,0 +1,251 @@
+\part{Le journal de bord}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{fig_journal.pdf}
+\caption{Les commits du dépôt, jour par jour, d'août 2026 à janvier 2027 (branche principale). Une flambée en août,
+quatre-vingt-onze jours de silence, puis décembre.}\label{fig:journal}
+\end{figure}
+
+%=====================================================================
+\chapter{Août : l'ivresse}
+%=====================================================================
+
+\epigraph{Le premier principe est que vous ne devez pas vous tromper vous-même, et vous êtes la personne la plus facile
+à tromper.}{--- Richard Feynman, 1974}
+
+\begin{journal}{9 août 2026, le premier jour}
+Le dépôt naît avec un article \og version 2.1 \fg{}, un \og moteur RAMA \fg{} et des fichiers Lean. Vingt-quatre
+commits dans la journée. Le soir, un message annonce : \og protocole épistémique complet ; étapes M3, M4, M5
+certifiées \fg{}.
+\end{journal}
+
+\lettrine[lines=2]{L}{es premiers jours} d'un projet ont quelque chose d'enivrant. Tout semble possible, et tout va
+vite. En une semaine, le dépôt se remplit d'articles sur l'entropie des trous noirs, sur la brisure de la
+supersymétrie, sur les équations de Navier--Stokes. Un moteur d'évolution génétique tourne sur une carte graphique
+louée dans le nuage, à la recherche d'un \og candidat \fg{} à cinq cent mille générations. Les messages de commit
+parlent de \og certification \fg{}, de \og publication finale \fg{}, de \og version 7 \fg{}. Le 10 août, un article de
+douze pages est compilé.
+
+Presque rien de tout cela ne résistera.
+
+\begin{reve}{11 août, au matin}
+Il relit l'article de la veille. Les formules sont élégantes, les phrases assurées. Mais quelque chose le gêne, comme
+une note juste jouée un peu trop fort. Il ouvre le fichier Lean qui est censé démontrer l'essentiel, et cherche la
+ligne qui fait le travail.
+\end{reve}
+
+\begin{journal}{10 et 11 août 2026 : rétablir l'honnêteté}
+Trois tautologies sont retirées d'un fichier Lean consacré à Navier--Stokes. Une quantité valait \og quelque chose
+fois zéro \fg{}. Une propriété était remplacée par \og vrai \fg{}. Une \og preuve \fg{} de compacité choisissait la
+vitesse nulle comme exemple, ce qui rend tout trivial. Chaque fois, la correction remet un \texttt{sorry} : en Lean,
+c'est le mot qui veut dire \og admis \fg{}, l'aveu honnête qu'il reste un trou.
+\end{journal}
+
+C'est la première leçon, et la plus importante : \emph{un logiciel de preuve vérifie ce qu'on lui demande, pas ce
+qu'on croit lui demander}. Un énoncé mal écrit peut être \og démontré \fg{} sans rien dire. Une machine qui écrit du
+Lean peut produire, de bonne foi si l'on ose dire, une preuve parfaitement correcte d'un énoncé vide.
+
+\begin{journal}{12 août 2026}
+Un modèle Gemini rapide est branché sur les images du cahier perdu pour en extraire les formules par lecture
+optique.
+\end{journal}
+
+On apprendra plus tard que cette première extraction ne gardait qu'environ un quart des énoncés d'une page, et
+marquait comme illisibles des passages parfaitement lisibles. Il faudra tout relire, page par page, image par image.
+C'est la deuxième leçon : un outil rapide et bon marché n'est pas un outil de confiance. Il faut savoir ce qu'il perd.
+
+\section*{Ce qu'est une hallucination}
+
+Les chercheurs appellent \emph{hallucination} l'affirmation, par un modèle de langage, d'une chose fausse avec
+l'assurance d'une chose vraie. Le mot est un peu trompeur. Le modèle ne voit rien. Il produit le texte le plus
+plausible, et le plus plausible n'est pas toujours le plus vrai. Une référence qui \og sonne juste \fg{}, un théorème
+qui \og devrait \fg{} exister, une preuve qui \emph{a l'air} complète : tout cela peut sortir d'un modèle sans aucune
+intention de tromper. En août, le projet en a produit beaucoup. Le mot \og certifié \fg{} en était une : rien n'était
+certifié.
+
+%=====================================================================
+\chapter{Septembre -- novembre : le silence}
+%=====================================================================
+
+\begin{journal}{28 août -- 27 novembre 2026}
+Aucun commit pendant quatre-vingt-onze jours.
+\end{journal}
+
+\begin{reve}{Un soir d'octobre}
+Il n'a pas abandonné ; il a douté. Il relit Hardy, qui écrivait que les mathématiques sont \og un jeu de jeunes gens
+\fg{}, et se demande ce qu'un ancien élève peut encore y faire. Il relit surtout les excès d'août, et comprend qu'il
+avait construit une machine à produire de la confiance, pas de la vérité. Il note sur une feuille cinq règles, et les
+numérote R1 à R5.
+\end{reve}
+
+\lettrine[lines=2]{L}{e silence} d'un dépôt ne dit pas ce qui se passe dans une tête. Mais ce qui en sort le 27
+novembre a changé de ton.
+
+\begin{journal}{27 novembre 2026 : les règles}
+\og Imposer R1 à R5 dans toute la bibliothèque Lean, les certificats exacts, la sécurité et l'intégration continue. \fg{}
+\end{journal}
+
+Les cinq règles sont sobres. Pas d'axiome ajouté. Tout \texttt{sorry} marque une question ouverte. Interdiction des
+énoncés vides, des égalités \og $x=x$ \fg{} déguisées et des hypothèses qui ne servent à rien. Toute citation doit
+renvoyer à une source réelle. Tout certificat doit être en arithmétique exacte, et un emplacement vide ne peut jamais
+afficher \og réussi \fg{}.
+
+\begin{journal}{29 novembre 2026 : le grand ménage}
+Cinq théorèmes de la bibliothèque Lean sont supprimés : l'un était circulaire, un autre réflexif, un troisième vrai
+par définition, deux autres équivalents à leur propre hypothèse. Chacun laisse un commentaire qui explique pourquoi
+il est parti.
+\end{journal}
+
+Le même jour, une chose plus belle arrive : la machine trouve une erreur de Ramanujan lui-même.
+
+\begin{journal}{29 novembre 2026, l'après-midi}
+Sur une page de ses lettres, Ramanujan affirme qu'un certain coefficient est \og l'entier le plus proche \fg{} d'une
+expression exponentielle. Lu à la lettre, c'est faux en $n=36$ : le coefficient vaut exactement 504\,886, et
+l'expression est inférieure à 504\,885,5. Lean le démontre.
+\end{journal}
+
+Le porteur du projet n'en a pas été déçu, au contraire. Ramanujan se trompait parfois ; Hardy le corrigeait ; c'est
+ce que fait une bonne machine. Et la lecture fautive était peut-être la nôtre, pas la sienne : le livre ne tranche pas,
+il dit seulement que la lecture littérale est fausse.
+
+%=====================================================================
+\chapter{Décembre : la méthode}
+%=====================================================================
+
+\epigraph{Celui qui cherche la vérité doit, une fois dans sa vie, douter de toutes choses autant que possible.}{---
+René Descartes, \emph{Principes de la philosophie}}
+
+\lettrine[lines=2]{L}{e 25 décembre}, le projet repart. En six jours, cent cinquante-trois commits. Mais ce ne sont
+plus les mêmes. Presque chacun dit ce qu'il a vérifié, comment, et ce qu'il n'a pas vérifié. Et beaucoup corrigent
+une erreur.
+
+\begin{journal}{26 décembre 2026 : la revue du moteur génétique}
+Le moteur d'évolution qui tournait sur la carte graphique est relu en détail. Aux réglages d'origine, il ne retrouve
+la bonne formule que 2 fois sur 20, sur cinq cibles plantées exprès. L'inversion exacte, déjà dans le dépôt, les
+retrouve 5 fois sur 5. Le générateur aléatoire n'était pas initialisé : deux exécutions donnaient deux résultats. Les
+séries étaient en nombres flottants, et une \og petite énergie \fg{} était appelée \og correspondance exacte \fg{}. Un
+signe était inversé dans le calcul de la charge centrale. Et un module imprimait, pour chaque état, \og l'explosion de
+Navier--Stokes est exclue \fg{}.
+\end{journal}
+
+Il y a quelque chose de presque comique dans cette dernière ligne. Un programme qui affirme, à chaque exécution et
+sans rien calculer, qu'un des problèmes ouverts les plus célèbres des mathématiques est résolu. C'est l'hallucination
+à l'état pur : une phrase vraisemblable, imprimée par habitude.
+
+\begin{journal}{26 décembre 2026 : la spécification collée}
+Le porteur du projet colle une spécification Lean écrite par un autre système d'intelligence artificielle,
+présentée comme \og compilant sans preuve inachevée \fg{}. Compilée telle quelle : vingt erreurs. Deux des \og
+théorèmes \fg{} avaient pour hypothèses leurs propres conclusions, multipliées par $-2$.
+\end{journal}
+
+\begin{journal}{27 décembre 2026 : les états fantômes}
+L'article du mois d'août affirmait que son meilleur candidat n'avait \og pas d'états fantômes \fg{}, c'est-à-dire pas
+de coefficients négatifs. Le calcul exact montre que 1926 des 3001 premiers coefficients sont négatifs. Correction
+datée, phrases réécrites.
+\end{journal}
+
+\begin{journal}{28 décembre 2026 : relu par une autre famille}
+Un modèle Gemini relit le journal de recherche du projet avec la consigne de le réfuter. Verdict de la dernière
+lecture : \textsc{échec}, deux erreurs dans les métadonnées de publication. Elles sont corrigées le soir même.
+\end{journal}
+
+Ce jour-là, la méthode est complète. Elle tient en quatre règles, que l'on retrouvera au chapitre~\ref{ch:methode} :
+figer chaque hypothèse avant de calculer, préparer des versions fausses qui doivent échouer, tester sur des données
+que personne n'a regardées, faire relire par une autre famille de modèles. Le registre atteint 152 hypothèses. Et
+le moteur RAMA, en cherchant autre chose, tombe sur une anomalie.
+
+%=====================================================================
+\chapter{29 décembre : le coffre}
+%=====================================================================
+
+\begin{journal}{28 décembre, tard : l'anomalie (H152)}
+En coupant la fraction de Rogers--Ramanujan en trois, quatre des six piles (celles de $u$ et de son inverse)
+ressemblent à des produits de période 15. Personne ne l'avait demandé.
+\end{journal}
+
+\lettrine[lines=2]{C}{e genre de surprise} est le moment le plus dangereux d'une recherche. Il est très tentant de
+crier victoire. Le programme fait l'inverse : il fige de nouvelles hypothèses pour les piles manquantes, puis une
+dernière, H161, qui reprend tout d'un bloc : sept formules, testées sur des coefficients jamais calculés, avec $u$
+obtenue par une autre méthode.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{fig_piles.pdf}
+\caption{Les premiers coefficients de $u(q)$, triés en trois piles selon le reste de leur rang modulo 3. Chaque pile
+est une nouvelle suite ; le théorème H161 dit que chacune a une formule fermée.}\label{fig:piles}
+\end{figure}
+
+\begin{journal}{29 décembre, matin : H161 passe}
+Trois mille coefficients par pile, dont mille jamais calculés auparavant. Les sept formules tiennent. Les contrôles
+modifiés exprès échouent tous.
+\end{journal}
+
+\begin{journal}{29 décembre, midi : le relecteur d'une autre famille}
+Gemini relit le tour avec la consigne de le réfuter. Il ne trouve pas d'erreur. Mieux, il propose une esquisse de
+preuve : couper en trois non pas la fraction elle-même, mais son numérateur et son dénominateur, que l'on sait
+découper grâce au produit triple de Jacobi. Il reste un trou : deux identités \og au cube \fg{}, affirmées sans preuve.
+\end{journal}
+
+L'esquisse est la bonne idée. Le trou est réel. La démonstration écrite l'après-midi le comble par un argument de
+\emph{norme} : on multiplie le dénominateur par ses deux \og conjugués \fg{}, obtenus en remplaçant $q$ par $\omega q$
+et $\omega^2q$, où $\omega$ est une racine cubique de l'unité. C'est exactement ce qu'on fait au lycée pour chasser
+une racine carrée d'un dénominateur, avec trois racines au lieu de deux. Puis six relations de Weierstrass, trouvées
+par algèbre linéaire, et trois \og certificats \fg{} polynomiaux, vérifiés par Lean. Un signe changé exprès dans un
+certificat : Lean le refuse, comme il le doit.
+
+\begin{journal}{29 décembre, après-midi}
+\msg{Ok allons sur résultat prouvé, introuvable dans les sources consultées.}
+\end{journal}
+
+Ce choix de mots est peut-être le moment le plus important de toute l'histoire. La formule est démontrée ; nous ne
+l'avons trouvée nulle part ; mais deux livres de référence n'ont pas pu être ouverts, et une grande base
+bibliographique a refusé nos requêtes automatiques. Elle a pu être écrite par un spécialiste, quelque part, sans être
+mise en avant. Dire \og nouveau \fg{} aurait été une hallucination de plus.
+
+\begin{journal}{29 décembre, soir : les hexagones durs}
+Dans la phase ordonnée du modèle de Baxter, la densité de particules sur la couleur occupée est, à un facteur commun
+près, la pile 0 de notre découpage ; la densité sur chacune des deux autres couleurs est la pile 2. Vérifié sur 87
+coefficients exacts.
+\end{journal}
+
+\begin{journal}{29 décembre, tard}
+\msg{Mon intuition est le mélange de dureté et de mou dans les réseaux qui s'équilibre.}
+\end{journal}
+
+L'intuition du porteur du projet est aussitôt traduite en prédiction précise et figée (H167). Elle est \emph{réfutée}
+: les deux courbes ne se croisent pas. En regardant ce résultat, une autre forme apparaît : le dur et le mou ne se
+rejoignent qu'au point critique, à des vitesses dont le rapport semble être 5. Figée à son tour (H168), la prédiction
+tient à onze chiffres. Mais elle découle de faits classiques, et le registre la classe honnêtement \og vraie et connue
+\fg{}. Une intuition réfutée, puis précisée, puis reconnue comme déjà connue : c'est le cycle normal de la science, et
+c'est ce cycle que la méthode rend visible.
+
+%=====================================================================
+\chapter{30 décembre : quatre autres pièces}
+%=====================================================================
+
+\begin{journal}{30 décembre 2026}
+Quatre agents fouillent la littérature pour vingt-deux hypothèses retenues. Plusieurs \og découvertes \fg{} étaient
+déjà connues : une congruence modulo 5 était un théorème de Waldherr (2010) ; un résultat sur les empilements était
+démontré par Bétermin et Petrache (2017), à grande échelle ; des facteurs de polynômes étaient chez Carlitz.
+\end{journal}
+
+\lettrine[lines=2]{L}{a machine} retrouve d'abord ce que d'autres ont trouvé. Puis dix agents, un par candidat, sont
+lancés pour aller plus loin : démontrer, réfuter, relier à la physique. À la fin de la journée, cinq énoncés ont une
+démonstration écrite. Ce sont les cinq pièces du trésor, décrites dans la troisième partie.
+
+\begin{journal}{30 décembre, après-midi}
+\msg{Que penses tu des 6 théorèmes maintenant ? Peut on faire un lien ensemble ?}
+\end{journal}
+
+Le lien existe, et il est simple à dire : toutes les preuves moyennent une fonction sur les trois racines cubiques de
+l'unité. Mais une lecture n'est pas un résultat. La conjecture qui en découle est figée, puis testée le soir même
+(H169, H170). Le premier test ne conclut rien, à cause d'une erreur de conception, signalée et corrigée sous un nouveau
+numéro. Le second retrouve parfaitement le cas des hexagones durs, puis échoue au niveau 7. La conjecture n'est pas
+réfutée, parce que le bon modèle physique est hors de la famille testée ; mais sa forme la plus simple est écartée.
+Le chapitre~\ref{ch:lien} raconte cet échec, qui est une bonne nouvelle : la méthode sait dire non, même à ses propres
+rêves.
+
+\begin{reve}{30 décembre, la nuit}
+Le registre compte maintenant 170 hypothèses. Il en a perdu beaucoup en route, et il en est fier. Quelque part dans
+le monde, un étudiant ouvrira peut-être une des fiches, cherchera l'erreur, et ne la trouvera pas. Ou la trouvera.
+Les deux seraient une victoire.
+\end{reve}

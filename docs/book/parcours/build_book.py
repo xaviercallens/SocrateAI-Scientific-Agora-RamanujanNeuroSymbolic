@@ -390,8 +390,11 @@ def register_tables(text: str) -> tuple[list[tuple[str, str, list[str]]], dict[s
 
 
 def register_text(cell: str) -> str:
-    """A cell of the register, for the book: backticks removed, escaped for LaTeX."""
-    return tex(cell.replace("`", "").replace("∣", "|"))
+    """A cell of the register, for the book: backticks removed, escaped for LaTeX; long file names may break
+    after '/', after '_' and inside CamelCase names (otherwise they run past narrow table columns)."""
+    out = tex(cell.replace("`", "").replace("∣", "|"))
+    out = out.replace("/", "/\\allowbreak{}").replace("\\_", "\\_\\allowbreak{}")
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z][a-z])", r"\\allowbreak{}", out)
 
 
 def register_annex(facts: Facts, root: Path, register: Path) -> list[str]:

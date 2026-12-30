@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=3em
+
+\theoremstyle{plain}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemme}[proposition]{Lemme}
+\newtheorem{corollaire}[proposition]{Corollaire}
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\f}[1]{f_{#1}}
+\newcommand{\fic}[1]{\texttt{#1}}
+
+\newenvironment{statut}{\begin{center}\begin{minipage}{0.94\linewidth}\hrule\smallskip\small}{\smallskip\hrule\end{minipage}\end{center}}
+
+\title{Fiche T7 : une congruence modulo 7\\ pour la fonction thêta fictive $\omega(q)$\\[3pt]
+\large (hypothèse H12, partie modulo 7)}
+\author{Projet SocrateAI -- théorèmes candidats\\ \small rédigé par un agent IA (Claude), 30 décembre 2026 ; non relu par un humain}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Énoncé}
+
+Notons $\omega(q)=\sum_{n\ge0}\dfrac{q^{2n(n+1)}}{(q;q^2)_{n+1}^2}=\sum_{n\ge0}c(n)q^n
+=1+2q+3q^2+4q^3+6q^4+\cdots$ (fonction d'ordre 3 de Ramanujan--Watson) et
+$\chi_7=\leg{\cdot}{7}$.
+
+\begin{conjecture}[T7]
+Si $n\equiv7\pmod 8$ et $\chi_7(3n+2)=+1$, alors $7\mid c(n)$. De façon équivalente :
+$c(56k+r)\equiv0\pmod7$ pour $r\in\{7,23,31\}$.
+\end{conjecture}
+
+\begin{statut}
+\textbf{Statut : conjecture.} \emph{Vérifiée numériquement} pour $n\le 2\,100\,000$ (112\,500 cas, aucune exception),
+par deux algorithmes indépendants qui donnent le même tableau $c(n)\bmod 385$. \emph{Démontré ici} (sous le
+lemme~5.1 de Wang, arXiv:2612.08983, lu) : T7 équivaut à une congruence, sur trois classes modulo 56,
+pour une forme modulaire faiblement holomorphe \emph{explicite} de niveau 2 (proposition~\ref{prop:W}) ;
+l'autre moitié des classes (signe $-1$) y est automatiquement nulle modulo~7. La preuve complète
+(Sturm ou algorithme de Radu) reste à faire. Introuvable dans les sources consultées ; ce n'est pas une
+revendication de nouveauté.
+\end{statut}
+
+\section{Ce qui est connu}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Modulo 5} (lu) : Waldherr, arXiv:1003.4433, théorème 1.1 : $c(40n+27)\equiv c(40n+35)\equiv0\pmod5$,
+c'est-à-dire $n\equiv3\ (8)$, $\leg{3n+2}{5}=-1$. Sa méthode (§4) : $H_2(6\tau)=2q^2\omega(q^3)+(\text{partie non holomorphe})$
+est une forme de Maass harmonique de poids $1/2$ sur $\Gamma_0(144)$ (Garthwaite--Penniston) ; on crible par
+des caractères quadratiques ; Waldherr note que la méthode marche dès que la congruence ne touche que des
+coefficients de la partie holomorphe ; puis multiplication par $\eta^{240}(120\tau)\Delta^2(\tau)$ sur
+$\Gamma_0(86400)$ et borne de Sturm : $40n+27\le 832\,320$.
+\item \textbf{Modulo 11} : conséquence de l'identité de Wang $\sum p_\omega(8n+4)q^n=4E_2^{10}/E_1^{9}$
+(lue seulement telle que citée dans Baruah--Begum, arXiv:1908.07741, éq.~(1.9)) : sur $n\equiv3\ (8)$,
+$\omega$ est une forme modulaire.
+\item \textbf{Identité de Watson et dissection APSY} (lues dans arXiv:2604.02239, lemmes 2.6 et 2.7) :
+\[f(q^8)+2q\,\omega(q)+2q^3\omega(-q^4)=\frac{\Theta(q)\Theta(q^2)^2}{(q^4;q^4)_\infty^2},\qquad
+\text{partie en }q^{4n}\text{ du membre de droite}=\frac{\Theta(q^4)^3}{(q^4;q^4)^2_\infty},\]
+où $f(q)=\sum q^{n^2}/(-q;q)_n^2=\sum a_f(n)q^n$ et $\Theta(q)=\sum_{n\in\Z}q^{n^2}$.
+\item \textbf{Wang, arXiv:2612.08983} (déc.~2026 ; lus : §1, §4.3, §5.1) : aucune congruence \emph{simple}
+$a_\omega(\ell n+b)\equiv0\ (\ell)$ pour $\ell$ impair (corollaire 1.1) ; lemme 5.1 : pour $p\ge5$ premier,
+$G_p=(p+1)H_0-\epsilon_p\,p\,T_{1/2}(p^2)H_0$ est faiblement holomorphe sur $\Gamma_0(2)$, où $H_0$ porte $f$
+en $\infty$ et $\omega$ en $0$ (voir §3.4). Rappel d'Andersen (arXiv:1307.0169, cité par Wang) : une
+congruence $a_\omega(An+B)\equiv0\ (\ell)$ exige $\ell\mid A$ et $\leg{-3B-2}{\ell}\ne1$ ; nos classes le
+respectent ($\leg{-3B-2}{7}=-\chi_7(3B+2)=-1$).
+\item Chen--Chen--Garvan, arXiv:2407.07107 : congruences modulo des puissances de 5 et 7 d'un autre type
+($3n+2\equiv0$ modulo $7^\alpha$) ; non relu pour cette fiche. Rien trouvé sur le cas modulo~7 ci-dessus.
+\end{itemize}
+
+\section{Plus loin en mathématiques}
+
+\subsection{Vérification}
+Deux calculs indépendants : \fic{t7\_big.py} utilise l'identité de type Hecke (classique, non redémontrée ici)
+\[(q^2;q^2)_\infty\,\omega(q)=\sum_{m\ge0}(-1)^mq^{3m(m+1)}\,\frac{1+q^{2m+1}}{1-q^{2m+1}},\]
+puis une inversion de Newton par FFT ; \fic{t7\_big\_def.py} part de la définition elle-même (sommes cumulées). Ils
+donnent le même tableau $c(n)\bmod 385$ pour $n\le 2\,100\,000$, et coïncident avec le calcul exact en
+entiers (\fic{t7\_verify.py}) pour $n\le20\,000$.
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+loi & cas ($n\le2{,}1\cdot10^6$) & exceptions & témoin : même classe mod 8, signe opposé \\
+\midrule
+mod 5 (Waldherr) & 105\,000 & 0 & 21\,131 / 105\,000 divisibles \\
+mod 7 (T7) & 112\,500 & 0 & 16\,180 / 112\,500 divisibles ($\approx1/7$) \\
+mod 11 (Wang) & 119\,317 & 0 & 10\,916 / 119\,319 divisibles \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Décomposition par l'identité de Watson}
+
+\begin{lemme}\label{lem:split}
+Pour $N\ge1$ : $\;2\,c(8N-1)=r(2N)-a_f(N)$, où $\sum r(n)q^n=\Theta(q)^3/(q;q)^2_\infty$.
+\end{lemme}
+\begin{proof}
+On lit le coefficient de $q^{8N}$ dans l'identité de Watson : $f(q^8)$ donne $a_f(N)$, $2q\,\omega(q)$ donne
+$2c(8N-1)$, et $2q^3\omega(-q^4)$ n'a que des exposants $\equiv3\pmod4$. À droite, la partie en $q^{4n}$ est
+$\Theta(q^4)^3/(q^4;q^4)^2_\infty$ (lemme 2.7 cité ; ou directement par $\Theta(q)=\Theta(q^4)+2q\psi(q^8)$,
+$\Theta(q^2)=\Theta(q^8)+2q^2\psi(q^{16})$ et $\Theta(q^8)^2+4q^4\psi(q^{16})^2=\Theta(q^4)^2$), d'où le
+coefficient $r(2N)$.
+\end{proof}
+Vérifié exactement jusqu'au degré 20\,000 (\fic{t7\_verify.py}, \fic{t7\_structure.py}). Comme
+$3(8N-1)+2=24N-1$, T7 devient : \emph{pour $\chi_7(24N-1)=+1$, $a_f(N)\equiv r(2N)\pmod 7$}.
+Ce n'est pas une congruence de $f$ seule : sur ces $N\le2500$, $7\mid a_f(N)$ dans 150 cas sur 1072
+seulement (de même pour $r(2N)$), soit la fréquence $1/7$. Les classes de Bringmann--Ono pour $f$ (existence,
+modules $\ell^jQ^3$) sont d'un autre type. La partie paire $\sum r(2N)q^N$ n'est pas un quotient êta
+(exposants du produit non bornés). Enfin le même énoncé « $\ell\mid a_f(N)-r(2N)$ sur $\chi_\ell(24N-1)=\pm1$ »
+échoue pour $\ell=3,5,11,13,17,19,23$ (fréquences $\approx1/\ell$, \fic{t7\_structure\_output.txt}) : $\ell=7$ est seul.
+
+\subsection{Le mécanisme : la partie non holomorphe évite la classe}
+
+\begin{lemme}\label{lem:shadow}
+Les exposants de la partie non holomorphe de $H_2(6\tau)$ sont $-k^2$, $k\equiv1\pmod3$ (Waldherr, lemme 4.3).
+Écrits $3n+2=-k^2$, ils tombent sur $n\equiv7\pmod8$ ($k$ impair) ou $n\equiv2,6\pmod8$ ($k$ pair), et
+$\chi_7(-k^2)=\leg{-1}{7}=-1$ dès que $7\nmid k$.
+\end{lemme}
+\begin{proof}
+$-k^2\equiv7\pmod8$ pour $k$ impair, donc $3n\equiv5$, $n\equiv7\pmod 8$ ; les cas pairs sont analogues.
+Et $-1$ n'est pas un carré modulo 7.
+\end{proof}
+Ainsi la classe de T7 ($n\equiv7$, signe $+1$) est exactement la moitié de la classe « fictive » $n\equiv7\ (8)$
+que l'ombre ne touche pas : la condition de Waldherr est remplie, et le crible donne une vraie forme
+modulaire. Cela explique le signe : il vaut $-\leg{-1}{7}$. Pour 5 et 11, la classe $n\equiv3\ (8)$ n'est
+jamais touchée (c'est la partie modulaire). Pour $\ell=3,11,19,23$ (aussi $\leg{-1}{\ell}=-1$) la même
+projection est holomorphe, mais aucune loi n'est observée : le mécanisme est nécessaire, pas suffisant.
+
+\subsection{Réduction au niveau 2 (résultat principal de la fiche)}
+
+Soit $H=(H_0,H_1,H_2)$ le vecteur de Zwegers, de parties holomorphes
+\[\bigl(q^{-1/24}f(q),\ 2q^{1/3}\omega(q^{1/2}),\ 2q^{1/3}\omega(-q^{1/2})\bigr) ;\]
+l'involution $S:\tau\mapsto-1/\tau$ échange $H_0$ et $H_1$. Posons $h_f=\eta_1^5/\eta_2^2$ (où $\eta_d=\eta(d\tau)$), $E=2E_2(2\tau)-E_2(\tau)=1+24\sum\sigma_{\mathrm{impair}}(n)q^n$,
+$t=(\eta_1/\eta_2)^{24}$ (fonction modulaire principale de $\Gamma_0(2)$, pôle simple en $\infty$, nulle en 0).
+
+\begin{proposition}\label{prop:W}
+Admettons le lemme 5.1 de Wang pour $p=7$ ($\epsilon_7=\leg{-3}{7}=+1$). Alors
+\[G_7=-\frac{E\,(t^2+19\,t)}{h_f},\qquad
+W(q):=\sum_{b\ge0}w(b)q^b=-E(q)\Bigl[2^{22}\,q\,\frac{\f2^{43}}{\f1^{46}}+19\cdot2^{10}\,\frac{\f2^{19}}{\f1^{22}}\Bigr]
+\quad(\f d=(q^d;q^d)_\infty),\]
+et pour tout $b\ge0$, avec $m=12b+8$ :
+\[w(b)=2\Bigl[-7\,c(49b+32)+\bigl(8+\chi_7(3b+2)\bigr)c(b)-c(b'')\Bigr],\qquad 12b''+8=m/49\ \text{(terme absent si }49\nmid m).\]
+En particulier, si $7\nmid 3b+2$ : $\;w(b)\equiv2\bigl(1+\chi_7(3b+2)\bigr)\,c(b)\pmod 7$.
+\end{proposition}
+
+\begin{proof}
+(i) Par Wang, $G_7$ est faiblement holomorphe de poids $1/2$ sur $\Gamma_0(2)$, de multiplicateur celui de
+$1/h_f$, de partie principale $-q^{-49/24}+7q^{-1/24}$ en $\infty$ et sans pôle en 0 ; ses coefficients
+vérifient en chaque pointe $a_{G}(x)=-7a_{H_0}(49x)+\bigl(8-\leg{-m}{7}\bigr)a_{H_0}(x)-a_{H_0}(x/49)$, $x=m/24$.
+(ii) $h_fG_7$ est donc de poids 2, de multiplicateur trivial sur $\Gamma_0(2)$, avec un pôle d'ordre $\le2$ en
+$\infty$ seulement. Comme $X_0(2)$ est de genre 0, $\dim M_2(\Gamma_0(2))=1$ et $t$ n'a qu'un pôle simple en
+$\infty$, on a $h_fG_7=E\,(At^2+Bt+C)$. Les trois premiers coefficients de $h_fG_7$ se calculent par (i) à
+partir de $a_f$ : on trouve $A=-1$, $B=-19$, $C=0$ ($C=0$ est forcé par l'holomorphie en 0, car $h_f$ s'y annule ;
+c'est un contrôle). (iii) Avec $E|S=-\tfrac12E(\tau/2)$, $t|S=2^{12}/t(\tau/2)$ et
+$h_f(-1/\tau)=2(-i\tau)^{3/2}\eta(\tau)^5/\eta(\tau/2)^2$, on obtient $G_7(-1/\tau)=\sqrt{-i\tau}\,G_7^0(\tau)$ et
+$q^{-2/3}G_7^0(2\tau)=W(q)$. (iv) La formule (i) en la pointe 0, où $H_1(2\tau)=2q^{2/3}\omega(q)$ a pour
+coefficients $2c(b)$ aux exposants $m/24$, $m=12b+8$, donne l'identité ; enfin
+$\leg{-m}{7}=\leg{-1}{7}\leg{4}{7}\chi_7(3b+2)=-\chi_7(3b+2)$ et les termes en $7c(\cdot)$ et $c(b'')$
+disparaissent modulo 7 si $7\nmid 3b+2$.
+\end{proof}
+
+\noindent\textbf{Contrôles numériques} (\fic{t7\_wang.py}, \fic{t7\_wang\_big.py}) : l'égalité
+$h_fG_7=E(At^2+Bt+C)$, avec les coefficients de $G_7$ tirés de (i) et de $a_f$ exact, vaut sur 613 coefficients ;
+l'identité en la pointe 0 vaut exactement pour $b\le407$ ; la congruence $w(b)\equiv2(1+\chi_7)c(b)$ vaut pour
+tout $b\le300\,000$ avec $7\nmid3b+2$. Les premiers coefficients sont $w(0)=-19\,456$, $w(1)=-5\,089\,280$.
+
+\begin{corollaire}
+(a) \emph{Démontré (sous le lemme de Wang)} : $w(b)\equiv0\pmod7$ dès que $\chi_7(3b+2)=-1$.
+(b) T7 équivaut à : $w(56k+r)\equiv0\pmod 7$ pour $r\in\{7,23,31\}$ ; c'est une congruence pour une forme
+\emph{modulaire} (combinaison explicite de quotients êta de niveau 2 et de $E$), sans partie non holomorphe.
+De même, en $\infty$ : $a_{G_7}\bigl(\tfrac{24N-1}{24}\bigr)\equiv(1+\chi_7(24N-1))\,a_f(N)\pmod7$ si $7\nmid24N-1$, si bien que
+T7 devient une congruence entre deux formes modulaires ($G_7$ et $\Theta^3/f_1^2$).
+\end{corollaire}
+\noindent Modulo 7, $W\equiv2E\,[-q\,\f{98}\f1^3/(\f2^6\f{49})+2\,\f{14}^3\f1^6/(\f2^2\f7^4)]$, puisque $\f1^{49}\equiv\f{49}$.
+Une preuve par dissection $q$-série à partir de là n'a pas été trouvée.
+
+\subsection{La route de Waldherr--Sturm : niveaux et bornes}
+(\fic{t7\_sturm.py}). Contrôle : les données de Waldherr pour 5 ($\Gamma_0(86400)$, indice 207\,360, poids
+$144+\tfrac12$) redonnent sa borne $3n+2\le2\,496\,960$, soit $n\le832\,320$. \emph{Par simple analogie}
+($5\to7$) : $\Gamma_0(169\,344)$, indice 387\,072, forme parabolique $\eta^{336}(168\tau)\Delta^2(\tau)$ (poids 192 ;
+conditions êta vérifiées), borne $n\le2\,069\,759$ — notre vérification (2\,100\,000) la dépasse, \emph{mais}
+l'analyse aux 768 pointes (analogue des lemmes 4.6--4.7 de Waldherr) n'a pas été refaite : ce n'est pas une
+preuve. Par la route de niveau 2 : $X=q^2W(q^3)=\sum w(b)q^{3b+2}$ devrait vivre sur $\Gamma_0(144)$ (critères
+êta ; non vérifié en détail) ; le crible ($s\equiv7\ (8)$, $7\nmid s$) mène à $\Gamma_0(28\,224)$, indice 64\,512,
+borne $5376\,(k+\tfrac12)$ pour un multiplicateur de poids $k$ : nos calculs couvrent tout $k\le1171$.
+
+\subsection{Échecs}
+Pas de forme produit pour $\sum r(2N)q^N$ ; pas de congruence de $f$ seule ; pas d'analogue pour
+$\ell\ne7$ ; pas de phénomène modulo 49 (vu au tour 2 de H12) ; pas de preuve $q$-série de la congruence de $W$.
+
+\section{Plus loin en physique}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Travaux du porteur du projet.} Dépôt FrustratedMatter (858 fichiers parcourus par leur nom) :
+seul \fic{experiments/P5\_duality/from\_FO/arbtheta.py} touche aux fonctions thêta (thêta de réseaux
+tétragonaux centrés, en arithmétique d'intervalles). Lien avec T7 : \textbf{NONE}.
+\item \textbf{Moonshine ombrale} (Cheng--Duncan--Harvey, arXiv:1307.5793, lu : table 3, §5.4). $\omega$ apparaît
+deux fois : $H^{(12)}_{1A,4}=H^{(12)}_{1A,8}=2q^{2/3}\omega(q)$ (éq.~5.51), lambency $\ell=12$, système de
+racines $A_{11}D_7E_6$, groupe ombral $G^X=\Z/2$ ; et $H^{(3)}_{2B,2}=-H^{(3)}_{2C,2}=-4q^{2/3}\omega(-q)$
+(éq.~5.24), $\ell=3$, $G^X=2.M_{12}$, d'ordre $190\,080=2^7\cdot3^3\cdot5\cdot11$.
+\emph{Test de PHYSICS.md exécuté} : aucun des deux groupes n'a d'élément d'ordre 7 ($7\nmid2$,
+$7\nmid190\,080$). La congruence $\chi_V(g)\equiv\dim V\pmod{1-\zeta_7}$ ne peut donc pas l'expliquer ; lien
+de la congruence avec le groupe ombral : \textbf{NONE}. Que $\omega$ soit une série de McKay--Thompson :
+\textbf{DIRECT} (énoncé de CDH ; la conjecture ombrale a été démontrée par Duncan--Griffin--Ono, rappel non relu).
+\item Remarque \textbf{SPECULATIVE} : $2.M_{12}$ a des éléments d'ordre 5 et 11, les deux autres modules de H12 ;
+mais $\omega(-q)$ n'y apparaît que tordue par $2B$, et nous n'avons pas regardé si le centralisateur de $2B$
+contient de tels éléments.
+\item \textbf{Hikami}, arXiv:math-ph/0506073 (lu), théorème 7 : l'invariant WRT de la variété de Seifert
+$M(2,2,3)$ s'écrit en $q=e^{\pi i/2N}$ avec $\omega^*(q)=-q^{-1}\omega(1/q)$, fonction thêta « fausse »
+(proposition 5 : coefficients $0,\pm1$). Ce sont les valeurs de $\omega$ \emph{hors} du disque unité ; les
+$c(n)$ n'y interviennent pas. Lien de $\omega$ avec Chern--Simons : \textbf{DIRECT} ; avec la congruence :
+\textbf{NONE}.
+\item \textbf{SPECULATIVE} : le mécanisme du §3.3 dit que la loi vit dans le secteur où la correction non
+holomorphe (l'intégrale d'Eichler de la thêta unaire, la même qui donne les invariants WRT) est absente.
+\end{itemize}
+
+\section{Ce qui reste à faire (pour de jeunes mathématiciens)}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Démontrer $w(56k+r)\equiv0\pmod7$, $r\in\{7,23,31\}$.} Premier pas : appliquer l'algorithme de Radu
+(programme RaduRK) à chacun des deux quotients êta de $W$ (multiplié par $E$, ou en écrivant $E$ comme
+combinaison de quotients êta), ou refaire l'analyse aux pointes de Waldherr pour $X$ sur $\Gamma_0(28\,224)$ et
+calculer le poids $k$ du multiplicateur : si $k\le1171$, les calculs de cette fiche concluent.
+\item \textbf{Expliquer pourquoi 7 seul.} Premier pas : construire $G_\ell$ (Wang) pour $\ell=11,19,23$ et regarder
+la réduction modulo $\ell$ de la classe $n\equiv7\ (8)$, signe $+1$ ; via la filtration, la loi s'écrit
+$\Theta^{3}X_7\equiv-X_7\pmod7$ ($\Theta=q\,d/dq$, $X_7$ le crible de $X$).
+\item \textbf{Une preuve élémentaire ?} Premier pas : 8-disséquer modulo 7 l'expression
+$E\,[-q\f{98}\f1^3/(\f2^6\f{49})+2\f{14}^3\f1^6/(\f2^2\f7^4)]$, à la manière d'Andrews--Passary--Sellers--Yee.
+\end{enumerate}
+
+\section{Reproductibilité}
+Dossier \fic{docs/elenchus/autoresearch/candidate\_theorems/fiches/T7/}, commandes \fic{python -I <script>}
+(Python 3.11.9, numpy 1.26.4), dans cet ordre (les fichiers intermédiaires \fic{t7\_data.json} et
+\fic{c\_mod385\_hecke.npy}, volumineux, ont été effacés ; \fic{t7\_verify.py} et \fic{t7\_big.py} les régénèrent).
+\begin{center}\footnotesize
+\begin{tabular}{lll}
+\toprule
+script & sortie & contenu \\
+\midrule
+\fic{t7\_verify.py 20000} & \fic{t7\_verify\_output.txt} & $c$, $a_f$ exacts ; loi ; identité de Watson ; lemme~\ref{lem:split} (1\,s)\\
+\fic{t7\_structure.py} & \fic{t7\_structure\_output.txt} & $G_0$ ; exposants ; tests $\ell=3..23$ \\
+\fic{t7\_big.py 2100000} & \fic{t7\_big\_output.txt} & $c\bmod385$, lois 5, 7, 11 (11\,s) \\
+\fic{t7\_big\_def.py 2100000} & \fic{t7\_big\_def\_output.txt} & second calcul, identique (139\,s) \\
+\fic{t7\_wang.py} & \fic{t7\_wang\_output.txt} & $A,B,C$ ; contrôles de la prop.~\ref{prop:W} \\
+\fic{t7\_wang\_big.py 300000} & \fic{t7\_wang\_big\_output.txt} & congruence $w\equiv2(1+\chi_7)c$ \\
+\fic{t7\_sturm.py} & \fic{t7\_sturm\_output.txt} & niveaux, indices, bornes \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

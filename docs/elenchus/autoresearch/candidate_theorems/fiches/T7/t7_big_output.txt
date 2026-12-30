@@ -1,0 +1,29 @@
+﻿{
+ "NBIG": 2100000,
+ "time_s": 11.3,
+ "agrees_with_exact_n<=20000_mod385": true,
+ "law_mod5": {
+  "cases": 105000,
+  "violations": 0
+ },
+ "control_mod5_opposite_sign_divisible": [
+  21131,
+  105000
+ ],
+ "law_mod7": {
+  "cases": 112500,
+  "violations": 0
+ },
+ "control_mod7_opposite_sign_divisible": [
+  16180,
+  112500
+ ],
+ "law_mod11": {
+  "cases": 119317,
+  "violations": 0
+ },
+ "control_mod11_opposite_sign_divisible": [
+  10916,
+  119319
+ ]
+}

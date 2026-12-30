@@ -1,0 +1,17 @@
+﻿(1) per-type-pair counts = R0+R1 (same) / (R0+3R1)/2 (different), all 9 pairs, e <= 3000: True
+    word formula P_s(k,e) = R0+R1+(1-rho_k)(R1-R0)/2 for all 1092 words of length <= 6, all k, e <= 60: True
+(2) R0 - R1 = coefficients of (q;q)^3/(q^3;q^3), e <= 3000: True;  3a(q^3) - a(q) = 2b(q): True
+    first coefficients of b: [1, -3, 0, 6, -3, 0, 0, -6, 0, 6, 0, 0, 6, -6, 0, 0]
+(3) t=0.4: b(q) lattice = 0.76005188257965578513, product = 0.76005188257965578513, c(q')/(sqrt3 t) = 0.76005188257965578513
+(3) t=0.8: b(q) lattice = 0.98031742953321828814, product = 0.98031742953321828814, c(q')/(sqrt3 t) = 0.98031742953321828814
+(3) t=1.5: b(q) lattice = 0.99975790145044225007, product = 0.99975790145044225007, c(q')/(sqrt3 t) = 0.99975790145044225007
+(4) alpha=1.0, a0=1.0, d=1.2: b(q)=0.135429278198
+    E(AB) - E(AA): direct -0.0160436369754227   formula -0.0160436369754227
+    E(ABC) - E(AA): direct -0.016256854062967   formula -0.016256854062967
+    E(ABAC) - E(AA): direct -0.016150325167747   formula -0.016150325167747
+    order E(ABC) < E(ABAC) < E(AB) < E(AA): True
+(4) alpha=0.6, a0=1.0, d=1.0: b(q)=0.0121210794343
+    E(AB) - E(AA): direct -0.00335346948989658   formula -0.00335346948989658
+    E(ABC) - E(AA): direct -0.00387630680337345   formula -0.00387630680337345
+    E(ABAC) - E(AA): direct -0.00362836937064146   formula -0.00362836937064146
+    order E(ABC) < E(ABAC) < E(AB) < E(AA): True

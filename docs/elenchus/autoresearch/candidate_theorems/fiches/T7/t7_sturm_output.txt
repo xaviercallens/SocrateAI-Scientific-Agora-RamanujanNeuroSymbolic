@@ -1,0 +1,16 @@
+﻿(a) shadow support: 3n+2 = -k^2, k = 1 mod 3
+    n mod 8 reached by the shadow: {2: [0], 6: [0], 7: [1]} (values: parities of k)
+    l=5: Legendre sign of 3n+2=-k^2 (l not | k): {1}
+    l=7: Legendre sign of 3n+2=-k^2 (l not | k): {-1}
+    l=11: Legendre sign of 3n+2=-k^2 (l not | k): {-1}
+    l=13: Legendre sign of 3n+2=-k^2 (l not | k): {1}
+(b) Waldherr, l = 5
+    N = 86400 = [2, 3, 5]  index = 207360  weight = 289/2  bound on exponent 3n+2: 2496960  -> n <= 2496958/3  (Waldherr Prop. 4.9 states 832320)
+    eta(120t)^240 Delta^2 on Gamma_0(86400): {'weight': 144, 'sum d r_d = 0 mod 24': True, 'sum (N/d) r_d = 0 mod 24': True, 'character trivial': True, 'order at infinity': '1202'}
+(c) analogue for l = 7 (recipe by analogy, cusp lemma not redone)
+    N = 169344 = [2, 3, 7]  index = 387072  weight = 385/2  bound on exponent 3n+2: 6209280  -> n <= 2069759
+    eta(168t)^336 Delta^2 on Gamma_0(169344): {'weight': 192, 'sum d r_d = 0 mod 24': True, 'sum (N/d) r_d = 0 mod 24': True, 'character trivial': True, 'order at infinity': '2354'}
+(d) level-2 route (t7_wang.py): X(tau) = q^2 W(q^3) = sum w(b) q^{3b+2}, on Gamma_0(144);
+    sieved level N = 28224  index = 64512  Sturm bound on s=3b+2 for weight k+1/2: (k+1/2)/12*index = 5376 * (k+1/2)
+    our check reaches s = 6300002 -> covers any multiplier weight k <= 1171
+    number of cusps of Gamma_0(N7): 768

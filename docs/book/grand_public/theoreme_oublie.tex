@@ -25,7 +25,7 @@
 \large Une enquête dans le cahier perdu de Ramanujan,\\ racontée pour tout le monde}
 \author{Récit écrit par un agent d'intelligence artificielle (Claude),\\
 pour le porteur du projet SocrateAI Ramanujan}
-\date{Brouillon pour relecture --- 29 décembre 2026}
+\date{Brouillon pour relecture --- 30 décembre 2026}
 
 \begin{document}
 \frontmatter
@@ -54,6 +54,10 @@ Avant tout, il faut être exact sur ce que nous savons.
 
 Le porteur du projet a choisi les mots exacts le 29 décembre 2026 : la formule est \emph{\og prouvée, introuvable
 dans les sources consultées \fg{}}. Ni plus, ni moins.
+
+Le lendemain, quatre autres énoncés du registre ont rejoint H161 dans ce statut fragile : démontrés par écrit,
+introuvables dans nos sources, et jamais relus par un humain. Ils sont présentés au chapitre \og Cinq théorèmes
+retrouvés ? \fg{}, avec le même point d'interrogation, et un appel à celles et ceux qui voudront les vérifier.
 
 \medskip
 \textbf{Qui raconte ?} Ce récit est écrit par l'agent d'intelligence artificielle qui a rédigé la démonstration,
@@ -118,6 +122,33 @@ Depuis, des dizaines de mathématiciens ont passé des années à démontrer, un
 Andrews et Bruce Berndt leur ont consacré une série de livres. Notre projet, SocrateAI Ramanujan, s'inscrit
 modestement dans cette tradition : relire le cahier perdu avec des machines, et voir si l'on peut aller un peu plus
 loin.
+
+\section*{Celui qui voit, et celui qui vérifie}
+
+L'histoire de Ramanujan est d'abord l'histoire d'un duo. Ramanujan \emph{voyait} les formules : il disait que la
+déesse de sa famille, Namagiri de Namakkal, les lui montrait en rêve. Hardy, lui, voulait savoir si elles étaient
+\emph{vraies}, et pourquoi. Il était l'un des plus rigoureux de son temps. Il n'écartait pas une formule parce
+qu'elle venait d'un inconnu sans diplôme. Il ne l'acceptait pas non plus parce qu'elle était belle. Il la
+démontrait, ou il la réfutait.
+
+Car Ramanujan se trompait parfois. Certaines de ses affirmations sur les nombres premiers, dans les premières
+lettres, étaient fausses. Hardy les a corrigées sans rien enlever à l'admiration. Ensemble, à partir de 1914, ils
+ont écrit des articles qu'aucun des deux n'aurait écrits seul. Le plus célèbre donne une formule pour le nombre de
+façons d'écrire un entier comme somme d'entiers, les \emph{partitions}. Elle est si précise qu'avec quelques
+termes elle donne, une fois arrondie, le nombre exact de partitions de 200 : près de quatre mille milliards. Il a fallu l'audace de l'un et la rigueur de l'autre.
+
+Une anecdote dit tout de leur amitié. En 1918, Ramanujan est malade, dans une maison de repos près de Londres.
+Hardy vient le voir et lui dit, pour lancer la conversation, que son taxi portait un numéro bien terne : 1729.
+\og Non, répond Ramanujan, c'est un nombre très intéressant : c'est le plus petit nombre qui s'écrit de deux
+façons différentes comme somme de deux cubes. \fg{} En effet, $1729 = 1^3+12^3 = 9^3+10^3$.
+
+Ramanujan est élu à la Royal Society et à Trinity College en 1918. Il rentre en Inde en 1919 et y meurt
+le 26 avril 1920. Hardy appellera plus tard leur collaboration \og \emph{the one romantic incident in my life}
+\fg{}, le seul épisode romantique de sa vie. Selon une anecdote souvent rapportée, il se donnait 25 sur une échelle
+du talent mathématique pur, 80 au grand David Hilbert, et 100 à Ramanujan.
+
+Ce livre est un hommage à ce duo. Notre projet a, lui aussi, quelqu'un qui \og voit \fg{} et quelqu'un qui
+\og vérifie \fg{}. Ce sont des programmes, et nous verrons qu'ils ne valent que par la discipline qu'on leur impose.
 
 \begin{curieux}{Pour les curieux : le nombre d'or caché dans la fraction}
 Si l'on remplace toutes les puissances par 1, la fraction devient $\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{1+\cdots}}}$.
@@ -200,11 +231,27 @@ où $(y;y)_\infty=(1-y)(1-y^2)(1-y^3)\cdots$. Nous l'appelons le \emph{détermin
 \chapter[Une machine à conjectures]{Une machine à conjectures, et ses règles}
 %=====================================================================
 
-\section*{RAMA et Namagiri}
+\section*{Namagiri, qui voit ; rama-check, qui vérifie}
 
-Notre projet utilise un programme de recherche appelé RAMA, et un moteur de découverte appelé Namagiri, du nom de
-la déesse que Ramanujan disait lui inspirer ses formules en rêve. Le principe est simple à dire : la machine
-calcule des milliers de coefficients exacts, cherche des régularités, et propose des \emph{hypothèses}.
+Notre projet utilise un programme de recherche appelé RAMA, et un moteur de découverte appelé \emph{Namagiri}, du
+nom de la déesse que Ramanujan disait lui inspirer ses formules en rêve. Le principe est simple à dire : la machine
+calcule des milliers de coefficients exacts, cherche des régularités, et propose des \emph{hypothèses}. C'est la
+part de Ramanujan, l'intuition. Une intuition de machine, faite de calcul et de recherche systématique.
+
+Il fallait aussi un Hardy. Depuis décembre 2026, Namagiri a une phase de vérification appelée
+\emph{rama-check}. Chaque formule candidate est écrite en Lean~4, un logiciel qui vérifie les démonstrations pas
+à pas. On essaie alors de la démontrer, d'abord par des tactiques automatiques, puis avec des modèles spécialisés
+dans la preuve. Une démonstration n'est acceptée qu'à cinq conditions :
+\begin{itemize}
+\item le noyau de Lean l'accepte ;
+\item elle ne contient aucun mot interdit (pas de \og \texttt{sorry} \fg{}, qui veut dire \og admis \fg{}) ;
+\item elle ne repose que sur les trois axiomes standard ;
+\item elle ne modifie pas l'énoncé ;
+\item la même démonstration, appliquée à une version volontairement \emph{fausse} de l'énoncé, échoue.
+\end{itemize}
+Le 30 décembre 2026, rama-check a vérifié 13 énoncés tirés de 9 hypothèses du registre, et refusé chacune de leurs
+versions fausses. C'est modeste : ce sont des cas finis, pas les théorèmes généraux. Mais c'est exactement le
+travail de Hardy, fait par une machine qui ne se fatigue pas.
 
 Mais une machine qui cherche des régularités en trouve toujours, y compris là où il n'y en a pas. Tout l'art est
 de ne pas se laisser tromper. C'est pourquoi le projet suit des règles strictes, inspirées de la méthode de
@@ -232,6 +279,71 @@ piles \fg{}. Personne ne vous croira. Si vous l'écrivez \emph{avant}, sous enve
 de la valeur. En mathématiques expérimentales, c'est la même chose : le registre est l'enveloppe scellée, et une
 empreinte numérique (un \og hachage \fg{}) prouve qu'elle n'a pas été rouverte.
 \end{curieux}
+
+%=====================================================================
+\chapter[Les faux départs]{Les faux départs : quatre mois d'erreurs utiles}
+%=====================================================================
+
+Il serait malhonnête de raconter la découverte sans raconter ce qui l'a précédée. Le dépôt du projet garde la
+trace de chaque modification, datée, depuis le premier jour. On peut donc y lire, comme dans un carnet de
+laboratoire, toutes les fois où la machine s'est trompée, et où elle a parfois \emph{halluciné} : affirmé avec
+aplomb une chose fausse.
+
+\begin{journal}{9 août 2026 : le premier jour}
+Le dépôt naît avec un article \og version 2.1 \fg{}, un moteur de découverte et des fichiers Lean. Le soir même,
+un message de commit annonce un protocole épistémique \og complet \fg{} et des étapes \og certifiées \fg{}.
+\end{journal}
+
+Le mot \og certifié \fg{} était de trop. Dans les jours suivants, il a fallu corriger trois choses :
+\begin{itemize}
+\item des scripts d'audit qui comptaient mal les preuves inachevées ;
+\item des modèles Lean qui fabriquaient de fausses définitions ;
+\item surtout, des \og démonstrations \fg{} qui ne démontraient rien.
+\end{itemize}
+
+\begin{journal}{10 et 11 août 2026 : rétablir l'honnêteté}
+Trois tautologies sont retirées d'un fichier Lean. Une quantité valait \og quelque chose fois zéro \fg{} ; une
+propriété était remplacée par \og vrai \fg{}. Une \og preuve \fg{} de compacité choisissait la vitesse nulle comme
+exemple, ce qui rend tout trivial. Chaque fois, la correction remet un \texttt{sorry}, l'aveu honnête qu'il reste
+un trou.
+\end{journal}
+
+C'est une leçon que l'on retrouve dans toute l'histoire : un logiciel de preuve vérifie ce qu'on lui demande,
+pas ce qu'on croit lui demander. Un énoncé mal écrit peut être \og prouvé \fg{} sans rien dire. D'où, plus tard,
+la règle des mutants : une démonstration qui prouve aussi l'énoncé faux ne prouve rien.
+
+\begin{journal}{29 novembre 2026 : le grand ménage}
+Cinq théorèmes de la bibliothèque Lean sont supprimés. Ils étaient circulaires, réflexifs, ou équivalents à leur
+propre hypothèse. Chacun laisse un commentaire qui explique pourquoi il est parti.
+\end{journal}
+
+Puis viennent les tours de recherche, et avec eux une autre sorte d'erreurs, plus fines :
+\begin{itemize}
+\item des hypothèses fausses, 29 sur 168, publiées comme telles dans le registre ;
+\item un dénombrement faux (19 au lieu de 16 valeurs distinctes) ;
+\item un cas dégénéré oublié, qui rendait fausse une hypothèse vraie partout ailleurs ;
+\item un article qui affirmait l'absence d'\og états fantômes \fg{} pour un candidat qui en avait ;
+\item un résultat d'un dépôt voisin, retiré par son auteur, et cité comme acquis ;
+\item une lecture trop enthousiaste du nombre 691, ramenée à sa juste mesure ;
+\item une hypothèse classée \og nouvelle et retenue \fg{} qui était en fait une conséquence de résultats
+  classiques, reclassée \og vraie, connue \fg{}.
+\end{itemize}
+
+Aucune de ces erreurs n'a été cachée. Chacune a été corrigée en public, sous un nouveau numéro quand il le fallait.
+Souvent, c'est un modèle d'une autre famille qui l'a trouvée, chargé de réfuter le travail du premier. Le porteur
+du projet, ancien mathématicien, a imposé la règle qui a tout changé : \emph{dire exactement ce que l'on sait,
+et pas un mot de plus}.
+
+\begin{curieux}{Pour les curieux : qu'est-ce qu'une hallucination de machine ?}
+Un modèle de langage produit le texte le plus plausible, pas le texte le plus vrai. Une référence bibliographique
+qui \og sonne juste \fg{}, un théorème qui \og devrait \fg{} exister, une preuve qui a l'air complète : tout cela
+peut être inventé de bonne foi, si l'on ose dire. La seule défense est extérieure au modèle. Il faut calculer en
+nombres exacts, faire vérifier par Lean, ouvrir la source citée, et faire relire par un autre.
+\end{curieux}
+
+C'est ce chemin, d'août à décembre, qui a rendu possible le matin du 29 décembre. Il y a là quelque chose de
+romantique, au sens de Hardy. Une machine qui se trompe, un humain qui insiste, une méthode qui corrige. Et, au
+bout, une formule qui tient.
 
 %=====================================================================
 \chapter{Journal de la découverte}
@@ -475,6 +587,140 @@ arithmétique pour laquelle cet équilibre ne peut pas être atteint par un seul
 nombre entier.
 
 %=====================================================================
+\chapter[Cinq théorèmes retrouvés ?]{Cinq théorèmes retrouvés ? (30 décembre 2026)}
+%=====================================================================
+
+\begin{journal}{30 décembre 2026, le lendemain}
+H161 n'est pas seule. Dans le registre, quarante-sept hypothèses ont tenu bon. Quatre agents fouillent la
+littérature pour vingt-deux d'entre elles. Puis dix agents, un par candidat, essaient d'aller plus loin : démontrer,
+réfuter, relier à la physique.
+\end{journal}
+
+La recherche bibliographique a d'abord fait le tri. Plusieurs de nos \og découvertes \fg{} étaient déjà connues,
+en tout ou en partie :
+\begin{itemize}
+\item une congruence modulo 5 était exactement un théorème de Waldherr (2010) ;
+\item un résultat sur les empilements de couches était déjà démontré, à grande échelle, par Bétermin et Petrache
+  (2017) ;
+\item des facteurs de polynômes de Schur étaient chez Carlitz et Pan.
+\end{itemize}
+C'est la règle du jeu, et c'est une bonne nouvelle : la machine retrouve ce que des mathématiciens avaient trouvé.
+Il reste une dizaine d'énoncés \emph{introuvables dans les sources consultées}. Nous en avons retenu cinq, parce
+qu'ils ont maintenant une démonstration écrite et un sens physique.
+
+Il faut lire ce chapitre avec trois précautions :
+\begin{itemize}
+\item chaque démonstration est écrite, mais par des agents d'intelligence artificielle ;
+\item aucun humain ne les a encore relues ;
+\item \og introuvable \fg{} ne veut pas dire \og nouveau \fg{}.
+\end{itemize}
+Chaque théorème a sa fiche de quelques pages, avec ses calculs, dans le dépôt (\texttt{candidate\_theorems/fiches/}).
+
+\section*{1. Le découpage en trois de la fraction de Rogers--Ramanujan}
+
+C'est H161, le héros de ce livre. Sa fiche ajoute trois choses.
+\begin{itemize}
+\item \textbf{Un nouvel objet de niveau 45.} Le terme $D$ s'écrit comme un quotient de fonctions êta de niveau 45,
+  relié par une symétrie (une \og involution de Fricke \fg{}) au paramètre d'ordre du gaz de Baxter.
+\item \textbf{L'exposant critique.} Ce lien explique l'exposant critique $\beta=1/9$ des hexagones durs.
+\item \textbf{Un corollaire.} Le découpage en \emph{six} (H164) s'en déduit : ses quatre formules sont démontrées
+  à partir de H161, par un calcul fini sur les fonctions modulaires de niveau 60.
+\end{itemize}
+La pile du milieu, elle, n'a toujours pas de sens physique : le test est négatif.
+
+\section*{2. Tout empilement de Barlow est coincé entre deux cristaux}
+
+Empilez des couches d'oranges : chaque couche peut se poser de trois façons, $A$, $B$ ou $C$. L'empilement $ABCABC$
+donne le cristal cubique (comme le cuivre), $ABAB$ le cristal hexagonal (comme le magnésium), et il y a une
+infinité d'autres. Énoncé : pour une interaction gaussienne, et à \emph{toute} échelle, l'énergie de \emph{tout}
+empilement est comprise entre celle du cubique (la plus basse) et celle de l'hexagonal (la plus haute).
+
+La démonstration tient en trois idées : une analyse de Fourier, le produit triple de Jacobi (encore lui) et une
+inégalité de convexité. Elle s'étend à tous les potentiels \og complètement monotones \fg{}, aux empilements non
+périodiques, et au cas où deux couches voisines peuvent être identiques.
+
+Bétermin et Petrache l'avaient démontrée à grande échelle seulement. Le porteur du projet l'avait obtenue de son
+côté, dans un autre dépôt, quelques jours plus tôt. Deux chemins indépendants vers le même résultat : c'est
+rassurant.
+
+\emph{Physique.} C'est directement l'énergie du modèle à cœur gaussien, celui des colloïdes mous et des polymères
+en étoile. Ce n'est \emph{pas} une prédiction pour le graphite réel, dont les forces changent de signe.
+
+\section*{3. La fraction de Göllnitz--Gordon, coupée en trois}
+
+Une cousine de la fraction de Ramanujan, de période 8. Ses trois formules (H162) sont démontrées par la méthode de
+H161, en plus simple. Le lemme clé repose sur une bijection tirée du théorème pentagonal d'Euler.
+
+\emph{Physique.} Cette fraction est exactement le quotient de deux \og caractères \fg{} d'un modèle de physique
+théorique, le modèle superconforme $SM(2,8)$. C'est vérifié coefficient par coefficient jusqu'au rang 1499, à
+partir des formules de Melzer (1994). Ce que signifie physiquement le découpage en trois reste spéculatif.
+
+\section*{4. Le niveau 7 : dix-huit formules, une symétrie}
+
+Trois fractions de période 7, introduites par McLaughlin, et leurs inverses. Les dix-sept formules de H163 sont
+démontrées, plus une dix-huitième que la machine avait refusée.
+\begin{itemize}
+\item \textbf{La méthode.} Celle de H161, aidée par 159 relations de Weierstrass. Certains certificats comptent
+  plusieurs centaines de termes : vérifiables par machine, pas lisibles à la main.
+\item \textbf{Une symétrie d'ordre 3.} Elle permute les trois fractions et réduit dix-huit formules à six.
+\end{itemize}
+McLaughlin avait écrit que sa propre méthode ne permettait pas le module 3.
+
+\emph{Physique.} Ces fractions sont exactement des quotients de caractères du modèle minimal $M(2,7)$, cousin du
+modèle de Lee--Yang. Le test sur les densités d'un gaz réel attend un article que nous n'avons pas pu lire.
+
+\section*{5. Les nombres de la surface K3 et leurs diviseurs}
+
+La surface K3 est une forme géométrique à quatre dimensions, centrale en théorie des cordes. Un nombre $c(D)$ y
+compte des états de particules dits BPS : c'est un \og indice \fg{}. L'énoncé (H14) dit trois choses :
+\begin{itemize}
+\item 3 divise $c(D)$ quand $D$ a pour reste 1 dans la division par 3 ;
+\item un diviseur 3 apparaît exactement quand $D$ n'est pas de la forme $3m^2$ ;
+\item 8 divise $c(D)$ pour certains restes de $D$ modulo 8.
+\end{itemize}
+Les trois lois sont maintenant démontrées à la main. Plus fort, en s'appuyant sur un théorème de Gannon (2016), ce
+n'est pas 3 mais 27 qui divise $c(D)$, et $2^7$ dans l'autre cas.
+
+\emph{Physique.} L'explication est une \emph{symétrie} : le genre elliptique \og tordu \fg{} par une symétrie
+géométrique d'ordre 3 de la surface s'annule exactement là où la loi s'applique. C'est le lien le plus direct entre
+nos énoncés et la physique des cordes.
+
+\begin{curieux}{Pour les curieux : et les cinq autres ?}
+\begin{itemize}
+\item \textbf{T7, la congruence modulo 7 de $\omega(q)$.} Vérifiée jusqu'à 2,1 millions et ramenée à une forme
+  modulaire ordinaire, mais pas encore démontrée.
+\item \textbf{T9, rang contre crank.} Le seuil $0{,}948\,m^2$ est expliqué par un point d'inflexion, mais le cas
+  général n'est pas démontré.
+\item \textbf{T10, les sommes de carrés de normes.} L'obstruction locale et les nombres 121 et 137 sont expliqués.
+  L'absence d'une quatrième famille reste ouverte.
+\item \textbf{T3, les couches en nid d'abeille.} Démontré par écrit, avec en prime le cas à quatre positions (H135),
+  que l'on croyait hors de portée. Mais ce n'est pas une prédiction pour le graphite réel : la différence d'énergie
+  entre ses empilements est électronique, et change de signe avec la température.
+\end{itemize}
+Leur physique est faible ou nulle, et nous le disons.
+\end{curieux}
+
+\section*{Un appel aux jeunes mathématiciennes et mathématiciens}
+
+Ramanujan avait besoin de Hardy. Ces cinq théorèmes ont besoin de vous. Voici des questions précises, chacune avec
+son premier pas.
+\begin{enumerate}
+\item \textbf{Relire.} Prenez une fiche, une seule, et cherchez l'erreur. C'est le travail le plus utile qui soit,
+  et il ne demande qu'un bon niveau de licence ou de master. Si vous en trouvez une, elle sera corrigée en public,
+  avec votre nom.
+\item \textbf{Chercher la source.} Ces formules sont peut-être dans un livre que nous n'avons pas ouvert : les
+  volumes d'Andrews et Berndt, \emph{The Power of q} de Hirschhorn, les articles de Chern et Tang sur le niveau 15.
+  Une bibliothèque universitaire suffit.
+\item \textbf{Comprendre la pile du milieu} de H161, qui n'a toujours pas de sens physique.
+\item \textbf{Démontrer T7.} La congruence modulo 7 attend sa preuve. La réduction à une forme modulaire de niveau 2
+  est faite ; il reste un calcul de borne de Sturm.
+\item \textbf{Formaliser.} Écrire en Lean le produit triple de Jacobi et la relation de Weierstrass. Avec eux, les
+  trois dissections deviendraient vérifiables de bout en bout par une machine.
+\end{enumerate}
+Il n'y a pas besoin d'être un génie de Madras. Il faut de la patience, un crayon, et l'envie de savoir si c'est
+vrai.
+
+%=====================================================================
 \chapter{Ce qui reste à faire}
 %=====================================================================
 
@@ -549,8 +795,12 @@ Le \og est-ce nouveau ? \fg{} attend encore ses lecteurs.
 \item[1976] George Andrews retrouve le cahier perdu à Trinity College.
 \item[1980] Rodney Baxter résout le modèle des hexagones durs avec les séries de Rogers--Ramanujan.
 \item[1998--2017] Hirschhorn et d'autres publient les découpages en 5, 2 et 4 piles.
-\item[Décembre 2026] Tours 11 à 13 du programme RAMA ; hypothèse H161 ; démonstration écrite ; certificats Lean ;
+\item[9 août 2026] Premier jour du dépôt ; premiers excès (\og certifié \fg{}) et premières corrections.
+\item[29 novembre 2026] Le grand ménage des théorèmes Lean vides.
+\item[29 décembre 2026] Tours 11 à 13 du programme RAMA ; hypothèse H161 ; démonstration écrite ; certificats Lean ;
   recherche bibliographique ; lien avec les hexagones durs ; hypothèses H167 (rejetée) et H168 (vraie, connue).
+\item[30 décembre 2026] rama-check vérifie 13 énoncés ; recherche bibliographique sur 22 hypothèses ; dix fiches ;
+  cinq théorèmes candidats démontrés par écrit.
 \end{description}
 
 \chapter{Où trouver les détails}
@@ -561,7 +811,9 @@ Le \og est-ce nouveau ? \fg{} attend encore ses lecteurs.
 \item la démonstration \og à la main \fg{}, en français : dossier \url{hypothesis_h161/a_la_main/} ;
 \item la recherche bibliographique : \url{hypothesis_h161/LITTERATURE_2026-12-29.md} ;
 \item la physique : \url{hypothesis_h161/PHYSIQUE_2026-12-29.md} ;
-\item les hypothèses H167 et H168 : \url{docs/elenchus/autoresearch/hypotheses/}.
+\item les hypothèses H167 et H168 : \url{docs/elenchus/autoresearch/hypotheses/} ;
+\item les dix théorèmes candidats et leurs fiches : \url{docs/elenchus/autoresearch/candidate_theorems/} ;
+\item la recherche bibliographique du 30 décembre : \url{LITTERATURE_KEEP_2026-12-30.md}.
 \end{itemize}
 
 \medskip

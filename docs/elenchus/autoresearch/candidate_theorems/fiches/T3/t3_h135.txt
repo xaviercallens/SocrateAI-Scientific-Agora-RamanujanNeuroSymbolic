@@ -1,0 +1,45 @@
+﻿(A) four registries: Hermite certificate Q(u) = Theta(0) + Theta'(0) u + c u^2
+  x=  0.01: Theta'(0)=        0.02  c=      4.0e-8  min_u (Theta-Q)/(c u^2)=   1.0e-12 at u=-0.995  ok=True
+  x=  0.05: Theta'(0)=         0.1  c=      2.5e-5  min_u (Theta-Q)/(c u^2)=  3.125e-9 at u=-0.995  ok=True
+  x=   0.1: Theta'(0)=         0.2  c= 0.000399992  min_u (Theta-Q)/(c u^2)=1.00002e-7 at u=-0.995  ok=True
+  x=   0.2: Theta'(0)=    0.399997  c=   0.0063959  min_u (Theta-Q)/(c u^2)=3.20189e-6 at u=-0.995  ok=True
+  x=   0.3: Theta'(0)=    0.599882  c=   0.0322425  min_u (Theta-Q)/(c u^2)=2.43974e-5 at u=-0.995  ok=True
+  x=   0.4: Theta'(0)=    0.798427  c=    0.100303  min_u (Theta-Q)/(c u^2)=0.000103858 at u=-0.995  ok=True
+  x=   0.5: Theta'(0)=    0.988282  c=    0.234375  min_u (Theta-Q)/(c u^2)=0.000322978 at u=-0.995  ok=True
+  x=   0.6: Theta'(0)=     1.13956  c=    0.437801  min_u (Theta-Q)/(c u^2)=0.000819707 at u=-0.995  ok=True
+  x=   0.7: Theta'(0)=     1.15922  c=    0.638654  min_u (Theta-Q)/(c u^2)=0.00175393 at u=-0.995  ok=True
+  x=   0.8: Theta'(0)=    0.832223  c=    0.595894  min_u (Theta-Q)/(c u^2)=0.00307118 at u=-0.995  ok=True
+  x=   0.9: Theta'(0)=    0.116681  c=    0.101028  min_u (Theta-Q)/(c u^2)=0.00424266 at u=-0.995  ok=True
+  x=  0.95: Theta'(0)= 0.000717419  c= 0.000670565  min_u (Theta-Q)/(c u^2)=0.00467225 at u=-0.995  ok=True
+  x=  0.98: Theta'(0)= 2.66204e-11  c= 2.59357e-11  min_u (Theta-Q)/(c u^2)=0.00489179 at u=-0.995  ok=True
+  x=  0.99: Theta'(0)= 3.05561e-24  c= 3.01651e-24  min_u (Theta-Q)/(c u^2)=0.00495966 at u=-0.995  ok=True
+  x= 0.995: Theta'(0)= 1.40833e-50  c= 1.39934e-50  min_u (Theta-Q)/(c u^2)=0.00499269 at u=-0.995  ok=True
+  x= 0.999: Theta'(0)=7.63199e-264  c=7.62227e-264  min_u (Theta-Q)/(c u^2)=0.00501868 at u=-0.995  ok=True
+  all x: True
+(B) exhaustive four-letter words, L <= 12, float64
+  words (first letter A): 5592405; zeros (4-cycle repetitions): 18; violations: 0
+  x=0.05: least D/x^4 over the other words = 5.20833e-08  (word ABCADBCADBCD)
+  x=0.1: least D/x^4 over the other words = 1.66667e-06  (word ABCADBCADBCD)
+  x=0.2: least D/x^4 over the other words = 5.3332e-05  (word ABCADBCADBCD)
+  x=0.3: least D/x^4 over the other words = 0.000404823  (word ABCADBCADBCD)
+  x=0.4: least D/x^4 over the other words = 0.00170107  (word ABCADBCADBCD)
+  x=0.5: least D/x^4 over the other words = 0.00512703  (word ABCADBCADBCD)
+  x=0.6: least D/x^4 over the other words = 0.0122381  (word ABCADBCADBCD)
+  x=0.7: least D/x^4 over the other words = 0.023491  (word ABCADBCADBCD)
+  x=0.8: least D/x^4 over the other words = 0.0332508  (word ABCADBCADBCD)
+  x=0.9: least D/x^4 over the other words = 0.0234139  (word ABCADBCADBCD)
+(C) m registries: Chebyshev coefficients of the Hermite interpolant (must be >= 0 for the certificate); 250 digits
+  m=3: degree 1; least b_k/b_0 over x = 0.02 at x=0.01  (b_1..b_m-2 / b_0 = ['0.02']); negative at x in []
+  m=4: degree 2; least b_k/b_0 over x = 2.0e-8 at x=0.01  (b_1..b_m-2 / b_0 = ['0.02', '2.0e-8']); negative at x in []
+  m=5: degree 3; least b_k/b_0 over x = 2.0e-18 at x=0.01  (b_1..b_m-2 / b_0 = ['0.02', '2.0e-8', '2.0e-18']); negative at x in []
+  m=6: degree 4; least b_k/b_0 over x = 2.0e-32 at x=0.01  (b_1..b_m-2 / b_0 = ['0.02', '2.0e-8', '2.0e-18', '2.0e-32']); negative at x in []
+  m=7: degree 5; least b_k/b_0 over x = 2.0e-50 at x=0.01  (b_1..b_m-2 / b_0 = ['0.02', '2.0e-8', '2.0e-18', '2.0e-32', '2.0e-50']); negative at x in []
+  m=8: degree 6; least b_k/b_0 over x = 2.0e-72 at x=0.01  (b_1..b_m-2 / b_0 = ['0.02', '2.0e-8', '2.0e-18', '2.0e-32', '2.0e-50', '2.0e-72']); negative at x in []
+  m=9: degree 7; least b_k/b_0 over x = 2.0e-98 at x=0.01  (b_1..b_m-2 / b_0 = ['0.02', '2.0e-8', '2.0e-18', '2.0e-32', '2.0e-50', '2.0e-72', '2.0e-98']); negative at x in []
+(D) brute force: is the m-cycle the minimiser of sum_{k>=1} rho_k x^{k^2}?  (float64)
+  m=5, L<=10, x=0.3: least sum = 8.47288609443e-14 (word ABCDE); m-cycle value = 8.47288609443e-14
+  m=5, L<=10, x=0.6: least sum = 2.84302880299e-06 (word ABCDE); m-cycle value = 2.84302880299e-06
+  m=5, L<=10, x=0.9: least sum = 0.0718163602187 (word ABCDE); m-cycle value = 0.0718163602187
+  m=6, L<=9, x=0.3: least sum = 1.50094635297e-19 (word ABCDEF); m-cycle value = 1.50094635297e-19
+  m=6, L<=9, x=0.6: least sum = 1.03144247985e-08 (word ABCDEF); m-cycle value = 1.03144247985e-08
+  m=6, L<=9, x=0.9: least sum = 0.0225286571304 (word ABCDEF); m-cycle value = 0.0225286571304

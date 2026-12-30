@@ -1,0 +1,29 @@
+﻿theta^_a as combinations of s(r): {1: {8: 1, 1: -1, 6: -1}, 2: {9: 1, 5: -1, 2: -1}, 3: {10: 1, 4: -1, 3: -1}}
+sigma(theta^_1) = {2: -1, 5: -1, 9: 1} ;  +theta^_2 = {9: 1, 5: -1, 2: -1}
+sigma(theta^_2) = {3: 1, 4: 1, 10: -1} ;  -theta^_3 = {10: -1, 4: 1, 3: 1}
+sigma(theta^_3) = {8: 1, 1: -1, 6: -1} ;  +theta^_1 = {8: 1, 1: -1, 6: -1}
+
+Transport of the six R71 forms by sigma and sigma^2 (exact check to x^3000):
+R71|s r=0: 2 term(s), own check True
+   sigma^1 -> R72|s r=2: transported form correct True; identical to round-13 form: False
+   sigma^2 -> R73|s r=1: transported form correct True; identical to round-13 form: False
+R71|s r=1: 1 term(s), own check True
+   sigma^1 -> R72|s r=0: transported form correct True; identical to round-13 form: True
+   sigma^2 -> R73|s r=2: transported form correct True; identical to round-13 form: True
+R71|s r=2: 1 term(s), own check True
+   sigma^1 -> R72|s r=1: transported form correct True; identical to round-13 form: True
+   sigma^2 -> R73|s r=0: transported form correct True; identical to round-13 form: True
+R71|1/s r=0: 1 term(s), own check True
+   sigma^1 -> R72|1/s r=1: transported form correct True; identical to round-13 form: True
+   sigma^2 -> R73|1/s r=2: transported form correct True; identical to round-13 form: True
+R71|1/s r=1: 2 term(s), own check True
+   sigma^1 -> R72|1/s r=2: transported form correct True; identical to round-13 form: False   [NO round-13 form: new candidate]
+       [{'c': -1, 'xshift': -1, 'J': {5: 1, 10: 1, 6: -1, 1: -3, 4: 1, 9: 1, 7: -2, 2: 1, 3: 3, 8: -2}, '[21]^': 0}, {'c': 1, 'xshift': -1, 'J': {5: 3, 10: 2, 6: -1, 1: -2, 4: 2, 7: -2, 3: 1, 8: -3}, '[21]^': 0}]
+   sigma^2 -> R73|1/s r=0: transported form correct True; identical to round-13 form: True
+R71|1/s r=2: 2 term(s), own check True
+   sigma^1 -> R72|1/s r=0: transported form correct True; identical to round-13 form: False
+   sigma^2 -> R73|1/s r=1: transported form correct True; identical to round-13 form: False
+
+All round-13 forms transported (sigma, sigma^2); candidates for the missing component R72|1/s r=2:
+   from R71|1/s r=1 by sigma^1: correct True; shifts [-1, -1]; [{'c': -1, 'xshift': -1, 'J': {5: 1, 10: 1, 6: -1, 1: -3, 4: 1, 9: 1, 7: -2, 2: 1, 3: 3, 8: -2}, '[21]^': 0}, {'c': 1, 'xshift': -1, 'J': {5: 3, 10: 2, 6: -1, 1: -2, 4: 2, 7: -2, 3: 1, 8: -3}, '[21]^': 0}]
+   from R73|1/s r=0 by sigma^2: correct True; shifts [-1, -1]; [{'c': -1, 'xshift': -1, 'J': {4: 1, 8: -2, 9: 1, 5: 1, 1: -3, 3: 3, 7: -2, 10: 1, 6: -1, 2: 1}, '[21]^': 0}, {'c': 1, 'xshift': -1, 'J': {4: 2, 8: -3, 5: 3, 1: -2, 3: 1, 7: -2, 10: 2, 6: -1}, '[21]^': 0}]

@@ -1,0 +1,37 @@
+﻿[W] 159 distinct three-term relations (a,b,c,d in (1/2)Z, 0..21); nonzero as series to x^300: 0
+
+== Norms (product side recomputed; polynomial side from the splitting)
+N_1 = +1*J8^3 -1*x^1*J6^3 -3*x^2*J1*J8^2 +3*x^4*J1^2*J8 -1*x^6*J1^3
+     = brackets {1: 1, 2: 3, 5: 3, 7: 4, 8: 1, 9: 3, 12: 3, 13: 1, 14: 4, 16: 3, 19: 3, 20: 1, 21: 3}   series check to x^300: True
+N_2 = +1*J9^3 -1*x^2*J5^3 -3*x^3*J2*J5^2 -3*x^4*J2^2*J5 -1*x^5*J2^3
+     = brackets {2: 1, 3: 3, 4: 3, 5: 1, 7: 4, 10: 3, 11: 3, 14: 4, 16: 1, 17: 3, 18: 3, 19: 1, 21: 3}   series check to x^300: True
+N_3 = +1*J10^3 -3*x^1*J4*J10^2 +3*x^2*J4^2*J10 -1*x^3*J4^3 -1*x^4*J3^3
+     = brackets {1: 3, 4: 1, 6: 3, 7: 4, 8: 3, 10: 1, 11: 1, 13: 3, 14: 4, 15: 3, 17: 1, 20: 3, 21: 3}   series check to x^300: True
+
+== Lemma W:  W_ab := (x;x)_inf (x^b, x^(7-b), x^7; x^7)_inf as a quadratic polynomial in the J_r
+W_12 = +1*J8*J9 -1*x^1*J5*J6 -1*x^2*J2*J6 -1*x^2*J1*J9 = (x;x)(x^2,x^5,x^7;x^7)   [series to x^300: True]
+     N_1 = W_12 * {2: 1, 3: -1, 4: -1, 5: 1, 6: -1, 7: 2, 9: 1, 10: -1},  N_2 = W_12 * {1: -1, 2: -1, 3: 2, 4: 2, 5: -1, 6: -1, 7: 2, 8: -1, 9: -2, 10: 2}
+     certificate: degree 7, multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0), terms 157, checked True, failed False
+W_23 = +1*J9*J10 -1*x^1*J4*J9 -1*x^2*J3*J5 -1*x^3*J2*J3 = (x;x)(x^3,x^4,x^7;x^7)   [series to x^300: True]
+     N_2 = W_23 * {1: -1, 3: 1, 4: 1, 6: -1, 7: 2, 8: -1, 9: -1, 10: 1},  N_3 = W_23 * {1: 2, 2: -1, 3: -2, 4: -1, 5: -1, 6: 2, 7: 2, 8: 2, 9: -1, 10: -1}
+     certificate: degree 7, multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0), terms 205, checked True, failed False
+W_31 = +1*J6*J10 -1*x^1*J4*J6 -1*x^1*J3*J8 +1*x^3*J1*J3 = (x;x)(x^1,x^6,x^7;x^7)   [series to x^300: True]
+     N_3 = W_31 * {1: 1, 2: -1, 3: -1, 5: -1, 6: 1, 7: 2, 8: 1, 9: -1},  N_1 = W_31 * {1: -1, 2: 2, 3: -1, 4: -1, 5: 2, 6: -2, 7: 2, 8: -1, 9: 2, 10: -1}
+     certificate: degree 7, multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0), terms 262, checked True, failed False
+
+== Components:  residue_i(theta_num conj(theta_den)) = G * N_den, N_den = W * R
+R71|s r=0    2 term(s); reduced identity degree 5 (removed ['W']); multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0); certificate terms 14; checked True; failed False
+R71|s r=1    1 term(s); reduced identity degree 0 (removed []); multiplier None; certificate terms None; checked True; failed False
+R71|s r=2    1 term(s); reduced identity degree 4 (removed []); multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0); certificate terms 3; checked True; failed False
+R71|1/s r=0  1 term(s); reduced identity degree 0 (removed []); multiplier None; certificate terms None; checked True; failed False
+R71|1/s r=1  2 term(s); reduced identity degree 8 (removed []); multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0); certificate terms 764; checked True; failed False
+R71|1/s r=2  2 term(s); reduced identity degree 0 (removed []); multiplier None; certificate terms None; checked True; failed False
+R72|s r=0    1 term(s); reduced identity degree 0 (removed []); multiplier None; certificate terms None; checked True; failed False
+R72|s r=1    1 term(s); reduced identity degree 4 (removed ['x']); multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0); certificate terms 3; checked True; failed False
+R72|s r=2    2 term(s); reduced identity degree 0 (removed []); multiplier None; certificate terms None; checked True; failed False
+R72|1/s r=0  2 term(s); reduced identity degree 5 (removed ['W']); multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0); certificate terms 8; checked True; failed False
+R72|1/s r=1  1 term(s); reduced identity degree 0 (removed []); multiplier None; certificate terms None; checked True; failed False
+R72|1/s r=2  2 term(s); reduced identity degree 8 (removed []); multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0); certificate terms 467; checked True; failed False
+R73|s r=0    1 term(s); reduced identity degree 4 (removed []); multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0); certificate terms 3; checked True; failed False
+R73|s r=1    2 term(s); reduced identity degree 0 (removed []); multiplier None; certificate terms None; checked True; failed False
+R73|s r=2    1 term(s); reduced identity degree 0 (removed []); multiplier None; certificate terms None; checked True; failed False

@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theoreme}{Théorème}
+\newtheorem{lemme}{Lemme}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollaire}{Corollaire}
+\theoremstyle{remark}
+\newtheorem{remarque}{Remarque}
+
+\newcommand{\vt}{\vartheta}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\poch}[1]{(#1;#1)_\infty}
+
+\title{Fiche T8 (H14 b--d)\\ Congruences modulo 3 et modulo 8 du genre elliptique de K3}
+\author{Fiche rédigée par un agent IA, 30 décembre 2026 --- non relue par un humain}
+\date{}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+\maketitle
+
+\noindent\fbox{\parbox{0.96\linewidth}{\textbf{Statut (proposé par l'agent ; le registre ne change pas).}
+(b), (c), (d) : \emph{démontrés} ci-dessous, sous forme renforcée (mod~18 pour (b), valeur exacte mod~3 pour (c), formule mod~8 sur $D\equiv7\pmod 8$), modulo des identités classiques citées (relation $\varphi_{0,1}=12\,\varphi_{-2,1}\wp/(2\pi i)^2$, produit triple de Jacobi, identité de Gauss), toutes revérifiées numériquement.
+Raffinements post hoc $27\mid c(D)$ ($D\equiv1\pmod3$) et $2^7\mid c(D)$ ($D\equiv3\pmod8$) : \emph{démontrés conditionnellement} au théorème de Gannon (2016) sur le \emph{Mathieu moonshine} (un théorème publié, mais non revérifié ici).
+Vérifié numériquement, en arithmétique entière exacte, pour $0<D\le 20000$ (scripts de la section 6).
+Introuvable dans les sources consultées ; aucune revendication de nouveauté : les outils (réductions mod $p^k$ des $f_g$) sont ceux de Gannon.}}
+
+\section{Énoncé}
+Soit $Z_{K3}(\tau,z)=2\varphi_{0,1}(\tau,z)=\sum_{n\ge0,\,r\in\mathbb Z}c(4n-r^2)\,q^ny^r$ le genre elliptique de K3 ($c(-1)=2$, $c(0)=20$, $c(3)=-128$, $c(4)=216$, $c(7)=-1026$). On note $c_{0,1}$, $c_{-2,1}$ les coefficients de $\varphi_{0,1}$, $\varphi_{-2,1}$ (ils ne dépendent que de $D=4n-r^2$ ; $c=2c_{0,1}$), et l'on code une forme d'indice 1 par sa \emph{série en $D$}
+\[
+\F_\varphi(X)=\sum_{D\ge-1}c_\varphi(D)\,X^{D}.
+\]
+Notations : $\poch{x}=\prod_{n\ge1}(1-x^n)$, $\vt_3(x)=\sum_{s\in\mathbb Z}x^{s^2}$, $\vt_4(x)=\sum_{s}(-1)^sx^{s^2}$, $\psi(x)=\sum_{k\ge0}x^{k(k+1)/2}$.
+
+\begin{theoreme}[H14 (b), (c), renforcés]\label{th:mod3}
+Pour $D>0$ : (i) si $D\equiv1\pmod3$, alors $18\mid c(D)$ ; (ii) si $D=3k$, alors $c(D)\equiv1\pmod3$ si $k$ est un carré, et $c(D)\equiv0\pmod 3$ sinon. En particulier, pour $3\mid D$, on a $3\mid c(D)$ si et seulement si $D$ n'est pas de la forme $3m^2$.
+\end{theoreme}
+
+\begin{theoreme}[H14 (d), renforcé]\label{th:mod8}
+Pour $D>0$ et $D\equiv0,3,4\pmod8$, on a $8\mid c(D)$. De plus $c(8k+7)\equiv 2\,[x^{k+1}]\,\psi(x)^{-1}\pmod 8$.
+\end{theoreme}
+
+\begin{theoreme}[conditionnel au théorème A de Gannon]\label{th:gannon}
+Pour $D>0$ : $27\mid c(D)$ si $D\equiv1\pmod3$, et $2^7\mid c(D)$ si $D\equiv3\pmod8$.
+\end{theoreme}
+Les bornes $27$ et $2^7$ sont atteintes dans la plage calculée (valuations minimales $3$ et $7$).
+
+\section{Ce qui est connu (sources et ce qui en a été lu)}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Eichler--Zagier, \emph{The Theory of Jacobi Forms} (1985) : anneau des formes de Jacobi faibles, $J^{\rm faible}_{0,1}=\mathbb C\varphi_{0,1}$, $\varphi_{-2,1}=-\vartheta_1^2/\eta^6$. Livre non relu ici ; ces faits sont rappelés par Cheng (2010, app.~B, lu).
+\item M.~Cheng, arXiv:1005.5415 (lu, pages pertinentes) : genres tordus $Z_g=\frac{\chi(g)}{12}\varphi_{0,1}+f_g\varphi_{-2,1}$ pour les classes géométriques $2A,3A,5A,7A$ (éq.~2.5, d'après David--Jatkar--Sen), $4B,6A,8A$ (2.12), et l'observation (2.13) $Z_g=\chi(g)\,\vartheta_1(z+\tfrac1N)\vartheta_1(\tfrac1N-z)/\vartheta_1(\tfrac1N)^2$ pour $N=2,3,4,6$ ; formules de $2B$, $4A$ (app.~C).
+\item Gaberdiel--Hohenegger--Volpato, arXiv:1006.0221 (lu) : table de caractères de $M_{24}$, décompositions $A_1,\dots,A_7$, formes closes des caractères tordus (3.14).
+\item T.~Gannon, \emph{Much ado about Mathieu}, arXiv:1211.5531 (lu : introduction, §2, §3 jusqu'au th.~2) : liste des $f_g$ dont $f_{3B}=2\eta^6/\eta(3\tau)^2$, $f_{4C}=2\eta^4\eta(2\tau)^2/\eta(4\tau)^2$ ; théorème~A (les $H_n$, $n\ge1$, sont de vrais caractères de $M_{24}$) ; théorème~B (parité) ; congruence mod $1024$ de la section $p=2$ de $1A$.
+\item Eguchi--Ooguri--Tachikawa, arXiv:1004.0956 : observation initiale (résumé seulement).
+\item Dewar--Richter, arXiv:0910.0787 (lu lors d'un tour précédent) : critère des congruences de Ramanujan pour $p\ge5$ ; il traite (a) mod~5 mais ni mod~3 ni mod~8.
+\item Tours précédents du projet (\texttt{deep/H14.md}, \texttt{results/H14.json}) : vérification exacte pour $D<20000$, obstacle mod 3 et mod 8 (dénominateur 6).
+\end{itemize}
+Aucune source consultée n'énonce (b)--(d) pour $\varphi_{0,1}$. Le dépôt du porteur du projet (AutoEvolve-K3xT2, fichier \texttt{m24\_moonshine\_potential.py}) n'a \emph{pas} pu être lu : l'API GitHub répond 404 sans authentification (dépôt privé ou renommé) et 401 avec le jeton présent. Les multiplicités $A_n$ utilisées ici sont celles de GHV et Cheng.
+
+\section{Plus loin en mathématiques}
+\subsection{Deux lemmes de réduction}
+\begin{lemme}[série en $D$ de $\varphi_{-2,1}$]\label{l:phim2}
+$X\,\F_{\varphi_{-2,1}}(X)=\vt_4(X)\,\poch{X^4}^{-6}$.
+\end{lemme}
+\begin{proof}
+$\vartheta_1(\tau,z)=-i\sum_{n\in\mathbb Z}(-1)^nq^{u^2/2}y^{u}$, $u=n+\frac12$. Donc $\varphi_{-2,1}=-\vartheta_1^2/\eta^6=\eta^{-6}\sum_{a,b}(-1)^{a+b}q^{(u^2+v^2)/2}y^{u+v}$. Avec $r=u+v$, $s=u-v=a-b$ : $(u^2+v^2)/2=(r^2+s^2)/4$ et $(-1)^{a+b}=(-1)^s$ ; $(a,b)\mapsto(r,s)$ est une bijection sur $\{r+s\text{ impair}\}$. Si $\eta^{-6}=\sum_m p_6(m)q^{m-1/4}$, le coefficient de $q^ny^r$ vaut $\sum_s(-1)^sp_6(m)$ avec $4n-r^2=4m-1+s^2$ ; la parité de $s$ est imposée par $D$, d'où $\sum_D c_{-2,1}(D)X^{D+1}=\sum_s(-1)^sX^{s^2}\sum_mp_6(m)X^{4m}$.
+\end{proof}
+
+\begin{lemme}\label{l:mod12}
+$c_{0,1}(D)\equiv c_{-2,1}(D)\pmod{12}$ pour tout $D$.
+\end{lemme}
+\begin{proof}
+On a $\wp(\tau,z)/(2\pi i)^2=\tfrac1{12}+P$, $P=\frac{y}{(1-y)^2}+\sum_{n\ge1}\sum_{d\mid n}d\,(y^d-2+y^{-d})q^n$. Le produit $\varphi_{-2,1}\wp$ est holomorphe (le zéro double de $\vartheta_1^2$ compense le pôle double), de poids 0, indice 1, faible ; comme $J^{\rm faible}_{0,1}=\mathbb C\varphi_{0,1}$, la comparaison des termes en $q^0$ donne $\varphi_{0,1}=12\,\varphi_{-2,1}\wp/(2\pi i)^2=\varphi_{-2,1}(1+12P)$. Or $\varphi_{-2,1}=(y-2+y^{-1})\prod_n(1-q^ny)^2(1-q^n/y)^2(1-q^n)^{-4}$ et $(y-2+y^{-1})\frac{y}{(1-y)^2}=1$, donc $\varphi_{-2,1}P\in\mathbb Z[y^{\pm1}][[q]]$ et $(c_{0,1}-c_{-2,1})/12$ est entier.
+\end{proof}
+L'identité $\varphi_{0,1}=\varphi_{-2,1}(1+12P)$ et le produit pour $\varphi_{-2,1}$ ont été revérifiés coefficient par coefficient pour $n<40$ (\texttt{t8\_lemma\_check.py}), et la congruence mod 12 pour $-1\le D\le20000$ (\texttt{t8\_verify.py}).
+C'était l'obstacle des tours précédents (dénominateur 6 dans $6LX=-E_2X-5E_4Y$) : il disparaît en passant par $\wp$.
+
+\subsection{\texorpdfstring{Preuve du théorème \ref{th:mod3} modulo 3}{Preuve du théorème 1 modulo 3}}
+Comme $(1-x)^3\equiv1-x^3\pmod 3$, on a $\poch{X^4}^6\equiv\poch{X^{12}}^2$, et le lemme~\ref{l:phim2} donne
+\[
+X\F_{\varphi_{-2,1}}(X)\equiv\vt_4(X)\,\poch{X^{12}}^{-2}\pmod 3 .
+\]
+Les exposants à droite sont $s^2+12k$, donc $D+1\equiv s^2\pmod 3$. \emph{(b)} Si $D\equiv1$, $D+1\equiv2$ n'est pas un carré mod~3 : $c_{-2,1}(D)\equiv0$. \emph{(c)} Les $D\equiv0$ proviennent exactement des $s$ premiers à 3 :
+$\vt_4(X)-\vt_4(X^9)=-2X\,f(X^3)$ avec $f(x)=\sum_n(-1)^nx^{3n^2+2n}$. Par le produit triple de Jacobi, $f=\poch{x}\poch{x^6}^2/(\poch{x^2}\poch{x^3})$ ; modulo 3, $\poch{x^3}\equiv\poch{x}^3$ et $\poch{x^6}\equiv\poch{x^2}^3$, d'où $f\equiv\poch{x^2}^5/\poch{x}^2=\vt_3(x)\poch{x^4}^2$ (identité de Gauss). Ainsi
+\[
+\sum_{k}c_{-2,1}(3k)X^{3k+1}\equiv-2X\,\vt_3(X^3)\pmod 3,
+\]
+soit $c_{-2,1}(3k)\equiv-2\,\#\{m\in\mathbb Z:m^2=k\}$. Avec le lemme~\ref{l:mod12} et $c=2c_{0,1}$ : $c(3m^2)\equiv4\equiv1$ pour $m\ge1$ et $c(3k)\equiv0$ si $k$ n'est pas un carré. Sur $D\equiv2$ on obtient de même $c(D)\equiv2\,[X^{D+1}]\,\vt_4(X^9)\poch{X^{12}}^{-2}\pmod3$. \qed
+
+\noindent\emph{Le théta cherché pour l'ensemble $3m^2$ est donc $\vt_3(X^3)$}, issu de la 3-dissection de $\vt_4$ et de l'identité de Gauss.
+
+\subsection{\texorpdfstring{Le facteur 18 : le genre tordu par $3A$}{Le facteur 18 : le genre tordu par 3A}}
+Soit $E_2^{(3)}=1+12\sum_k\sigma(k)(q^k-3q^{3k})$ et $Z_{3A}=\frac12\varphi_{0,1}+\frac32E_2^{(3)}\varphi_{-2,1}$ (Cheng, éq.~2.5, $p=3$).
+\begin{proposition}\label{p:3A}
+(i) $Z_{K3}-Z_{3A}=18\,\varphi_{-2,1}\bigl(P-S_3\bigr)$, $S_3=\sum_k\sigma(k)(q^k-3q^{3k})$, à coefficients entiers. (ii) $X\F_{Z_{3A}}(X)=\bigl(3\vt_4(X^9)-\vt_4(X)\bigr)\poch{X^{12}}^{-2}$. En particulier $c_{3A}(D)=0$ pour $D\equiv1\pmod3$.
+\end{proposition}
+\begin{proof}
+(i) est de l'algèbre : $2\varphi_{0,1}-Z_{3A}=\frac32\varphi_{-2,1}(1+12P-E_2^{(3)})$. (ii) Avec $\zeta=e^{2\pi i/3}$ dans le développement de $\wp$ : $\zeta/(1-\zeta)^2=-\frac13$ et $\zeta^d+\zeta^{-d}-2\in\{0,-3\}$, d'où $\wp(\tau,\frac13)/(2\pi i)^2=-\frac14-3\sum_n(\sigma(n)-3\sigma(n/3))q^n=-E_2^{(3)}/4$. Donc $Z_{3A}=6\varphi_{-2,1}(\wp(z)-\wp(\frac13))/(2\pi i)^2=6\,\vartheta_1(z+\frac13)\vartheta_1(\frac13-z)/\vartheta_1(\frac13)^2$ par l'identité classique $\wp(z)-\wp(a)=-\vartheta_1'(0)^2\vartheta_1(z+a)\vartheta_1(z-a)/(\vartheta_1(z)^2\vartheta_1(a)^2)$ (c'est l'observation 2.13 de Cheng). Le numérateur se développe comme au lemme~\ref{l:phim2}, avec le poids $(-1)^s\cos(2\pi s/3)$ ; et $\prod(1-q^n)(1-\zeta q^n)(1-\zeta^{-1}q^n)=\poch{q^3}$ donne $\vartheta_1(\tau,\frac13)^2=3q^{1/4}\poch{q^3}^2$. \end{proof}
+\begin{corollaire}
+Pour $D\equiv1\pmod 3$, $c(D)=18\,c_{\varphi_{-2,1}(P-S_3)}(D)$ : $18\mid c(D)$. Pour tout $D$, $c(D)\equiv c_{3A}(D)\pmod{18}$, ce qui donne $c(3k)\equiv2[x^k]f(x)\poch{x^4}^{-2}\pmod{18}$.
+\end{corollaire}
+(ii) a été vérifié pour $D\le20000$ (\texttt{t8\_sylow.py}), ainsi que $18\mid c-c_{3A}$. La même méthode donne $X\F_{Z_{3B}}=2\vt_4(X)\poch{X^{12}}^{-2}$ (de $f_{3B}=2\eta^6/\eta(3\tau)^2$, exact), $X\F_{Z_{2A}}=2\vt_3(X)/\psi(X^4)^2$ et $X\F_{Z_{4B}}=2/\psi(X^8)$ (vérifiés pour $D\le 20000$, preuve de la valeur de $\wp(\tau,\frac1N)$ non rédigée pour $N=2,4$).
+
+\subsection{\texorpdfstring{Preuve du théorème \ref{th:mod8}}{Preuve du théorème 2}}
+Par le lemme~\ref{l:mod12} (mod 4) et $c=2c_{0,1}$, il suffit d'étudier $c_{-2,1}$ mod 4 (mod 8 pour la formule). Posons $y=X^4$. Comme $\vt_4(X)=\vt_3(y)-2X\psi(X^8)$ (car $(2k+1)^2=1+8\binom{k+1}2$),
+\[
+X\F_{\varphi_{-2,1}}=\underbrace{\vt_3(y)\poch{y}^{-6}}_{D\equiv3\ (4)}\;-\;\underbrace{2X\psi(y^2)\poch{y}^{-6}}_{D\equiv0\ (4)} .
+\]
+\emph{Lemme} : $\poch{y}^8\equiv\poch{y^2}^4\pmod 8$ (si $A\equiv B\pmod2$ alors $A^4\equiv B^4\pmod 8$ ; appliquer à $A=\poch{y}^2$, $B=\poch{y^2}$). Avec $\vt_3(y)=\poch{y^2}^5/(\poch{y}^2\poch{y^4}^2)$ :
+\[
+\vt_3(y)\poch{y}^{-6}=\frac{\poch{y^2}^5}{\poch{y}^8\poch{y^4}^2}\equiv\frac{\poch{y^2}}{\poch{y^4}^2}=\frac1{\psi(y^2)}\pmod 8 ,
+\]
+série \emph{paire} en $y$ : le coefficient de $y^n$, $n$ impair ($D=4n-1\equiv3\pmod 8$), est $\equiv0\pmod8$, et $c_{-2,1}(8k+7)\equiv[x^{k+1}]\psi(x)^{-1}\pmod 8$. Pour $D=4n$ : $c_{-2,1}(4n)=-2[y^n]\psi(y^2)\poch{y}^{-6}$ ; modulo 2, $\psi(x)\equiv\poch{x}^3$ (car $\psi\,\poch{x}=\poch{x^2}^2\equiv\poch{x}^4$) et $\poch{y}^{-6}\equiv\poch{y^2}^{-3}$, donc $\psi(y^2)\poch{y}^{-6}\equiv1\pmod 2$ et $4\mid c_{-2,1}(4n)$ pour $n\ge1$. On conclut : $8\mid c(D)$ pour $D\equiv0,3,4\pmod 8$, $D>0$ ; $c(0)=20$ est l'exception attendue. \qed
+
+\subsection{\texorpdfstring{Les raffinements 27 et $2^7$ (théorème \ref{th:gannon})}{Les raffinements 27 et 2\textasciicircum 7}}
+\emph{Tentative élémentaire (échec partiel).} La proposition~\ref{p:3A} donne $3^2$ ; le troisième facteur 3 demande $3\mid c_{\varphi_{-2,1}(P-S_3)}(D)$ sur $D\equiv1$, que je n'ai pas su établir par 3-dissection ($\poch{y}^3=a(y^3)-3y\,\poch{y^9}^3$ ne donne qu'un facteur 3 sur la classe $D\equiv1$). De même le §3.4 ne donne que $2^3$ sur $D\equiv3\pmod8$.
+
+\emph{Preuve via $M_{24}$.} Pour $g\in M_{24}$, $Z_g=w_g\,{\rm ch}_{1/4,0}+\sum_{n\ge0}H_n(g)\,{\rm ch}_{n+1/4,1/2}$ et les caractères $N=4$ sont à coefficients entiers ; d'après le théorème~A de Gannon ($H_n$ vrai caractère pour $n\ge1$ ; $H_0=-2$, $w=1+\rho_1$ virtuels), le coefficient $c_g(D)$ est, pour chaque $D$, la valeur en $g$ du caractère d'un $M_{24}$-module virtuel $V_D$ de dimension $c(D)$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{27.} $|M_{24}|=2^{10}3^3\cdot5\cdot7\cdot11\cdot23$ et $M_{24}$ n'a pas d'élément d'ordre 9 : un 3-Sylow $P$ ($|P|=27$) a tous ses éléments non triviaux dans $3A\cup3B$. Par la proposition~\ref{p:3A} et la forme close de $Z_{3B}$, $c_{3A}(D)=c_{3B}(D)=0$ pour $D\equiv1\pmod3$ : le caractère de $V_D|_P$ est $c(D)\,\delta_1$, et la multiplicité du caractère trivial de $P$ vaut $c(D)/27\in\mathbb Z$.
+\item \emph{$2^7$.} Tout caractère virtuel de $M_{24}$ vérifie $\chi(1A)\equiv7\chi(2A)-6\chi(2B)+8\chi(4A)+24\chi(4B)+32\chi(4C)-64\chi(8A)\pmod{1024}$ (Gannon, preuve du th.~1 ; revérifié sur les 26 irréductibles, \texttt{t8\_chartable\_check.py}). Sur $D\equiv3\pmod 8$, $c_{2A}=c_{2B}=c_{4B}=0$ (formes closes ci-dessus et §3.4 appliqué à $f_{2B}=2\vt_4(q)^4$, qui donne $X\F_{Z_{2B}}=2\vt_4(X)\poch{y}^2/\poch{y^2}^4$ dont la partie $D\equiv3\ (4)$ vaut $2\vt_4(y^2)^2/\poch{y^2}^3$, paire). Il reste $c\equiv8c_{4A}+32c_{4C}-64c_{8A}$. Or $16\mid c_{4A}$ ($Z_{4A}=2\vt_4(q^2)^4\varphi_{-2,1}$ et le lemme du §3.4), $8\mid c_{4C}$ (partie $D\equiv3\ (4)$ égale à $2\vt_3(y)^2/\poch{y^2}^3$, et $r_2(n)\equiv0\pmod4$ pour $n$ impair), $2\mid c_{8A}$ (théorème~B de Gannon). D'où $2^7\mid c(D)$.
+\end{itemize}
+Contrôles numériques ($D\le20000$) : valuations minimales $v_2(c_{4A})=4$, $v_2(c_{4C})=3$, $v_2(c_{8A})=3$ sur $D\equiv3\pmod 8$ ; la congruence mod 1024 tient pour tous les $c(D)$ ; $1342$ des $3334$ valeurs $D\equiv1\pmod3$ sont même divisibles par 81 (pas de loi).
+
+\subsection{Contrôles et ce qui ne marche pas}
+Pour $5A$ : $c_{5A}\equiv c\pmod5$ partout et $5\mid c_{5A}$ sur $5\mid D$, mais $c_{5A}$ ne s'annule pas sur $5\mid D$ ; le 5-Sylow étant cyclique d'ordre 5, l'argument ne donne rien au-delà de ce que donne Dewar--Richter. Pour $7A$ : $c_{7A}\equiv c\pmod7$ partout, aucune classe de $D$ mod 7 où $c_{7A}$ s'annule, cohérent avec l'absence de loi mod 7 (contrôles de H14).
+
+\section{Plus loin en physique}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{DIRECT.} $c(4n-r^2)$ est l'indice (trace avec $(-1)^F$) des états BPS de la théorie conforme $N=(4,4)$ sur K3, c'est-à-dire du système D1--D5 ; ce sont aussi les exposants du produit de Borcherds $\Phi_{10}$ qui compte les dyons $1/4$-BPS de la corde de type II sur ${\rm K3}\times T^2$ (Cheng 2010, §3, lu).
+\item \textbf{DIRECT pour $2A$, $3A$, $4B$.} Ces classes sont dans $M_{23}$ et réalisées par des automorphismes symplectiques de surfaces K3 (Mukai, Nikulin ; rappelé par Cheng et Gannon) : $Z_{3A}$ est l'indice tordu d'une vraie symétrie d'ordre 3. La proposition~\ref{p:3A} se lit alors : \emph{l'indice tordu par une symétrie symplectique d'ordre 3 s'annule exactement sur $D\equiv1\pmod 3$}, et $c-c_{3A}=3m$, où $m$ est la dimension (comptée avec signe) de l'espace propre de valeur propre $\omega=e^{2\pi i/3}$ (égale à celle de $\bar\omega$) ; c'est un mécanisme de symétrie pour (b) (avec facteur 18 grâce à l'identité exacte).
+\item \textbf{PLAUSIBLE pour 27 et $2^7$.} L'argument utilise $3B$, $2B$, $4A$, $4C$, $8A$, qui ne sont pas géométriques ; aucune théorie sigma K3 n'a $M_{24}$ pour symétrie (GHV 2011, Gannon §5 : les symétries sont dans ${\rm Co}_0$). Le module $V_D$ existe comme module virtuel par le théorème de Gannon, sans construction physique. Le lien mathématique est rigoureux ; son interprétation comme symétrie d'états BPS reste conjecturale.
+\item \textbf{Test de PHYSICS.md (exécuté).} Avec $Z_{3A}=\frac12\varphi_{0,1}+\frac32E_2^{(3)}\varphi_{-2,1}$ et $Z_{3B}=2\frac{\eta^6}{\eta(3\tau)^2}\varphi_{-2,1}$ (formules confrontées à la table de caractères pour $A_0,\dots,A_7$) : sur les $3334$ valeurs $0<D\le20000$, $D\equiv1\pmod3$, on a $c_{3A}(D)=c_{3B}(D)=0$ \emph{exactement} (pas seulement mod 3), ce qui est démontré par les formes closes ; $c_g\equiv c\pmod 3$ pour tout $D$ ; la loi $3m^2$ vaut aussi pour $c_{3A}$, $c_{3B}$. Le test est donc positif, et plus fort que prévu : il fournit le facteur 27. Analogue 2-adique : $c_{2B}\equiv c\pmod 8$ pour tout $D$ (pas mod 16) et $c_{2A}=c_{2B}=c_{4B}=0$ sur $D\equiv3\pmod8$.
+\item \textbf{NONE} pour une lecture physique de la formule $c(8k+7)\equiv2[x^{k+1}]\psi^{-1}\pmod 8$ ; on note seulement que $X\F_{Z_{4B}}=2/\psi(X^8)$ porte la même série.
+\end{itemize}
+
+\section{Ce qui reste à faire (questions ouvertes)}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{27 et $2^7$ sans $M_{24}$.} Démontrer $27\mid c(D)$ ($D\equiv1\pmod3$) et $2^7\mid c(D)$ ($D\equiv3\pmod 8$) par des formes modulaires seulement. Premier pas : écrire la partie $D\equiv1\pmod 3$ de $X\F_{\varphi_{-2,1}(P-S_3)}$ comme forme modulaire holomorphe (multiplier par une puissance de $\eta(12\tau)$ ou de $\Delta$), puis appliquer le théorème de Sturm mod 3 (lemme~3 de Gannon) : c'est un calcul fini.
+\item \emph{Les autres valuations post hoc} ($v_2\ge4$ sur $D\equiv8\pmod{16}$, $\ge5$ sur $12\pmod{16}$, $\ge8$ sur $28\pmod{32}$, $\ge1$ seulement sur $7\pmod 8$) : sont-elles toutes des conséquences de congruences de Gannon (sections $p=2$ d'autres classes, ou sous-groupes de $M_{24}$ dont les éléments non triviaux ont un genre tordu nul sur la classe) ? Premier pas : le script \texttt{t8\_sylow.py} montre déjà que $c_{4B}=0$ sur $D\equiv0\pmod 4$ ; tabuler les zéros des 21 genres tordus sur chaque classe mod 32.
+\item \emph{Principe général.} Pour quelles paires ($p$-sous-groupe $Q\subset M_{24}$, classe de $D$) tous les $c_g$, $g\in Q\setminus\{1\}$, s'annulent-ils ? Chaque telle paire donne $|Q|\mid c(D)$. Premier pas : avec GAP, lister les $3$- et $2$-sous-groupes et leurs classes d'éléments, et croiser avec les annulations calculées.
+\end{enumerate}
+
+\section{Reproductibilité}
+Dossier \texttt{docs/elenchus/autoresearch/candidate\_theorems/fiches/T8/}. Python 3.11, entiers exacts (multiplication de Kronecker), aucune bibliothèque externe.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{t8\_series.py} : boîte à outils (produits, inverses de Newton, $\poch{x}$, $\vt_3$, $\vt_4$, $\psi$).
+\item \texttt{python -I t8\_verify.py 20000} (94 s) $\to$ \texttt{t8\_verify\_out.txt} : $c_{0,1}$ par quotients thêta (méthode A) et $c_{-2,1}$ par le produit êta (méthode B) ; congruence mod 12 ; (b) 3334 cas, (c) 3333 cas dont 81 de la forme $3m^2$, (d) 7500 cas, aucune violation ; formules mod 3 et mod 8 ; valuations ; genres tordus $2B,3A,3B,5A,7A$ et test de PHYSICS.md.
+\item \texttt{python -I t8\_lemma\_check.py} $\to$ \texttt{t8\_lemma\_check\_out.txt} : produit de $\varphi_{-2,1}$, identité $\varphi_{0,1}=\varphi_{-2,1}(1+12P)$ sur tous les $(n,r)$, $n<40$ ; identités de Gauss, Jacobi, $\vt_3\vt_4=\vt_4(x^2)^2$, $\psi$, jusqu'à $x^{3000}$.
+\item \texttt{python -I t8\_sylow.py 20000} (142 s) $\to$ \texttt{t8\_sylow\_out.txt} : les huit $f_g$ des classes $2A,2B,3A,3B,4A,4B,4C,8A$ confrontés à la table de caractères ; formes closes $2A,3A,3B,4B$ ; $18\mid c-c_{3A}$ ; annulations ; congruence mod 1024 ; valuations.
+\item \texttt{python -I t8\_chartable\_check.py} $\to$ \texttt{t8\_chartable\_check\_out.txt} : relation mod 1024 sur les irréductibles ; somme des carrés des degrés $=|M_{24}|$ (contrôle de transcription).
+\end{itemize}
+Limites : les valeurs de caractères ont été transcrites à la main depuis GHV et Gannon (contrôlées par la somme des carrés et par l'accord des $f_g$ jusqu'à $A_7$) ; les décompositions $A_6$, $A_7$ sont celles de Cheng ; la valeur de $\wp(\tau,\frac1N)$ n'est rédigée que pour $N=3$.
+
+\end{document}

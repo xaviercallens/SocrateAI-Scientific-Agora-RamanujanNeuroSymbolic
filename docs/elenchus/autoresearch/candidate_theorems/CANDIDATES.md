@@ -30,6 +30,16 @@ Written by an AI agent (Claude) at the owner's request: "structure the best hypo
 | T9 | pointwise rank–crank inequality for m ≥ 7 (H42) | keep | exact for n ≤ 5000, m ≤ 72 | m = 0: Chen–Ji–Zang; cumulative inequalities |
 | T10 | exception lists for sums of squares of norms (H76, H107, H109, H166) | keep | exact to 10⁷ or 4·10⁷; for H76 a proved propagation lemma, and bounded cases checked by the Lean kernel | Kawada–Wooley 1999, asymptotic only |
 
+## Update after the fiches (30 December 2026, later the same day)
+
+Ten agents went further on each candidate; see `fiches/README.md`. Their reported standings are below. These are the agents' reports, not reviewed by a human or another model family.
+- **Written proof (no other conditions):** T3 (H131 and H135), T5 (H162), T6 (H163), T8 (H14 b–d).
+- **Proved conditional on T1:** T4 (H164).
+- **Proof rewritten and checked step by step by its agent:** T2.
+- **Still open:** T7, reduced to a modular-form congruence. T9 for m ≥ 7. T10, the "no fourth family" part.
+
+**A source check on T1.** arXiv:2609.13131 (Paudel–Sellers–Wang, read) has no 3-dissection of R(q). Its level-15 eta quotients, taken from Chern–Tang 2021, are close to the D of T1. A specialist should check Chern–Tang first.
+
 ## T1. The 3-dissection of R(q) (H161), the model for the others
 
 **Statement.** Let u = H(q)/G(q) = q^{-1/5}R(q), x = q³, and j_r = (x^r, x^{15−r}, x^{15}; x^{15})_∞. Write u = A0(x) + qA1(x) + q²A2(x), and similarly for 1/u. Then:

@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{conjecture}[theoreme]{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+
+\newcommand{\poch}[2]{(#1;#2)_\infty}
+\newcommand{\lab}[1]{\textsc{#1}}
+
+\title{Fiche T1 --- La 3-dissection de la fraction continue de Rogers--Ramanujan (H161)\\[3pt]
+\large structure modulaire, autres modules, et lecture « hexagones durs »}
+\author{Rédigée par un agent IA (Claude) le 30 décembre 2026 ; non relue par un humain}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Énoncé}
+
+Notations de la preuve (\texttt{hypothesis\_h161/PROOF.md}) : $u=H/G=q^{-1/5}R(q)$, $x=q^3$,
+$j_r=\poch{x^r,x^{15-r},x^{15}}{x^{15}}$, $N=\poch{q,q^4,q^5}{q^5}$, $T=\poch{q^2,q^3,q^5}{q^5}$ (donc $u=N/T$),
+$K=j_7-xj_2$, $M=j_4+xj_1$, $P=j_1j_4j_5^2j_6/(j_2j_3^2j_7)$.
+
+\begin{theoreme}[H161]\label{thm}
+Écrivons $u=A_0(x)+qA_1(x)+q^2A_2(x)$ et $1/u=B_0+qB_1+q^2B_2$. Alors
+\[
+A_0=\frac KP,\quad A_1=-\frac{j_2j_7}{j_3P},\quad A_2=\frac{j_3}{P},\quad
+B_0=\frac{j_6}{R'},\quad B_1=\frac{M}{R'},\quad B_2=\frac{x\,j_1j_4}{j_6R'},
+\]
+avec $R'=j_2j_3j_5^2j_7/(j_1j_4j_6^2)$, et $D:=A_1B_0-xA_2B_2=-\poch{x^3}{x^3}\poch{x^{15}}{x^{15}}/\poch{x^5}{x^5}^2$.
+\end{theoreme}
+
+\noindent\fbox{\parbox{0.97\linewidth}{\textbf{Statut.} \emph{Démontré} (preuve écrite pour tout $q$, au sens des
+séries formelles ; certificats polynomiaux vérifiés par le noyau Lean ; relue par un modèle d'une autre famille ;
+\emph{non relue par un humain}). Introuvable dans les sources consultées (section~\ref{sec:connu}). Le statut du
+registre (\texttt{keep}) ne change pas. Cette fiche n'ajoute rien à la preuve ; elle en tire des conséquences.}}
+
+\section{Ce qui est connu}\label{sec:connu}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Dissections de $R(q)$.} 2-, 4- et 5-dissections : Hirschhorn (1998) et Hirschhorn--Roselin (2010)
+(lu en entier pour H161, d'après \texttt{a\_la\_main}). Les livres d'Andrews--Berndt et de Hirschhorn
+\emph{n'ont pas été ouverts}.
+\item \textbf{Recherche du 30 décembre.} La revue de Berndt et Rebák, arXiv~2512.19952 (version HTML, lue par un
+outil d'extraction automatique, lecture peut-être partielle) : aucune mention d'une dissection de $R(q)$ ni des
+hexagones durs. Chern--Tang (2021) et Paudel--Sellers--Wang, arXiv~2609.13131 (\emph{résumé seulement}) : familles de
+fonctions modulaires liées à $R(q)$, écrites en quotients êta et appliquées à des dissections. C'est là qu'une
+3-dissection pourrait se trouver ; ce n'a pas été vérifié.
+\item \textbf{Hexagones durs.} Campbell, arXiv~2405.08425, § 5.1 (pages 10--11 \emph{lues} le 30 décembre) recopie
+les formules de Baxter (1980) pour les deux régimes ; l'article de Baxter et son livre \emph{n'ont pas été ouverts}.
+Le lien $\rho_1=C\,A_0(x^3)$, $\rho_2=C\,x^2A_2(x^3)$ et la relation de Fricke pour $D$ sont dans
+\texttt{hypothesis\_h161/PHYSIQUE\_2026-12-29.md}. H168 (\texttt{known}) : vitesses $2\pi/45$ et $2\pi/9$.
+\item \textbf{Formes modulaires.} Critères de Newman et de Gordon--Hughes pour les quotients êta, et fonctions êta
+généralisées de Robins (1994) : \emph{de mémoire}, non rouverts ; tout ce qui en dépend ci-dessous est aussi
+vérifié numériquement.
+\end{itemize}
+
+\section{Plus loin en mathématiques}
+
+\subsection{Ce que dit la méthode pour d'autres modules et d'autres puissances}\label{sec:scan}
+
+\begin{lemme}[norme, démontré]\label{lem:norme}
+Pour tout $m\ge2$ et $\zeta=e^{2\pi i/m}$, $\prod_{k=0}^{m-1}T(\zeta^kq)$ est un produit infini en $q^m$, car
+$\prod_k(1-\zeta^{kn}q^n)=(1-q^{nm/g})^{g}$ avec $g=\operatorname{pgcd}(n,m)$. Donc chaque composante de la
+$m$-dissection de $u^k$ ($k\in\mathbb Z$) est un polynôme en séries thêta divisé par un produit.
+\end{lemme}
+
+La méthode donne donc \emph{toujours} une forme fermée « polynôme/produit ». La question est de savoir quand le
+numérateur se réduit à un seul produit, comme pour $A_1,A_2,B_0,B_2$. Le script \texttt{t1\_scan\_dissections.py}
+calcule, en entiers exacts sur 1800 coefficients en $q$, les exposants $c_n$ de chaque composante écrite
+$\pm x^a\prod(1-x^n)^{c_n}$ et cherche une période :
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+série, module & composantes qui sont un seul produit (période des exposants) & autres \\
+\midrule
+$u$, $1/u$, $m=2,4,5$ & toutes (périodes 10, 20, 25) & --- \\
+$u$, $m=3$ & $A_1,A_2$ (15) & $A_0$ \\
+$1/u$, $m=3$ & $B_0,B_2$ (15) & $B_1$ \\
+$u$, $m=6$ & $C_3$ (30) & 5 autres \\
+$1/u$, $m=6$ & $C_1$ (30) & 5 autres \\
+$u$, $1/u$, $m=7,8,9$ & aucune & toutes \\
+$u^k$, $m=3$, $k=\pm2,\dots,\pm5$ & aucune (premier coefficient souvent $\ne\pm1$) & toutes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Vérifié numériquement} (exposants à $n<600$ pour $m=3$, $n<200$ pour $m=9$). Lecture : le phénomène « une
+composante est un produit » à $m=3$ est propre à $u^{\pm1}$ ; la méthode ne donne pas de 3-dissection en produits de
+$R(q)^k$ pour $|k|\ge2$, seulement des formes polynôme/produit (lemme~\ref{lem:norme}). Pour $m=7,8,9$ aucune
+composante n'est un produit à exposants périodiques. Ce n'est pas une preuve d'impossibilité : des exposants non
+bornés sur $n<200$ excluent seulement un produit de ce type.
+
+\begin{lemme}[$R(q^2)$, démontré]
+$u(q^2)=A_0(x^2)+q\cdot xA_2(x^2)+q^2A_1(x^2)$. En effet $q^{2(3n+i)}=q^{2i}x^{2n}$ et $2\cdot2=4=3+1$.
+\end{lemme}
+La 3-dissection de $R(q^2)$ n'est donc pas une question nouvelle : elle se lit sur T1 (contrôle dans la partie~3 du
+même script). Il en va de même pour $R(q^a)$ avec $3\nmid a$.
+
+\subsection{La 3-dissection comme identité de fonctions modulaires}
+
+\begin{proposition}\label{prop:mod}
+Avec $q=e^{2\pi i\tau}$, posons $\varepsilon_i(\tau)=q^iA_i(q^3)/u(q)$. Le théorème~\ref{thm} est l'identité
+\[
+\varepsilon_0+\varepsilon_1+\varepsilon_2=1,\qquad
+\varepsilon_1=-q\,\frac{j_2j_7}{j_3P}(q^3)\,\frac{T(q)}{N(q)},\qquad
+\varepsilon_2=q^2\,\frac{j_3}{P}(q^3)\,\frac{T(q)}{N(q)},\qquad \varepsilon_0=\frac{K}{P}(q^3)\frac{T(q)}{N(q)}.
+\]
+(i) \emph{Démontré :} $\varepsilon_1,\varepsilon_2$ sont des produits de fonctions êta généralisées de niveau 45 dont
+la puissance de $q$ est exactement la puissance « naturelle ». Avec l'exposant naturel
+$e(r)=r^2/30-r/2+5/4$ de $j_r$ (à une constante commune près, qui se compense), on trouve $11/15$ pour $A_2$ et
+$2/5$ pour $A_1$ en la variable $x$, donc $11/5-1/5=2$ et $6/5-1/5=1$ en $q$.\\
+(ii) \emph{Vérifié numériquement} (\texttt{t1\_modular.py}, 40 chiffres) : $\varepsilon_0,\varepsilon_1,\varepsilon_2$ sont
+invariantes, à $10^{-12}$ près, sous trois éléments de $\Gamma_1(45)$ et sous cinq éléments de $\Gamma_0(45)$ avec
+$d\equiv\pm1\pmod5$. Elles ne le sont pas sous un élément avec $d\equiv2\pmod5$ (le quotient n'est pas une racine
+de l'unité), ni sous $\begin{pmatrix}1&0\\15&1\end{pmatrix}\in\Gamma_1(15)$.
+\end{proposition}
+
+\textbf{Réponse à la question « $\Gamma_0(15)$ ou $\Gamma_1(15)$ ? ».} Non, pas telles quelles. En la variable
+$\tau_x=3\tau$ de $x$, la translation $\tau_x\mapsto\tau_x+1$ envoie $q$ sur $e^{2\pi i/3}q$ et ne préserve pas
+$u$ ; les composantes naturelles $x^{1/15}A_0$, $x^{2/5}A_1$, $x^{11/15}A_2$ ont des exposants fractionnaires. Le bon
+groupe est $\Gamma_0(45)\cap\{d\equiv\pm1\ (5)\}$ en $\tau$ (conjecture appuyée par (ii)), c'est-à-dire
+$\Gamma_0(15)\cap\Gamma^0(3)\cap\{d\equiv\pm1\ (5)\}$ en $\tau_x$. Le niveau 45 vient du facteur 3 de la dissection
+appliqué au niveau 15.
+
+\begin{proposition}[$D$ et le paramètre d'ordre de Baxter, démontré]\label{prop:D}
+Soit $R_B(\tau)=\eta(\tau)\eta(5\tau)/\eta(3\tau)^2$ et $\delta(\tau)=\eta(9\tau)\eta(45\tau)/\eta(15\tau)^2$. Alors
+$\delta(\tau)=-q\,D(q^3)$ et
+\[
+R_B\!\left(-\tfrac{1}{45\tau}\right)=\tfrac{3}{\sqrt5}\,\delta(\tau),
+\]
+c'est-à-dire que $-qD(q^3)$ est, au facteur $\sqrt5/3$ près, l'image de $R_B$ par l'involution de Fricke $W_{45}$
+(c'est la relation de \texttt{PHYSIQUE} écrite en $q$ : $W_{15}$ en $x$ devient $W_{45}$ en $q$). Les deux sont
+des fonctions modulaires sur $\Gamma_0(45)$ de caractère $\left(\frac{d}{5}\right)$ : $\sum\delta r_\delta=24$,
+$\sum(45/\delta)r_\delta=0$, $\prod\delta^{r_\delta}\in\{5/9,9/5\}$ (critère de Newman, de mémoire).
+\end{proposition}
+\emph{Preuve.} $\eta(-1/z)=\sqrt{z/i}\,\eta(z)$ donne $\eta(-\delta'/(45\tau))=\sqrt{(45/\delta')\tau/i}\,
+\eta((45/\delta')\tau)$ ; le produit des racines vaut $\sqrt{45\cdot9/15^2}=3/\sqrt5$. \emph{Vérifié} en deux
+points à $3\cdot10^{-41}$ ; le caractère $(d/5)$ est observé sur sept éléments. Les images par $W_5$ et $W_9$ ne sont
+pas $\delta$ (on lit les exposants). En particulier $D(x)\to-\sqrt5/3$ quand $x\to1^-$.
+
+\subsection{Densités de Baxter et dissection de $T$ (démontré, élémentaire)}
+
+Dans la variable $x$ de Baxter, l'étape 1 de la preuve s'écrit $T(x)=K(x^3)-x^2j_3(x^3)$ et
+$N(x)=j_6(x^3)-xM(x^3)$, avec $N(x)=H(x)Q(x)$, $T(x)=G(x)Q(x)$, $Q(x)=\poch{x}{x}$. Les formules de Baxter
+(Campbell, § 5.1) deviennent
+\[
+\rho_1=\frac{N\cdot K(x^3)}{Q(x^3)^2},\qquad \rho_2=\rho_3=\frac{x^2N\cdot j_3(x^3)}{Q(x^3)^2},\qquad
+R_B=\rho_1-\rho_2=\frac{N\,T}{Q(x^3)^2}=\frac{Q(x)Q(x^5)}{Q(x^3)^2}.
+\]
+Les densités sont donc $N$ fois les composantes 0 et 2 de $T$ (qui n'a pas de composante 1), et le paramètre d'ordre
+est $N$ fois $T$ entier. H161 ajoute $\rho_1=C A_0(x^3)$, $\rho_2=C x^2A_2(x^3)$ avec $C=N\,P(x^3)/Q(x^3)^2$. Du côté
+de $1/u$, $T\,j_6(x^3)/Q(x^3)^2=G(x)Q(x)G(x^9)Q(x^9)/Q(x^3)^2$ : c'est la formule de $\rho_2$ où l'on échange $G$ et
+$H$ (et où l'on ôte $x^2$). Que cet échange ait un sens physique n'est pas établi (\lab{spéculatif}).
+
+\section{Plus loin en physique}
+
+\subsection{Les travaux du porteur du projet}
+La revue de 18 dépôts (\texttt{PHYSIQUE\_2026-12-29.md}, § 4) n'a trouvé ni hexagones durs ni $R(q)$ hors de ce
+dépôt. Le README de \texttt{SocrateAI-Scientific-FrustratedMatter} (lu le 30 décembre) porte sur des particules à
+répulsion gaussienne double (cœur étroit et couronne large). Le gaz d'hexagones durs, exclusion stricte entre
+plus proches voisins du réseau triangulaire, en est la limite « dure » sur réseau. Le lien avec H161 passe par
+H167/H168 (fractions dure et molle) : \lab{spéculatif}.
+
+\subsection{Comportement critique : l'amplitude du paramètre d'ordre}
+
+\begin{proposition}[démontré, modulo deux formules classiques]\label{prop:beta}
+Dans le régime ordonné ($x=e^{-2\pi s}$, $z=G^5/(xH^5)=R(is)^{-5}$, $z_c=\varphi^5$),
+\[
+R_B=3\cdot5^{-2/3}\,\left(\frac{z}{z_c}-1\right)^{1/9}\bigl(1+O(z-z_c)\bigr)\qquad(z\to z_c^+).
+\]
+\end{proposition}
+\emph{Preuve.} Avec $\eta(-1/\tau)=\sqrt{\tau/i}\,\eta(\tau)$, $R_B(is)=\frac{3}{\sqrt5}\,
+\eta(i/s)\eta(i/5s)/\eta(i/3s)^2=\frac3{\sqrt5}\,\epsilon^{1/9}(1+O(\epsilon))$, où
+$\epsilon=e^{-2\pi/(5s)}$ ; l'exposant vaut $\frac1{24}+\frac1{120}-\frac2{72}=\frac1{45}=\frac19\cdot\frac15$.
+La formule de Ramanujan $R(-1/\tau)=(1-\varphi R(\tau))/(\varphi+R(\tau))$ (classique, citée de mémoire) donne
+$R(is)=(1-\varphi\epsilon')/(\varphi+\epsilon')$ avec $\epsilon'=R(i/s)=\epsilon(1+O(\epsilon))$, donc
+$\varphi R(is)=1-\sqrt5\,\epsilon+O(\epsilon^2)$ et $z/z_c-1=5\sqrt5\,\epsilon\,(1+O(\epsilon))$. On élimine
+$\epsilon$ : $\frac3{\sqrt5}(5\sqrt5)^{-1/9}=3\cdot5^{-2/3}$. \qed
+
+L'exposant $\beta=1/9$ est celui de Baxter (cité de mémoire, livre non ouvert) ; il explique la vitesse $2\pi/45$ de
+H168. L'amplitude $3\cdot5^{-2/3}\approx1{,}026$ est introuvable dans les sources consultées (elle est sans doute
+chez Baxter). \emph{Vérifié} : le rapport des deux membres vaut $0{,}99999999998$ à $s=1/20$ et $1$ à 15 chiffres à
+$s=1/40$ et $s=1/80$ (\texttt{t1\_modular.py}, 100 chiffres).
+
+\subsection{Le test : la composante $A_1$ a-t-elle un sens physique ?}
+
+Objet : $T_{A_1}:=C\,xA_1(x^3)=-x\,N(x)\,(j_2j_7/j_3)(x^3)/Q(x^3)^2=C\,u-\rho_1-\rho_2$, qui commence par
+$-x+x^2-2x^4+3x^5-4x^7+\cdots$. Les prédictions ont été écrites \emph{avant} le calcul
+(\texttt{t1\_A1\_predictions.txt}) ; script \texttt{t1\_A1\_test.py}, rationnels exacts, 220 coefficients.
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Contrôles (tenus).} Les formules de Baxter redonnent $\rho_1,\rho_2$ ; $T_{A_1}$ a la forme fermée
+annoncée ; $z\,d\log\kappa/dz=\bar\rho$ tient dans les deux régimes (pour le régime désordonné :
+$z=-xH^5/G^5$, $\rho_d=-xG(x)H(x^6)P_2(x^3)/P_2(x)$ avec $P_2(x)=\poch{x}{x^2}$) ; le développement
+$\rho_d=z-7z^2+58z^3-519z^4+4856z^5-46780z^6+\cdots$ redonne l'éq.~(5.3) de Campbell (son éq.~(1.6) imprime
+$-58z^3$, coquille probable) ; le solveur retrouve $R_B=\rho_1-\rho_2$ et $3\bar\rho=\rho_1+2\rho_2$.
+\item \textbf{L1 (prédit : pas de relation) --- tenu.} $T_{A_1}$ n'est \emph{pas} une combinaison linéaire à
+coefficients rationnels de $\{1,\rho_1,\rho_2,\theta\log z,\theta\log\kappa\}$ (régime ordonné) et de
+$\{\rho_d,\theta\log z_d,\theta\log\kappa_d\}$ en $x$ et en $-x$ (régime désordonné) : système incompatible dès 40
+coefficients. Même réponse avec ces fonctions multipliées par $x$ et $x^2$ (23 fonctions, 60 coefficients).
+\item \textbf{Valeur critique (démontré, esquisse).} $T_{A_1}/\rho_2=-(j_2j_7/(xj_3^2))(x^3)$, et la transformation
+de $\theta_1$ donne la limite $-\sin\frac{2\pi}{15}\sin\frac{7\pi}{15}/\sin^2\frac{\pi}{5}=-\frac{1+\sqrt5}{5-\sqrt5}
+=-\varphi^2/\sqrt5$. Avec $\rho_c=1/(\sqrt5\varphi)$ : $T_{A_1}\to-\varphi/5=-(1+\sqrt5)/10$ (vérifié à $2\cdot10^{-11}$
+près à $s=1/160$).
+\item \textbf{Approche du point critique (vérifié numériquement ; forme close conjecturale).}
+$T_{A_1}/\rho_2+\varphi^2/\sqrt5$ décroît à la vitesse $2\pi/45$ (vitesses locales $0{,}13974$, $0{,}139633$,
+$0{,}1396267$), comme $R_B$. Plus précisément $(T_{A_1}-T_c)/R_B\to\lambda$ avec
+$\lambda=-0{,}05694013099\ldots$ à $1/s=160$, qui coïncide à $9\cdot10^{-11}$ avec $-1/(3\sqrt5\varphi^2)$, forme
+\emph{ajustée après avoir vu les nombres} ; de même $(T_{A_1}/\rho_2+\varphi^2/\sqrt5)/R_B\to-\varphi$.
+La prédiction faible C2 ($\lambda\notin\{0,\pm\frac13,\pm\frac23,\pm1\}$) tient.
+\end{itemize}
+
+\textbf{Bilan physique, avec étiquettes.}
+$A_0,A_2\leftrightarrow\rho_1,\rho_2$ : \lab{direct} (connu, \texttt{PHYSIQUE}).
+$D\leftrightarrow R_B$ par Fricke : fait mathématique démontré ; sens physique \lab{spéculatif}.
+$A_1\leftrightarrow$ régime désordonné ou $\kappa$ : \lab{aucun} (test L1 négatif).
+$A_1$ comme observable locale ayant une singularité de paramètre d'ordre (exposant $1/9$, valeur critique
+$-\varphi/5$) : \lab{spéculatif}. C'est un fait sur la fonction ; on ne sait pas quelle observable du modèle elle
+serait. Côté $1/u$ : $B_0,B_1$ sont les composantes de $N$, miroir $G\leftrightarrow H$ des densités :
+\lab{spéculatif}.
+
+\section{Ce qui reste à faire (pour de jeunes mathématiciens)}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Développement de $A_1$ au point critique.} Démontrer
+$T_{A_1}/\rho_2=-\varphi^2/\sqrt5-\varphi\,R_B+O(R_B^2)$. \emph{Premier pas :} écrire chaque $j_r(e^{-2\pi\sigma})$
+par la transformation de $\theta_1$, avec le nome dual $e^{-2\pi/(15\sigma)}$, et développer
+$j_2j_7/j_3^2$ au premier ordre ; comparer avec le développement de $R_B$ de la proposition~\ref{prop:beta}.
+\item \textbf{Quand une composante est-elle un produit ?} Le balayage suggère : toutes pour $m\in\{2,4,5\}$, deux sur
+trois pour $m=3$ et seulement pour $u^{\pm1}$, aucune pour $m\in\{7,8,9\}$. \emph{Premier pas :} pour exclure un
+produit à $m=7$, trouver un zéro de la composante $C_0$ dans le disque unité (un produit
+$\prod(1-x^n)^{c_n}$ n'en a pas) et le certifier par un argument de Rouché.
+\item \textbf{Quelle observable est $A_1$ ?} Comparer $T_{A_1}$ aux probabilités locales des modèles RSOS
+d'Andrews--Baxter--Forrester (dont les hexagones durs sont un cas) et aux sommes $F_k(\sigma)$ du régime II
+(Andrews 1981). \emph{Premier pas :} lire Baxter (1980) et Andrews (PNAS 1981), puis ajouter ces fonctions à la
+bibliothèque du test L1. Sur le versant conforme, voir si la 3-dissection fournit un opérateur de type $T_3$ sur
+les caractères de Lee--Yang (Harvey--Wu, § 5.2, où $3$ divise le conducteur).
+\end{enumerate}
+
+\section{Reproductibilité}
+
+Dossier \texttt{docs/elenchus/autoresearch/candidate\_theorems/fiches/T1/}, Python 3.11.9, mpmath 1.3.0 ; chaque
+script se lance par \texttt{python -I script.py > script.txt}.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{t1\_scan\_dissections.py} $\to$ \texttt{.txt} (28 s) : tableau de la section 3.1, lemme $R(q^2)$.
+\item \texttt{t1\_modular.py} $\to$ \texttt{.txt} (22 s) : propositions~\ref{prop:mod}, \ref{prop:D},
+\ref{prop:beta} ; valeurs critiques de $T_{A_1}$.
+\item \texttt{t1\_A1\_predictions.txt} (écrit avant le test), \texttt{t1\_A1\_test.py} $\to$ \texttt{.txt} (15 s) :
+contrôles, L1, L1', $\lambda$.
+\end{itemize}
+Deux coquilles de nos propres scripts ont été corrigées en cours de route et les sorties refaites : le signe de
+l'inversion $x(z)$ dans le régime désordonné, et la précision (40 puis 100 chiffres) à $s=1/80$ dans
+\texttt{t1\_modular.py}, où $z/z_c-1\approx10^{-43}$.
+
+\end{document}

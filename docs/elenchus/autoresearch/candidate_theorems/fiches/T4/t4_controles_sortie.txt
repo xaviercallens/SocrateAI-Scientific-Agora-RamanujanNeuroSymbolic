@@ -1,0 +1,10 @@
+﻿(a) Gamma_1(25): 28 cusps (paper 28); ORDS f1 as multiset = paper: True; ORDS f2 = paper: True; B = -9 (paper -9)
+(b) T1 forms A0, A2, B0, B1 (as transcribed) = 3-dissection of u, 1/u to y^599: True
+    closed form s r=3 = component of the 6-dissection to x^299: True
+    closed form s r=5 = component of the 6-dissection to x^299: True
+    closed form 1/s r=1 = component of the 6-dissection to x^299: True
+    closed form 1/s r=3 = component of the 6-dissection to x^299: True
+(c) s r=3: true form vanishes True; negated False; one power of x later False; one more factor False  (expected True, False, False, False)
+(c) s r=5: true form vanishes True; negated False; one power of x later False; one more factor False  (expected True, False, False, False)
+(c) 1/s r=1: true form vanishes True; negated False; one power of x later False; one more factor False  (expected True, False, False, False)
+(c) 1/s r=3: true form vanishes True; negated False; one power of x later False; one more factor False  (expected True, False, False, False)

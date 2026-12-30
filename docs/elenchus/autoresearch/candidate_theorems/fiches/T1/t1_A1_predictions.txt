@@ -1,0 +1,24 @@
+T1 fiche, test of a physical reading of the component A1.  Written BEFORE running t1_A1_test.py (30 Dec 2026).
+
+Object. In Baxter's variable x (ordered regime, z = 1/(x u(x)^5)), with C = f(-x,-x^4) P(x^3)/Q(x^3)^2:
+  rho1 = C A0(x^3), rho2 = C x^2 A2(x^3)  (known, PHYSIQUE_2026-12-29.md),
+  T_A1 := C x A1(x^3) = -x f(-x,-x^4) (j2 j7/j3)(x^3) / Q(x^3)^2   (from H161).
+
+Library of Baxter quantities (formulas of Campbell, arXiv 2405.08425, sec. 5.1, read on 30 Dec 2026):
+  ordered:    1, rho1, rho2, theta log z, theta log kappa  (theta = x d/dx; rho-bar and R are linear in rho1, rho2)
+  disordered: rho_d(x) = -x G(x) H(x^6) P(x^3)/P(x) with P(x) = (x;x^2)_inf, theta log z_d, theta log kappa_d,
+              and the same three with x -> -x (Baxter's disordered regime has x < 0).
+
+Predictions (fixed now):
+  L1. There is NO relation T_A1 = sum c_i Phi_i with rational constants c_i over the whole library
+      (solved on the first 40 coefficients, checked on 200).  Expected: no relation.
+  L2. Control (must hold): rho1 - rho2 - R = 0 and 3 rho-bar = rho1 + 2 rho2 are found by the same solver
+      when R and rho-bar are put in the library.
+  L3. Control (must hold): z dlog(kappa)/dz = rho-bar is found (theta log kappa = rho-bar * theta log z is a
+      product relation, tested separately as an exact series identity).
+  C1. Critical values (numerical, mpmath): T_A1 -> -(1+sqrt5)/10 at z -> z_c  [seen in t1_modular.py before
+      this file was written: NOT a prediction, recorded for honesty].
+  C2. (T_A1 - T_c) / R_B tends to a constant lambda as s -> 0 (same rate 2 pi/45 as R_B, seen in
+      t1_modular.py before this file: NOT a prediction).  Prediction fixed now: lambda is not one of
+      0, +-1/3, +-2/3, +-1 (i.e. T_A1 is not, at leading order, a fixed combination of rho1, rho2 with the
+      critical ratio of their deviations).  Weak prediction; reported either way.

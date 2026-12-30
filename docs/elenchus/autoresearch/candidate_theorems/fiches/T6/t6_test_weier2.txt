@@ -1,0 +1,1 @@
+﻿multiplier (0, 0, 0, 0, 0, 0, 1, 0, 0, 0) certificate with 3 terms, check True 0.0 s

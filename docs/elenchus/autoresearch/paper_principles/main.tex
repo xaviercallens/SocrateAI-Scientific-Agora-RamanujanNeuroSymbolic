@@ -1019,11 +1019,29 @@ the repository (\nolinkurl{src/lean/rama_check.py}).
   \item a \emph{negative control} fails: the same proof on a false variant of the statement.
   \end{itemize}
   Without a negative control nothing is accepted. An accepted candidate is ``verified in Lean'' (tier C).
-\item \emph{What was tested.} 19 unit tests with a simulated Lean, and a run with a real core Lean~4.33. On that
+\item \emph{What was tested.} Unit tests with a simulated Lean (19, then 24 after the fixes below), and a run with a real core Lean~4.33. On that
   run \lean{omega} and \lean{decide} were accepted, a missing control was refused, and a negative control that was
   in fact true was refused.
-\item \emph{What was not.} The phase has not been run with Mathlib, with the models, or with the warm Lean server
-  it expects on node1.
+\item \emph{First run on the register (30 December 2026).} 13 candidates were written for 9 of the 47 \emph{keep}
+  hypotheses (\nolinkurl{docs/elenchus/autoresearch/rama_check/}).
+  \begin{itemize}
+  \item \emph{What they are.} Bounded versions of H12, H45, H76, H90, H94, H107, H109 and H166, and five polynomial
+    certificates of the hand proof of H161. Each candidate has a mutant as its negative control.
+  \item \emph{The run.} A dry run on node1, with the tactic battery only: no models, no GPU, nothing written to the
+    database. It used Lean v4.34.0-rc2, Mathlib, the warm server, and the elaboration check of each statement.
+  \item \emph{Result.} All 13 were accepted at tier C: \lean{decide +kernel} for the bounded statements (8 to 56~s,
+    the slowest being H76), \lean{ring} for the certificates. The axioms are \lean{propext}, sometimes with
+    \lean{Quot.sound}. Every mutant was refused.
+  \end{itemize}
+  These are finite instances (for example $n < 60$, or $n \le 300$) and pieces of one proof. They are not the
+  general statements, and not H161. The run itself was reported by the node1 session, not repeated here; before it,
+  the same 13 statements and mutants had been checked in core Lean~4.33 on another machine.
+\item \emph{What the other 38 keep hypotheses are.} 13 can be written as bounded instances later (heavier
+  definitions). 25 are statements of analysis (zeros, asymptotics, energies at every scale) and are left outside
+  rama-check.
+\item \emph{What was not done.} The models have not yet been run on these candidates. Two defects found on node1 were
+  fixed: a server time-out stopped the whole pass, and nothing checked that a statement elaborates before the
+  tactics.
 \end{itemize}
 
 \paragraph{Neighbouring repositories.} Checking this programme's links led to two corrections elsewhere, both

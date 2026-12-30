@@ -60,6 +60,11 @@ This is the level-7 analogue of R(q) = χ_{1/5}/χ_0 for Lee–Yang M(2,5).
 
 **Test.** Compute the sublattice densities of the Andrews–Baxter generalized hard hexagons (Part II). Check whether their ratios are ratios of the H163 components divided by a common product, as for H161.
 
+**Tested in a substitute model (H169, H170, 30 December 2026).** The unification conjecture was frozen as H169. H169 was inconclusive because its comparison lacked y³ → y. H170 is the corrected test.
+- **Calibration.** A three-sublattice CTM-type weight, calibrated on Baxter's regime-II sums, reproduces both T1 relations. It also fixes the sign of K (minus).
+- **Level 7.** With Gordon's rule, the same weight gives no ratio matching any T6 component ratio. Its sums are not even products.
+- **Conclusion.** The level-7 link stays open. The simplest model is ruled out, and the real Andrews–Baxter model still has to be read.
+
 ## T5 (H162, Göllnitz–Gordon): PLAUSIBLE that GG is a character quotient; SPECULATIVE for the dissection
 
 **Literature.** Melzer, hep-th/9412154, and Berkovich, hep-th/9507072 and 9508110, write the NS characters of the N = 1 superconformal model SM(2,8) as products mod 8 of Göllnitz–Gordon type. Then the ratio of two of them would be GG(q^{1/2})^{±1}. This is derived from a snippet, not computed.

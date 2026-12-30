@@ -1,0 +1,13 @@
+{
+ "N": 150,
+ "NCAL": 40,
+ "quick": false,
+ "calibrated": [],
+ "Q0_calibration": false,
+ "per_h": [],
+ "Q0_control": false,
+ "P1": false,
+ "P2": false,
+ "mutants_fail": true,
+ "seconds": 1.0
+}

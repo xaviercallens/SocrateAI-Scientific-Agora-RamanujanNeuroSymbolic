@@ -45,12 +45,20 @@ def tail(x: str, s: F, root: int) -> RI:
     return tail3(s, root, m, d, d, w, w)
 
 
-def S(x: str, s: F) -> RI:
-    return (partial(x, s, 4, N) + tail(x, s, ROOT)) / (table(s)[3] * ABS[x][3])
+def S(x: str, s: F, root: int = ROOT, with_tail: bool = True) -> RI:
+    acc = partial(x, s, 4, root * root)
+    return ((acc + tail(x, s, root)) if with_tail else acc) / (table(s)[3] * ABS[x][3])
 
 
 def consistent(x: str, s: F) -> bool:
     return tail(x, s, 71).overlaps(partial(x, s, 71 * 71 + 1, N) + tail(x, s, ROOT))
+
+
+def assembled(x: str, s: F, with_tail: bool = True) -> bool:
+    """Added after the cross-family review of 27 Dec 2026 (finding D1: consistent() tests tail(), not S(), so a copy of this script
+    whose S() forgets the tail passed every control). The FINAL quantity S computed with the cut-off 71^2 must overlap the one
+    computed with the cut-off 142^2. With with_tail = False the two are disjoint: that case is run below and must return False."""
+    return S(x, s, 71, with_tail).overlaps(S(x, s, ROOT, with_tail))
 
 
 one = F(1)
@@ -64,14 +72,16 @@ controls = {"K1 S_cscl(2.35) < 1": not C["cscl 2.35"].gt(one), "K2 S_zns(2.18) <
             "K3 1 < S_zns(2.2065)": not C["zns 2.2065"].lt(one)}
 cf = sum(1 for v in controls.values() if not v)
 cons = {"cscl at 2.36": consistent("cscl", F(236, 100)), "zns at 2.2": consistent("zns", F(22, 10))}
+asm = {f"{x} at {s}": [assembled(x, F(s)), assembled(x, F(s), False)] for x, s in (("cscl", "59/25"), ("zns", "11/5"))}
 detail = {"enclosures (display)": {k: v.fl() for k, v in V.items()}, "control enclosures (display)": {k: v.fl() for k, v in C.items()},
           "the four inequalities": parts, "|a_cscl(3)|, |a_zns(3)|": [str(ABS["cscl"][3]), str(ABS["zns"][3])],
           "consistency of the tail bounds between N' = 71^2 and N = 142^2": cons,
+          "final S at the cut-offs 71^2 and 142^2 overlap: [with the tail (must be true), tail left out (must be false)]": asm,
           "float estimates written before the statement was fixed": "thresholds about 2.36147 and 2.19553",
           "lab values (F32, F41)": "certified 2.363 (CsCl) and 2.2065 (ZnS, diamond); float 2.3615 and 2.19553",
           "controls (True = perturbed statement still holds)": controls}
 emit("H117", ok, "two structures, sigma at 7 abscissas, n <= 20164 plus certified tails", 7, cf, len(controls), T0, detail)
-if not (all(cons.values()) and cf == len(controls)):
+if not (all(cons.values()) and all(v == [True, False] for v in asm.values()) and cf == len(controls)):
     sys.exit(1)
 if not ok:
     sys.exit(2)

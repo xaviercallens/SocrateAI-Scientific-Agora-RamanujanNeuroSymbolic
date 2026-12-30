@@ -34,3 +34,6 @@ H140	1	first design, first launch	ok=True; 133 cases; controls false 2/3; 1.2 s;
 H141	1	first design, first launch	ok=True; 39 cases; controls false 3/3; 1.3 s; score 5 (E2 N1 V1 F1)	kept
 H142	1	first design, first launch	ok=True; 39 cases; controls false 3/3; 2.3 s; score 5 (E2 N1 V1 F1)	discarded (discard)
 H143	1	first design, first launch	ok=False; 24 cases; controls false 1/2; 3.6 s; score 0 (E0 N0 V0 F0)	discarded (false)
+H116	2	after a cross-family review (finding D1): final quantity compared at two cut-offs, with and without the tail; statement unchanged	ok=True; 10 cases; controls false 4/4; assembly check 3/3; 12.1 s; values identical; status and score unchanged	kept (control added)
+H117	2	after a cross-family review (finding D1): final quantity compared at two cut-offs, with and without the tail; statement unchanged	ok=True; 7 cases; controls false 3/3; assembly check 2/2; 6.8 s; values identical; status and score unchanged	kept (control added)
+H130	3	after a cross-family review (finding D1): final quantity compared at two cut-offs, with and without the tail; statement unchanged	ok=True; 4 cases; controls false 3/3; assembly check 2/2; 2.3 s; values identical; status and score unchanged	kept (control added)

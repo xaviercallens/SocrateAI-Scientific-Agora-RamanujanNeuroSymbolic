@@ -53,11 +53,100 @@ registre garde H161 ouverte.
 \item Rien n'en est en Lean : ni le produit triple de Jacobi ni la relation de Weierstrass ne sont dans Mathlib.
 Le cœur algébrique de la preuve (les identités de polynômes des étapes~4 et~5) serait, lui, à la portée de
 tactiques comme \code{ring}, une fois ces deux résultats posés en hypothèses.
-\item La littérature : les volumes d'Andrews et Berndt sur le cahier perdu et le livre de Hirschhorn
-\emph{The Power of q} n'ont pas été ouverts.
-\item Les dissections voisines : modulo~6 (H158) et pour d'autres fractions continues (H156, H157), seules
-quelques composantes sont des produits ; aucune forme fermée complète n'est connue ici.
+\item La littérature : le livre de Hirschhorn \emph{The Power of q} a depuis été consulté. Son chapitre sur la
+fraction continue ne donne que les dissections d'ordre 2 et 4.
+\item Les dissections voisines ont été corrigées au round~14 : H162, H163 et H164 donnent des formes fermées
+complètes, vérifiées sur de nouvelles données, mais non démontrées.
 \end{itemize}
+
+\section{Ce que dit la littérature (30 décembre 2026)}\label{sec:litterature-keep}
+
+Quatre agents ont cherché, en parallèle, si 22 hypothèses \emph{keep}, choisies parmi les mieux notées, étaient
+déjà publiées. L'agent principal a relu lui-même quatre sources décisives : Waldherr, Bétermin--Petrache, Cigler
+et Hikami. Le détail est
+dans \code{LITTERATURE\_KEEP\_2026-12-30.md}. « Introuvable » veut dire introuvable \emph{dans les sources
+consultées} : ce n'est pas une revendication de nouveauté. Aucun humain n'a encore relu ce bilan.
+
+\paragraph{Déjà connu, en tout ou en partie.}
+\begin{itemize}
+\item \textbf{H12, cas modulo 5.} C'est exactement le théorème~1.1 de Waldherr (arXiv:1003.4433) : les classes
+$n\equiv 3 \pmod 8$ où $\left(\frac{3n+2}{5}\right)=-1$ sont les classes $27$ et $35$ modulo $40$.
+\item \textbf{H12, cas modulo 11.} Il découle d'une identité de Wang (2017). Cette identité n'a été lue que telle
+que la citent Baruah et Begum.
+\item \textbf{H42, cas $m=0$.} Il découle du théorème~3.1 de Chen, Ji et Zang (arXiv:1704.00882).
+\item \textbf{H14, partie (a), modulo 5.} Le critère de Dewar et Richter la ramène à une vérification finie.
+\item \textbf{H103 et H132 (ABC minimise), à grande échelle.} C'est le théorème~1.1 de Bétermin et Petrache
+(arXiv:1607.08716), valable quand $\alpha \ge 1/(2\pi t^2)$. On y trouve aussi $\theta_{\mathrm{FCC}} <
+\theta_{\mathrm{HCP}}$ pour tout $\alpha$. H135 pourrait relever du même théorème, ce qui reste à vérifier.
+\item \textbf{H27, en bonne partie.} On trouve chez Carlitz et Pan, rassemblés par Cigler (arXiv:1604.07977) :
+\begin{itemize}
+\item $\Phi_M$ divise $L_0(q,M)$ exactement quand $M\equiv \pm 2 \pmod 5$ ;
+\item $\Phi_d$ divise les deux familles quand $5\mid d$ ;
+\item $\Phi_{M+1}$ divise $L_1(q,M)$ quand $M+1$ est premier.
+\end{itemize}
+Le registre disait cette dernière famille « non trouvée » : c'est à corriger. Seule la complétude de la liste
+reste à trouver.
+\item \textbf{H88 et H89, en partie.} Les fonctions génératrices des « queues » asymptotiques sont déjà chez Hikami
+(arXiv:math-ph/0506073, éq. (3.18)--(3.19)). Elles y engendrent les valeurs $L(-2k,\chi_{60})$ attachées aux
+fonctions fausses thêta d'ordre 5, qui sont aussi des invariants quantiques de la sphère de Poincaré. Seule la
+normalisation propre à nos fonctions reste sans source.
+\item \textbf{H90, probablement connue.} Les sources naturelles, les volumes II et V d'Andrews et Berndt, n'ont pas
+été ouvertes.
+\end{itemize}
+
+\paragraph{Introuvable dans les sources consultées.}
+\begin{itemize}
+\item \textbf{H12, cas modulo 7.} Il fait intervenir une autre fonction mock theta, $f(q)$ : ce n'est pas une
+congruence de forme modulaire.
+\item \textbf{H42 pour $m\ge 7$.} L'inégalité terme à terme $M(m,n)\le N(m,n)$ pour $n\ge m^2$.
+\item \textbf{H14, parties (b) à (d).} Les lois modulo 3, avec l'ensemble exceptionnel $3m^2$, et modulo 8.
+\item \textbf{H45.} L'ordre $a_0\le a_1\le a_2$. Garvan (arXiv:1907.04803) imprime les mêmes coefficients sans
+énoncer d'ordre. C'est sans doute une conséquence courte des définitions.
+\item \textbf{H103, H104, H131, H138.}
+\begin{itemize}
+\item H103 à toute échelle, ce qui demande une autre preuve que celle de Bétermin et Petrache.
+\item H104 : HCP maximise. Ce n'est observé que numériquement, avec des potentiels de Lennard-Jones, dans
+arXiv:2611.07197.
+\item H131 : la réduction des couches en nid d'abeille, avec le couplage $b(q)$.
+\item H138 : le réseau $\Z^2$ appauvri.
+\end{itemize}
+\item \textbf{Les dissections H162, H163, H164.} Pour H163, McLaughlin écrit lui-même que sa méthode ne traite pas
+le module 3. H164 suppose aussi que H161 n'est pas publiée.
+\item \textbf{H75.} L'irréductibilité du cofacteur des polynômes de Schur.
+\item \textbf{H76, H107, H109, H166.} Les listes exactes d'exceptions pour les sommes de carrés de normes, dont 137
+pour les nombres de Loesch. Kawada et Wooley traitent ces sommes, mais seulement asymptotiquement.
+\end{itemize}
+
+\paragraph{Ce que cela veut dire.} Une vingtaine d'énoncés restent sans source après cette recherche. Les plus
+nets, ceux qui sont des théorèmes d'arithmétique, sont les suivants :
+\begin{itemize}
+\item la congruence modulo 7 de $\omega(q)$ ;
+\item les dissections H161 à H164 ;
+\item l'empilement ABC à toute échelle ;
+\item les lois modulo 3 et 8 du genre elliptique de K3.
+\end{itemize}
+Aucun n'est démontré pour l'instant, sauf H161, dont la preuve à la main attend un lecteur humain. Ils ne pourront
+être dits nouveaux qu'après une relecture par un mathématicien et l'accès aux sources payantes non ouvertes.
+
+\paragraph{Dix théorèmes candidats.} Le dossier \code{candidate\_theorems/} reprend les meilleures de ces hypothèses
+sous forme d'énoncés, numérotés de T1 à T10 sur le modèle de H161, avec pour chacun ce qui est connu et ce qu'il
+faudrait pour le démontrer.
+\begin{itemize}
+\item \textbf{T2, l'encadrement des empilements.} Pour toute énergie gaussienne, ABC $\le$ tout empilement de
+Barlow $\le$ AB, à toute échelle. Il est aussi démontré à la main dans le dépôt FrustratedMatter du porteur du
+projet ; c'est le même résultat obtenu deux fois, pas une nouveauté.
+\item \textbf{Les lectures physiques} (\code{PHYSICS.md}) partent des dépôts du projet.
+\begin{itemize}
+\item \emph{Directes :} les densités des hexagones durs (T1) ; les énergies de modèles gaussiens, comme les
+colloïdes mous (T2, T3), mais pas le graphite réel ; le comptage d'états BPS du genre elliptique de K3 (T8) ; les
+quotients $R_{(7,t)}$, qui sont des quotients de caractères du modèle minimal $M(2,7)$.
+\item \emph{Plausibles :} la fraction de Göllnitz--Gordon comme quotient de caractères superconformes, et le lien
+de $\omega(q)$ avec le moonshine « umbral ».
+\item \emph{Spéculatif :} le rôle physique des dissections d'ordre 3 et 6 au-delà de T1.
+\end{itemize}
+\end{itemize}
+Une relecture par agy, un modèle d'une autre famille, est demandée avec la méthode du projet
+(\code{verification/candidate\_theorems/brief.md}). Elle n'a pas encore eu lieu.
 
 \section{Les autres hypothèses ouvertes du registre}
 

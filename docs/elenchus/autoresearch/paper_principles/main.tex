@@ -937,6 +937,77 @@ O9 & Jacobi's six-square formula; Poisson summation for the hexagonal lattice, i
 \caption{What is open now, written as statements.}\label{tab:open}
 \end{longtable}
 
+\subsection{What the literature says about the most promising keep hypotheses (30 December 2026)}
+\label{sec:lit-keep}
+
+Four agents searched the literature in parallel for 22 \emph{keep} hypotheses chosen by score. The orchestrating
+agent reread four decisive sources: Waldherr; Bétermin and Petrache; Cigler; Hikami. Details, with the queries and
+the sources that could not be opened, are in
+\nolinkurl{docs/elenchus/autoresearch/LITTERATURE_KEEP_2026-12-30.md}. ``Not found'' means not found in the
+sources consulted; it is not a claim of novelty. No human has reviewed this survey.
+
+\paragraph{Known, in whole or in part.}
+\begin{itemize}
+\item \emph{H12, mod 5.} This is exactly Waldherr, arXiv:1003.4433, Thm~1.1. The classes $n \equiv 3 \pmod 8$
+  with $\left(\frac{3n+2}{5}\right) = -1$ are $27$ and $35 \pmod{40}$.
+\item \emph{H12, mod 11.} It follows from an identity of Wang (2017), read only as quoted by Baruah and Begum.
+\item \emph{H42, $m = 0$.} It follows from Chen, Ji and Zang, arXiv:1704.00882, Thm~3.1.
+\item \emph{H14(a), mod 5.} The criterion of Dewar and Richter reduces it to a finite check.
+\item \emph{H103 and H132 at large scale.} Bétermin and Petrache, arXiv:1607.08716, Thm~1.1, prove that the
+  $|H|$-periodic stackings minimise when $\alpha \ge 1/(2\pi t^2)$. They also prove
+  $\theta_{\mathrm{FCC}} < \theta_{\mathrm{HCP}}$ for every $\alpha$. H135 may fall under the same theorem; this is
+  to be checked.
+\item \emph{H27, largely.} Carlitz and Pan, as surveyed by Cigler, arXiv:1604.07977 (Lemma~1.1, Thm~1.2, Thm~2.1):
+  \begin{itemize}
+  \item $\Phi_M \mid L_0(q,M)$ exactly when $M \equiv \pm 2 \pmod 5$;
+  \item $\Phi_d$ divides both families when $5 \mid d$;
+  \item $\Phi_{M+1} \mid L_1(q,M)$ when $M+1$ is prime.
+  \end{itemize}
+  The register's ``not found'' for the $L_1$ family is wrong. Only the completeness of the list of factors remains.
+\item \emph{H88 and H89, in part.} The generating functions of the asymptotic tails are in Hikami,
+  arXiv:math-ph/0506073, eqs.~(3.18)--(3.19). There they generate $L(-2k, \chi_{60})$ for the fifth-order false theta
+  functions, which are also quantum invariants of the Poincaré sphere. Only the normalisation for our functions is
+  unrecorded.
+\item \emph{H90.} Probably known. The natural sources, Andrews and Berndt, Parts~II and V, were not opened.
+\end{itemize}
+
+\paragraph{Not found in the sources consulted.}
+\begin{itemize}
+\item \emph{H12, mod 7.} It involves the mock theta function $f(q)$, so it is not a modular-form congruence.
+\item \emph{H42 for $m \ge 7$.} The pointwise inequality.
+\item \emph{H14(b)--(d).} The laws mod 3 and mod 8.
+\item \emph{H45.} Garvan, arXiv:1907.04803, prints the same coefficients and states no ordering. It is probably a
+  short consequence of the definitions.
+\item \emph{H103 at every scale.}
+\item \emph{H104.} arXiv:2611.07197 reports it numerically, for Lennard-Jones potentials only.
+\item \emph{H131 and H138.}
+\item \emph{The dissections H162--H164.} For the 3-dissections of $R_{(7,t)}$ (H163), McLaughlin states that his
+  method does not reach modulus 3.
+\item \emph{H75.}
+\item \emph{H76, H107, H109, H166.} The exact exception lists for sums of squares of norms. Kawada and Wooley
+  (1999) treat these sums asymptotically only.
+\end{itemize}
+None of these is proved, except H161, whose hand proof awaits a human reader. They could be called new only after
+review by a mathematician and access to the paywalled sources that were not opened.
+
+\paragraph{Ten candidate theorems.} \nolinkurl{docs/elenchus/autoresearch/candidate_theorems/} writes the best of
+them as statements T1 to T10, on the model of H161. For each it says what is known and what a proof needs.
+\begin{itemize}
+\item \emph{T2, the stacking sandwich.} For every Gaussian energy, ABC $\le$ every Barlow stacking $\le$ AB, at
+  every scale. It is also proved by hand in the owner's FrustratedMatter repository: the same result reached twice,
+  not a novelty.
+\item \emph{Physical readings} (\nolinkurl{PHYSICS.md}), starting from the project's repositories:
+  \begin{itemize}
+  \item \emph{direct:} hard-hexagon densities (T1); Gaussian-core model energies (T2, T3), not real graphite; the
+    BPS index of the K3 elliptic genus (T8); $R_{(7,t)}$ as a quotient of characters of the minimal model $M(2,7)$;
+  \item \emph{plausible:} the Göllnitz--Gordon fraction as a quotient of superconformal characters; $\omega(q)$ in
+    umbral moonshine;
+  \item \emph{speculative:} any physical role of the 3- and 6-dissections beyond T1.
+  \end{itemize}
+\end{itemize}
+A cross-family reading by agy, following the project's method, is requested
+(\nolinkurl{verification/candidate_theorems/brief.md}); it has not run yet.
+
 \section{Who checked what}\label{sec:verif}
 
 \paragraph{Machines.} The ten modules of version~0.1 were built on the author's workstation on 27 December 2026

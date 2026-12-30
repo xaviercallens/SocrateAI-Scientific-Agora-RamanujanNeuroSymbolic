@@ -1,0 +1,385 @@
+{
+ "N": 150,
+ "NCAL": 40,
+ "quick": false,
+ "calibrated": [
+  {
+   "coef": [
+    -1,
+    1,
+    -1,
+    -2
+   ],
+   "found": {
+    "j6/(y;y)": [
+     "((0, 0, 1), 0, None)",
+     "((0, 0, 1), 0, 0)",
+     "((0, 0, 1), 0, 1)",
+     "((1, 0, 0), 0, None)",
+     "((1, 0, 0), 0, 0)",
+     "((1, 0, 0), 0, 1)"
+    ],
+    "y*j3/(y;y)": [
+     "((0, 0, 1), 1, None)",
+     "((0, 0, 1), 1, 0)",
+     "((1, 0, 0), 1, None)",
+     "((1, 0, 0), 1, 0)"
+    ],
+    "(j4+y*j1)/(y;y)": [
+     "((0, 1, 0), 0, None)",
+     "((0, 1, 0), 0, 0)",
+     "((0, 1, 0), 0, 1)"
+    ]
+   }
+  },
+  {
+   "coef": [
+    -1,
+    1,
+    -1,
+    -1
+   ],
+   "found": {
+    "j6/(y;y)": [
+     "((0, 0, 1), 0, None)",
+     "((0, 0, 1), 0, 0)",
+     "((0, 0, 1), 0, 1)",
+     "((1, 0, 0), 0, None)",
+     "((1, 0, 0), 0, 0)",
+     "((1, 0, 0), 0, 1)"
+    ],
+    "y*j3/(y;y)": [
+     "((0, 0, 1), 1, None)",
+     "((0, 0, 1), 1, 0)",
+     "((1, 0, 0), 1, None)",
+     "((1, 0, 0), 1, 0)"
+    ],
+    "(j4+y*j1)/(y;y)": [
+     "((0, 1, 0), 0, None)",
+     "((0, 1, 0), 0, 0)",
+     "((0, 1, 0), 0, 1)"
+    ]
+   }
+  },
+  {
+   "coef": [
+    -1,
+    1,
+    -1,
+    0
+   ],
+   "found": {
+    "j6/(y;y)": [
+     "((0, 0, 1), 0, None)",
+     "((0, 0, 1), 0, 0)",
+     "((0, 0, 1), 0, 1)",
+     "((1, 0, 0), 0, None)",
+     "((1, 0, 0), 0, 0)",
+     "((1, 0, 0), 0, 1)"
+    ],
+    "y*j3/(y;y)": [
+     "((0, 0, 1), 1, None)",
+     "((0, 0, 1), 1, 0)",
+     "((1, 0, 0), 1, None)",
+     "((1, 0, 0), 1, 0)"
+    ],
+    "(j4+y*j1)/(y;y)": [
+     "((0, 1, 0), 0, None)",
+     "((0, 1, 0), 0, 0)",
+     "((0, 1, 0), 0, 1)"
+    ]
+   }
+  },
+  {
+   "coef": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "found": {
+    "j6/(y;y)": [
+     "((0, 0, 1), 0, None)",
+     "((0, 0, 1), 0, 0)",
+     "((0, 0, 1), 0, 1)",
+     "((1, 0, 0), 0, None)",
+     "((1, 0, 0), 0, 0)",
+     "((1, 0, 0), 0, 1)"
+    ],
+    "y*j3/(y;y)": [
+     "((0, 0, 1), 1, None)",
+     "((0, 0, 1), 1, 0)",
+     "((1, 0, 0), 1, None)",
+     "((1, 0, 0), 1, 0)"
+    ],
+    "(j4+y*j1)/(y;y)": [
+     "((0, 1, 0), 0, None)",
+     "((0, 1, 0), 0, 0)",
+     "((0, 1, 0), 0, 1)"
+    ]
+   }
+  },
+  {
+   "coef": [
+    -1,
+    1,
+    -1,
+    2
+   ],
+   "found": {
+    "j6/(y;y)": [
+     "((0, 0, 1), 0, None)",
+     "((0, 0, 1), 0, 0)",
+     "((0, 0, 1), 0, 1)",
+     "((1, 0, 0), 0, None)",
+     "((1, 0, 0), 0, 0)",
+     "((1, 0, 0), 0, 1)"
+    ],
+    "y*j3/(y;y)": [
+     "((0, 0, 1), 1, None)",
+     "((0, 0, 1), 1, 0)",
+     "((1, 0, 0), 1, None)",
+     "((1, 0, 0), 1, 0)"
+    ],
+    "(j4+y*j1)/(y;y)": [
+     "((0, 1, 0), 0, None)",
+     "((0, 1, 0), 0, 0)",
+     "((0, 1, 0), 0, 1)"
+    ]
+   }
+  }
+ ],
+ "Q0_calibration": true,
+ "per_h": [
+  {
+   "coef": [
+    -1,
+    1,
+    -1,
+    -2
+   ],
+   "n_sums5": 15,
+   "n_sums7": 0,
+   "control_level5": [
+    {
+     "F_num": "((0, 0, 1), 0, None)",
+     "F_den": "((0, 1, 0), 0, None)",
+     "function": "1/u",
+     "comp_num": 0,
+     "comp_den": 1
+    },
+    {
+     "F_num": "((0, 0, 1), 1, None)",
+     "F_den": "((0, 1, 0), 1, None)",
+     "function": "u",
+     "comp_num": 2,
+     "comp_den": 0
+    },
+    {
+     "F_num": "((0, 1, 0), 0, None)",
+     "F_den": "((0, 0, 1), 0, None)",
+     "function": "1/u",
+     "comp_num": 1,
+     "comp_den": 0
+    },
+    {
+     "F_num": "((0, 1, 0), 1, None)",
+     "F_den": "((0, 0, 1), 1, None)",
+     "function": "u",
+     "comp_num": 0,
+     "comp_den": 2
+    }
+   ],
+   "test_level7": [],
+   "mutant_M1_F7_vs_level5": [],
+   "mutant_M2_F5_vs_level7": [],
+   "mutant_M3_F7_vs_2dissection": [],
+   "t_matched": []
+  },
+  {
+   "coef": [
+    -1,
+    1,
+    -1,
+    -1
+   ],
+   "n_sums5": 15,
+   "n_sums7": 0,
+   "control_level5": [
+    {
+     "F_num": "((0, 0, 1), 0, None)",
+     "F_den": "((0, 1, 0), 0, None)",
+     "function": "1/u",
+     "comp_num": 0,
+     "comp_den": 1
+    },
+    {
+     "F_num": "((0, 0, 1), 1, None)",
+     "F_den": "((0, 1, 0), 1, None)",
+     "function": "u",
+     "comp_num": 2,
+     "comp_den": 0
+    },
+    {
+     "F_num": "((0, 1, 0), 0, None)",
+     "F_den": "((0, 0, 1), 0, None)",
+     "function": "1/u",
+     "comp_num": 1,
+     "comp_den": 0
+    },
+    {
+     "F_num": "((0, 1, 0), 1, None)",
+     "F_den": "((0, 0, 1), 1, None)",
+     "function": "u",
+     "comp_num": 0,
+     "comp_den": 2
+    }
+   ],
+   "test_level7": [],
+   "mutant_M1_F7_vs_level5": [],
+   "mutant_M2_F5_vs_level7": [],
+   "mutant_M3_F7_vs_2dissection": [],
+   "t_matched": []
+  },
+  {
+   "coef": [
+    -1,
+    1,
+    -1,
+    0
+   ],
+   "n_sums5": 15,
+   "n_sums7": 27,
+   "control_level5": [
+    {
+     "F_num": "((0, 0, 1), 0, None)",
+     "F_den": "((0, 1, 0), 0, None)",
+     "function": "1/u",
+     "comp_num": 0,
+     "comp_den": 1
+    },
+    {
+     "F_num": "((0, 0, 1), 1, None)",
+     "F_den": "((0, 1, 0), 1, None)",
+     "function": "u",
+     "comp_num": 2,
+     "comp_den": 0
+    },
+    {
+     "F_num": "((0, 1, 0), 0, None)",
+     "F_den": "((0, 0, 1), 0, None)",
+     "function": "1/u",
+     "comp_num": 1,
+     "comp_den": 0
+    },
+    {
+     "F_num": "((0, 1, 0), 1, None)",
+     "F_den": "((0, 0, 1), 1, None)",
+     "function": "u",
+     "comp_num": 0,
+     "comp_den": 2
+    }
+   ],
+   "test_level7": [],
+   "mutant_M1_F7_vs_level5": [],
+   "mutant_M2_F5_vs_level7": [],
+   "mutant_M3_F7_vs_2dissection": [],
+   "t_matched": []
+  },
+  {
+   "coef": [
+    -1,
+    1,
+    -1,
+    1
+   ],
+   "n_sums5": 15,
+   "n_sums7": 27,
+   "control_level5": [
+    {
+     "F_num": "((0, 0, 1), 0, None)",
+     "F_den": "((0, 1, 0), 0, None)",
+     "function": "1/u",
+     "comp_num": 0,
+     "comp_den": 1
+    },
+    {
+     "F_num": "((0, 0, 1), 1, None)",
+     "F_den": "((0, 1, 0), 1, None)",
+     "function": "u",
+     "comp_num": 2,
+     "comp_den": 0
+    },
+    {
+     "F_num": "((0, 1, 0), 0, None)",
+     "F_den": "((0, 0, 1), 0, None)",
+     "function": "1/u",
+     "comp_num": 1,
+     "comp_den": 0
+    },
+    {
+     "F_num": "((0, 1, 0), 1, None)",
+     "F_den": "((0, 0, 1), 1, None)",
+     "function": "u",
+     "comp_num": 0,
+     "comp_den": 2
+    }
+   ],
+   "test_level7": [],
+   "mutant_M1_F7_vs_level5": [],
+   "mutant_M2_F5_vs_level7": [],
+   "mutant_M3_F7_vs_2dissection": [],
+   "t_matched": []
+  },
+  {
+   "coef": [
+    -1,
+    1,
+    -1,
+    2
+   ],
+   "n_sums5": 15,
+   "n_sums7": 27,
+   "control_level5": [
+    {
+     "F_num": "((0, 0, 1), 0, None)",
+     "F_den": "((0, 1, 0), 0, None)",
+     "function": "1/u",
+     "comp_num": 0,
+     "comp_den": 1
+    },
+    {
+     "F_num": "((0, 0, 1), 1, None)",
+     "F_den": "((0, 1, 0), 1, None)",
+     "function": "u",
+     "comp_num": 2,
+     "comp_den": 0
+    },
+    {
+     "F_num": "((0, 1, 0), 0, None)",
+     "F_den": "((0, 0, 1), 0, None)",
+     "function": "1/u",
+     "comp_num": 1,
+     "comp_den": 0
+    },
+    {
+     "F_num": "((0, 1, 0), 1, None)",
+     "F_den": "((0, 0, 1), 1, None)",
+     "function": "u",
+     "comp_num": 0,
+     "comp_den": 2
+    }
+   ],
+   "test_level7": [],
+   "mutant_M1_F7_vs_level5": [],
+   "mutant_M2_F5_vs_level7": [],
+   "mutant_M3_F7_vs_2dissection": [],
+   "t_matched": []
+  }
+ ],
+ "Q0_control": true,
+ "P1": false,
+ "P2": false,
+ "mutants_fail": true,
+ "seconds": 17.3
+}

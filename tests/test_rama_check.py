@@ -58,7 +58,7 @@ def test_tactic_battery_accepts_and_stops_early():
     be = FakeBackend({(ST, "ring")})
     res = RamaCheck(be, model_cascade=[]).check(cand())
     assert res.status == STATUS_VERIFIED and res.stage == "tactics" and res.proof == "ring"
-    assert [a.proof for a in res.attempts] == ["decide", "norm_num", "ring"]
+    assert [a.proof for a in res.attempts] == ["decide", "decide +kernel", "norm_num", "ring"]
     assert res.axioms == ["propext", "Classical.choice", "Quot.sound"]
 
 
@@ -161,3 +161,58 @@ def test_record_in_namagiri_only_accepted(tmp_path):
 def test_result_is_json_serialisable():
     res = RamaCheck(FakeBackend({(ST, "ring")}), tactics=("ring",), model_cascade=[]).check(cand())
     json.dumps(res.to_json())
+
+
+# --- fixes of 2026-12-30 (defects reported from node1) ---------------------------------------------------------
+def test_precheck_stops_on_statement_that_does_not_elaborate():
+    be = FakeBackend({(ST, "ring")})          # (ST, "sorry") not listed: the statement "does not elaborate"
+    res = RamaCheck(be, model_cascade=[], precheck=True).check(cand())
+    assert res.status == STATUS_UNVERIFIED and res.reason.startswith("statement does not elaborate")
+    assert len(be.calls) == 1 and [a.stage for a in res.attempts] == ["precheck"]
+
+
+def test_precheck_passes_then_tactics_run():
+    be = FakeBackend({(ST, "sorry"), (ST, "ring")})
+    res = RamaCheck(be, model_cascade=[], precheck=True).check(cand())
+    assert res.status == STATUS_VERIFIED and res.attempts[0].stage == "precheck" and res.proof == "ring"
+
+
+def test_server_timeout_is_a_failed_compile_not_a_crash(monkeypatch):
+    import socket
+    import urllib.request
+    from src.lean.rama_check import ServerBackend
+
+    def boom(*a, **k):
+        raise socket.timeout("timed out")
+    monkeypatch.setattr(urllib.request, "urlopen", boom)
+    ok, out = ServerBackend(url="http://127.0.0.1:1/check", timeout=0.1).compile("theorem x : True := by trivial")
+    assert ok is False and out.startswith("lean server error") and "timed out" in out
+
+
+def test_load_candidates_ignores_extra_keys(tmp_path):
+    from src.lean.rama_check import load_candidates
+    p = tmp_path / "c.jsonl"
+    p.write_text(json.dumps(dict(name="t1", statement=ST, negative_statement=NEG, note="x",
+                                 negative_how="y")) + "\n", encoding="utf-8")
+    (c,) = load_candidates(str(p))
+    assert c.name == "t1" and c.negative_statement == NEG
+
+
+def test_main_writes_each_line_as_it_goes(tmp_path, monkeypatch):
+    import src.lean.rama_check as rc
+    p = tmp_path / "c.jsonl"
+    p.write_text("\n".join(json.dumps(dict(name=f"t{i}", statement=ST.replace("t1", f"t{i}"),
+                                           negative_statement=NEG)) for i in (1, 2)) + "\n", encoding="utf-8")
+    out = tmp_path / "r.jsonl"
+    seen = []
+
+    class Boom(FakeBackend):
+        def compile(self, code):
+            if "theorem t2" in code:
+                seen.append(out.read_text(encoding="utf-8"))   # t1 already on disk when t2 starts
+                raise RuntimeError("crash")
+            return False, "error"
+    monkeypatch.setattr(rc, "ServerBackend", lambda: Boom(set()))
+    with pytest.raises(RuntimeError):
+        rc.main([str(p), "--no-models", "--no-precheck", "--out", str(out)])
+    assert seen and '"t1"' in seen[0]

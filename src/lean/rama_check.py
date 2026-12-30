@@ -43,6 +43,7 @@ import json
 import logging
 import os
 import re
+import sys
 import time
 import urllib.request
 from dataclasses import dataclass, field
@@ -50,7 +51,7 @@ from typing import Callable, Dict, Iterable, List, Optional, Protocol, Sequence,
 
 STANDARD_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 DEFAULT_TACTICS: Tuple[str, ...] = (
-    "decide", "norm_num", "ring", "omega", "simp", "nlinarith", "positivity", "linear_combination",
+    "decide", "decide +kernel", "norm_num", "ring", "omega", "simp", "nlinarith", "positivity", "linear_combination",
 )
 # Tokens a proof body may not contain. Word-boundary match, comments stripped first.
 FORBIDDEN = (
@@ -135,8 +136,13 @@ class ServerBackend:
     def compile(self, code: str) -> Tuple[bool, str]:
         req = urllib.request.Request(self.url, data=json.dumps({"code": code}).encode(),
                                      headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=self.timeout) as r:
-            d = json.loads(r.read().decode())
+        # A slow or dead server is a failed compile for this one attempt, never a crash of the whole pass
+        # (reported from node1 on 2026-12-30: one 120 s timeout stopped the run).
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                d = json.loads(r.read().decode())
+        except Exception as exc:  # socket.timeout, URLError, bad JSON
+            return False, f"lean server error: {type(exc).__name__}: {exc}"
         return bool(d.get("ok")), str(d.get("output", ""))
 
 
@@ -243,8 +249,11 @@ def parse_axioms(output: str, name: str) -> Optional[List[str]]:
 class RamaCheck:
     def __init__(self, backend: LeanBackend, tactics: Sequence[str] = DEFAULT_TACTICS,
                  model_cascade: Optional[List[Tuple[str, List[Prover]]]] = None, attempts_per_model: int = 3,
-                 clock: Callable[[], float] = time.monotonic):
+                 clock: Callable[[], float] = time.monotonic, precheck: bool = False):
         self.backend = backend
+        # precheck: compile the statement with `sorry` first; if it does not elaborate (missing import, typo),
+        # stop there instead of failing every tactic with "does not compile" for the wrong reason.
+        self.precheck = precheck
         self.tactics = tuple(tactics)
         self.model_cascade = model_cascade if model_cascade is not None else default_model_cascade()
         self.attempts_per_model = attempts_per_model
@@ -276,6 +285,16 @@ class RamaCheck:
         if forbidden_in(cand.statement) not in (None, "theorem", "lemma"):
             res.reason = "statement itself contains a forbidden token"
             return res
+        # 0. does the statement elaborate? (the `sorry` here is the tool's own probe, never an accepted proof)
+        if self.precheck:
+            t0 = self.clock()
+            ok, out = self.backend.compile(assemble(cand, cand.statement, "sorry", print_axioms=False))
+            res.attempts.append(Attempt("precheck", "elaboration", "sorry", ok,
+                                        "statement elaborates" if ok else "statement does not elaborate",
+                                        round(self.clock() - t0, 3)))
+            if not ok:
+                res.reason = "statement does not elaborate: " + out[-500:]
+                return res
         # 1. tactic battery
         for tac in self.tactics:
             t0 = self.clock()
@@ -331,12 +350,16 @@ def record_in_namagiri(db, cand: Candidate, res: RamaCheckResult) -> bool:
 
 
 def load_candidates(path: str) -> List[Candidate]:
-    """JSONL, one object per line with the fields of `Candidate`."""
+    """JSONL, one object per line with the fields of `Candidate`; other keys (notes, how a mutant was chosen)
+    are ignored."""
+    import dataclasses
+    keys = {f.name for f in dataclasses.fields(Candidate)}
     out = []
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             if line.strip():
-                out.append(Candidate(**json.loads(line)))
+                d = json.loads(line)
+                out.append(Candidate(**{k: v for k, v in d.items() if k in keys}))
     return out
 
 
@@ -347,28 +370,29 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
     p.add_argument("--backend", choices=["server", "lake"], default="server")
     p.add_argument("--lean-project", default="dualscale/lean")
     p.add_argument("--no-models", action="store_true", help="tactic battery only (no GPU)")
+    p.add_argument("--no-precheck", action="store_true", help="skip the elaboration check of each statement")
     p.add_argument("--db", help="namagiri.db: write accepted results (by discovery_id)")
     p.add_argument("--out", default="-", help="JSONL results (default stdout)")
     a = p.parse_args(list(argv) if argv is not None else None)
     backend = ServerBackend() if a.backend == "server" else LakeBackend(a.lean_project)
-    rc = RamaCheck(backend, model_cascade=[] if a.no_models else None)
+    rc = RamaCheck(backend, model_cascade=[] if a.no_models else None, precheck=not a.no_precheck)
     db = None
     if a.db:
         from src.persistence.database import NamagiriDB
         db = NamagiriDB(a.db)
-    lines = []
-    for cand in load_candidates(a.candidates):
-        res = rc.check(cand)
-        if db is not None:
-            record_in_namagiri(db, cand, res)
-        lines.append(json.dumps(res.to_json(), ensure_ascii=False))
-        logging.info("%s: %s (%s)", cand.name, res.status, res.reason)
-    text = "\n".join(lines) + ("\n" if lines else "")
-    if a.out == "-":
-        print(text, end="")
-    else:
-        with open(a.out, "w", encoding="utf-8") as fh:
-            fh.write(text)
+    # One line per candidate, written and flushed as soon as it is known: a crash keeps what was done.
+    fh = sys.stdout if a.out == "-" else open(a.out, "w", encoding="utf-8")
+    try:
+        for cand in load_candidates(a.candidates):
+            res = rc.check(cand)
+            if db is not None:
+                record_in_namagiri(db, cand, res)
+            fh.write(json.dumps(res.to_json(), ensure_ascii=False) + "\n")
+            fh.flush()
+            logging.info("%s: %s (%s)", cand.name, res.status, res.reason)
+    finally:
+        if fh is not sys.stdout:
+            fh.close()
     return 0
 
 

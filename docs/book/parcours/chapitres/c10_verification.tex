@@ -127,11 +127,33 @@ Le candidat accepté est alors « vérifié en Lean » (palier~C).
 
 Elle a été testée de deux façons :
 \begin{itemize}
-\item par 19~tests avec un Lean simulé ;
+\item par des tests avec un Lean simulé (19, puis 24 après deux corrections venues de node1) ;
 \item sur un vrai Lean~4.33 sans Mathlib. \code{omega} et \code{decide} y ont été acceptés, un candidat sans
   contrôle a été refusé, et un contrôle négatif mal choisi, qui était en fait vrai, a été refusé lui aussi.
 \end{itemize}
-Elle n'a pas encore tourné avec Mathlib, avec les modèles, ni avec le serveur Lean « à chaud » qu'elle attend.
+\paragraph{Premier passage sur le registre (30 décembre 2026).} On a écrit 13 candidats pour 9 des 47 hypothèses
+\emph{keep}.
+\begin{itemize}
+\item \emph{Ce qu'ils sont.} Des versions bornées de H12, H45, H76, H90, H94, H107, H109 et H166, par exemple
+  « pour tout $n<60$ » ou « pour tout $n\le 300$ ». S'y ajoutent cinq identités polynomiales de la preuve à la main
+  de H161.
+\item \emph{Le contrôle négatif.} Chaque candidat a un mutant faux : une constante changée, ou un contrôle déjà
+  prévu dans l'hypothèse.
+\item \emph{Le passage.} Un « dry run » sur node1 : tactiques seules, sans modèles, sans GPU, sans écriture en base.
+  Il a tourné avec Mathlib et le serveur Lean à chaud, après un contrôle que chaque énoncé est bien formé.
+\item \emph{Le résultat.} Les 13 sont acceptés au palier~C : \code{decide +kernel} pour les énoncés bornés (de 8 à
+  56~secondes, H76 étant le plus lent), \code{ring} pour les identités. Tous les mutants sont refusés.
+\end{itemize}
+Ce sont des cas finis et des morceaux d'une preuve, pas les énoncés généraux, ni H161 lui-même. Le passage a été
+fait et rapporté par la session de node1. Les mêmes énoncés avaient d'abord été vérifiés ici, en Lean~4.33 sans
+Mathlib.
+
+Les 38 autres hypothèses \emph{keep} se répartissent ainsi :
+\begin{itemize}
+\item 13 pourront être écrites plus tard sous forme bornée ;
+\item 25 relèvent de l'analyse (zéros, asymptotiques, énergies à toute échelle) et restent hors de rama-check.
+\end{itemize}
+Les modèles n'ont pas encore tourné sur ces candidats.
 
 \paragraph{Deux corrections dans des dépôts voisins.} En vérifiant les liens de ce programme, deux erreurs ont été
 trouvées ailleurs et corrigées le 29 décembre 2026.

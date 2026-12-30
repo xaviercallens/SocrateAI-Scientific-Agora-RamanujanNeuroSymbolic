@@ -118,3 +118,20 @@ jobs:
       - name: Static audit of the sources (sorry, admit, axiom declarations)
         working-directory: ${{ github.workspace }}
         run: python3 dualscale/ci/audit_lean.py --root dualscale/lean-niemeier/Niemeier
+
+      # Statements apart from proofs (dualscale/lean-niemeier/comparator/README.md): one
+      # configuration must be accepted and three must be rejected, each for its own reason.
+      - name: Controls of the comparator runner (a failed build must not pass for a rejection)
+        run: python3 comparator/run_comparator.py --self-test
+
+      # The comparator builds in a bubblewrap sandbox that hides the home directory, where the
+      # checkout is, and this package reads ../lean: hence the second path under /opt.
+      - name: Compare eight theorems about tau with their separate statements
+        timeout-minutes: 120
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          sudo mkdir -p /opt/ramanujan
+          sudo mount --bind "$GITHUB_WORKSPACE" /opt/ramanujan
+          cd /opt/ramanujan/dualscale/lean-niemeier
+          python3 comparator/run_comparator.py

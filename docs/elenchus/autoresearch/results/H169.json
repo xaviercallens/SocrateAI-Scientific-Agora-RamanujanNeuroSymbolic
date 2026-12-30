@@ -1,4 +1,15 @@
 {
+ "id": "H169",
+ "round": "16",
+ "date": "2026-12-30",
+ "status": "inconclusive",
+ "status_note": "Q0 fails: no weight calibrated, because the fixed comparison lacked the substitution y^3 -> y (design defect). Corrected test: H170. Status proposed by the agent.",
+ "score": null,
+ "statement": "H169: the 3-dissection components are three-sublattice configuration sums (level-7 test)",
+ "frozen_commit": "b0c4f52",
+ "scripts": [
+  "experiments/h169_unification.py"
+ ],
  "N": 150,
  "NCAL": 40,
  "quick": false,

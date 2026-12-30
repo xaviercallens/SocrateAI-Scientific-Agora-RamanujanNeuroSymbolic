@@ -623,7 +623,9 @@ NOT_LEAN: set[str] = {"agy", "lake", "leanchecker", "elenchus_checks", "lean_aut
                       "lean-autoresearch", "lean-niemeier", "Build completed successfully", "fresh", "Veridials",
                       "propext", "Quot.sound", "Classical.choice", "Lake", "DualScale",
                       # variables and Mathlib names in the explanation of the boxes, and the namespace of the index
-                      "K", "S", "X", "subst", "DualScale.Elenchus.Autoresearch.Principles"}
+                      "K", "S", "X", "subst", "DualScale.Elenchus.Autoresearch.Principles",
+                      # tactics named in the rama-check paragraphs (tactics, not declarations)
+                      "omega", "decide", "ring"}
 
 
 def check_source(text: str | None = None) -> list[str]:

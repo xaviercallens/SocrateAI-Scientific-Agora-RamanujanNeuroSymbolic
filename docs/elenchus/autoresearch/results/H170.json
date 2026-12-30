@@ -1,4 +1,15 @@
 {
+ "id": "H170",
+ "round": "16",
+ "date": "2026-12-30",
+ "status": "discard",
+ "status_note": "Q0 holds (calibration, both T1 ratios recovered); P1 and P2 fail: no level-7 match over 30 component-ratio classes; mutants fail as required. Discards only the simplest form of the conjecture. Overflow fix 223c3c3 before the rerun. Status proposed by the agent.",
+ "score": null,
+ "statement": "H170: H169 with the substitution y^d -> y allowed (level-7 test)",
+ "frozen_commit": "c7c9e14",
+ "scripts": [
+  "experiments/h170_unification.py"
+ ],
  "N": 150,
  "NCAL": 40,
  "quick": false,

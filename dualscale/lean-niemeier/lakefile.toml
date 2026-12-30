@@ -74,4 +74,4 @@ roots = [
 [[lean_lib]]
 name = "TauComparator"
 srcDir = "comparator"
-roots = ["TauChallenge", "TauMutantStatement", "TauMutantDefinition"]
+roots = ["TauChallenge", "TauMutantStatement", "TauMutantDefinition", "TauSolution"]

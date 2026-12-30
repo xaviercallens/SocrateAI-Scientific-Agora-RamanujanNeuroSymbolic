@@ -1,6 +1,6 @@
 {
   "challenge_module": "TauMutantDefinition",
-  "solution_module": "Niemeier.Audit",
+  "solution_module": "TauSolution",
   "theorem_names": [
     "DualScale.Niemeier.tau_mul_coprime",
     "DualScale.Niemeier.tau_prime_pow",

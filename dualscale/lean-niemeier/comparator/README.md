@@ -15,6 +15,10 @@ no axiom beyond `propext`, `Quot.sound` and `Classical.choice`, and replays the 
 | `reject_definition.json` | `tauSeries` with exponent 12 (`TauMutantDefinition.lean`) | rejected: definition |
 | `reject_axiom.json` | `Classical.choice` not permitted | rejected: axiom |
 
+`TauSolution.lean` only imports the four modules of `../Niemeier` that hold the proofs. (`Niemeier.Audit`
+cannot serve: through `ComplexZero` it imports a module whose name `leech_m5` also uses, and the
+comparator's export then looks for it in the wrong package.)
+
 `run_comparator.py` checks the reason of each rejection, not only the exit code: a failed build also
 exits with 1 and must not pass for a rejection.
 

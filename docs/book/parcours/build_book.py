@@ -416,7 +416,7 @@ def register_annex(facts: Facts, root: Path, register: Path) -> list[str]:
             paper.append(cells + [("preuve écrite (PROOF.md)" if has_proof else "argument écrit")])
         else:
             computed.append(cells + [{"C": "calcul certifié", "F": "vérification finie"}.get(lev, tex(desc))])
-    col = ">{\\raggedright\\arraybackslash}p"
+    col = ">{\\raggedright\\arraybackslash\\hspace{0pt}}p"
 
     def table(rows: list[str], spec: str, head: str) -> list[str]:
         return (["{\\footnotesize\\setlength{\\tabcolsep}{3pt}\\begin{longtable}{@{}" + spec + "@{}}",
@@ -427,17 +427,17 @@ def register_annex(facts: Facts, root: Path, register: Path) -> list[str]:
     out.append("\\section{Démontrées en Lean (niveau L), non trouvées dans les sources}")
     out += table([f"{c[0]} & {c[2]} & {register_text(c[3])} & {register_text(c[4])} & {register_text(c[5])} \\\\"
                   for c in sorted(lean, key=lambda c: key(c[0]))],
-                 f"l r {col}{{0.27\\textwidth}} {col}{{0.38\\textwidth}} {col}{{0.18\\textwidth}}",
+                 f"l r {col}{{0.25\\textwidth}} {col}{{0.36\\textwidth}} {col}{{0.17\\textwidth}}",
                  "id & tour & énoncé en bref & ce qui est établi & fichiers Lean")
     out.append("\\section{Démontrées sur le papier, en tout ou en partie, non trouvées dans les sources}")
     out += table([f"{c[0]} & {c[2]} & {register_text(c[3])} & {register_text(c[4])} & {tex(c[6])} \\\\"
                   for c in sorted(paper, key=lambda c: key(c[0]))],
-                 f"l r {col}{{0.3\\textwidth}} {col}{{0.4\\textwidth}} {col}{{0.13\\textwidth}}",
+                 f"l r {col}{{0.28\\textwidth}} {col}{{0.37\\textwidth}} {col}{{0.13\\textwidth}}",
                  "id & tour & énoncé en bref & ce qui est établi & preuve")
     out.append("\\section{Établies par le calcul seulement, non trouvées dans les sources}")
     out += table([f"{c[0]} & {c[2]} & {register_text(c[3])} & {register_text(c[4])} & {c[6]} \\\\"
                   for c in sorted(computed, key=lambda c: key(c[0]))],
-                 f"l r {col}{{0.3\\textwidth}} {col}{{0.4\\textwidth}} {col}{{0.13\\textwidth}}",
+                 f"l r {col}{{0.28\\textwidth}} {col}{{0.37\\textwidth}} {col}{{0.13\\textwidth}}",
                  "id & tour & énoncé en bref & ce qui est établi & nature")
     out.append("\\section{Connues : retrouvées dans la littérature}")
     out += table([f"{c[0]} & {c[3]} & {register_text(c[4])} & {register_text(c[5])} \\\\"

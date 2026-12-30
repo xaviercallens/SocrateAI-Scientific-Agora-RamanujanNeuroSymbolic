@@ -15,6 +15,16 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import h169_unification as B   # frozen model code
 
+# Bug fix after the first run (2026-12-30): a divergent weight (zero-cost deviations) overflowed int64 before the
+# stability check could skip it. An overflow is now treated as divergent: the sum is skipped, as the stability rule does.
+_config_sum = B.config_sum
+def _safe_config_sum(*args):
+    try:
+        return _config_sum(*args)
+    except OverflowError:
+        return []
+B.config_sum = _safe_config_sum
+
 QUICK = "--quick" in sys.argv
 N = 60 if QUICK else 150
 NCAL = 40

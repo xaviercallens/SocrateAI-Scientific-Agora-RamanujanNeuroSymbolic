@@ -1,0 +1,28 @@
+A. Num: s -> (q^e0, J_r): {0: (0, 9), 1: (1, 17), -1: (7, 1)}  Den: {0: (0, 11), 1: (3, 19), -1: (5, 3)}
+[ok] A. splitting tables (symbolic, |k| <= 30)
+[ok] A. JTP: J_r (sum) = (x^r,x^(24-r),x^24;x^24) (product), r = 1..23, to x^999
+[ok] A. Num = a(x) - q b(x), Den = c(x) - q^2 d(x) (as q-series)
+[ok] B. change of variables: exponent and sign (|k|,|l| <= 12, al = 0..3), inverse map on |m|,|n| <= 40
+B. classes al: (r_k, r_l, const) = [(9, 13, 0), (15, 19, 1), (21, 25, 5), (27, 31, 12)]
+[ok] B. W = ac - x bd = J9J11 - xJ5J9 - x^2J3J7 - x^4J1J3 = (x;x)(x^4;x^4), to x^999
+C. Delta' exponents of [r]: {1: 1, 3: 3, 5: 3, 7: 1, 8: 4, 11: 3, 13: 3, 16: 4, 17: 1, 19: 3, 21: 3, 23: 1, 24: 3}
+C. Delta  exponents of [r]: {1: 3, 5: 1, 7: 3, 8: 4, 9: 3, 11: 1, 13: 1, 15: 3, 16: 4, 17: 3, 19: 1, 23: 3, 24: 3}
+[ok] C. Delta' = a^3 - x b^3 = norm of (q,q^7,q^8;q^8), series to x^(N-1)
+[ok] C. Delta  = c^3 - x^2 d^3 = norm of (q^3,q^5,q^8;q^8), series to x^(N-1)
+[ok] C. Delta' = (x,x^7,x^8;x^8)(x^3,x^5,x^8;x^8)^3 / J_9 (exponents)
+[ok] C. Delta  = (x^3,x^5,x^8;x^8)(x,x^7,x^8;x^8)^3 / J_3 (exponents)
+[ok] D. s0 = c W/Delta
+[ok] D. s1 = (x a d^2 - b c^2)/Delta
+[ok] D. s2 = d W/Delta
+[ok] D. (1/s)0 = a W/Delta'
+[ok] D. (1/s)1 = b W/Delta'
+[ok] D. (1/s)2 = (b^2 c - a^2 d)/Delta'
+E. Phi = E2^2 E3 E4 E24^2/(E1 E6 E8^4) as [r]-exponents: {1: -1, 2: 1, 4: 2, 5: -1, 6: 1, 7: -1, 8: -2, 10: 1, 11: -1, 12: 2, 13: -1, 14: 1, 16: -2, 17: -1, 18: 1, 19: -1, 20: 2, 22: 1, 23: -1}
+[ok] E. s r=2: frozen form = x * (x J3 E1E4/Delta)/x = x Phi GG(x^3)/GG(x)
+[ok] E. 1/s r=0: frozen form = J9 E1E4/Delta' = Phi GG(x)/GG(x^3)
+[ok] E. 1/s r=1: frozen = (1/s r=0) t7/t9 + x^2 (J1 E1E4/Delta') ; t7/t9 = J7/J9
+[ok] F. control 'W with +x^2 J3J7' is false
+[ok] F. control 'W = (x;x)(x^2;x^2)' is false
+[ok] F. control 'Delta' with (x^3,x^5,x^8;x^8)^2' is false
+[ok] F. control 's2 = x Phi GG(x)/GG(x^3)' is false
+ALL OK (N = 1000)

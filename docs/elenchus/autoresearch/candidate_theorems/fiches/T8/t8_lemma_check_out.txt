@@ -1,0 +1,7 @@
+1. product phi_{-2,1} == theta4(X)/(X(X^4;X^4)^6) on all (n,r), n<40: True
+2. phi_{-2,1}(1+12P) == phi_{0,1} (theta quotients) on all (n,r), n<40: True
+3a. theta3 (x;x)^2 (x^4;x^4)^2 == (x^2;x^2)^5 : True
+3b. theta3(x) theta4(x) == theta4(x^2)^2 : True
+3c. sum (-1)^n x^(3n^2+2n) == (x;x)(x^6;x^6)^2/((x^2;x^2)(x^3;x^3)) : True
+3d. psi(x) (x;x) == (x^2;x^2)^2 : True
+3e. theta4(x) (x^2;x^2) == (x;x)^2 : True

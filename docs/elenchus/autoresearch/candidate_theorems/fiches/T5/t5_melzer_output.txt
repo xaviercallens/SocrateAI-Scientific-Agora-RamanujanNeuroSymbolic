@@ -1,0 +1,12 @@
+s=1: bosonic (1.5) = product (1.7): True;  = fermionic (2.5): True
+      first 16 coefficients in t: [1, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 4, 4, 4, 6]
+s=3: bosonic (1.5) = product (1.7): True;  = fermionic (2.5): True
+      first 16 coefficients in t: [1, 1, 1, 1, 2, 2, 2, 3, 4, 5, 5, 6, 8, 9, 10, 12]
+chi_11/chi_13 = GG(t)   coefficient by coefficient to t^1499: True
+chi_11/chi_13 = 1/GG(t) coefficient by coefficient to t^1499: False
+chi_13/chi_11 = 1/GG(t): True
+first index where chi_11/chi_13 and 1/GG(t) differ: 1
+GG(t) first 16 coefficients: [1, -1, 0, 1, -1, 1, 0, -2, 2, -1, 0, 2, -3, 2, 0, -2]
+c = -21/4, h_11 = 0, h_13 = -1/4, h_11 - h_13 = 1/4
+hence  q^(h11 - c/24) chi_11 / (q^(h13 - c/24) chi_13) = q^(1/4) GG(q^(1/2)) = t^(1/2) GG(t),
+which is the Ramanujan-Goellnitz-Gordon continued fraction u(t) = t^(1/2) (t,t^7;t^8)/(t^3,t^5;t^8).

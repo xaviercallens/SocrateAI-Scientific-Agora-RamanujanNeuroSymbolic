@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{corollaire}[theoreme]{Corollaire}
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\GG}{\mathrm{GG}}
+\newcommand{\poch}[2]{(#1;#2)_\infty}
+\newenvironment{statut}{\begin{center}\begin{minipage}{0.94\linewidth}\hrule\smallskip\small}{\smallskip\hrule\end{minipage}\end{center}}
+
+\title{Fiche T5 (H162) : la 3-dissection de la fraction continue\\ de Göllnitz--Gordon et de son inverse}
+\author{Rédigée par un agent IA (Claude), 30 décembre 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{statut}
+\textbf{Statut.} Les trois formes closes de H162 sont ici \emph{démontrées (preuve écrite dans cette fiche)}, par
+le produit triple de Jacobi, le théorème pentagonal d'Euler et un calcul de norme sur les racines cubiques de
+l'unité ; une quatrième composante ($s_0$) reçoit en plus une forme close prouvée (somme de deux produits).
+Chaque étape est contrôlée en arithmétique entière exacte (\texttt{t5\_check.py}, jusqu'à $x^{999}$).
+La preuve n'a été relue \emph{ni par un humain, ni par un modèle d'une autre famille} ; rien n'est en Lean.
+Résultat \emph{introuvable dans les sources consultées} (liste en §2), ce qui n'est pas une revendication de
+nouveauté. Le statut du registre (\texttt{keep}) ne change pas.\\
+\textbf{Physique.} $\GG(q^{1/2})$ est exactement le quotient $\hat\chi_{1,1}/\hat\chi_{1,3}$ des deux caractères
+Neveu--Schwarz du modèle superconforme $SM(2,8)$ (Melzer, éq.~(1.5)--(1.7)) : vérifié coefficient par
+coefficient jusqu'à $q^{1499/2}$, et conséquence directe de (1.7). Étiquette \textbf{DIRECT} pour $\GG$ ;
+\textbf{SPÉCULATIF} pour la dissection.
+\end{statut}
+
+\section{Énoncé}
+
+Notations. $x=q^3$ ; $E_k=\poch{x^k}{x^k}$ ; pour $1\le r\le 23$,
+$J_r=(x^r,x^{24-r},x^{24};x^{24})_\infty$ (donc $J_{24-r}=J_r$) ;
+$\GG(q)=\dfrac{(q,q^7;q^8)_\infty}{(q^3,q^5;q^8)_\infty}$ et $u(q)=q^{1/2}\GG(q)$ (fraction continue de
+Ramanujan--Göllnitz--Gordon). Les 3-dissections sont
+\[
+\GG(q)=s_0(x)+q\,s_1(x)+q^2 s_2(x),\qquad \frac1{\GG(q)}=\sigma_0(x)+q\,\sigma_1(x)+q^2\sigma_2(x).
+\]
+On pose enfin
+\[
+\Phi=\frac{E_2^2\,E_3\,E_4\,E_{24}^2}{E_1\,E_6\,E_8^4}
+=x^{-5/6}\,\frac{\eta(2\tau)^2\eta(3\tau)\eta(4\tau)\eta(24\tau)^2}{\eta(\tau)\eta(6\tau)\eta(8\tau)^4}\quad(x=e^{2i\pi\tau}).
+\]
+
+\begin{theoreme}[H162, forme lisible]\label{thm:principal}
+Comme séries formelles en $x$ (donc pour tout $|q|<1$) :
+\begin{align*}
+s_2&=x\,\Phi\,\frac{\GG(x^3)}{\GG(x)}=\Phi\,\frac{u(x^3)}{u(x)}, &
+\sigma_0&=\Phi\,\frac{\GG(x)}{\GG(x^3)}=x\,\Phi\,\frac{u(x)}{u(x^3)},\\
+\sigma_1&=\sigma_0\,\frac{J_7+x^2J_1}{J_9}, &
+s_0&=\frac{s_2}{x}\cdot\frac{J_{11}-x\,J_5}{J_3}.
+\end{align*}
+En particulier $s_2\,\sigma_0=x\,\Phi^2$, et $\sigma_1$, $s_0$ sont des sommes de deux produits.
+\end{theoreme}
+
+Les trois premières égalités sont, exposant par exposant, les formes figées de H162 : composantes
+\texttt{s r=2}, \texttt{1/s r=0} et \texttt{1/s r=1} de la clé \texttt{GG} du fichier
+\nolinkurl{experiments/r14_forms.py}. La comparaison est faite sur les vecteurs d'exposants de $\poch{x^r}{x^{24}}$, de façon exacte (section~E de
+\texttt{t5\_check.py}). La forme de $s_0$ n'avait pas été retenue par la recherche du tour~13 (nous n'avons pas
+examiné pourquoi). Pour $s_1$ et $\sigma_2$ on obtient seulement des quotients explicites (Proposition~\ref{prop:comp}).
+
+\section{Ce qui est connu}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Dans le projet.} H162 (\texttt{hypotheses/H162.md}, \texttt{results/H162.json}) : les trois formes
+closes concordent sur 3000 coefficients par composante, dont 2000 nouveaux ; trois contrôles réfutés. Aucune preuve.
+\item \textbf{Dissections connues} (d'après \texttt{LITTERATURE\_KEEP\_2026-12-30.md}, lu par un autre agent) :
+Mc~Laughlin, arXiv{:}1906.11978, Cor.~5.1, 4-dissection de $1/\GG$ (après Hirschhorn 2001 et Chen--Huang 2005) ;
+une 8-dissection (arXiv{:}1911.07148, extrait seulement). Hirschhorn 2001, Chen--Huang 2005 et le chapitre de
+\emph{The Power of q} n'ont \emph{pas} été ouverts.
+\item \textbf{Recherche de cette fiche.} Une requête web \og 3-dissection Göllnitz--Gordon continued fraction\fg{} :
+aucun résultat ne donne de 3-dissection (titres et résumés seulement). Le lemme~\ref{lem:W} ci-dessous est du type
+\og produit de deux séries thêta\fg{} et est vraisemblablement classique ; nous ne l'avons pas localisé.
+\item \textbf{Physique.} Melzer, hep-th/9412154 : texte intégral lu (via alphaXiv), éq.~(1.5), (1.7), (2.5), (2.8).
+\end{itemize}
+
+\section{Plus loin en mathématiques : une preuve}
+
+Pour tout entier $r$ on note $\theta_r=\sum_{k\in\Z}(-1)^k x^{12k^2+(r-12)k}$ (série de Laurent). Le produit triple
+de Jacobi donne $\theta_r=J_r$ pour $1\le r\le 23$, et l'on a $\theta_{24-r}=\theta_r$ ($k\mapsto -k$) et
+$\theta_{r+24}=-x^{-r}\theta_r$ ($k\mapsto k-1$).
+
+\begin{lemme}[découpage modulo 3]\label{lem:split}
+Soient $\mathrm{Num}=(q,q^7,q^8;q^8)_\infty$ et $\mathrm{Den}=(q^3,q^5,q^8;q^8)_\infty$, de sorte que
+$\GG=\mathrm{Num}/\mathrm{Den}$. Alors
+\[
+\mathrm{Num}=a-q\,b,\quad \mathrm{Den}=c-q^2d,\qquad
+a=J_9,\ b=J_7+x^2J_1,\ c=J_{11}-x J_5,\ d=x J_3 .
+\]
+\end{lemme}
+\begin{proof}
+Jacobi : $\mathrm{Num}=\sum_n(-1)^nq^{4n^2-3n}$, $\mathrm{Den}=\sum_n(-1)^nq^{4n^2-n}$. Avec $n=3k+s$,
+$4n^2-3n=3\bigl(12k^2+(8s-3)k\bigr)+4s^2-3s$, donc la classe $s$ donne $(-1)^s q^{4s^2-3s}\theta_{8s+9}$ :
+$s=0$ : $J_9$ ; $s=1$ : $-q\,\theta_{17}=-qJ_7$ ; $s=-1$ : $-q^7\theta_1=-q\,x^2J_1$. De même
+$4n^2-n=3\bigl(12k^2+(8s-1)k\bigr)+4s^2-s$ : $s=0$ : $J_{11}$ ; $s=1$ : $-q^3\theta_{19}=-xJ_5$ ;
+$s=-1$ : $-q^5\theta_3=-q^2\,xJ_3$.
+\end{proof}
+
+\begin{lemme}[l'identité clé]\label{lem:W}
+$W:=ac-x\,bd=J_9J_{11}-xJ_5J_9-x^2J_3J_7-x^4J_1J_3=E_1E_4 .$
+\end{lemme}
+\begin{proof}
+Par Euler, $E_1E_4=\sum_{m,n\in\Z}(-1)^{m+n}x^{e(m,n)}$ avec $e=\tfrac{3m^2-m}{2}+2(3n^2-n)$. L'application
+$(k,l,\alpha)\mapsto(m,n)=(2(k+l)+\alpha,\ k-l)$ est une bijection de $\Z^2\times\{0,1,2,3\}$ sur $\Z^2$
+(inverse : $\alpha\equiv m+2n \pmod 4$, $k=(m+2n-\alpha)/4$, $l=(m-2n-\alpha)/4$). Comme
+$m^2+4n^2=\tfrac12\bigl((4k+\alpha)^2+(4l+\alpha)^2\bigr)$,
+\[
+e=\bigl[12k^2+(6\alpha-3)k\bigr]+\bigl[12l^2+(6\alpha+1)l\bigr]+\tfrac{3\alpha^2-\alpha}{2},\qquad
+(-1)^{m+n}=(-1)^{\alpha}(-1)^k(-1)^l .
+\]
+La classe $\alpha$ contribue donc $(-1)^\alpha x^{(3\alpha^2-\alpha)/2}\theta_{6\alpha+9}\theta_{6\alpha+13}$ :
+\begin{center}\begin{tabular}{cccl}
+\toprule $\alpha$ & $\theta$ & facteur & contribution\\ \midrule
+0 & $\theta_9\theta_{13}$ & $1$ & $J_9J_{11}$\\
+1 & $\theta_{15}\theta_{19}$ & $-x$ & $-xJ_9J_5$\\
+2 & $\theta_{21}\theta_{25}$ & $x^5$ & $x^5J_3\cdot(-x^{-1}J_1)=-x^4J_1J_3$\\
+3 & $\theta_{27}\theta_{31}$ & $-x^{12}$ & $-x^{12}(-x^{-3}J_3)(-x^{-7}J_7)=-x^2J_3J_7$\\ \bottomrule
+\end{tabular}\end{center}
+La somme est $W$.
+\end{proof}
+
+\begin{lemme}[normes]\label{lem:norm}
+Soit $\omega$ une racine primitive cubique de l'unité. Avec $G_8=(x,x^7,x^8;x^8)_\infty$ et
+$H_8=(x^3,x^5,x^8;x^8)_\infty$ :
+\[
+\Delta':=\prod_{j=0}^{2}\mathrm{Num}(\omega^jq)=a^3-x\,b^3=\frac{G_8\,H_8^3}{J_9},\qquad
+\Delta:=\prod_{j=0}^{2}\mathrm{Den}(\omega^jq)=c^3-x^2d^3=\frac{H_8\,G_8^3}{J_3}.
+\]
+\end{lemme}
+\begin{proof}
+$a,b,c,d$ ne dépendent que de $x$, invariant par $q\mapsto\omega q$ ; $\prod_j(a-\omega^jqb)=a^3-q^3b^3$ et
+$\prod_j(c-\omega^{2j}q^2d)=c^3-q^6d^3$. Côté produit, $\prod_j(1-(\omega^jq)^n)$ vaut $1-x^n$ si $3\nmid n$
+et $(1-x^{n/3})^3$ si $n=3m$. Pour Num ($n\equiv0,\pm1\bmod 8$) : $3m\equiv0,\pm1\pmod 8\iff m\equiv0,\pm3\pmod 8$,
+d'où le facteur $H_8^3$ ; les $n$ non multiples de 3 donnent $G_8$ divisé par les facteurs $n=3m$, $m\equiv0,\pm3
+\pmod 8$, c'est-à-dire $n\equiv 0,\pm9\pmod{24}$ : $J_9$. Même calcul pour Den avec les rôles échangés ($J_3$).
+\end{proof}
+
+\begin{proposition}[les six composantes]\label{prop:comp}
+\[
+s_0=\frac{cW}{\Delta},\quad s_1=\frac{x\,a d^2-b c^2}{\Delta},\quad s_2=\frac{dW}{\Delta},\qquad
+\sigma_0=\frac{aW}{\Delta'},\quad \sigma_1=\frac{bW}{\Delta'},\quad \sigma_2=\frac{b^2c-a^2d}{\Delta'} .
+\]
+\end{proposition}
+\begin{proof}
+$\GG=\dfrac{(a-qb)(c^2+q^2cd+q^4d^2)}{c^3-x^2d^3}$ ; on développe et on range selon $q^{0,1,2}$ avec $q^3=x$ :
+le numérateur vaut $(ac^2-xbcd)+q(xad^2-bc^2)+q^2(acd-xbd^2)$, et $ac^2-xbcd=cW$, $acd-xbd^2=dW$.
+De même $1/\GG=(c-q^2d)(a^2+qab+q^2b^2)/(a^3-xb^3)$, de numérateur $aW+q\,bW+q^2(b^2c-a^2d)$.
+\end{proof}
+
+\begin{proof}[Preuve du théorème~\ref{thm:principal}]
+Par les lemmes~\ref{lem:W} et \ref{lem:norm}, $s_2=xJ_3E_1E_4/\Delta=xJ_3^2E_1E_4/(G_8^3H_8)$ et
+$\sigma_0=J_9^2E_1E_4/(G_8H_8^3)$. Or
+\[
+G_8H_8=(x;x^2)_\infty E_8^2=\frac{E_1E_8^2}{E_2},\quad J_3J_9=(x^3;x^6)_\infty E_{24}^2=\frac{E_3E_{24}^2}{E_6},\quad
+\GG(x)=\frac{G_8}{H_8},\quad \GG(x^3)=\frac{J_3}{J_9} ;
+\]
+en substituant on obtient
+$s_2=x\Phi\,\GG(x^3)/\GG(x)$ et $\sigma_0=\Phi\,\GG(x)/\GG(x^3)$. Enfin $\sigma_1=\sigma_0\,b/a$ et
+$s_0=s_2\,c/d$ par la proposition.
+\end{proof}
+
+\begin{remarque}[comparaison avec H161, et échecs]
+La méthode de H161 s'applique telle quelle, et devient plus simple : les quatre composantes $s_0,s_2,\sigma_0,
+\sigma_1$ partagent le même facteur $W$, que le lemme~\ref{lem:W} transforme en produit ; aucune relation de
+Weierstrass n'est nécessaire. Les deux composantes restantes $s_1$, $\sigma_2$ jouent le rôle de $A_1,B_2$ dans
+H161, où les relations de Weierstrass étaient indispensables. Pour elles nous n'avons \emph{pas} trouvé de forme
+close : la recherche \texttt{t5\_search.py} (formes $\pm x^k\,\mathrm{base}\cdot J_i/J_j+\pm x^m\cdot$produit de période
+24, base $\in\{s_2/x,\sigma_0,s_0\}$, $1\le i\ne j\le 11$, $0\le k\le2$, sur 120 coefficients) ne donne
+aucune solution (0 sur 3960 essais). Nous n'avons pas tenté de certificat de Weierstrass pour $xad^2-bc^2$ et $b^2c-a^2d$.
+\end{remarque}
+
+\section{Plus loin en physique}
+
+\textbf{Travaux du porteur du projet.} Aucun lien trouvé : dans le dépôt \texttt{rama}, $\GG$ n'apparaît que dans des
+hypothèses purement mathématiques (H02, H05, H156, H162) ; la recherche de code GitHub dans
+\texttt{SocrateAI-Scientific-FrustratedMatter} donne 0 résultat pour \og Gollnitz\fg{} et pour \og superconformal\fg.
+Étiquette \textbf{NONE} pour ces travaux.
+
+\textbf{Littérature : le test de PHYSICS.md (exécuté).} Melzer (hep-th/9412154) donne les caractères normalisés du
+modèle superconforme $N=1$ $SM(p,p')$ sous forme bosonique (1.5), et pour $SM(2,4k)$ sous forme produit (1.7).
+À $k=2$, secteur Neveu--Schwarz ($s=1,3$), la première ligne de (1.7) se lit, avec $t=q^{1/2}$,
+\[
+\hat\chi_{1,1}=\prod_{n\equiv 3,4,5\ (8)}\frac1{1-t^n},\qquad \hat\chi_{1,3}=\prod_{n\equiv 1,4,7\ (8)}\frac1{1-t^n},
+\qquad\text{d'où}\qquad \frac{\hat\chi_{1,1}}{\hat\chi_{1,3}}=\GG(t)=\GG(q^{1/2}).
+\]
+Le script \texttt{t5\_melzer.py} calcule $\hat\chi_{1,1},\hat\chi_{1,3}$ \emph{indépendamment} par la forme bosonique
+(1.5), par le produit (1.7) et par les sommes fermioniques (2.5) (identités de Göllnitz--Gordon, Slater 34 et 36) :
+les trois coïncident jusqu'à $t^{1499}$, et $\hat\chi_{1,1}/\hat\chi_{1,3}=\GG(t)$ coefficient par coefficient
+jusqu'à $t^{1499}$ (le quotient inverse est $1/\GG(t)$ ; c'est donc bien l'exposant $+1$). Avec
+$c=-21/4$, $h_{1,1}=0$, $h_{1,3}=-1/4$ (formules sous (1.5), calcul exact), le quotient des caractères complets est
+\[
+\frac{q^{h_{1,1}-c/24}\hat\chi_{1,1}}{q^{h_{1,3}-c/24}\hat\chi_{1,3}}=q^{1/4}\,\GG(q^{1/2})=u(q^{1/2}),
+\]
+la fraction continue elle-même, avec son préfacteur. Étiquette \textbf{DIRECT} : $u(q^{1/2})$ est littéralement le
+quotient des deux caractères NS de $SM(2,8)$ (modèle non unitaire, $c_{\mathrm{eff}}=3/4$, équivalent à $M(3,8)$
+selon Melzer (2.8)). Ce n'est qu'une relecture du produit triple de Jacobi, déjà présente chez Melzer.
+
+\textbf{La dissection.} Dans la variable $t$, $x=q^3$ devient $t^3=q^{3/2}$ ; la 3-dissection est la décomposition
+de $\hat\chi_{1,1}/\hat\chi_{1,3}$ selon $t\mapsto\omega t$, soit $\tau\mapsto\tau+2/3$ si $t=e^{i\pi\tau}$. Le
+théorème dit que deux des six composantes sont, à $\Phi$ près, $u(x^3)/u(x)$ et son inverse, c'est-à-dire des
+quotients de caractères de $SM(2,8)$ pris en $q^{9/2}$ et en $q^{3/2}$. Aucune source ne donne de sens physique à
+ce découpage (pas d'analogue connu de nous des densités de sous-réseaux de Baxter de T1). Étiquette
+\textbf{SPÉCULATIF}.
+
+\section{Ce qui reste à faire}
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Les deux composantes restantes.} $s_1=(x^3J_3^2J_9-(J_7+x^2J_1)(J_{11}-xJ_5)^2)/\Delta$ et
+$\sigma_2=((J_7+x^2J_1)^2(J_{11}-xJ_5)-xJ_9^2J_3)/\Delta'$ (Proposition~\ref{prop:comp}, avec $d=xJ_3$) ont-elles
+une forme close courte ? \emph{Premier pas :} écrire les relations de Weierstrass à trois termes de niveau 24 pour la
+fonction $\theta_r$ (comme au §5 de la preuve de H161) et chercher par algèbre linéaire une combinaison qui réduise
+$xad^2-bc^2$ à deux monômes.
+\item \textbf{Les $p$-dissections pour $\gcd(p,8)=1$.} La même méthode (découpage de Num et Den modulo $p$, norme
+sur les racines $p$-ièmes) donne-t-elle pour $p=5,7$ des composantes produits ? Le mécanisme ici est que Num
+n'a que deux classes non nulles modulo 3 et Den deux aussi, et que le \og déterminant\fg{} $W$ est un produit.
+\emph{Premier pas :} pour $p=5$, calculer les cinq classes et les cofacteurs analogues de $W$, et tester lesquels
+sont des produits (adapter \texttt{t5\_explore.py}).
+\item \textbf{Une seconde preuve modulaire.} $s_2/(x\Phi)$ et $\sigma_0/\Phi$ sont des fonctions modulaires ;
+une borne de Sturm donnerait une preuve indépendante par calcul fini. \emph{Premier pas :} déterminer le groupe
+$\Gamma_0(N)$ (en $\tau$ avec $x=e^{2i\pi\tau}$, $N$ multiple de 72) et l'ordre aux pointes de
+$s_2\,\GG(x)/(x\Phi\,\GG(x^3))$.
+\end{enumerate}
+
+\section{Reproductibilité}
+Dossier \texttt{docs/elenchus/autoresearch/candidate\_theorems/fiches/T5/} ; Python~3.11, bibliothèque standard,
+entiers exacts ; lancer depuis ce dossier.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+script & commande & sortie\\ \midrule
+\texttt{t5\_lib.py} & (bibliothèque) & --\\
+\texttt{t5\_explore.py} & \texttt{python -I t5\_explore.py 120} & \texttt{t5\_explore\_output.txt}\\
+\texttt{t5\_check.py} & \texttt{python -I t5\_check.py 1000} & \texttt{t5\_check\_output.txt} (ALL OK)\\
+\texttt{t5\_melzer.py} & \texttt{python -I t5\_melzer.py 1500} & \texttt{t5\_melzer\_output.txt}\\
+\texttt{t5\_search.py} & \texttt{python -I t5\_search.py 120} & \texttt{t5\_search\_output.txt}\\ \bottomrule
+\end{tabular}
+\end{center}
+\texttt{t5\_check.py} vérifie : les tables du lemme~\ref{lem:split} (symboliquement et en séries), le changement de
+variables du lemme~\ref{lem:W} (symboliquement sur une boîte) et $W=E_1E_4$ jusqu'à $x^{999}$, la comptabilité des
+exposants du lemme~\ref{lem:norm} et les normes en séries, les six formules de la proposition contre le développement
+de $\GG$ et $1/\GG$ en $q$ (jusqu'à $q^{2999}$), l'égalité exacte des vecteurs d'exposants avec les formes figées de
+\texttt{r14\_forms.py}, et quatre contrôles altérés qui doivent échouer (ils échouent). Ces vérifications ne
+remplacent pas la preuve : elles en contrôlent la comptabilité.
+\end{document}

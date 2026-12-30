@@ -1,0 +1,28 @@
+base series done 25.3s
+4A: Cheng (C.6) == 2 eta(2t)^8/eta(4t)^4 : True
+2A: f_g matches character table for A_0..A_7: True
+2B: f_g matches character table for A_0..A_7: True
+3A: f_g matches character table for A_0..A_7: True
+3B: f_g matches character table for A_0..A_7: True
+4A: f_g matches character table for A_0..A_7: True
+4B: f_g matches character table for A_0..A_7: True
+4C: f_g matches character table for A_0..A_7: True
+8A: f_g matches character table for A_0..A_7: True
+all twining genera integral; 140.4s
+3A closed form  X F_3A == (3 theta4(X^9) - theta4(X)) / (X^12;X^12)^2 : True
+3B closed form  X F_3B == 2 theta4(X) / (X^12;X^12)^2 : True
+Z - Z_3A divisible by 18 coefficientwise: True
+D=1 mod 3: c_3A = c_3B = 0 for all 3334 cases: True
+D=1 mod 3: 27 | c_Z for all: True ; min v_3 = 3 ; #(81 | c) = 1342 of 3334
+Gannon 1A-section congruence mod 1024 holds for all D: True []
+D=3 mod 8 -> 1A: zeros 0/2500, min v2 7 | 2A: zeros 2500/2500, min v2 inf | 2B: zeros 2500/2500, min v2 inf | 4A: zeros 0/2500, min v2 4 | 4B: zeros 2500/2500, min v2 inf | 4C: zeros 0/2500, min v2 3 | 8A: zeros 0/2500, min v2 3
+D=7 mod 8 -> 1A: zeros 0/2500, min v2 1 | 2A: zeros 0/2500, min v2 1 | 2B: zeros 0/2500, min v2 1 | 4A: zeros 0/2500, min v2 1 | 4B: zeros 0/2500, min v2 1 | 4C: zeros 0/2500, min v2 1 | 8A: zeros 0/2500, min v2 1
+D=0 mod 8 -> 1A: zeros 0/2500, min v2 3 | 2A: zeros 0/2500, min v2 3 | 2B: zeros 0/2500, min v2 3 | 4A: zeros 0/2500, min v2 3 | 4B: zeros 2500/2500, min v2 inf | 4C: zeros 0/2500, min v2 3 | 8A: zeros 0/2500, min v2 2
+D=4 mod 8 -> 1A: zeros 0/2500, min v2 3 | 2A: zeros 0/2500, min v2 3 | 2B: zeros 0/2500, min v2 3 | 4A: zeros 0/2500, min v2 3 | 4B: zeros 2500/2500, min v2 inf | 4C: zeros 0/2500, min v2 3 | 8A: zeros 0/2500, min v2 2
+D=3 mod 16 -> 1A: zeros 0/1250, min v2 7 | 2A: zeros 1250/1250, min v2 inf | 4A: zeros 0/1250, min v2 4 | 4B: zeros 1250/1250, min v2 inf | 4C: zeros 0/1250, min v2 3 | 8A: zeros 0/1250, min v2 3
+D=11 mod 16 -> 1A: zeros 0/1250, min v2 7 | 2A: zeros 1250/1250, min v2 inf | 4A: zeros 0/1250, min v2 4 | 4B: zeros 1250/1250, min v2 inf | 4C: zeros 0/1250, min v2 3 | 8A: zeros 0/1250, min v2 3
+2A closed form  X F_2A == 2 theta3(X) / psi(X^4)^2 : True
+4B closed form  X F_4B == 2 / psi(X^8) : True
+all c_g even for g in 2A,2B,4A,4B,4C,8A,3A,3B: True
+D=3 mod 8: min v2(c_4A) = 4, min v2(c_4C) = 3, min v2(c_8A) = 3, min v2(8c_4A+32c_4C-64c_8A) = 7
+total 142.1s

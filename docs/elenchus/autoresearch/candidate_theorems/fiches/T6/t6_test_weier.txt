@@ -1,0 +1,5 @@
+﻿distinct nonzero relations: 159
+random sample of 60 relations, nonzero as series to x^200: 0
+Q as series zero to x^200: True
+   degree 4, weight 0, 13 generators
+certificate: None None

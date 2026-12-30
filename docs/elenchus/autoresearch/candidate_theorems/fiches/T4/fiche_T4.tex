@@ -1,0 +1,221 @@
+﻿\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{rappel}[theoreme]{Rappel}
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+
+\emergencystretch=3em
+\newcommand{\poch}[2]{(#1;#2)_\infty}
+\newcommand{\Sc}{\mathcal{S}}
+
+\title{Fiche T4 (H164) : quatre composantes de la 6-dissection\\ de la fraction continue de Rogers--Ramanujan}
+\author{Rédigée par un agent IA (Claude), 30 décembre 2026 --- aucune relecture humaine}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\linewidth}\small
+\textbf{Statut.} Avant cette fiche : vérifié numériquement (3000 coefficients exacts par composante, H164).
+Après cette fiche : les quatre formes closes sont \emph{démontrées (preuve écrite ci-dessous), à partir de T1 (H161)}
+et de quatre résultats publiés sur les fonctions êta généralisées (Robins ; Cho--Koo--Park ; Biagioli/Yang ;
+formule de valence), cités d'après Frye--Garvan, arXiv:1807.08051, qui a été lu. La preuve contient un calcul fini
+(ordres en 80 pointes, borne, 75 coefficients) fait par un script en arithmétique exacte, non refait à la main.
+Introuvable dans les sources consultées ; ce n'est pas une revendication de nouveauté. Le statut au registre
+(\texttt{keep}) n'est pas modifié par cette fiche. Test physique de \texttt{PHYSICS.md} : \textbf{négatif}.
+\end{minipage}}
+\end{center}
+
+\section{Énoncé}
+
+Soit $u=H(q)/G(q)=\poch{q,q^4}{q^5}/\poch{q^2,q^3}{q^5}=q^{-1/5}R(q)$. On écrit les 6-dissections
+\[
+u=\sum_{r=0}^{5}q^r\,\Sc_r(q^6),\qquad \frac1u=\sum_{r=0}^{5}q^r\,\Sc'_r(q^6).
+\]
+Avec $x=q^6$, on note $[r]=\poch{x^r,x^{30-r}}{x^{30}}$ pour $1\le r\le 14$ et $[15]=\poch{x^{15}}{x^{30}}$.
+
+\begin{theoreme}[T4, quatre composantes]\label{thm:T4}
+Comme séries formelles en $x$ (donc aussi pour $|x|<1$) :
+\begin{align*}
+\Sc_3&=-x\,\frac{[1]^4[4]^3[6]^5[7][9]^4[11]^4[13][14]^3}{[2][3][5]^4[8][10]^2[12]^3[15]^2},\\
+\Sc_5&=x\,\Sc_3\,\frac{[3]}{[7]}+\frac{[1]^3[4]^4[6]^4[9]^3[11]^3[14]^3}{[2][5]^4[10][12][15]^2},\\
+\Sc'_1&=\frac{[1][2]^3[3]^4[7]^4[8]^3[11][12]^5[13]^4}{[4][5]^4[6]^3[9][10]^2[14][15]^2},\\
+\Sc'_3&=-\Sc'_1\,\frac{[9]}{[11]}-x\,\frac{[2]^4[3]^3[7]^3[8]^3[12]^4[13]^3}{[5]^4[6][10][14][15]^2}.
+\end{align*}
+\end{theoreme}
+Ces quatre formules sont exactement les données \texttt{experiments/r14\_forms.py}, clé \texttt{u} (le script
+\texttt{t4\_controles.py} les relit et les compare à $u$ calculé directement, jusqu'à $x^{299}$). Les huit autres
+composantes ne sont pas des formes closes connues du projet (refusées par RAMA, H158) ; rien n'est dit sur elles.
+
+\section{Ce qui est connu}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{T1 (H161)}, démontré dans le projet (\texttt{hypothesis\_h161/PROOF.md}, lu) : avec $y=q^3$,
+$j_r=\poch{y^r,y^{15-r},y^{15}}{y^{15}}$, $P=j_1j_4j_5^2j_6/(j_2j_3^2j_7)$, $R=j_2j_3j_5^2j_7/(j_1j_4j_6^2)$ et
+$u=A_0+qA_1+q^2A_2$, $1/u=B_0+qB_1+q^2B_2$ ($A_i,B_i$ séries en $y$) :
+$A_0=(j_7-y\,j_2)/P$, $A_2=j_3/P$, $B_0=j_6/R$, $B_1=(j_4+y\,j_1)/R$.
+\item Littérature : 2-, 4- et 5-dissections de $R(q)$ (Ramanujan, Andrews, Hirschhorn) ; aucune 3- ni 6-dissection
+dans les sources consultées : le relevé \texttt{LITTERATURE\_KEEP\_2026-12-30.md} (verdict \og NOT FOUND\fg{} pour
+H164 ; survol Berndt--Rebák arXiv:2512.19952 lu) ; une recherche web du 30/12/2026 (résultats : 5-dissections) ;
+Paudel--Sellers--Wang, arXiv:2609.13131, lu : représentations en quotients êta et dissections d'ordre 5, pas de
+6-dissection. Les livres d'Andrews--Berndt et de Hirschhorn (\emph{The Power of $q$}) n'ont pas été ouverts.
+\item Méthode de preuve : Frye--Garvan, \emph{Automatic proof of theta-function identities}, arXiv:1807.08051,
+lu (théorèmes 2.1 à 2.4, corollaire 2.5, exemple (2.18)). La formule d'ordre aux pointes est aussi lue dans
+Paudel--Sellers--Wang, lemme 2.7 (d'après Yang 2004).
+\end{itemize}
+
+\section{Plus loin en mathématiques : une preuve de T4 à partir de T1}
+
+\begin{lemme}[parité]\label{lem:par}
+Si $A_i(y)=E_i(y^2)+y\,O_i(y^2)$, alors $\Sc_i=E_i$ et $\Sc_{i+3}=O_i$ ($i=0,1,2$), et de même pour $1/u$.
+En particulier
+\begin{gather*}
+\Sc_3(y^2)=\frac{A_0(y)-A_0(-y)}{2y},\qquad \Sc_5(y^2)=\frac{A_2(y)-A_2(-y)}{2y},\\
+\Sc'_1(y^2)=\frac{B_1(y)+B_1(-y)}{2},\qquad \Sc'_3(y^2)=\frac{B_0(y)-B_0(-y)}{2y}.
+\end{gather*}
+\end{lemme}
+\begin{proof}
+$q^iA_i(q^3)=q^iE_i(q^6)+q^{i+3}O_i(q^6)$ et les exposants $i$, $i+3$ ($0\le i\le2$) parcourent $0,\dots,5$ une fois.
+\end{proof}
+
+C'est le mécanisme annoncé dans \texttt{CANDIDATES.md} : la 6-dissection est la 2-dissection de la 3-dissection.
+Le passage $y\mapsto -y$ reste dans les produits :
+
+\begin{lemme}\label{lem:moins}
+Si $F(y)=\prod_{n\ge1}(1-y^n)^{a(n)}$ avec $a$ de période divisant $30$, alors
+$F(-y)=\prod_{m\ge1}(1-y^m)^{b(m)}$ avec $b(m)=(-1)^m a(m)+[m\equiv2 \bmod 4]\,a(m/2)$, de période divisant $60$.
+\end{lemme}
+\begin{proof}
+$1-(-y)^n=1-y^n$ si $n$ est pair, et $=(1-y^{2n})/(1-y^n)$ si $n$ est impair ; $2n\equiv2 \pmod 4$ exactement quand
+$n$ est impair.
+\end{proof}
+
+Avec T1 et le lemme~\ref{lem:par}, chaque formule du théorème~\ref{thm:T4} devient une identité
+$\sum_j c_j\,y^{s_j}\Pi_j(y)=0$ entre produits $\Pi_j=\prod(1-y^n)^{a_j(n \bmod 60)}$ :
+\begin{align*}
+(\mathrm I_3)\quad& \tfrac{j_7}{P}(y)-y\tfrac{j_2}{P}(y)-\tfrac{j_7}{P}(-y)-y\tfrac{j_2}{P}(-y)-2y\,\Sc_3(y^2)=0 &&(5\ \text{termes}),\\
+(\mathrm I_5)\quad& \tfrac{j_3}{P}(y)-\tfrac{j_3}{P}(-y)-2y\,\Sc_5(y^2)=0 &&(4\ \text{termes}),\\
+(\mathrm I'_1)\quad& \tfrac{j_4}{R}(y)+y\tfrac{j_1}{R}(y)+\tfrac{j_4}{R}(-y)-y\tfrac{j_1}{R}(-y)-2\,\Sc'_1(y^2)=0 &&(5\ \text{termes}),\\
+(\mathrm I'_3)\quad& \tfrac{j_6}{R}(y)-\tfrac{j_6}{R}(-y)-2y\,\Sc'_3(y^2)=0 &&(4\ \text{termes}).
+\end{align*}
+Chaque terme a autant de $j$ au numérateur qu'au dénominateur, donc les facteurs $\poch{y^{15}}{y^{15}}$ se
+compensent : chaque exposant vérifie $a_j(0)=0$ et $a_j(g)=a_j(60-g)$ (vérifié par le script). Chaque terme est donc,
+au facteur $y^{E_j}$ près, un produit de fonctions êta généralisées de niveau 60,
+$\eta_{60;g}(\tau)=y^{30P_2(g/60)}\prod_{m\equiv\pm g\,(60)}(1-y^m)$, $y=e^{2\pi i\tau}$, $P_2(t)=\{t\}^2-\{t\}+\frac16$.
+
+\begin{rappel}[cités d'après Frye--Garvan, arXiv:1807.08051, lu]\label{rap}
+(i) \emph{Robins} (th.~2.1) : $\prod\eta_{\delta;g}^{r_{\delta,g}}$ est une fonction modulaire sur $\Gamma_1(N)$
+si $\sum\delta P_2(g/\delta)r_{\delta,g}$ et $\sum (N/\delta)P_2(0)r_{\delta,g}$ sont des entiers pairs.
+(ii) \emph{Cho--Koo--Park} (th.~2.2) : $a/c\sim a'/c'$ modulo $\Gamma_1(N)$ ssi
+$(a',c')\equiv\pm(a+nc,c) \pmod N$ ; largeur $N/\gcd(c,N)$ ($N\ne4$).
+(iii) \emph{Biagioli} (th.~2.3 ; aussi Yang, via Paudel--Sellers--Wang lemme 2.7) : l'ordre invariant de
+$\eta_{\delta;g}$ en $a/c$ est $\frac{e^2}{2\delta}P_2(ag/e)$, $e=\gcd(\delta,c)$.
+(iv) \emph{Valence} (cor.~2.5) : si $f_1,\dots,f_n$ sont des produits êta généralisés modulaires sur $\Gamma_1(N)$,
+$B=\sum_{s\ne\infty}\min(\{\mathrm{ORD}(f_j,s)\}\cup\{0\})$ et $g=1+\sum\alpha_jf_j$, alors $g\equiv0$ dès que
+$\mathrm{ORD}(g,\infty)>-B$.
+\end{rappel}
+
+\begin{proof}[Preuve du théorème~\ref{thm:T4} (à partir de T1)]
+Pour chacune des quatre identités, on divise par le premier terme : $f_j=c_jy^{s_j}\Pi_j/(c_1y^{s_1}\Pi_1)$.
+Le script \texttt{t4\_preuve\_modulaire.py} établit, en arithmétique exacte :
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item $s_j-E_j$ ne dépend pas de $j$ : chaque $f_j$ est \emph{exactement} un quotient de $\eta_{60;g}$ (sans puissance
+parasite de $y$) ;
+\item les deux conditions de Robins sont satisfaites par chaque $f_j$ avec $N=60$ : $f_j$ est modulaire sur
+$\Gamma_1(60)$, holomorphe et sans zéro sur le demi-plan ;
+\item un système complet de pointes de $\Gamma_1(60)$ est construit par (ii) : 80 pointes, nombre égal à
+$\frac12\sum_{d\mid60}\varphi(d)\varphi(60/d)$ ; la somme des largeurs vaut $1152$, l'indice de $\pm\Gamma_1(60)$ ;
+\item les ordres $\mathrm{ORD}(f_j,s)$ sont calculés par (iii) ; contrôle : leur somme sur les 80 pointes est nulle
+pour chaque $f_j$, comme l'exige la formule de valence ;
+\item la borne vaut $B=-68$ pour $(\mathrm I_3)$ et $(\mathrm I'_1)$, $B=-74$ pour $(\mathrm I_5)$ et $(\mathrm I'_3)$ ;
+il suffit donc que la somme des termes soit nulle jusqu'à $y^{68}$, resp.\ $y^{74}$ ; elle l'est jusqu'à $y^{199}$.
+\end{enumerate}
+Par (iv), $1+\sum_{j\ge2}f_j\equiv0$ dans chaque cas, d'où les quatre identités, puis le théorème par le
+lemme~\ref{lem:par} et T1.
+\end{proof}
+
+\paragraph{Contrôles} (\texttt{t4\_controles.py}). (a) Le même code, appliqué à l'exemple (2.18) de Frye--Garvan
+(niveau 25), redonne leurs 28 pointes, leurs listes d'ordres et $B=-9$. (b) Les formes de T1 telles que transcrites
+redonnent la 3-dissection de $u$ et $1/u$ jusqu'à $y^{599}$ ; les quatre formes closes redonnent les composantes de
+$u$, $1/u$ jusqu'à $x^{299}$. (c) Trois perturbations de chaque forme close (coefficient changé de signe ; second
+produit décalé d'une puissance de $x$ ; un facteur $[1]$ de plus) font échouer l'identité : 12 refus sur 12.
+
+\paragraph{Ce qui a échoué ou n'a pas été fait.} La voie élémentaire demandée (2-dissections de type Hirschhorn des
+produits $j_r$, produit quintuple) n'a pas abouti : $A_2(-y)=j_3(-y)/P(-y)$ est bien un produit (lemme~\ref{lem:moins}),
+mais passer de $[A_2(y)-A_2(-y)]/(2y)$, différence de deux produits en $y$, à une somme de deux produits en $x=y^2$
+demande une relation à trois termes de niveau 60 que nous n'avons pas trouvée à la main. La preuve ci-dessus la
+remplace par la formule de valence, ce qui donne une preuve complète mais \emph{non explicative}. Le calcul des
+ordres aux 80 pointes n'a pas été refait à la main.
+
+\section{Plus loin en physique}
+
+\textbf{Travaux du porteur du projet d'abord.} Le lien de T1 avec les hexagones durs (dossier
+\texttt{hypothesis\_h161}, fichiers \texttt{PHYSIQUE\_2026-12-29.md} et \texttt{baxter\_densites.py}) : dans le régime ordonné, avec la variable de Baxter $x$ (ici $q$) et
+$y=x^3$, $\rho_1=C(x)A_0(y)$, $\rho_2=C(x)\,x^2A_2(y)$, où $C=f(-x,-x^4)P(x^3)/Q(x^3)^2$ --- \textbf{DIRECT} pour T1,
+revérifié ici jusqu'à $x^{396}$. Dans l'arbre du dépôt FrustratedMatter du porteur (858 chemins, lus par
+\texttt{gh api}), aucun chemin ne contient \emph{hex}, \emph{hard}, \emph{baxter}, \emph{rogers}, \emph{ramanujan},
+\emph{dissect} ou \emph{sublattice} : pas de travail propre sur ce point.
+
+\textbf{Le test de \texttt{PHYSICS.md}.} Question : $C(x)\,[A_0(y)\pm A_0(-y)]/2$ est-il égal à
+$[\rho_1(x)\pm\rho_1(-x)]/2$ fois un produit unique ? Script \texttt{t4\_test\_physique.py} : on calcule exactement le
+quotient jusqu'à $x^{369}$ et ses exposants $a_n$ dans $\prod(1-x^n)^{a_n}$ (uniques).
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+cas & puissances de tête (densité / $C\cdot$composante) & $a_n$ périodique ? & $\max_{n\le369}|a_n|$\\
+\midrule
+$\rho_1$, signe $+$ & $x^0$ / $x^0$ & non & $\approx1{,}3\cdot10^{18}$\\
+$\rho_1$, signe $-$ & $-x$ / $-x^9$ & non & $\approx9{,}9\cdot10^{26}$\\
+$\rho_2$, signe $+$ & $x^2$ / $x^2$ & non & $\approx1{,}2\cdot10^{47}$\\
+$\rho_2$, signe $-$ & $-x^3$ / $x^5$ & non & $\approx4{,}8\cdot10^{14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Résultat : négatif.} Les exposants sont entiers mais ni périodiques ni bornés : le quotient n'est pas un
+produit de type êta ; pour le signe $-$, il n'est même pas une série entière (pôle d'ordre 8 pour $\rho_1$, d'ordre 2 pour $\rho_2$). La raison
+est simple : $C(x)$ n'est pas pair en $x$, donc $[\rho_1(x)\pm\rho_1(-x)]/2=[C(x)A_0(y)\pm C(-x)A_0(-y)]/2$ ne se
+factorise pas par $C(x)$. \emph{Étiquette :} le lien proposé pour T4 reste \textbf{SPECULATIVE} au registre ; pour ce
+mécanisme précis, nous n'avons trouvé \textbf{NONE}. Remarque \textbf{SPECULATIVE}, non vérifiée : $x<0$ correspond,
+par $1/z=xH(x)^5/G(x)^5$, à une activité $z<0$, domaine des singularités de Lee--Yang du modèle ; nous n'avons rien
+calculé dans ce sens.
+
+\section{Ce qui reste à faire (pour de jeunes mathématiciens)}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Une preuve explicative.} Trouver la relation à trois termes (de type Weierstrass, niveau 30 en $x$) qui
+transforme $[A_2(y)-A_2(-y)]/(2y)$ en la somme de deux produits de $\Sc_5$. \emph{Premier pas :} écrire
+$j_r(y)$ par la 2-dissection classique $f(a,b)=f(a^3b,ab^3)+a\,f(b/a,a^5b^3)$ et regarder si le numérateur de
+$\Sc_5$ se factorise.
+\item \textbf{Les huit autres composantes.} Le lemme~\ref{lem:par} les donne comme sommes de quatre produits en $y$.
+Sont-elles des sommes de deux ou trois produits en $x$ ? \emph{Premier pas :} chercher une base de l'espace des
+fonctions modulaires sur $\Gamma_1(60)$ à pôles bornés, et y projeter $\Sc_0$ (rappel (iv) donne la taille).
+\item \textbf{Physique.} Trouver la bonne question : au lieu de $C(x)$, chercher un facteur $\tilde C(x^2)$ pair tel que
+$[\rho_1(x)\pm\rho_1(-x)]/2=\tilde C\cdot(\ldots)$ ; ou interpréter $x\mapsto-x$ (sous-réseaux ? $z<0$ ?).
+\end{enumerate}
+
+\section{Reproductibilité}
+Dossier \texttt{docs/elenchus/autoresearch/candidate\_theorems/fiches/T4/}. Python 3.11, bibliothèque standard
+seulement, entiers et fractions exacts.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{python -I t4\_preuve\_modulaire.py} (0,6 s) $\to$ \texttt{t4\_preuve\_modulaire\_sortie.txt} : les quatre
+preuves (points 1 à 5) ; lit \texttt{experiments/r14\_forms.py}.
+\item \texttt{python -I t4\_controles.py} $\to$ \texttt{t4\_controles\_sortie.txt} : contrôles (a), (b), (c).
+\item \texttt{python -I t4\_test\_physique.py} $\to$ \texttt{t4\_test\_physique\_sortie.txt} : le test de \texttt{PHYSICS.md}.
+\end{itemize}
+Limites : la preuve dépend de T1 (preuve écrite, relue par un modèle d'une autre famille, pas par un humain), des
+quatre résultats cités, et de l'exactitude de notre implémentation (contrôlée par l'exemple publié et par la somme
+nulle des ordres). Rien n'est formalisé en Lean.
+
+\end{document}

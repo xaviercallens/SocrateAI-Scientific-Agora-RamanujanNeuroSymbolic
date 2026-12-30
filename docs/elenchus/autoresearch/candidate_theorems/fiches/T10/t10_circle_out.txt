@@ -1,0 +1,21 @@
+﻿R_1(16m) == R_1(m) for all m <= N/16: True
+R_2(16m) == R_2(m) for all m <= N/16: True
+R_3(16m) == R_3(m) for all m <= N/16: True
+R_4(16m) == R_4(m) for all m <= N/16: True
+R_5(16m) == R_5(m) for all m <= N/16: True
+R_6(16m) == R_6(m) for all m <= N/16: True
+R_7(16m) == R_7(m) for all m <= N/16: True
+
+s = 5: delta_2 by class mod 16 (min over residues mod 256 in the class):
+    {0: 0.0, 1: 0.1172, 2: 0.7031, 3: 2.1094, 4: 3.1641, 5: 1.8984, 6: 0.0, 7: 0.0, 8: 0.0, 9: 0.1172, 10: 0.7031, 11: 2.1094, 12: 3.1641, 13: 1.8984, 14: 0.0, 15: 0.0}
+  window [4000, 8000], n not 0, 8 mod 16, S(n) > 0: 356 values; mean ratio R/(S J) = 0.9898, min = 0.1754, max = 1.9878
+  window [200000, 400000], n not 0, 8 mod 16, S(n) > 0: 17856 values; mean ratio R/(S J) = 1.0000, min = 0.4924, max = 1.5900
+  n < 2000, 16 not | n, with S(n) = 0: classes mod 16 = [6, 7, 8, 14, 15]
+  n in [N/2, N], n not 0, 8 mod 16, R_5(n) = 0: 50000; classes mod 16: [6, 7, 14, 15]
+
+s = 7: delta_2 by class mod 16 (min over residues mod 256 in the class):
+    {0: 0.0, 1: 0.0103, 2: 0.0923, 3: 0.4614, 4: 1.3843, 5: 2.4917, 6: 2.4917, 7: 1.0679, 8: 0.0, 9: 0.0103, 10: 0.0923, 11: 0.4614, 12: 1.3843, 13: 2.4917, 14: 2.4917, 15: 1.0679}
+  window [4000, 8000], n not 0, 8 mod 16, S(n) > 0: 500 values; mean ratio R/(S J) = 0.9997, min = 0.4337, max = 1.7103
+  window [200000, 400000], n not 0, 8 mod 16, S(n) > 0: 25000 values; mean ratio R/(S J) = 1.0000, min = 0.6598, max = 1.3185
+  n < 2000, 16 not | n, with S(n) = 0: classes mod 16 = [8]
+  n in [N/2, N], n not 0, 8 mod 16, R_7(n) = 0: 0; classes mod 16: []

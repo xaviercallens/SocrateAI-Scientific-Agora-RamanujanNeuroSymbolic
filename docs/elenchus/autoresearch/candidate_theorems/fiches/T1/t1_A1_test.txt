@@ -1,0 +1,23 @@
+﻿controls: rho1 = Baxter rho1: True ; rho2 = Baxter rho2: True
+T_A1 = -x f(-x,-x^4)(j2 j7/j3)(x^3)/Q(x^3)^2 : True
+T_A1 first terms: [0, -1, 1, 0, -2, 3, 0, -4, 5, 0, -9, 11, 0, -17, 21, 0]
+L3 control (ordered): theta log kappa = rho-bar * theta log z : True
+L3 control (disordered): theta log kappa_d = rho_d * theta log z_d : True
+rho_d as a series in z: ['0', '1', '-7', '58', '-519', '4856', '-46780']
+
+L2 controls:
+  R in span(1, rho1, rho2): ({'1': Fraction(0, 1), 'rho1': Fraction(1, 1), 'rho2': Fraction(-1, 1)}, True)
+  rho-bar in span(1, rho1, rho2): ({'1': Fraction(0, 1), 'rho1': Fraction(1, 3), 'rho2': Fraction(2, 3)}, True)
+
+L1: T_A1 in the span of the whole library (11 functions, rational constants)?
+  result: inconsistent on the first 40 coefficients (no relation)
+L1': with x and x^2 times the main quantities (23 functions): no relation
+
+C2: (T_A1 - T_c)/R_B as s -> 0 (mpmath, 60 digits)
+  1/s=40: (T_A1-T_c)/R_B = -0.0552614931403683, (rho1-rho_c)/R_B = 0.666666666667, (rho2-rho_c)/R_B = -0.333333333333
+  1/s=80: (T_A1-T_c)/R_B = -0.0569338302342949, (rho1-rho_c)/R_B = 0.666666666667, (rho2-rho_c)/R_B = -0.333333333333
+  1/s=120: (T_A1-T_c)/R_B = -0.0569401074327696, (rho1-rho_c)/R_B = 0.666666666667, (rho2-rho_c)/R_B = -0.333333333333
+  1/s=160: (T_A1-T_c)/R_B = -0.0569401309945388, (rho1-rho_c)/R_B = 0.666666666667, (rho2-rho_c)/R_B = -0.333333333333
+  candidate closed form lambda = -1/(3 sqrt5 phi^2) = -0.0569401310833123 (fitted after seeing the numbers; |diff| at 1/s=160: 8.88e-11)
+  equivalently T_A1/rho2 = -phi^2/sqrt5 - phi*R_B + ... : (T_A1/rho2 + phi^2/sqrt5)/R_B at 1/s=160 = -1.61803398895, -phi = -1.61803398875
+  critical values: T_c = -(1+sqrt5)/10 = -phi/5 = -0.323606797749979; rho_c = 1/(sqrt5 phi) = 0.276393202250021

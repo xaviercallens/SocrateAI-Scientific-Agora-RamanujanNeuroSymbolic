@@ -1,0 +1,2 @@
+﻿NW = 300000: w(b) = 2(1+chi7(3b+2)) c(b) mod 7 for all b <= NW with 7 not | 3b+2: True
+   T7 classes: w(b) = 0 mod 7 on 16072/16072

@@ -1,0 +1,19 @@
+﻿(P1) Poisson form vs real-space sum
+  Gaussian alpha=0.7, z=0.8: real 0.0188629173122206  Fourier 0.0188629173122206
+  Gaussian alpha=0.3, z=1.5: real 8.24849222692869e-6  Fourier 8.24849222692869e-6
+  r^-6, z=1.0: real (e<=6000, truncated) 0.689127700973  Fourier 0.689127700883
+(P2) Lennard-Jones couplings (illustrative parameters), a0 = 1.42 A, d = 3.35 A, eps = 2.4 meV
+  sigma=3.3: T(z) changes sign at z* = 5.12461 A (T>0 below); J1=0.62832 J2=-8.0529e-7 J3=-2.1267e-11 meV; E(AA)-E(AB)=0.62832 meV/atom, E(ABC)-E(AB)=8.0527e-7 meV/atom
+  sigma=3.4: T(z) changes sign at z* = 5.38437 A (T>0 below); J1=0.93613 J2=-8.4518e-7 J3=-2.4907e-11 meV; E(AA)-E(AB)=0.93613 meV/atom, E(ABC)-E(AB)=8.4515e-7 meV/atom
+  sigma=3.5: T(z) changes sign at z* = 5.65123 A (T>0 below); J1=1.3684 J2=-8.4297e-7 J3=-2.8905e-11 meV; E(AA)-E(AB)=1.3684 meV/atom, E(ABC)-E(AB)=8.4294e-7 meV/atom
+  repulsive r^-12 alone at z = d, 2d: ['9.8249e-8', '6.2858e-14']  attractive part -r^-6: ['-2.5528e-5', '-2.1108e-10']
+(P3) Gaussian bilayer, continuous shift: R = (E_SP - E_AB)/(E_AA - E_AB)
+  alpha a0^2 = 0.3: (E_SP-E_AB)/(E_AA-E_AB) = 0.111111;  E_AA > E_SP > E_AB: True
+  alpha a0^2 = 0.6: (E_SP-E_AB)/(E_AA-E_AB) = 0.11111;  E_AA > E_SP > E_AB: True
+  alpha a0^2 = 1.0: (E_SP-E_AB)/(E_AA-E_AB) = 0.110562;  E_AA > E_SP > E_AB: True
+  alpha a0^2 = 1.5: (E_SP-E_AB)/(E_AA-E_AB) = 0.100997;  E_AA > E_SP > E_AB: True
+  alpha a0^2 = 2.0: (E_SP-E_AB)/(E_AA-E_AB) = 0.0681583;  E_AA > E_SP > E_AB: True
+  alpha a0^2 = 3.0: (E_SP-E_AB)/(E_AA-E_AB) = -0.0665274;  E_AA > E_SP > E_AB: False
+  alpha a0^2 = 5.0: (E_SP-E_AB)/(E_AA-E_AB) = -0.400981;  E_AA > E_SP > E_AB: False
+  alpha a0^2 = 8.0: (E_SP-E_AB)/(E_AA-E_AB) = -0.723158;  E_AA > E_SP > E_AB: False
+  DFT/RPA values quoted in Nery-Calandra-Mauri Table II: SP 1.58 / AA 9.7 (LDA) = 0.1629 ; 1.53 / 8.8 (RPA) = 0.1739

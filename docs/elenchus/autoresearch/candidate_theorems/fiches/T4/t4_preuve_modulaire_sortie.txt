@@ -1,0 +1,26 @@
+﻿=== s r=3 (odd part of A0): 5 terms
+  prefactor consistency (s_j - E_j constant): True  value {Fraction(-1, 15)}
+  Robins conditions hold for all f_j on Gamma_1(60)
+  cusps of Gamma_1(60): 80 (formula 80); sum of widths 1152 (index 1152)
+  total order of every f_j is 0: True;  B = -68
+  identity needs y^0..y^68 (ORD at infinity > -B = 68); checked y^0..y^199: all zero = True
+=== s r=5 (odd part of A2): 4 terms
+  prefactor consistency (s_j - E_j constant): True  value {Fraction(-11, 15)}
+  Robins conditions hold for all f_j on Gamma_1(60)
+  cusps of Gamma_1(60): 80 (formula 80); sum of widths 1152 (index 1152)
+  total order of every f_j is 0: True;  B = -74
+  identity needs y^0..y^74 (ORD at infinity > -B = 74); checked y^0..y^199: all zero = True
+=== 1/s r=1 (even part of B1): 5 terms
+  prefactor consistency (s_j - E_j constant): True  value {Fraction(-4, 15)}
+  Robins conditions hold for all f_j on Gamma_1(60)
+  cusps of Gamma_1(60): 80 (formula 80); sum of widths 1152 (index 1152)
+  total order of every f_j is 0: True;  B = -68
+  identity needs y^0..y^68 (ORD at infinity > -B = 68); checked y^0..y^199: all zero = True
+=== 1/s r=3 (odd part of B0): 4 terms
+  prefactor consistency (s_j - E_j constant): True  value {Fraction(1, 15)}
+  Robins conditions hold for all f_j on Gamma_1(60)
+  cusps of Gamma_1(60): 80 (formula 80); sum of widths 1152 (index 1152)
+  total order of every f_j is 0: True;  B = -74
+  identity needs y^0..y^74 (ORD at infinity > -B = 74); checked y^0..y^199: all zero = True
+ALL FOUR IDENTITIES PROVED (given T1 and the cited theorems): True
+time 0.6 s

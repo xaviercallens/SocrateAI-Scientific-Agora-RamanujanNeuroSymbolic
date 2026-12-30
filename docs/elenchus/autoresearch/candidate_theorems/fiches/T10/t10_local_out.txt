@@ -1,0 +1,88 @@
+﻿(1) congruence lower bounds k_M(r) (w(n) >= k_M(n mod M))
+  H76 M=16: |R_M|=3, max k_M = 8 at r in [8]
+      k_16 by r = [0, 1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 4, 5, 6, 7]
+  H76 M=32: |R_M|=6, max k_M = 8 at r in [8, 24]
+  H76 M=64: |R_M|=10, max k_M = 8 at r in [8, 24, 40, 56]
+  H76 M=128: |R_M|=18, max k_M = 8 at r in [8, 24, 40, 56, 72, 88, 104, 120]
+  H76 M=9: |R_M|=4, max k_M = 3 at r in [3, 6]
+  H76 M=27: |R_M|=11, max k_M = 3 at r in [3, 6, 12, 15, 21, 24]
+  H76 M=81: |R_M|=31, max k_M = 3 at r in [3, 6, 12, 15, 21, 24, 27, 30, 33, 39, 42, 48]
+  H76 M=25: |R_M|=11, max k_M = 2 at r in [2, 3, 5, 7, 8, 10, 12, 13, 15, 17, 18, 20]
+  H76 M=49: |R_M|=22, max k_M = 3 at r in [7, 14, 21, 28, 35, 42]
+  H107 M=16: |R_M|=4, max k_M = 4 at r in [7, 15]
+      k_16 by r = [0, 1, 2, 3, 1, 2, 3, 4, 2, 1, 2, 3, 3, 2, 3, 4]
+  H107 M=32: |R_M|=7, max k_M = 4 at r in [7, 15, 23, 28, 31]
+  H107 M=64: |R_M|=12, max k_M = 4 at r in [7, 15, 23, 28, 31, 39, 47, 55, 60, 63]
+  H107 M=128: |R_M|=23, max k_M = 4 at r in [7, 15, 23, 28, 31, 39, 47, 55, 60, 63, 71, 79]
+  H107 M=9: |R_M|=4, max k_M = 3 at r in [3, 6]
+  H107 M=27: |R_M|=10, max k_M = 3 at r in [3, 6, 9, 12, 15, 18, 21, 24]
+  H107 M=81: |R_M|=28, max k_M = 3 at r in [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36]
+  H107 M=25: |R_M|=11, max k_M = 2 at r in [2, 3, 5, 7, 8, 10, 12, 13, 15, 17, 18, 20]
+  H107 M=49: |R_M|=22, max k_M = 3 at r in [7, 14, 21, 28, 35, 42]
+  H109 M=16: |R_M|=4, max k_M = 4 at r in [7, 15]
+      k_16 by r = [0, 1, 2, 3, 1, 2, 3, 4, 2, 1, 2, 3, 3, 2, 3, 4]
+  H109 M=32: |R_M|=7, max k_M = 4 at r in [7, 15, 23, 28, 31]
+  H109 M=64: |R_M|=12, max k_M = 4 at r in [7, 15, 23, 28, 31, 39, 47, 55, 60, 63]
+  H109 M=128: |R_M|=23, max k_M = 4 at r in [7, 15, 23, 28, 31, 39, 47, 55, 60, 63, 71, 79]
+  H109 M=9: |R_M|=4, max k_M = 3 at r in [3, 6]
+  H109 M=27: |R_M|=10, max k_M = 3 at r in [3, 6, 9, 12, 15, 18, 21, 24]
+  H109 M=81: |R_M|=28, max k_M = 3 at r in [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36]
+  H109 M=25: |R_M|=11, max k_M = 2 at r in [2, 3, 5, 7, 8, 10, 12, 13, 15, 17, 18, 20]
+  H109 M=49: |R_M|=22, max k_M = 3 at r in [7, 14, 21, 28, 35, 42]
+  H166 M=16: |R_M|=4, max k_M = 4 at r in [7, 15]
+      k_16 by r = [0, 1, 2, 3, 1, 2, 3, 4, 2, 1, 2, 3, 3, 2, 3, 4]
+  H166 M=32: |R_M|=7, max k_M = 4 at r in [7, 15, 23, 28, 31]
+  H166 M=64: |R_M|=12, max k_M = 4 at r in [7, 15, 23, 28, 31, 39, 47, 55, 60, 63]
+  H166 M=128: |R_M|=23, max k_M = 4 at r in [7, 15, 23, 28, 31, 39, 47, 55, 60, 63, 71, 79]
+  H166 M=9: |R_M|=4, max k_M = 3 at r in [3, 6]
+  H166 M=27: |R_M|=11, max k_M = 3 at r in [3, 6, 12, 15, 21, 24]
+  H166 M=81: |R_M|=31, max k_M = 3 at r in [3, 6, 12, 15, 21, 24, 27, 30, 33, 39, 42, 48]
+  H166 M=25: |R_M|=11, max k_M = 2 at r in [2, 3, 5, 7, 8, 10, 12, 13, 15, 17, 18, 20]
+  H166 M=49: |R_M|=22, max k_M = 3 at r in [7, 14, 21, 28, 35, 42]
+  H76: k_128(r) == k_16(r mod 16) for all r with 16 not | r: True
+  H76: k_16(r) == r mod 8 for r mod 8 != 0, k_16(8) = 8: True
+
+(2) H76 small table and the class 9 mod 16
+  T up to 200: [1, 9, 16, 49, 81, 144, 169]
+  elements of T that are 9 mod 16, up to 400: [9, 169, 361]
+  n = 9 mod 16, n < 169: (n, w(n), 1 + w((n-9)/16)): [(9, 1, 1), (25, 2, 2), (41, 3, 3), (57, 4, 4), (73, 5, 5), (89, 6, 6), (105, 7, 7), (121, 8, 8), (137, 9, 9), (153, 2, 2)]
+  all equal: True
+  representations: 121 -> [(9, 16, 16, 16, 16, 16, 16, 16)] ; 137 -> [(1, 1, 1, 1, 1, 1, 1, 49, 81), (1, 1, 1, 9, 9, 9, 9, 49, 49), (1, 1, 9, 9, 9, 9, 9, 9, 81)]
+  w(105), w(121), w(137) = 7 8 9
+  m <= 20000, m mod 16 not in {0,7,8,15}, w(m) > 6: [105, 121, 137]
+  residues {0,7,8,15} cap {1,2,9,10} (m and m-10 both bad) is empty: True
+
+(3) below 81: number of terms = n (mod 3) for H107 and H109
+  H107: T below 81 = [1, 4, 16, 25, 64], all = 1 mod 3: True
+  H107: n < 81 with w >= 6: [(15, 6), (39, 6), (60, 6), (63, 6), (78, 6)]
+  H107: w(n) = n mod 3 (mod 3) for all n < 81: True
+  H109: T below 81 = [1, 4, 16, 49, 64], all = 1 mod 3: True
+  H109: n < 81 with w >= 6: [(15, 6), (27, 6), (30, 6), (31, 7), (39, 6), (42, 6), (43, 7), (45, 6), (46, 7), (47, 8), (60, 6), (63, 6), (75, 6), (78, 6), (79, 7)]
+  H109: w(n) = n mod 3 (mod 3) for all n < 81: True
+
+(4) 4-descent families (H166, H107)
+  H166: w(59) = 5; a shortest representation: (1, 4, 9, 9, 36)
+  H166: w(236) = 5; a shortest representation: (1, 1, 9, 81, 144)
+  H166: w(286) = 5; a shortest representation: (1, 4, 9, 16, 256)
+  H166: w(466) = 5; a shortest representation: (1, 1, 64, 144, 256)
+  H166: w(71) = 5; a shortest representation: (1, 1, 1, 4, 64)
+  H166: w(284) = 4; a shortest representation: (1, 81, 81, 121)
+  H166: odd elements = 1 mod 8: True; even elements are 4*T: True
+  H107: w(11) = 5; a shortest representation: (1, 1, 1, 4, 4)
+  H107: w(44) = 5; a shortest representation: (1, 1, 1, 16, 25)
+  H107: w(14) = 5; a shortest representation: (1, 1, 4, 4, 4)
+  H107: w(15) = 6; a shortest representation: None
+  H107: w(60) = 6; a shortest representation: None
+  H107: w(240) = 6; a shortest representation: None
+  H107: w(960) = 5; a shortest representation: (4, 81, 81, 169, 625)
+  H107: odd elements = 1 mod 8: True; even elements are 4*T: True
+
+(5) bounded Lean candidates (rama_check/keep_lean_batch1.jsonl), re-evaluated
+  H76 (n <= 300): statement true in Python: True
+   H107 n<=400 with w=6: [15, 39, 60, 63, 78, 159, 240]
+  H107 (n <= 400): statement true in Python: True
+  H109 (n <= 300): statement true in Python: True
+  H166 (n <= 300): statement true in Python: True
+
+(6) Candido's identity
+  x^4+y^4+(x+y)^4 - 2(x^2+xy+y^2)^2 expands to 0

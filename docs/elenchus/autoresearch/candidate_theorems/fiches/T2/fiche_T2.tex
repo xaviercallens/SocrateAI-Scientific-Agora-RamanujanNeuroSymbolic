@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=3em
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{corollaire}[theoreme]{Corollaire}
+\newtheorem{conjecture}[theoreme]{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}[1]{[\,#1\,]}
+
+\newenvironment{statut}{\begin{center}\begin{minipage}{0.94\linewidth}\hrule\smallskip\small}{\smallskip\hrule\end{minipage}\end{center}}
+
+\title{Fiche T2 : tout empilement de Barlow est encadré\\ par le cubique (ABC) et l'hexagonal (AB),\\ à toute échelle gaussienne\\[3pt]
+\large Hypothèses H103, H104, H132}
+\author{Rédigé par un agent IA (Claude), 30 décembre 2026 \\ \small aucune relecture humaine}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{statut}
+\textbf{Statut.} Énoncé \emph{démontré (preuve écrite ici, vérifiée pas à pas par l'agent, non formalisée, non relue par un humain)}.
+La même preuve figure déjà dans deux dépôts du porteur du projet (H103/H104 ici ; \texttt{K\_stacking\_extremes} dans
+FrustratedMatter, relue par un modèle d'une autre famille, verdict << accept with notes >>). Le cas << tous $\alpha$,
+toutes périodes, borne supérieure HCP >> est \emph{introuvable dans les sources consultées} ; Bétermin--Petrache (2017)
+donnent la borne inférieure pour $\alpha$ assez grand, ou pour les périodes $\le 3$. Ajouté dans cette fiche (travail
+de l'agent, pas une revendication) : une preuve de convexité en une ligne, des formes quantitatives optimales quand
+$x\to0$, l'extension aux empilements non périodiques, une preuve écrite de H132 pour toutes les périodes (déjà signalée par le
+vérificateur de FrustratedMatter, dont le texte n'a pas été lu ici), et le test physique de PHYSICS.md.
+\end{statut}
+
+\section{Énoncé}
+
+Un empilement est une suite $s:\Z\to\{A,B,C\}$ (positions des couches triangulaires). Il est \emph{de Barlow} si
+$s_i\neq s_{i+1}$ pour tout $i$. Pour $s$ périodique on pose $\rho_k(s)=\#\{i\in\Z/L:\ s_i=s_{i+k}\}/L$. On note
+$\ind{d\mid k}$ l'indicatrice de << $d$ divise $k$ >> et, pour $0<x<1$,
+\[
+D_s(x)=\sum_{k\ge1}\bigl(\rho_k(s)-\ind{3\mid k}\bigr)x^{k^2},\qquad
+U_s(x)=\sum_{k\ge1}\bigl(\rho_k(s)-\ind{2\mid k}\bigr)x^{k^2}.
+\]
+
+\begin{theoreme}[T2 = H103 + H104 + H132]\label{thm:T2}
+Soit $0<x<1$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item (H103) Pour tout $s$ de Barlow, $D_s(x)\ge0$, avec égalité si et seulement si $s$ est ABC ou ACB répété.
+\item (H104) Pour tout $s$ de Barlow, $U_s(x)\le0$, avec égalité si et seulement si $s_{i+2}=s_i$ pour tout $i$ (HCP).
+\item (H132) Sans contrainte d'adjacence, $D_s(x)\ge0$ reste vrai, avec le même cas d'égalité, pour toute période.
+\end{enumerate}
+\end{theoreme}
+
+\begin{corollaire}[énergies]\label{cor:energies}
+Couches triangulaires $\Lambda$ (pas quelconque), décalage $\tau$ entre deux positions ($3\tau\in\Lambda$, $\tau\notin\Lambda$),
+espacement $h>0$, potentiel $e^{-\alpha r^2}$, $\alpha>0$, et $x=e^{-\alpha h^2}$. L'énergie par particule vaut
+\[
+E_s(\alpha)=E_{\mathrm{ABC}}(\alpha)+\bigl(\theta_\Lambda(\alpha)-\theta_{\Lambda+\tau}(\alpha)\bigr)\,D_s(x),
+\qquad \theta_{\Lambda+v}(\alpha)=\sum_{\lambda\in\Lambda}e^{-\alpha|\lambda+v|^2},
+\]
+et $\theta_\Lambda>\theta_{\Lambda+\tau}$ (Poisson). Donc $E_{\mathrm{ABC}}\le E_s\le E_{\mathrm{AB}}$ pour tout $\alpha$, tout $h$ et
+tout pas, et de même pour toute fonction complètement monotone de $r^2$ (mélange positif non nul de gaussiennes, par
+Bernstein) dont les sommes convergent, par exemple $r^{-p}$ avec $p>3$, ou Yukawa $e^{-\kappa r}/r$ (complètement monotone en $r$, donc en $r^2$).
+\end{corollaire}
+
+\section{Ce qui est connu}
+
+\begin{itemize}[nosep]
+\item \textbf{Bétermin--Petrache}, arXiv~1607.08716 (J.~Math.~Phys.~2017), \emph{lu} (Thm~1.1, Déf.~2.3, preuve §2.4,
+Ex.~2.6). Le cadre : couches $\Lambda_0$ décalées par un ensemble $H$ << de mêmes symétries >>, et $s$ \emph{quelconque} (couches
+voisines égales permises, donc le cadre de H132). (1)--(2) : les $s$ $|H|$-périodiques bijectifs minimisent $\theta$ si
+$\alpha\ge 1/(2\pi t^2)$ (leur convention $e^{-\pi\alpha r^2}$), c'est-à-dire $x\le e^{-1/2}\approx0{,}6065$ ; (3) : pour tout
+$\alpha$, mais seulement parmi les périodes $\le|H|$ ; Ex.~2.6 : $\theta_{\mathrm{FCC}}<\theta_{\mathrm{HCP}}$ pour tout $\alpha$. La preuve
+utilise la convexité \emph{en l'indice de couche} de $k\mapsto e^{-\pi\alpha t^2k^2}$, puis un résultat de
+Brauchart--Hardin--Saff. Rien sur le maximum (HCP).
+\item \textbf{Robles-Navarro, Cooper, Travesset, Schwerdtfeger}, arXiv~2611.07197 : HCP maximal, numériquement, pour
+Lennard-Jones (registre : lu ; non relu ici).
+\item \textbf{Middlemas, Stillinger, Torquato}, arXiv~1810.09883, \emph{lu} : l'indicateur d'hyperuniformité $\bar\Lambda$
+des empilements de Barlow est, \emph{numériquement}, entre ceux du FCC et du HCP et presque linéaire en la fraction
+d'amas cubiques. Leur modèle << amas non corrélés >> est la chaîne de Markov de la §3.5.
+\item \textbf{Dépôts du porteur du projet.} Les fichiers \texttt{H103.md}, \texttt{H104.md} et \texttt{H132.md} du registre
+(preuve sur papier, contrôle exact sur 1365 mots, 19 échelles) ; dans le dépôt FrustratedMatter, le dossier
+\texttt{experiments/}\linebreak[0]\texttt{K\_stacking\_extremes}
+(\texttt{PROPOSITION.md}, \texttt{RESULT.md}, \texttt{VERIFY.md}, lus) : même preuve, compléments après relecture
+(positivité des facteurs, mélanges, $\tau\notin\Lambda$). Le vérificateur y note déjà que (a) n'utilise pas l'adjacence.
+\end{itemize}
+
+\section{Plus loin en mathématiques}
+
+\subsection{La preuve, écrite et vérifiée pas à pas}
+
+\textbf{Étape 1 (mesure spectrale).} Soit $\omega=e^{2i\pi/3}$ et $z_i=\omega^{s_i}$ (A, B, C $\mapsto 0,1,2$). Comme
+$1+\omega^m+\omega^{2m}=3\,\ind{3\mid m}$, on a $\ind{s_i=s_j}=\tfrac13\bigl(1+2\,\mathrm{Re}(z_i\bar z_j)\bigr)$, donc
+$\rho_k=\tfrac13+\tfrac23\,\mathrm{Re}\,c_k$ avec $c_k=\frac1L\sum_i z_{i+k}\bar z_i$. La suite $(c_k)$ est de type positif
+($c_k=\sum_{j}|\hat z_j|^2e^{2i\pi jk/L}$, Parseval sur $\Z/L$, $c_0=1$). Il existe donc une probabilité $\mu$ sur le cercle avec
+$\mathrm{Re}\,c_k=\int\cos(2\pi kf)\,d\mu(f)$. Image par $u=\cos2\pi f$ :
+\[
+\rho_k=\int_{[-1,1]}T_k(u)\,dw(u),\qquad w=\tfrac13\delta_1+\tfrac23\nu,\quad \nu\ \text{probabilité sur }[-1,1],
+\]
+où $T_k$ est le polynôme de Tchebychev ($T_k(\cos\phi)=\cos k\phi$). \emph{Vérifié :} pour un empilement non périodique dont
+les fréquences $\rho_k$ existent (par exemple un processus stationnaire), $(c_k)$ reste de type positif et Herglotz donne la
+même représentation ; tout ce qui suit s'applique donc aussi.
+
+\textbf{Étape 2 (contraintes).} $\rho_1=\int u\,dw$ et $\rho_2=\int(2u^2-1)\,dw$, d'où
+\[
+\textstyle\int u\,d\nu=\tfrac{3\rho_1-1}{2},\qquad \int u^2d\nu=\tfrac{1+3\rho_2}{4}.
+\]
+Barlow : $\rho_1=0$, donc $\nu$ est de moyenne $-\tfrac12$ et de variance $\tfrac34\rho_2$.
+
+\textbf{Étape 3 (la fonction thêta).} Avec $\Theta(u)=1+2\sum_{k\ge1}x^{k^2}T_k(u)$ on a
+$S(s):=\sum_{k\in\Z}\rho_kx^{k^2}=\int\Theta\,dw$ et $D_s=\tfrac12\bigl(S(s)-S(\mathrm{ABC})\bigr)$, $U_s=\tfrac12\bigl(S(s)-S(\mathrm{AB})\bigr)$.
+Produit triple de Jacobi (classique, non reprouvé) : $\Theta(u)=\prod_{n\ge1}\Phi_n(u)$,
+$\Phi_n(u)=(1-x^{2n})\bigl((1-x^{2n-1})^2+2x^{2n-1}(u+1)\bigr)$.
+
+\begin{lemme}[convexité à toute échelle]\label{lem:conv}
+Sur $[-1,1]$, $\Theta$ est un polynôme infini en $(u+1)$ à coefficients $\ge0$ ; donc $\Theta,\Theta',\Theta'',\Theta'''\ge0$.
+De plus
+\[
+\Theta''(u)=\Theta(u)\Bigl[\Bigl(\sum_n t_n\Bigr)^2-\sum_n t_n^2\Bigr]>0,\qquad t_n(u)=\frac{\Phi_n'(u)}{\Phi_n(u)}=\frac{2x^{2n-1}}{1+2x^{2n-1}u+x^{4n-2}}>0,
+\]
+et $\min_{[-1,1]}\Theta''=c(x):=\Theta''(-1)=\theta_4(x)\bigl[(\sum t_n)^2-\sum t_n^2\bigr]_{u=-1}$, $t_n(-1)=2y/(1-y)^2$, $y=x^{2n-1}$.
+\end{lemme}
+\begin{proof}
+Chaque $\Phi_n$ est affine en $u+1$ à coefficients $>0$ ; un produit (convergent uniformément sur $[-1,1]$ avec toutes
+ses dérivées, car $\sum x^n<\infty$) de telles séries garde des coefficients $\ge0$. Pour $f=\prod\Phi_n$ avec $\Phi_n''=0$ :
+$(\log f)''=-\sum t_n^2$ et $f''/f=(\log f)''+((\log f)')^2=(\sum t_n)^2-\sum t_n^2$, strictement positif dès que deux
+$t_n$ sont $>0$ ($\sum_{m\ne n}t_mt_n>0$). Enfin $\Theta''$ est croissante, d'où le minimum en $-1$, et
+$\Theta(-1)=\sum(-1)^kx^{k^2}=\theta_4(x)$.
+\end{proof}
+\noindent C'est l'étape que CANDIDATES.md demandait de contrôler ; la preuve du dépôt FrustratedMatter (produits partiels
+$f\,g_N$) est correcte mais plus longue. \emph{Contrôle indépendant} (§3.3) : $\Theta''$ calculée par la série de
+Tchebychev, sans le produit.
+
+\textbf{Étape 4 (bornes).} Barlow. Jensen : $\int\Theta\,d\nu\ge\Theta(-\tfrac12)$, donc $S(s)\ge\frac13\Theta(1)+\frac23\Theta(-\frac12)=S(\mathrm{ABC})$
+(ABC : $\nu=\delta_{-1/2}$). Corde : $\Theta(u)\le\frac{1+u}2\Theta(1)+\frac{1-u}2\Theta(-1)$, intégrée contre $w$ de
+moyenne 0 : $S(s)\le\frac12(\Theta(1)+\Theta(-1))=\sum_{k\ \mathrm{pair}}x^{k^2}=S(\mathrm{AB})$. Égalités : la stricte
+convexité force $\nu=\delta_{-1/2}$, d'où $\rho_k=\frac13+\frac23\cos\frac{2\pi k}3=\ind{3\mid k}$ et $\rho_3=1$ ;
+resp. $w$ portée par $\{\pm1\}$, d'où $\rho_2=1$. Cela prouve (a) et (b).
+
+\textbf{H132, toutes périodes.} Sans contrainte, $\nu$ a pour moyenne $m=\frac{3\rho_1-1}2\ge-\frac12$ ; $\Theta$ convexe
+\emph{et croissante} donne $\int\Theta\,d\nu\ge\Theta(m)\ge\Theta(-\frac12)$, d'où (c) ; égalité seulement si $\rho_1=0$ et
+$\nu=\delta_{-1/2}$, c'est-à-dire ABC. (Le registre ne l'avait contrôlé que pour $L\le10$.)
+
+\textbf{Mélanges.} Pour $\varphi(r^2)=\int e^{-\alpha r^2}d\mu(\alpha)$, $\mu\ge0$ non nulle et somme convergente, Tonelli
+permet d'échanger : $E^\varphi_s-E^\varphi_{\mathrm{ABC}}=\int(\theta_\Lambda-\theta_{\Lambda+\tau})(\alpha)\,D_s(e^{-\alpha h^2})\,d\mu(\alpha)$,
+intégrande $\ge0$ et $>0$ hors ABC. Pour $r^{-p}$ : $r^{-p}=\Gamma(p/2)^{-1}\int_0^\infty\alpha^{p/2-1}e^{-\alpha r^2}d\alpha$.
+
+\subsection{\texorpdfstring{Formes quantitatives (démontrées ; optimales quand $x\to0$)}{Formes quantitatives}}
+
+\begin{proposition}\label{prop:quant}
+Avec $c(x)=\Theta''(-1)$ (lemme~\ref{lem:conv}) :
+\begin{enumerate}[label=(B\arabic*),nosep]
+\item Barlow : $D_s(x)\ge\rho_2(s)\,c(x)/8$ ;
+\item Barlow : $-U_s(x)\ge\bigl(1-\rho_2(s)\bigr)\,c(x)/8$ ;
+\item tout $s$ : $D_s(x)\ge\frac{\rho_1}2\Theta'(-\tfrac12)+\frac{c(x)}8(\rho_2+2\rho_1)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$\Theta-\frac c2u^2$ est convexe. (B1) : $\int\Theta\,d\nu-\Theta(-\frac12)\ge\frac c2\mathrm{Var}(\nu)=\frac{3c}8\rho_2$, puis
+$D_s=\frac13(\int\Theta\,d\nu-\Theta(-\frac12))$. (B2) : $g=\text{corde}-\Theta$ vérifie $g(\pm1)=0$, $g''\le-c$, donc $g(u)\ge\frac c2(1-u^2)$ ;
+$\int(1-u^2)d\nu=\frac34(1-\rho_2)$. (B3) : $\Theta(u)\ge\Theta(-\frac12)+\Theta'(-\frac12)(u+\frac12)+\frac c2(u+\frac12)^2$ intégré contre $\nu$.
+\end{proof}
+\noindent Pour un empilement de Barlow, $\rho_2$ est exactement la fraction d'amas << hexagonaux >> ($s_{i-1}=s_{i+1}$) et
+$1-\rho_2$ celle d'amas << cubiques >>. Donc (B1)--(B2) disent : l'écart à FCC est au moins proportionnel à la fraction
+hexagonale, l'écart à HCP au moins proportionnel à la fraction cubique, avec la même constante. Quand $x\to0$,
+$c(x)\sim8x^4$ et $D_s\sim\rho_2x^4$ : la constante $1/8$ est optimale. \emph{Vérifié numériquement} (50 chiffres, non certifié,
+\texttt{t2\_bornes.py}) : 0 violation pour les 293 classes de suites $(\rho_k)$ de mots de Barlow de longueur $\le14$ et les 2198
+classes de mots quelconques de longueur $\le11$, aux 19 points $x=j/20$ ; plus petit rapport somme/borne $1{,}0000013$
+(ABACBC, $x=0{,}05$) ; $c/(8x^4)=0{,}9999999994$ à $x=0{,}01$. Mais $c(x)\approx\theta_4(x)$ devient minuscule quand $x\to1$
+($c(0{,}95)\approx5{,}5\cdot10^{-15}$) : les bornes sont faibles aux petites échelles.
+
+\subsection{Contrôle indépendant de la convexité aux petites échelles}
+
+\texttt{t2\_convexite.py} calcule $\Theta,\Theta'',\Theta'''$ par la série $1+2\sum x^{k^2}T_k(u)$ (récurrences exactes pour
+$T_k,T_k',T_k'',T_k'''$), \emph{sans} le produit de Jacobi, avec une précision adaptée à $\Theta(-1)=\theta_4(x)$ (jusqu'à 1131
+chiffres), sur 41 valeurs de $u\in[-1,1]$ et 22 valeurs de $x$ ($j/20$, $0{,}99$, $0{,}995$, $0{,}999$). Résultat : $\Theta''>0$
+et $\Theta'''>0$ partout ; le minimum de $\Theta''$ est toujours en $u=-1$ ; l'identité du lemme~\ref{lem:conv} est
+satisfaite à $4{,}5\cdot10^{-61}$ près en relatif. Valeurs de $\Theta''(-1)$ : $0{,}597$ ($x=0{,}6$), $1{,}07\cdot10^{-5}$
+($0{,}9$), $1{,}66\cdot10^{-97}$ ($0{,}99$), $2{,}05\cdot10^{-1057}$ ($0{,}999$). La convexité tient, mais avec une marge
+super-exponentiellement petite : c'est le régime que la méthode de Bétermin--Petrache n'atteint pas.
+
+\subsection{Où la méthode en espace réel s'arrête, et pourquoi 3 est spécial}
+
+\begin{itemize}[nosep]
+\item La convexité de $k\mapsto x^{k^2}$ sur $[1,\infty)$ (leur étape~1.2) équivaut à $x\le e^{-1/2}$. Même la convexité
+\emph{discrète} échoue au-delà : $x-2x^4+x^9<0$ pour $x>0{,}8776$ (second écart en $k=2$), et $1-2x+x^4<0$ pour $x>0{,}5437$
+(en $k=1$). Leur fonction périodisée $F$ n'a pas été examinée ici. La méthode spectrale contourne cela : la convexité
+porte sur $u$, pas sur $k$.
+\item \emph{Limite de la méthode spectrale} (démontré, élémentaire) : avec $n$ positions, $w=\frac1n\delta_1+\frac{n-1}n\nu$ et
+$\nu$ de moyenne $-\frac1{n-1}$ sous la contrainte $\rho_1=0$. La borne de Jensen n'est atteinte que si un mot cyclique a $\nu$
+de Dirac, c'est-à-dire si tous les $\cos(2\pi j/n)$, $j\ne0$, sont égaux : seulement $n\le3$. Pour $n=4$ la borne n'est pas
+atteinte, ce qui est cohérent avec l'échec noté pour H135 (dont la géométrie n'a pas été relue ici). Bétermin--Petrache, eux, traitent tout $|H|$ quand $\alpha$ est grand : les deux
+méthodes sont complémentaires.
+\item \emph{Cas $n=2$} (démontré, élémentaire ; non contrôlé numériquement) : par exemple des couches carrées décalées de
+$(\frac12,\frac12)$ (Bétermin--Petrache §2.3). Alors $w=\frac12\delta_1+\frac12\nu$, $\nu$ de moyenne $2\rho_1-1\ge-1$, et
+$\Theta$ croissante donne $\int\Theta\,d\nu\ge\Theta(-1)$ : l'empilement alterné minimise parmi \emph{toutes} les périodes, pour
+tout $\alpha$ (couches voisines égales permises).
+\end{itemize}
+
+\subsection{Empilements désordonnés (illustration)}
+Chaîne de Markov stationnaire sur les pas $s_{i+1}-s_i\in\{\pm1\}$ mod 3, qui garde le sens avec probabilité $p$ (amas
+cubique) : $p=1$ FCC, $p=0$ HCP, $p=\frac12$ empilement aléatoire, $\rho_2=1-p$. C'est le modèle << amas non corrélés >> de
+1810.09883. Calcul exact des $\rho_k$ par matrice de transfert (\texttt{t2\_bornes.py}) : $D\ge0\ge U$ en
+$x\in\{0{,}3;0{,}6;0{,}9;0{,}95\}$ pour $p\in\{0,\frac14,\frac12,\frac34,1\}$, comme le prévoit l'extension de l'étape~1.
+
+\section{Plus loin en physique}
+
+\textbf{Travaux du porteur du projet.} FrustratedMatter \texttt{K\_stacking\_extremes} : même théorème, énoncé pour toute
+échelle, tout espacement, et les mélanges positifs de gaussiennes ; contrôle K4 : un poids négatif renverse l'ordre.
+Le README y nomme microgels, polymères en étoile, colloïdes enrobés, atomes habillés de Rydberg (non relu ici).
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.50\linewidth}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}}
+\toprule
+lien & label & raison \\
+\midrule
+énergie $T=0$ du modèle à cœur gaussien (GCM), potentiels complètement monotones & DIRECT & le corollaire \emph{est} cette énergie \\
+modèle axial (ANNNI) des polytypes avec $J_k=(\theta_\Lambda-\theta_{\Lambda+\tau})x^{k^2}$ & DIRECT & identité exacte, voir test \\
+$\bar\Lambda$ (hyperuniformité) entre FCC et HCP, linéaire en $\rho_2$ (1810.09883) & PLAUSIBLE & même structure ; poids $re^{-\beta r^2}$ non complètement monotone \\
+métaux, SiC, graphite réel & NONE & couplages de signes variables \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Le test de PHYSICS.md} (\texttt{t2\_physique.py}). GCM $v(r)=e^{-r^2}$ ($\varepsilon=\sigma=1$), espacement idéal,
+densités $\rho^*\in\{0{,}05;0{,}1;\pi^{-3/2};0{,}5;1;3;6\}$. Sommes directes 3D (énumération des points, 40 chiffres) pour
+ABC, AB, ABAC (dhcp), ABCACB (6H), et FCC, BCC construits comme réseaux de Bravais à partir de coordonnées cubiques.
+\emph{Écart au protocole :} aucune valeur publiée de $E_{\mathrm{HCP}}-E_{\mathrm{FCC}}$ du GCM n'a été trouvée dans les sources
+consultées (cond-mat/0506012, lu, dit seulement que le HCP est << légèrement moins favorisé >>) ; l'ajustement porte donc sur
+notre propre somme directe, ancrée sur un fait publié : $E_{\mathrm{FCC}}=E_{\mathrm{BCC}}$ à $\rho^*=\pi^{-3/2}$ (Stillinger, cité
+par cond-mat/0506012). Résultats :
+\begin{itemize}[nosep]
+\item ancre : $E_{\mathrm{BCC}}-E_{\mathrm{FCC}}=5{,}9\cdot10^{-41}$ à $\rho^*=\pi^{-3/2}$, $>0$ en dessous, $<0$ au-dessus ; ABC empilé $=$ FCC de Bravais à $10^{-37}$ près ;
+\item $A$ ajusté sur la seule différence HCP--FCC $=\theta_\Lambda-\theta_{\Lambda+\tau}$ à $10^{-24}$ près ou mieux ; prédictions dhcp et 6H $=$ sommes directes à $\le2\cdot10^{-23}$ près en relatif ;
+\item rapport dhcp/HCP, prédit $=$ direct : $0{,}5000$ ($\rho^*=0{,}05$), $0{,}49999907$ ($\pi^{-3/2}$), $0{,}4924$ ($1$), $0{,}4286$ ($3$), $0{,}3479$ ($6$), contre $\frac12$ pour le modèle réduit à $J_2$ ;
+\item ordre FCC $<$ 6H $<$ dhcp $<$ HCP à toutes ces densités, y compris $\rho^*=3$ et $6$ ($x=0{,}668$ et $0{,}775$, hors du domaine de Bétermin--Petrache).
+\end{itemize}
+\emph{Lecture honnête.} Pour une gaussienne l'identité est exacte : le test valide l'assemblage (codes, formule), pas une
+hypothèse physique. Il montre en revanche qu'un modèle axial réduit au seul $J_2$ se trompe de 30\,\% sur dhcp/HCP à
+$\rho^*=6$. Ces densités élevées sont dans la phase BCC (ou fluide) du GCM : FCC n'y est minimal que \emph{parmi les
+empilements}, pas globalement.
+
+\section{Ce qui reste à faire}
+
+\begin{enumerate}[nosep]
+\item \textbf{L'ordre intermédiaire.} Entre ABC et AB, l'ordre de deux empilements dépend de l'échelle (H105). Question :
+pour quelles paires $(s,s')$ a-t-on $D_s\le D_{s'}$ pour tout $x$ ? \emph{Premier pas :} $D_s-D_{s'}=\frac13\int\Theta\,d(\nu_s-\nu_{s'})$ ;
+comme $\Theta$ a toutes ses dérivées $\ge0$ en $u+1$, une condition suffisante est que $\nu_s$ domine $\nu_{s'}$ pour l'ordre
+<< croissant-convexe d'ordre supérieur >> ; tester cela sur les mots de longueur $\le12$.
+\item \textbf{Quatre positions et plus (H135).} La borne spectrale n'est pas atteinte pour $n\ge4$. \emph{Premier pas :}
+calculer exactement $\min_\nu\int\Theta\,d\nu$ sous les contraintes de moments réalisables (problème de moments sur
+$[-1,1]$) et comparer à ABCD.
+\item \textbf{Formalisation.} Le lemme~\ref{lem:conv} et l'étape~4 n'utilisent que Jensen, la corde d'une fonction
+convexe et des séries à coefficients positifs. \emph{Premier pas :} énoncer en Lean~4/Mathlib la version << mesure finie
+$w$ sur $[-1,1]$, $\Theta$ remplacée par un produit fini $\prod_{n\le N}\Phi_n$ >> (polynomiale, donc sans analyse), puis
+passer à la limite $N\to\infty$.
+\end{enumerate}
+
+\section{Reproductibilité}
+
+Dossier \texttt{candidate\_theorems/fiches/T2/}. Python 3.11.9, mpmath 1.3.0 ; commandes \texttt{python -I <script>.py > <script>.txt}.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+script & sortie & contenu (durée) \\
+\midrule
+\texttt{t2\_convexite.py} & \texttt{t2\_convexite.txt} & §3.3 et seuils §3.4 (170 s) \\
+\texttt{t2\_bornes.py} & \texttt{t2\_bornes.txt} & (B1)--(B3), 293 + 2198 classes ; Markov (42 s) \\
+\texttt{t2\_physique.py} & \texttt{t2\_physique.txt} & test GCM, 7 densités (77 s) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Aucun de ces calculs n'est certifié (flottants multiprécision, sans intervalles) ; le contrôle exact en rationnels de
+H103/H104/H132 est celui du registre (\texttt{experiments/h103.py}, \texttt{h104.py}, \texttt{h132.py}), non refait ici.
+Sources lues : arXiv~1607.08716, 1810.09883, cond-mat/0506012 (via alphaXiv, texte intégral filtré) ; dépôt FrustratedMatter
+(\texttt{PROPOSITION.md}, \texttt{RESULT.md}, \texttt{VERIFY.md}).
+
+\end{document}

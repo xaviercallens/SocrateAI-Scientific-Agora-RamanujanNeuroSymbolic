@@ -1,0 +1,270 @@
+﻿\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theoreme}{Théorème}
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{conjecture}[theoreme]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remarque}[theoreme]{Remarque}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Fiche T10 --- Sommes de carrés de normes :\\ familles d'exceptions (H76, H107, H109, H166) et l'item ouvert O4}
+\author{Rédigée par un agent IA, 30 décembre 2026.\\ Aucune relecture humaine. Aucune revendication de nouveauté.}
+\date{}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent\textbf{Notations.} Pour une forme $F(a,b)=a^2+c_1ab+c_2b^2$, on note $L_F=F(\Z^2)$, $T_F=\{m^2: m\in L_F\}$ (avec $0$),
+$S_k$ l'ensemble des sommes de $k$ éléments de $T_F$ (donc d'\emph{au plus} $k$ éléments non nuls), et $w(n)=w_F(n)$ le plus petit
+$k$ tel que $n\in S_k$. Formes : $a^2+ab+b^2$ (H76, nombres de Löschian), $a^2+b^2$ (H107), $a^2+ab+2b^2$ (H109), $a^2+2b^2$ (H166).
+
+\section{Énoncé}
+
+\begin{conjecture}[T10]\label{conj}
+\begin{enumerate}[label=(\alph*),nosep]
+\item (H76) $w(n)\le 8$ pour tout $n\ne 137$, $w(137)=9$, et $w(n)\ge 8$ si et seulement si $n=16^j m$ avec $m\equiv 8\pmod{16}$,
+  $m=121$ ou $m=137$.
+\item (H107) $w(n)\le 6$ pour tout $n$ ; $w(n)=6$ exactement pour $n\in\{15,39,60,63,78,159,240\}$.
+\item (H109) $w(n)\le 8$ pour tout $n$ ; seul $47$ demande $8$.
+\item (H166) $w(n)\le 5$ ; les $n$ avec $w(n)=5$ sont $27$ nombres impairs (le plus grand $1559$) et les $4^a m$, $a\ge1$,
+  $m\in\{59,286,466\}$.
+\item (O4) Il existe un $M_7$ explicite tel que tout $M>M_7$, $M\not\equiv 0,8\pmod{16}$, soit dans $S_7$ (forme $a^2+ab+b^2$).
+\end{enumerate}
+\end{conjecture}
+
+\noindent\fbox{\parbox{0.96\textwidth}{\textbf{Statut.} (a)--(d) : vérifiés numériquement de façon exacte ($n\le 4\cdot10^7$ pour H76 et H166,
+$n\le10^7$ pour H107, H109 dans le registre ; refait ici pour $n\le10^7$ pour les quatre formes). Les directions
+« les familles sont infinies » sont \emph{démontrées} (H76 : déjà dans \code{deep/H76.md} ; H166 et une partie de H107 : ici,
+Théorème~\ref{thm:h166}). La partie « pas d'autre exception » reste \textbf{conjecturale}. (e) : \textbf{ouvert} ; ramené ici
+(Proposition~\ref{prop:O4}) à un énoncé à $4$ termes, vrai numériquement au-delà de $63\,561$ jusqu'à $10^7$.}}
+
+\section{Ce qui est connu}
+
+\begin{itemize}[nosep]
+\item \textbf{Registre.} \code{hypotheses/H76.md}, \code{H107.md}, \code{H109.md}, \code{H166.md}, résultats \code{results/H*.json}, preuve
+écrite \code{deep/H76.md} et fichier Lean \code{H76.lean} (32 théorèmes : descente par $16$, $w(121)=8$, $w(137)=9$, familles), lus.
+L'article \code{paper\_principles/main.tex} (Théorème \emph{reduction}, § Principe~5) : si $M_7$ existe, une vérification finie jusqu'à
+$\max(M_7+1,2192)$ donne $w(n)\le 8$ pour $n\ne137$ ; lu.
+\item \textbf{Littérature.} Kawada--Wooley, \emph{J. reine angew. Math.} 512 (1999) 173--223 : d'après le fichier de littérature du 30~décembre (\code{LITTERATURE\_KEEP})
+(qui l'indique comme lu), ils traitent les sommes de carrés de valeurs de $x^2+xy+y^2$ via l'identité ci-dessous, avec des résultats
+asymptotiques seulement. Je n'ai vu que la notice bibliographique et un résumé, par un moteur de recherche, de l'introduction (sommes de $10$ et de $5$ bicarrés
+augmentées d'une puissance $k$-ième) ; je ne leur attribue rien de plus. Aucune liste d'exceptions dans l'OEIS (cinq recherches du registre ;
+résultat de recherche, pas preuve d'absence) : listes \emph{introuvables dans les sources consultées}.
+\item \textbf{Identité de Candido / lettre de Ramanujan.} $x^4+y^4+(x+y)^4=2(x^2+xy+y^2)^2$ (vérifiée par sympy, \code{t10\_local.py}).
+Donc $2n$ est somme de $3w(n)$ bicarrés. Avec $w\le8$ ($n\ne137$) cela donne $24$ bicarrés pour $2n$, $21$ hors des familles :
+c'est \emph{plus faible} que $g(4)=19$ (Balasubramanian--Deshouillers--Dress, 1986). Le lien avec la lettre de Ramanujan sur les
+bicarrés (carnet perdu, p.~93--96) est rapporté par \code{H76.md} ; je n'ai pas relu la source.
+\item \textbf{Lean borné.} Fichier \code{keep\_lean\_batch1.jsonl} de \code{rama\_check} : H76 ($n\le300$), H107 ($n\le400$, partie « six suffisent »),
+H109 ($n\le300$), H166 ($n\le300$, liste incluant $236=4\cdot59$) ; acceptés par \code{decide +kernel} (tier C, fichier des résultats du nœud \code{node1}).
+J'ai réévalué les quatre énoncés en Python (\code{t10\_local.py}, (5)) : vrais. Ils ne prouvent que les instances bornées.
+\end{itemize}
+
+\section{Plus loin en mathématiques}
+
+\subsection{Obstructions de congruence (démontrées)}
+
+Pour un module $M$, soit $R_M=\{F(x,y)^2 \bmod M\}$ et $k_M(r)$ le plus petit $k$ avec $r\in kR_M$. Toute représentation se réduit
+modulo $M$, donc $w(n)\ge k_M(n\bmod M)$ \emph{pour tout} $n$.
+
+\begin{proposition}[H76, module 16]\label{prop:mod16}
+Pour $F=a^2+ab+b^2$ : $R_{16}=\{0,1,9\}$, et $w(n)\ge n\bmod 8$ si $8\nmid n$, $w(n)\ge 8$ si $n\equiv8\pmod{16}$.
+\end{proposition}
+\begin{proof}
+Un nombre de Löschian pair est $4$ fois un nombre de Löschian (\code{deep/H76.md}, Lemme~1), donc son carré est $\equiv0\pmod{16}$ ;
+un carré impair est $\equiv1$ ou $9\pmod{16}$. Si $o$ termes sont impairs dont $o_9$ sont $\equiv9$, alors $n\equiv o+8o_9\pmod{16}$,
+donc $o\equiv n\pmod 8$, d'où $w(n)\ge o\ge n\bmod 8$ ; si $n\equiv8\pmod{16}$, $o=0$ forcerait $16\mid n$, donc $o\ge8$.
+\end{proof}
+Calcul (\code{t10\_local.py}, (1)) : $k_{128}(r)=k_{16}(r\bmod16)$ pour $16\nmid r$ ; pour $3^e$ ($e\le4$), $25$, $49$, $k_M\le3$.
+Pour les trois autres formes, $\max k_{16}=4$ (en $7,15\bmod16$), $\max k_{2^e}=4$ ($e\le7$), $\max k_{3^e}=3$, $k_{25}\le2$, $k_{49}\le3$.
+
+\textbf{Conséquence (mécanisme).} Pour H76, seule la famille $m\equiv8\pmod{16}$ est une obstruction locale. Pour H107, H109, H166,
+aucune exception (valeurs $5$ à $8$) n'est locale aux modules testés : ce sont des phénomènes \emph{de petite taille}, propagés ou non
+par une descente $2$-adique.
+
+\subsection{Descente et familles}
+
+\begin{lemme}[descente par 16, H76 ; \code{deep/H76.md}, Prop.~3]\label{lem:d16}
+Pour $k\le7$ : $16n\in S_k\iff n\in S_k$. De plus, pour $s\le7$, le nombre pondéré $R_s(16m)$ de solutions
+$(x_i,y_i)\in\Z^{2s}$ de $\sum F(x_i,y_i)^2=16m$ est égal à $R_s(m)$.
+\end{lemme}
+\begin{proof}
+Si $16n$ est somme de $k\le7$ termes, $o\equiv0\pmod8$ et $o\le7$, donc $o=0$ ; $F(x,y)$ pair impose $x,y$ pairs ($2$ inerte), et
+$(x,y)\mapsto(2x,2y)$ est une bijection entre solutions pour $n$ et solutions pour $16n$ (chaque terme est multiplié par $16$).
+\end{proof}
+\noindent Vérifié aussi numériquement : $R_s(16m)=R_s(m)$ pour $s\le7$, $m\le 25\,000$ (\code{t10\_circle.py}).
+
+\begin{proposition}[structure de l'ensemble exceptionnel de H76]\label{prop:struct}
+Soit $E=\{n: w(n)\ge8\}$. Alors $n\in E\iff n/16\in E$ (pour $16\mid n$). Par conséquent, « pas de quatrième famille » équivaut à :
+\emph{tout $M\not\equiv0,8\pmod{16}$, $M\notin\{121,137\}$, est dans $S_7$.}
+\end{proposition}
+\begin{proof}
+Le Lemme~\ref{lem:d16} avec $k=7$ donne la première assertion. Donc $E=\{16^jm : m\in E,\ 16\nmid m\}$ ; et pour $16\nmid m$,
+$m\equiv8$ est dans $E$ (Prop.~\ref{prop:mod16}). Les familles sont exactement $m\equiv8$, $121$, $137$ si et seulement si aucun autre
+$m$ avec $16\nmid m$ n'est dans $E$.
+\end{proof}
+
+\begin{theoreme}[la classe $9\bmod16$ sous $169$ ; preuve à la main de $w(121)=8$, $w(137)=9$]\label{thm:137}
+Pour $n\equiv9\pmod{16}$ et $n<169$ : $w(n)=1+w\big(\tfrac{n-9}{16}\big)$. En particulier $w(105)=7$, $w(121)=8$, $w(137)=9$,
+et ce sont les seuls $n\equiv9\pmod{16}$, $n<169$, avec $w(n)\ge7$.
+\end{theoreme}
+\begin{proof}
+Avec les notations de la Prop.~\ref{prop:mod16}, $n\equiv9$ impose $o\equiv1\pmod 8$. Si $o\ge9$, $w\ge9$. Si $o=1$, $1+8o_9\equiv9$ impose
+$o_9=1$ : l'unique terme impair $t$ est $\equiv9\pmod{16}$ ; les autres sont pairs, de la forme $16t'$ avec $t'\in T$ (Lemme~1 de \code{deep/H76.md}),
+donc $(n-t)/16\in S_{k-1}$. Les éléments impairs de $L$ inférieurs à $13$ sont $1,3,7,9$ ($5$ et $11$ sont $\equiv2\pmod3$) ; parmi leurs
+carrés seul $9$ est $\equiv9\pmod{16}$ ; le suivant est $13^2=169$. Donc $t=9$ et $w(n)=\min(1+w(\frac{n-9}{16}),\ \ge9)$. Pour $m=\frac{n-9}{16}\le9$,
+$T\cap[1,9]=\{1,9\}$ donne $w(m)=m$ ($m\le8$) et $w(9)=1$. D'où $w(n)=1+m\le 9$, et la valeur exacte.
+\end{proof}
+\noindent Ainsi $137=9+16\cdot8$ demande $9$ termes \emph{parce que} $8$ en demande $8$, et $121=9+16\cdot7$ en demande $8$ parce que $7$
+en demande $7$. Contrôle par programmation dynamique : \code{t10\_local.py}, (2).
+
+\begin{remarque}[réduction de la classe $9\bmod16$]
+Pour $n\equiv9\pmod{16}$, $n\ge169$, on dispose de $t\in\{9,169\}$, donc $w(n)\le 1+\min\big(w(m),w(m-10)\big)$ avec $m=\frac{n-9}{16}$.
+Comme $\{0,7,8,15\}\cap\{1,2,9,10\}=\emptyset$ (résidus mod $16$), l'un de $m$, $m-10$ est hors des classes $\{0,7,8,15\}$. Si donc
+tout $m$ hors de ces classes, sauf une liste finie $X$, est dans $S_6$, alors $w(n)\le7$ sauf si $m,m-10\in X$. Numériquement
+$X\cap[1,20\,000]=\{105,121,137\}$ (\code{t10\_local.py}). Ce n'est qu'une réduction, pas une preuve.
+\end{remarque}
+
+\begin{lemme}[descente par 4, formes $a^2+b^2$ et $a^2+2b^2$]\label{lem:d4}
+Pour ces deux formes, un élément impair de $T$ est $\equiv1\pmod8$ et un élément pair est $4t'$ avec $t'\in T$. Pour $k\le4$ et $m$
+\emph{pair} : $4m\in S_k\iff m\in S_k$.
+\end{lemme}
+\begin{proof}
+Si $a^2+b^2$ est pair, $a\equiv b\pmod 2$ et $a^2+b^2=2\big((\frac{a+b}2)^2+(\frac{a-b}2)^2\big)$ ; si $a^2+2b^2$ est pair, $a=2a'$ et
+$a^2+2b^2=2(b^2+2a'^2)$. Une norme paire est donc $2N'$, de carré $4N'^2$. Une norme impaire de $a^2+b^2$ est $\equiv1\pmod4$, une
+norme impaire de $a^2+2b^2$ est $\equiv1,3\pmod 8$ ; leur carré est $\equiv1\pmod8$. Si $4m=\sum_{i\le k}t_i$, modulo $4$ le nombre $o$
+de termes impairs est $\equiv0$, donc $o\in\{0,4\}$. Si $o=4$ alors $k=4$, tous impairs, et la somme est $\equiv4\pmod8$, alors que
+$4m\equiv0\pmod 8$ : impossible. Donc $o=0$ et l'on divise chaque terme par $4$. La réciproque : multiplier chaque terme par $4$.
+\end{proof}
+
+\begin{theoreme}[familles infinies de H166 et H107]\label{thm:h166}
+(i) Forme $a^2+2b^2$ : pour tout $a\ge0$, $w(4^a\cdot59)=w(4^a\cdot286)=w(4^a\cdot466)=5$.
+(ii) Forme $a^2+b^2$ : pour tout $a\ge0$, $w(4^a\cdot11)=5$ ; plus généralement si $m$ est pair avec $w(m)\ge5$, ou impair avec
+$w(4m)\ge5$, alors $w(4^am)\ge5$ pour tout $a\ge1$.
+\end{theoreme}
+\begin{proof}
+Majoration : $4T\subset T$ (norme de $\sqrt{-2}\,\alpha$, resp. $(1+i)\alpha$, égale à $2N(\alpha)$), donc $S_5$ est stable par $\times4$ ;
+représentations à $5$ termes de $59, 286, 466, 11$ : $1+4+9+9+36$, $1+4+9+16+256$, $1+1+64+144+256$, $1+1+1+4+4$. Minoration :
+vérification finie $59,236,286,466\notin S_4$ (resp. $11,44\notin S_4$), \code{t10\_local.py}, (4). Pour $a\ge1$, $4^{a-1}\cdot m$ est
+pair dès que $a\ge2$ ou $m$ pair, et le Lemme~\ref{lem:d4} redescend de $4^am$ à $4^{a-1}m$, jusqu'à $286,466$, $236=4\cdot59$ ou $44=4\cdot11$.
+\end{proof}
+
+\noindent Pourquoi les autres racines impaires de H166 ne se propagent pas : pour $m$ impair, $4m\equiv4\pmod8$ admet des
+représentations par quatre termes impairs, p.~ex. $284=4\cdot71=1+81+81+121$ (c'est exactement ce qui a réfuté H108). Le Théorème~\ref{thm:h166}
+explique donc \emph{entièrement} la persistance des trois familles de H166 observée jusqu'à $4\cdot10^7$, sauf la question de la finitude
+des racines. Pour H107, jusqu'à $10^7$ : $700$ nombres avec $w\ge5$, issus de $205$ racines ($4\nmid m$), la plus grande $36\,623$ ;
+$75$ racines apparaissent avec au moins trois puissances de $4$ (\code{t10\_tables.py}). La phrase du registre « cinq termes jusqu'au bout
+de l'intervalle » est donc expliquée : ce sont des familles $4^am$, démontrées infinies pour $m=11$ par exemple.
+
+\begin{lemme}[H107, H109 : petite taille et module 3]\label{lem:mod3}
+Pour $a^2+b^2$ et $a^2+ab+2b^2$, $3$ est inerte : si $3\mid N$ alors $9\mid N$ et $81\mid N^2$ ; un carré de norme première à $3$ est
+$\equiv1\pmod 3$. Donc pour $n<81$, toute représentation par $k$ termes vérifie $k\equiv n\pmod3$.
+\end{lemme}
+\noindent Ceci explique les exceptions $<81$ : $15,39,60,63,78$ ($\equiv0$ : $w\in\{3,6\}$) pour H107, et $47$ ($\equiv2$ : $w\in\{2,5,8\}$),
+$31,43,46,79$ ($\equiv1$ : $w\in\{1,4,7\}$) pour H109, la valeur exacte venant d'une vérification finie (\code{t10\_local.py}, (3)).
+Au-delà de $81$ un terme multiple de $81$ lève la contrainte. Pour H109, $2$ est décomposé ($2=F(0,1)$), aucune descente de type
+Lemme~\ref{lem:d4} n'a lieu : $w(4\cdot47)\le 7$, et $47$ reste isolé, comme observé.
+
+\subsection{Forme plus fine observée (H76) et réduction de O4}
+
+Par classe $r\bmod16$ ($16\nmid n$), sur $[5\cdot10^6,10^7]$ le maximum de $w$ vaut $\max(4,\,r\bmod8)$ (et $8$ pour $r=8$) ; les $n\le10^7$
+qui dépassent ce maximum de leur classe sont en nombre fini, le plus grand étant $63\,561\equiv9\pmod{16}$ (\code{t10\_tables.py}).
+Avec la Prop.~\ref{prop:mod16} : \emph{sur $[63\,562,10^7]$, $16\nmid n$, on a $w(n)=n\bmod8$ si $n\bmod 8\in\{4,5,6,7\}$, $w(n)=8$
+si $n\equiv8\pmod{16}$ et $w(n)\le4$ sinon} (vérifié numériquement, exact).
+
+\begin{proposition}[réduction de O4]\label{prop:O4}
+Supposons (A$_4$) : tout $m>M_4$ avec $m\bmod 8\in\{1,2,3,4\}$ est dans $S_4$. Alors O4 vaut avec $M_7=M_4+3$. De même,
+(A$_5$) : « tout $m>M_5$, $m\bmod8\in\{1,\dots,5\}$, est dans $S_5$ » donne $M_7=M_5+2$.
+\end{proposition}
+\begin{proof}
+$M\not\equiv0,8\pmod{16}$ équivaut à $8\nmid M$. Soit $r=M\bmod8\in\{1,\dots,7\}$ et $j=\max(0,r-4)\le3$. Alors $M-j\equiv\min(r,4)$,
+$M-j>M_4$, donc $M-j\in S_4$ et $M=(M-j)+j\cdot1^2\in S_{4+j}\subset S_7$. Idem avec $5$ et $j=\max(0,r-5)\le2$.
+\end{proof}
+\noindent Numériquement (A$_4$) vaut avec $M_4=63\,561$ sur $[1,10^7]$ ; la Prop.~\ref{prop:mod16} montre que $4$ (resp. $5$) termes
+sont nécessaires dans les classes $4\bmod8$ (resp. $5$), donc (A$_4$) est la forme la plus forte de ce type.
+
+\subsection{Heuristique du cercle (Hardy--Littlewood) et ce qui manque}
+
+On pose $R_s(n)=\#\{(x_i,y_i)\in\Z^{2s}:\sum F(x_i,y_i)^2=n\}$, $F=x^2+xy+y^2$. L'aire de $F\le1$ est $A=2\pi/\sqrt3$, d'où l'intégrale
+singulière $J_s(n)=(A/2)^s\Gamma(\tfrac12)^s\Gamma(\tfrac s2)^{-1}n^{s/2-1}$ et la série singulière $\mathfrak S(n)=\prod_p\delta_p(n)$.
+Résultats (\code{t10\_circle.py}, $n\le4\cdot10^5$, calcul exact de $R_s$, rapport en flottants ; $\delta_p$ exacts pour $p\le7$,
+$e=1$ pour $11\le p<2000$, approximation si $p\mid n$) :
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & fenêtre & moyenne de $R_s/(\mathfrak S J_s)$ & min -- max \\
+\midrule
+$s=5$ & $[2\cdot10^5,4\cdot10^5]$ ($17\,856$ valeurs) & $1{,}0000$ & $0{,}49$ -- $1{,}59$\\
+$s=7$ & $[2\cdot10^5,4\cdot10^5]$ ($25\,000$ valeurs) & $1{,}0000$ & $0{,}66$ -- $1{,}32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent $\delta_2=0$ exactement sur $8\bmod16$ pour $s=7$, et sur $6,7\bmod8$ pour $s=5$ ; sur les classes de O4, $\min\delta_2=21/2048\approx0{,}01025$
+pour $s=7$, stable pour $e=6,\dots,9$ (\code{t10\_delta2.py} ; stabilité constatée, non démontrée pour tout $e$). Le Lemme~\ref{lem:d16} montre
+$R_7(16^jm)=R_7(m)$ alors que $J_7$ croît d'un facteur $16^{5/2}=1024$ : $\delta_2(16^jm)=1024^{-j}\delta_2(m)\to0$. C'est la raison
+structurelle pour laquelle O4 exclut $0\bmod16$ : la méthode du cercle ne peut rien y donner, et la descente fait le travail.
+
+\textbf{Ce qui manque pour un $M_7$ (ou $M_5$) explicite.} Écrire $S(\alpha)=\sum_{m\le P}r_F(m)e(\alpha m^2)$ avec
+$r_F(m)=6\sum_{d\mid m}\chi_{-3}(d)$. Il faudrait, avec constantes explicites : (i) une borne d'arcs mineurs $|S(\alpha)|\le P^{1-\delta}$
+(Weyl sur chaque somme $\sum_k e(\alpha d^2k^2)$, sommation sur $d$) ; (ii) une valeur moyenne $\int_0^1|S|^4\ll P^2\log^cP$ ;
+(iii) l'approximation sur les arcs majeurs ; (iv) une minoration de $\mathfrak S$ (ci-dessus pour $p=2$ ; $p=3$ ; produit sur $p\ge5$).
+Pour $s=5$ le décompte d'exposants $P^{1-\delta}\cdot P^{2+\varepsilon}<P^{3}$ rend l'asymptotique plausible par des méthodes
+classiques : c'est une \emph{esquisse non vérifiée}, non une preuve. Rien n'indique d'ineffectivité (caractère fixe $\chi_{-3}$), mais
+le seuil obtenu serait sans doute très au-delà de $10^9$ ; aucun nombre n'est avancé ici.
+
+\section{Plus loin en physique}
+
+\begin{itemize}[nosep]
+\item \textbf{Travaux du porteur du projet.} \code{PHYSICS.md} classe T10 « NONE » et ne propose pas de calcul test. L'arborescence du dépôt
+FrustratedMatter (\code{gh api}, recherche de « loesch, waring, norm, fourth, hexag, triang ») ne contient aucun fichier sur ces objets.
+\item \textbf{Objets.} Les nombres de Löschian sont les carrés des longueurs des vecteurs du réseau triangulaire $A_2$ (couches du réseau,
+diffraction) ; on les retrouve dans les nombres de triangulation $T=h^2+hk+k^2$ de Caspar--Klug (capsides virales) et dans les indices
+$(n,m)$ des nanotubes de carbone. Lien \textbf{DIRECT} pour les nombres de Löschian eux-mêmes, \textbf{NONE} pour les énoncés de Waring de T10.
+\item \textbf{Énergies de réseau.} Une somme $\sum|v_i|^4$ de quatrièmes puissances de longueurs de vecteurs de $A_2$ égale à $n$ n'a pas de lecture
+physique connue de moi : \textbf{NONE} (au mieux \textbf{SPECULATIVE}, sans contenu).
+\end{itemize}
+
+\section{Ce qui reste à faire --- invitation}
+
+\begin{enumerate}[nosep]
+\item \textbf{(A$_5$) avec constante.} Montrer que tout $m$ assez grand, $m\bmod8\in\{1,\dots,5\}$, est somme de $5$ carrés de nombres de
+Löschian, avec un seuil explicite ; par la Prop.~\ref{prop:O4} cela règle O4. \emph{Premier pas :} une borne explicite de
+$\int_0^1|\sum_{m\le P}r_F(m)e(\alpha m^2)|^4d\alpha$, c'est-à-dire du nombre pondéré de solutions de $m_1^2+m_2^2=m_3^2+m_4^2$.
+\item \textbf{Finitude des racines (H107, H166).} Montrer que l'ensemble des racines $m$ ($4\nmid m$) avec $w(m)\ge5$, ou $w(4m)\ge5$, est fini
+(observé : plus grande racine $36\,623$ pour H107, $1559$ pour H166, jusqu'à $10^7$). \emph{Premier pas :} l'énoncé à $4$ termes pour les
+classes $m\not\equiv 7\pmod 8$ où $k_{16}\le3$.
+\item \textbf{Pourquoi $\max(4,n\bmod 8)$ ?} Expliquer pourquoi, pour H76, des $n$ grands des classes $1,2,3\bmod8$ demandent encore $4$
+termes alors que les obstructions locales n'en imposent que $\le3$. \emph{Premier pas :} lister ces $n$ sur $[5\cdot10^6,10^7]$ et
+comparer $R_3(n)$ à $\mathfrak S(n)J_3(n)$.
+\end{enumerate}
+
+\section{Reproductibilité}
+
+Dossier \code{fiches/T10/} (sous \code{candidate\_theorems}) ; Python 3, numpy 1.26, sympy 1.14 ; lancer avec \code{python -I}.
+\begin{itemize}[nosep]
+\item \code{t10\_tables.py 10000000} $\to$ \code{t10\_tables\_out.txt} (30 s) : tables exactes de $w$ pour les quatre formes, racines,
+descentes, maxima par classe.
+\item \code{t10\_local.py} $\to$ \code{t10\_local\_out.txt} : bornes $k_M$, Théorème~\ref{thm:137}, Lemme~\ref{lem:mod3}, faits finis du
+Théorème~\ref{thm:h166}, réévaluation des candidats Lean bornés, identité de Candido.
+\item \code{t10\_circle.py} $\to$ \code{t10\_circle\_out.txt} ($N=4\cdot10^5$) : $R_s(16m)=R_s(m)$, $\delta_2$, rapports $R_s/(\mathfrak S J_s)$.
+\item \code{t10\_delta2.py} $\to$ \code{t10\_delta2\_out.txt} : stabilité de $\min\delta_2$ pour $e=6,\dots,9$.
+\end{itemize}
+Les vérifications au-delà de $10^7$ (jusqu'à $4\cdot10^7$, et $10^9$ pour le crible Rust cité dans l'article) ne sont pas refaites ici.
+
+\end{document}
+

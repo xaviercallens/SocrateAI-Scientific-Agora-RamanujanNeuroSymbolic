@@ -1,0 +1,62 @@
+method A (theta quotients) done, 23.0s
+phi01: D = 1,2 mod 4 coefficients vanish: True
+phi01 first values c(-1),c(0),c(3),c(4),c(7),c(8): [1, 10, -64, 108, -513, 808]
+phi_{-2,1} first values c(-1),c(0),c(3),c(4),c(7): [1, -2, 8, -12, 39]
+Lemma 1 check  c_{0,1}(D) = c_{-2,1}(D) mod 12 for all -1<=D<=20000: True
+Z_K3: c(-1),c(0),c(3),c(4),c(7) = [2, 20, -128, 216, -1026]
+time 25.8s
+(b) D=1 mod 3, 0<D<=20000 (D=0,3 mod 4): cases 3334, violations 0
+(c) 3|D: cases 3333 (of which D=3m^2: 81), violations 0
+(d) D=0,3,4 mod 8: cases 7500, violations 0
+Thm: c_Z(3m^2) = 1 mod 3 for m>=1: violations 0
+Thm: c_Z(8k+7) = 2[x^(k+1)](1/psi) mod 8: violations 0
+Thm: c_Z(D) mod 3 for D=2 mod 3 via theta4(X^9)/eta(12tau)^2: violations 0
+post hoc valuations of c_Z on 0<D<=20000:
+  min v_3 on D=1 mod 3: 3
+  min v_2 on D=0 mod 8: 3
+  min v_2 on D=4 mod 8: 3
+  min v_2 on D=3 mod 8: 7
+  min v_2 on D=7 mod 8: 1
+  min v_2 on D=8 mod 16: 4
+  min v_2 on D=12 mod 16: 5
+  min v_2 on D=28 mod 32: 8
+
+Twining genera (M24).  T_g candidates from Cheng 2010 (2.5),(C.6) and an eta quotient for 3B:
+2B: 2*theta4^4 equals 16 q dlog(eta eta(4)^2/eta(2)^3) to q^59: True
+3A: T_g matches M24 character values for A_0..A_7: True
+3B: T_g matches M24 character values for A_0..A_7: True
+2B: T_g matches M24 character values for A_0..A_7: True
+
+3B (chi=0): c_g(-1),c_g(0),c_g(3),c_g(4),c_g(7) = [2, -4, 4, 0, 0]; all integer
+3A (chi=6): c_g(-1),c_g(0),c_g(3),c_g(4),c_g(7) = [2, 2, -2, 0, 0]; all integer
+2B (chi=0): c_g(-1),c_g(0),c_g(3),c_g(4),c_g(7) = [2, -4, 0, 8, -2]; all integer
+5A (chi=4): c_g(-1),c_g(0),c_g(3),c_g(4),c_g(7) = [2, 0, 2, -4, 4]; all integer
+7A (chi=3): c_g(-1),c_g(0),c_g(3),c_g(4),c_g(7) = [2, -1, 5, -8, 17]; all integer
+
+PHYSICS.md test: c_g(D) = 0 mod 3 on D = 1 mod 3 (0<D<=20000, D=0,3 mod 4):
+  3A: violations of 3|c_g: 0 ; nonzero c_g among 3334 cases: 0 ; c_g = c mod 3 everywhere: True ; 3m^2 law for c_g violations: 0
+  3B: violations of 3|c_g: 0 ; nonzero c_g among 3334 cases: 0 ; c_g = c mod 3 everywhere: True ; 3m^2 law for c_g violations: 0
+Mod 8 analogue with 2B:
+  c_2B = c mod 8 everywhere: True ; mod 16: False (first failures [0])
+  c_2B(D) = 0 exactly for all D = 3 mod 8: True
+  min v_2(c_2B) on D=0 mod 8: 3
+  min v_2(c_2B) on D=4 mod 8: 3
+  min v_2(c_2B) on D=7 mod 8: 1
+Controls 5A, 7A:
+  5A: c_5A = c mod 5 everywhere: True ; c_5A(D)=0 for all 5|D>0: False ; 5|c_5A for 5|D: True
+  7A: c_7A = c mod 7 everywhere: True
+    D=0 mod 7: #zero c_7A = 0 of 1429 ; #(7|c) = 357
+    D=1 mod 7: #zero c_7A = 0 of 1429 ; #(7|c) = 215
+    D=2 mod 7: #zero c_7A = 0 of 1428 ; #(7|c) = 216
+    D=3 mod 7: #zero c_7A = 0 of 1429 ; #(7|c) = 216
+    D=4 mod 7: #zero c_7A = 0 of 1429 ; #(7|c) = 220
+    D=5 mod 7: #zero c_7A = 0 of 1428 ; #(7|c) = 180
+    D=6 mod 7: #zero c_7A = 0 of 1428 ; #(7|c) = 212
+3B zero pattern by class mod 3 and mod 4:
+    D=0 mod 3, D=0 mod 4: zeros 0 of 1666
+    D=0 mod 3, D=3 mod 4: zeros 0 of 1667
+    D=1 mod 3, D=0 mod 4: zeros 1667 of 1667
+    D=1 mod 3, D=3 mod 4: zeros 1667 of 1667
+    D=2 mod 3, D=0 mod 4: zeros 0 of 1667
+    D=2 mod 3, D=3 mod 4: zeros 0 of 1666
+total time 94.1s

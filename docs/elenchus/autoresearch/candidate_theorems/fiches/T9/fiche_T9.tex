@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\sloppy
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\newtheorem{conjecture}[theoreme]{Conjecture}
+\newtheorem{corollaire}[theoreme]{Corollaire}
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\poch}{(q;q)_\infty}
+
+\newenvironment{statut}{\begin{center}\begin{minipage}{0.94\linewidth}\hrule\smallskip\small}{\smallskip\hrule\end{minipage}\end{center}}
+
+\title{Fiche T9 (H42) : rang contre crank, ponctuellement\\[3pt]
+\large $M(m,n)\le N(m,n)$ pour $m\ge 7$ et $n\ge m^2$}
+\author{Projet SocrateAI -- Ramanujan neuro-symbolique\\ \small rédigé par un agent IA (Claude), 30 décembre 2026, sans relecture humaine}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Énoncé}
+
+On note $N(m,n)$ le nombre de partages de $n$ de rang de Dyson $m$ (plus grande part moins nombre de parts),
+$M(m,n)$ le nombre de partages de $n$ de crank d'Andrews--Garvan $m$ (convention usuelle
+$M(0,1)=-1$, $M(\pm1,1)=1$), et $D(m,n)=M(m,n)-N(m,n)$. Les deux statistiques sont symétriques en $m$
+et $\sum_m N(m,n)=\sum_m M(m,n)=p(n)$.
+
+\begin{conjecture}[T9 = H42]
+\textup{(A)} Pour tout $n\ge1$, $M(0,n)\le N(0,n)$.
+\textup{(B)} Pour tout $m\ge7$ et tout $n\ge m^2$, $M(m,n)\le N(m,n)$.
+\end{conjecture}
+
+\begin{statut}
+\textbf{Statut.} (A) \emph{démontré} : c'est une reformulation du théorème 3.1 (équivalemment 1.2)
+de Chen--Ji--Zang, preuve écrite à la proposition~\ref{prop:m0}.
+(B) \emph{vérifié numériquement}, en entiers exacts, pour $n\le5000$ (non vide pour $7\le m\le70$) ;
+le dernier $n$ avec $M>N$ est calculé jusqu'à $m=150$ dans une fenêtre $[0{,}85\,m^2;1{,}10\,m^2]$.
+Le seuil $T(m)\sim 0{,}9484\,m^2$ est \emph{expliqué} par un développement asymptotique à deux termes,
+\emph{heuristique} (restes non contrôlés uniformément). (B) n'est \emph{pas démontré}.
+Aucune revendication de nouveauté.
+\end{statut}
+
+\section{Ce qui est connu}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Fonctions génératrices} (Atkin--Swinnerton-Dyer ; Andrews--Garvan), pour $m\ge0$ :
+\[
+\sum_{n} N(m,n)q^n=\frac{1}{\poch}\sum_{k\ge1}(-1)^{k-1}q^{\frac{k(3k-1)}2+km}(1-q^k),
+\]
+\[
+\sum_{n} M(m,n)q^n=\frac{1}{\poch}\sum_{k\ge1}(-1)^{k-1}q^{\frac{k(k-1)}2+km}(1-q^k).
+\]
+Formules classiques ; contrôlées ici par énumération brute pour $n\le30$ (script \texttt{t9\_numerique.py}).
+\item \textbf{Chen--Ji--Zang}, arXiv:1704.00882 (lu en entier, version 1) : pour $m<0$, $n\ge1$,
+$N(\le m,n)\le M(\le m,n)\le N(\le m+1,n)$ (théorèmes 1.2, prouvé dans leur article antérieur, et 1.4),
+reformulé pour $m\ge0$ en leur théorème 3.1 : $N(\le m,n)\ge M(\le m,n)\ge N(\le m-1,n)$.
+Ils rappellent que, pour $m=-1$, une forme équivalente avait été conjecturée par Kaavya, et citent
+l'asymptotique d'Andrews--Dyson--Rhoades $M(\le m,n)-N(\le m,n)\sim-\frac{(1+2m)\pi^2}{96n}p(n)$
+($m<0$ fixé ; lue seulement telle que citée par Chen--Ji--Zang).
+Ce sont des inégalités \emph{cumulées} ; aucune comparaison ponctuelle pour $m\ge1$.
+\item \textbf{Asymptotiques} : Bringmann--Dousse (arXiv:1311.6089) et Dousse--Mertens (arXiv:1406.6848)
+donnent la loi de Dyson $\sim\frac{\beta}{4}\sech^2(\beta m/2)$ pour le crank et le rang ; d'après le
+registre, lues par un agent antérieur, sans énoncé ponctuel $M$ contre $N$ ; \emph{non relues ici}.
+\item Bringmann--Manschot, arXiv:1304.7208 (lu) : asymptotique des coefficients de $1/\theta_1$ ; utile en
+section~4.
+\end{itemize}
+
+\section{Plus loin en mathématiques}
+
+\subsection{\texorpdfstring{Le cas $m=0$ (démontré)}{Le cas m=0 (démontré)}}
+
+\begin{proposition}\label{prop:m0}
+Pour tout $n\ge1$, $M(0,n)\le N(0,n)$. Plus précisément, cette inégalité est équivalente à la
+première inégalité du théorème 3.1 de Chen--Ji--Zang pour $m=0$.
+\end{proposition}
+\begin{proof}
+Par symétrie $N(r,n)=N(-r,n)$ et $\sum_rN(r,n)=p(n)$, on a $N(\le0,n)=N(0,n)+\sum_{r\ge1}N(r,n)
+=\tfrac12\bigl(p(n)+N(0,n)\bigr)$. De même $M(r,n)=M(-r,n)$ et $\sum_rM(r,n)=p(n)$ (y compris pour
+$n=1$ : $-1+1+1=1$), d'où $M(\le0,n)=\tfrac12\bigl(p(n)+M(0,n)\bigr)$. Le théorème 3.1 de Chen--Ji--Zang
+avec $m=0$, $n\ge1$, donne $N(\le0,n)\ge M(\le0,n)$, c'est-à-dire $N(0,n)\ge M(0,n)$. Les
+égalités étant réversibles, l'équivalence suit.
+\end{proof}
+\begin{remarque}
+La seconde inégalité du théorème 3.1 pour $m=0$, $M(\le0,n)\ge N(\le-1,n)=\frac12(p(n)-N(0,n))$,
+se réduit à $M(0,n)\ge-N(0,n)$, triviale pour $n\ge2$. L'asymptotique d'Andrews--Dyson--Rhoades
+à $m=-1$ donne $N(0,n)-M(0,n)\sim\frac{\pi^2}{48n}p(n)=\frac{\beta^2}{8}p(n)$, $\beta=\pi/\sqrt{6n}$ :
+c'est exactement $-S(0^+)$ ci-dessous, un contrôle de cohérence.
+\end{remarque}
+
+\subsection{Identité exacte et développement à deux termes}
+
+\begin{lemme}\label{lem:id}
+Pour $m\ge1$ et $n\ge1$, avec $a_1=km+\frac{k(k-1)}2$, $a_2=a_1+k$, $a_3=km+\frac{k(3k-1)}2$, $a_4=a_3+k$,
+\[
+D(m,n)=\sum_{k\ge1}(-1)^{k-1}\bigl[p(n-a_1)-p(n-a_2)-p(n-a_3)+p(n-a_4)\bigr]\qquad(p(j)=0,\ j<0).
+\]
+\end{lemme}
+\begin{proof}Différence des deux fonctions génératrices, puis $1/\poch=\sum p(j)q^j$.\end{proof}
+
+\paragraph{Heuristique.} Avec $\beta=\pi/\sqrt{6n}$ et $a=A/\beta$, $A$ borné, l'équivalent de
+Hardy--Ramanujan $p(n)\sim e^{\pi\sqrt{2n/3}}/(4\sqrt3\,n)$ donne
+\[
+\frac{p(n-a)}{p(n)}=e^{-A}\Bigl(1+\beta\,g(A)+O(\beta^2)\Bigr),\qquad g(A)=\frac{6A}{\pi^2}-\frac{3A^2}{2\pi^2},
+\]
+(le terme $6A/\pi^2$ vient du facteur $1/n$, le terme $-3A^2/2\pi^2$ du second ordre de $\sqrt{n-a}$).
+On pose $x=\beta m$ et $u=e^{-x}$. Dans le crochet du lemme~\ref{lem:id}, les ordres $\beta^0$ et
+$\beta^1$ s'annulent exactement (une différence quatrième), l'ordre $\beta^2$ vaut $k^3e^{-kx}$ et
+l'ordre $\beta^3$ vaut $e^{-kx}\bigl[-(1+\frac{3x^2}{2\pi^2})k^5+\frac{12x}{\pi^2}k^4-\frac{15}{\pi^2}k^3\bigr]$
+(calcul formel, \texttt{t9\_asymptotique.py}). La somme sur $k$ se fait avec
+$\sum_{k\ge1}(-1)^{k-1}k^ju^k=(u\,\frac{d}{du})^j\frac{u}{1+u}$, d'où :
+
+\begin{proposition}[développement à deux termes, heuristique]\label{prop:dev}
+Pour $x=\beta m$ fixé dans un compact de $]0,\infty[$,
+\[
+\frac{M(m,n)-N(m,n)}{p(n)}=\beta^2\Bigl(S(x)+\beta S_1(x)+O(\beta^2)\Bigr),\qquad
+S(x)=\frac{u(1-4u+u^2)}{(1+u)^4}=\frac14\,\frac{d^2}{dx^2}\sech^2\frac x2,
+\]
+\[
+S_1(x)=-\frac{u\,P(u,x)}{2\pi^2(1+u)^6},\quad
+P=(3x^2+2\pi^2)E_5(u)+24x(u^4-10u^3+10u-1)+30(u^4-2u^3-6u^2-2u+1),
+\]
+où $E_5(u)=u^4-26u^3+66u^2-26u+1$ $=A_5(-u)$, où $A_5(t)=1+26t+66t^2+26t^3+t^4$ est le polynôme eulérien.
+\end{proposition}
+
+Ce qui est \emph{démontré} : l'algèbre (annulation des ordres 0 et 1, coefficients, sommes sur $k$,
+identité $S=\frac14(\sech^2(x/2))''$ ; vérifiées par \texttt{sympy}). Ce qui est \emph{heuristique} :
+le rapport $p(n-a)/p(n)$ uniforme en $a\le n$ et l'échange avec la somme sur $k$.
+
+\paragraph{Pourquoi le seuil.} $S(x)<0$ si et seulement si $1-4u+u^2<0$, soit $u>2-\sqrt3$, soit
+$x<x_0=\ln(2+\sqrt3)=1{,}316958$. Comme $x=\pi m/\sqrt{6n}$, au premier ordre $M\le N$ dès que
+$n>\frac{\pi^2}{6x_0^2}m^2$, d'où la constante du registre
+\[
+L=\frac{\pi^2}{6\ln^2(2+\sqrt3)}=0{,}948428757\;<1 .
+\]
+\emph{Mécanisme.} $\frac14\sech^2(x/2)$ est la densité logistique de Dyson (en la variable $x=\beta m$),
+commune au rang et au crank. $S$ en est la dérivée seconde : à cet ordre, le crank se comporte comme
+\og le rang plus un petit bruit \fg{} de variance $V=2/\beta=2\sqrt{6n}/\pi$, car une convolution par un
+bruit de variance $V$ ajoute $\frac V2f''$ à une densité $f$. Le crank a donc plus de masse dans les
+queues et moins au centre, et la frontière est exactement le \emph{point d'inflexion} de $\sech^2$ :
+$\tanh^2(x_0/2)=\frac13$ (vérifié). Contrôle exact (\texttt{t9\_variance.py}) :
+$V(n)=\sum_m m^2D(m,n)/p(n)$ (qui vaut $2\,\mathrm{spt}(n)/p(n)$) satisfait $V/(2/\beta)=1{,}0405$ ;
+$1{,}0125$ ; $1{,}0051$ pour $n=100$ ; $1000$ ; $6000$, avec $(V\beta/2-1)\sqrt n\approx0{,}39$ stable.
+
+\begin{corollaire}[second ordre du seuil, heuristique]
+En résolvant $S(x)+\beta S_1(x)=0$ près de $x_0$ avec $\beta=x/m$ :
+$S'(x_0)=\frac{\sqrt3}{18}$, $S_1(x_0)=\frac{3x_0^2-12\sqrt3\,x_0+2\pi^2}{18\pi^2}=-0{,}0136790$, et
+\[
+n^*(m)=L\,m^2+c_1m+O(1),\qquad c_1=\frac{3x_0^2-12\sqrt3\,x_0+2\pi^2}{3\sqrt3\,x_0^2}=-0{,}2696502 .
+\]
+\end{corollaire}
+Le registre avait ajusté $T(m)/m^2\approx L-0{,}28/m$ ; la valeur calculée est $c_1=-0{,}2697$.
+Puisque $L<1$ et $c_1<0$, la marge $m^2-n^*(m)\approx0{,}0516\,m^2+0{,}27\,m$ croît : au bord $n=m^2$,
+$x=\pi/\sqrt6$, $S=-0{,}003376$ et $S_1=-0{,}01645$ (les deux négatifs).
+
+\subsection{\texorpdfstring{Vérifications exactes ($n\le5000$, puis fenêtre jusqu'à $m=150$)}{Vérifications exactes}}
+
+\texttt{t9\_numerique.py} (entiers exacts, 24,7 s) : formules du lemme~\ref{lem:id} conformes à
+l'énumération brute ($2\le n\le30$) ; 208\,360 couples testés, \textbf{aucune violation} de (A)
+($1\le n\le5000$) ni de (B) ($7\le m\le70$, $m^2\le n\le5000$). $T(m)$, dernier $n$ avec $M>N$ :
+$T(0),\dots,T(12)=0$, 7, 10, 17, 22, 27, 36, 45, 58, 73, 90, 111, 132 ; $T(m)\ge m^2$ seulement pour $1\le m\le6$
+($T(6)=36=6^2$ : la borne $m\ge7$ est optimale).
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & $T(m)$ & $T/m^2$ & $n^*_2(m)$ (racine de $S+\beta S_1$) & $Lm^2+c_1m$ & $T-(Lm^2+c_1m)$\\
+\midrule
+7 & 45 & 0,91837 & 44,84 & 44,59 & 0,41\\
+22 & 452 & 0,93388 & 453,38 & 453,11 & $-1{,}11$\\
+42 & 1660 & 0,94104 & 1661,99 & 1661,70 & $-1{,}70$\\
+72 & 4896 & 0,94444 & 4897,52 & 4897,24 & $-1{,}24$\\
+100 & 9456 & 0,94560 & 9457,61 & 9457,32 & $-1{,}32$\\
+150 & 21298 & 0,94658 & 21299,49 & 21299,20 & $-1{,}20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Pour $20\le m\le150$, le résidu $T(m)-(Lm^2+c_1m)$ reste dans $[-1{,}70;-0{,}69]$ : le terme en $m$ est
+le bon, il reste une constante $O(1)$ (troisième ordre et arrondi entier). Pour $73\le m\le150$, $T(m)$
+n'est cherché que dans $[0{,}85m^2;1{,}10m^2]$ (aucun retour de signe hors de cette fenêtre n'a été
+testé, sauf pour $m\le72$).
+
+\emph{Le développement lui-même} : à $x\approx1$ fixé, l'erreur de $S$ divisée par $\beta$ se stabilise
+vers $-0{,}038$, et l'erreur de $S+\beta S_1$ divisée par $\beta^2$ vers $-0{,}045$ (de $n=500$ à
+$n=16\,000$) : l'ordre $\beta^3$ est correct et le reste est bien $O(\beta^2)$ relatif. Près de $x_0$, les
+erreurs restantes sont aussi négatives (elles \emph{aident} (B)).
+
+\emph{Structure des signes} (\texttt{t9\_signes.py}). Pour $9\le m\le72$, $n\mapsto D(m,n)$ (zéros
+ignorés) change de signe exactement trois fois sur $[m;5000]$, en $n=m+1$, $m+2$ et $T(m)+1$.
+Les deux premiers sont élémentaires et démontrés : $D(m,m)=1$ (seul $(m)$ a crank $m$, aucun rang $m$) et
+$D(m,m+1)=-1$ pour $m\ge2$ (seul $(m+1)$ a rang $m$ ; aucun partage de $m+1$ n'a crank $m$). Pour
+$m\le8$ il y a des oscillations supplémentaires aux petits $n$. Zéros $D(m,n)=0$ avec $n\ge m^2$ :
+seulement 12, tous pour $m\le5$.
+
+\paragraph{Ce qui échoue.} Rendre la proposition~\ref{prop:dev} rigoureuse demande une borne explicite
+de $p(n-a)/p(n)$ uniforme pour $0\le a\le n$ et un contrôle de la queue en $k$. Au bord $n=m^2$ la
+marge est $|S|\approx0{,}0034$ (en unités $\beta^2p(n)$) : il faut une erreur totale inférieure, ce que
+le seul équivalent de Hardy--Ramanujan ne donne pas. Tentative non aboutie dans cette fiche.
+
+\section{Plus loin en physique}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Travaux du porteur du projet.} PHYSICS.md (entrée T9) : NONE. Recherche de code GitHub
+\texttt{crank} et \texttt{partition rank} dans le dépôt FrustratedMatter (\texttt{gh api search/code}) :
+0 résultat. Aucun test n'est proposé pour T9 dans PHYSICS.md ; aucun n'a donc été exécuté.
+\item \textbf{Motivation de Dyson} (1944) : combinatoire, expliquer les congruences de Ramanujan
+(selon Chen--Ji--Zang, introduction ; article original non lu). \textbf{NONE}.
+\item \textbf{États BPS} (Bringmann--Manschot, arXiv:1304.7208, lu) : la fonction génératrice du crank
+est le membre $k=1$ d'une famille $q^{k/24}(\zeta^{1/2}-\zeta^{-1/2})\,i/(\theta_1\eta^{k-3})$ ; pour
+$k=\beta_2(S)+2$ les coefficients sont les nombres de Betti des schémas de Hilbert de points d'une
+surface $S$, reliés au comptage d'états BPS. Le cas $k=1$ exigerait $\beta_2=-1$ : aucune surface. Parenté
+de famille seulement : \textbf{SPECULATIVE}.
+\item \textbf{Gaz de Bose} : $\poch/((zq;q)_\infty(q/z;q)_\infty)$ ressemble à la fonction de partition
+d'un gaz de bosons de charges $\pm1$ sur les niveaux $1,2,\dots$, mais le facteur $\poch$ donne des poids
+signés ; aucune source physique consultée ne le dit. Identité formelle : \textbf{SPECULATIVE}.
+\item \textbf{L'inégalité T9 elle-même} : \textbf{NONE}. Le mécanisme trouvé (point d'inflexion d'une
+loi logistique) est purement probabiliste.
+\end{itemize}
+
+\section{Ce qui reste à faire (pour de jeunes mathématiciens)}
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Preuve de (B) par asymptotique explicite.} Montrer
+$|D(m,n)/(p(n)\beta^2)-S(x)|<|S(x)|$ pour $n\ge m^2$, $m\ge m_0$ explicite, puis vérifier
+$7\le m<m_0$ par ordinateur. \emph{Premier pas} : une borne explicite de $p(n-a)/p(n)$ pour
+$0\le a\le n/2$ (par exemple à partir de la borne d'erreur de Lehmer sur la série de Rademacher), puis
+la queue $a>n/2$ et $k$ grand.
+\item \textbf{Preuve combinatoire.} Chen--Ji--Zang écrivent $M(\le m,n)=q(m,n)$ (ensemble des rangs de
+Dyson) et $N(\ge m,n)=p(m,n)$. Alors $D(m,n)$ s'exprime par $q(m,n)-q(m-1,n)$ et $p(-m,n)-p(-m+1,n)$.
+\emph{Premier pas} : chercher une injection, dans le langage des symboles de rectangle de Durfee, qui
+n'existe que pour $n\ge m^2$ (le rectangle $(m+j)\times j$ avec $j\ge m$ ?).
+\item \textbf{Troisième terme.} Le résidu $T(m)-(Lm^2+c_1m)\in[-1{,}7;-0{,}7]$ converge-t-il, ou oscille-t-il ?
+\emph{Premier pas} : pousser \texttt{t9\_asymptotique.py} à l'ordre $\beta^4$ (en gardant le facteur
+$1-1/(\pi\sqrt{2n/3})$ de Rademacher) et comparer à $T(m)$ pour $m\le150$.
+\end{enumerate}
+
+\section{Reproductibilité}
+
+Dossier \texttt{fiches/T9/} (sous \texttt{candidate\_theorems/}), Python 3.11.9, sympy 1.14 ;
+lancer depuis ce dossier :
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{python -I t9\_asymptotique.py} produit les fichiers \texttt{t9\_asymptotique\_sortie.txt} et \texttt{t9\_asymptotique\_formules.txt} : $S$, $S_1$, $x_0$, $L$, $c_1$, contrôles de formes closes.
+\item \texttt{python -I t9\_numerique.py 5000 150} produit \texttt{t9\_numerique\_sortie.txt} : contrôle
+brut, vérification de (A) et (B), $T(m)$, comparaison au développement, fenêtre étendue (24,7 s).
+\item \texttt{python -I t9\_signes.py} $\to$ \texttt{t9\_signes\_sortie.txt} : changements de signe, zéros.
+\item \texttt{python -I t9\_variance.py} $\to$ \texttt{t9\_variance\_sortie.txt} : $V(n)$ contre $2/\beta$.
+\end{itemize}
+Script antérieur du registre : \texttt{experiments/h42.py} (non modifié).
+
+\end{document}

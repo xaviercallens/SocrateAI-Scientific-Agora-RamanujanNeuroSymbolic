@@ -1,0 +1,4 @@
+﻿e = 6: min delta_2 = 0.010254 at r = 1 (r mod 16 = 1); max = 2.4917
+e = 7: min delta_2 = 0.010254 at r = 1 (r mod 16 = 1); max = 2.4917
+e = 8: min delta_2 = 0.010254 at r = 1 (r mod 16 = 1); max = 2.4917
+e = 9: min delta_2 = 0.010254 at r = 1 (r mod 16 = 1); max = 2.4917

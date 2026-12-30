@@ -1,0 +1,18 @@
+﻿{
+ "NBIG": 2100000,
+ "time_s": 138.6,
+ "agrees_with_exact_n<=20000": true,
+ "law_mod5": {
+  "cases": 105000,
+  "violations": 0
+ },
+ "law_mod7": {
+  "cases": 112500,
+  "violations": 0
+ },
+ "law_mod11": {
+  "cases": 119317,
+  "violations": 0
+ },
+ "identical_to_t7_big_mod385_on_n<": 2100001
+}

@@ -1,0 +1,92 @@
+﻿GCM, ideal spacing. Energies per particle in units of eps. x = exp(-h^2/sigma^2).
+
+rho* = 0.05: a = 3.04683, x = 0.00205232 (within the Betermin-Petrache range x <= e^(-1/2))
+  E_FCC (Bravais) = 0.00055787719849500282706; E(ABC stacking) - E_FCC(Bravais) = -2.24e-43
+  E_BCC - E_FCC = 8.71226e-5
+  E[FCC(ABC)] - E_FCC = 0.0
+  E[HCP(AB)] - E_FCC = 1.53395721106e-11
+  E[dhcp(ABAC)] - E_FCC = 7.66978605528e-12
+  E[6H(ABCACB)] - E_FCC = 5.11319070352e-12
+  fitted A = 0.864637644292;  theta_0 - theta_tau = 0.864637644292;  rel. diff = 1.51e-32
+  dhcp(ABAC): predicted 7.66978605528e-12, direct 7.66978605528e-12, rel. diff 1.93e-33
+  6H(ABCACB): predicted 5.11319070352e-12, direct 5.11319070352e-12, rel. diff 1.02e-32
+  ratio dhcp/HCP: predicted 0.499999999999982, direct 0.499999999999982, J2-only value 0.5
+  order FCC < 6H < dhcp < HCP: True
+
+rho* = 0.1: a = 2.41827, x = 0.0202684 (within the Betermin-Petrache range x <= e^(-1/2))
+  E_FCC (Bravais) = 0.017338642239913978611; E(ABC stacking) - E_FCC(Bravais) = 2.51e-42
+  E_BCC - E_FCC = 0.000483822
+  E[FCC(ABC)] - E_FCC = 0.0
+  E[HCP(AB)] - E_FCC = 9.93976247294e-8
+  E[dhcp(ABAC)] - E_FCC = 4.96988121947e-8
+  E[6H(ABCACB)] - E_FCC = 3.31325414631e-8
+  fitted A = 0.588972170153;  theta_0 - theta_tau = 0.588972170153;  rel. diff = 5.28e-35
+  dhcp(ABAC): predicted 4.96988121947e-8, direct 4.96988121947e-8, rel. diff 1.1e-34
+  6H(ABCACB): predicted 3.31325414631e-8, direct 3.31325414631e-8, rel. diff 7.14e-34
+  ratio dhcp/HCP: predicted 0.499999998289703, direct 0.499999998289703, J2-only value 0.5
+  order FCC < 6H < dhcp < HCP: True
+
+rho* = 0.179587: a = 1.98951, x = 0.0714489 (within the Betermin-Petrache range x <= e^(-1/2))
+  E_FCC (Bravais) = 0.11576813309207392843; E(ABC stacking) - E_FCC(Bravais) = 3.01e-41
+  E_BCC - E_FCC = 5.88321e-41
+  E[FCC(ABC)] - E_FCC = 0.0
+  E[HCP(AB)] - E_FCC = 7.73563022265e-6
+  E[dhcp(ABAC)] - E_FCC = 3.86780790946e-6
+  E[6H(ABCACB)] - E_FCC = 2.57853860631e-6
+  fitted A = 0.296834114485;  theta_0 - theta_tau = 0.296834114485;  rel. diff = 6.24e-37
+  dhcp(ABAC): predicted 3.86780790946e-6, direct 3.86780790946e-6, rel. diff 6.39e-36
+  6H(ABCACB): predicted 2.57853860631e-6, direct 2.57853860631e-6, rel. diff 2.46e-35
+  ratio dhcp/HCP: predicted 0.499999069001071, direct 0.499999069001071, J2-only value 0.5
+  order FCC < 6H < dhcp < HCP: True
+
+rho* = 0.5: a = 1.41421, x = 0.263597 (within the Betermin-Petrache range x <= e^(-1/2))
+  E_FCC (Bravais) = 0.89930639113478739834; E(ABC stacking) - E_FCC(Bravais) = -2.41e-40
+  E_BCC - E_FCC = -0.000604026
+  E[FCC(ABC)] - E_FCC = 0.0
+  E[HCP(AB)] - E_FCC = 0.000109269351329
+  E[dhcp(ABAC)] - E_FCC = 5.45650632944e-5
+  E[6H(ABCACB)] - E_FCC = 3.63767047588e-5
+  fitted A = 0.022661497366;  theta_0 - theta_tau = 0.022661497366;  rel. diff = 5.01e-36
+  dhcp(ABAC): predicted 5.45650632944e-5, direct 5.45650632944e-5, rel. diff 2.35e-35
+  6H(ABCACB): predicted 3.63767047588e-5, direct 3.63767047588e-5, rel. diff 1.92e-35
+  ratio dhcp/HCP: predicted 0.499362928680115, direct 0.499362928680115, J2-only value 0.5
+  order FCC < 6H < dhcp < HCP: True
+
+rho* = 1.0: a = 1.12246, x = 0.431733 (within the Betermin-Petrache range x <= e^(-1/2))
+  E_FCC (Bravais) = 2.2843422958775587501; E(ABC stacking) - E_FCC(Bravais) = 3.81e-39
+  E_BCC - E_FCC = -4.54177e-5
+  E[FCC(ABC)] - E_FCC = 0.0
+  E[HCP(AB)] - E_FCC = 2.58088299015e-5
+  E[dhcp(ABAC)] - E_FCC = 1.27084650941e-5
+  E[6H(ABCACB)] - E_FCC = 8.47194381239e-6
+  fitted A = 0.000754139017727;  theta_0 - theta_tau = 0.000754139017727;  rel. diff = 1.3e-34
+  dhcp(ABAC): predicted 1.27084650941e-5, direct 1.27084650941e-5, rel. diff 3.22e-34
+  6H(ABCACB): predicted 8.47194381239e-6, direct 8.47194381239e-6, rel. diff 6.05e-34
+  ratio dhcp/HCP: predicted 0.492407642756296, direct 0.492407642756296, J2-only value 0.5
+  order FCC < 6H < dhcp < HCP: True
+
+rho* = 3.0: a = 0.778272, x = 0.667775 (beyond the Betermin-Petrache range x <= e^(-1/2))
+  E_FCC (Bravais) = 7.8524919968700285148; E(ABC stacking) - E_FCC(Bravais) = 5.69e-39
+  E_BCC - E_FCC = -1.03677e-9
+  E[FCC(ABC)] - E_FCC = 0.0
+  E[HCP(AB)] - E_FCC = 3.44164191666e-9
+  E[dhcp(ABAC)] - E_FCC = 1.47515835084e-9
+  E[6H(ABCACB)] - E_FCC = 9.73134522703e-10
+  fitted A = 1.97787869412e-8;  theta_0 - theta_tau = 1.97787869412e-8;  rel. diff = 6.73e-30
+  dhcp(ABAC): predicted 1.47515835084e-9, direct 1.47515835084e-9, rel. diff 2.41e-29
+  6H(ABCACB): predicted 9.73134522703e-10, direct 9.73134522703e-10, rel. diff 1.56e-28
+  ratio dhcp/HCP: predicted 0.428620520834367, direct 0.428620520834367, J2-only value 0.5
+  order FCC < 6H < dhcp < HCP: True
+
+rho* = 6.0: a = 0.617715, x = 0.775396 (beyond the Betermin-Petrache range x <= e^(-1/2))
+  E_FCC (Bravais) = 16.204983990495125424; E(ABC stacking) - E_FCC(Bravais) = 7.79e-38
+  E_BCC - E_FCC = -1.5925e-15
+  E[FCC(ABC)] - E_FCC = 0.0
+  E[HCP(AB)] - E_FCC = 2.49677421154e-14
+  E[dhcp(ABAC)] - E_FCC = 8.68549571021e-15
+  E[6H(ABCACB)] - E_FCC = 5.28088856252e-15
+  fitted A = 9.00580758177e-14;  theta_0 - theta_tau = 9.00580758177e-14;  rel. diff = 2.17e-24
+  dhcp(ABAC): predicted 8.68549571021e-15, direct 8.68549571021e-15, rel. diff 4.69e-24
+  6H(ABCACB): predicted 5.28088856252e-15, direct 5.28088856252e-15, rel. diff 1.65e-23
+  ratio dhcp/HCP: predicted 0.347868688728674, direct 0.347868688728674, J2-only value 0.5
+  order FCC < 6H < dhcp < HCP: True

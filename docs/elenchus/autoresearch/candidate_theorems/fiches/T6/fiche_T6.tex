@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theoreme}{Théorème}
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem{lemme}[theoreme]{Lemme}
+\theoremstyle{remark}
+\newtheorem*{remarque}{Remarque}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\poch}[2]{(#1;#2)_\infty}
+\newcommand{\fbx}[1]{\begin{center}\fbox{\begin{minipage}{0.93\linewidth}\small #1\end{minipage}}\end{center}}
+
+\title{Fiche T6 (H163)\\[3pt]\large Les 3-dissections des quotients de niveau 7 $R_{(7,t)}$}
+\author{\small rédigée par un agent IA (Claude), 30 décembre 2026 --- aucune relecture humaine}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Énoncé}
+
+Pour $t=1,2,3$, $R_{(7,t)}(q)=\dfrac{\poch{q^{2t},q^{7-2t}}{q^7}}{\poch{q^{t},q^{7-t}}{q^7}}$. On pose
+$\theta_a(q)=\poch{q^a,q^{7-a},q^7}{q^7}$ ($a=1,2,3$), de sorte que
+\[
+R_{(7,1)}=\theta_2/\theta_1,\qquad R_{(7,2)}=\theta_3/\theta_2,\qquad R_{(7,3)}=\theta_1/\theta_3,\qquad
+R_{(7,1)}R_{(7,2)}R_{(7,3)}=1 .
+\]
+On note $x=q^3$ et, pour $1\le r\le 10$, $J_r=\poch{x^r,x^{21-r},x^{21}}{x^{21}}$ (donc $J_7=\poch{x^7}{x^7}$). On écrit
+$R=C_0(x)+qC_1(x)+q^2C_2(x)$ et $1/R=B_0(x)+qB_1(x)+q^2B_2(x)$.
+
+\begin{theoreme}[T6, forme complète]\label{thm}
+Pour $R=R_{(7,1)}$ :
+\begin{align*}
+C_1&=\frac{J_3J_4J_6^2J_{10}}{J_2J_5J_7^2J_9}, & C_0&=\frac{J_8-x^2J_1}{J_6}\,C_1, & C_2&=-x\,\frac{J_1J_8}{J_6^2}\,C_1,\\
+B_0&=\frac{J_1J_2J_5J_6J_8J_9^3}{J_3^2J_4^2J_7^2J_{10}^2}, & B_2&=\frac{J_5+xJ_2}{J_9}\,B_0, &
+B_1&=-\frac{J_1J_2J_5J_6J_8J_9^3}{J_3J_4^3J_7^2J_{10}^2}-x^7\frac{J_1^3J_2^2J_5^2J_9}{J_3J_4^2J_7^2J_{10}^3}.
+\end{align*}
+Les composantes de $R_{(7,2)}$ et $R_{(7,3)}$ s'en déduisent par la symétrie $\sigma$ de la section~\ref{sec:sigma}
+(tableau~\ref{tab:orb}); en particulier la composante de $1/R_{(7,2)}$ de reste~2, pour laquelle la recherche du
+tour~13 n'avait rien trouvé, vaut
+\[
+x\,B_2^{(7,2)}=\frac{J_3J_4^2J_5^3J_{10}^2}{J_1^2J_6J_7^2J_8^3}-\frac{J_2J_3^3J_4J_5J_9J_{10}}{J_1^3J_6J_7^2J_8^2}.
+\]
+Les dix-sept formes de \texttt{experiments/r14\_forms.py} (clés \texttt{R71}, \texttt{R72}, \texttt{R73}) sont toutes
+vraies.
+\end{theoreme}
+
+\fbx{\textbf{Statut.} \emph{Démontré (preuve écrite ci-dessous, avec certificats polynomiaux trouvés et vérifiés par
+ordinateur en arithmétique rationnelle exacte)}, en admettant deux résultats classiques : le produit triple de Jacobi
+et la relation à trois termes de Weierstrass. Introuvable dans les sources consultées ; ce n'est pas une
+revendication de nouveauté. Aucune relecture humaine, aucune relecture par un modèle d'une autre famille, rien en
+Lean. Les certificats des trois composantes «~irréductibles~» ont jusqu'à 764 termes : ils sont vérifiables par
+machine, pas lisibles à la main. Le statut du registre (\texttt{keep}) n'est pas modifié par cette fiche.}
+
+\section{Ce qui est connu}
+
+\begin{itemize}[nosep]
+\item \textbf{Registre du projet.} \texttt{hypotheses/H163.md} et \texttt{results/H163.json} : les 17 formes sont
+exactes sur 3000 coefficients par composante (2000 nouveaux), trois contrôles perturbés réfutés ; une composante
+($t=2$, $1/s$, reste~2) «~refusée~». Lu.
+\item \textbf{McLaughlin (2022)}, $m$-dissections de ces quotients : d'après \texttt{CANDIDATES.md} et
+\texttt{H163.md}, sa méthode (produit quintuple) exclut $m=3$. \emph{Non rouvert pour cette fiche.}
+\item \textbf{Modèle de preuve.} \texttt{hypothesis\_h161/PROOF.md} (lu) : découpage par le produit triple, norme sur
+les racines cubiques de l'unité, relations de Weierstrass et certificats polynomiaux. La méthode s'applique ici
+telle quelle ; la seule différence est qu'il faut multiplier (et non diviser) par $J_7$.
+\item \textbf{Relation de Weierstrass} (Whittaker--Watson, §20.53) et \textbf{fonctions êta généralisées} (Robins,
+\emph{Generalized Dedekind $\eta$-products}, 1994) : cités de mémoire, non ouverts.
+\end{itemize}
+
+\section{Plus loin en mathématiques}
+
+\subsection{Étape 1 : découpage modulo 3 (produit triple)}
+Avec $n=3k+s$ dans $\theta_a=\sum_n(-1)^nq^{(7n^2+(2a-7)n)/2}$ on trouve
+$\theta_a=J_{a+7}-q^aJ_{7-a}-q^{7-a}J_a$ (indices lus modulo 21, $J_{21-r}=J_r$), soit
+\[
+\theta_1=(J_8-x^2J_1)-qJ_6,\qquad \theta_2=J_9-q^2(J_5+xJ_2),\qquad \theta_3=(J_{10}-xJ_4)-q\,xJ_3 .
+\]
+Vérifié comme séries jusqu'à $q^{1200}$ (\texttt{t6\_split\_norm.py}).
+
+\subsection{Étape 2 : les normes}
+$N_a=\prod_{\omega^3=1}\theta_a(\omega q)=T_0^3+xT_1^3+x^2T_2^3-3xT_0T_1T_2$ si $\theta_a=T_0+qT_1+q^2T_2$.
+Par la forme produit, $\prod_\omega(1-(\omega q)^n)=1-x^n$ si $3\nmid n$ et $(1-x^{n/3})^3$ sinon ; donc $N_a$ est le
+produit des $(x^r;x^{21})^{e_r}$ avec $e_r=[r\equiv0,\pm a\ (7),\,3\nmid r]+3\,[3r\equiv0,\pm a\ (7)]$. Par exemple
+$N_1=J_1J_2^3J_5^3J_7^4J_8J_9^3/\poch{x^{21}}{x^{21}}^{12}$. C'est une preuve complète ; les exposants sont
+recalculés par \texttt{t6\_proof.py}.
+
+\subsection{Étape 3 : le lemme W (l'analogue de $E^2=W$ de H161)}
+\begin{lemme}\label{lem:W}
+Pour $(a,b)=(1,2),(2,3),(3,1)$ (c'est-à-dire $b\equiv\pm2a \bmod 7$), le terme croisé de reste 0 est un produit :
+\begin{align*}
+W_{12}&:=J_8J_9-xJ_5J_6-x^2J_2J_6-x^2J_1J_9=\poch{x}{x}\,\theta_2(x),\\
+W_{23}&:=J_9J_{10}-xJ_4J_9-x^2J_3J_5-x^3J_2J_3=\poch{x}{x}\,\theta_3(x),\\
+W_{31}&:=J_6J_{10}-xJ_4J_6-xJ_3J_8+x^3J_1J_3=\poch{x}{x}\,\theta_1(x).
+\end{align*}
+\end{lemme}
+\emph{Preuve.} $W_{ab}$ et $N_a$ ont le même facteur $\poch{x^{21}}{x^{21}}^{-12}$, donc l'énoncé équivaut à
+l'identité polynomiale $N_a\cdot D=W_{ab}\cdot M$ ($D,M$ monômes en les $J_r$, degré 7), par exemple
+$N_1J_3J_4J_6J_{10}=W_{12}\,J_2J_5J_7^2J_9$. Posons $s(r)=x^{(r^2-21r)/42}J(x^r)$ ; alors $s(-r)=-s(r)$,
+$s(r+21)=-s(r)$ et la relation de Weierstrass
+\begin{multline*}\mathcal W(a,b,c,d):=s(a{+}b)s(a{-}b)s(c{+}d)s(c{-}d)-s(a{+}c)s(a{-}c)s(b{+}d)s(b{-}d)\\
++s(a{+}d)s(a{-}d)s(b{+}c)s(b{-}c)=0\end{multline*}
+vaut pour
+$a,b,c,d\in\frac12\Z$ de même classe modulo~$\Z$ (159 relations distinctes, toutes vérifiées comme séries jusqu'à
+$x^{300}$). L'identité, réécrite en les $s(r)$ et multipliée par $s(7)$, est une combinaison à coefficients
+rationnels de multiples monomiaux de ces relations : certificats de 157, 205 et 262 termes, trouvés par élimination
+exacte et revérifiés par développement (\texttt{t6\_certificates.json}). Comme $J_7\neq0$ dans l'anneau intègre
+$\Z[[x]]$, l'identité suit. \qed
+
+\subsection{Étape 4 : les composantes}
+Le numérateur de $\theta_b/\theta_a$ par la méthode de la quantité conjuguée est
+$\theta_b(q)\theta_a(\omega q)\theta_a(\omega^2q)$. Pour $t=1$, avec $\theta_1=U-qV$, $\theta_2=A-q^2B$ :
+\[
+\text{reste }0:\ U\,W_{12},\qquad \text{reste }1:\ V\,W_{12},\qquad \text{reste }2:\ AV^2-BU^2,
+\]
+et de même pour $1/R$ : restes $0,2$ égaux à $J_9W_{12}$ et $(J_5+xJ_2)W_{12}$, reste 1 cubique irréductible
+(sympy). Le lemme~\ref{lem:W} donne aussitôt $C_0,C_1,B_0,B_2$. Pour $C_2$ il faut l'identité de degré 4
+\[
+J_6\bigl(J_9J_6^2-(J_5+xJ_2)(J_8-x^2J_1)^2\bigr)=-x\,J_1J_8\,W_{12},
+\]
+dont le certificat (après multiplication par $s(7)$, au signe près) n'a que \textbf{trois termes} :
+\[-s(6)\,\mathcal W(\tfrac{15}2,\tfrac{13}2,\tfrac32,\tfrac12)+\bigl(s(8)-s(1)\bigr)\,\mathcal W(\tfrac{15}2,\tfrac{13}2,\tfrac{11}2,\tfrac12).\]
+Les formes «~somme de deux
+produits~» du tour~13 diffèrent des nôtres par une relation de Weierstrass (certificats de 8 à 14 termes, degré~5).
+Pour l'orbite irréductible ($B_1$, $B_2$, $B_0$ pour $t=1,2,3$) l'identité réduite est de degré~8 ; ses
+certificats (multipliés par $s(7)$) ont 764, 467 et 347 termes. Bilan, \texttt{t6\_proof.txt} : \textbf{les 18 composantes, 0 échec}
+(voir la section~\ref{sec:repro} pour la $18^{\rm e}$).
+
+\subsection{Étape 5 : la symétrie $\sigma$ et la réduction 18 $\to$ 6}\label{sec:sigma}
+Soit $\sigma: s(r)\mapsto s(5r)$ (sur les classes mod 7, $r\mapsto 2r$ au signe près). Avec
+$\hat\theta_a=x^{-\kappa_a}\theta_a$ on a $\hat\theta_1=s(8)-s(1)-s(6)$, $\hat\theta_2=s(9)-s(5)-s(2)$,
+$\hat\theta_3=s(10)-s(4)-s(3)$, et (\texttt{t6\_sigma.py})
+\[
+\sigma\hat\theta_1=\hat\theta_2,\qquad \sigma\hat\theta_2=-\hat\theta_3,\qquad \sigma\hat\theta_3=\hat\theta_1 .
+\]
+$\sigma$ envoie une relation de Weierstrass sur une autre ($(a,b,c,d)\mapsto(5a,5b,5c,5d)$), et
+$3c_{5r}-3c_r=\tfrac{12r^2}{7}-6r$ montre qu'elle respecte les classes de reste, à un décalage près ($r\mapsto r-1$
+pour $R$, $r\mapsto r+1$ pour $1/R$). Elle transporte donc chaque énoncé démontré pour $R_{(7,1)}$ en un énoncé
+pour $R_{(7,2)}$ puis $R_{(7,3)}$ (normes mises à part, démontrées séparément à l'étape 2). Les six formes de
+$R_{(7,1)}$, transportées, sont exactes sur 3000 coefficients (sur les douze transports, sept coïncident terme à terme avec une forme du tour~13, quatre en sont des
+réécritures équivalentes, et le dernier donne la composante refusée).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}llll@{}}\toprule
+orbite & $R_{(7,1)}$ & $R_{(7,2)}$ & $R_{(7,3)}$\\\midrule
+$U W$ (somme) & $C_0$ & $C_2$ & $C_1$\\
+$V W$ (produit) & $C_1$ & $C_0$ & $C_2$\\
+cubique (produit) & $C_2$ & $C_1$ & $C_0$\\
+$J_9W$ (produit) & $B_0$ & $B_1$ & $B_2$\\
+irréductible (somme) & $B_1$ & $B_2$ (refusée au tour 13) & $B_0$\\
+$(J_5{+}xJ_2)W$ (somme) & $B_2$ & $B_0$ & $B_1$\\\bottomrule
+\end{tabular}
+\caption{Les six orbites de $\sigma$ : 9 produits simples, 9 sommes de deux produits.}\label{tab:orb}
+\end{table}
+
+\subsection{Quotients êta}
+Toutes les formes sont des quotients êta \emph{généralisés} de niveau 21 (produits des $J_r$ de degré total 0,
+donc fonctions modulaires de poids 0) ; aucun terme n'est un quotient êta classique
+$\prod_{d\mid21}\poch{x^d}{x^d}^{a_d}$ (\texttt{t6\_eta.py} : 0 sur 27 termes). Le lemme~\ref{lem:W} fournit
+toutefois des facteurs mixtes $\poch{x}{x}\theta_b(x)$.
+
+\subsection{Échecs et limites}
+\begin{itemize}[nosep]
+\item L'idéal engendré par les relations de Weierstrass ne contient \emph{pas} directement l'identité de degré 4
+de $C_2$ : il faut la multiplier par $s(7)$ (essai sans multiplicateur : échec, \texttt{t6\_test\_weier.py}).
+\item La composante refusée reste une \emph{différence} de deux produits divisée par $x$ ; la différence
+$J_1J_4J_5^2J_{10}-J_2J_3^2J_8J_9$ (facteur commun retiré) n'est pas un produit (testé à $x^{120}$).
+\item Aucune preuve «~à la main~» des certificats de 347 et 764 termes.
+\end{itemize}
+
+\section{Plus loin en physique}
+\begin{itemize}[nosep]
+\item \textbf{Travaux du porteur du projet.} FrustratedMatter (858 chemins listés par \texttt{gh api}) : aucun
+fichier dont le nom évoque hexagones durs, RSOS, Rogers--Ramanujan, Virasoro ou Baxter. Lien : \textbf{NONE}.
+K3-DarkMatter (niveau 7, noyau $s_7$ de Cooper) : lien faible selon \texttt{PHYSICS.md}, non relu ici.
+\item \textbf{Caractères de $M(2,7)$.} $R_{(7,t)}$ est un quotient de caractères ($\chi_2/\chi_1$, $\chi_3/\chi_2$,
+$\chi_1/\chi_3$), vérifié algébriquement dans \texttt{PHYSICS.md} : \textbf{DIRECT}. La symétrie $\sigma$ permute
+cycliquement les trois caractères : c'est l'action de $(\Z/7)^\times/\{\pm1\}$ sur les classes $\pm a$ (lecture
+\textbf{PLAUSIBLE}, non vérifiée du côté des matrices modulaires).
+\item \textbf{Hexagones durs généralisés d'Andrews--Baxter} (J.~Stat.~Phys. 44, 1986, parties I--III ;
+\emph{résumés seulement}) : les densités locales s'écrivent par les identités de Gordon, donc par des produits
+modulo 7. Lien entre composantes et densités de sous-réseaux : \textbf{PLAUSIBLE}.
+\item \textbf{Le test de \texttt{PHYSICS.md} n'a pas été exécuté.} Ce qui manque précisément : les formules
+explicites des densités de sous-réseaux $\rho_1,\rho_2,\rho_3$ (phase ordonnée) de la partie II (pp.~713--728) ---
+quel régime, quelle variable nome, quels quotients de produits de Gordon. Le texte est payant et n'a pas été
+obtenu ; l'article de Foda (arXiv:1711.03337, lu) traite les modèles ABF carrés, sans ces densités.
+\item \textbf{Préparé pour ce test} (\texttt{t6\_D.py}, 240 coefficients, vérifié numériquement seulement) : les
+analogues du «~déterminant~» $D$ de H161, qui y redonnait le paramètre d'ordre de Baxter. Par exemple, pour
+$t=1$, $C_0B_1+xC_2B_2$, $C_2B_0-C_1B_1$ et $C_0B_2+C_1B_1$ sont des produits simples de période 21. Si les
+densités d'Andrews--Baxter s'écrivent comme dans H161, ce sont ces produits qu'il faudrait comparer au paramètre
+d'ordre : \textbf{SPECULATIVE}.
+\end{itemize}
+
+\section{Ce qui reste à faire (pour de jeunes mathématiciens)}
+\begin{enumerate}[nosep]
+\item \textbf{Une preuve lisible de l'orbite irréductible.} Trouver un certificat court pour $B_1$ de
+$R_{(7,1)}$. Premier pas : chercher une forme «~somme de deux produits~» sans le décalage $x^7$, par exemple en
+combinant $W_{12}$ et le numérateur cubique, puis relancer \texttt{certificate()} au degré le plus bas.
+\item \textbf{La généralisation.} Pour $p$ premier et $\theta_a=\poch{q^a,q^{p-a},q^p}{q^p}$, le terme croisé de
+reste 0 entre $\theta_a$ et $\theta_{b}$ est-il toujours $\poch{x}{x}\theta_b(x)$ pour un $b$ bien choisi ?
+Premier pas : refaire l'étape 1 et le test de produit de \texttt{t6\_explore.py} pour $p=11,13$.
+\item \textbf{La physique.} Obtenir les formules de densités de la partie II d'Andrews--Baxter et tester si
+$\rho_i/\rho_j$ est un rapport de composantes, comme $\rho_1/\rho_2=A_0/(x^2A_2)$ pour H161.
+\end{enumerate}
+
+\section{Reproductibilité}\label{sec:repro}
+Dossier \texttt{candidate\_theorems/fiches/T6/}, Python 3.11, bibliothèque standard (+ sympy 1.14 pour la
+factorisation). Chaque script se lance par \texttt{python -I script.py} ; sa sortie est dans le \texttt{.txt}
+du même nom.
+{\sloppy
+\begin{itemize}[nosep]
+\item \texttt{t6lib.py}, \texttt{t6poly.py}, \texttt{t6weier.py} (bibliothèques) : séries exactes, polynômes en
+les $J_r$, relations de Weierstrass, recherche et vérification de certificats (élimination exacte sur $\mathbb Q$).
+\item \texttt{t6\_split\_norm.py} : découpage, normes, les 17 formes réécrites en $J_r$ (à $x^{400}$) ; écrit
+\texttt{t6\_forms\_J.json}.
+\item \texttt{t6\_explore.py} : numérateurs factorisés, facteurs testés comme produits.
+\item \texttt{t6\_test\_weier.py}, \texttt{t6\_test\_weier2.py} : premier certificat (échec sans multiplicateur,
+succès avec $s(7)$).
+\item \texttt{t6\_sigma.py 3000} : action de $\sigma$, transport des formes, vérification exacte à $x^{3000}$ ;
+écrit \texttt{t6\_sigma\_forms.json} (la $18^{\rm e}$ forme).
+\item \texttt{t6\_proof.py} : les lemmes W et les 18 composantes, certificats dans \texttt{t6\_certificates.json}.
+\item \texttt{t6\_D.py}, \texttt{t6\_eta.py} : analogues de $D$ ; test «~quotient êta classique~».
+\end{itemize}}
+\textbf{Ordre d'exécution.} \texttt{t6\_split\_norm.py}, puis \texttt{t6\_sigma.py 3000}, puis
+\texttt{t6\_proof.py} (environ 20 minutes ; les certificats de degré 8 dominent).
+
+\textbf{Résultats obtenus.} Découpage exact à $q^{1200}$ ; normes exactes à $x^{400}$ ; 159 relations de
+Weierstrass, aucune fausse à $x^{300}$ ; 17 formes du tour~13 exactes à $x^{400}$ ; 12 formes transportées par
+$\sigma$ exactes à $x^{3000}$ ; trois lemmes W et 18 composantes certifiés, \emph{0 échec}. La $18^{\rm e}$
+composante (forme du théorème~\ref{thm}) a un certificat de degré~8, multiplié par $s(7)$, de 467 termes.
+Les sorties d'une exécution complète de \texttt{t6\_proof.py} sont dans \texttt{t6\_proof.txt} ; une exécution
+antérieure, interrompue après la composante $B_2^{(7,2)}$ sans message d'erreur, est conservée dans
+\texttt{t6\_proof\_partial\_run2.txt}.
+\end{document}
+

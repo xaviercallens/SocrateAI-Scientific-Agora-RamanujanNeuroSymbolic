@@ -1,0 +1,33 @@
+﻿Barlow words, length <= 14: 293 classes of rho-sequences
+  violations: {'D<0': 0, 'U>0': 0, 'B1': 0, 'B2': 0, 'B3': 0}
+  least ratio sum / bound for B1: 1.0000013 (word ABACBC, x = 0.05)
+  least ratio sum / bound for B2: 1.0000016 (word ABC, x = 0.05)
+  least ratio sum / bound for B3: 1.0000013 (word ABACBC, x = 0.05)
+unconstrained words, length <= 11: 2198 classes of rho-sequences
+  violations: {'D<0': 0, 'U>0': 0, 'B1': 0, 'B2': 0, 'B3': 0}
+  least ratio sum / bound for B3: 1.0 (word AABCCABBC, x = 0.05)
+
+x = 0.01: c/(8 x^4) = 0.9999999994
+x = 0.001: c/(8 x^4) = 1.0
+
+Disordered Barlow stackings (stationary Markov chain on steps, keep-probability p)
+  p =    0, x = 0.3: rho_1 = 0, rho_2 = 1, D = 0.00808032, U = 0.0
+  p =    0, x = 0.6: rho_1 = 0, rho_2 = 1, D = 0.119804, U = 0.0
+  p =    0, x = 0.9: rho_1 = 0, rho_2 = 1, D = 0.45499, U = 0.0
+  p =    0, x = 0.95: rho_1 = 0, rho_2 = 1, D = 0.652174, U = 0.0
+  p =  1/4, x = 0.3: rho_1 = 0, rho_2 = 3/4, D = 0.00605655, U = -0.00202377
+  p =  1/4, x = 0.6: rho_1 = 0, rho_2 = 3/4, D = 0.0879244, U = -0.03188
+  p =  1/4, x = 0.9: rho_1 = 0, rho_2 = 3/4, D = 0.241744, U = -0.213247
+  p =  1/4, x = 0.95: rho_1 = 0, rho_2 = 3/4, D = 0.271559, U = -0.380615
+  p =  1/2, x = 0.3: rho_1 = 0, rho_2 = 1/2, D = 0.00403524, U = -0.00404508
+  p =  1/2, x = 0.6: rho_1 = 0, rho_2 = 1/2, D = 0.0573484, U = -0.062456
+  p =  1/2, x = 0.9: rho_1 = 0, rho_2 = 1/2, D = 0.116776, U = -0.338214
+  p =  1/2, x = 0.95: rho_1 = 0, rho_2 = 1/2, D = 0.113759, U = -0.538415
+  p =  3/4, x = 0.3: rho_1 = 0, rho_2 = 1/4, D = 0.00201639, U = -0.00606393
+  p =  3/4, x = 0.6: rho_1 = 0, rho_2 = 1/4, D = 0.0280492, U = -0.0917552
+  p =  3/4, x = 0.9: rho_1 = 0, rho_2 = 1/4, D = 0.0435141, U = -0.411476
+  p =  3/4, x = 0.95: rho_1 = 0, rho_2 = 1/4, D = 0.0397025, U = -0.612471
+  p =    1, x = 0.3: rho_1 = 0, rho_2 = 0, D = 0.0, U = -0.00808032
+  p =    1, x = 0.6: rho_1 = 0, rho_2 = 0, D = 0.0, U = -0.119804
+  p =    1, x = 0.9: rho_1 = 0, rho_2 = 0, D = 0.0, U = -0.45499
+  p =    1, x = 0.95: rho_1 = 0, rho_2 = 0, D = 0.0, U = -0.652174

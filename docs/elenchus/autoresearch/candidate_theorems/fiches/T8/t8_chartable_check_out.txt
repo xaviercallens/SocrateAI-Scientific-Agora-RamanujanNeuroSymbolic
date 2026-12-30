@@ -1,0 +1,24 @@
+     1: chi(1A) - RHS = 0 = 0 * 1024
+    23: chi(1A) - RHS = 0 = 0 * 1024
+    45: chi(1A) - RHS = 0 = 0 * 1024
+   231: chi(1A) - RHS = 0 = 0 * 1024
+   252: chi(1A) - RHS = 0 = 0 * 1024
+   253: chi(1A) - RHS = 0 = 0 * 1024
+   483: chi(1A) - RHS = 0 = 0 * 1024
+   770: chi(1A) - RHS = 1024 = 1 * 1024
+   990: chi(1A) - RHS = 1024 = 1 * 1024
+ 1035a: chi(1A) - RHS = 1024 = 1 * 1024
+ 1035b: chi(1A) - RHS = 1024 = 1 * 1024
+  1265: chi(1A) - RHS = 1024 = 1 * 1024
+  1771: chi(1A) - RHS = 2048 = 2 * 1024
+  2024: chi(1A) - RHS = 2048 = 2 * 1024
+  2277: chi(1A) - RHS = 2048 = 2 * 1024
+  3312: chi(1A) - RHS = 3072 = 3 * 1024
+  3520: chi(1A) - RHS = 3072 = 3 * 1024
+  5313: chi(1A) - RHS = 5120 = 5 * 1024
+  5544: chi(1A) - RHS = 6144 = 6 * 1024
+  5796: chi(1A) - RHS = 6144 = 6 * 1024
+ 10395: chi(1A) - RHS = 10240 = 10 * 1024
+sum of squared degrees = 244823040 ; |M24| = 244823040 ; equal: True
+|M24| = 2^10 3^3 5 7 11 23 : True
+relation holds on all irreducibles: True

@@ -68,3 +68,10 @@ roots = [
   "Niemeier.RootDesignSpherical",
   "Niemeier.RootDesignAudit",
 ]
+
+# Statements without proofs, and altered copies, for `lake comparator` (comparator/README.md).
+# They hold `sorry` on purpose: this library must stay out of `defaultTargets`.
+[[lean_lib]]
+name = "TauComparator"
+srcDir = "comparator"
+roots = ["TauChallenge", "TauMutantStatement", "TauMutantDefinition", "TauSolution"]

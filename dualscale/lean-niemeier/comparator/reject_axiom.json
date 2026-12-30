@@ -1,0 +1,18 @@
+{
+  "challenge_module": "TauChallenge",
+  "solution_module": "TauSolution",
+  "theorem_names": [
+    "DualScale.Niemeier.tau_mul_coprime",
+    "DualScale.Niemeier.tau_prime_pow",
+    "DualScale.Niemeier.abs_tau_le",
+    "DualScale.Niemeier.Ramanujan.tau_mod36",
+    "DualScale.Niemeier.Congruences.tau_mod540",
+    "DualScale.Niemeier.Congruences.tau_mod1050",
+    "DualScale.Niemeier.Congruences.tau_mod49",
+    "DualScale.Niemeier.Congruences.tau_mod125"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ]
+}

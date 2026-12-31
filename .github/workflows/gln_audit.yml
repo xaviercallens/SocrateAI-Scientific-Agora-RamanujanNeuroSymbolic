@@ -63,10 +63,13 @@ jobs:
           txt = open("axioms.txt").read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           blocks = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", txt)
-          names = {"GlnAudit.isCuspForm_one", "GlnAudit.not_isCuspForm_zero", "GlnAudit.sat_one_iff", "GlnAudit.not_sat_two"}
+          names = {"GlnAudit.isCuspForm_one", "GlnAudit.not_isCuspForm_zero", "GlnAudit.sat_one_iff", "GlnAudit.not_sat_two",
+                   "GlnAudit.Maass.cuspFn_one_const", "GlnAudit.Maass.cuspFn_one_eq_const", "GlnAudit.Maass.maassFn_one_const_iff",
+                   "GlnAudit.Maass.lapFn_one_const", "GlnAudit.Maass.not_cuspFn_const", "GlnAudit.Maass.not_maassFn_const",
+                   "GlnAudit.Maass.not_lapFn_const", "GlnAudit.Maass.cuspFn_orthogonal_invariant"}
           seen = {b[0] for b in blocks} | set(re.findall(r"'([^']+)' does not depend on any axioms", txt))
           bad = [(n, a) for n, a in blocks if set(x.strip() for x in a.split(",") if x.strip()) - allowed]
           if seen != names or bad:
               print("missing:", names - seen, "unexpected axioms:", bad); sys.exit(1)
-          print("all four witnesses use only", sorted(allowed))
+          print("all", len(names), "witnesses use only", sorted(allowed))
           PY

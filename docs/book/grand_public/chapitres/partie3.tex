@@ -143,6 +143,98 @@ plus naïve est écartée. Le lien entre les cinq théorèmes est donc aujourd'h
 $\mathbb Z/3$) et une question de physique ouverte. C'est la troisième des conjectures du chapitre~\ref{ch:conjectures}.
 
 %=====================================================================
+\chapter{Le dur, le mou, et le miroir}\label{ch:miroir}
+%=====================================================================
+
+\epigraph{Mon intuition est le mélange de dureté et de mou dans les réseaux qui s'équilibre.}{--- le porteur du
+projet, 29 décembre 2026}
+
+\lettrine[lines=2]{I}{l y a} des intuitions qui ne veulent pas mourir. Celle-ci est née d'un mot, \og le dur et le mou
+\fg{}, et d'une image : dans un cristal, des particules qui se repoussent fort quand on les approche (le dur) et
+d'autres qui se repoussent doucement, de loin (le mou). Lequel des arrangements gagne ? Et y a-t-il un point où ils
+s'équilibrent ?
+
+\section*{L'énergie que l'on regarde}
+
+Prenez un réseau de points, comme les atomes d'un cristal, avec un atome par unité de volume. Donnez à chaque paire
+d'atomes une énergie de répulsion qui décroît comme une gaussienne de la distance, $e^{-\pi s\,r^2}$. Le nombre $s$
+règle la portée : grand, la répulsion est courte et sèche (le dur) ; petit, elle s'étale (le mou). L'énergie par atome
+est, à une constante près,
+\[
+\theta_L(s)=\sum_{v\in L}e^{-\pi s|v|^2},
+\]
+la \emph{fonction thêta} du réseau, l'objet même que Ramanujan manipulait dans tous ses cahiers. Le réseau le plus
+stable, à une portée donnée, est celui dont la fonction thêta est la plus petite. On écrira toutes ces énergies à
+l'aide d'une seule famille de fonctions ; c'est ce qui permet de passer d'une portée à l'autre.
+
+\section*{Le miroir}
+
+Une formule de 1823, celle de Poisson, et le produit triple de Jacobi disent la même chose sous deux habits. Pour un
+réseau $L$ de dimension $n$ et de volume 1, et son réseau \og dual \fg{} $L^*$,
+\[
+\theta_L\!\left(\tfrac1s\right)=s^{n/2}\,\theta_{L^*}(s).
+\]
+C'est un miroir. Il échange le petit et le grand, $s$ et $1/s$ ; il échange le dur et le mou ; et il échange un réseau
+et son double. En dimension 3, le double du réseau cubique à faces centrées (celui des oranges empilées, du cuivre) est
+le réseau cubique centré (celui du fer). Au point fixe du miroir, $s=1$, les deux ont exactement la même énergie.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{fig_miroir.pdf}
+\caption{Le miroir, calculé : la différence d'énergie gaussienne entre le cubique à faces centrées et le cubique centré
+(volume 1), multipliée par $s^{3/4}$. La courbe est antisymétrique autour de $s=1$ : ce qui gagne d'un côté perd de
+l'autre. Le mou préfère le cubique centré, le dur préfère le cubique à faces centrées.}\label{fig:miroir}
+\end{figure}
+
+\section*{Dix hypothèses en un jour}
+
+Le 31 décembre, dix hypothèses sont figées et testées (tour 17, en attente de fusion ; statuts proposés par l'agent,
+la décision revenant au porteur du projet).
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}l p{6.3cm} l@{}}
+\toprule
+& ce que dit l'hypothèse & statut\\
+\midrule
+H171 & au point fixe du miroir, la valeur de Ramanujan $R(e^{-2\pi})$, et l'activité $z^*=R^{-5}\approx540{,}51$ des
+hexagones durs, racine de $z^4-522z^3-10006z^2+522z+1$ & non concluante\\
+H172 & une fraction de niveau $\ell$ rejoint sa limite à la vitesse $2\pi/\ell$ ($\ell=5,7,8$) ; le rapport 5 de H168
+\emph{est} le niveau 5 & connue\\
+H173 & frustration et défaut du miroir, 18 réseaux : un contrôle mal conçu par l'agent & non concluante\\
+H174 & un réseau est frustré exactement quand son miroir est imparfait (12 réseaux neufs) & fausse (5/12)\\
+H175 & la même chose en dimensions 6 à 10 (16 réseaux) & fausse (6/16)\\
+H176 & au point fixe $s=1$, l'optimum change de côté quand il n'est pas son propre double & connue\\
+H177 & loi de puissance $1/r^p$ : équilibre cubique centré / faces centrées exactement en $p=n/2$ & connue\\
+H178 & Yukawa : un seul point d'équilibre, en $\kappa a=1{,}0657$ & connue\\
+H179 & l'équilibre $s=1$ est le seul pour 16 paires nommées, mais pas pour 4\,\% de 600 réseaux aléatoires & retenue\\
+H180 & une règle qui prédit le second équilibre : juste pour 797 réseaux aléatoires neufs sur 800 & retenue\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le bilan dit tout de la méthode. L'intuition \og le dur et le mou s'équilibrent \fg{} n'était pas fausse : elle était
+\emph{déjà connue}, sous la forme exacte du miroir de Poisson (H176--H178). Sa version la plus audacieuse, qui reliait
+le miroir à la frustration des réseaux, est fausse (H174, H175). Et au bord de ce qu'on savait, deux énoncés neufs
+survivent : certains réseaux, rares, s'équilibrent \emph{deux fois} avec leur double, comme si le dur et le mou
+changeaient d'avis puis revenaient (H179), et l'on sait presque toujours prédire lesquels (H180). Ce n'est pas un
+théorème. C'est une piste, introuvable dans nos sources, qui n'a pas encore été cherchée dans la littérature.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{fig_dur_mou.pdf}
+\caption{Le dur et le mou, deux exemples du tour 17. À gauche, les lois de puissance $1/r^p$ : la répulsion de
+Coulomb ($p=1$) est du côté mou, et c'est le cubique centré qui gagne (le cristal de Wigner) ; l'équilibre est en
+$p=3/2$, comme le veut le miroir. À droite, la répulsion écrantée de Yukawa : un seul équilibre, en $\kappa a\approx1{,}066$.
+Données : \texttt{results\_fgh.json} du tour 17.}\label{fig:durmou}
+\end{figure}
+
+\begin{curieux}{Pour les curieux : le point fixe de Ramanujan}
+En $s=1$, c'est-à-dire en $q=e^{-2\pi}$, Ramanujan avait donné à Hardy, dans sa première lettre, la valeur exacte de
+sa fraction continue. Le tour 17 la retrouve à 400 chiffres. Il montre aussi que l'activité des hexagones durs en ce
+point, $z^*\approx540{,}51$, est une racine d'un polynôme de degré 4 que le miroir laisse invariant quand on remplace
+$z$ par $-1/z$. Le point fixe du miroir, la valeur de la lettre de 1913 et le gaz de Baxter : trois noms pour le même
+endroit.
+\end{curieux}
+
+%=====================================================================
 \chapter{Ce que le trésor dit du monde}\label{ch:physique}
 %=====================================================================
 

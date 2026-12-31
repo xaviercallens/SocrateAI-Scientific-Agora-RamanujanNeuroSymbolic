@@ -9,6 +9,7 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 \usepackage{lettrine}
 \usepackage{epigraph}
 \usepackage{booktabs}
@@ -22,8 +23,11 @@
 \definecolor{fond}{RGB}{240,243,250}
 \definecolor{ocre}{RGB}{176,108,28}
 \definecolor{gris}{RGB}{102,102,102}
+\definecolor{vert}{RGB}{30,120,70}
+% Une image : largeur, fichier, légende avec sa source
+\newcommand{\photo}[3]{\begin{figure}[ht]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\end{figure}}
+\graphicspath{{figures/}{images/}}
 
-\graphicspath{{figures/}}
 \providecommand{\qed}{\hfill\ensuremath{\square}}
 % Titres courants : en petit, sans capitales (les titres longs débordaient)
 \makeatletter
@@ -52,12 +56,30 @@
            {ö}{{\"o}}1}
 \newcommand{\code}[1]{\lstinputlisting{code/#1}}
 
-\title{\Huge À la recherche\\ du théorème oublié ?\\[1.1em]
+% Le logo : un hexagone (le réseau triangulaire), ses trois sous-réseaux, et la fraction qui ne finit pas
+\newcommand{\logo}[1][1]{\begin{tikzpicture}[scale=#1]
+  \draw[encre,line width=1.1pt] (0:1) \foreach \a in {60,120,...,300} {-- (\a:1)} -- cycle;
+  \foreach \a/\c in {90/encre,210/ocre,330/vert} {\fill[\c] (\a:0.52) circle (0.13);}
+  \fill[encre!60] (0,0) circle (0.07);
+  \draw[encre!50,line width=0.5pt] (0,0) circle (0.52);
+  \node[encre,font=\scriptsize\scshape] at (0,-1.35) {SocrateAI \textperiodcentered{} Ramanujan};
+\end{tikzpicture}}
+
+% Les icônes du chemin de pensée
+\newcommand{\ic}[2]{\tikz[baseline=-0.6ex]{\node[circle,fill=#1,inner sep=0pt,minimum size=1.25em,text=white,font=\bfseries\tiny]{#2};}}
+\newcommand{\icIntuition}{\ic{ocre}{$\star$}}            % une intuition, un rêve
+\newcommand{\icCalcul}{\ic{encre}{$\Sigma$}}             % un calcul exact
+\newcommand{\icDoute}{\ic{gris}{?}}                       % un doute, une nuit
+\newcommand{\icErreur}{\ic{red!70!black}{$\times$}}       % une erreur reconnue
+\newcommand{\icPreuve}{\ic{vert}{$\checkmark$}}           % une preuve, une vérification réussie
+\newcommand{\icTresor}{\ic{magenta!70!black}{$\diamond$}} % une pièce du trésor
+
+\title{\logo[1.25]\\[1.2em]\Huge À la recherche\\ du théorème oublié ?\\[1.1em]
 \large Une chasse au trésor dans le cahier perdu de Ramanujan\\[0.3em]
 \normalsize journal de bord, août -- décembre 2026}
 \author{Récit écrit par un agent d'intelligence artificielle (Claude),\\
 pour le porteur du projet SocrateAI Ramanujan}
-\date{Deuxième version, pour relecture --- 30 décembre 2026}
+\date{Troisième version, pour relecture --- 31 décembre 2026}
 
 \begin{document}
 \frontmatter
@@ -69,6 +91,7 @@ pour le porteur du projet SocrateAI Ramanujan}
 \mainmatter
 \input{chapitres/partie1}
 \input{chapitres/partie2}
+\input{chapitres/partie2b}
 \input{chapitres/partie3}
 \input{chapitres/partie4}
 

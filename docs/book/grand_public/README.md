@@ -1,7 +1,18 @@
 # À la recherche du théorème oublié ? (livre grand public)
 
-- `theoreme_oublie.tex` / `theoreme_oublie.pdf` : deuxième version (30 décembre 2026), 74 pages A5, en français.
-  C'est une chasse au trésor racontée comme un journal de bord, d'août à décembre 2026 :
+- `theoreme_oublie.tex` / `theoreme_oublie.pdf` : troisième version (31 décembre 2026), 101 pages A5, en français.
+  C'est une chasse au trésor racontée comme un journal de bord, d'août à décembre 2026. Ajouts de la troisième
+  version :
+  - la vie de Ramanujan et de Hardy, plus en détail ;
+  - les nuits, la famille, la solitude et la pugnacité (chapitre « Tenir ») ;
+  - l'école Elenchus de Navier–Stokes (dépôt MechanicaFluidorum, 39 leçons) ;
+  - une partie « Le cahier retrouvé » : 133 pages relues, 812 / 35 / 667, la table de la page 49 ; pourquoi
+    personne ne l'avait fait ; le trio Namagiri, Hardy (rama-check), Lean ;
+  - un chapitre sur le dur, le mou et le miroir (tour 17, H171–H180, PR #53 non fusionnée) ;
+  - un logo, des pastilles pour le chemin de pensée, une frise, deux portraits du domaine public, deux pages des
+    carnets de Ramanujan, et sept nouvelles figures tirées des vraies données.
+
+  Le livre contient aussi :
   - Ramanujan et Hardy, et le mystère de l'infini ;
   - les faux départs, les hallucinations et les corrections, tirés des commits du dépôt ;
   - la méthode, et le risque des IA qui ne sont pas assez rigoureuses ;
@@ -25,6 +36,21 @@
   300 coefficients.
 - `figures/make_figures.py` : les sept figures, calculées et non simulées. Se lance depuis `figures/`.
   `commits_par_jour.txt` est la sortie de `git log --format=%ad --date=short` sur main, regroupée par jour.
+- `figures/make_figures2.py` : les huit figures de la troisième version (miroir, dur et mou, cahier perdu, table de la
+  page 49, tours du registre, heures des commits, frise). Ses données sont à côté de lui :
+  - `miroir_fgh.json` = `results_fgh.json` du tour 17 ;
+  - `cahier_perdu_registre.md` = `LEDGER_SUMMARY.md` ;
+  - `registre_tours.csv` = statut et tour des 180 fichiers de résultat ;
+  - `heures_commits.txt` = l'heure de chaque commit (main et tour 17).
+- `images/` : deux portraits du domaine public, tirés de Wikimedia Commons :
+  - `ramanujan_portrait.jpg` (fichier « Srinivasa Ramanujan - OPC - 1.jpg ») ;
+  - `hardy.jpg` (fichier « Ghhardy@72.jpg »).
+
+  Et deux pages des carnets de Ramanujan, copiées du dépôt :
+  - `carnet3_p1.jpg`, depuis `data/ramanujan_notebooks/Notebook3/page1.jpg` ;
+  - `carnet2_ch21_p1.jpg`, depuis `input/NoteBook2/chapterXXI/images/page1.jpg`.
+
+  Les images du cahier perdu (fac-similé Narosa) ne sont pas dans le dépôt : elles n'ont donc pas été reproduites.
 - Compiler : `pdflatex theoreme_oublie.tex`, deux fois. Le PDF est versionné à la demande du propriétaire, malgré
   `*.pdf` dans `.gitignore`.
 - Écrit par un agent IA (Claude) à la demande du porteur du projet. Le ton s'inspire de *Théorème vivant*

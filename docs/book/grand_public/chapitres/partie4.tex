@@ -8,7 +8,9 @@
 \emph{Discours de la méthode}}
 
 \lettrine[lines=2]{C}{e qui a rendu} ce travail crédible, ce n'est pas la puissance de calcul. C'est une discipline,
-apprise à force d'erreurs. Elle tient en quatre règles, et une cinquième qui les résume.
+apprise à force d'erreurs. Elle porte un nom, \emph{Elenchus}, la réfutation de Socrate ; elle est née en septembre
+sur Navier--Stokes, dans le journal de trente-neuf leçons du dépôt MechanicaFluidorum, puis elle a été transportée,
+presque telle quelle, sur le cahier de Ramanujan. Elle tient en quatre règles, et une cinquième qui les résume.
 
 \begin{enumerate}
 \item \textbf{Figer avant de calculer.} Chaque hypothèse est écrite, datée, numérotée et enregistrée \emph{avant} le
@@ -44,9 +46,9 @@ c'est qu'elles ne se trompent pas de la même façon.
   marque ; c'est la règle de Hardy, appliquée à des machines.
 \end{itemize}
 
-\section*{Ce que fait rama-check}
+\section*{Ce que fait Hardy (rama-check)}
 
-Le 30 décembre, la phase de vérification de Namagiri a vérifié treize énoncés tirés de neuf hypothèses, et refusé
+Le 30 décembre, la phase de vérification de Namagiri, que nous appelons Hardy, a vérifié treize énoncés tirés de neuf hypothèses, et refusé
 chacune de leurs versions fausses. Une preuve n'est acceptée que si le noyau de Lean l'accepte ; si elle ne contient
 aucun mot interdit (\texttt{sorry}, \og admis \fg{}) ; si elle ne repose que sur les trois axiomes standard ; si elle
 ne modifie pas l'énoncé ; et si la même preuve échoue sur la version fausse. C'est modeste : ce sont des cas finis.
@@ -213,8 +215,8 @@ certains demanderont un siècle de travail à des générations de mathématicie
 
 Pour rapporter cinq petites formules de sa carte, il nous a fallu des cartes graphiques louées dans le nuage, un
 ordinateur personnel, des dizaines d'agents logiciels, deux familles de grands modèles de langage, un logiciel de
-preuve, cent soixante-dix hypothèses, vingt-neuf erreurs reconnues, et un humain pour dire non. Et nous ne savons
-toujours pas si ces formules sont nouvelles.
+preuve, cent quatre-vingts hypothèses, une trentaine d'erreurs reconnues, des centaines de soirées, et un humain pour
+dire non. Et nous ne savons toujours pas si ces formules sont nouvelles.
 
 Il y a dans ce contraste quelque chose qui devrait rendre modeste toute personne qui travaille sur l'intelligence
 artificielle. La machine calcule plus vite que Ramanujan, et de loin. Elle lit plus de livres que Hardy, et de loin.
@@ -228,6 +230,12 @@ celui-ci : la découverte n'est pas la puissance, c'est la rencontre d'une intui
 Hardy en étaient les deux moitiés. Nous avons essayé, modestement, de reconstruire la seconde moitié pour servir la
 première.
 
+Et il y a une troisième chose, que ni la machine ni le génie ne remplacent : la ténacité. Ramanujan a continué quand
+on lui retirait sa bourse, quand les lettres restaient sans réponse, quand la maladie le couchait. À une échelle
+infiniment plus modeste, ce livre raconte la même obstination : continuer après le désespoir d'août, apprendre de
+Navier--Stokes, revenir en novembre, passer les nuits de décembre à refuser ses propres rêves jusqu'à ce que l'un d'eux
+résiste. C'est cela, peut-être, que l'esprit humain apporte encore à la science : pas la vitesse, mais la fidélité.
+
 \begin{reve}{Le dernier jour de l'année}
 Le porteur du projet ferme l'ordinateur. Sur une feuille, il a recopié à la main la formule de la pile 2, $A_2=j_3/P$,
 comme Ramanujan recopiait dans ses cahiers ce qu'il avait trouvé sur l'ardoise. Il sait qu'elle est peut-être déjà
@@ -239,16 +247,21 @@ comme Ramanujan recopiait dans ses cahiers ce qu'il avait trouvé sur l'ardoise.
 %=====================================================================
 \begin{description}[style=nextline,leftmargin=1.5em,font=\normalfont\bfseries]
 \item[1894] L.~J. Rogers étudie la fraction continue.
-\item[1913] Lettre de Ramanujan à Hardy. \textbf{1920 :} dernière lettre, sur les fausses fonctions thêta ; mort de
-  Ramanujan.
-\item[1976] George Andrews retrouve le cahier perdu à Trinity College.
+\item[1887] Naissance de Ramanujan à Erode. \textbf{1904 :} bourse perdue. \textbf{1912 :} commis au port de Madras.
+\item[1913] Lettre de Ramanujan à Hardy. \textbf{1914 :} Cambridge. \textbf{1918 :} Royal Society, Trinity.
+\item[1920] Dernière lettre, sur les fausses fonctions thêta ; mort de Ramanujan à Kumbakonam.
+\item[1940] Hardy publie \emph{L'apologie d'un mathématicien} ; il meurt en 1947.
+\item[1976] George Andrews retrouve le cahier perdu à Trinity College. \textbf{1988 :} fac-similé Narosa.
 \item[1980] Rodney Baxter résout le modèle des hexagones durs.
 \item[1996] Strominger et Vafa comptent les états d'un trou noir avec la surface K3.
 \item[2002] Thèse de Zwegers : les fausses fonctions thêta sont comprises.
 \item[9 -- 14 août 2026] Naissance du dépôt ; \og certifié \fg{} ; premières corrections.
-\item[28 août -- 27 nov.] Quatre-vingt-onze jours de silence.
-\item[27 -- 30 nov.] Les règles R1 à R5 ; le grand ménage ; une lecture de Ramanujan réfutée en $n=36$.
+\item[août -- sept.] Elenchus sur Navier--Stokes (dépôt MechanicaFluidorum) : 52 théorèmes Lean, 39 leçons.
+\item[28 août -- 27 nov.] Quatre-vingt-onze jours de silence dans le dépôt Ramanujan.
+\item[27 -- 30 nov.] Les règles R1 à R5 ; le grand ménage ; une lecture de Ramanujan réfutée en $n=36$ ; nuit du 30 :
+  les 133 pages du cahier perdu transcrites et relues.
 \item[25 -- 28 déc.] Revue du moteur génétique ; états fantômes ; relectures croisées ; 152 hypothèses.
 \item[29 déc.] H161, sa démonstration, ses certificats Lean, les hexagones durs, H167 et H168.
-\item[30 déc.] rama-check ; littérature ; cinq théorèmes démontrés par écrit ; H169 et H170.
+\item[30 déc.] Hardy (rama-check) ; littérature ; cinq théorèmes démontrés par écrit ; H169 et H170.
+\item[31 déc.] Le miroir : H171 à H180, le dur et le mou ; \texttt{lean-mirror}.
 \end{description}

@@ -1,0 +1,245 @@
+{
+ "id": "H173",
+ "round": "17",
+ "date": "2026-12-31",
+ "status": "inconclusive",
+ "status_note": "Control T4 fails: the mutant (dual replaced by the lattice) gives the same score 9/18 as the real computation, by coincidence of two counts. Design defect of the control, by the agent; by the frozen rule nothing is concluded. Corrected test on new lattices: H174.",
+ "score": null,
+ "statement": "H173: frustration (nearest-neighbour triangles) against the defect of the theta mirror, 18 lattices: a control was badly designed",
+ "frozen_statement_sha256": "d8e730b1165bfb9cb563eb2457cfa8057eec2affd0a0f135ba668d363a78d1d9",
+ "frozen_file": "experiments/mirror_2026_12_31/PREREG_C.frozen.md (experiment C)",
+ "scripts": [
+  "experiments/mirror_2026_12_31/xp_c.py"
+ ],
+ "protocol_deviations": "The statement was frozen by its sha256 in the working session before the run, not by a commit: the frozen text, its hash, the scripts and the outputs are committed together after the run (experiments/mirror_2026_12_31/). The frozen text is in French.",
+ "run": {
+  "controls": {
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": false,
+   "C1_mutant_score": 9
+  },
+  "C1": {
+   "score": 9,
+   "of": 18,
+   "verdict": "réfutée"
+  },
+  "C2": {
+   "same_sign": 6,
+   "of": 6,
+   "signs": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "density_same": 6,
+   "excluded": [],
+   "verdict": "confondu (la densité donne le même tri)"
+  },
+  "seconds": 0.7,
+  "table": {
+   "Z2": {
+    "n": 2,
+    "mu": 0.0,
+    "sigma": 0.0,
+    "min_norm": 1.0,
+    "kissing": 4,
+    "tau": 0.0,
+    "density": 0.785398,
+    "vectors": 37,
+    "theta_s1_check": 0.0
+   },
+   "A2": {
+    "n": 2,
+    "mu": 0.0,
+    "sigma": 0.0,
+    "min_norm": 1.154701,
+    "kissing": 6,
+    "tau": 0.4,
+    "density": 0.9069,
+    "vectors": 37,
+    "theta_s1_check": 0.0
+   },
+   "Z3": {
+    "n": 3,
+    "mu": 0.0,
+    "sigma": 0.0,
+    "min_norm": 1.0,
+    "kissing": 6,
+    "tau": 0.0,
+    "density": 0.523599,
+    "vectors": 147,
+    "theta_s1_check": 0.0
+   },
+   "A3": {
+    "n": 3,
+    "mu": 0.000923,
+    "sigma": -0.000412,
+    "min_norm": 1.259921,
+    "kissing": 12,
+    "tau": 0.363636,
+    "density": 0.74048,
+    "vectors": 141,
+    "theta_s1_check": 0.0
+   },
+   "A3*": {
+    "n": 3,
+    "mu": 0.000923,
+    "sigma": 0.000412,
+    "min_norm": 1.190551,
+    "kissing": 8,
+    "tau": 0.0,
+    "density": 0.680175,
+    "vectors": 137,
+    "theta_s1_check": -0.0
+   },
+   "Z4": {
+    "n": 4,
+    "mu": 0.0,
+    "sigma": 0.0,
+    "min_norm": 1.0,
+    "kissing": 8,
+    "tau": 0.0,
+    "density": 0.308425,
+    "vectors": 569,
+    "theta_s1_check": 0.0
+   },
+   "D4": {
+    "n": 4,
+    "mu": 0.0,
+    "sigma": -0.0,
+    "min_norm": 1.414214,
+    "kissing": 24,
+    "tau": 0.347826,
+    "density": 0.61685,
+    "vectors": 601,
+    "theta_s1_check": 0.0
+   },
+   "A4": {
+    "n": 4,
+    "mu": 0.003048,
+    "sigma": -0.001206,
+    "min_norm": 1.337481,
+    "kissing": 20,
+    "tau": 0.315789,
+    "density": 0.551728,
+    "vectors": 511,
+    "theta_s1_check": -0.0
+   },
+   "A4*": {
+    "n": 4,
+    "mu": 0.003048,
+    "sigma": 0.001206,
+    "min_norm": 1.196279,
+    "kissing": 10,
+    "tau": 0.0,
+    "density": 0.441382,
+    "vectors": 591,
+    "theta_s1_check": 0.0
+   },
+   "A5": {
+    "n": 5,
+    "mu": 0.006282,
+    "sigma": -0.002281,
+    "min_norm": 1.397654,
+    "kissing": 30,
+    "tau": 0.275862,
+    "density": 0.379881,
+    "vectors": 1881,
+    "theta_s1_check": -0.0
+   },
+   "A5*": {
+    "n": 5,
+    "mu": 0.006282,
+    "sigma": 0.002281,
+    "min_norm": 1.192474,
+    "kissing": 12,
+    "tau": 0.0,
+    "density": 0.255429,
+    "vectors": 2165,
+    "theta_s1_check": 0.0
+   },
+   "A6": {
+    "n": 6,
+    "mu": 0.010586,
+    "sigma": -0.003562,
+    "min_norm": 1.44604,
+    "kissing": 42,
+    "tau": 0.243902,
+    "density": 0.244151,
+    "vectors": 6385,
+    "theta_s1_check": 0.0
+   },
+   "A6*": {
+    "n": 6,
+    "mu": 0.010586,
+    "sigma": 0.003562,
+    "min_norm": 1.185504,
+    "kissing": 14,
+    "tau": 0.0,
+    "density": 0.134532,
+    "vectors": 6203,
+    "theta_s1_check": -0.0
+   },
+   "D5": {
+    "n": 5,
+    "mu": 0.001878,
+    "sigma": -0.000594,
+    "min_norm": 1.515717,
+    "kissing": 40,
+    "tau": 0.307692,
+    "density": 0.465258,
+    "vectors": 1531,
+    "theta_s1_check": -0.0
+   },
+   "D5*": {
+    "n": 5,
+    "mu": 0.001878,
+    "sigma": 0.000594,
+    "min_norm": 1.319508,
+    "kissing": 10,
+    "tau": 0.0,
+    "density": 0.328987,
+    "vectors": 1885,
+    "theta_s1_check": 0.0
+   },
+   "D6": {
+    "n": 6,
+    "mu": 0.007013,
+    "sigma": -0.002027,
+    "min_norm": 1.587401,
+    "kissing": 60,
+    "tau": 0.271186,
+    "density": 0.322982,
+    "vectors": 5517,
+    "theta_s1_check": -0.0
+   },
+   "D6*": {
+    "n": 6,
+    "mu": 0.007013,
+    "sigma": 0.002027,
+    "min_norm": 1.259921,
+    "kissing": 12,
+    "tau": 0.0,
+    "density": 0.161491,
+    "vectors": 6393,
+    "theta_s1_check": 0.0
+   },
+   "E8": {
+    "n": 8,
+    "mu": 0.0,
+    "sigma": -0.0,
+    "min_norm": 2.0,
+    "kissing": 240,
+    "tau": 0.23431,
+    "density": 0.25367,
+    "vectors": 56881,
+    "theta_s1_check": -0.0
+   }
+  }
+ }
+}

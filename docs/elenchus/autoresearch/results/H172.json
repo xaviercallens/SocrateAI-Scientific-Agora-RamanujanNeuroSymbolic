@@ -1,0 +1,93 @@
+{
+ "id": "H172",
+ "round": "17",
+ "date": "2026-12-31",
+ "status": "known",
+ "status_note": "Holds for the Rogers-Ramanujan fraction (l = 5), McLaughlin's R_(7,1) (l = 7) and the Goellnitz-Gordon fraction (l = 8). The ratio 5 of H168 is the level 5. Status known: a consequence of Poisson summation.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "local rates constant and equal to 2 pi/5, 2 pi/7, 2 pi/8 to more than 30 digits on four pairs; limits 1/phi, 2cos(pi/7), sqrt(2)-1; the soft control of H168 gives 2 pi/9; five mutants false",
+  "N": "Poisson summation at the cusp 0; l = 5 is Ramanujan's modular relation for R(q)",
+  "V": "no literature search for l = 7, 8",
+  "F": "numerical rates, not a proof"
+ },
+ "statement": "H172: a normalised quotient of Jacobi products of level l reaches its value at the cusp 0 at the rate 2 pi/l (l = 5, 7, 8)",
+ "frozen_statement_sha256": "175e1be0c26836bd410ec583876f92f700115c5f82717d34dc77276801949e24",
+ "frozen_file": "experiments/mirror_2026_12_31/PREREG.frozen.md (experiment B)",
+ "scripts": [
+  "experiments/mirror_2026_12_31/xp_ab.py"
+ ],
+ "protocol_deviations": "The statement was frozen by its sha256 in the working session before the run, not by a commit: the frozen text, its hash, the scripts and the outputs are committed together after the run (experiments/mirror_2026_12_31/). The frozen text is in French.",
+ "run": {
+  "B": {
+   "RR_l5": {
+    "rates": [
+     1.2566370614359172,
+     1.2566370614359172,
+     1.2566370614359172,
+     1.2566370614359172
+    ],
+    "B0_pos": true,
+    "B0_prec": true,
+    "B0_const": true,
+    "B1": true,
+    "B1_err": 7.682187042523701e-35,
+    "B2": true,
+    "dev_last": 6.613185670478522e-88,
+    "mut_l+1_fails": true,
+    "mut_l-1_fails": true
+   },
+   "McL_l7": {
+    "rates": [
+     0.8975979010256552,
+     0.8975979010256552,
+     0.8975979010256552,
+     0.8975979010256552
+    ],
+    "B0_pos": true,
+    "B0_prec": true,
+    "B0_const": true,
+    "B1": true,
+    "B1_err": 2.992614013810246e-56,
+    "B2": true,
+    "dev_last": 1.2961497751264449e-62,
+    "mut_l+1_fails": true,
+    "mut_l-1_fails": true,
+    "mut_limit_fails": true
+   },
+   "GG_l8": {
+    "rates": [
+     0.7853981633974483,
+     0.7853981633974483,
+     0.7853981633974483,
+     0.7853981633974483
+    ],
+    "B0_pos": true,
+    "B0_prec": true,
+    "B0_const": true,
+    "B1": true,
+    "B1_err": 3.656132017590721e-50,
+    "B2": true,
+    "dev_last": 3.1168446342516447e-55,
+    "mut_l+1_fails": true,
+    "mut_l-1_fails": true
+   }
+  },
+  "B_P_soft": {
+   "rates": [
+    0.6981317007977318,
+    0.6981317007977318,
+    0.6981317007977318,
+    0.6981317007977318
+   ],
+   "ok": true,
+   "prec": true
+  }
+ }
+}

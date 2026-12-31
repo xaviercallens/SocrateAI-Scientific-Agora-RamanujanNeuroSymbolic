@@ -1,0 +1,172 @@
+{
+ "id": "H174",
+ "round": "17",
+ "date": "2026-12-31",
+ "status": "false",
+ "status_note": "False: 5/12. Perfect mirrors are frustrated (A2, D4, E8) and imperfect mirrors are not (duals of root lattices, generic lattices). The after-the-fact pattern 'the mirror exchanges a frustrated lattice and an unfrustrated dual' is also refuted (3/6: E6 and E6* are both frustrated). The signed form is confounded with the packing density.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "four controls hold; score 5/12 against a rejection threshold of 8; not blind (H173 seen), new lattices only",
+  "N": "a negative finding",
+  "V": "no literature search; the lattices and their duals are classical",
+  "F": "floating-point theta series to 1e-15"
+ },
+ "statement": "H174: a lattice is frustrated (nearest-neighbour triangles) exactly when its theta mirror is imperfect, on 12 new lattices",
+ "frozen_statement_sha256": "508a62f4d743dead20f2082be982eda3e40fae3e6b90d47fe4628fafdbac521c",
+ "frozen_file": "experiments/mirror_2026_12_31/PREREG_C2.frozen.md (experiment C')",
+ "scripts": [
+  "experiments/mirror_2026_12_31/xp_c2.py",
+  "experiments/mirror_2026_12_31/xp_c.py"
+ ],
+ "protocol_deviations": "The statement was frozen by its sha256 in the working session before the run, not by a commit: the frozen text, its hash, the scripts and the outputs are committed together after the run (experiments/mirror_2026_12_31/). The frozen text is in French.",
+ "run": {
+  "controls": {
+   "T1": true,
+   "T2": true,
+   "T3": true,
+   "T4": true,
+   "all": true
+  },
+  "C1": {
+   "score": 5,
+   "of": 12,
+   "verdict": "réfutée"
+  },
+  "S": {
+   "score": 3,
+   "of": 6,
+   "per_pair": {
+    "E6": false,
+    "E7": true,
+    "A7": true,
+    "D7": true,
+    "R1": false,
+    "R2": false
+   },
+   "verdict": "réfutée"
+  },
+  "C2": {
+   "same_sign": 3,
+   "of": 3,
+   "density_same": 3,
+   "verdict": "confondu"
+  },
+  "seconds": 1.2,
+  "table": {
+   "E6": {
+    "n": 6,
+    "mu": 0.001448,
+    "sigma": -0.00027,
+    "min_norm": 1.665366,
+    "kissing": 72,
+    "tau": 0.28169,
+    "density": 0.372948
+   },
+   "E6*": {
+    "n": 6,
+    "mu": 0.001448,
+    "sigma": 0.00027,
+    "min_norm": 1.601249,
+    "kissing": 54,
+    "tau": 0.188679,
+    "density": 0.331509
+   },
+   "E7": {
+    "n": 7,
+    "mu": 0.002343,
+    "sigma": -0.000376,
+    "min_norm": 1.811447,
+    "kissing": 126,
+    "tau": 0.256,
+    "density": 0.295298
+   },
+   "E7*": {
+    "n": 7,
+    "mu": 0.002343,
+    "sigma": 0.000376,
+    "min_norm": 1.656134,
+    "kissing": 56,
+    "tau": 0.0,
+    "density": 0.215777
+   },
+   "A7": {
+    "n": 7,
+    "mu": 0.015932,
+    "sigma": -0.005003,
+    "min_norm": 1.485994,
+    "kissing": 56,
+    "tau": 0.218182,
+    "density": 0.147649
+   },
+   "A7*": {
+    "n": 7,
+    "mu": 0.015932,
+    "sigma": 0.005003,
+    "min_norm": 1.177663,
+    "kissing": 16,
+    "tau": 0.0,
+    "density": 0.065425
+   },
+   "D7": {
+    "n": 7,
+    "mu": 0.014872,
+    "sigma": -0.003994,
+    "min_norm": 1.640671,
+    "kissing": 84,
+    "tau": 0.240964,
+    "density": 0.208807
+   },
+   "D7*": {
+    "n": 7,
+    "mu": 0.014872,
+    "sigma": 0.003994,
+    "min_norm": 1.219014,
+    "kissing": 14,
+    "tau": 0.0,
+    "density": 0.073824
+   },
+   "R1": {
+    "n": 4,
+    "mu": 0.00512,
+    "sigma": 0.002719,
+    "min_norm": 0.885278,
+    "kissing": 2,
+    "tau": 0.0,
+    "density": 0.241718
+   },
+   "R1*": {
+    "n": 4,
+    "mu": 0.00512,
+    "sigma": -0.002719,
+    "min_norm": 0.990613,
+    "kissing": 2,
+    "tau": 0.0,
+    "density": 0.302662
+   },
+   "R2": {
+    "n": 4,
+    "mu": 0.004943,
+    "sigma": -0.00294,
+    "min_norm": 0.916944,
+    "kissing": 2,
+    "tau": 0.0,
+    "density": 0.25932
+   },
+   "R2*": {
+    "n": 4,
+    "mu": 0.004943,
+    "sigma": 0.00294,
+    "min_norm": 0.823965,
+    "kissing": 2,
+    "tau": 0.0,
+    "density": 0.209396
+   }
+  }
+ }
+}

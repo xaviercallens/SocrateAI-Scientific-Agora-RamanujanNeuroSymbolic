@@ -1,0 +1,107 @@
+{
+ "id": "H179",
+ "round": "17",
+ "date": "2026-12-31",
+ "status": "keep",
+ "status_note": "Holds (both parts). The frozen text says 22 named pairs; the list it gives has 16, and 16 were run. A second balance point means theta_L - theta_L* changes sign away from s = 1: a re-entrant balance of hard and soft. Not a theorem, not searched in the literature, no novelty claim.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "no extra sign change for A3-A10, D5-D10, E6, E7; 24 of 600 random lattices (4, 4, 16 in dimensions 3, 4, 5) have a second balance point s* > 1, confirmed at 50 digits; controls hold",
+  "N": "no source known to the agent; no literature search",
+  "V": "none",
+  "F": "reproducible from fixed seeds; a grid of 300 values of s"
+ },
+ "statement": "H179: the balance s = 1 between a lattice and its dual is the only one for 16 named pairs, but not for 4% of 600 random lattices",
+ "frozen_statement_sha256": "9e42edeffa85a32249571dd71a68e36610261ac768bdecea968fa0fbaf8506b5",
+ "frozen_file": "experiments/mirror_2026_12_31/PREREG_FGH.frozen.md (experiment H)",
+ "scripts": [
+  "experiments/mirror_2026_12_31/xp_fgh.py"
+ ],
+ "protocol_deviations": "The statement was frozen by its sha256 in the working session before the run, not by a commit: the frozen text, its hash, the scripts and the outputs are committed together after the run (experiments/mirror_2026_12_31/). The frozen text is in French.",
+ "run": {
+  "named": {
+   "A3": 0,
+   "A4": 0,
+   "A5": 0,
+   "A6": 0,
+   "A7": 0,
+   "A8": 0,
+   "A9": 0,
+   "A10": 0,
+   "D5": 0,
+   "D6": 0,
+   "D7": 0,
+   "D8": 0,
+   "D9": 0,
+   "D10": 0,
+   "E6": 0,
+   "E7": 0
+  },
+  "H1": "tient",
+  "temoins": {
+   "isoduaux_sans_signe": true,
+   "A3_negatif_partout": true
+  },
+  "random": {
+   "3": 4,
+   "4": 4,
+   "5": 16
+  },
+  "examples": [
+   {
+    "n": 3,
+    "seed": 103,
+    "index": 101,
+    "between_s": [
+     1.6663723622653805,
+     1.6869466611502935
+    ]
+   },
+   {
+    "n": 3,
+    "seed": 103,
+    "index": 118,
+    "between_s": [
+     11.582464792243355,
+     11.725470700079965
+    ]
+   },
+   {
+    "n": 3,
+    "seed": 103,
+    "index": 123,
+    "between_s": [
+     3.395246288903931,
+     3.4371665784608436
+    ]
+   },
+   {
+    "n": 3,
+    "seed": 103,
+    "index": 149,
+    "between_s": [
+     1.883931139056954,
+     1.9071915838478517
+    ]
+   },
+   {
+    "n": 4,
+    "seed": 104,
+    "index": 21,
+    "between_s": [
+     1.7718156739727882,
+     1.793691856073967
+    ]
+   }
+  ],
+  "total_random": 24,
+  "fraction": 0.04,
+  "H2": "tient"
+ }
+}

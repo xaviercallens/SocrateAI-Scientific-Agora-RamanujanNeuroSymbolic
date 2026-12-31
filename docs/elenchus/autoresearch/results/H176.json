@@ -1,0 +1,107 @@
+{
+ "id": "H176",
+ "round": "17",
+ "date": "2026-12-31",
+ "status": "known",
+ "status_note": "Holds: if a lattice minimises theta(s) among lattices of covolume 1, its dual minimises theta(1/s); in dimension 3 the optimum found changes from bcc to fcc exactly at s = 1, in dimensions 2 and 4 it is isodual and does not change. Status known.",
+ "score": 2,
+ "score_breakdown": {
+  "E": 2,
+  "N": 0,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "searches (random Gram matrices and Nelder-Mead descents) end on fcc at s = 2 and bcc at s = 1/2 in dimension 3, on A2 and D4 at both scales in dimensions 2 and 4, to 1e-13; no lattice found beats a reference; theta_fcc - theta_bcc changes sign at s = 1; two mutants false; positive control (Montgomery, A2) holds",
+  "N": "the duality argument is one line; Montgomery 1988, the Sarnak-Strombergsson conjecture (from memory, not opened)",
+  "V": "sources not opened",
+  "F": "a numerical search cannot prove optimality; identification by the value of theta, not by an isometry"
+ },
+ "statement": "H176: the fixed point s = 1 of the theta mirror is where the optimal lattice changes sides when it is not isodual (dimensions 2, 3, 4)",
+ "frozen_statement_sha256": "54d4944418f420959c951e83f1d0ae6e7867a1d8c8aede41f1d8bed9d5c35d8c",
+ "frozen_file": "experiments/mirror_2026_12_31/PREREG_DE.frozen.md (experiment E)",
+ "scripts": [
+  "experiments/mirror_2026_12_31/xp_e.py",
+  "experiments/mirror_2026_12_31/xp_c.py"
+ ],
+ "protocol_deviations": "The statement was frozen by its sha256 in the working session before the run, not by a commit: the frozen text, its hash, the scripts and the outputs are committed together after the run (experiments/mirror_2026_12_31/). The frozen text is in French.",
+ "run": {
+  "E2_diff_CFC_minus_CC": {
+   "0.25": 7.690979739294335e-06,
+   "0.5": 0.0011707597202583742,
+   "0.9": 0.0006172934893882154,
+   "1.0": -4.085620730620576e-14,
+   "1.1": -0.00048368852251279293,
+   "1.5": -0.000952560845258521,
+   "2.0": -0.0004139260686519819,
+   "4.0": -9.613726761337205e-07
+  },
+  "E2": true,
+  "E_N1_fails": true,
+  "E_N2_raw_diff_s1": -1.0224303932790082,
+  "E_N2_fails": true,
+  "search": {
+   "n2_s2.0": {
+    "best_theta": 1.0042389592989596,
+    "gap_to_ref": -2.220446049250313e-16,
+    "kissing": 2,
+    "beaten": [],
+    "ref": "A2",
+    "ref_theta": 1.0042389592989598
+   },
+   "n2_s0.5": {
+    "best_theta": 2.0084779185979036,
+    "gap_to_ref": -3.1086244689504383e-15,
+    "kissing": 2,
+    "beaten": [],
+    "ref": "A2",
+    "ref_theta": 2.0084779185979067
+   },
+   "n3_s2.0": {
+    "best_theta": 1.004377715971958,
+    "gap_to_ref": -6.661338147750939e-16,
+    "kissing": 2,
+    "beaten": [],
+    "ref": "CFC",
+    "ref_theta": 1.0043777159719587
+   },
+   "n3_s0.5": {
+    "best_theta": 2.8408091753453215,
+    "gap_to_ref": -2.6645352591003757e-15,
+    "kissing": 2,
+    "beaten": [],
+    "ref": "CC",
+    "ref_theta": 2.840809175345324
+   },
+   "n4_s2.0": {
+    "best_theta": 1.0033207200574177,
+    "gap_to_ref": -4.440892098500626e-16,
+    "kissing": 2,
+    "beaten": [],
+    "ref": "D4",
+    "ref_theta": 1.0033207200574181
+   },
+   "n4_s0.5": {
+    "best_theta": 4.013282880221993,
+    "gap_to_ref": 2.4069635173873394e-13,
+    "kissing": 2,
+    "beaten": [],
+    "ref": "D4",
+    "ref_theta": 4.013282880221753
+   }
+  },
+  "temoin_positif_A2": true,
+  "E1": true,
+  "E3": true,
+  "kissing_pattern": {
+   "n2_s2.0": 2,
+   "n2_s0.5": 2,
+   "n3_s2.0": 2,
+   "n3_s0.5": 2,
+   "n4_s2.0": 2,
+   "n4_s0.5": 2
+  },
+  "E4": "tient",
+  "seconds": 212.0
+ }
+}

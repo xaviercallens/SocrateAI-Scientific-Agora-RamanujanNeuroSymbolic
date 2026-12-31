@@ -1,0 +1,37 @@
+{
+ "id": "H171",
+ "round": "17",
+ "date": "2026-12-31",
+ "status": "inconclusive",
+ "status_note": "A0 and A1 hold: R(exp(-2 pi)) equals Ramanujan's value (400 digits) and z* = R^-5 = 540.5103... is a root of z^4 - 522 z^3 - 10006 z^2 + 522 z + 1. A2 fails: findpoly finds no polynomial of degree <= 16 with coefficients <= 10^15 for the order parameter at s = 1 (algebraic by CM theory, outside the frozen bounds). A3 is false: z* is about 48.7 z_c, not more than 100 z_c (threshold badly chosen by the agent). Read after the run: the polynomial is invariant under z -> -1/z, by Ramanujan's z - 11 - 1/z = (eta(t)/eta(5t))^6, which equals 125 phi^3 at t = i (50 digits).",
+ "score": null,
+ "statement": "H171: the fixed point s = 1 of the modular mirror: Ramanujan's value, the activity z* of the hard hexagons and the order parameter there",
+ "frozen_statement_sha256": "175e1be0c26836bd410ec583876f92f700115c5f82717d34dc77276801949e24",
+ "frozen_file": "experiments/mirror_2026_12_31/PREREG.frozen.md (experiment A)",
+ "scripts": [
+  "experiments/mirror_2026_12_31/xp_ab.py"
+ ],
+ "protocol_deviations": "The statement was frozen by its sha256 in the working session before the run, not by a commit: the frozen text, its hash, the scripts and the outputs are committed together after the run (experiments/mirror_2026_12_31/). The frozen text is in French.",
+ "run": {
+  "A0_diff": 0.0,
+  "A0": true,
+  "zstar": "540.51034729081588167027032886",
+  "A1_poly": [
+   1,
+   -522,
+   -10006,
+   522,
+   1
+  ],
+  "A1": true,
+  "A3": false,
+  "zc": 11.090169943749475,
+  "A_N2_fails": true,
+  "A2_poly": null,
+  "A2": false,
+  "P1": "0.9981290829263917931404259349",
+  "A_N1_fails": true,
+  "A_seconds": 6.1,
+  "seconds_total": 12.0
+ }
+}

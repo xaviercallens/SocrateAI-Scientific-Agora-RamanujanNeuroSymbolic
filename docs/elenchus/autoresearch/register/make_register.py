@@ -39,7 +39,7 @@ for theme, ids in {
     "D": [16, 17, 21, 38, 48, 53, 54, 56, 62, 65, 66, 67, 72, 79, 82, 97, 98, 100, 128, 129],
     "E": [57, 58, 59, 60, 69, 70, 71, 73, 74, 77, 78, 80, 81, 83, 84, 85, 95, 96, 101, 102, 103, 104, 105, 106,
           110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143,
-          165, 173, 174, 175, 176, 177, 178, 179],
+          165, 173, 174, 175, 176, 177, 178, 179, 180],
     "F": [18, 19, 20, 32, 33, 37, 49, 50, 51, 52, 55, 64, 76, 93, 107, 108, 109, 146, 148, 150, 151, 153, 156, 157, 160,
           162, 163, 166],
 }.items():
@@ -55,6 +55,7 @@ LEVELS: dict[str, str] = {
 }
 LEVEL_OF: dict[str, tuple[str, str]] = {
     "H11": ("F", "number of Rademacher terms, finite range"),
+    "H180": ("F", "floating-point computation, not exact: the rule is right for 797 of 800 new random lattices; mostly the intermediate value theorem; the explicit family tried has no example"),
     "H179": ("F", "floating-point computation, not exact: no second balance point for 16 named pairs; 24 of 600 random lattices have one, confirmed at 50 digits; fixed seeds"),
     "H161": ("C", "the closed forms of the 3-dissections of the Rogers-Ramanujan continued fraction and its reciprocal for "
                   "every q by a written proof (hypothesis_h161/PROOF.md; check_proof.py; read by a model of another family on 2026-12-29, accept with notes, verification/h161_proof), after 3000 "

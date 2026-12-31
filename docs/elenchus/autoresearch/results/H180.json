@@ -1,0 +1,105 @@
+{
+ "id": "H180",
+ "round": "17",
+ "date": "2026-12-31",
+ "status": "keep",
+ "status_note": "K1 holds (797/800; the three errors are two double crossings and one crossing outside the grid). K2 holds as frozen (4, 12, 18, 10 of 200 in dimensions 3 to 6; not monotone). K3 is refuted: no second balance point in the orthogonal family tZ x tZ x t^-2 Z, t = 1.05 to 3, so no simple explicit example. K4 holds (2 double crossings). The rule is mostly the intermediate value theorem applied to two computable signs (D'(1) = J by the mirror, and the minimal norms at infinity); its empirical content is that double crossings are rare. No literature search, no novelty claim.",
+ "score": 4,
+ "score_breakdown": {
+  "E": 2,
+  "N": 1,
+  "V": 0,
+  "F": 1
+ },
+ "score_reasons": {
+  "E": "800 new random lattices in dimensions 3 to 6, fixed seeds; controls hold (J equals the numerical derivative at s = 1; A3); the mutant rule is right in 0.4% of cases",
+  "N": "no source known to the agent",
+  "V": "none",
+  "F": "reproducible; one of four predictions refuted (K3)"
+ },
+ "statement": "H180: a lattice has a second hard-soft balance point when the nearest-neighbour verdict contradicts the sign of J = sum (n/2 - 2 pi |v|^2) exp(-pi |v|^2): right for 797 of 800 new random lattices",
+ "frozen_statement_sha256": "aad88e7753f4e6679b2e43afa4f466e8ea8966ddf30134b3c0c4dc375eeab15e",
+ "frozen_file": "experiments/mirror_2026_12_31/PREREG_K.frozen.md (experiment K)",
+ "scripts": [
+  "experiments/mirror_2026_12_31/xp_k.py"
+ ],
+ "protocol_deviations": "The statement was frozen by its sha256 in the working session before the run, not by a commit: the frozen text, its hash, the scripts and the outputs are committed together after the run (experiments/mirror_2026_12_31/). The frozen text is in French.",
+ "run": {
+  "temoins": {
+   "T_J": true,
+   "T_J_detail": [
+    {
+     "J": -0.06995608022655866,
+     "num": -0.06995607992110742,
+     "ok": true
+    },
+    {
+     "J": -0.18786531248848368,
+     "num": -0.1878653128717378,
+     "ok": true
+    },
+    {
+     "J": 0.04733559820471197,
+     "num": 0.047335597976871924,
+     "ok": true
+    },
+    {
+     "J": 0.18369424393605968,
+     "num": 0.18369424396480483,
+     "ok": true
+    },
+    {
+     "J": 0.33095104337764214,
+     "num": 0.3309510436755314,
+     "ok": true
+    }
+   ],
+   "T_A3": true
+  },
+  "K1": {
+   "correct": 797,
+   "of": 800,
+   "verdict": "tient",
+   "errors_sample": [
+    {
+     "n": 3,
+     "i": 169,
+     "flips": 0,
+     "pred": true
+    },
+    {
+     "n": 5,
+     "i": 50,
+     "flips": 2,
+     "pred": false
+    },
+    {
+     "n": 6,
+     "i": 196,
+     "flips": 2,
+     "pred": false
+    }
+   ]
+  },
+  "mutant_accuracy": 0.00375,
+  "mutant_fails": true,
+  "K2": {
+   "count_per_dim": {
+    "3": 4,
+    "4": 12,
+    "5": 18,
+    "6": 10
+   },
+   "verdict": "tient"
+  },
+  "K4": {
+   "double": 2,
+   "verdict": "tient"
+  },
+  "K3": {
+   "t_with_second_equilibrium": {},
+   "verdict": "réfutée"
+  },
+  "seconds": 26.4
+ }
+}

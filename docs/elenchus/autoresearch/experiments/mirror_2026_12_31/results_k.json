@@ -1,0 +1,78 @@
+{
+ "temoins": {
+  "T_J": true,
+  "T_J_detail": [
+   {
+    "J": -0.06995608022655866,
+    "num": -0.06995607992110742,
+    "ok": true
+   },
+   {
+    "J": -0.18786531248848368,
+    "num": -0.1878653128717378,
+    "ok": true
+   },
+   {
+    "J": 0.04733559820471197,
+    "num": 0.047335597976871924,
+    "ok": true
+   },
+   {
+    "J": 0.18369424393605968,
+    "num": 0.18369424396480483,
+    "ok": true
+   },
+   {
+    "J": 0.33095104337764214,
+    "num": 0.3309510436755314,
+    "ok": true
+   }
+  ],
+  "T_A3": true
+ },
+ "K1": {
+  "correct": 797,
+  "of": 800,
+  "verdict": "tient",
+  "errors_sample": [
+   {
+    "n": 3,
+    "i": 169,
+    "flips": 0,
+    "pred": true
+   },
+   {
+    "n": 5,
+    "i": 50,
+    "flips": 2,
+    "pred": false
+   },
+   {
+    "n": 6,
+    "i": 196,
+    "flips": 2,
+    "pred": false
+   }
+  ]
+ },
+ "mutant_accuracy": 0.00375,
+ "mutant_fails": true,
+ "K2": {
+  "count_per_dim": {
+   "3": 4,
+   "4": 12,
+   "5": 18,
+   "6": 10
+  },
+  "verdict": "tient"
+ },
+ "K4": {
+  "double": 2,
+  "verdict": "tient"
+ },
+ "K3": {
+  "t_with_second_equilibrium": {},
+  "verdict": "réfutée"
+ },
+ "seconds": 26.4
+}

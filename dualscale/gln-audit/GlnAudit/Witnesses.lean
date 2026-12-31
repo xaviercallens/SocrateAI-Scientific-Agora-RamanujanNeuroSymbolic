@@ -51,8 +51,8 @@ theorem orbit_KO_one (v : Pl F) (t : GL (Fin 1) (v.adicCompletion F)) :
   refine Set.eq_singleton_iff_unique_mem.2 ⟨MulAction.mem_orbit_self _, ?_⟩
   rintro y ⟨k, rfl⟩
   change ((k : GL (Fin 1) (v.adicCompletion F)) * t : _ ⧸ KO v 1) = t
-  rw [QuotientGroup.eq, gl_one_comm (k : GL (Fin 1) (v.adicCompletion F)) t, mul_inv_rev,
-    mul_assoc, inv_mul_cancel_left]
+  rw [QuotientGroup.eq, gl_one_comm (k : GL (Fin 1) (v.adicCompletion F)) t, _root_.mul_inv_rev,
+    mul_assoc, inv_mul_cancel, mul_one]
   exact (KO v 1).inv_mem k.2
 
 /-- In rank 1, the Hecke operator sends the constant function 1 to itself. -/

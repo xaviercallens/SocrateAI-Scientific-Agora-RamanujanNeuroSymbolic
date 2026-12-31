@@ -4,3 +4,11 @@ import GlnAudit
 #print axioms GlnAudit.not_isCuspForm_zero
 #print axioms GlnAudit.sat_one_iff
 #print axioms GlnAudit.not_sat_two
+#print axioms GlnAudit.Maass.cuspFn_one_const
+#print axioms GlnAudit.Maass.cuspFn_one_eq_const
+#print axioms GlnAudit.Maass.maassFn_one_const_iff
+#print axioms GlnAudit.Maass.lapFn_one_const
+#print axioms GlnAudit.Maass.not_cuspFn_const
+#print axioms GlnAudit.Maass.not_maassFn_const
+#print axioms GlnAudit.Maass.not_lapFn_const
+#print axioms GlnAudit.Maass.cuspFn_orthogonal_invariant

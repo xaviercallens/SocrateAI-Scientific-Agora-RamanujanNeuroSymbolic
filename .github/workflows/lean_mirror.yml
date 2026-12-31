@@ -63,7 +63,7 @@ jobs:
           txt = open("axioms.txt").read()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           blocks = re.findall(r"'(.+)' depends on axioms: \[([^\]]*)\]", txt)
-          names = {"Mirror.delta_antisymm", "Mirror.balance_at_one", "Mirror.dual_minimises", "Mirror.isodual_minimises_both", "Mirror.mellin_antisymm", "Mirror.mellin_zero_at_half", "Mirror.exists_balance", "Mirror.exists_balance'", "Mirror.quartic_reciprocal", "Mirror.quartic_of_fixed_point", "Mirror.golden_cube"}
+          names = {"Mirror.delta_antisymm", "Mirror.balance_at_one", "Mirror.dual_minimises", "Mirror.isodual_minimises_both", "Mirror.mellin_antisymm", "Mirror.mellin_zero_at_half", "Mirror.exists_balance", "Mirror.exists_balance'", "Mirror.quartic_reciprocal", "Mirror.quartic_of_fixed_point", "Mirror.golden_cube", "Mirror.slope_at_fixed_point"}
           seen = {b[0] for b in blocks} | set(re.findall(r"'(.+)' does not depend on any axioms", txt))
           bad = [(n, a) for n, a in blocks if set(x.strip() for x in a.split(",") if x.strip()) - allowed]
           if seen != names or bad:

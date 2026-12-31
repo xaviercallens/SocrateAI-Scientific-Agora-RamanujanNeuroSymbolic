@@ -89,6 +89,25 @@ theorem exists_balance' (D : ℝ → ℝ) (s₁ s₂ : ℝ) (h12 : s₁ ≤ s₂
     (h₁ : 0 < D s₁) (h₂ : D s₂ < 0) : ∃ s ∈ Icc s₁ s₂, D s = 0 :=
   intermediate_value_Icc' h12 hc ⟨h₂.le, h₁.le⟩
 
+/-- The slope of the difference at the fixed point. If `θd(s) = s^(-a) θ(1/s)` (the mirror), then
+`D(s) = θ(s) - θd(s)` has derivative `2 θ'(1) + a θ(1)` at `s = 1`. For a lattice in dimension `n`
+(`a = n/2`) this is `J(Λ) = Σ_v (n/2 - 2π|v|²) e^(-π|v|²)` of H180, once `θ` is differentiated term by
+term (not done here). -/
+theorem slope_at_fixed_point (θ : ℝ → ℝ) (θ' a : ℝ) (hθ : HasDerivAt θ θ' 1) :
+    HasDerivAt (fun s : ℝ => θ s - s ^ (-a) * θ s⁻¹) (2 * θ' + a * θ 1) 1 := by
+  have h1 : HasDerivAt (fun s : ℝ => s ^ (-a)) (-a * (1 : ℝ) ^ (-a - 1)) 1 :=
+    Real.hasDerivAt_rpow_const (Or.inl one_ne_zero)
+  have h2 : HasDerivAt (fun s : ℝ => s⁻¹) (-((1 : ℝ) ^ 2)⁻¹) 1 := hasDerivAt_inv one_ne_zero
+  have hθ' : HasDerivAt θ θ' ((1 : ℝ)⁻¹) := by rwa [inv_one]
+  have h3 : HasDerivAt (fun s : ℝ => θ s⁻¹) (θ' * -((1 : ℝ) ^ 2)⁻¹) 1 := hθ'.comp 1 h2
+  have h4 := hθ.sub (h1.mul h3)
+  have e : 2 * θ' + a * θ 1 =
+      θ' - (-a * (1 : ℝ) ^ (-a - 1) * θ (1 : ℝ)⁻¹ + (1 : ℝ) ^ (-a) * (θ' * -((1 : ℝ) ^ 2)⁻¹)) := by
+    simp only [Real.one_rpow, one_pow, inv_one]
+    ring
+  rw [e]
+  exact h4
+
 /-! ## 5. The fixed point of the hard hexagons: the quartic of `z*` -/
 
 /-- The quartic of H171 is invariant under `z ↦ -1/z`. -/

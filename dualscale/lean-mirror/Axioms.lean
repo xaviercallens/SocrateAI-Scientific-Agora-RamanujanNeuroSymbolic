@@ -11,3 +11,4 @@ import Mirror
 #print axioms Mirror.quartic_reciprocal
 #print axioms Mirror.quartic_of_fixed_point
 #print axioms Mirror.golden_cube
+#print axioms Mirror.slope_at_fixed_point

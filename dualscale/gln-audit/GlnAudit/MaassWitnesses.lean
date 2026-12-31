@@ -92,9 +92,7 @@ theorem maassFn_one_const_iff {N : ℕ} (hN : N ≠ 0) (l : Multiset ℂ) :
     rw [capelli_one_const] at h
     have hz : z = 0 := by
       simp at h
-      first
-        | exact h.symm
-        | exact h
+      exact h.symm
     rw [hz]
   · rintro rfl
     exact maassFn_one_const hN

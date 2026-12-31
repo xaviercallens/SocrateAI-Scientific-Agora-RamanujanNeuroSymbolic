@@ -1,0 +1,12 @@
+# The algebra of the theta mirror s -> 1/s (round 17 of the autoresearch register, H171-H180).
+# Same pins as dualscale/gln-audit: Lean v4.34.1 and Mathlib d13f23b.
+name = "mirror"
+defaultTargets = ["Mirror"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Mirror"

@@ -1,0 +1,72 @@
+name: lean-mirror
+
+# Compiles dualscale/lean-mirror (Lean v4.34.1, Mathlib d13f23b) and prints
+# the axioms of the witnesses. Fails if a witness depends on sorryAx or on any axiom beyond propext,
+# Classical.choice and Quot.sound.
+
+on:
+  pull_request:
+    paths:
+      - 'dualscale/lean-mirror/**'
+      - '.github/workflows/lean_mirror.yml'
+  push:
+    branches: [ main ]
+    paths:
+      - 'dualscale/lean-mirror/**'
+      - '.github/workflows/lean_mirror.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-mirror-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: lake build and axioms of the mirror theorems
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: dualscale/lean-mirror
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space (Mathlib's build is about 7 GB)
+        working-directory: /
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan (the toolchain comes from lean-toolchain)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib and its build cache
+        run: |
+          lake --version
+          lake exe cache get
+
+      - name: Build
+        run: lake build
+
+      - name: Axioms
+        run: |
+          lake env lean Axioms.lean | tee axioms.txt
+          python3 - <<'PY'
+          import re, sys
+          txt = open("axioms.txt").read()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          blocks = re.findall(r"'(.+)' depends on axioms: \[([^\]]*)\]", txt)
+          names = {"Mirror.delta_antisymm", "Mirror.balance_at_one", "Mirror.dual_minimises", "Mirror.isodual_minimises_both", "Mirror.mellin_antisymm", "Mirror.mellin_zero_at_half", "Mirror.exists_balance", "Mirror.exists_balance'", "Mirror.quartic_reciprocal", "Mirror.quartic_of_fixed_point", "Mirror.golden_cube"}
+          seen = {b[0] for b in blocks} | set(re.findall(r"'(.+)' does not depend on any axioms", txt))
+          bad = [(n, a) for n, a in blocks if set(x.strip() for x in a.split(",") if x.strip()) - allowed]
+          if seen != names or bad:
+              print("missing:", names - seen, "unexpected axioms:", bad); sys.exit(1)
+          print("all theorems use only", sorted(allowed))
+          PY

@@ -243,6 +243,151 @@ comme Ramanujan recopiait dans ses cahiers ce qu'il avait trouvé sur l'ardoise.
 \end{reve}
 
 %=====================================================================
+\chapter{Épilogue : la chasse continue}\label{ch:suite}
+%=====================================================================
+
+\epigraph{La nécessité ne se laisse point vaincre par la force, mais persuader par la raison.}{--- épigraphe du
+\emph{Fuseau et la Cicatrice}, essai du porteur du projet (décembre 2026)}
+
+\lettrine[lines=2]{U}{n trésor} intellectuel ne ferme pas la carte ; il en déplie un autre pan. La dernière station,
+en bas à droite, s'appelle \og Terres à explorer \fg{}. Ce ne sont pas des terres inconnues du porteur du projet : il
+y travaille déjà, dans d'autres dépôts. Ce chapitre en donne des nouvelles, pour que la suite du voyage ait un point
+de départ. Il ne juge pas ces travaux : il dit ce qu'en disent leurs propres documents, et ce qui les relie à ce
+livre. Aucun n'a été relu par des pairs.
+
+\section*{La frustration optimale}
+
+En physique, un système est \emph{frustré} quand ses préférences locales ne peuvent pas être toutes satisfaites à la
+fois. Le programme \emph{Optimalité frustrée} (journal de laboratoire, version 3.15 du 21 décembre 2026) donne à ce mot
+un sens mathématique : \emph{un objet est optimal pour toute une famille de critères, et un critère voisin, tout aussi
+naturel, est pourtant mis en échec}. Il le mesure par deux nombres : une frustration \og d'échelle \fg{}, qui compare
+des énergies à toutes les portées, et une frustration \og arithmétique \fg{}, qui dit jusqu'où les zéros d'une certaine
+fonction zêta s'aventurent.
+
+L'exemple vedette est le réseau de Leech, l'arrangement de sphères le plus dense en dimension 24. Selon ce journal, 51
+zéros de sa fonction zêta sont certifiés par un calcul d'intervalles, et le noyau de Lean vérifie un demi-plan sans
+zéro ; le porteur du projet a accepté ces résultats au niveau le plus élevé le 17 décembre 2026. Le fait qu'il y ait une
+infinité de tels zéros n'est pas de lui : c'est un théorème de Nakamura et Pa\'nkowski, que le journal cite.
+
+\begin{curieux}{Pour les curieux : Ramanujan est déjà là}
+Les coefficients de cette fonction zêta comptent les points du réseau de Leech. Ils s'écrivent
+\[
+a(n)=\frac{65520}{691}\bigl(\sigma_{11}(n)-\tau(n)\bigr),
+\]
+où $\sigma_{11}(n)$ est la somme des puissances onzièmes des diviseurs de $n$, et $\tau(n)$ est la fonction que
+Ramanujan a introduite en 1916. À la main, pour $n=2$ : $\sigma_{11}(2)=1+2^{11}=2049$ et $\tau(2)=-24$, donc
+$\sigma_{11}(2)-\tau(2)=2073=3\times691$, et $a(2)=65520\times3=196\,560$. C'est le nombre de sphères qui touchent
+une sphère donnée dans le réseau de Leech. Le nombre 691, lui, est celui d'une célèbre congruence de Ramanujan. La
+carte se replie sur elle-même.
+\end{curieux}
+
+\section*{La matière frustrée : le dur et le mou, pour de bon}
+
+L'intuition du 29 décembre, \og le mélange de dureté et de mou qui s'équilibre \fg{}, ne sortait pas de nulle part.
+Elle venait d'un article du porteur du projet, \emph{Matière frustrée} (prépublication des 16 et 17 décembre 2026).
+On y prend des particules qui se repoussent par \emph{deux} gaussiennes : un cœur étroit et fort, une couronne large
+et faible. Le cœur préfère le cubique à faces centrées, la couronne préfère le cubique centré, et aucun réseau ne
+peut contenter les deux. Au point exact où le miroir de Poisson échange les deux échelles, l'article annonce un
+troisième vainqueur : un réseau tétragonal centré, étiré d'un facteur $2^{1/4}$, qui est son propre double, dès que le
+rapport des largeurs dépasse $a_c\approx10{,}7445$.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{fig_bain.pdf}
+\caption{L'énergie le long du \og chemin de Bain \fg{}, qui étire le cubique centré jusqu'au cubique à faces
+centrées, pour trois rapports des largeurs, au point où le miroir échange les deux échelles. Recalculé pour ce livre,
+en double précision, de façon indépendante de l'article : au rapport 6, les deux cubiques gagnent, à égalité ; au
+rapport 16, le réseau intermédiaire gagne ; au seuil annoncé, $10{,}7445$, les trois énergies coïncident à un
+millionième près.}\label{fig:bain}
+\end{figure}
+
+Ce petit calcul n'est pas une preuve, mais il dit deux choses. D'abord, que le seuil de l'article se retrouve par un
+autre chemin. Ensuite, que c'est bien le même miroir que celui du chapitre~\ref{ch:miroir} : les hypothèses H176 à H180
+du 31 décembre en sont des cousines. L'article est sévère avec lui-même sur la physique : l'énergie qui choisit ce
+réseau est si petite, de l'ordre de $10^{-20}$ fois l'amplitude du cœur, qu'aucun matériau réel connu ne la sentirait.
+
+\section*{La double échelle}
+
+Le plus ancien de ces travaux, daté de septembre 2025, porte sur les fluides. Son idée : emprunter à la théorie des
+cordes une symétrie, la \emph{dualité T}, qui échange le très petit et le très grand, et s'en servir pour brider les
+tourbillons les plus fins. On remplace le nombre d'onde $k$ par un nombre d'onde effectif
+\[
+k_{\mathrm{eff}}=\frac{k}{1+\alpha'k^2},
+\]
+qui ne dépasse jamais $1/(2\sqrt{\alpha'})$. Un calcul d'une ligne montre que $k_{\mathrm{eff}}$ est le même en $k$ et
+en $1/(\alpha'k)$ : encore un miroir (figure~\ref{fig:double}).
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.92\linewidth]{fig_double_echelle.pdf}
+\caption{La double échelle : le nombre d'onde effectif plafonne, et il est symétrique dans l'échange du petit et du
+grand. C'est une \emph{régularisation} : une équation modifiée, plus douce que celle de Navier--Stokes.}\label{fig:double}
+\end{figure}
+
+Il faut dire ici, avec la franchise que ce livre s'impose, ce que cela démontre et ce que cela ne démontre pas. Brider
+les petites échelles rend l'équation modifiée bien élevée ; cela ne dit rien, par soi-même, de la vraie équation de
+Navier--Stokes, où $\alpha'$ vaut zéro. Un mémorandum de la même époque, écrit par une machine dans le style d'août,
+parlait de \og résolution de la singularité \fg{} et d'effondrement \og formellement impossible \fg{}. La méthode
+Elenchus a fait son travail : dans le dépôt MechanicaFluidorum, tout cela est aujourd'hui ramené à une seule
+proposition \emph{ouverte}, l'hypothèse U, entourée de cinquante-deux petits théorèmes qui, eux, sont démontrés. C'est
+exactement le chemin de ce livre, parcouru une première fois.
+
+\section*{Et le ciel}
+
+Une note de septembre 2026, \emph{Sectors in the sky}, pose des questions à la matière noire et à l'énergie sombre.
+Elle porte en sous-titre qu'aucun nombre cosmologique n'y est revendiqué, et elle s'y tient : quinze énoncés
+élémentaires sur un réseau de charges, celui de la surface K3, sont vérifiés en Lean, et le reste est une liste de
+questions discriminantes pour les observateurs. On reconnaît la surface K3 de notre cinquième théorème. Quant à
+l'essai \emph{Le Fuseau et la Cicatrice}, il cherche ce que toutes ces frustrations veulent dire, pour la science et
+pour celui qui la fait.
+
+\section*{Les ponts}
+
+\begin{figure}[ht]\centering\small
+\begin{tikzpicture}[
+  n/.style={draw=encre,rounded corners=2pt,fill=fond,align=center,inner sep=3pt,font=\scriptsize,text width=2.35cm},
+  c/.style={draw=ocre,rounded corners=2pt,fill=white,align=center,inner sep=3pt,font=\scriptsize\bfseries,text width=2.2cm},
+  l/.style={encre!70,line width=0.6pt}, e/.style={font=\tiny\itshape,fill=white,inner sep=1pt,text=gris}]
+\node[c] (rama) at (0,0) {Le cahier perdu\\ (ce livre)};
+\node[n] (frus) at (-3.6,1.9) {Optimalité frustrée\\ réseau de Leech};
+\node[n] (mat) at (3.6,1.9) {Matière frustrée\\ deux gaussiennes};
+\node[n] (ns) at (-3.6,-1.9) {Navier--Stokes\\ double échelle, hypothèse U};
+\node[n] (ciel) at (3.6,-1.9) {Le ciel\\ K3, secteurs};
+\draw[l] (rama) -- (frus) node[e,midway] {$\tau(n)$, 691};
+\draw[l] (rama) -- (mat) node[e,midway] {le miroir de Poisson};
+\draw[l] (rama) -- (ns) node[e,midway] {la méthode Elenchus};
+\draw[l] (rama) -- (ciel) node[e,midway] {la surface K3};
+\draw[l,dashed] (frus) -- (mat) node[e,midway] {fonctions thêta};
+\draw[l,dashed] (ns) -- (ciel) node[e,midway] {dualité T};
+\draw[l,dashed] (mat) -- (ciel) node[e,midway] {réseaux};
+\draw[l,dashed] (frus) -- (ns) node[e,midway] {frustration};
+\end{tikzpicture}
+\caption{Les ponts entre ce livre et les autres travaux du porteur du projet. Traits pleins : des liens établis
+(un même objet, une même méthode). Tirets : des parentés à explorer.}\label{fig:ponts}
+\end{figure}
+
+Quatre fils relient ces terres à celle que nous venons de quitter.
+\begin{itemize}
+\item \textbf{Le miroir.} La formule de Poisson, qui échange un réseau et son double, est la même dans les empilements
+  de ce livre, dans la matière frustrée et, sous un autre nom, dans la dualité T de la double échelle.
+\item \textbf{Les fonctions de Ramanujan.} Les fonctions thêta mesurent l'énergie des cristaux ; la fonction $\tau$
+  compte les points du réseau de Leech ; les fausses fonctions thêta comptent des états de trous noirs.
+\item \textbf{La surface K3.} Elle porte notre cinquième théorème, et le réseau de charges de la note sur le ciel.
+\item \textbf{La méthode.} Partout, la même discipline : un registre, des contrôles qui doivent échouer, un noyau qui
+  juge, et un humain qui décide.
+\end{itemize}
+
+Il y a une idée plus profonde derrière ces fils, et c'est peut-être elle, la prochaine croix sur la carte. Le monde
+semble aimer les situations où deux exigences se contrarient : le dur et le mou, le petit et le grand, l'ordre local
+et l'ordre global. Là où elles s'équilibrent naissent des formes nouvelles, un cristal inattendu, une transition, un
+point fixe. Ramanujan, sans le savoir, en avait écrit l'alphabet.
+
+\begin{reve}{\icIntuition\ Un matin de janvier}
+Le livre est fini, et rien n'est fini. Sur le bureau, une feuille blanche. Il y écrit un mot, \og frustration \fg{},
+puis un autre, \og double échelle \fg{}, et il trace entre les deux une flèche, avec un point d'interrogation. Dans la
+cuisine, les enfants se disputent le dernier croissant. Il sourit. Retrouver n'est pas arriver. On ne cherche pas pour
+avoir trouvé ; on cherche parce que le monde est plus grand que ce qu'on en sait, et que c'est une bonne nouvelle.
+\end{reve}
+
+%=====================================================================
 \chapter*{Chronologie}\addcontentsline{toc}{chapter}{Chronologie}
 %=====================================================================
 \begin{description}[style=nextline,leftmargin=1.5em,font=\normalfont\bfseries]

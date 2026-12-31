@@ -1,8 +1,17 @@
 # À la recherche du théorème oublié ? (livre grand public)
 
-- `theoreme_oublie.tex` / `theoreme_oublie.pdf` : troisième version (31 décembre 2026), 101 pages A5, en français.
-  C'est une chasse au trésor racontée comme un journal de bord, d'août à décembre 2026. Ajouts de la troisième
+- `theoreme_oublie.tex` / `theoreme_oublie.pdf` : quatrième version (31 décembre 2026), 112 pages A5, en français.
+  C'est une chasse au trésor racontée comme un journal de bord, d'août à décembre 2026. Ajouts de la quatrième
   version :
+  - une page d'entrée, « la carte aux trésors intellectuels » (douze stations), et une galerie « Le livre en images » ;
+  - une dédicace du porteur du projet à sa femme, à ses enfants, et en mémoire de l'enfant qu'il était (texte proposé
+    par l'agent, à réécrire avec ses mots) ;
+  - un épilogue, « La chasse continue » : nouvelles de ses autres travaux (optimalité frustrée, matière frustrée,
+    double échelle et Navier–Stokes, le ciel), d'après ses propres documents, et les ponts avec ce livre ;
+  - cinq figures (`figures/make_figures3.py`) : la carte, les hexagones durs (simulation de Monte-Carlo, donnée comme
+    illustration), le schéma des empilements, le chemin de Bain recalculé ici, la double échelle.
+
+  Ajouts de la troisième version :
   - la vie de Ramanujan et de Hardy, plus en détail ;
   - les nuits, la famille, la solitude et la pugnacité (chapitre « Tenir ») ;
   - l'école Elenchus de Navier–Stokes (dépôt MechanicaFluidorum, 39 leçons) ;

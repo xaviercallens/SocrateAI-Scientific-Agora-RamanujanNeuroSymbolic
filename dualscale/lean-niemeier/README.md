@@ -453,6 +453,19 @@ its output. `Audit.lean` and `AXIOMS.txt` are unchanged and do not list these tw
   `TauCongruences.tau_mod23` of `../lean`). Proved on 2026-12-26: 27, 25, 49 on the
   non-residues, 125 for `5 ∤ n` (`Congruences.lean`).
 
+## Related results in FrustratedOptimality (added 2026-12-30)
+
+[SocrateAI-Scientific-FrustratedOptimality](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality)
+studies the same series `Z_N` outside Lean, by hand proofs and Arb certificates. Nothing in this section is proved in Lean.
+
+- `experiments/F9_frontier/H1/RESULT.md` (2026-12-14): certified brackets for `σ* = sup Re ρ` over the zeros with `Re s > 12`,
+  for every Coxeter number `h`. `σ* = 12.5690747…` for `A₁²⁴` and `12.1941267…` for `A₂¹²`; between 12.002 and 12.035 for `h ≥ 4`.
+  In particular each of the 23 series, `A₂¹²` included, has zeros with `Re s > 12`; that argument locates none of them.
+- `experiments/NIEMEIER_SUP/` (2026-12-30): recomputes the two values, adds that `σ*` is not attained for `h = 2, 3`, and certifies
+  in Arb a zero of `A₁²⁴` near `12.494304 + 231499.0508 i`, to the right of the two zeros of `ComplexZero.lean`.
+
+Read both before opening a new task on the zeros of these series.
+
 ## compat
 
 `compat/DualScale/Elenchus/Autoresearch/JacobiCube.lean` is a copy of the file of `../lean` with

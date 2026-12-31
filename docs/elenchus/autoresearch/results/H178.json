@@ -1,0 +1,48 @@
+{
+ "id": "H178",
+ "round": "17",
+ "date": "2026-12-31",
+ "status": "known",
+ "status_note": "Holds: bcc below kappa* (soft), fcc above (hard). Status known.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "one sign change on 200 values of kappa a in [0.05, 8]; root 1.06571; computed through the mirror, checked against direct enumeration at two points",
+  "N": "the T = 0 bcc-fcc transition of Yukawa crystals, about 1.066 (Hamaguchi, Farouki, Dubin 1997, from memory)",
+  "V": "source not opened",
+  "F": "floating-point quadrature"
+ },
+ "statement": "H178: hard and soft for Yukawa crystals: one bcc-fcc balance point, at kappa a = 1.0657",
+ "frozen_statement_sha256": "9e42edeffa85a32249571dd71a68e36610261ac768bdecea968fa0fbaf8506b5",
+ "frozen_file": "experiments/mirror_2026_12_31/PREREG_FGH.frozen.md (experiment G)",
+ "scripts": [
+  "experiments/mirror_2026_12_31/xp_fgh.py"
+ ],
+ "protocol_deviations": "The statement was frozen by its sha256 in the working session before the run, not by a commit: the frozen text, its hash, the scripts and the outputs are committed together after the run (experiments/mirror_2026_12_31/). The frozen text is in French.",
+ "run": {
+  "mirror_check": {
+   "0.5": 2.1141942363467336e-16,
+   "0.7": 1.3010426069826053e-17
+  },
+  "temoin": true,
+  "values": {
+   "0.2": 5.312979406318549e-05,
+   "0.5": 4.069200816117293e-05,
+   "0.9": 1.2983734351449019e-05,
+   "1.3": -1.776370983787943e-05,
+   "2": -5.320034305906751e-05,
+   "4": -2.5271996180524815e-05
+  },
+  "G1": true,
+  "sign_changes": 1,
+  "G2": true,
+  "kappa_star_a": 1.0657136744176356,
+  "G3": true,
+  "mut_fails": true
+ }
+}

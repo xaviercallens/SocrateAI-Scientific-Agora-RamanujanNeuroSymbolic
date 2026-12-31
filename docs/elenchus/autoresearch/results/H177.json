@@ -1,0 +1,53 @@
+{
+ "id": "H177",
+ "round": "17",
+ "date": "2026-12-31",
+ "status": "known",
+ "status_note": "Holds. The mirror gives M(z) = -M(n/2 - z). Coulomb (p = 1) is on the soft side (bcc, the Wigner crystal), stiff cores on the hard side (fcc). Status known.",
+ "score": 3,
+ "score_breakdown": {
+  "E": 3,
+  "N": 0,
+  "V": 0,
+  "F": 0
+ },
+ "score_reasons": {
+  "E": "Mellin transform of theta_fcc - theta_bcc vanishes at z = 3/4 to 1e-19; signs on eight exponents; Coulomb gap 5.5640e-5 e^2/a recovers the Madelung constants quoted from memory; zeros at n/4 for (A5, A5*) and (E7, E7*); three mutants false",
+  "N": "functional equation of Epstein zeta functions; Wigner crystal",
+  "V": "sources quoted from memory, not opened",
+  "F": "floating-point quadrature"
+ },
+ "statement": "H177: hard and soft for power laws: fcc and bcc have equal Riesz energy exactly at p = 3/2 (p = n/2 in dimension n), bcc below and fcc above",
+ "frozen_statement_sha256": "9e42edeffa85a32249571dd71a68e36610261ac768bdecea968fa0fbaf8506b5",
+ "frozen_file": "experiments/mirror_2026_12_31/PREREG_FGH.frozen.md (experiment F)",
+ "scripts": [
+  "experiments/mirror_2026_12_31/xp_fgh.py"
+ ],
+ "protocol_deviations": "The statement was frozen by its sha256 in the working session before the run, not by a commit: the frozen text, its hash, the scripts and the outputs are committed together after the run (experiments/mirror_2026_12_31/). The frozen text is in French.",
+ "run": {
+  "M(3/4)": -2.1684043449710325e-19,
+  "scale": 0.0015607936838510522,
+  "F1": true,
+  "M": {
+   "0.1": 0.000477339358704985,
+   "0.25": 0.00036312807320967985,
+   "0.5": 0.00017938403361674653,
+   "1": -0.00017938403361674078,
+   "1.5": -0.0005557618425498776,
+   "2": -0.0009877563328939665,
+   "3": -0.002223568391039325,
+   "6": -0.020922355916040733
+  },
+  "F2": true,
+  "coulomb_fcc_minus_bcc": 5.5640486656831596e-05,
+  "F3": true,
+  "A5_M(5/4)": -6.0715321659188395e-18,
+  "A5_scale": 0.012921739898113512,
+  "E7_M(7/4)": 3.469446951953614e-18,
+  "E7_scale": 0.004278736962565574,
+  "F4": true,
+  "mut_z_half_fails": true,
+  "mut_z_one_fails": true,
+  "mut_A5_z34_fails": true
+ }
+}

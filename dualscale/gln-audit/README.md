@@ -1,7 +1,9 @@
 # Witnesses for the definitions of constantterm/gln (Ramanujan–Selberg slice)
 
-**Status (2026-12-31): trial, written by an AI (Claude). Compiled only by the CI of this repository
-(`.github/workflows/gln_audit.yml`); no human has read it. Nothing new is proved here.**
+**Status (2026-12-31): trial, written by an AI (Claude). Compiled by the CI of this repository
+(`.github/workflows/gln_audit.yml`, job 163868583078): the extract and the four witnesses build with
+gln's pins, and each witness depends only on `propext`, `Classical.choice` and `Quot.sound`. No human
+has read it. Nothing new is proved here.**
 
 ## Why
 

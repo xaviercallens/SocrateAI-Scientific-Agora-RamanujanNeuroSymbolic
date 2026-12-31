@@ -1,0 +1,165 @@
+{
+ "controls": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true
+ },
+ "D1": {
+  "score": 6,
+  "of": 16,
+  "verdict": "réfutée"
+ },
+ "D2": {
+  "score": 6,
+  "of": 8,
+  "per_pair": {
+   "A8": true,
+   "A9": true,
+   "A10": true,
+   "D8": true,
+   "D9": true,
+   "D10": true,
+   "R3": false,
+   "R4": false
+  },
+  "verdict": "non concluant"
+ },
+ "D3": {
+  "same_sign": 6,
+  "of": 6,
+  "density_same": 6,
+  "verdict": "confondu"
+ },
+ "seconds": 3.4,
+ "table": {
+  "A8": {
+   "n": 8,
+   "mu": 0.022027,
+   "sigma": -0.006574,
+   "kissing": 72,
+   "tau": 0.197183,
+   "density": 0.084557
+  },
+  "A8*": {
+   "n": 8,
+   "mu": 0.022027,
+   "sigma": 0.006574,
+   "kissing": 18,
+   "tau": 0.0,
+   "density": 0.029693
+  },
+  "A9": {
+   "n": 9,
+   "mu": 0.028704,
+   "sigma": -0.008252,
+   "kissing": 90,
+   "tau": 0.179775,
+   "density": 0.046098
+  },
+  "A9*": {
+   "n": 9,
+   "mu": 0.028704,
+   "sigma": 0.008252,
+   "kissing": 20,
+   "tau": 0.0,
+   "density": 0.012681
+  },
+  "A10": {
+   "n": 10,
+   "mu": 0.035821,
+   "sigma": -0.010024,
+   "kissing": 110,
+   "tau": 0.165138,
+   "density": 0.024028
+  },
+  "A10*": {
+   "n": 10,
+   "mu": 0.035821,
+   "sigma": 0.010024,
+   "kissing": 22,
+   "tau": 0.0,
+   "density": 0.005129
+  },
+  "D8": {
+   "n": 8,
+   "mu": 0.024729,
+   "sigma": -0.006297,
+   "kissing": 112,
+   "tau": 0.216216,
+   "density": 0.126835
+  },
+  "D8*": {
+   "n": 8,
+   "mu": 0.024729,
+   "sigma": 0.006297,
+   "kissing": 16,
+   "tau": 0.0,
+   "density": 0.031709
+  },
+  "D9": {
+   "n": 9,
+   "mu": 0.03592,
+   "sigma": -0.008817,
+   "kissing": 144,
+   "tau": 0.195804,
+   "density": 0.072887
+  },
+  "D9*": {
+   "n": 9,
+   "mu": 0.03592,
+   "sigma": 0.008817,
+   "kissing": 18,
+   "tau": 0.0,
+   "density": 0.012885
+  },
+  "D10": {
+   "n": 10,
+   "mu": 0.047909,
+   "sigma": -0.011488,
+   "kissing": 180,
+   "tau": 0.178771,
+   "density": 0.039846
+  },
+  "D10*": {
+   "n": 10,
+   "mu": 0.047909,
+   "sigma": 0.011488,
+   "kissing": 20,
+   "tau": 0.0,
+   "density": 0.004981
+  },
+  "R3": {
+   "n": 6,
+   "mu": 0.066051,
+   "sigma": 0.057134,
+   "kissing": 2,
+   "tau": 0.0,
+   "density": 0.008438
+  },
+  "R3*": {
+   "n": 6,
+   "mu": 0.066051,
+   "sigma": -0.057134,
+   "kissing": 2,
+   "tau": 0.0,
+   "density": 0.02574
+  },
+  "R4": {
+   "n": 8,
+   "mu": 0.021215,
+   "sigma": -0.011126,
+   "kissing": 2,
+   "tau": 0.0,
+   "density": 0.018757
+  },
+  "R4*": {
+   "n": 8,
+   "mu": 0.021215,
+   "sigma": 0.011126,
+   "kissing": 2,
+   "tau": 0.0,
+   "density": 0.005217
+  }
+ }
+}

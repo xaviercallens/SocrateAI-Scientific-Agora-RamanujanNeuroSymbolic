@@ -47,6 +47,42 @@ Pins: Lean v4.34.1 and Mathlib `d13f23b`, those of gln.
   `∃ a ε r, IsLocalLanglandsData a ε r`. So that hypothesis is claimed inhabited inside the checked
   statements, whatever it means.
 
+## Second slice: the Maass and Laplace clause (`MaassSlice.lean`, `MaassWitnesses.lean`)
+
+`ramanujan_selberg` (line 37630 of `Challenge.lean`) contains the clause `GeneralLinearForms.Main.Laplace`:
+for every Maass cusp function on `GL_n(ℝ)` of level `N`, its spectral parameters are purely imaginary, and
+its Laplace eigenvalue is at least `(n³ − n)/24`. For n = 2 this bound is 1/4, Selberg's eigenvalue
+conjecture. The second extract copies the definitions behind it, verbatim. The witnesses:
+
+| Witness | Says |
+|---|---|
+| `cuspFn_one_const` | rank 1: the constant 1 is a cusp function of every level |
+| `cuspFn_one_eq_const` | rank 1: every cusp function is constant |
+| `maassFn_one_const_iff` | rank 1: the parameter of the constant 1 is `{0}` and nothing else |
+| `lapFn_one_const` | rank 1: its Laplace eigenvalue is 0, the bound `(1³ − 1)/24` |
+| `not_cuspFn_const`, `not_maassFn_const`, `not_lapFn_const` | rank n ≥ 2: the constant 1 is refused |
+| `cuspFn_orthogonal_invariant` | `CuspFn` imposes invariance under all of `O(n)`, reflections included |
+
+Reading notes, for a human to confirm:
+- **Only even forms in the classical clause.** Because of `cuspFn_orthogonal_invariant`, for n = 2 `Laplace`
+  speaks only of even Maass forms (`f(−z̄) = f(z)`). The adelic clause `SelbergConj` (line 4270) asks for
+  `SO(n)`-invariance instead and so covers both parities. Neither clause is wrong; the classical one is narrower
+  than Selberg's conjecture as usually stated.
+- **Content in rank 2 is not shown.** No Maass cusp form of rank 2 is known in closed form, so these
+  witnesses cannot show that `Laplace` is non-vacuous for n = 2.
+
+## Riemann clauses (reading only, nothing compiled)
+
+- `riemann_hypothesis_standard_and_pairs` (line 37634) ends with `_root_.RiemannHypothesis`, which is
+  Mathlib's statement about `riemannZeta`. Its meaning does not depend on any definition of the library. If
+  the library's proof of that theorem is accepted by the kernel with the three standard axioms, the Riemann
+  hypothesis as stated in Mathlib follows. That one conjunct is therefore the first thing to verify at the
+  source (Sutherland's checks), before any of the library's own definitions.
+- The grand Riemann clauses go through the library's predicate `Riemann ε ψ T` (line 23629). It quantifies
+  over every entire `E` that agrees with the completed Euler product on `Re s > 1`. Its content depends on
+  `Nice`, `Root`, `HasCompletedEulerProduct` and `IsIsobaricSum`. A useful bridge witness, not done: for the
+  trivial character of ℚ, the clause implies Mathlib's `RiemannHypothesis`.
+
 ## Next witnesses (not done)
 
 1. **Rank 2, negative:** the constant function 1 on GL₂(𝔸_ℚ) is not a cusp form. It needs a Haar measure

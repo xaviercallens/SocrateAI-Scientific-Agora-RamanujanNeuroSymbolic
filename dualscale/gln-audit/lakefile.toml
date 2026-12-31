@@ -1,0 +1,12 @@
+# Audit of definitions of constantterm/gln (Challenge.lean): positive and negative witnesses.
+# Same pins as gln at commit 9924a353: Lean v4.34.1 and Mathlib d13f23b.
+name = "gln_audit"
+defaultTargets = ["GlnAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "GlnAudit"

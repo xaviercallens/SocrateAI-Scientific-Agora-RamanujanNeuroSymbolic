@@ -43,6 +43,7 @@ theorem exists_sqrt_neg_seven : ∃ s : ℤ_[2], s * s = -7 := by
   have e2 : Polynomial.aeval (1 : ℤ_[2]) (Polynomial.derivative (Polynomial.X ^ 2 + 7 : Polynomial ℤ_[2])) =
       ((2 : ℕ) : ℤ_[2]) := by
     simp
+    norm_num
   have hn : ‖Polynomial.aeval (1 : ℤ_[2]) (Polynomial.X ^ 2 + 7 : Polynomial ℤ_[2])‖ <
       ‖Polynomial.aeval (1 : ℤ_[2]) (Polynomial.derivative (Polynomial.X ^ 2 + 7 : Polynomial ℤ_[2]))‖ ^ 2 := by
     rw [e1, e2, norm_pow, PadicInt.norm_p]

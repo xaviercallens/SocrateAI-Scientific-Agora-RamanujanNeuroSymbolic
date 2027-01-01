@@ -83,6 +83,24 @@ Reading notes, for a human to confirm:
   `Nice`, `Root`, `HasCompletedEulerProduct` and `IsIsobaricSum`. A useful bridge witness, not done: for the
   trivial character of ℚ, the clause implies Mathlib's `RiemannHypothesis`.
 
+## Motive slice: is the shtuka positivity property about anything?
+
+The fourth property of `AbelianMotives.Shtukas` (theorem `shtukas_definition`) quantifies over
+`ShtukaTheory.Positive.Motive`. With no element of that structure the property would be vacuous.
+`GlnAudit/MotiveSlice.lean` copies the 18 declarations it needs; `GlnAudit/MotiveWitnesses.lean` proves:
+
+| Witness | Statement |
+|---|---|
+| `frob_spec` | the library's `frob`, defined by `Classical.epsilon`, is a Frobenius element at every place of ℚ̄ above a prime |
+| `chi_frob` | the 2-adic cyclotomic character sends `frob` at p to p, for p ≠ 2 |
+| `cyclotomicMotive`, `nonempty_motive` | the 2-adic cyclotomic character is a `Motive` (`O = ℤ₂`, `d = id`, `S = {2, 3}`) |
+| `not_motive_of_trivial` | a `Motive` on all of Gal(ℚ̄/ℚ) is not the trivial representation |
+
+Normalisation: the Frobenius condition is `ρ(Frob) · d(ρ(Frob)) = p²`, so this motive has rank 1 and ρ(Frob) = p.
+
+Not shown: that `Motive.IsPositive` says anything non-trivial for this motive (its hypothesis `Motive.Fixed` could
+still be unsatisfiable), that a motive of rank 2 or more exists, or that the definition is the intended one.
+
 ## Next witnesses (not done)
 
 1. **Rank 2, negative:** the constant function 1 on GL₂(𝔸_ℚ) is not a cusp form. It needs a Haar measure

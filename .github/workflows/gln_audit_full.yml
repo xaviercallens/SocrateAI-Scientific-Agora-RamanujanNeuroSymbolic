@@ -1,0 +1,74 @@
+name: gln-audit-full
+
+# Compiles the witnesses of dualscale/gln-audit against the whole Challenge.lean of constantterm/gln (downloaded at a
+# pinned commit, SHA-256 checked), and prints their axioms. Challenge.lean states its theorems with `sorry`, so
+# `sorryAx` can appear here through its own declarations: the axiom gate is the job gln-audit, on the extracts.
+
+on:
+  pull_request:
+    paths:
+      - 'dualscale/gln-audit-full/**'
+      - 'dualscale/gln-audit/GlnAudit/**'
+      - '.github/workflows/gln_audit_full.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gln-audit-full-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: witnesses against the whole Challenge.lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults:
+      run:
+        shell: bash
+        working-directory: dualscale/gln-audit-full
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space
+        working-directory: /
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /; free -g; nproc
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Challenge.lean (pinned, checked) and generate the witness files
+        run: python3 prepare.py
+
+      - name: Restore the compiled Challenge.lean
+        uses: actions/cache/restore@v4
+        with:
+          path: dualscale/gln-audit-full/.lake/build
+          key: gln-challenge-7192667d-lean-4.34.1-mathlib-d13f23b
+
+      - name: Fetch Mathlib and its build cache
+        run: lake exe cache get
+
+      - name: Compile Challenge.lean
+        run: |
+          ( while sleep 300; do date -u +%H:%M; free -m | sed -n 2p; done ) &
+          time lake build Challenge
+
+      - name: Save the compiled Challenge.lean
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: dualscale/gln-audit-full/.lake/build
+          key: gln-challenge-7192667d-lean-4.34.1-mathlib-d13f23b
+
+      - name: Compile the witnesses
+        run: lake build Full
+
+      - name: Axioms of the witnesses
+        run: lake env lean Axioms.lean

@@ -118,3 +118,9 @@ still be unsatisfiable), that a motive of rank 2 or more exists, or that the def
 cd dualscale/gln-audit
 lake exe cache get && lake build && lake env lean Axioms.lean
 ```
+
+## Against the whole file (`../gln-audit-full`)
+
+The extracts above are copies. `../gln-audit-full` compiles the same witness files, unedited, against the whole
+`Challenge.lean` (downloaded at the pinned commit, SHA-256 checked), and adds the statement with the real
+`Motive.Fixed`: `neg_square_not_short`. Status: see the workflow `gln-audit-full`.

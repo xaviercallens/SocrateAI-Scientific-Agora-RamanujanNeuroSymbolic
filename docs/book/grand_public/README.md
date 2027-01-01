@@ -1,5 +1,7 @@
 # À la recherche du théorème oublié ? (livre grand public)
 
+DOI : [10.5281/zenodo.25864073](https://doi.org/10.5281/zenodo.25864073) (quatrième version, publiée le 1er janvier 2027 ; relue trois fois par le porteur du projet ; en attente de relecture par des pairs).
+
 - `theoreme_oublie.tex` / `theoreme_oublie.pdf` : quatrième version (31 décembre 2026), 112 pages A5, en français.
   C'est une chasse au trésor racontée comme un journal de bord, d'août à décembre 2026. Ajouts de la quatrième
   version :

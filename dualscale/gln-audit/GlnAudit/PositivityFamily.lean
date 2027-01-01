@@ -26,7 +26,7 @@ theorem exists_sqrt_of_one_mod_eight (k : ℤ) : ∃ s : ℤ_[2], s * s = 1 + 8 
   have e1 : Polynomial.aeval (1 : ℤ_[2]) (Polynomial.X ^ 2 - Polynomial.C (1 + 8 * (k : ℤ_[2]))) =
       -(((2 : ℕ) : ℤ_[2]) ^ 3 * (k : ℤ_[2])) := by
     simp
-    ring
+    norm_num
   have e2 : Polynomial.aeval (1 : ℤ_[2])
       (Polynomial.derivative (Polynomial.X ^ 2 - Polynomial.C (1 + 8 * (k : ℤ_[2])))) = ((2 : ℕ) : ℤ_[2]) := by
     simp

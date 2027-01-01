@@ -2,10 +2,10 @@
 
 DOI : [10.5281/zenodo.25864073](https://doi.org/10.5281/zenodo.25864073) (quatrième version, publiée le 1er janvier 2027 ; relue trois fois par le porteur du projet ; en attente de relecture par des pairs).
 
-- `theoreme_oublie.tex` / `theoreme_oublie.pdf` : cinquième version (janvier 2027), 114 pages A5, en français. Elle
+- `theoreme_oublie.tex` / `theoreme_oublie.pdf` : cinquième version (janvier 2027), 118 pages A5, en français. Elle
   n'est pas sur Zenodo.
   C'est une chasse au trésor racontée comme un journal de bord, d'août à décembre 2026. Ajout de la cinquième
-  version : trois vues du cahier perdu et une page de crédits des images. Ajouts de la quatrième version :
+  version : trois vues du cahier perdu, une page de crédits des images et un chapitre « En mots simples » (le chemin d'une idée, puis un exemple chiffré pour chacun des cinq théorèmes candidats). Ajouts de la quatrième version :
   - une page d'entrée, « la carte aux trésors intellectuels » (douze stations), et une galerie « Le livre en images » ;
   - une dédicace du porteur du projet à sa femme, à ses enfants, et en mémoire de l'enfant qu'il était (texte proposé
     par l'agent, à réécrire avec ses mots) ;

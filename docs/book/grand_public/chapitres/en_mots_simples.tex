@@ -1,0 +1,158 @@
+% Le chapitre pour tous : le chemin de la lecture à l'hypothèse, puis un exemple par théorème.
+\chapter{En mots simples}\label{ch:simple}
+
+\lettrine[lines=2]{C}{e chapitre} dit l'essentiel sans formules difficiles. Il se lit seul. Les chapitres suivants, puis
+les annexes, reprennent chaque point avec précision.
+
+\section*{Comment on a lu, deviné, puis recommencé}
+
+\begin{figure}[ht]\centering\small
+\begin{tikzpicture}[
+  b/.style={draw=encre,rounded corners=2pt,fill=fond,align=left,inner sep=4pt,font=\footnotesize,text width=7.4cm},
+  a/.style={-{latex},encre!70,line width=0.7pt}]
+\node[b] (lire) at (0,0) {\textbf{1. Lire.} Deux lecteurs (des IA) recopient chaque formule à partir de l'image, chacun
+de son côté.};
+\node[b] (compter) at (0,-1.5) {\textbf{2. Compter.} Un programme calcule les deux côtés de l'égalité et compare les
+60 premiers nombres.};
+\node[b] (parier) at (0,-3.0) {\textbf{3. Parier.} Une devinette précise est écrite et datée \emph{avant} le test, avec
+ce qui la rendrait fausse.};
+\node[b] (pieger) at (0,-4.5) {\textbf{4. Piéger.} Des versions fausses, des nombres jamais calculés, une autre IA qui
+cherche l'erreur.};
+\node[b] (juger) at (0,-6.0) {\textbf{5. Juger.} Déjà connue, fausse, ou retenue. Les lectures et les jugements sont
+écrits.};
+\draw[a] (lire) -- (compter); \draw[a] (compter) -- (parier); \draw[a] (parier) -- (pieger);
+\draw[a] (pieger) -- (juger);
+\draw[a,ocre] (juger.east) -- ++(6mm,0) |- (parier.east)
+  node[pos=0.25,right,font=\scriptsize\itshape,align=left,text=ocre] {perdu ?\\ nouveau\\ pari};
+\end{tikzpicture}
+\caption{Le chemin d'une idée, de la page de Ramanujan au verdict.}\label{fig:chemin}
+\end{figure}
+
+Sur les 133 pages du cahier perdu, 812 énoncés ont concordé avec le calcul, 35 n'ont pas concordé, et 667 ne se
+testent pas de cette façon (tables, intégrales, brouillons). Un premier essai, avec un seul lecteur rapide, avait
+perdu environ les trois quarts des énoncés : d'où les deux lecteurs.
+
+La règle la plus importante est la dernière flèche. \textbf{Un pari perdu n'est jamais retouché} : on en écrit un
+autre, avec un nouveau numéro. L'intuition \og le dur et le mou \fg{} a d'abord donné l'hypothèse H167, qui était
+fausse ; précisée, elle a donné H168, vraie mais déjà connue.
+
+\section*{L'outil à comprendre : trois piles}
+
+Beaucoup de formules de ce livre commencent par une liste de nombres sans fin. On la distribue comme des cartes, en
+trois piles : le premier nombre dans la pile A, le deuxième dans la pile B, le troisième dans la pile C, le quatrième
+dans la pile A, et ainsi de suite. La question est toujours la même : \emph{chaque pile suit-elle à son tour une règle
+simple ?}
+
+Quant aux \og briques \fg{}, ce sont des petits facteurs comme $(1-x)$ ou $(1-x^2)$, que l'on multiplie entre eux. Par
+exemple $(1-x)(1-x^2)=1-x-x^2+x^3$. Un \og produit \fg{} est un empilement de telles briques, infini mais régulier.
+
+%---------------------------------------------------------------------
+\section*{1. La fraction qui ne finit pas (H161)}
+%---------------------------------------------------------------------
+
+La fraction de Rogers--Ramanujan, une fraction dans une fraction sans fin, donne cette liste :
+\begin{center}\small
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+liste & 1 & $-1$ & 1 & 0 & $-1$ & 1 & $-1$ & 1 & 0 & $-1$ & 2 & $-3$\\
+pile & A & B & C & A & B & C & A & B & C & A & B & C\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+pile A & $1,\ 0,\ -1,\ -1,\ \ldots$\\
+pile B & $-1,\ -1,\ 1,\ 2,\ \ldots$\\
+pile C & $1,\ 1,\ 0,\ -3,\ \ldots$\\
+\end{tabular}
+\end{center}
+\textbf{Ce qu'on affirme.} Chaque pile se fabrique avec des briques, selon un motif qui se répète tous les 15 rangs :
+les piles B et C sont chacune un seul produit, la pile A est la somme de deux.
+
+\textbf{Ce que ça raconte.} Imaginez des jetons sur un nid d'abeille, avec une règle : jamais deux voisins. Les piles
+A et C donnent, dans le modèle de Baxter, la proportion de jetons sur chacune des couleurs du damier à trois couleurs.
+
+%---------------------------------------------------------------------
+\section*{2. Les oranges (H103, H104, H132)}
+%---------------------------------------------------------------------
+
+On empile des couches d'oranges. Chaque couche a trois positions possibles, A, B ou C
+(figure~\ref{fig:empschema}). Quel empilement coûte le moins d'énergie, si les oranges se repoussent doucement ?
+
+\textbf{L'exemple.} À un réglage donné de la portée (ici $x=\frac12$), voici ce que chaque empilement coûte
+\emph{en plus} du moins cher :
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+empilement & surcoût\\
+\midrule
+ABCABC\ldots{} (cubique) & 0\\
+ABCACB\ldots & 0{,}020\\
+ABAC\ldots & 0{,}029\\
+ABAB\ldots{} (hexagonal) & 0{,}061\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Ce qu'on affirme.} Quelle que soit la portée, et quel que soit l'empilement, le coût reste \emph{entre} celui
+du cubique, le plus bas, et celui de l'hexagonal, le plus haut. Pour les portées courtes, des mathématiciens l'avaient
+déjà démontré (Bétermin et Petrache, 2017).
+
+%---------------------------------------------------------------------
+\section*{3. La fraction cousine (H162)}
+%---------------------------------------------------------------------
+
+La fraction de Göllnitz et Gordon donne la liste
+\[1,-1,0,1,-1,1,0,-2,2,-1,0,2,-3,2,0,\ldots\]
+En trois piles :
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+pile A & $1,\ 1,\ 0,\ -1,\ -3,\ \ldots$\\
+pile B & $-1,\ -1,\ -2,\ 0,\ 2,\ \ldots$\\
+pile C & $0,\ 1,\ 2,\ 2,\ 0,\ \ldots$\\
+\end{tabular}
+\end{center}
+\textbf{Ce qu'on affirme.} La pile C est un produit très court : un facteur fait de briques, multiplié par le rapport
+de la fraction de départ prise en deux endroits. Comme si la fraction se reflétait dans l'une de ses propres piles. La
+pile A a aussi une formule ; la pile B, non : nous n'en avons pas trouvé.
+
+%---------------------------------------------------------------------
+\section*{4. Trois sœurs qui tournent (H163)}
+%---------------------------------------------------------------------
+
+Il existe trois fractions \og de période 7 \fg{}. La première donne
+\[1,1,0,0,0,-1,0,1,1,0,-1,-1,-1,0,2,\ldots\]
+En trois piles :
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+pile A & $1,\ 0,\ 0,\ 0,\ -1,\ \ldots$\\
+pile B & $1,\ 0,\ 1,\ -1,\ 0,\ \ldots$\\
+pile C & $0,\ -1,\ 1,\ -1,\ 2,\ \ldots$\\
+\end{tabular}
+\end{center}
+\textbf{Ce qu'on affirme.} Les trois sœurs, et leurs trois inverses, font $6\times3=18$ piles : toutes les dix-huit ont
+une formule. Et l'on n'a pas dix-huit fois le travail : une sorte de rotation change la première sœur en la deuxième,
+la deuxième en la troisième. Six cas suffisent.
+
+%---------------------------------------------------------------------
+\section*{5. Les nombres de la surface K3 (H14)}
+%---------------------------------------------------------------------
+
+La théorie des cordes étudie une forme géométrique appelée K3. Des nombres $c(D)$ y comptent des états, avec des
+signes :
+\[2,\ 20,\ -128,\ 216,\ -1026,\ 1616,\ldots\qquad(D=-1,0,3,4,7,8).\]
+
+\textbf{Ce qu'on affirme,} avec des exemples à vérifier à la calculatrice :
+\begin{itemize}
+\item si $D$ donne le reste 1 quand on le divise par 3, alors 18 divise $c(D)$ : $c(4)=216=18\times12$ et
+  $c(7)=-1026=-18\times57$ ;
+\item si $D$ donne certains restes quand on le divise par 8, alors 8 divise $c(D)$ : $c(8)=1616=8\times202$ ;
+\item si $D=3k$, alors 3 divise $c(D)$ sauf quand $k$ est un carré : $c(15)=-23550=3\times(-7850)$, mais
+  $c(3)=-128$ ne se divise pas par 3 (car $3=3\times1^2$).
+\end{itemize}
+\emph{Essayez :} $c(16)=33048$. Est-il divisible par 18 ?
+
+\begin{curieux}{Ce qu'il faut retenir}
+Ces cinq énoncés sont des \textbf{candidats}. Ils ont une démonstration écrite par des intelligences artificielles, et
+nous ne les avons pas trouvés dans les sources consultées. Aucun mathématicien professionnel ne les a relus : ils
+peuvent contenir une erreur, ou être déjà connus.
+\end{curieux}

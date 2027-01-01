@@ -1,0 +1,174 @@
+\part{Le cahier retrouvé}
+
+%=====================================================================
+\chapter{Ce que nous avons retrouvé du cahier perdu}\label{ch:cahier}
+%=====================================================================
+
+\epigraph{Ces formules devaient être vraies, parce que personne n'aurait eu l'imagination de les inventer.}{--- G. H.
+Hardy, paraphrasé}
+
+\lettrine[lines=2]{L}{e cahier perdu} n'est pas un livre. C'est une liasse de feuilles volantes, écrites des deux
+côtés, sans ordre apparent, pendant la dernière année de la vie de Ramanujan. Des formules finies côtoient des
+brouillons, des tables de nombres, des calculs abandonnés. Il n'y a pas de démonstrations ; il n'y en a presque jamais
+chez Ramanujan. Le fac-similé publié en 1988 par les éditions Narosa en reproduit les pages.
+
+\photo{0.78}{carnet3_p1.jpg}{Une page de l'écriture de Ramanujan : la première page de son troisième carnet. Questions
+sur des séries et des intégrales, puis une affirmation sur le nombre de diviseurs. Fac-similé conservé dans le dépôt
+du projet (\texttt{data/ramanujan\_notebooks/}).}
+
+\section*{Relire, page par page}
+
+\begin{journal}{\icErreur\ 12 août 2026, première tentative}
+Un modèle rapide lit les images et en extrait les formules.
+\end{journal}
+
+Le résultat est trompeur. Comparée plus tard aux images, cette première lecture ne gardait qu'environ un quart des
+énoncés d'une page, et déclarait illisibles des passages parfaitement clairs. Le texte produit avait l'air complet. Il
+ne l'était pas.
+
+La relecture de novembre suit une autre règle : \emph{deux lecteurs indépendants par page}, et un calcul exact pour
+chaque formule qui s'y prête. Le premier lecteur transcrit, sur des agrandissements, avant tout calcul. Le second
+relit l'image et confirme, corrige ou conteste. Puis chaque identité entre séries est vérifiée en nombres entiers
+exacts, sur soixante coefficients. Le bilan, pour les 133 pages :
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+énoncés lus et vérifiés (60 coefficients) & 812 & second lecteur d'accord & 1413\\
+non vérifiables en série (tables, intégrales\ldots) & 667 & second lecteur corrige & 68\\
+désaccords avec le calcul & 35 & second lecteur ajoute & 23\\
+ & & second lecteur conteste & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{fig_cahier_perdu.pdf}
+\caption{Le cahier perdu, page par page : les énoncés vérifiés par le calcul exact, ceux qui ne s'y prêtent pas, et
+les désaccords. À partir de la page 57, le cahier devient surtout des tables et des brouillons.}\label{fig:cahier}
+\end{figure}
+
+\section*{Les trente-cinq désaccords}
+
+Un désaccord n'est pas un échec : c'est une information. Soit la lecture est fausse, soit la page l'est. Sur les
+trente-cinq, vingt-six ont été jugés des \emph{lapsus de plume} sur la page elle-même : un indice recopié de la ligne
+du dessus, deux arguments échangés, un 1 écrit pour un 2 dans une tache d'encre, et corrigé une formule plus loin.
+Neuf restent des lectures ouvertes, que seul un œil humain sur l'original pourra trancher.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.95\linewidth]{fig_table_p49.pdf}
+\caption{La page 49 du cahier perdu : la table des cent premiers coefficients $u_n$ de la fraction de Rogers--Ramanujan,
+calculés à la main par Ramanujan. Ici, les valeurs exactes. Sur deux cents nombres (avec ceux de $1/u$), quatre
+étaient raturés et réécrits juste ; une case diffère du calcul : $u_{98}$.}\label{fig:p49}
+\end{figure}
+
+Voici, telle que nos lecteurs l'ont transcrite, la définition qui ouvre cette page :
+\begin{lstlisting}[language={},basicstyle=\ttfamily\footnotesize]
+1/(1 + x/(1 + x^2/(1 + ...))) = u_0 + u_1 x + u_2 x^2 + ...
+\end{lstlisting}
+C'est exactement la série $u$ dont ce livre raconte le découpage en trois. Ramanujan en avait les coefficients sous
+les yeux, cent lignes durant. Il ne les a pas triés par paquets de trois. Ou, s'il l'a fait, il ne l'a pas écrit.
+
+\section*{Ce que nous avons compris}
+
+\begin{itemize}
+\item \textbf{Vingt-sept familles identifiées.} Les énoncés du cahier ont été rattachés à la littérature publiée :
+  crank et rang des partitions, fausses fonctions thêta d'ordre 3, 5, 6, 7 et 10, dissections, fractions continues,
+  équations modulaires. Chaque rattachement porte un statut : \emph{comparé} (la formule a été lue dans la source et
+  confrontée au calcul), \emph{attribué} (source trouvée, texte non accessible), ou \emph{de mémoire}.
+\item \textbf{Des énoncés vérifiés par Lean.} Des cas finis et des cas particuliers : la table du crank de la page 58
+  pour $n\le21$ ; les coefficients de Rogers--Ramanujan jusqu'à $n=100$ ; des relations entre fausses fonctions thêta
+  d'ordre 5 sur soixante coefficients ; et la réfutation d'un énoncé de la page 73 tel qu'il est écrit.
+\item \textbf{Des suites d'entiers.} 285 suites extraites des pages 1 à 88, dont 76 comparées à l'encyclopédie en ligne
+  des suites d'entiers (OEIS).
+\item \textbf{Ce qui manque.} Aucune identité du cahier n'est démontrée en entier en Lean. Les implications pour la
+  physique ont été écrites et relues par des agents ; parmi les humains, seul le porteur du projet les a lues.
+\end{itemize}
+
+%=====================================================================
+\chapter{Pourquoi personne ne l'avait fait ?}
+%=====================================================================
+
+\lettrine[lines=2]{L}{a question} est légitime, et la réponse doit être honnête. D'abord, beaucoup l'ont fait. George
+Andrews et Bruce Berndt ont consacré cinq volumes, publiés de 2005 à 2018, à démontrer les énoncés du cahier perdu,
+un par un, avec des dizaines de collaborateurs. C'est leur travail qui sert de référence, et la plupart de nos
+\og découvertes \fg{} étaient déjà chez eux, ou chez ceux qu'ils citent. Rien de ce qui suit ne le diminue.
+
+Mais il y a une chose que ni eux ni personne, dans les sources que nous avons consultées, n'avait faite : couper en
+trois la fraction de Rogers--Ramanujan. Pourquoi ? Nous n'en savons rien de certain. Voici trois raisons plausibles.
+
+\begin{enumerate}
+\item \textbf{Ce n'est pas écrit sur la page.} Les mathématiciens du cahier perdu démontrent ce que Ramanujan a
+  écrit. La 3-dissection n'y est pas. Ramanujan a écrit la 5-dissection, d'autres ont trouvé la 2 et la 4. Le 3 est
+  tombé dans l'interstice : personne n'avait de raison de le chercher.
+\item \textbf{La question est venue d'une machine, par accident.} Notre moteur RAMA cherchait autre chose : pourquoi
+  il ratait certaines formules des pages 22, 50 et 54. En ajoutant une étape qui découpe les séries par classes de
+  reste, il a trié les coefficients de $u$ en trois piles, et quatre piles sur six sont sorties en produits parfaits.
+  Un humain ne regarde pas mille coefficients pour voir s'ils se rangent ; une machine le fait sans y penser.
+\item \textbf{Une machine seule n'aurait rien prouvé.} Les modèles de langage seuls hallucinent, comme août l'a
+  montré. Le calcul formel seul trouve des identités, mais ne dit ni lesquelles comptent, ni si elles sont démontrées.
+  Il fallait l'intuition qui propose, le calcul qui confirme, et un juge qui refuse.
+\end{enumerate}
+
+%=====================================================================
+\chapter{Namagiri, Hardy, et le juge}\label{ch:trio}
+%=====================================================================
+
+\lettrine[lines=2]{L}{e système} qui a rendu cela possible est construit à l'image du duo de 1913. Il a trois rôles,
+et la règle d'or est que le même programme ne joue jamais deux rôles à la fois.
+
+\begin{figure}[ht]\centering\small
+\begin{tikzpicture}[node distance=5mm and 4mm,
+  b/.style={draw=encre,rounded corners=2pt,fill=fond,align=center,inner sep=3pt,font=\footnotesize,text width=2.5cm},
+  a/.style={-{latex},encre!70,line width=0.6pt}]
+\node[b] (cahier) {Le cahier\\ \scriptsize 133 pages, deux lecteurs};
+\node[b,right=of cahier] (nama) {\icIntuition\ \textbf{Namagiri}\\ \scriptsize propose des hypothèses};
+\node[b,right=of nama] (reg) {Le registre\\ \scriptsize figé avant le calcul};
+\node[b,below=of reg] (rama) {\icCalcul\ \textbf{RAMA}\\ \scriptsize calcul exact};
+\node[b,left=of rama] (hardy) {\icPreuve\ \textbf{Hardy}\\ \scriptsize (rama-check) mutants};
+\node[b,left=of hardy] (lean) {\textbf{Lean}\\ \scriptsize le noyau juge};
+\node[b,below=of hardy] (gem) {Relecture\\ \scriptsize autre famille (Gemini)};
+\node[b,right=of gem] (hum) {\icDoute\ Humains\\ \scriptsize porteur, relecteurs};
+\draw[a] (cahier) -- (nama); \draw[a] (nama) -- (reg); \draw[a] (reg) -- (rama); \draw[a] (rama) -- (hardy);
+\draw[a] (hardy) -- (lean); \draw[a] (lean) |- (gem); \draw[a] (gem) -- (hum);
+\draw[a,dashed] (hum.east) -| ++(4mm,0) |- (reg.east) node[pos=0.25,right,font=\scriptsize,align=left] {décide\\ le statut};
+\end{tikzpicture}
+\caption{Le chemin d'une hypothèse. Celui qui propose n'est jamais celui qui vérifie ; et la décision finale revient
+à un humain.}\label{fig:trio}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Namagiri}, du nom de la déesse qui, disait Ramanujan, lui montrait les formules en rêve, est la part de
+  l'intuition. Il lit les pages, les tables, les presque-réussites de RAMA, et il propose. Il a le droit de se tromper.
+  Il se trompe souvent : vingt-neuf hypothèses fausses en témoignent.
+\item \textbf{Hardy} est le nom que nous donnons désormais à \texttt{rama-check}, la phase de vérification ajoutée le
+  29 décembre. Son métier est celui de Hardy en 1913 : ne rien croire sur parole. Chaque énoncé candidat est écrit en
+  Lean ; une preuve est cherchée ; elle n'est acceptée que si le noyau l'accepte, sans \texttt{sorry}, sans axiome en
+  plus, sans toucher à l'énoncé, et \emph{si la même preuve échoue sur une version volontairement fausse de l'énoncé}.
+  Ce dernier point, le mutant, est l'héritage direct des leçons de Navier--Stokes.
+\item \textbf{Lean} est le juge. Un petit noyau, quelques milliers de lignes, qui vérifie chaque pas d'une démonstration
+  et qui ne se laisse ni impressionner ni fatiguer.
+\end{itemize}
+
+\section*{Ce que cela change, en chiffres}
+
+\begin{center}\small
+\begin{tabular}{@{}p{3.4cm}p{3.2cm}p{3.6cm}@{}}
+\toprule
+approche & ce qu'elle fait bien & ce qui lui manque\\
+\midrule
+un modèle de langage seul & proposer, rédiger & distinguer le vrai du plausible (août)\\
+la lecture optique rapide & aller vite & un quart des énoncés seulement\\
+le calcul formel seul & trouver des identités & dire lesquelles comptent ; prouver\\
+le mathématicien seul & comprendre, démontrer & le temps : cinq volumes, treize ans\\
+\textbf{le trio} & proposer, vérifier, juger & la relecture humaine, qui commence\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Il faut être précis sur ce que Hardy-la-machine sait faire aujourd'hui. Le 30 décembre, il a accepté 13 énoncés tirés
+de 9 hypothèses retenues, et refusé chacune de leurs versions fausses : ce sont des \emph{cas finis}, vérifiés pour
+des valeurs bornées. Sur les 32 énoncés \emph{ouverts} qu'on lui a soumis ensuite, ses tactiques automatiques n'en ont
+démontré aucun. C'est modeste, et c'est exactement ce qu'il faut : un vérificateur qui dit non quand il ne sait pas.
+Les cinq démonstrations du livre, elles, ont été écrites à la main par des agents, relues par une autre famille de
+modèles, et contrôlées par le calcul exact ; seuls les certificats algébriques de la première sont en Lean.

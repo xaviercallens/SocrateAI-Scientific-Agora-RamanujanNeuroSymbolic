@@ -1,0 +1,364 @@
+% Annexes : un théorème par annexe, niveau licence / classes préparatoires.
+
+\chapter*{Les annexes : démontrer à la main}\addcontentsline{toc}{chapter}{Les annexes : démontrer à la main}
+
+Chaque annexe suit le même plan : l'énoncé ; une démonstration rédigée pour un étudiant de licence ou de classes
+préparatoires, qui admet seulement des théorèmes classiques nommés ; des calculs à refaire au crayon ; un petit
+programme Python qui vérifie l'énoncé sur des centaines de coefficients (les programmes sont dans le dossier
+\texttt{docs/book/grand\_public/code/} du dépôt, et leur sortie est imprimée telle quelle) ; enfin la lecture physique,
+avec deux ou trois exemples.
+
+\paragraph{Notations communes.} Les séries sont \emph{formelles} : $\sum c_nq^n$ est une suite d'entiers, et chaque
+coefficient d'un produit est une somme finie. On note $(a;q)_\infty=\prod_{n\ge0}(1-aq^n)$ et
+$(a,b,\ldots;q)_\infty=(a;q)_\infty(b;q)_\infty\cdots$ Deux théorèmes classiques reviennent sans cesse.
+\begin{itemize}
+\item \textbf{Le produit triple de Jacobi (1829).} $\displaystyle\sum_{n\in\mathbb Z}(-1)^nz^np^{n(n-1)/2}=(z,\,p/z,\,p;\,p)_\infty$.
+\item \textbf{Les racines cubiques de l'unité.} Avec $\omega=e^{2i\pi/3}$ : $(1-y)(1-\omega y)(1-\omega^2y)=1-y^3$. Donc
+  $\prod_{k=0}^2\bigl(1-(\omega^kq)^n\bigr)$ vaut $1-q^{3n}$ si $3\nmid n$, et $(1-q^n)^3$ si $3\mid n$.
+\end{itemize}
+
+%=====================================================================
+\chapter{T1 : la 3-dissection de la fraction de Rogers--Ramanujan}\label{an:t1}
+%=====================================================================
+
+\statut{\textbf{Statut.} Démontré (preuve écrite, relue par un modèle Gemini, certificats polynomiaux vérifiés par
+Lean~4) ; non relu par un humain ; introuvable dans les sources consultées. Version complète :
+\texttt{hypothesis\_h161/a\_la\_main/}.}
+
+\section*{Énoncé}
+
+Soit $u=H/G$, où $G=1/(q,q^4;q^5)_\infty$ et $H=1/(q^2,q^3;q^5)_\infty$ (identités de Rogers--Ramanujan), de sorte
+que $R(q)=q^{1/5}u$. On pose $x=q^3$, $j_r=(x^r,x^{15-r},x^{15};x^{15})_\infty$, et l'on écrit
+$u=A_0(x)+qA_1(x)+q^2A_2(x)$, $1/u=B_0+qB_1+q^2B_2$. Alors, avec $K=j_7-xj_2$ et
+$P=\dfrac{j_1j_4j_5^2j_6}{j_2j_3^2j_7}$ :
+\[
+A_0=\frac KP,\quad A_1=-\frac{j_2^2j_3j_7^2}{j_1j_4j_5^2j_6},\quad A_2=\frac{j_3}P,\quad
+B_0=\frac{j_1j_4j_6^3}{j_2j_3j_5^2j_7},
+\]
+et $D:=A_1B_0-xA_2B_2=-\dfrac{(x^3;x^3)_\infty(x^{15};x^{15})_\infty}{(x^5;x^5)_\infty^2}$.
+
+\section*{Démonstration (les idées, puis les calculs)}
+
+\textbf{Étape 1 : couper le haut et le bas.} On multiplie $H$ et $G$ par $(q^5;q^5)_\infty$ : $u=N/T$ avec
+$N=(q,q^4,q^5;q^5)_\infty$ et $T=(q^2,q^3,q^5;q^5)_\infty$. Par Jacobi (base $q^5$),
+$N=\sum_n(-1)^nq^{(5n^2-3n)/2}$ et $T=\sum_n(-1)^nq^{(5n^2-n)/2}$. On écrit $n=3k+s$, $s\in\{0,1,-1\}$ ; l'exposant
+devient $3\cdot\frac{15k^2+(10s-3)k}{2}+\frac{5s^2-3s}{2}$, et Jacobi en base $x^{15}$ reconnaît chaque somme en $k$.
+On obtient
+\[
+N=j_6-q\,M,\qquad T=K-q^2j_3,\qquad M=j_4+xj_1,\quad K=j_7-xj_2 .
+\]
+
+\textbf{Étape 2 : une identité de réseau.} Avec $E=(x;x)_\infty$ (théorème pentagonal :
+$E=\sum_m(-1)^mx^{(3m^2-m)/2}$), on montre $E^2=j_6K-xj_3M$. On développe $E^2$ en double somme, on fait le
+changement de variables $a=2m+n$, $b=m-2n$ (qui vérifie $a^2+b^2=5(m^2+n^2)$), on trie selon $a$ modulo 5, et chaque
+somme simple est encore un produit de Jacobi.
+
+\textbf{Étape 3 : la norme.} On calcule $T(q)T(\omega q)T(\omega^2q)$ de deux façons. Par l'étape 1, c'est
+$K^3-x^2j_3^3$ (formule $(A-y)(A-\omega y)(A-\omega^2y)=A^3-y^3$). Par le produit, la règle des racines cubiques
+donne un produit de facteurs $(1-x^n)$ dont on compte les exposants modulo 15 ; on trouve $E^2P$. Donc
+\[
+K^3-x^2j_3^3=E^2P .
+\]
+
+\textbf{Étape 4 : la quantité conjuguée.} Comme au lycée, $\frac1{K-y}=\frac{K^2+Ky+y^2}{K^3-y^3}$ avec $y=q^2j_3$.
+En développant $(j_6-qM)(K^2+q^2j_3K+q^4j_3^2)$ et en rangeant selon les restes de l'exposant de $q$ modulo 3
+($q^3=x$), la pile 0 vaut $K(j_6K-xj_3M)=KE^2$ et la pile 2 vaut $j_3E^2$. En divisant par $E^2P$ :
+$A_0=K/P$ et $A_2=j_3/P$.
+
+\textbf{Étape 5 : Weierstrass.} Pour $A_1$, il faut une relation de plus entre les $j_r$. Elle vient de la relation
+classique à trois termes de Weierstrass entre fonctions thêta (admise), appliquée à des quadruplets d'entiers bien
+choisis. Exemple : avec $(a,b,c,d)=(6,4,2,1)$, elle donne $j_3j_4j_7-j_2j_6j_7-x^2j_1j_2j_3=0$. Six relations de ce
+type et trois identités polynomiales (les \og certificats \fg{}, vérifiées par Lean) achèvent la preuve.
+
+\section*{À la main, modulo $x^4$}
+
+Modulo $x^4$, $j_1\equiv1-x$, $j_2\equiv1-x^2$, $j_3\equiv1-x^3$ et $j_4\equiv\cdots\equiv j_7\equiv1$.
+\begin{itemize}
+\item $u=1-q+q^2-q^4+q^5-q^6+q^7-q^9+2q^{10}-3q^{11}+\cdots$ (division longue de $N$ par $T$). Donc
+  $A_2=1+x+0\,x^2-3x^3+\cdots$ (rangs 2, 5, 8, 11).
+\item $P\equiv\dfrac{1-x}{(1-x^2)(1-x^3)^2}\equiv1-x+x^2+x^3$, et
+  $A_2=\dfrac{j_3}P=\dfrac{j_2j_3^3j_7}{j_1j_4j_5^2j_6}\equiv\dfrac{(1-x^2)(1-x^3)^3}{1-x}\equiv(1+x)(1-3x^3)
+  \equiv1+x-3x^3$. \checkmark
+\item $K\equiv1-x+x^3$, et $A_0=K/P\equiv1-x^2-x^3$ ; les rangs 0, 3, 6, 9 de $u$ donnent $1,0,-1,-1$. \checkmark
+\item Le contrôle de la relation de Weierstrass : $(1-x^3)-(1-x^2)-(x^2-x^3)=0$. \checkmark
+\end{itemize}
+
+\section*{En Python}
+\code{t1_dissection.py}
+\noindent Sortie : \texttt{u = [1, -1, 1, 0, -1, 1, -1, 1, 0, -1, 2, -3]} puis \texttt{A0 = K/P et A2 = j3/P : vrais
+sur 300 coefficients}.
+
+\section*{Physique : trois exemples}
+\begin{enumerate}
+\item \textbf{Densités des hexagones durs.} Dans la phase ordonnée, avec $z=G^5/(xH^5)$ (activité), Baxter donne les
+  densités $\rho_1$ (couleur occupée) et $\rho_2=\rho_3$. On a exactement $\rho_1/\rho_2=A_0/(x^2A_2)$, en la variable
+  $x$ de Baxter (vérifié sur 87 coefficients ; figure~\ref{fig:hexagones}).
+\item \textbf{Paramètre d'ordre.} $\rho_1-\rho_2=\eta(\tau)\eta(5\tau)/\eta(3\tau)^2$ (Baxter), et
+  $D(\tau)=-\frac{\sqrt5}3x^{-1/3}(\rho_1-\rho_2)(-1/15\tau)$ : l'involution de Fricke échange les deux. Elle explique
+  l'exposant critique $\beta=1/9$ (H168).
+\item \textbf{Lee--Yang.} $G$ et $H$ sont, à des puissances de $q$ près, les caractères du modèle $M(2,5)$ ; $R(q)$ en
+  est le quotient. La pile 1, $A_1$, n'a encore aucun sens physique connu.
+\end{enumerate}
+
+%=====================================================================
+\chapter{T2 : les empilements de Barlow}\label{an:t2}
+%=====================================================================
+
+\statut{\textbf{Statut.} Démontré par écrit (deux fois : dans un dépôt voisin du porteur du projet, puis dans la
+fiche T2) ; non relu par un humain. Le cas des grandes échelles est de Bétermin et Petrache (2017).}
+
+\section*{Énoncé}
+
+Un empilement est une suite $s:\mathbb Z\to\{A,B,C\}$ avec $s_i\ne s_{i+1}$ (règle de Barlow). Pour $s$ périodique de
+période $L$, soit $\rho_k(s)$ la fraction des $i$ tels que $s_i=s_{i+k}$. Pour $0<x<1$, posons
+$D_s(x)=\sum_{k\ge1}\bigl(\rho_k(s)-[3\mid k]\bigr)x^{k^2}$ et $U_s(x)=\sum_{k\ge1}\bigl(\rho_k(s)-[2\mid k]\bigr)x^{k^2}$.
+\begin{quote}
+\emph{Pour tout $s$ de Barlow et tout $x\in{]0,1[}$, $D_s(x)\ge0\ge U_s(x)$ ; égalité à gauche seulement pour
+$ABC\ldots$, à droite seulement pour $ABAB\ldots$}
+\end{quote}
+L'énergie gaussienne par particule s'écrit $E_s=E_{ABC}+c\,D_s(x)$ avec $c>0$ et $x=e^{-\alpha h^2}$ : le cubique est
+le plus bas, l'hexagonal le plus haut, à toute échelle.
+
+\section*{Démonstration}
+
+\textbf{Étape 1 : Fourier sur $\mathbb Z/3$.} Codons $A,B,C$ par $0,1,2$ et posons $z_i=\omega^{s_i}$. Comme
+$1+\omega^m+\omega^{2m}$ vaut 3 si $3\mid m$ et 0 sinon, $[s_i=s_j]=\frac13\bigl(1+2\,\mathrm{Re}(z_i\bar z_j)\bigr)$.
+Donc $\rho_k=\frac13+\frac23\mathrm{Re}\,c_k$ avec $c_k=\frac1L\sum_iz_{i+k}\bar z_i$. La suite $(c_k)$ est de type
+positif (Parseval sur $\mathbb Z/L$) : il existe une probabilité $\nu$ sur $[-1,1]$ telle que
+\[
+\rho_k=\tfrac13+\tfrac23\int T_k(u)\,d\nu(u),
+\]
+où $T_k$ est le polynôme de Tchebychev, $T_k(\cos\phi)=\cos k\phi$.
+
+\textbf{Étape 2 : la contrainte.} Barlow dit $\rho_1=0$, donc $\int u\,d\nu=-\frac12$.
+
+\textbf{Étape 3 : une fonction convexe.} Posons $\Theta(u)=1+2\sum_{k\ge1}x^{k^2}T_k(u)$. Par Jacobi,
+$\Theta(u)=\prod_{n\ge1}(1-x^{2n})\bigl((1-x^{2n-1})^2+2x^{2n-1}(u+1)\bigr)$ : un produit de fonctions affines
+croissantes de $u+1$, à coefficients positifs. Donc $\Theta$ est croissante et \emph{strictement convexe} sur
+$[-1,1]$, à toute échelle $x$.
+
+\textbf{Étape 4 : Jensen et la corde.} On a $\sum_{k\in\mathbb Z}\rho_kx^{k^2}=\frac13\Theta(1)+\frac23\int\Theta\,d\nu$.
+Par Jensen, $\int\Theta\,d\nu\ge\Theta(\int u\,d\nu)=\Theta(-\frac12)$, valeur atteinte pour $ABC$ (où $\nu$ est la
+masse en $-\frac12$) : c'est $D_s\ge0$. Par convexité, $\Theta$ est sous sa corde entre $-1$ et $1$ ; en intégrant,
+on obtient la borne de $AB$ : c'est $U_s\le0$. La stricte convexité donne les cas d'égalité. \qed
+
+\section*{À la main}
+
+Pour $s=ABAC$ (période 4) : $\rho_1=0$ ; $\rho_2=\frac12$ (les positions 0 et 2 portent $A$, mais $B\ne C$) ;
+$\rho_3=0$ ; $\rho_4=1$. Donc $D_{ABAC}(x)=\frac12x^4-x^9+x^{16}+\cdots$ Pour $AB$ : $\rho_{\text{pair}}=1$, donc
+$D_{AB}(x)=x^4-x^9+x^{16}+\cdots$ Pour $x$ petit, $D_{ABAC}/D_{AB}\approx\frac12$ : c'est la valeur de départ de la
+courbe orange de la figure~\ref{fig:empilements}.
+
+\section*{En Python}
+\code{t2_empilements.py}
+\noindent Sortie (extrait) : à $x=1/2$, $D$ vaut $0$ ; $0{,}019536$ ; $0{,}029312$ ; $0{,}060562$ pour 3C, 6H, 4H,
+2H ; puis \texttt{encadrement vérifié à x = 4/5}.
+
+\section*{Physique : trois exemples}
+\begin{enumerate}
+\item \textbf{Modèle à cœur gaussien} (polymères en étoile, microgels) : l'énoncé est exactement l'énergie à $T=0$ des
+  empilements compacts. Un test numérique à sept densités confirme l'ordre $FCC<6H<\text{dhcp}<HCP$.
+\item \textbf{Potentiels complètement monotones} : $r^{-p}$ ($p>3$), Yukawa $e^{-\kappa r}/r$. Ce sont des mélanges
+  positifs de gaussiennes (théorème de Bernstein), et le théorème passe au mélange.
+\item \textbf{Limite} : pour le graphite réel ou le carbure de silicium, les couplages effectifs changent de signe ; le
+  théorème ne dit rien.
+\end{enumerate}
+
+%=====================================================================
+\chapter{T5 : la fraction de Göllnitz--Gordon}\label{an:t5}
+%=====================================================================
+
+\statut{\textbf{Statut.} Démontré par écrit dans la fiche T5 ; non relu par un humain ni par une autre famille de
+modèles ; introuvable dans les sources consultées.}
+
+\section*{Énoncé}
+
+$\mathrm{GG}(q)=\dfrac{(q,q^7;q^8)_\infty}{(q^3,q^5;q^8)_\infty}=s_0(x)+qs_1(x)+q^2s_2(x)$, $x=q^3$. Avec
+$E_k=(x^k;x^k)_\infty$, $J_r=(x^r,x^{24-r},x^{24};x^{24})_\infty$ et
+$\Phi=\dfrac{E_2^2E_3E_4E_{24}^2}{E_1E_6E_8^4}$ :
+\[
+s_2=x\,\Phi\,\frac{\mathrm{GG}(x^3)}{\mathrm{GG}(x)},\qquad s_0=\frac{s_2}x\cdot\frac{J_{11}-xJ_5}{J_3}.
+\]
+
+\section*{Démonstration}
+
+\textbf{Couper.} Par Jacobi, $\mathrm{Num}=(q,q^7,q^8;q^8)_\infty=\sum(-1)^nq^{4n^2-3n}$ ; avec $n=3k+s$ on obtient
+$\mathrm{Num}=a-qb$, $a=J_9$, $b=J_7+x^2J_1$. De même $\mathrm{Den}=c-q^2d$, $c=J_{11}-xJ_5$, $d=xJ_3$.
+
+\textbf{L'identité clé.} $W:=ac-xbd=E_1E_4$. On développe $E_1E_4$ par le théorème pentagonal en double somme
+$\sum(-1)^{m+n}x^{(3m^2-m)/2+2(3n^2-n)}$ ; la bijection $(k,l,\alpha)\mapsto(2(k+l)+\alpha,\,k-l)$ de
+$\mathbb Z^2\times\{0,1,2,3\}$ sur $\mathbb Z^2$ sépare la somme en quatre produits de deux fonctions thêta, qui sont
+exactement les quatre termes de $W$.
+
+\textbf{La norme.} $\prod_j\mathrm{Den}(\omega^jq)=c^3-x^2d^3$, et la règle des racines cubiques en fait un produit.
+
+\textbf{Diviser.} $\mathrm{GG}=\dfrac{(a-qb)(c^2+q^2cd+q^4d^2)}{c^3-x^2d^3}$ ; la pile 2 du numérateur vaut $dW$, la
+pile 0 vaut $cW$. Avec $W=E_1E_4$, tout devient produit. \qed
+
+Contrairement à T1, aucune relation de Weierstrass n'est nécessaire : le facteur $W$ est commun aux quatre piles qui
+ont une forme fermée.
+
+\section*{À la main}
+
+$\mathrm{GG}=1-q+q^3-q^4+q^5-2q^7+2q^8-q^9+2q^{11}-3q^{12}+2q^{13}+\cdots$ Les piles commencent ainsi :
+$s_0=1+x+0x^2-x^3-3x^4$, $s_1=-1-x-2x^2+0x^3+2x^4$, $s_2=0+x+2x^2+2x^3+0x^4$. Vérifiez la pile 1 en lisant les
+coefficients de rangs 1, 4, 7, 10, 13 : $-1,-1,-2,0,2$.
+
+\section*{En Python}
+\code{t5_gollnitz.py}
+\noindent Sortie : \texttt{s2 = x Phi GG(x\^{}3)/GG(x) : vrai sur 200 coefficients}.
+
+\section*{Physique : deux exemples}
+\begin{enumerate}
+\item $\mathrm{GG}(q^{1/2})$ est le quotient des caractères de Neveu--Schwarz $\hat\chi_{1,1}/\hat\chi_{1,3}$ du modèle
+  superconforme $SM(2,8)$, $c=-21/4$ (formules de Melzer, vérifié jusqu'à $t^{1499}$).
+\item Avec les facteurs $q^{h-c/24}$, le quotient complet est la fraction continue elle-même,
+  $q^{1/4}\mathrm{GG}(q^{1/2})$ : la fraction de Göllnitz--Gordon \emph{est} un rapport de caractères. Le sens physique
+  du découpage reste spéculatif.
+\end{enumerate}
+
+%=====================================================================
+\chapter{T6 : les fractions de niveau 7}\label{an:t6}
+%=====================================================================
+
+\statut{\textbf{Statut.} Démontré, en admettant Jacobi et Weierstrass ; certificats trouvés et vérifiés par
+ordinateur en arithmétique rationnelle exacte (jusqu'à 764 termes, non lisibles à la main) ; non relu par un humain.}
+
+\section*{Énoncé}
+
+Avec $\theta_a=(q^a,q^{7-a},q^7;q^7)_\infty$, les fractions de Mc Laughlin sont $R_{(7,1)}=\theta_2/\theta_1$,
+$R_{(7,2)}=\theta_3/\theta_2$, $R_{(7,3)}=\theta_1/\theta_3$. Avec $x=q^3$ et
+$J_r=(x^r,x^{21-r},x^{21};x^{21})_\infty$, la pile 1 de $R_{(7,1)}$ est
+\[
+C_1=\frac{J_3J_4J_6^2J_{10}}{J_2J_5J_7^2J_9},
+\]
+et les dix-huit piles des trois fractions et de leurs inverses ont toutes une forme fermée (fiche T6).
+
+\section*{Démonstration (le plan)}
+
+\textbf{Couper.} Par Jacobi, $\theta_1=(J_8-x^2J_1)-qJ_6$, $\theta_2=J_9-q^2(J_5+xJ_2)$,
+$\theta_3=(J_{10}-xJ_4)-q\,xJ_3$.
+
+\textbf{La norme} $\prod_j\theta_a(\omega^jq)$ est un produit, par la règle des racines cubiques.
+
+\textbf{Le lemme W.} $J_8J_9-xJ_5J_6-x^2J_2J_6-x^2J_1J_9=(x;x)_\infty\,\theta_2(x)$, et deux identités analogues. Elles
+se démontrent comme combinaisons de relations de Weierstrass ; l'ordinateur trouve les coefficients par élimination
+exacte, puis les revérifie en développant.
+
+\textbf{La symétrie.} L'application $r\mapsto5r$ sur les indices permute $\theta_1\to\theta_2\to\theta_3$ (au signe
+près) et transporte chaque formule démontrée pour $R_{(7,1)}$ en une formule pour $R_{(7,2)}$ et $R_{(7,3)}$.
+
+\section*{À la main}
+
+$R_{(7,1)}=1+q+0q^2+0q^3+0q^4-q^5+0q^6+q^7+q^8+\cdots$ ; la pile 1 (rangs 1, 4, 7, 10, 13) commence par
+$1,0,1,-1,0$. Modulo $x^2$, $C_1\equiv1$ : vérifiez que les seuls $J_r$ dont un facteur $(1-x^r)$ compte modulo $x^2$
+sont ceux d'indice 1, et qu'aucun $J_1$ n'apparaît dans $C_1$.
+
+\section*{En Python}
+\code{t6_niveau7.py}
+\noindent Sortie : \texttt{C1 de R\_(7,1) = J3 J4 J6\^{}2 J10 / (J2 J5 J7\^{}2 J9) : vrai sur 200 coefficients}.
+
+\section*{Physique : trois exemples}
+\begin{enumerate}
+\item $R_{(7,t)}$ est un quotient de caractères du modèle minimal $M(2,7)$, $c=-68/7$ (direct).
+\item Les modèles de réseau d'Andrews, Baxter et Forrester mènent aux identités de Gordon du niveau 7 (plausible).
+\item Le test H170 des densités échoue dans le modèle le plus simple ; le vrai modèle reste à lire.
+\end{enumerate}
+
+%=====================================================================
+\chapter{T8 : le genre elliptique de K3}\label{an:t8}
+%=====================================================================
+
+\statut{\textbf{Statut.} Modulo 3 et modulo 8 : démontré par écrit dans la fiche T8, à partir d'identités classiques
+citées ; 27 et $2^7$ : démontré conditionnellement au théorème de Gannon (2016) ; non relu par un humain.}
+
+\section*{Énoncé}
+
+Soit $Z_{K3}=2\varphi_{0,1}=\sum c(4n-r^2)q^ny^r$ le genre elliptique de K3 : $c(-1)=2$, $c(0)=20$, $c(3)=-128$,
+$c(4)=216$, $c(7)=-1026$, $c(8)=1616$, $c(11)=-5504$, $c(12)=8032$\ldots{} Pour $D>0$ :
+\begin{itemize}
+\item si $D\equiv1$ modulo 3, alors $18\mid c(D)$ ;
+\item si $D=3k$, alors $c(D)\equiv1$ modulo 3 si $k$ est un carré, et $c(D)\equiv0$ sinon ;
+\item si $D\equiv0,3,4$ modulo 8, alors $8\mid c(D)$.
+\end{itemize}
+
+\section*{Démonstration modulo 3}
+
+\textbf{Lemme 1.} La fonction $\varphi_{-2,1}=-\vartheta_1(\tau,z)^2/\eta(\tau)^6$ a pour coefficients
+$c_{-2,1}(D)$, avec $\sum_Dc_{-2,1}(D)X^{D+1}=\vartheta_4(X)\,(X^4;X^4)_\infty^{-6}$, où
+$\vartheta_4(X)=\sum_s(-1)^sX^{s^2}$. (On développe $\vartheta_1^2$ en double somme et l'on change de variables
+$r=u+v$, $s=u-v$.)
+
+\textbf{Lemme 2.} $c_{0,1}(D)\equiv c_{-2,1}(D)$ modulo 12. (Classique : $\varphi_{0,1}=\varphi_{-2,1}(1+12P)$ où
+$P$ est une série à coefficients entiers tirée de la fonction $\wp$ de Weierstrass.)
+
+\textbf{Modulo 3.} Comme $(1-x)^3\equiv1-x^3$ modulo 3, $(X^4;X^4)^6\equiv(X^{12};X^{12})^2$. Donc, modulo 3,
+\[
+\sum_Dc_{-2,1}(D)X^{D+1}\equiv\vartheta_4(X)\,(X^{12};X^{12})_\infty^{-2},
+\]
+dont les exposants sont $s^2+12k$. Ainsi $D+1\equiv s^2$ modulo 3. Si $D\equiv1$, $D+1\equiv2$ n'est pas un carré
+modulo 3 : le coefficient est nul modulo 3. Si $D\equiv0$, on isole les $s$ premiers à 3 et une identité de Gauss
+donne $\sum_kc_{-2,1}(3k)X^{3k+1}\equiv-2X\vartheta_3(X^3)$ : le coefficient est non nul modulo 3 exactement quand
+$k$ est un carré. Le lemme 2 conclut. \qed
+
+\textbf{Le facteur 18.} Il vient de la symétrie d'ordre 3 : le genre tordu
+$Z_{3A}=6\,\vartheta_1(z+\frac13)\vartheta_1(\frac13-z)/\vartheta_1(\frac13)^2$ s'annule sur $D\equiv1$ modulo 3, et
+$Z_{K3}-Z_{3A}=18\,\varphi_{-2,1}(P-S_3)$ est à coefficients entiers.
+
+\section*{À la main}
+
+\begin{itemize}
+\item $D=7\equiv1$ : $c(7)=-1026=-18\times57$ \checkmark ; $D=4\equiv1$ : $216=18\times12$ \checkmark ;
+  $D=16$ : $33048=18\times1836$ \checkmark.
+\item $D=3=3\times1^2$ : $-128\equiv1$ modulo 3 \checkmark ; $D=12=3\times2^2$ : $8032\equiv1$ \checkmark ;
+  $D=15$ ($k=5$ non carré) : $-23550\equiv0$ \checkmark.
+\item $D=3\equiv3$ modulo 8 : $-128=-2^7$ \checkmark ; $D=8$ : $1616=8\times202$ \checkmark.
+\end{itemize}
+
+\section*{En Python}
+\code{t8_k3.py}
+\noindent Sortie : \texttt{[2, 20, -128, 216, -1026, 1616]} puis la vérification des trois lois pour $D<2000$.
+
+\section*{Physique : trois exemples}
+\begin{enumerate}
+\item $c(D)$ est l'indice des états BPS de la théorie conforme sur K3 (système D1--D5).
+\item Sa croissance, $\log|c(D)|\sim\pi\sqrt D$, est l'entropie des trous noirs de Strominger et Vafa (1996).
+\item L'annulation de l'indice tordu par une symétrie symplectique d'ordre 3 explique le facteur 18 ; le facteur 27
+  passe par le Mathieu moonshine ($M_{24}$), sans réalisation physique connue.
+\end{enumerate}
+
+%=====================================================================
+\chapter{Petit glossaire}
+%=====================================================================
+\begin{description}[style=nextline,leftmargin=1.5em,font=\normalfont\bfseries]
+\item[Fraction continue] Une fraction qui contient une fraction, qui contient une fraction\ldots{} à l'infini.
+\item[Série, coefficient] Une somme infinie $a_0+a_1q+a_2q^2+\cdots$ ; les $a_n$ sont ses coefficients.
+\item[Produit infini] Une multiplication d'une infinité de facteurs, comme $(1-q)(1-q^2)(1-q^3)\cdots$
+\item[Dissection] Le tri des coefficients d'une série selon le reste de leur rang dans une division.
+\item[Caractère (d'une théorie conforme)] La série qui compte les états d'une théorie physique à deux dimensions,
+  niveau d'énergie par niveau d'énergie.
+\item[Pré-enregistrement] Écrire et dater une prédiction avant de la tester.
+\item[Mutant] Une version volontairement fausse d'un énoncé ; un bon test doit la rejeter.
+\item[Lean] Un logiciel qui vérifie les démonstrations pas à pas.
+\item[Hallucination] L'affirmation, par un modèle de langage, d'une chose fausse avec l'assurance d'une chose vraie.
+\item[Point critique] Le point exact d'une transition de phase, où les fluctuations s'étendent à l'infini.
+\item[Nombre d'or] $\varphi=\frac{1+\sqrt5}2\approx1{,}618$.
+\end{description}
+
+\chapter{Où trouver les détails}
+{\sloppy Tout le travail est public, dans le dépôt
+\texttt{github.com/\allowbreak xaviercallens/\allowbreak SocrateAI-\allowbreak Scientific-\allowbreak Agora-\allowbreak
+RamanujanNeuroSymbolic}, dossier \texttt{docs/\allowbreak elenchus/\allowbreak autoresearch/} :\par}
+\begin{itemize}
+\item la démonstration de H161 : \texttt{hypothesis\_h161/} (PROOF.md et la version \og à la main \fg{}) ;
+\item les dix théorèmes candidats et leurs fiches : \texttt{candidate\_theorems/} ;
+\item le registre des 170 hypothèses : \texttt{REGISTER.md} ; H167 à H170 : \texttt{hypotheses/} ;
+\item les programmes et les figures de ce livre : \texttt{docs/book/grand\_public/code/} et \texttt{figures/}.
+\end{itemize}
+
+\paragraph{Lectures.} G.~H. Hardy, \emph{L'apologie d'un mathématicien} (1940). Robert Kanigel, \emph{L'homme qui
+connaissait l'infini} (1991). Jacques Hadamard, \emph{Essai sur la psychologie de l'invention dans le domaine
+mathématique}. Cédric Villani, \emph{Théorème vivant} (2012). Rodney J. Baxter, \emph{Exactly Solved Models in
+Statistical Mechanics} (1982). Michael D. Hirschhorn, \emph{The Power of q} (2017). Bruce C. Berndt et Örs Rebák,
+\emph{The Rogers--Ramanujan continued fraction}, arXiv 2512.19952. A.~T. Kalai et coll., \emph{Why Language Models
+Hallucinate}, arXiv 2509.04664.

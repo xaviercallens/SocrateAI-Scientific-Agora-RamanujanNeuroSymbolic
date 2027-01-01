@@ -32,8 +32,8 @@
     aucun ;
   - trois conjectures ouvertes, offertes aux lecteurs ;
   - une annexe par théorème : une preuve de niveau licence, des calculs à la main, du Python et la physique.
-- Statut affirmé : « prouvé, introuvable dans les sources consultées ». Aucune revendication de nouveauté. Non relu par
-  un humain.
+- Statut affirmé : « prouvé, introuvable dans les sources consultées ». Aucune revendication de nouveauté. Relu trois fois par le porteur du projet (mathématicien de formation, non de profession) le 31 décembre 2026 ; aucun
+  mathématicien professionnel ne l'a relu ; en attente de relecture par des pairs.
 - Convention de récit, annoncée dans l'avant-propos du livre :
   - les entrées datées viennent des commits ;
   - les messages du porteur du projet sont cités tels qu'il les a écrits ;

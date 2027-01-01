@@ -76,6 +76,10 @@ theorem norm_le_one_of_integral {x : F} (hx : IsIntegral ℤ x) : ‖x‖ ≤ 1 
   have h' : ‖x‖₊ ≤ 1 := h
   exact_mod_cast h'
 
+theorem norm_map_le_one {K : Type*} [CommRing K] [Algebra ℤ K] (σ : K →+* F) {x : K} (hx : IsIntegral ℤ x) :
+    ‖σ x‖ ≤ 1 :=
+  norm_le_one_of_integral (hx.map_of_comp_eq (RingHom.id ℤ) σ (RingHom.ext_int _ _))
+
 end ultrametric
 
 section padic
@@ -100,14 +104,14 @@ def primeOf (σ : Qbar →+* ℂ_[p]) : Ideal Zbar where
   zero_mem' := by simp
   add_mem' := by
     intro a b ha hb
-    simp only [Set.mem_setOf_eq] at ha hb ⊢
+    simp only [Set.mem_ofPred_eq] at ha hb ⊢
     rw [Subalgebra.coe_add, map_add]
     exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
   smul_mem' := by
     intro c x hx
-    simp only [Set.mem_setOf_eq] at hx ⊢
+    simp only [Set.mem_ofPred_eq] at hx ⊢
     rw [smul_eq_mul, Subalgebra.coe_mul, map_mul, norm_mul]
-    have hc : ‖σ (c : Qbar)‖ ≤ 1 := norm_le_one_of_integral (c.2.map (σ : Qbar →+* ℂ_[p]).toIntAlgHom)
+    have hc : ‖σ (c : Qbar)‖ ≤ 1 := norm_map_le_one σ c.2
     exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) hc) hx
 
 theorem mem_primeOf {σ : Qbar →+* ℂ_[p]} {x : Zbar} : x ∈ primeOf σ ↔ ‖σ (x : Qbar)‖ < 1 := Iff.rfl
@@ -136,7 +140,7 @@ instance zbar_isInvariant : Algebra.IsInvariant ℤ Zbar GalQ := by
     (InfiniteGalois.mem_bot_iff_fixed (b : Qbar)).2 fun g => congrArg Subtype.val (hb g)
   obtain ⟨q, hq⟩ := IntermediateField.mem_bot.1 h1
   have hqi : IsIntegral ℤ q := by
-    rw [← isIntegral_algebraMap_iff (B := Qbar) (algebraMap ℚ Qbar).injective, hq]
+    rw [← isIntegral_algebraMap_iff (B := Qbar), hq]
     exact b.2
   obtain ⟨k, hk⟩ := IsIntegrallyClosed.algebraMap_eq_of_integral hqi
   refine ⟨k, Subtype.ext ?_⟩
@@ -145,7 +149,7 @@ instance zbar_isInvariant : Algebra.IsInvariant ℤ Zbar GalQ := by
 
 theorem stabilizer_open (x : Zbar) : IsOpen (MulAction.stabilizer GalQ x : Set GalQ) := by
   have hx : IsIntegral ℚ (x : Qbar) := IsIntegral.tower_top x.2
-  haveI : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {(x : Qbar)}) :=
+  have : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {(x : Qbar)}) :=
     IntermediateField.adjoin.finiteDimensional hx
   refine Subgroup.isOpen_mono (H₁ := (IntermediateField.adjoin ℚ {(x : Qbar)}).fixingSubgroup) ?_
     (IntermediateField.fixingSubgroup_isOpen _)
@@ -160,7 +164,7 @@ theorem exists_residue_frobenius (σ : Qbar →+* ℂ_[p]) :
   have h0 : ((p : ℕ) : Zbar ⧸ primeOf σ) = 0 := by
     rw [← map_natCast (Ideal.Quotient.mk (primeOf σ))]
     exact Ideal.Quotient.eq_zero_iff_mem.2 (natCast_mem_primeOf σ)
-  haveI : CharP (Zbar ⧸ primeOf σ) p := (CharP.charP_iff_prime_eq_zero hp).2 h0
+  have : CharP (Zbar ⧸ primeOf σ) p := (CharP.charP_iff_prime_eq_zero hp).2 h0
   let f : (Zbar ⧸ primeOf σ) →ₐ[ℤ ⧸ (primeOf σ).under ℤ] (Zbar ⧸ primeOf σ) :=
     { frobenius (Zbar ⧸ primeOf σ) p with
       commutes' := by
@@ -189,8 +193,8 @@ theorem exists_frobenius (σ : Qbar →+* ℂ_[p]) :
     ∃ g : GalQ, ∀ x : Qbar, IsIntegral ℤ x → ‖σ (g x - x ^ p)‖ < 1 := by
   obtain ⟨e, he⟩ := exists_residue_frobenius σ
   letI : TopologicalSpace Zbar := ⊥
-  haveI : DiscreteTopology Zbar := ⟨rfl⟩
-  haveI : ContinuousSMul GalQ Zbar := continuousSMul_iff_stabilizer_isOpen.2 stabilizer_open
+  have : DiscreteTopology Zbar := ⟨rfl⟩
+  have : ContinuousSMul GalQ Zbar := continuousSMul_iff_stabilizer_isOpen.2 stabilizer_open
   obtain ⟨g, hg⟩ := Ideal.Quotient.stabilizerHom_surjective_of_profinite (G := GalQ)
     ((primeOf σ).under ℤ) (primeOf σ) e
   refine ⟨g.1, fun x hx => ?_⟩
@@ -255,7 +259,7 @@ theorem chi_eq {g : GalQ} {k : ℕ} (h : ∀ (n : ℕ) (ζ : Qbar), ζ ^ 2 ^ n =
     ((chi g : ℤ_[2]ˣ) : ℤ_[2]) = k := by
   rw [← PadicInt.ext_of_toZModPow]
   intro n
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot Qbar (2 ^ n)
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot Qbar (2 ^ n)
   have h1 := h n ζ hζ.pow_eq_one
   have h2 : g ζ = ζ ^ ((chi g : ℤ_[2]ˣ).val.toZModPow n).val :=
     cyclotomicCharacter.spec 2 (MulSemiringAction.toRingAut GalQ Qbar g) ζ hζ.pow_eq_one
@@ -349,7 +353,7 @@ def cyclotomicMotive : ShtukaTheory.Positive.Motive where
   tr := LinearMap.id
   small := cyclotomicRep_small
   character := ⟨1, Algebra.ofId ℤ_[2] (Matrix (Fin 1) (Fin 1) ℚ_[2]), fun x => by
-    rw [Algebra.ofId_apply, Matrix.trace_fin_one, Matrix.algebraMap_matrix_apply, if_pos rfl]
+    rw [Algebra.ofId_apply, Matrix.trace_fin_one, Matrix.algebraMap_matrix_apply, ite_eq_left rfl]
     rfl⟩
   d := LinearMap.id
   d_d := fun _ => rfl
@@ -381,7 +385,7 @@ def natIndex : Index where
 
 /-- There is a place of `ℚ̄` above every prime. -/
 theorem exists_place (p : ℕ) (hp : p.Prime) : ∃ v : AlgebraicPrime, v.p = p := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   letI : Algebra ℚ ℂ_[p] := DivisionRing.toRatAlgebra
   let σ : Qbar →+* ℂ_[p] := (IsAlgClosed.lift : Qbar →ₐ[ℚ] ℂ_[p]).toRingHom
   exact ⟨⟨p, (NormedField.toAbsoluteValue ℂ_[p]).comp σ.injective, .inr ⟨⟨hp⟩, σ, fun _ => rfl⟩⟩, rfl⟩
@@ -390,7 +394,7 @@ theorem exists_place (p : ℕ) (hp : p.Prime) : ∃ v : AlgebraicPrime, v.p = p 
 Frobenius condition would read `1 = p²`. -/
 theorem not_motive_of_trivial (m : ShtukaTheory.Positive.Motive) (hG : m.V.G = ⊤)
     (h : ∀ g, m.V.ρ g = 1) : False := by
-  obtain ⟨p, hpS, hp⟩ := (Nat.infinite_setOf_prime.diff m.V.S.finite_toSet).nonempty.imp
+  obtain ⟨p, hpS, hp⟩ := (Nat.infinite_setOfPred_prime.sdiff m.V.S.finite_toSet).nonempty.imp
     fun p hp => And.intro (fun hs : p ∈ m.V.S => hp.2 hs) hp.1
   obtain ⟨v, rfl⟩ := exists_place p hp
   have hd : m.d 1 = 1 := by
@@ -399,8 +403,8 @@ theorem not_motive_of_trivial (m : ShtukaTheory.Positive.Motive) (hG : m.V.G = �
     exact h1.symm
   have hF := m.frob v hp hpS (by rw [hG]; exact Subgroup.mem_top _)
   rw [h, hd, mul_one] at hF
-  haveI := (m.small natIndex).free
-  haveI := (m.small natIndex).nontrivial
+  have := (m.small natIndex).free
+  have := (m.small natIndex).nontrivial
   have h3 : ((v.p : ℤ_[2]) ^ 2 - 1) • (1 : m.O) = 0 := by
     rw [sub_smul, one_smul, Algebra.smul_def, mul_one, map_pow, map_natCast, ← hF, sub_self]
   rcases smul_eq_zero.1 h3 with h4 | h4

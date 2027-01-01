@@ -9,8 +9,8 @@ DOI : [10.5281/zenodo.25864073](https://doi.org/10.5281/zenodo.25864073) (quatri
   - une page d'entrée, « la carte aux trésors intellectuels » (douze stations), et une galerie « Le livre en images » ;
   - une dédicace du porteur du projet à sa femme, à ses enfants, et en mémoire de l'enfant qu'il était (texte proposé
     par l'agent, à réécrire avec ses mots) ; depuis le 1er janvier 2027, elle remercie aussi, à sa demande, Madame Mondini,
-    Monsieur Baratchart et Pierre Bernhard (dans le source `chapitres/ouverture.tex` ; le PDF versionné
-    n'est pas encore recompilé avec cette page) ;
+    Monsieur Baratchart et Pierre Bernhard ; le PDF versionné a été recompilé avec cette page, le PDF publié sur
+    Zenodo (quatrième version) ne l'a pas ;
   - un épilogue, « La chasse continue » : nouvelles de ses autres travaux (optimalité frustrée, matière frustrée,
     double échelle et Navier–Stokes, le ciel), d'après ses propres documents, et les ponts avec ce livre ;
   - cinq figures (`figures/make_figures3.py`) : la carte, les hexagones durs (simulation de Monte-Carlo, donnée comme

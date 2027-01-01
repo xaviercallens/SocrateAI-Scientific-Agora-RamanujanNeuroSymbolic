@@ -13,8 +13,8 @@ names say, so that the clause is neither empty nor trivial.
 * Rank n ≥ 2: the constant function 1 is not a cusp function (its constant term along the first unipotent
   block is the volume `N^k` of the box, not 0), hence not a Maass or Laplace cusp function.
 * A reading note made checkable: `CuspFn` asks for invariance under the full orthogonal group `O(n)` on the
-  right, reflections included. For `n = 2` this keeps only the even Maass forms (`f(-z̄) = f(z)`); the odd
-  ones are outside the classical clause (the adelic clause `SelbergConj` uses `SO(n)` instead).
+  right, reflections included. For `n = 2` this does not restrict parity: with `φ g = f (g • i)`, the reflection
+  acts on the right and fixes `i`. (An earlier version of this note wrongly said that only even forms remain.)
 
 Nothing here bears on rank n ≥ 2 positively: no Maass cusp form of rank 2 is constructed (none is known in
 closed form), so these witnesses do not show that `Laplace` has content in rank 2.
@@ -130,7 +130,7 @@ theorem not_lapFn_const {n : ℕ} (hn : 2 ≤ n) (N : ℕ) (c : ℂ) :
   fun h => not_cuspFn_const hn h.2.1 h.2.2.1
 
 /-- Reading note: `CuspFn` forces invariance under every orthogonal matrix on the right, reflections
-included. For `n = 2` this is the evenness `f(-z̄) = f(z)` of a Maass form on the upper half-plane. -/
+included. For `n = 2` this is not evenness: parity concerns the reflection on the left. -/
 theorem cuspFn_orthogonal_invariant {n N : ℕ} {φ : GL (Fin n) ℝ → ℂ} (h : CuspFn N φ) (o : GL (Fin n) ℝ)
     (ho : o.val * o.valᵀ = 1) (g : GL (Fin n) ℝ) : φ (g * o) = φ g :=
   h.hn g o 1 (by rw [ho, one_smul])

@@ -64,10 +64,12 @@ conjecture. The second extract copies the definitions behind it, verbatim. The w
 | `cuspFn_orthogonal_invariant` | `CuspFn` imposes invariance under all of `O(n)`, reflections included |
 
 Reading notes, for a human to confirm:
-- **Only even forms in the classical clause.** Because of `cuspFn_orthogonal_invariant`, for n = 2 `Laplace`
-  speaks only of even Maass forms (`f(−z̄) = f(z)`). The adelic clause `SelbergConj` (line 4270) asks for
-  `SO(n)`-invariance instead and so covers both parities. Neither clause is wrong; the classical one is narrower
-  than Selberg's conjecture as usually stated.
+- **Retracted (2027-01-01): "only even forms in the classical clause".** We had read `O(n)`-invariance on the
+  right as evenness for n = 2. That is wrong. With `φ(g) = f(g·i)`, right multiplication by the reflection
+  `J = diag(−1, 1)` fixes `g·i`, so it puts no condition on f. Parity is tested by multiplication by J on the
+  *left*, and `CuspFn.inv` asks for left invariance only under a subgroup of `SL(n, ℤ)`. Odd forms are therefore
+  not excluded. Pointed out by itzikgolo in constantterm/gln PR #284, which was prompted by our question in
+  issue #281. The theorem `cuspFn_orthogonal_invariant` itself is correct; only our reading of it was not.
 - **Content in rank 2 is not shown.** No Maass cusp form of rank 2 is known in closed form, so these
   witnesses cannot show that `Laplace` is non-vacuous for n = 2.
 
@@ -82,6 +84,24 @@ Reading notes, for a human to confirm:
   over every entire `E` that agrees with the completed Euler product on `Re s > 1`. Its content depends on
   `Nice`, `Root`, `HasCompletedEulerProduct` and `IsIsobaricSum`. A useful bridge witness, not done: for the
   trivial character of ℚ, the clause implies Mathlib's `RiemannHypothesis`.
+
+## Motive slice: is the shtuka positivity property about anything?
+
+The fourth property of `AbelianMotives.Shtukas` (theorem `shtukas_definition`) quantifies over
+`ShtukaTheory.Positive.Motive`. With no element of that structure the property would be vacuous.
+`GlnAudit/MotiveSlice.lean` copies the 18 declarations it needs; `GlnAudit/MotiveWitnesses.lean` proves:
+
+| Witness | Statement |
+|---|---|
+| `frob_spec` | the library's `frob`, defined by `Classical.epsilon`, is a Frobenius element at every place of ℚ̄ above a prime |
+| `chi_frob` | the 2-adic cyclotomic character sends `frob` at p to p, for p ≠ 2 |
+| `cyclotomicMotive`, `nonempty_motive` | the 2-adic cyclotomic character is a `Motive` (`O = ℤ₂`, `d = id`, `S = {2, 3}`) |
+| `not_motive_of_trivial` | a `Motive` on all of Gal(ℚ̄/ℚ) is not the trivial representation |
+
+Normalisation: the Frobenius condition is `ρ(Frob) · d(ρ(Frob)) = p²`, so this motive has rank 1 and ρ(Frob) = p.
+
+Not shown: that `Motive.IsPositive` says anything non-trivial for this motive (its hypothesis `Motive.Fixed` could
+still be unsatisfiable), that a motive of rank 2 or more exists, or that the definition is the intended one.
 
 ## Next witnesses (not done)
 

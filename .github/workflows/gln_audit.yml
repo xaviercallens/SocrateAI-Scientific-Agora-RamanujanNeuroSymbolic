@@ -66,7 +66,8 @@ jobs:
           names = {"GlnAudit.isCuspForm_one", "GlnAudit.not_isCuspForm_zero", "GlnAudit.sat_one_iff", "GlnAudit.not_sat_two",
                    "GlnAudit.Maass.cuspFn_one_const", "GlnAudit.Maass.cuspFn_one_eq_const", "GlnAudit.Maass.maassFn_one_const_iff",
                    "GlnAudit.Maass.lapFn_one_const", "GlnAudit.Maass.not_cuspFn_const", "GlnAudit.Maass.not_maassFn_const",
-                   "GlnAudit.Maass.not_lapFn_const", "GlnAudit.Maass.cuspFn_orthogonal_invariant"}
+                   "GlnAudit.Maass.not_lapFn_const", "GlnAudit.Maass.cuspFn_orthogonal_invariant",
+                   "GlnAudit.Motive.frob_spec", "GlnAudit.Motive.chi_frob", "GlnAudit.Motive.cyclotomicMotive", "GlnAudit.Motive.nonempty_motive", "GlnAudit.Motive.not_motive_of_trivial"}
           seen = {b[0] for b in blocks} | set(re.findall(r"'([^']+)' does not depend on any axioms", txt))
           bad = [(n, a) for n, a in blocks if set(x.strip() for x in a.split(",") if x.strip()) - allowed]
           if seen != names or bad:

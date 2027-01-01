@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{pdfpages}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt}
+\emergencystretch=2em
+\newcommand{\Z}{\mathbb Z}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Dossier de relecture\\[4pt]\large Cinq démonstrations à la main (T1, T2, T5, T6, T8),\\
+le protocole de relecture et les experts à consulter}
+\author{Projet SocrateAI -- Ramanujan neuro-symbolique\\ \small préparé par un agent IA (Claude) à la demande du porteur
+du projet, 30 décembre 2026}
+\date{}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{center}\fbox{\parbox{0.93\linewidth}{\small \textbf{Statut.} Cinq énoncés \emph{démontrés par écrit,
+introuvables dans les sources consultées}. Les démonstrations ont été écrites par des agents d'intelligence
+artificielle. \textbf{Aucun humain ne les a encore relues} : ce dossier sert à cela. Ce n'est pas une revendication
+de nouveauté. Les statuts du registre ne changent qu'après la relecture, sur décision du porteur du projet.}}\end{center}
+
+\tableofcontents
+
+%======================================================================
+\section{Le protocole de relecture}
+%======================================================================
+
+Trois lectures successives. Chacune a un rôle différent, et chacune commence là où la précédente s'est arrêtée.
+
+\begin{center}\small
+\begin{tabular}{@{}lL{3.6cm}L{8.2cm}@{}}
+\toprule
+ordre & lecteur & mission\\
+\midrule
+1 & le porteur du projet & Première lecture mathématique, au crayon. Lire chaque démonstration en entier ; refaire les
+calculs \og à la main \fg{} des sections de contrôle ; marquer chaque étape \textsc{ok}, \textsc{douteux} ou
+\textsc{faux}. Décider quelles fiches passent aux lecteurs 2 et 3.\\
+2 & François Handry (ENS), expert Lean & Vérification formelle. Relire les certificats Lean existants (énoncés fidèles à
+la preuve papier ? axiomes ?), juger ce qui est formalisable, et proposer un plan pour formaliser les deux théorèmes
+classiques admis (produit triple de Jacobi, relation de Weierstrass). Section~\ref{sec:lean}.\\
+3 & Frédéric Legoff, première \emph{red team} & Chercher activement l'erreur. Attaquer d'abord les points listés à la
+section~\ref{sec:redteam}, puis tout le reste. Un énoncé faux trouvé est un succès du protocole.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Comment rendre une relecture.} Pour chaque théorème, une ligne par étape, avec un verdict
+(\textsc{ok}, \textsc{douteux}, \textsc{faux}) et une phrase de justification ; puis un verdict global :
+\textsc{accepté}, \textsc{accepté avec notes}, \textsc{refusé}. La grille de la section~\ref{sec:grille} peut servir.
+Les relectures sont déposées telles quelles dans le dépôt (dossier \texttt{verification/}), avec le nom du relecteur
+s'il l'accepte. Une erreur trouvée est corrigée en public, sous un nouveau numéro d'hypothèse si l'énoncé change.
+
+\paragraph{Ce que la relecture ne doit pas faire.} Juger la nouveauté sur la seule absence dans nos sources ; ce point
+relève des experts de la section~\ref{sec:experts}. Et modifier les statuts du registre : c'est la décision du porteur
+du projet, après les trois lectures.
+
+%======================================================================
+\section{Les cinq énoncés en une page}
+%======================================================================
+
+\begin{center}\small
+\begin{longtable}{@{}lL{4.4cm}L{3.6cm}L{4.6cm}@{}}
+\toprule
+& énoncé & admis (classique) & vérifié par machine\\
+\midrule
+T1 & 3-dissection de $u=H/G=q^{-1/5}R(q)$ et de $1/u$ : sept formes closes en $j_r=(x^r,x^{15-r},x^{15};x^{15})_\infty$,
+$x=q^3$, et $D=-\frac{(x^3;x^3)(x^{15};x^{15})}{(x^5;x^5)^2}$ & Jacobi ; Weierstrass (trois termes) & trois certificats
+polynomiaux en Lean~4 ; 3000 coefficients par composante ; relu par Gemini (accepté avec notes)\\
+T2 & tout empilement de Barlow vérifie $E_{ABC}\le E_s\le E_{AB}$ pour toute interaction gaussienne, à toute échelle
+(et tout potentiel complètement monotone) & Jacobi ; Herglotz ; Bernstein & mots de longueur $\le14$, 19 échelles,
+50 chiffres (non certifié)\\
+T5 & 3-dissection de la fraction de Göllnitz--Gordon et de son inverse : quatre formes closes & Jacobi ; pentagonal
+d'Euler & tout jusqu'à $x^{999}$ en entiers exacts ; quatre contrôles altérés\\
+T6 & les 18 composantes des 3-dissections de $R_{(7,t)}^{\pm1}$, $t=1,2,3$ & Jacobi ; Weierstrass & certificats
+jusqu'à 764 termes, trouvés et revérifiés en rationnels exacts ; 159 relations à $x^{300}$\\
+T8 & genre elliptique de K3 : $18\mid c(D)$ si $D\equiv1\ (3)$ ; loi $3m^2$ ; $8\mid c(D)$ si $D\equiv0,3,4\ (8)$ ;
+27 et $2^7$ sous le théorème de Gannon & $J^{\text{faible}}_{0,1}=\mathbb C\varphi_{0,1}$ ; Jacobi ; Gauss ; Gannon
+(2016) pour 27 et $2^7$ & $0<D\le20000$, entiers exacts ; table de caractères de $M_{24}$ transcrite à la main\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+Les démonstrations complètes sont jointes en annexe, dans cet ordre : H161 à la main (T1, 14 pages), puis les fiches
+T1 (compléments sur $D$ et la physique), T2, T5, T6, T8.
+
+%======================================================================
+\section{Pour le lecteur Lean}\label{sec:lean}
+%======================================================================
+
+\begin{itemize}
+\item \textbf{Ce qui existe.} \texttt{hypothesis\_h161/a\_la\_main/H161Certificats.lean} : les trois certificats
+  (C1)--(C3) de T1, comme identités polynomiales en $x,j_1,\ldots,j_7$ indépendants, prouvées en Lean~4, avec un
+  contrôle (un signe changé est refusé). Et \texttt{rama\_check/keep\_lean\_batch1.jsonl} :
+  13 énoncés \emph{bornés} (cas finis) acceptés par rama-check au niveau C, chacun avec un mutant refusé.
+\item \textbf{À juger.} (a) Les énoncés Lean des certificats disent-ils exactement ce que la preuve papier utilise ? En
+  particulier, le passage des $s(r)$ de Weierstrass aux $j_r$ (exposants fractionnaires, signes) est fait sur le
+  papier, pas en Lean. (b) Les axiomes : seulement \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} ?
+  (c) Les critères d'acceptation de rama-check (mutant obligatoire) sont-ils suffisants ?
+\item \textbf{À formaliser, par ordre de difficulté.} (1) Le lemme de dissection et la règle des racines cubiques sur
+  les séries formelles $\Z[[q]]$. (2) Le produit triple de Jacobi comme identité de séries formelles (vérifier d'abord
+  ce que Mathlib contient déjà autour des fonctions thêta). (3) La relation de Weierstrass à trois termes. Avec (2) et
+  (3), T1, T5 et T6 deviendraient vérifiables de bout en bout. (4) Pour T8 : les énoncés modulo 3 et 8 se ramènent à des
+  congruences de formes modulaires, donc à un calcul fini (borne de Sturm).
+\end{itemize}
+
+%======================================================================
+\section{Pour la red team : où attaquer d'abord}\label{sec:redteam}
+%======================================================================
+
+\subsection*{Défauts déjà connus, non encore corrigés}
+Une relecture par Gemini (\texttt{agy}, 30 décembre, sur les fichiers de la PR~44) a signalé quatre erreurs, qui ne
+sont pas encore intégrées :
+\begin{enumerate}
+\item \texttt{CANDIDATES.md}, section T8 : la phrase \og $\varphi_{0,1}$ is a polynomial in $E_4$, $E_6$ and
+  $\varphi_{-2,1}$ \fg{} est fausse sous cette forme (les formes de Jacobi faibles d'indice 1 sont engendrées par
+  $\varphi_{0,1}$ \emph{et} $\varphi_{-2,1}$ sur les formes modulaires). La fiche T8 ne l'utilise pas ; à vérifier.
+\item \texttt{hypotheses/H12.md} (T7) : une puissance fractionnaire de $q$ fausse.
+\item \texttt{PHYSICS.md} : une affirmation de théorie des représentations sur les éléments d'ordre 3 est fausse.
+\item \texttt{PHYSICS.md} : l'étiquette \textsc{plausible} de l'explication modulo 3 est surévaluée (test circulaire).
+\end{enumerate}
+
+\subsection*{Points fragiles, théorème par théorème}
+\begin{description}[style=nextline,leftmargin=1.2em]
+\item[T1] Étape 3 : le comptage des exposants modulo 15 dans la norme (tableau de l'étape 3). Étape 5 : la relation de
+  Weierstrass est admise avec des \emph{conventions} ($s(r)=x^{(r^2-15r)/30}j(x^r)$) ; vérifier les signes et le
+  lemme $s(-r)=-s(r)$, $s(r+15)=-s(r)$. Les certificats sont en Lean, mais leur lien avec (W) ne l'est pas. Nouveauté :
+  lire d'abord Chern--Tang (2021, quotients êta de niveau 15).
+\item[T2] L'étape 1 suppose une représentation spectrale (Herglotz) : vérifier qu'elle vaut pour les empilements non
+  périodiques invoqués. L'écriture de $\Theta(u)$ comme produit affine en $u+1$ (Jacobi avec $z=e^{i\phi}$) et la stricte
+  convexité \emph{à toute échelle}. Le corollaire énergétique : le signe de $\theta_\Lambda-\theta_{\Lambda+\tau}$
+  (Poisson).
+\item[T5] La bijection $(k,l,\alpha)\mapsto(2(k+l)+\alpha,k-l)$ du lemme clé et l'identité
+  $m^2+4n^2=\frac12\bigl((4k+\alpha)^2+(4l+\alpha)^2\bigr)$. La comptabilité des exposants de la norme modulo 24.
+\item[T6] Tout repose sur des certificats machine de 157 à 764 termes : le risque est dans le \emph{format} (ce que le
+  programme vérifie exactement) plutôt que dans l'algèbre. La multiplication par $s(7)$ et l'intégrité de $\Z[[x]]$.
+  Le transport par la symétrie $\sigma$ \og à un décalage près \fg{} des classes de reste.
+\item[T8] Le lemme $\varphi_{0,1}=\varphi_{-2,1}(1+12P)$ (dimension de $J^{\text{faible}}_{0,1}$). L'identité de Gauss
+  utilisée modulo 3. Les valeurs de $\wp(\tau,\frac13)$. Pour 27 et $2^7$ : la table de caractères de $M_{24}$ a été
+  recopiée à la main (contrôlée par la somme des carrés des degrés) ; la dépendance au théorème~A de Gannon.
+\end{description}
+
+\subsection*{Un contre-exemple vaut mieux qu'un avis}
+Chaque fiche renvoie à des scripts qui recalculent tout en entiers exacts. Le plus efficace est souvent d'écrire son
+propre script indépendant (dix lignes de Python, comme ceux du livre grand public) et de comparer.
+
+%======================================================================
+\section{Experts du domaine à consulter}\label{sec:experts}
+%======================================================================
+
+Pour la nouveauté, aucune relecture interne ne suffit : il faut demander à ceux qui connaissent la littérature.
+\textbf{Affiliations citées de mémoire, à vérifier sur les pages officielles avant tout contact ; aucune adresse
+n'est donnée ici.} Le premier contact devrait venir du porteur du projet, pas d'un agent, avec une question précise
+et le PDF de la fiche concernée.
+
+\begin{center}\small
+\begin{longtable}{@{}L{3.3cm}L{3.3cm}lL{5.6cm}@{}}
+\toprule
+expert & domaine & pour & question à poser\\
+\midrule
+George E. Andrews (Pennsylvania State Univ.) & Rogers--Ramanujan, cahier perdu & T1, T5, T6 & Ces 3-dissections
+figurent-elles dans les volumes du cahier perdu ou dans vos articles ?\\
+Bruce C. Berndt (Univ. of Illinois) & cahier perdu ; survol récent de la fraction de R.--R. & T1 & La 3-dissection de
+$R(q)$ est-elle connue ? (son survol avec Rebák, arXiv 2512.19952, ne la cite pas dans ce que nous avons lu)\\
+Michael D. Hirschhorn (UNSW Sydney) & dissections ; \emph{The Power of q} & T1, T4, T5 & Le chapitre de votre livre sur les
+dissections de $R(q)$ contient-il le cas 3 ?\\
+James Mc Laughlin (West Chester Univ.) & $m$-dissections, $R_{(7,t)}$ & T5, T6 & Votre méthode excluait $m=3$ : ces
+formes sont-elles connues par une autre voie ?\\
+Shane Chern ; Dazhao Tang & quotients êta de niveau 15 & T1 & Le $D$ de T1 est-il dans votre article de 2021 ?\\
+Frank G. Garvan (Univ. of Florida) & rang, crank ; outils de preuve par formes modulaires & T4, T9 & La réduction de T4
+à un calcul de Sturm est-elle correcte ? T9 est-il connu ?\\
+S. Ole Warnaar (Univ. of Queensland) & identités de R.--R. et modèles de réseau & T6, conjecture & Quelles sont les
+densités de sous-réseau des hexagones durs généralisés d'Andrews--Baxter ?\\
+Terry Gannon (Univ. of Alberta) & moonshine, congruences & T8 & 27 et $2^7$ découlent-ils de vos résultats ? (b)--(d)
+sont-ils connus ?\\
+Miranda C. N. Cheng (Univ. of Amsterdam) & genres tordus de K3 & T8 & L'annulation de $Z_{3A}$ sur $D\equiv1$ (3) est-elle
+connue ?\\
+Laurent Bétermin ; Mircea Petrache & optimalité des réseaux, empilements & T2 & L'extension à toutes les échelles et la
+borne supérieure HCP sont-elles connues ?\\
+Liuquan Wang (Wuhan Univ.) & congruences des fausses fonctions thêta & T7 & La congruence modulo 7 de $\omega(q)$
+est-elle connue ou accessible par votre méthode ?\\
+communauté Mathlib (Zulip \texttt{leanprover}) & formalisation & Lean & Le produit triple de Jacobi en séries formelles
+existe-t-il, ou est-il en cours ?\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+%======================================================================
+\section{Grille de relecture}\label{sec:grille}
+%======================================================================
+
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+théorème & étape & verdict (ok / douteux / faux) & justification & lecteur\\
+\midrule
+T1 & 1 \dots 6 & & & \\
+T2 & 1 \dots 4 & & & \\
+T5 & lemmes 1--3, proposition & & & \\
+T6 & étapes 1--5 & & & \\
+T8 & lemmes, th. 1, 2, 3 & & & \\
+\midrule
+\multicolumn{5}{@{}l}{verdict global par théorème : \textsc{accepté} / \textsc{accepté avec notes} / \textsc{refusé}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\appendix
+\section{Les démonstrations}
+Les pages suivantes reproduisent, sans modification, les documents du dépôt (ils gardent leur propre numérotation).
+\begin{enumerate}
+\item T1 : \texttt{hypothesis\_h161/a\_la\_main/H161\_demonstration\_a\_la\_main.pdf} ;
+\item T1, compléments : \texttt{candidate\_theorems/fiches/T1/fiche\_T1.pdf} ;
+\item T2, T5, T6, T8 : \texttt{candidate\_theorems/fiches/T}$n$\texttt{/fiche\_T}$n$\texttt{.pdf}.
+\end{enumerate}
+
+\includepdf[pages=-,pagecommand={\thispagestyle{empty}},addtotoc={1,subsection,1,{T1 : démonstration à la main (H161)},an:t1}]{../../hypothesis_h161/a_la_main/H161_demonstration_a_la_main.pdf}
+\includepdf[pages=-,addtotoc={1,subsection,1,{T1 : fiche (compléments)},an:t1f}]{../fiches/T1/fiche_T1.pdf}
+\includepdf[pages=-,addtotoc={1,subsection,1,{T2 : empilements de Barlow},an:t2}]{../fiches/T2/fiche_T2.pdf}
+\includepdf[pages=-,addtotoc={1,subsection,1,{T5 : fraction de Göllnitz--Gordon},an:t5}]{../fiches/T5/fiche_T5.pdf}
+\includepdf[pages=-,addtotoc={1,subsection,1,{T6 : quotients de niveau 7},an:t6}]{../fiches/T6/fiche_T6.pdf}
+\includepdf[pages=-,addtotoc={1,subsection,1,{T8 : genre elliptique de K3},an:t8}]{../fiches/T8/fiche_T8.pdf}
+
+\end{document}

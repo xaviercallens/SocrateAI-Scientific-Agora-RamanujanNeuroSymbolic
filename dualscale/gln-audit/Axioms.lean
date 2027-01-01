@@ -12,3 +12,8 @@ import GlnAudit
 #print axioms GlnAudit.Maass.not_maassFn_const
 #print axioms GlnAudit.Maass.not_lapFn_const
 #print axioms GlnAudit.Maass.cuspFn_orthogonal_invariant
+#print axioms GlnAudit.Motive.frob_spec
+#print axioms GlnAudit.Motive.chi_frob
+#print axioms GlnAudit.Motive.cyclotomicMotive
+#print axioms GlnAudit.Motive.nonempty_motive
+#print axioms GlnAudit.Motive.not_motive_of_trivial

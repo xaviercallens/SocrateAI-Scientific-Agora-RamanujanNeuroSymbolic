@@ -64,10 +64,12 @@ conjecture. The second extract copies the definitions behind it, verbatim. The w
 | `cuspFn_orthogonal_invariant` | `CuspFn` imposes invariance under all of `O(n)`, reflections included |
 
 Reading notes, for a human to confirm:
-- **Only even forms in the classical clause.** Because of `cuspFn_orthogonal_invariant`, for n = 2 `Laplace`
-  speaks only of even Maass forms (`f(−z̄) = f(z)`). The adelic clause `SelbergConj` (line 4270) asks for
-  `SO(n)`-invariance instead and so covers both parities. Neither clause is wrong; the classical one is narrower
-  than Selberg's conjecture as usually stated.
+- **Retracted (2027-01-01): "only even forms in the classical clause".** We had read `O(n)`-invariance on the
+  right as evenness for n = 2. That is wrong. With `φ(g) = f(g·i)`, right multiplication by the reflection
+  `J = diag(−1, 1)` fixes `g·i`, so it puts no condition on f. Parity is tested by multiplication by J on the
+  *left*, and `CuspFn.inv` asks for left invariance only under a subgroup of `SL(n, ℤ)`. Odd forms are therefore
+  not excluded. Pointed out by itzikgolo in constantterm/gln PR #284, which was prompted by our question in
+  issue #281. The theorem `cuspFn_orthogonal_invariant` itself is correct; only our reading of it was not.
 - **Content in rank 2 is not shown.** No Maass cusp form of rank 2 is known in closed form, so these
   witnesses cannot show that `Laplace` is non-vacuous for n = 2.
 

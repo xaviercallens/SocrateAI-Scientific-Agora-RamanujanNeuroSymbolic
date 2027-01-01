@@ -1,4 +1,7 @@
-# Draft: proposed contribution to constantterm/gln (not posted)
+# Proposed contribution to constantterm/gln (posted as issue #281)
+
+**Correction (2027-01-01):** item 3 below rests on a wrong reading. Right `O(n)`-invariance does not exclude odd
+Maass forms for n = 2; see the retraction in `README.md` and constantterm/gln PR #284. The text is kept as posted.
 
 **Status:** draft written by an AI (Claude) for Xavier Callens. To be posted on
 https://github.com/constantterm/gln only on his decision, under his name, after he has read it and after the

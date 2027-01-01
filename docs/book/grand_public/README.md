@@ -2,9 +2,10 @@
 
 DOI : [10.5281/zenodo.25864073](https://doi.org/10.5281/zenodo.25864073) (quatrième version, publiée le 1er janvier 2027 ; relue trois fois par le porteur du projet ; en attente de relecture par des pairs).
 
-- `theoreme_oublie.tex` / `theoreme_oublie.pdf` : quatrième version (31 décembre 2026), 112 pages A5, en français.
-  C'est une chasse au trésor racontée comme un journal de bord, d'août à décembre 2026. Ajouts de la quatrième
-  version :
+- `theoreme_oublie.tex` / `theoreme_oublie.pdf` : cinquième version (janvier 2027), 118 pages A5, en français. Elle
+  n'est pas sur Zenodo.
+  C'est une chasse au trésor racontée comme un journal de bord, d'août à décembre 2026. Ajout de la cinquième
+  version : trois vues du cahier perdu, une page de crédits des images et un chapitre « En mots simples » (le chemin d'une idée, puis un exemple chiffré pour chacun des cinq théorèmes candidats). Ajouts de la quatrième version :
   - une page d'entrée, « la carte aux trésors intellectuels » (douze stations), et une galerie « Le livre en images » ;
   - une dédicace du porteur du projet à sa femme, à ses enfants, et en mémoire de l'enfant qu'il était (texte proposé
     par l'agent, à réécrire avec ses mots) ; depuis le 1er janvier 2027, elle remercie aussi, à sa demande, Madame Mondini,
@@ -63,7 +64,15 @@ DOI : [10.5281/zenodo.25864073](https://doi.org/10.5281/zenodo.25864073) (quatri
   - `carnet3_p1.jpg`, depuis `data/ramanujan_notebooks/Notebook3/page1.jpg` ;
   - `carnet2_ch21_p1.jpg`, depuis `input/NoteBook2/chapterXXI/images/page1.jpg`.
 
-  Les images du cahier perdu (fac-similé Narosa) ne sont pas dans le dépôt : elles n'ont donc pas été reproduites.
+  Et trois vues du cahier perdu, **sous une autre licence que le reste du livre** :
+  - `cahier_f001.jpg`, `cahier_f050r.jpg`, `cahier_f086r.jpg` : folios 1, 50 et 86 recto ;
+  - Trinity College, Cambridge, manuscrit Add.Ms.a.94.15, [bibliothèque
+    Wren](https://mss-cat.trin.cam.ac.uk/manuscripts/uv/view.php?n=Add.Ms.a.94.15), téléchargées en janvier 2027 puis
+    réduites à 1100 pixels de large ;
+  - licence [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) : attribution, pas d'usage commercial. Elles
+    sont exclues de la licence CC BY-SA 4.0 du livre.
+
+  Le fac-similé Narosa du cahier perdu n'est pas reproduit.
 - Compiler : `pdflatex theoreme_oublie.tex`, deux fois. Le PDF est versionné à la demande du propriétaire, malgré
   `*.pdf` dans `.gitignore`.
 - Écrit par un agent IA (Claude) à la demande du porteur du projet. Le ton s'inspire de *Théorème vivant*

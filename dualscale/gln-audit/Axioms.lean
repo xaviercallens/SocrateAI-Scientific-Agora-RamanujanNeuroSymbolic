@@ -20,3 +20,6 @@ import GlnAudit
 #print axioms GlnAudit.Motive.exists_sqrt_neg_seven
 #print axioms GlnAudit.Motive.neg_seven_fixedExceptVec
 #print axioms GlnAudit.Motive.sqrt_neg_seven_not_vec
+#print axioms GlnAudit.Motive.exists_sqrt_of_one_mod_eight
+#print axioms GlnAudit.Motive.neg_square_not_vec
+#print axioms GlnAudit.Motive.exists_neg_square_family

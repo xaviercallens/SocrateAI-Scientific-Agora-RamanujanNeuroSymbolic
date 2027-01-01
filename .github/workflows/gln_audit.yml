@@ -68,7 +68,8 @@ jobs:
                    "GlnAudit.Maass.lapFn_one_const", "GlnAudit.Maass.not_cuspFn_const", "GlnAudit.Maass.not_maassFn_const",
                    "GlnAudit.Maass.not_lapFn_const", "GlnAudit.Maass.cuspFn_orthogonal_invariant",
                    "GlnAudit.Motive.frob_spec", "GlnAudit.Motive.chi_frob", "GlnAudit.Motive.cyclotomicMotive", "GlnAudit.Motive.nonempty_motive", "GlnAudit.Motive.not_motive_of_trivial",
-                   "GlnAudit.Motive.exists_sqrt_neg_seven", "GlnAudit.Motive.neg_seven_fixedExceptVec", "GlnAudit.Motive.sqrt_neg_seven_not_vec"}
+                   "GlnAudit.Motive.exists_sqrt_neg_seven", "GlnAudit.Motive.neg_seven_fixedExceptVec", "GlnAudit.Motive.sqrt_neg_seven_not_vec",
+                   "GlnAudit.Motive.exists_sqrt_of_one_mod_eight", "GlnAudit.Motive.neg_square_not_vec", "GlnAudit.Motive.exists_neg_square_family"}
           seen = {b[0] for b in blocks} | set(re.findall(r"'([^']+)' does not depend on any axioms", txt))
           bad = [(n, a) for n, a in blocks if set(x.strip() for x in a.split(",") if x.strip()) - allowed]
           if seen != names or bad:

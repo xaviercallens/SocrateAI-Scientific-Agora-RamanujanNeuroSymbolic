@@ -1,0 +1,15 @@
+# The witnesses of ../gln-audit, compiled against the whole Challenge.lean of constantterm/gln instead of extracts.
+# Challenge.lean is not stored here: prepare.py downloads it at a pinned commit and checks its SHA-256.
+name = "gln_audit_full"
+defaultTargets = ["Full"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Full"

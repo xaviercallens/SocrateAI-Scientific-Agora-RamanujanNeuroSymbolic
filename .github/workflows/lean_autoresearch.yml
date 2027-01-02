@@ -14,7 +14,9 @@ name: lean-autoresearch
 #   the two propositions themselves are not in Lean);
 # - added on 28 December 2026: SphericalDesignSeven.lean and E8SphericalDesign.lean (the roots of E8
 #   are a spherical 7-design and not an 8-design, open item O6b revised), H45Complete.lean (H45 for every m;
-#   it imports H45.lean, which Lake builds as a dependency and which is not audited here).
+#   it imports H45.lean, which Lake builds as a dependency and which is not audited here);
+# - added on 2 January 2027: TauStabilisation.lean (its imports TauCongruences, RamanujanCongruences,
+#   JacobiCube, H06, H21 are built as dependencies) and TauDeligneSmall.lean.
 # DualScale.lean does not import them, so `lake build DualScale` does not compile them, and no other
 # workflow does: dualscale_ci.yml builds the library on manual dispatch only, and lean_niemeier.yml
 # builds another package (the one that holds H62 and H71). The other Lean files of the folder
@@ -30,6 +32,8 @@ on:
   pull_request:
     paths:
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H61.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/TauStabilisation.lean'
+      - 'dualscale/lean/DualScale/Elenchus/Autoresearch/TauDeligneSmall.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H65.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/H76.lean'
       - 'dualscale/lean/DualScale/Elenchus/Autoresearch/Round5Audit.lean'
@@ -162,6 +166,7 @@ jobs:
         GenocchiCoefficient SphericalDesign A2SphericalDesign PrinciplesOpenItems
         Round9Kernels
         SphericalDesignSeven E8SphericalDesign H45Complete
+        TauStabilisation TauDeligneSmall
     defaults:
       run:
         shell: bash

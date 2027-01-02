@@ -1,0 +1,96 @@
+{
+ "detector": "SocrateAI-Scientific-Elenchus tools/elenchus_check.py @ c9ae8cd4af776c3b0d69a3a4b4d868d03d1bf497",
+ "note": "Findings accepted as known. An entry is not a statement that the declaration is fine.",
+ "known": [
+  {
+   "code": "VACUOUS_DEF",
+   "path": "dualscale/lean/archive/NAMAGIRI_legacy_v1.lean",
+   "name": "uniformBoundedness",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_THEOREM",
+   "path": "dualscale/lean/archive/NAMAGIRI_legacy_v1.lean",
+   "name": "hypothesis_U_bound",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_DEF",
+   "path": "dualscale/lean/archive/NAMAGIRI_legacy_v1.lean",
+   "name": "deligneBound",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_DEF",
+   "path": "dualscale/lean/archive/NAMAGIRI_legacy_v1.lean",
+   "name": "isRamanujanGraph",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_THEOREM",
+   "path": "dualscale/lean/archive/NAMAGIRI_legacy_v1.lean",
+   "name": "maximal_spectral_gap",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_DEF",
+   "path": "dualscale/lean/archive/NAMAGIRI_legacy_v1.lean",
+   "name": "topologicalFracture",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_THEOREM",
+   "path": "dualscale/lean/archive/NAMAGIRI_legacy_v1.lean",
+   "name": "prevents_singularity",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_DEF",
+   "path": "dualscale/lean/archive/NAMAGIRI_legacy_v1.lean",
+   "name": "HarmonicMaassForm",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_THEOREM",
+   "path": "dualscale/lean/archive/NAMAGIRI_legacy_v1.lean",
+   "name": "t_dual_layer_stabilized",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_THEOREM",
+   "path": "dualscale/paper/errata/HydrodynamicLimit.lean",
+   "name": "HydrodynamicLimit",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_THEOREM",
+   "path": "dualscale/paper/errata/v1_lean_listings.lean",
+   "name": "HydrodynamicLimit",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_THEOREM",
+   "path": "dualscale/paper/errata/v1_lean_listings.lean",
+   "name": "SpectralGap",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_THEOREM",
+   "path": "dualscale/paper/errata/v1_lean_listings.lean",
+   "name": "CFMConstraints",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_THEOREM",
+   "path": "dualscale/paper/errata/v1_lean_listings.lean",
+   "name": "PhaseTransitions",
+   "status": "retired: kept as a record in archive/ or errata/"
+  },
+  {
+   "code": "VACUOUS_THEOREM",
+   "path": "dualscale/paper/errata/v1_lean_listings.lean",
+   "name": "FiberLock",
+   "status": "retired: kept as a record in archive/ or errata/"
+  }
+ ]
+}

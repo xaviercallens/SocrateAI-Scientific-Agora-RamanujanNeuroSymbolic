@@ -36,7 +36,7 @@ theorem aeconst_of_invariant {G X : Type*} [Group G] [TopologicalSpace G] [IsTop
   have hact : Measurable fun p : G × X => p.1⁻¹ • p.2 := (continuous_fst.inv.smul continuous_snd).measurable
   have hs : MeasurableSet {p : G × X | f (p.1⁻¹ • p.2) = f p.2} :=
     measurableSet_eq_fun (hf.comp hact) (hf.comp measurable_snd)
-  have h2 : ∀ᵐ x ∂μ, ∀ᵐ g ∂ν, f (g⁻¹ • x) = f x := (Measure.ae_ae_comm hs).1 (ae_of_all _ h)
+  have h2 : ∀ᵐ x ∂μ, ∀ᵐ g ∂ν, f (g⁻¹ • x) = f x := (Measure.ae_ae_comm (μ := ν) (ν := μ) (p := fun g x => f (g⁻¹ • x) = f x) hs).1 (ae_of_all _ h)
   have : (ae μ).NeBot := ae_neBot.2 hμ
   have : (ae ν).NeBot := ae_neBot.2 hν
   obtain ⟨x₀, hx₀⟩ := h2.exists
@@ -48,7 +48,8 @@ theorem aeconst_of_invariant {G X : Type*} [Group G] [TopologicalSpace G] [IsTop
     simp [mul_inv_rev]
   have hs' : MeasurableSet {p : G × X | f (p.1⁻¹ • p.2) = f x₀} :=
     measurableSet_eq_fun (hf.comp hact) measurable_const
-  obtain ⟨g, hg⟩ := ((Measure.ae_ae_comm hs').2 (ae_of_all _ h3)).exists
+  obtain ⟨g, hg⟩ := ((Measure.ae_ae_comm (μ := ν) (ν := μ) (p := fun g x => f (g⁻¹ • x) = f x₀) hs').2
+    (ae_of_all _ h3)).exists
   refine ⟨f x₀, ?_⟩
   filter_upwards [(hinv g).quasiMeasurePreserving.ae hg] with x hx
   simpa using hx
@@ -109,7 +110,7 @@ theorem locallyCompact_completion (hn : 2 ≤ n) (A : Atlas C n) (hA : A.Sound) 
 
 theorem locallyCompact_adeles (hn : 2 ≤ n) (A : Atlas C n) (hA : A.Sound) : LocallyCompactSpace (Adeles C) := by
   have := locallyCompact_completion hn A hA
-  refine RestrictedProduct.locallyCompactSpace_of_addGroup ?_
+  refine RestrictedProduct.locallyCompactSpace_of_addGroup (R := C.K) (B := C.ring) ?_
   refine (Set.finite_range (Place.infinite : InfinitePlace F → Place F)).subset fun v hv => ?_
   cases v with
   | finite v => exact (hv (isCompact_ring hn A hA v)).elim
@@ -174,7 +175,7 @@ theorem scalar_map (A : Atlas C n) {z : MGL n (Adeles C)} {a : ℝ} (hz : A.Scal
 
 theorem ext_places {g h : MGL n (Adeles C)}
     (H : ∀ v : Place F, Atlas.projectMatrix C v g = Atlas.projectMatrix C v h) : g = h := by
-  refine Units.ext (Matrix.ext fun i j => RestrictedProduct.ext fun v => ?_)
+  refine Units.ext (Matrix.ext fun i j => RestrictedProduct.ext _ _ fun v => ?_)
   exact congrArg (fun m : MGL n (C.K v) => m.val i j) (H v)
 
 /-- Real scalars are central. -/
@@ -215,7 +216,7 @@ theorem exists_norm_scalar (hn : 0 < n) (A : Atlas C n) (hA : A.Sound) :
       change ‖(Atlas.projectMatrix C (.finite v) z).val.det‖ ^ A.degree (.finite v) = 1
       rw [show Atlas.projectMatrix C (.finite v) z = 1 from hz.1 v]
       simp
-    | infinite v => simp [e]
+    | infinite v => exact Finset.mem_coe.2 (Finset.mem_map_of_mem e (Finset.mem_univ v))
 
 /-! ### The trivial representation is refused -/
 
@@ -253,10 +254,10 @@ theorem not_spectral (hn : 2 ≤ n) (A : Atlas C n) (hA : A.Sound) (t : ℝ) (T 
       have hy : (M : ℝ) * (Real.pi / (M * t)) * t = Real.pi := by field_simp
       rw [hnorm z _ (Real.exp_pos _) hz, ← Real.exp_nat_mul, Complex.cpow_def_of_ne_zero
         (by exact_mod_cast (Real.exp_pos _).ne'), ← Complex.ofReal_log (Real.exp_pos _).le, Real.log_exp,
-        ← Complex.exp_pi_mul_I, ← hy]
+        ← Complex.exp_pi_mul_I]
+      have hy' : (((M : ℝ) * (Real.pi / (M * t)) : ℝ) : ℂ) * (t : ℂ) = Real.pi := by rw [← Complex.ofReal_mul, hy]
       congr 1
-      push_cast
-      ring
+      linear_combination Complex.I * hy'
     rw [h3] at h2
     norm_num at h2
   subst ht

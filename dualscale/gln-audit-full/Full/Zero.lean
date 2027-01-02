@@ -74,7 +74,8 @@ theorem mor_of_zero {I : Index} {S : I → System} (φ : Fibre I S) {X X' : I �
   have : Nonempty (X i × X' i) := ⟨0⟩
   have h := move_eq_self (S i) (shear (f i)) (fun x => by simp [hf]) ((S i).oplus (Y i) (Y' i))
   simp only [h]
-  exact (dist_self _).le.trans (mul_nonneg hε.le (Real.sqrt_nonneg _))
+  refine (le_of_eq ?_).trans (mul_nonneg hε.le (Real.sqrt_nonneg _))
+  exact dist_self _
 
 /-- **`x = 0` is short**, for every heighted place system, index and spot. -/
 theorem zero_is_short (W : HeightedPlaceSystem) (I : Index) (v : Spot) :

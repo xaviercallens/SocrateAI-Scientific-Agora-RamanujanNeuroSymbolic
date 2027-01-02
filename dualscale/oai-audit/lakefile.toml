@@ -1,0 +1,15 @@
+# Witnesses for the definitions in the statement files of openai/math. The statement file is not stored here:
+# prepare.py downloads it at a pinned commit and checks its SHA-256.
+name = "oai_audit"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "ComparatorChallenges"
+
+[[lean_lib]]
+name = "Audit"

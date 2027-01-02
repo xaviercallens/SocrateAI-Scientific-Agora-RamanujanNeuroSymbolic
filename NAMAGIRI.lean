@@ -89,10 +89,12 @@ def tauTable : Nat → Int
 theorem deligneBound_tauTable :
     deligneBound tauTable 2 ∧ deligneBound tauTable 3 ∧
     deligneBound tauTable 5 ∧ deligneBound tauTable 7 := by
+  unfold deligneBound
   decide
 
 /-- Negative control: the bound can fail. `91^2 = 8281 > 8192 = 4 * 2^11`. -/
 theorem neg_ctrl_deligne : ¬ deligneBound (fun _ => 91) 2 := by
+  unfold deligneBound
   decide
 
 end SpectralGap

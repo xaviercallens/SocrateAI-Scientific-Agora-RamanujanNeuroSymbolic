@@ -5,6 +5,9 @@
   NOT imported by `DualScale` (`dualscale/lean/DualScale.lean`). It uses IEEE-754
   floating-point approximations (`ApproxFloat`, `ApproxComplex`) purely as a
   type-level schema without shadowing Lean/Mathlib `Real` or `Complex`.
+  Update 2 January 2027: section 2 now holds one finite, kernel-checked statement with a
+  negative control (see there). No tier is set by that change. The other sections are unchanged:
+  their theorems unfold their own definitions and establish nothing beyond the definitions.
 -/
 
 namespace Namagiri
@@ -56,13 +59,41 @@ def isRamanujanGraph (nontrivialEigenvalues : List ApproxFloat)
     (spectralBound : ApproxFloat) : Prop :=
   ∀ lam ∈ nontrivialEigenvalues, Float.abs lam ≤ spectralBound
 
-/-- Conditional pairing of explicit Deligne and Ramanujan-graph hypotheses. -/
-theorem maximal_spectral_gap (tau : Nat → Int)
-    (eigs : List ApproxFloat) (spectralBound : ApproxFloat)
-    (h_deligne : deligneBound tau 2)
-    (h_spec : isRamanujanGraph eigs spectralBound) :
-    deligneBound tau 2 ∧ isRamanujanGraph eigs spectralBound :=
-  ⟨h_deligne, h_spec⟩
+/-! ### What this section checks (2 January 2027)
+
+The earlier theorem `maximal_spectral_gap` concluded the conjunction of its own two hypotheses: honest, but
+it established nothing (finding `SMUGGLING_SUSPECTED` of the Elenchus seed detector). It is replaced by a
+finite check that can fail.
+
+`tauTable` holds four published values of Ramanujan's tau function (Ramanujan 1916; OEIS A000594). They are
+DATA in this file, not computed from `Δ`. In the library, `DualScale.Elenchus.Autoresearch.TauCongruences.tau_two`
+derives `tau 2 = -24` from `Δ = q ∏ (1 - q^m)^24`, and `TauStabilisation.tau_three` derives `tau 3 = 252`; neither
+file is compiled by any workflow today, so they are cited here, not imported.
+
+What is checked by the kernel: Deligne's bound `τ(p)^2 ≤ 4 p^11` holds for these four table entries
+(`deligneBound_tauTable`), and it is not automatic: a value 91 at `p = 2` violates it (`neg_ctrl_deligne`).
+What is NOT checked: Deligne's theorem (Publ. Math. IHÉS 43, 1974) for any other prime, and anything about
+Ramanujan graphs. `isRamanujanGraph` stays a schema: it is stated over `Float`, which the kernel cannot
+evaluate, so no concrete instance can be proved in this file.
+-/
+
+/-- τ(2), τ(3), τ(5), τ(7) as published (data, not derived here); 0 elsewhere. -/
+def tauTable : Nat → Int
+  | 2 => -24
+  | 3 => 252
+  | 5 => 4830
+  | 7 => -16744
+  | _ => 0
+
+/-- Deligne's bound holds for the four tabulated primes (finite kernel check). -/
+theorem deligneBound_tauTable :
+    deligneBound tauTable 2 ∧ deligneBound tauTable 3 ∧
+    deligneBound tauTable 5 ∧ deligneBound tauTable 7 := by
+  decide
+
+/-- Negative control: the bound can fail. `91^2 = 8281 > 8192 = 4 * 2^11`. -/
+theorem neg_ctrl_deligne : ¬ deligneBound (fun _ => 91) 2 := by
+  decide
 
 end SpectralGap
 
@@ -142,5 +173,8 @@ theorem t_dual_layer_stabilized
   ⟨h_mod, h_lap⟩
 
 end FiberLock
+
+#print axioms SpectralGap.deligneBound_tauTable
+#print axioms SpectralGap.neg_ctrl_deligne
 
 end Namagiri

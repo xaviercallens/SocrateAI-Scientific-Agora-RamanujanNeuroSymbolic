@@ -3,12 +3,6 @@
  "note": "Findings accepted as known. An entry is not a statement that the declaration is fine.",
  "known": [
   {
-   "code": "SMUGGLING_SUSPECTED",
-   "path": "NAMAGIRI.lean",
-   "name": "maximal_spectral_gap",
-   "status": "OPEN: owner decision (see the PR that added this gate)"
-  },
-  {
    "code": "VACUOUS_DEF",
    "path": "dualscale/lean/archive/NAMAGIRI_legacy_v1.lean",
    "name": "uniformBoundedness",

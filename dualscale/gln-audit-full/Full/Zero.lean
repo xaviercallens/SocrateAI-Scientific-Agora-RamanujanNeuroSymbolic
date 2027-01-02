@@ -74,7 +74,9 @@ theorem mor_of_zero {I : Index} {S : I → System} (φ : Fibre I S) {X X' : I �
   have : Nonempty (X i × X' i) := ⟨0⟩
   have h := move_eq_self (S i) (shear (f i)) (fun x => by simp [hf]) ((S i).oplus (Y i) (Y' i))
   simp only [h]
-  have h0 := dist_self ((φ.red c i).flag ((S i).oplus (Y i) (Y' i)))
+  -- `Fibre.Same` measures with the scoped instance `FiniteCoverTheory.Flags.meanSquare`, not `Flag.instMetricSpace`.
+  have h0 := @dist_self _ FiniteCoverTheory.Flags.meanSquare.toPseudoMetricSpace
+    ((φ.red c i).flag ((S i).oplus (Y i) (Y' i)))
   exact le_of_eq_of_le h0 (mul_nonneg hε.le (Real.sqrt_nonneg _))
 
 /-- **`x = 0` is short**, for every heighted place system, index and spot. -/

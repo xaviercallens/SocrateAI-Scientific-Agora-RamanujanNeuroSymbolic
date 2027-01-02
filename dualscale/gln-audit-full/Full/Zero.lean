@@ -42,7 +42,7 @@ theorem mults_eq_ker (R : Type) [CommRing R] [Adic R] (n : ℕ) :
 
 /-- `Res R R n` is finite. -/
 theorem finite_res (R : Type) [CommRing R] [Adic R] (n : ℕ) : Finite (Res R R n) := by
-  haveI : NeZero (Adic.L R ^ n) := ⟨pow_ne_zero _ (by have := Adic.one_lt (R := R); omega)⟩
+  have : NeZero (Adic.L R ^ n) := ⟨pow_ne_zero _ (by have := Adic.one_lt (R := R); omega)⟩
   show Finite (R ⧸ mults R R n)
   rw [mults_eq_ker]
   exact Finite.of_injective _ (RingHom.kerLift_injective _)
@@ -69,12 +69,12 @@ theorem mor_of_zero {I : Index} {S : I → System} (φ : Fibre I S) {X X' : I �
   unfold Fibre.Mor Fibre.Same
   intro ε hε
   refine Eventually.of_forall fun c => Eventually.of_forall fun i => ?_
-  haveI := hX i
-  haveI := hX' i
-  haveI : Nonempty (X i × X' i) := ⟨0⟩
+  have := hX i
+  have := hX' i
+  have : Nonempty (X i × X' i) := ⟨0⟩
   have h := move_eq_self (S i) (shear (f i)) (fun x => by simp [hf]) ((S i).oplus (Y i) (Y' i))
-  simp only [h, dist_self]
-  exact mul_nonneg hε.le (Real.sqrt_nonneg _)
+  simp only [h]
+  exact (dist_self _).le.trans (mul_nonneg hε.le (Real.sqrt_nonneg _))
 
 /-- **`x = 0` is short**, for every heighted place system, index and spot. -/
 theorem zero_is_short (W : HeightedPlaceSystem) (I : Index) (v : Spot) :
@@ -88,7 +88,9 @@ theorem zero_is_short (W : HeightedPlaceSystem) (I : Index) (v : Spot) :
   · exact finite_res ℤ_[2] (n i)
   · exact finite_res ℤ_[2] (n i)
   · obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-    simp [Res.map]
+    change Submodule.Quotient.mk
+      (LinearMap.toSpanSingleton ℤ_[2] cyclotomicMotive.O (cyclotomicMotive.V.conj (W.mover v (ω i)) 0) y) = 0
+    simp
 
 /-- **`Motive.Fixed` is inhabited**: `x = 0`, `q = 0`, at every spot above a prime other than 2 and 3. -/
 theorem fixed_zero (W : HeightedPlaceSystem) (I : Index) (v : Spot) (hp : v.p.Prime)

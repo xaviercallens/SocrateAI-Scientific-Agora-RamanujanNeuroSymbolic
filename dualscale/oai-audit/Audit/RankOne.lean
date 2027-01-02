@@ -83,8 +83,9 @@ theorem triv_cusp (A : Atlas C 1) (hA : A.Sound) : A.Cusp (triv (MGL 1 (Adeles C
   obtain ⟨T, c, hT⟩ := exists_const_isometry A.space hA.nonzero
   refine ⟨triv_unitary _, triv_irred _, 0, T, fun g v => ?_, fun v l r h hl hr => by omega⟩
   have e : ((A.norm g : ℂ) ^ (Complex.I * ((0 : ℝ) : ℂ))) • (triv (MGL 1 (Adeles C))).ρ g v = v := by
-    change ((A.norm g : ℂ) ^ (Complex.I * ((0 : ℝ) : ℂ))) * (v : ℂ) = v
-    simp
+    have h1 : (A.norm g : ℂ) ^ (Complex.I * ((0 : ℝ) : ℂ)) = 1 := by simp
+    rw [h1, one_smul]
+    rfl
   rw [e]
   filter_upwards [hT v, (hA.invariant g⁻¹).quasiMeasurePreserving.ae (hT v)] with x h1 h2
   exact h1.trans h2.symm
@@ -105,7 +106,7 @@ theorem satakeMatch_triv_iff (A : Atlas C 1) (v : FinPlace F) (roots : Multiset 
     rw [ha]
   · rintro rfl
     refine ⟨triv _, ⟨triv_unitary _, triv_irred _, LinearIsometry.id, fun _ _ => rfl⟩,
-      ⟨⟨(1 : ℂ), one_ne_zero, fun _ _ => rfl⟩, rfl, fun r hr x _ => ?_⟩⟩
+      ⟨⟨(1 : ℂ), (one_ne_zero : (1 : ℂ) ≠ 0), fun _ _ => rfl⟩, rfl, fun r hr x _ => ?_⟩⟩
     rw [coeff_one _ hr, one_smul]
     change ∑ _W : Satake.Cell 1 (C.K v.toPlace) r, (x : ℂ) = x
     rw [Finset.sum_const, Finset.card_univ, card_cell_one hr, one_smul]
